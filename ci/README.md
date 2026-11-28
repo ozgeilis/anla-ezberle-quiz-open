@@ -4,7 +4,7 @@
 
 ## Kapsam ve güvenlik
 
-- Her job `github.event.repository.private == false` koşulunu korur ve yalnız standart `ubuntu-latest` GitHub-hosted runner kullanır. Self-hosted, GPU veya larger runner yoktur.
+- Her job `github.event.repository.private == false` koşulunu korur ve yalnız standart GitHub-hosted runner kullanır. Playwright tarayıcı testleri, sabitlenmiş tarayıcı sürümleriyle işletim sistemi uyumu için `ubuntu-24.04` üzerinde; diğer işler `ubuntu-latest` üzerinde çalışır. Self-hosted, GPU veya larger runner yoktur.
 - Node.js 24 ve projeyle sabit pnpm 11.25.0 kullanılır. Action'lar incelenen resmî release commit SHA'larına sabitlenmiştir. Repo allowlist'i GitHub'a ait Action'lar ile sabitlenmiş pnpm, Supabase CLI ve Deno kurucularını kapsar.
 - `contents: read`, checkout `persist-credentials: false`, varsayılan read-only token ve PR onaylama yetkisinin kapalı olması korunur. `pull_request_target`, üretim sırları, Vercel veya Supabase yönetici anahtarı yoktur.
 - UI testleri yapılandırılmamış veya `127.0.0.1` sentetik bağlantı kullanır; dış HTTPS isteklerini tarayıcı bağlamında engeller. Sunucu kabulü yalnız runner'da sıfırdan açılan geçici yerel Supabase ve sentetik hesaplarla yapılır.
