@@ -15,7 +15,7 @@ export default function PrivacyScreen() {
         <Txt weight="heavy" size={20}>
           Verilerin ve hesabın üzerinde kontrol sende
         </Txt>
-        <Txt size={12}>Son güncelleme: 9 Kasım 2026</Txt>
+        <Txt size={12}>Son güncelleme: 28 Kasım 2026</Txt>
         <Txt>
           {brand.title} ({brand.legacyTitle}) hizmetini {brand.developer} sunar.
           Gizlilik, erişim, düzeltme ve hesap silme talepleri için
@@ -52,9 +52,10 @@ export default function PrivacyScreen() {
           e-posta ve ilk girişte paylaşılabilen ad bilgileri Supabase üzerinden
           kimlik doğrulama amacıyla işlenir. E-postamı Gizle seçilirse Apple’ın
           oluşturduğu özel iletim adresi kullanılabilir. Apple parolan
-          uygulamaya aktarılmaz. Mevcut beta kapsamında Apple ve Google ile yeni
-          hesap kaydı sunucudaki test izinleriyle sınırlıdır; TestFlight
-          bağlantısına katılmak bu izinleri açmaz. Hesapsız oyun kullanılabilir.
+          uygulamaya aktarılmaz. Apple ve Google ile kayıt ve çevrimiçi erişim,
+          kullanılan sürümde sağlayıcının ve sunucu izinlerinin etkin olmasına
+          bağlıdır. TestFlight veya mağaza bağlantısıyla uygulamayı kurmak tek
+          başına hesap oluşturmaz. Hesapsız oyun kullanılabilir.
         </Txt>
         <Txt weight="heavy">Kimler görebilir?</Txt>
         <Txt>

@@ -96,8 +96,28 @@
     "localSignOutCompleted": true,
     "credentialsRecorded": false
   },
-  "emailRegistrationVerification": "Registration submitted by owner; verification pending in emulator Chrome. Full email acceptance is not passed.",
-  "accountDeletion": "ÇALIŞTIRILMADI — disposable verified test account required; existing owner/reviewer accounts protected",
+  "emailRegistrationVerification": {
+    "status": "GEÇTİ",
+    "registrationSubmittedByOwner": true,
+    "verificationLinkOpenedInEmulatorChrome": true,
+    "verifiedDisposableAccountConfirmedInApp": true,
+    "passwordLoginConfirmed": true,
+    "sessionPersistedAfterProcessRestart": true,
+    "passwordRecorded": false
+  },
+  "accountDeletion": {
+    "status": "GEÇTİ",
+    "finalDeletionAndReauthenticationCompletedByOwner": true,
+    "returnedToSignIn": true,
+    "readOnlyAuthUsersCountForDisposableAccount": 0,
+    "localProgressAfterDeletion": {
+      "games": 8,
+      "score": 1000,
+      "totalXp": 100,
+      "level": 2
+    },
+    "protectedAccountsDeleted": false
+  },
   "categoryAndDifficulty": "GEÇTİ — category/easy selection and rendered first quiz question; full category round not repeated",
   "daily": "GEÇTİ — daily entry and rendered timed question; complete daily round not tested",
   "eeaUmpFormAndRefusal": "ÇALIŞTIRILMADI — no EEA form observed, no debug bypass added",
@@ -181,6 +201,26 @@
     {
       "filename": "google-persistent-session.private.png",
       "sha256": "6df103f325c6974766d7ced4fd5a7c7dbca5c6fc420d943bc4c1cbbc503a9fd3"
+    },
+    {
+      "filename": "email-verified-account.private.png",
+      "sha256": "7765c5ccff136fbda30020fedacddba84f532824fb7ea7fb2aca3923f69b0551"
+    },
+    {
+      "filename": "email-password-login-success.private.png",
+      "sha256": "17b165b8450afee924a6a11aa0fc3197063296299f174b5c4057fbc568ac8d39"
+    },
+    {
+      "filename": "email-persistent-session.private.png",
+      "sha256": "17b165b8450afee924a6a11aa0fc3197063296299f174b5c4057fbc568ac8d39"
+    },
+    {
+      "filename": "email-deletion-outcome.private.png",
+      "sha256": "923b4fca0a5a551e447610f8551728e95c1219ae167cccfb7a65751d3f05fc96"
+    },
+    {
+      "filename": "profile-after-account-deletion.png",
+      "sha256": "12eedf3c76a4a2340397d1fb01dd4a54d7e6b8b9a2d138f55a822b68877478b0"
     }
   ]
 }

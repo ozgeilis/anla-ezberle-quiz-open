@@ -1,6 +1,6 @@
 # Play Data Safety — Android Production candidate
 
-Read-only export obtained from Play Console on 2026-11-27. No import, attestation, submission or publication performed.
+Read-only exports obtained from Play Console on 2026-11-27 and refreshed on 2026-11-28 (still ten types). No import, attestation, submission or publication performed.
 
 Current form declares 10 types. Preserve account deletion URL https://anla-ezberle-quiz.vercel.app/account-delete and TLS yes. Add OAuth to account creation methods alongside username/password: Android uses browser Google OAuth/PKCE. It does not link the iOS GoogleSignIn SDK.
 
@@ -37,3 +37,7 @@ Do not add phone number, precise location, photos, messages/chat, installed apps
 Live /privacy was rendered and still says Android real revenue ads are not active. It currently describes test-only Android and iOS revenue. Update only the Android advertising paragraph before public Android release: distinguish test vs published Android units; disclose the same SDK data/purposes; NPA/G rating; no AD_ID/AdServices permissions; publisher first-party ID off; unknown age conservatively under consent age in both UMP and GMA; no guarantee that all identifiers vanish; regional consent checks retained. iOS ATT text stays intact. Source policy and public deployment must match. No main merge or Vercel deployment is authorized/performed in this task.
 
 app-ads.txt returned HTTP 200, text/plain, exact seller line `google.com, pub-9642662711398587, DIRECT, f08c47fec0942fa0`, no redirect. This proves reachability, not AdMob crawler approval. Android AdMob has no public Play store link yet and remains review-required/limited. Link and crawler approval must be revisited after a public store listing exists.
+
+## Prepared owner review import
+
+A private CSV derived from the latest official 782-row export contains exactly twelve selected types and 26 targeted response changes. It adds the two documented types, OAuth, and required flags for automatic SDK collection. It is not imported, attested or published. The owner’s form-entry preference remains in effect. The optional separate data-deletion-method response was not inferred from account deletion; unrelated original answers/URLs remain unchanged. Main-only web text correction is draft PR #34 and awaits validation/owner merge-deployment approval.

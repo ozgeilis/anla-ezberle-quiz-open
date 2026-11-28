@@ -1,0 +1,23 @@
+{
+  "baseMain": "1c6a3d876a4ae01661feff22db5823cad4c1b926",
+  "file": "src/app/privacy.tsx",
+  "patchSha256": "5a13c562ae940a6ff659388fc9d372f6af4bac10a4fbf55c421d0c6ec8179355",
+  "patchAppliesToMain": true,
+  "brandModuleDependencyAdded": false,
+  "deployed": false,
+  "mainMergeAuthorized": false,
+  "scope": [
+    "Correct Android production ad disclosure",
+    "Replace outdated closed-beta signup statement with current server/provider conditions",
+    "Update revision date"
+  ],
+  "appBehaviorChanged": false,
+  "backendFlagsChanged": false,
+  "pullRequest": "https://github.com/ozgeilis/anla-ezberle-quiz-open/pull/34",
+  "branch": "chore/android-web-privacy-20261128",
+  "commit": "f2aa21f67f093b468da52912d318d3638317613c",
+  "typeScript": "passed",
+  "changedFileEslint": "passed",
+  "vercelPreview": "Deployment completed / GitHub Vercel status success; browser text verification pending",
+  "previewUrl": "https://anla-ezberle-quiz-git-chore-android-web-pr-8a696d-ozgeilis-6528.vercel.app"
+}

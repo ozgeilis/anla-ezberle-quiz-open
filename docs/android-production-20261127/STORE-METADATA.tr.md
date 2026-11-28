@@ -36,6 +36,6 @@ Kovynel Studio
 
 - Onaylı yeni 512×512 PNG: `assets/store/play-store-icon-512.png` (49604bf ile aynı dosya). Paket adaptive icon'u da aynı marka kaynağından gelir.
 - Play'de şu an eski ad, icon-512.png ve altı eski telefon görseli var. Dosya adı tek başına ikonun yeni olduğunu kanıtlamaz; yeni PNG'nin görsel kontrolü/yüklemesi yapılmalı.
-- Yeni Android QA ekran görüntüleri henüz üretilmedi; iPhone/web görselleri gerçek Android testi gibi sunulmayacak. Emülatör kabulünden sonra gerçek ana sayfa, Hemen Oyna/soru, sonuç, profil ve sosyal ekranlar kullanılmalı.
+- Dört gerçek Android emülatör PNG görseli hazır: ana sayfa, kategoriler, soru ve profil; her biri 1080×1920. Görüntüler birleştirilmedi, kırpılmadı veya ölçeklenmedi. Dosyalar özel kabul klasöründe korunuyor; henüz Play’e yüklenmedi.
 - İsim ve açıklama metni yukarıda hazırdır; Play'de Taslak olarak kaydet veya incelemeye gönder adımı çalıştırılmadı. Önceki form-doldurma tercihi ve son Production yükleme/onay sınırı korunuyor.
-- Güncel sunucu salt-okunur kontrolünde Google signup, OAuth ve silme açık. Google Cloud audience/redirect ve yeni Android pakette gerçek giriş ayrıca doğrulanmalı; önceki kapalı kayıt ifadesi otomatik bir sunucu değişikliği yapılmadan kaldırılacak metin önerisi olarak hazırlanmıştır.
+- Güncel sunucu salt-okunur kontrolünde Google signup, OAuth ve silme açık. Yeni Android QA’da Google hesabıyla browser PKCE girişi ve yeniden açılışta oturum kalıcılığı geçti; önceki kapalı kayıt ifadesi otomatik bir sunucu değişikliği yapılmadan kaldırılacak metin önerisi olarak hazırlanmıştır.
