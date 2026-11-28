@@ -83,3 +83,10 @@ The new production gate is closed pending exact QA APK and payload verification.
 - Current live web and Play listing retain outdated closed-beta signup wording; live Android advertising disclosure still says no real revenue ads. The Android policy source received only a prose/date correction. TypeScript and the changed file ESLint passed. Functional QA source remains unchanged.
 - Main-only web policy change is isolated in draft PR #34 (f2aa21f67f093b468da52912d318d3638317613c), one file, based on 1c6a3d8. Local TypeScript and file ESLint passed; Vercel Preview was pending at creation. No main merge or Production deployment is authorized/performed.
 - The owner has no physical Android device. Emulator acceptance does not claim physical or Play App Signing delivered installation acceptance. Production gate remains closed; no Production AAB, Play upload/review or Alpha change has occurred.
+
+## Corrected CSV and current publication checks
+
+- The owner’s invalid-header error was reproduced. The prepared file had a UTF-8 BOM; Google’s sample and exported header did not. A byte-only repair removed the BOM with identical 782 parsed rows/twelve types. Play accepted the corrected file and enabled Import. No import, attestation or final save has been performed by the agent.
+- PR #34 Vercel Preview text was verified in the actual browser, including the full Android NPA/G/TFUA/first-party-ID paragraph. The narrow main/Vercel approval was requested only after these checks; no merge/deployment has occurred.
+- Play was refreshed on 2026-11-28: Production inactive with access granted, uploaded version codes 6, 5 and 2, highest 6. Alpha 0.1.0(6) remains distributed. Its 9/178 field is country coverage, not a tester count. Code 7 remains an unreserved candidate; no AAB exists.
+- Owner selected broader Production distribution; the exact countries are requested and have not been selected. Android, iOS and other worktrees are preserved.

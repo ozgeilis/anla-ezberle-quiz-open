@@ -41,3 +41,9 @@ app-ads.txt returned HTTP 200, text/plain, exact seller line `google.com, pub-96
 ## Prepared owner review import
 
 A private CSV derived from the latest official 782-row export contains exactly twelve selected types and 26 targeted response changes. It adds the two documented types, OAuth, and required flags for automatic SDK collection. It is not imported, attested or published. The owner’s form-entry preference remains in effect. The optional separate data-deletion-method response was not inferred from account deletion; unrelated original answers/URLs remain unchanged. Main-only web text correction is draft PR #34 and awaits validation/owner merge-deployment approval.
+
+## CSV header validation repair
+
+The first prepared CSV was rejected by Play with an invalid header error. It contained a three-byte UTF-8 BOM absent from both the official sample and the current export. Removing only those three bytes preserved all 782 rows and twelve selected data types. The corrected UTF-8 file was reselected and Play showed “CSV dosyası başarıyla yüklendi” with Import enabled. This verifies file validation, not import, save, attestation or publication. The owner is completing the import.
+
+PR #34 Preview was subsequently opened through the existing Vercel account. The new Android SDK data/consent/age paragraph, revision date and server-dependent signup wording were visually verified; main/deployment approval is still pending.
