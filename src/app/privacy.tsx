@@ -14,7 +14,7 @@ export default function PrivacyScreen() {
         <Txt weight="heavy" size={20}>
           Verilerin ve hesabın üzerinde kontrol sende
         </Txt>
-        <Txt size={12}>Son güncelleme: 9 Kasım 2026</Txt>
+        <Txt size={12}>Son güncelleme: 28 Kasım 2026</Txt>
         <Txt>
           Anla & Ezberle hizmetini Kovynel Studio sunar. Gizlilik, erişim,
           düzeltme ve hesap silme talepleri için kovynelstudio@gmail.com
@@ -51,9 +51,10 @@ export default function PrivacyScreen() {
           e-posta ve ilk girişte paylaşılabilen ad bilgileri Supabase üzerinden
           kimlik doğrulama amacıyla işlenir. E-postamı Gizle seçilirse Apple’ın
           oluşturduğu özel iletim adresi kullanılabilir. Apple parolan
-          uygulamaya aktarılmaz. Mevcut beta kapsamında Apple ve Google ile yeni
-          hesap kaydı sunucudaki test izinleriyle sınırlıdır; TestFlight
-          bağlantısına katılmak bu izinleri açmaz. Hesapsız oyun kullanılabilir.
+          uygulamaya aktarılmaz. Apple ve Google ile kayıt ve çevrimiçi erişim,
+          kullanılan sürümde sağlayıcının ve sunucu izinlerinin etkin olmasına
+          bağlıdır. TestFlight veya mağaza bağlantısıyla uygulamayı kurmak tek
+          başına hesap oluşturmaz. Hesapsız oyun kullanılabilir.
         </Txt>
         <Txt weight="heavy">Kimler görebilir?</Txt>
         <Txt>
@@ -124,16 +125,26 @@ export default function PrivacyScreen() {
           Google Analytics ve Firebase Analytics etkinleştirilmez.
         </Txt>
         <Txt>
-          Reklam testi içeren Android sürümlerinde Google Mobile Ads ve Google
-          User Messaging Platform kullanılır. Gerçek gelir sağlayan reklamlar
-          açık değildir. Test reklamları da Google’a ağ bağlantısı kurabilir; IP
-          adresi ve buna bağlı yaklaşık konum, cihaz veya uygulama
-          tanımlayıcıları, reklam etkileşimleri ve tanılama bilgileri reklam
-          sunumu, ölçüm ve kötüye kullanımı önleme için işlenebilir. Test
-          reklamı olması veri işlenmediği anlamına gelmez. Reklam isteğine hesap
-          e-postanı, quiz cevaplarını, skorunu veya dinî ilgi profili eklemeyiz.
-          Android reklam kimliği izni bu test sürümünde engellenir; bu durum
-          diğer teknik tanımlayıcıların hiç işlenmediği garantisi değildir.
+          Reklam özelliği etkin Android sürümlerinde Google Mobile Ads ve Google
+          User Messaging Platform kullanılır. Kapalı test ve kabul paketlerinde
+          Google test reklamları, yayımlanan reklam destekli Android paketinde
+          ise Android’e ait gerçek reklam birimleri kullanılır. Her iki tür
+          reklam da Google’a ağ bağlantısı kurabilir; IP adresi ve buna bağlı
+          yaklaşık konum, cihaz veya uygulama tanımlayıcıları, reklam
+          etkileşimleri ve tanılama bilgileri reklam sunumu, ölçüm ve kötüye
+          kullanımı önleme için işlenebilir. Test reklamı olması veri
+          işlenmediği anlamına gelmez. Reklam isteğine hesap e-postanı, quiz
+          cevaplarını, skorunu veya dinî ilgi profili eklemeyiz. Android reklam
+          kimliği ve AdServices izinleri engellenir; bu durum diğer teknik
+          tanımlayıcıların hiç işlenmediği garantisi değildir. Yeni Android
+          production adayında publisher first-party ID kapalıdır; yaş veya doğum
+          tarihi toplanmaz ve yaşı bilinmeyen kullanıcılar yetişkin sayılmaz.
+          Hem UMP hem reklam istekleri rıza yaşının altına uygun işleme
+          bayrağıyla, kişiselleştirilmemiş reklam ve genel izleyici (G) içerik
+          sınırıyla hazırlanır. Bu koruma reklam sunumunu sınırlayabilir. Google
+          gerekli izinlerin bulunduğunu doğrulamadan reklam isteği başlatılmaz;
+          reklam gelmemesi oyunu veya sonuç kaydını engellemez. Google Analytics
+          veya Firebase Analytics açılmaz.
         </Txt>
         <Txt>
           Reklam destekli iOS sürümünde yaş veya doğum tarihi istenmez ve yaşı
