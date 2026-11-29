@@ -138,5 +138,23 @@
     "v74IsolatedRun": 46284616600,
     "v74Conclusion": "success",
     "localFullSuitePassed": 525
+  },
+  "correctedProfilePolicyBrowser": {
+    "commit": "47fc739",
+    "run": 46285311823,
+    "conclusion": "success",
+    "v74Run": 46285311790,
+    "v74Conclusion": "success",
+    "physicalDeviceTested": false
+  },
+  "inboxPresentation": {
+    "targetedPassed": 23,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "serverErrorCodesTranslated": 52,
+    "messageKeys": 898,
+    "drafts": 280,
+    "signedInInboxAccepted": false,
+    "nativeAccepted": false
   }
 }

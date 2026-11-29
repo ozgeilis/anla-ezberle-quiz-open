@@ -550,3 +550,118 @@ test("notification settings translations preserve preference kind IDs and do not
     ).includes("useLanguage"),
   );
 });
+
+test("localized social notification copy and time preserve invitation permissions and visual metadata", async () => {
+  const { notificationCopy, notificationTime, challengeStatus } =
+    await import("../src/features/online/notifications");
+  const {
+    notificationCopyFor,
+    localizedNotificationTime,
+    localizedChallengeStatus,
+    presentSocialText,
+  } = await import("../src/localization/social-presentation");
+  const now = Date.parse("2026-11-29T10:00:00Z");
+  for (const kind of Object.keys(
+    notificationCopy,
+  ) as (keyof typeof notificationCopy)[]) {
+    assert.deepEqual(notificationCopyFor(kind, "tr"), notificationCopy[kind]);
+    const en = notificationCopyFor(kind, "en");
+    assert.equal(en.icon, notificationCopy[kind].icon);
+    assert.equal(en.tone, notificationCopy[kind].tone);
+    assert.notEqual(en.title, notificationCopy[kind].title);
+  }
+  const invite = {
+    id: "invite",
+    state: "pending" as const,
+    incoming: true,
+    createdAt: new Date(now - 60000).toISOString(),
+    expiresAt: new Date(now + 60000).toISOString(),
+    matchId: null,
+    matchState: null,
+    player: null,
+  };
+  for (const state of [
+    "pending",
+    "accepted",
+    "declined",
+    "cancelled",
+    "expired",
+  ] as const)
+    for (const incoming of [true, false])
+      for (const expiresAt of [
+        new Date(now + 60000).toISOString(),
+        new Date(now).toISOString(),
+        "invalid",
+      ]) {
+        const value = { ...invite, state, incoming, expiresAt };
+        const original = challengeStatus(value, now);
+        assert.deepEqual(localizedChallengeStatus(value, "tr", now), original);
+        const en = localizedChallengeStatus(value, "en", now);
+        assert.equal(en.canReply, original.canReply);
+        assert.equal(en.canCancel, original.canCancel);
+        assert.notEqual(en.title, translate("en", "online.error.generic"));
+      }
+  for (const offset of [0, 60000, 3600000, 86400000, 10 * 86400000]) {
+    const value = new Date(now - offset).toISOString();
+    assert.equal(
+      localizedNotificationTime(value, "tr", now),
+      notificationTime(value, now),
+    );
+  }
+  assert.equal(
+    localizedNotificationTime(new Date(now - 300000).toISOString(), "en", now),
+    "5 min",
+  );
+  assert.equal(localizedNotificationTime("invalid", "en", now), "No date");
+  assert.equal(
+    presentSocialText(
+      "en",
+      "unexpected provider payload https://example.invalid/?token=private",
+    ),
+    translate("en", "online.error.generic"),
+  );
+  assert.equal(presentSocialText("en", ""), "");
+});
+
+test("all existing server error codes have unchanged Turkish and safe English presentation", async () => {
+  const ts = (await import("typescript")).default;
+  const { onlineErrorMessages } =
+    await import("../src/localization/online-error-messages");
+  const { presentSocialText } =
+    await import("../src/localization/social-presentation");
+  const source = ts.createSourceFile(
+    "client.ts",
+    readFileSync("src/features/online/client.ts", "utf8"),
+    ts.ScriptTarget.Latest,
+    true,
+  );
+  const codes: string[] = [];
+  function visit(node: import("typescript").Node) {
+    if (
+      ts.isVariableDeclaration(node) &&
+      node.name.getText(source) === "messages" &&
+      node.initializer &&
+      ts.isObjectLiteralExpression(node.initializer)
+    ) {
+      for (const prop of node.initializer.properties)
+        if (
+          ts.isPropertyAssignment(prop) &&
+          ts.isStringLiteral(prop.initializer)
+        ) {
+          const code = prop.name.getText(source).replace(/^['"]|['"]$/g, "");
+          codes.push(code);
+          const key =
+            `online.error.${code}` as keyof typeof onlineErrorMessages.tr;
+          assert.equal(onlineErrorMessages.tr[key], prop.initializer.text);
+          assert(onlineErrorMessages.en[key]);
+          assert.equal(
+            presentSocialText("en", prop.initializer.text),
+            onlineErrorMessages.en[key],
+          );
+        }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(source);
+  assert.equal(codes.length, Object.keys(onlineErrorMessages.en).length);
+});

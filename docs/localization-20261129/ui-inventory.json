@@ -8,7 +8,7 @@
     "Dynamic templates and backend/email templates need a separate manual audit",
     "Proper names, usernames and source publication titles must not be blindly translated"
   ],
-  "uniqueCandidates": 934,
+  "uniqueCandidates": 888,
   "rows": [
     {
       "key": "ui.000f20fcc1738181",
@@ -71,17 +71,6 @@
       ]
     },
     {
-      "key": "ui.015421d822b8c3ba",
-      "source": "Davet güncellenemedi. Güncel durumu yenileyip yeniden dene.",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 158,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.015ba7bfa03c2c87",
       "source": "maç",
       "locations": [
@@ -137,17 +126,6 @@
         {
           "file": "src/domain/scoring/progress.ts",
           "line": 79,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.02a40d3e763ba43a",
-      "source": "Davet bekliyor. Davetler sekmesinden daha sonra yanıtlayabilirsin.",
-      "locations": [
-        {
-          "file": "src/features/online/InboxScreen.tsx",
-          "line": 85,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -650,11 +628,6 @@
           "kind": "presentation-property"
         },
         {
-          "file": "src/features/online/InboxScreen.tsx",
-          "line": 163,
-          "kind": "presentation-property"
-        },
-        {
           "file": "src/features/ranking/RankingScreen.tsx",
           "line": 276,
           "kind": "presentation-property"
@@ -698,18 +671,8 @@
       "source": "Arkadaşlık isteği kabul edildi.",
       "locations": [
         {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 144,
-          "kind": "turkish-literal-needs-triage"
-        },
-        {
           "file": "src/features/online/PlayersScreen.tsx",
           "line": 103,
-          "kind": "turkish-literal-needs-triage"
-        },
-        {
-          "file": "src/features/online/notification-cards/FriendRequestCard.tsx",
-          "line": 34,
           "kind": "turkish-literal-needs-triage"
         },
         {
@@ -981,22 +944,6 @@
       ]
     },
     {
-      "key": "ui.1566c2376b267707",
-      "source": "Maçı Gör",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 309,
-          "kind": "turkish-literal-needs-triage"
-        },
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 342,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.168aad3e9812dfb6",
       "source": "XP",
       "locations": [
@@ -1202,17 +1149,6 @@
       ]
     },
     {
-      "key": "ui.192ac8abe6224bfd",
-      "source": "Davet artık listede bulunamıyor veya bu hesaba açık değil. Yenileyip tekrar kontrol edebilirsin.",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 266,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.19c9304ab120eb01",
       "source": "Oyuna devam et",
       "locations": [
@@ -1253,17 +1189,6 @@
           "file": "src/features/online/appleFlow.ts",
           "line": 10,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.1beb214f19824d33",
-      "source": "Bildirime Dön",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 207,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -1330,17 +1255,6 @@
           "file": "src/features/ads/AdBanner.tsx",
           "line": 30,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.1d2c96c32361adec",
-      "source": "Düelloyu Kabul Et",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 290,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -1472,17 +1386,6 @@
         {
           "file": "src/features/notifications/usePendingPush.ts",
           "line": 62,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.204a6249aa36f79f",
-      "source": "Henüz arkadaşlık isteğin yok.",
-      "locations": [
-        {
-          "file": "src/features/online/InboxScreen.tsx",
-          "line": 185,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -1970,28 +1873,6 @@
       ]
     },
     {
-      "key": "ui.2a5b5df4380979f2",
-      "source": "Arkadaşlık kabul edildi",
-      "locations": [
-        {
-          "file": "src/features/online/notification-cards/FriendRequestCard.tsx",
-          "line": 29,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.2a8a6ae11ba12dbb",
-      "source": "Bildirimler yükleniyor…",
-      "locations": [
-        {
-          "file": "src/features/online/InboxScreen.tsx",
-          "line": 177,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.2a8ab77a97e3193b",
       "source": "Keşif Çemberi",
       "locations": [
@@ -2403,17 +2284,6 @@
       ]
     },
     {
-      "key": "ui.3587646baba9ca36",
-      "source": "Düello",
-      "locations": [
-        {
-          "file": "src/features/online/notification-cards/GameInviteCard.tsx",
-          "line": 58,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.35baa1e13eac4635",
       "source": "Düello tamamlandı!",
       "locations": [
@@ -2781,17 +2651,6 @@
       ]
     },
     {
-      "key": "ui.3ca82c9e6482cfd4",
-      "source": "Arkadaşlık isteği",
-      "locations": [
-        {
-          "file": "src/features/online/notification-cards/FriendRequestCard.tsx",
-          "line": 29,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.3cc49760be295f37",
       "source": "Güncelleme:",
       "locations": [
@@ -2874,17 +2733,6 @@
       ]
     },
     {
-      "key": "ui.3ea11f5b92421f46",
-      "source": ", okunmamış",
-      "locations": [
-        {
-          "file": "src/features/online/notification-cards/NotificationCard.tsx",
-          "line": 45,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.3f0a3653ae48122c",
       "source": "Kilitli",
       "locations": [
@@ -2956,17 +2804,6 @@
       ]
     },
     {
-      "key": "ui.40a0de39248f9924",
-      "source": "Düello daveti",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 119,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.40ece486c357502c",
       "source": "Tam İsabet",
       "locations": [
@@ -3006,11 +2843,6 @@
         {
           "file": "src/features/live/LiveScreen.tsx",
           "line": 706,
-          "kind": "jsx-text"
-        },
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 194,
           "kind": "jsx-text"
         },
         {
@@ -3700,17 +3532,6 @@
       ]
     },
     {
-      "key": "ui.55ab083268d7108e",
-      "source": "Tümünü oku",
-      "locations": [
-        {
-          "file": "src/features/online/InboxScreen.tsx",
-          "line": 123,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.56217a289e53f4d4",
       "source": "Maç Sonuçları",
       "locations": [
@@ -3806,17 +3627,6 @@
           "file": "src/features/live/LiveScreen.tsx",
           "line": 594,
           "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.5958d28be0dc3cb9",
-      "source": "Yarışma tamamlandı.",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 325,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -3948,17 +3758,6 @@
         {
           "file": "src/features/quiz/QuizScreen.tsx",
           "line": 242,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.5d60855dea8519ec",
-      "source": "Daha Sonra",
-      "locations": [
-        {
-          "file": "src/features/online/notification-cards/GameInviteCard.tsx",
-          "line": 78,
           "kind": "presentation-property"
         }
       ]
@@ -4113,17 +3912,6 @@
           "file": "src/domain/achievements/catalog.ts",
           "line": 145,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.6200ef271f565ae3",
-      "source": "Profili Gör",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 357,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -4315,17 +4103,6 @@
       ]
     },
     {
-      "key": "ui.65c7cdebc885985a",
-      "source": "Gönderdiğin istek yanıt bekliyor.",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 241,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.65cf62b63950685a",
       "source": "Şifre en az 8 karakter olmalı; büyük harf, küçük harf, rakam ve özel karakter içermeli.",
       "locations": [
@@ -4417,46 +4194,9 @@
       "source": "Kabul Et",
       "locations": [
         {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 257,
-          "kind": "presentation-property"
-        },
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 289,
-          "kind": "presentation-property"
-        },
-        {
           "file": "src/features/online/PlayersScreen.tsx",
           "line": 296,
           "kind": "presentation-property"
-        },
-        {
-          "file": "src/features/online/notification-cards/FriendRequestCard.tsx",
-          "line": 56,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.6901853866aa1082",
-      "source": "Bildirim türleri",
-      "locations": [
-        {
-          "file": "src/features/online/notification-cards/NotificationSectionTabs.tsx",
-          "line": 18,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.696c1209d83fedcd",
-      "source": "İstekler",
-      "locations": [
-        {
-          "file": "src/features/online/notification-cards/NotificationSectionTabs.tsx",
-          "line": 24,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -4772,17 +4512,6 @@
       ]
     },
     {
-      "key": "ui.70d44ad8b63ac511",
-      "source": "Oyun daveti · Süresi doldu",
-      "locations": [
-        {
-          "file": "src/features/online/notification-cards/GameInviteCard.tsx",
-          "line": 36,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.70e5fb03d815da1a",
       "source": "yanlış ·",
       "locations": [
@@ -4823,17 +4552,6 @@
           "file": "src/features/ranking/PersonalRecords.tsx",
           "line": 49,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.7149a45829014ab9",
-      "source": "Henüz oyun davetin yok.",
-      "locations": [
-        {
-          "file": "src/features/online/InboxScreen.tsx",
-          "line": 187,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -4920,17 +4638,6 @@
         {
           "file": "src/features/online/PlayersScreen.tsx",
           "line": 171,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.742323127a4adb39",
-      "source": "Maç henüz tamamlanmadı.",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 330,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -5091,17 +4798,6 @@
           "file": "src/domain/duel/machine.ts",
           "line": 227,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.78ba48f14f6d1b12",
-      "source": "Arkadaşlık kaydı artık bulunamıyor veya bu hesaba açık değil. Bu bildirimden işlem yapılamaz.",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 231,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -5434,17 +5130,6 @@
       ]
     },
     {
-      "key": "ui.7ffc955dd99615ae",
-      "source": "Düelloyu Reddet",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 281,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.7fff8e6e1288a8ca",
       "source": "Yeni hesap kaydı için e-posta servisi henüz hazır değil.",
       "locations": [
@@ -5578,17 +5263,6 @@
           "file": "src/features/duel/DuelScreen.tsx",
           "line": 130,
           "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.82c5f5cdf9248d7a",
-      "source": "Maç iptal edildi.",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 329,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -5831,17 +5505,6 @@
           "file": "src/domain/game/stages.ts",
           "line": 29,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.8b69c68b1a977c69",
-      "source": "Davet kabul edildi. Güncel ayrıntıları açabilirsin.",
-      "locations": [
-        {
-          "file": "src/features/online/InboxScreen.tsx",
-          "line": 78,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -6244,11 +5907,6 @@
       "source": "çevrimiçi XP",
       "locations": [
         {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 194,
-          "kind": "jsx-text"
-        },
-        {
           "file": "src/features/online/PlayersScreen.tsx",
           "line": 122,
           "kind": "jsx-text"
@@ -6377,17 +6035,6 @@
         {
           "file": "src/features/online/notifications.ts",
           "line": 37,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.95f2f2b9c674e784",
-      "source": "Düello Davetini İptal Et",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 299,
           "kind": "presentation-property"
         }
       ]
@@ -7034,17 +6681,6 @@
       ]
     },
     {
-      "key": "ui.a2e6d558148ea51b",
-      "source": "İsteğin güncel durumunu görüntüle.",
-      "locations": [
-        {
-          "file": "src/features/online/notification-cards/FriendRequestCard.tsx",
-          "line": 37,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.a2f28b7de3d2c9a8",
       "source": "Yalnızca bu cihazda geçerli",
       "locations": [
@@ -7074,17 +6710,6 @@
           "file": "src/features/duel/DuelScreen.tsx",
           "line": 268,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.a476c5db0fbcae3d",
-      "source": "Sana arkadaşlık isteği gönderdi.",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 240,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -7249,17 +6874,6 @@
         {
           "file": "src/features/notifications/PushProvider.tsx",
           "line": 128,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.a692a8c7bb8e24d2",
-      "source": "Davet kabul edildi. Maçını aşağıdan açabilirsin.",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 165,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -7469,17 +7083,6 @@
           "file": "src/features/online/client.ts",
           "line": 184,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.ab84627ac1317e8e",
-      "source": "Yeni gelişmeler burada görünecek.",
-      "locations": [
-        {
-          "file": "src/features/online/InboxScreen.tsx",
-          "line": 191,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -7698,17 +7301,6 @@
       ]
     },
     {
-      "key": "ui.b35b70612db19ddd",
-      "source": "Bildirimlerini görmek için hesabınla giriş yap. Yerel ilerlemen korunur.",
-      "locations": [
-        {
-          "file": "src/features/online/InboxScreen.tsx",
-          "line": 143,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.b420b03f447c1abd",
       "source": "Bildirim tercihlerini yönet",
       "locations": [
@@ -7813,17 +7405,6 @@
       ]
     },
     {
-      "key": "ui.b6b939d68e77e630",
-      "source": "Okundu bilgisini yeniden dene",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 395,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.b6cf9f230c105273",
       "source": "Engeli Kaldır",
       "locations": [
@@ -7831,17 +7412,6 @@
           "file": "src/features/online/safety/BlockedPlayersScreen.tsx",
           "line": 116,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.b70360fcb286533e",
-      "source": "Arkadaşlık isteği kabul edilmiş.",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 238,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -7904,11 +7474,6 @@
       "key": "ui.b8403413ba139b9b",
       "source": "Arkadaşlık isteği reddedildi.",
       "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 145,
-          "kind": "turkish-literal-needs-triage"
-        },
         {
           "file": "src/features/online/notification-cards/useInboxFriends.ts",
           "line": 66,
@@ -8193,17 +7758,6 @@
           "file": "src/features/online/safety/PlayerSafetyActions.tsx",
           "line": 130,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.be3ad2df79ea091b",
-      "source": "Henüz bildirim yok.",
-      "locations": [
-        {
-          "file": "src/features/online/InboxScreen.tsx",
-          "line": 188,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -8689,17 +8243,6 @@
       ]
     },
     {
-      "key": "ui.c97dc2db92129a36",
-      "source": "Maçın süresi doldu.",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 327,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.c9c9a6e52977a07e",
       "source": "Kaynak ve yaş uygunluğu incelenmiş en az 100 bağımsız kolay soru henüz hazır değil. İnceleme tamamlanınca açılacak.",
       "locations": [
@@ -9014,17 +8557,6 @@
         {
           "file": "src/features/live/LiveScreen.tsx",
           "line": 1030,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.d3fa5acc77e5ded5",
-      "source": "Okundu bilgisi güncellenemedi. Bildirim sayısı henüz doğrulanmadı.",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 391,
           "kind": "jsx-text"
         }
       ]
@@ -9593,17 +9125,6 @@
       ]
     },
     {
-      "key": "ui.e23d7ab3dba52dd8",
-      "source": "Rozetler",
-      "locations": [
-        {
-          "file": "src/features/achievements/AchievementsScreen.tsx",
-          "line": 99,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.e25174a281001f93",
       "source": "Zümrüt Yolcu",
       "locations": [
@@ -9916,22 +9437,6 @@
       ]
     },
     {
-      "key": "ui.ea0a21b89d0eb33e",
-      "source": "Sonuçları Gör",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 308,
-          "kind": "turkish-literal-needs-triage"
-        },
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 342,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.ea14176fa59b27fc",
       "source": "Cevapsız",
       "locations": [
@@ -9943,17 +9448,6 @@
         {
           "file": "src/features/results/ResultExperience.tsx",
           "line": 329,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.ea58319a77c5bb23",
-      "source": "Katıl",
-      "locations": [
-        {
-          "file": "src/features/online/notification-cards/GameInviteCard.tsx",
-          "line": 69,
           "kind": "presentation-property"
         }
       ]
@@ -10036,17 +9530,6 @@
       ]
     },
     {
-      "key": "ui.ec837e68ad7ca085",
-      "source": "Durumu yenile",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 377,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.ecb2bd32c74b4024",
       "source": "Bu aşama için hedef dağılımda 10 bağımsız soru yok. Başka konu veya aşama seç.",
       "locations": [
@@ -10109,17 +9592,6 @@
           "file": "src/features/online/appleAuth.ts",
           "line": 124,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.eecd26ddf6848a85",
-      "source": "İstekler ve davetler",
-      "locations": [
-        {
-          "file": "src/features/online/InboxScreen.tsx",
-          "line": 137,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -10193,11 +9665,6 @@
       "key": "ui.efe17605669ddb59",
       "source": "Hesaba giriş yap",
       "locations": [
-        {
-          "file": "src/features/online/InboxScreen.tsx",
-          "line": 148,
-          "kind": "presentation-property"
-        },
         {
           "file": "src/features/online/PlayersScreen.tsx",
           "line": 157,
@@ -10441,17 +9908,6 @@
           "file": "src/features/online/OnlineScreen.tsx",
           "line": 796,
           "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.f43a65ad826800a3",
-      "source": "Tümü",
-      "locations": [
-        {
-          "file": "src/features/online/notification-cards/NotificationSectionTabs.tsx",
-          "line": 23,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -10774,27 +10230,6 @@
       ]
     },
     {
-      "key": "ui.fd78c713b1a0f43f",
-      "source": "Reddet",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 249,
-          "kind": "presentation-property"
-        },
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 280,
-          "kind": "presentation-property"
-        },
-        {
-          "file": "src/features/online/notification-cards/FriendRequestCard.tsx",
-          "line": 65,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.fd7fe850a63934c1",
       "source": "Önce A oynar, sonra bu cihazda B’nin turuna geçilir.",
       "locations": [
@@ -10813,17 +10248,6 @@
           "file": "src/features/ranking/PersonalRecords.tsx",
           "line": 36,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.fdfb9a7aaa460a31",
-      "source": "Ayrıntılar yükleniyor…",
-      "locations": [
-        {
-          "file": "src/features/online/NotificationDetail.tsx",
-          "line": 215,
-          "kind": "jsx-text"
         }
       ]
     },

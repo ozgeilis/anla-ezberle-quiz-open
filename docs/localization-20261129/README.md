@@ -4,6 +4,14 @@ This is an **incomplete development change**, not full English support and not a
 release candidate. No store, native release package, live Supabase or production
 release has been changed by this task.
 
+## Current checkpoint
+
+280 question drafts, 0 release-approved; 898 typed UI message keys. Phone-language
+automatic selection and saved manual choice are implemented. Full bilingual
+gameplay is not ready: 2,720 questions plus quiz/online/live presentation and
+email/native acceptance remain. Current details are generated in
+translation-status.json; this is a draft PR, not a release candidate.
+
 ## Source inventory
 
 - Fresh main: `61868e3e7afbb4ff50e9d1157cabdd3614c90ada`.
@@ -189,6 +197,22 @@ The test was not weakened to accept Turkish in the English view.
 
 The audit now lists every batch and its IDs, plus explicit editorial flags.
 No translation is promoted merely because it passed a structural test.
+
+## Inbox presentation checkpoint
+
+Inbox lists/details, friend-request and game-invitation cards and tabs now use
+central copy. Relative dates follow the chosen language while keeping the same
+thresholds and Istanbul date calendar. The 52 existing server error messages have
+English equivalents; unknown server/provider payloads are not echoed raw.
+Invitation reply/cancel permissions and visual metadata are tested against the
+original helper across states, expiry boundaries and incoming/outgoing direction.
+23 targeted localization/notification tests, TypeScript and lint passed.
+
+Checkpoint 47fc739 passed localization workflow 46285311823 (including corrected
+Badges heading, guest profile/deletion, privacy and notification-settings browser
+checks) and v74 isolated workflow 46285311790. The later signed-in inbox UI has
+not yet had real account/browser/device acceptance. No social request state,
+notification read state, request body or provider subscription was changed.
 
 ## Remaining mandatory work
 

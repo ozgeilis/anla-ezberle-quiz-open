@@ -56,7 +56,15 @@
     "src/features/ads/trackingPolicy.ts",
     "src/features/ads/useAdPreferences.ts",
     "src/domain/achievements",
-    "src/features/profile/summary.ts"
+    "src/features/profile/summary.ts",
+    "src/features/online/notifications.ts",
+    "src/features/online/InboxProvider.tsx",
+    "src/features/online/friendRequests.ts",
+    "src/features/online/notification-cards/useInboxFriends.ts",
+    "src/features/notifications/PushProvider.tsx",
+    "src/features/notifications/usePendingPush.ts",
+    "src/features/notifications/device.ts",
+    "src/features/notifications/api.ts"
   ],
   "v74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
   "liveBackendChanged": false,
@@ -68,7 +76,15 @@
     "src/features/online/AuthCallbackScreen.tsx",
     "src/features/online/GoogleSignInButton.tsx",
     "src/features/online/AccountDeletionScreen.tsx",
-    "src/features/ads/AdPrivacySettings.tsx"
+    "src/features/ads/AdPrivacySettings.tsx",
+    "src/features/online/InboxScreen.tsx",
+    "src/features/online/NotificationDetail.tsx",
+    "src/features/online/notification-cards/NotificationCard.tsx",
+    "src/features/online/notification-cards/FriendRequestCard.tsx",
+    "src/features/online/notification-cards/GameInviteCard.tsx",
+    "src/features/online/notification-cards/NotificationSectionTabs.tsx",
+    "src/features/notifications/NotificationSettings.tsx",
+    "src/app/privacy.tsx"
   ],
   "deletionViewBoundaryCheck": "deletion-boundary.json: erase/finishLocal equivalent after normalizing UI confirmation word"
 }

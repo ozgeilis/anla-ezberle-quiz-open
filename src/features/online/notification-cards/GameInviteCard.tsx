@@ -1,8 +1,9 @@
+import { useLanguage } from "../../../localization/LanguageProvider";
+import { localizedChallengeStatus } from "../../../localization/social-presentation";
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
 import { Button, Txt } from "../../../components/ui";
 import { useTheme } from "../../../theme/tokens";
-import { challengeStatus } from "../notifications";
 import type { DirectChallenge } from "../types";
 import { NotificationCard, notificationCardStyles } from "./NotificationCard";
 export function GameInviteCard({
@@ -24,19 +25,20 @@ export function GameInviteCard({
   onLater: () => Promise<void>;
   onOpen: () => void;
 }) {
+  const { t: tr, language } = useLanguage();
   const theme = useTheme(),
     { fontScale } = useWindowDimensions();
-  const state = challengeStatus(challenge, now),
+  const state = localizedChallengeStatus(challenge, language, now),
     name = challenge.player?.name;
   const expired =
     challenge.state === "expired" ||
     (challenge.state === "pending" && !state.canReply && !state.canCancel);
   return (
     <NotificationCard
-      title={expired ? "Oyun daveti · Süresi doldu" : "Oyun daveti"}
+      title={expired ? tr("inbox.invite.expired") : tr("inbox.invite.title")}
       summary={
         state.canReply
-          ? `${name ?? "Bir oyuncu"} seni düelloya davet etti.`
+          ? tr("inbox.invite.from", { name: name ?? tr("social.somePlayer") })
           : `${name ? `${name} · ` : ""}${state.title}`
       }
       player={challenge.player}
@@ -55,7 +57,7 @@ export function GameInviteCard({
       {state.canReply && (
         <>
           <Txt size={11} color={theme.accent}>
-            Düello
+            {tr("inbox.duel")}
           </Txt>
           <View
             style={[
@@ -66,8 +68,10 @@ export function GameInviteCard({
             <Button
               compact
               fill
-              title="Katıl"
-              accessibilityLabel={`${name ?? "Oyuncu"}: düello davetine katıl`}
+              title={tr("inbox.join")}
+              accessibilityLabel={tr("inbox.invite.joinLabel", {
+                name: name ?? tr("social.player"),
+              })}
               icon="play"
               disabled={busy}
               onPress={onJoin}
@@ -75,8 +79,10 @@ export function GameInviteCard({
             <Button
               compact
               fill
-              title="Daha Sonra"
-              accessibilityLabel={`${name ?? "Oyuncu"}: daveti daha sonra yanıtla`}
+              title={tr("inbox.later")}
+              accessibilityLabel={tr("inbox.invite.laterLabel", {
+                name: name ?? tr("social.player"),
+              })}
               variant="outline"
               disabled={busy}
               onPress={onLater}
