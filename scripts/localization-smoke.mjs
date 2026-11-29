@@ -159,6 +159,21 @@ try {
       path: join(output, `${locale}-english-theme.png`),
       fullPage: true,
     });
+    await page.goto(`${origin}/results`);
+    await page
+      .getByText("Play another round for a new result!", { exact: true })
+      .waitFor();
+    await page
+      .getByRole("button", { name: "My history", exact: true })
+      .waitFor();
+    await page
+      .getByRole("button", { name: "Return home", exact: true })
+      .waitFor();
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    );
     await page.goto(`${origin}/online`);
     await page.getByText("Sign in", { exact: true }).first().waitFor();
     const email = page.getByRole("textbox", { name: "Email", exact: true });
@@ -252,6 +267,7 @@ try {
       englishSoundAndThemeControls: true,
       englishGuestProfileBadgesAndDeletionCopy: true,
       englishPrivacyPolicyAndNotificationSettings: true,
+      englishEmptyResultsCopy: true,
       incompleteEnglishGameBlocked: true,
     });
     await ctx.close();

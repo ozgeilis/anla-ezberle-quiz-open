@@ -1,3 +1,5 @@
+import { resultMessages } from "./result-messages";
+import { onlineViewMessages } from "./online-view-messages";
 import { socialMessages } from "./social-messages";
 import { onlineErrorMessages } from "./online-error-messages";
 import { notificationMessages } from "./notification-messages";
@@ -14,6 +16,8 @@ export const messages = {
     ...catalogueMessages.tr,
     ...authMessages.tr,
     ...socialMessages.tr,
+    ...onlineViewMessages.tr,
+    ...resultMessages.tr,
     ...onlineErrorMessages.tr,
     ...notificationMessages.tr,
     ...privacyMessages.tr,
@@ -117,6 +121,8 @@ export const messages = {
     ...catalogueMessages.en,
     ...authMessages.en,
     ...socialMessages.en,
+    ...onlineViewMessages.en,
+    ...resultMessages.en,
     ...onlineErrorMessages.en,
     ...notificationMessages.en,
     ...privacyMessages.en,

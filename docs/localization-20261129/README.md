@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-320 question drafts, 0 release-approved; 898 typed UI message keys. Phone-language
+400 question drafts, 0 release-approved; 1,035 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 2,680 questions plus quiz/online/live presentation and
+gameplay is not ready: 2,600 questions plus quiz/online/live question presentation and
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -101,6 +101,7 @@ names and narration terminology still need focused editorial review before appro
 ## Browser observations
 
 Actual local Chrome at 127.0.0.1:8159, no browser-generated translation:
+
 1. First fresh browser context displayed Turkish.
 2. Settings → English changed the preference and kept it after reload.
 3. Home showed Islamic Quiz, Quick Play, Daily Quiz and English tab labels.
@@ -190,8 +191,7 @@ registration, permission, delivery or provider effect was changed. 32 relevant
 localization/notification tests passed. Hosted email/push message localization
 remains pending a separately reviewed server plan.
 
-The 4c82e59 checkpoint passed all 525 local automated tests and v74 isolated CI
-46284616600. Its extended browser test found the missed Turkish Badges heading
+The 4c82e59 checkpoint passed all 525 local automated tests and v74 isolated CI 46284616600. Its extended browser test found the missed Turkish Badges heading
 (run 46284616581); the heading is now translated and the current rerun is pending.
 The test was not weakened to accept Turkish in the English view.
 
@@ -252,7 +252,6 @@ Selected primary-source spot-checks cover 3 of the initial sample questions, not
 all 320. See source-spot-checks.json. Agent comparison against the Turkish source
 is distinct from independent religious expert approval.
 
-
 Local full automated run: **518/518 passed**. TypeScript, whole-repository ESLint,
 frozen bank integrity, 80-draft source/option checks and web export passed. The
 release-completeness check correctly fails (80 draft / 0 release-approved / 3,000
@@ -275,9 +274,31 @@ Name12/subtitle20/keywords80 bytes/Play short69/full1014 characters fit the chec
 limits. Exact Apple name availability is unconfirmed; existing public stores have
 similar or identical names. No reservation or live localized metadata write was made.
 Official field references:
+
 - https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/
 - https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information
 - https://support.google.com/googleplay/android-developer/answer/9859152?hl=en
-Existing name examples:
+  Existing name examples:
 - https://apps.apple.com/us/app/islamic-quiz-game/id1414204297
 - https://play.google.com/store/apps/details?id=com.mifthi.islamic.quiz
+
+## Online and result view checkpoint
+
+71 online view keys and 66 result/player-title keys were added (1,035 keys total).
+Online lobby, invitation/status labels, result tiers, summary/actions and score-share
+copy use the shared language. Server states, request IDs and score/XP calculations
+remain canonical. 13 online/result callback ASTs match the preceding checkpoint
+(online-result-boundaries.json). No real signed-in online acceptance is claimed.
+
+Twenty more drafts per category bring the total to 400, 100 per original category.
+Every prompt, four choices and explanation is present, with frozen source and option
+identities. The two language-specific Qur'an vocabulary/rendering questions and the
+named Kur'an Yolu interpretation carry editorial notes. No draft is release-approved.
+Remaining question translations: 2,600. Primary-source spot checks remain the three
+previously documented records; agent comparison with frozen Turkish is not a fresh
+primary-source check or an independent religious review.
+
+Localized result presentation retains exact Turkish tier copy, thresholds, invalid
+count rejection, percentages, colours, confetti and artwork-tier selection. Actual
+English games and question review screens remain pending; an English empty-results
+browser assertion was added and awaits CI. No native acceptance or package was made.

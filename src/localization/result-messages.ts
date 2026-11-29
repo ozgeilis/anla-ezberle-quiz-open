@@ -1,0 +1,166 @@
+/** Result copy only. Tier thresholds, counts, XP, artwork and ad events are canonical. */
+export const resultMessages = {
+  tr: {
+    "result.perfect.title": "Mükemmel!",
+    "result.perfect.message":
+      "Tüm soruları doğru cevapladın. Muhteşem bir başarı!",
+    "result.perfect.advice":
+      "Bu güzel sonucu yeni konular keşfederek pekiştir.",
+    "result.perfect.label": "Altın şampiyonluk kupası",
+    "result.excellent.title": "Harika!",
+    "result.excellent.message":
+      "Soruları başarıyla tamamladın. Bilgilerini güçlendirmeye devam et!",
+    "result.excellent.advice":
+      "Düzenli pratik bilgilerini daha da kalıcı kılar.",
+    "result.excellent.label": "Altın yıldızlı başarı madalyası",
+    "result.steady.title": "Gayet iyi!",
+    "result.steady.message":
+      "Biraz daha pratikle çok daha iyi sonuçlar elde edebilirsin.",
+    "result.steady.advice":
+      "Yanlışlarını incele, bir sonraki turda hedefe biraz daha yaklaş.",
+    "result.steady.label": "Hedef tahtası ve isabet eden altın ok",
+    "result.beginning.title": "İyi bir başlangıç!",
+    "result.beginning.message":
+      "Her yeni soru öğrenmek için bir fırsat. Güzel ilerliyorsun!",
+    "result.beginning.advice":
+      "Küçük adımlar büyük bir öğrenme yolculuğuna dönüşür.",
+    "result.beginning.label": "Bronz madalya ve yükselen yıldız",
+    "result.learning.title": "Pes etme!",
+    "result.learning.message":
+      "Hatalar öğrenmenin bir parçası. Tekrar denediğinde daha iyi yapabilirsin!",
+    "result.learning.advice":
+      "Açıklamalara göz at; öğrendiğin her bilgi seninle kalır.",
+    "result.learning.label": "Öğrenme kitabı ve gelişim filizi",
+    "result.unverified": "Sonuç bilgisi henüz doğrulanamadı.",
+    "result.close": "Sonucu kapat ve ana sayfaya dön",
+    "result.score": "Skorun",
+    "result.record": "Yeni kişisel rekor!",
+    "result.correct": "Doğru",
+    "result.wrong": "Yanlış",
+    "result.unanswered": "Cevapsız",
+    "result.time": "Süre",
+    "result.accuracy": "Başarı Oranı",
+    "result.accuracy.label": "Başarı oranı",
+    "result.empty.title": "Yeni bir sonuç için yeni bir tur!",
+    "result.empty.detail": "Önceki skorlarını kişisel geçmişinde görebilirsin.",
+    "result.history": "Kişisel geçmişim",
+    "result.home.empty": "Ana sayfaya dön",
+    "result.home": "Ana Sayfaya Dön",
+    "result.replay": "Tekrar Oyna",
+    "result.retrySave": "Sonucu yeniden kaydet",
+    "result.repeat":
+      "Bu soru seti daha önce tamamlandı. Skorun saklanır; tekrar XP veya yeni başarı ilerlemesi vermez.",
+    "result.saving": "Sonucun kaydediliyor…",
+    "result.saved": "Sonucun bu cihazda kaydedildi. ✓",
+    "result.notSaved": "Sonucun henüz kaydedilmedi.",
+    "result.review": "Yanlış cevapları incele",
+    "result.more": "Diğer işlemler",
+    "result.actions": "Sonuç İşlemleri",
+    "result.share": "Paylaş",
+    "result.ranking": "Sıralamaya Bak",
+    "result.challenge": "Arkadaşına Meydan Oku",
+    "result.share.title": "Skorunu paylaş",
+    "result.share.detail":
+      "Yalnızca bu skor, doğru sayısı ve süre paylaşılır. Profil adı ve diğer oyunların eklenmez.",
+    "result.share.copy": "Skoru kopyala",
+    "result.share.open": "Paylaşımı aç",
+    "result.share.copied": "Skor bilgisi panoya kopyalandı.",
+    "result.share.opened": "Paylaşım penceresi açıldı.",
+    "result.share.failed":
+      "Paylaşım tamamlanamadı. Aşağıdaki metni seçip kopyalayabilirsin.",
+    "result.share.message":
+      "{app}’de {score} puan kazandım! {correct}/{total} doğru · {time}. Bilgini sına, öğren, ilerle!",
+    "result.levelUp": "Seviye atladın! Seviye {level} · {title}",
+    "result.stage": "{title} aşaması",
+    "result.playerTitle.1": "Yeni yolcu",
+    "result.playerTitle.3": "Meraklı kâşif",
+    "result.playerTitle.5": "Bilgili kâşif",
+    "result.playerTitle.10": "Bilge yolcu",
+    "result.playerTitle.20": "Bilgi ustası",
+    "result.playerTitle.35": "Bilgi araştırmacısı",
+    "result.playerTitle.50": "Deneyimli araştırmacı",
+    "result.playerTitle.75": "Keşif rehberi",
+    "result.playerTitle.100": "Yüzüncü seviye kâşifi",
+  },
+  en: {
+    "result.perfect.title": "Perfect!",
+    "result.perfect.message":
+      "You answered every question correctly. A wonderful achievement!",
+    "result.perfect.advice": "Build on this result by exploring new topics.",
+    "result.perfect.label": "Golden championship trophy",
+    "result.excellent.title": "Excellent!",
+    "result.excellent.message":
+      "You completed the questions successfully. Keep strengthening your knowledge!",
+    "result.excellent.advice": "Regular practice helps your knowledge last.",
+    "result.excellent.label": "Achievement medal with a gold star",
+    "result.steady.title": "Well done!",
+    "result.steady.message":
+      "With a little more practice, you can achieve even better results.",
+    "result.steady.advice":
+      "Review your mistakes and get closer to your goal next round.",
+    "result.steady.label": "Target with a golden arrow hitting the mark",
+    "result.beginning.title": "A good start!",
+    "result.beginning.message":
+      "Every new question is a chance to learn. You are making progress!",
+    "result.beginning.advice":
+      "Small steps grow into a great learning journey.",
+    "result.beginning.label": "Bronze medal and rising star",
+    "result.learning.title": "Keep going!",
+    "result.learning.message":
+      "Mistakes are part of learning. You can do better when you try again!",
+    "result.learning.advice":
+      "Read the explanations; everything you learn stays with you.",
+    "result.learning.label": "Learning book and growing sprout",
+    "result.unverified": "The result has not yet been verified.",
+    "result.close": "Close results and return home",
+    "result.score": "Your score",
+    "result.record": "A new personal best!",
+    "result.correct": "Correct",
+    "result.wrong": "Incorrect",
+    "result.unanswered": "Unanswered",
+    "result.time": "Time",
+    "result.accuracy": "Success Rate",
+    "result.accuracy.label": "Success rate",
+    "result.empty.title": "Play another round for a new result!",
+    "result.empty.detail":
+      "You can find your previous scores in your personal history.",
+    "result.history": "My history",
+    "result.home.empty": "Return home",
+    "result.home": "Return Home",
+    "result.replay": "Play Again",
+    "result.retrySave": "Save result again",
+    "result.repeat":
+      "You have completed this question set before. Your score is saved; it does not award XP again or new achievement progress.",
+    "result.saving": "Saving your result…",
+    "result.saved": "Your result is saved on this device. ✓",
+    "result.notSaved": "Your result has not yet been saved.",
+    "result.review": "Review incorrect answers",
+    "result.more": "More actions",
+    "result.actions": "Result Actions",
+    "result.share": "Share",
+    "result.ranking": "View Rankings",
+    "result.challenge": "Challenge a Friend",
+    "result.share.title": "Share your score",
+    "result.share.detail":
+      "Only this score, correct-answer count and time are shared. Your profile name and other games are not included.",
+    "result.share.copy": "Copy score",
+    "result.share.open": "Open sharing",
+    "result.share.copied": "Score copied to the clipboard.",
+    "result.share.opened": "The sharing window opened.",
+    "result.share.failed":
+      "Sharing could not be completed. You can select and copy the text below.",
+    "result.share.message":
+      "I scored {score} points in {app}! {correct}/{total} correct · {time}. Test your knowledge, learn and progress!",
+    "result.levelUp": "Level up! Level {level} · {title}",
+    "result.stage": "{title} stage",
+    "result.playerTitle.1": "New Traveller",
+    "result.playerTitle.3": "Curious Explorer",
+    "result.playerTitle.5": "Knowledgeable Explorer",
+    "result.playerTitle.10": "Wise Traveller",
+    "result.playerTitle.20": "Knowledge Master",
+    "result.playerTitle.35": "Knowledge Researcher",
+    "result.playerTitle.50": "Experienced Researcher",
+    "result.playerTitle.75": "Exploration Guide",
+    "result.playerTitle.100": "Level 100 Explorer",
+  },
+} as const;

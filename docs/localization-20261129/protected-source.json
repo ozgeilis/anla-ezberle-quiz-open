@@ -64,7 +64,9 @@
     "src/features/notifications/PushProvider.tsx",
     "src/features/notifications/usePendingPush.ts",
     "src/features/notifications/device.ts",
-    "src/features/notifications/api.ts"
+    "src/features/notifications/api.ts",
+    "src/features/results/presentation.ts",
+    "src/features/results/artwork.ts"
   ],
   "v74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
   "liveBackendChanged": false,

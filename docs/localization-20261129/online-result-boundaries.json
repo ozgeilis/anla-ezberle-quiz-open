@@ -1,0 +1,72 @@
+{
+  "baseCommit": "b8f91a512c0c5b817b9964d8f894d6dec446dbd9",
+  "protectedSourceUnchanged": true,
+  "callbacks": [
+    {
+      "file": "src/features/online/OnlineScreen.tsx",
+      "name": "parseInvite",
+      "astSha256": "9260c653106611339eadd15917076583f5fcd79663fe812370de7aa931ae85aa"
+    },
+    {
+      "file": "src/features/online/OnlineScreen.tsx",
+      "name": "pendingKey",
+      "astSha256": "25151126056b54043905411c421715a853c234b9ac6efa31d0e4410873cabe02"
+    },
+    {
+      "file": "src/features/online/OnlineScreen.tsx",
+      "name": "run",
+      "astSha256": "182ed885dffbc5d911d03aa9cd0439b34a6c499f975190d0b932069b9dfac99e"
+    },
+    {
+      "file": "src/features/online/OnlineScreen.tsx",
+      "name": "accept",
+      "astSha256": "b1c40b5bec6cd540d73aa2f7855f86a0d05caad99c6f4ca9c4456b36dbce7896"
+    },
+    {
+      "file": "src/features/online/OnlineScreen.tsx",
+      "name": "refresh",
+      "astSha256": "93681cd5b9ded8136954cde17a2e3fee8b471b220b14de9f0d2ed38ddb1add27"
+    },
+    {
+      "file": "src/features/online/OnlineScreen.tsx",
+      "name": "expireQuestion",
+      "astSha256": "ee84c22c09879d4e84fbc0b8b5569392d292ec1f092780b1195267e10670f254"
+    },
+    {
+      "file": "src/features/online/OnlineScreen.tsx",
+      "name": "act",
+      "astSha256": "c1362007255b4e97673c9fed4a4538191f2226616f5936c824a2c0e036fdd419"
+    },
+    {
+      "file": "src/features/online/OnlineScreen.tsx",
+      "name": "createMatch",
+      "astSha256": "39e5dfa532deb362061ddedef0306501b56d4665d89fb35a5f6c17f59fa2ab1f"
+    },
+    {
+      "file": "src/features/online/OnlineScreen.tsx",
+      "name": "send",
+      "astSha256": "d11c69a4f08740aaeca31aa178a37937994b8449c9cadeb427f14cd549165f6d"
+    },
+    {
+      "file": "src/features/quiz/ResultsScreen.tsx",
+      "name": "home",
+      "astSha256": "11dc3b2ad2f1e3bba8179568a99ab114d0a121e5fb2542ae903f8bcd355889e7"
+    },
+    {
+      "file": "src/features/quiz/ResultsScreen.tsx",
+      "name": "replay",
+      "astSha256": "dedba2f18c7a702581c9fc8c6ac54d7b24b4d9928cf5bfc2db07694182f4884d"
+    },
+    {
+      "file": "src/features/quiz/ResultsScreen.tsx",
+      "name": "exit",
+      "astSha256": "6427190284a553292a8b5870f75f7c5ce213bbb9033b8a9ad4a0bc99ce125355"
+    },
+    {
+      "file": "src/features/quiz/ResultsScreen.tsx",
+      "name": "doShare",
+      "astSha256": "6e8f716dae015a397270144a672cb09bd6e36a4711c55334b6c2433329d6b79b"
+    }
+  ],
+  "note": "Source AST equivalence, not physical or authenticated acceptance."
+}

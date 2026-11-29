@@ -1,3 +1,4 @@
+import { onlineViewMessages } from "./online-view-messages";
 import type {
   DirectChallenge,
   PlayerNotification,
@@ -13,7 +14,7 @@ import type { Language } from "./language";
 import { formatLocale } from "./language";
 import { translate, type MessageKey } from "./messages";
 const known = new Map<string, MessageKey>();
-for (const table of [socialMessages, onlineErrorMessages])
+for (const table of [socialMessages, onlineErrorMessages, onlineViewMessages])
   for (const key of Object.keys(table.tr)) {
     const k = key as keyof typeof table.tr;
     known.set(table.tr[k], key as MessageKey);

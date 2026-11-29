@@ -1,13 +1,13 @@
 {
   "turkishQuestions": 3000,
-  "englishDrafts": 320,
+  "englishDrafts": 400,
   "initialSampleDrafts": 80,
-  "sourceFingerprintAndOptionIdentityValidated": 320,
-  "sourceComparedByAgent": 320,
+  "sourceFingerprintAndOptionIdentityValidated": 400,
+  "sourceComparedByAgent": 400,
   "independentlyExpertApproved": 0,
   "releaseApprovedEnglishQuestions": 0,
-  "remainingToTranslate": 2680,
-  "translatedUiKeys": 898,
+  "remainingToTranslate": 2600,
+  "translatedUiKeys": 1035,
   "batches": {
     "initial-sample-quran": {
       "questionIds": [
@@ -106,6 +106,106 @@
         "q49-biruni-001",
         "q59-katib-kesf",
         "q68-buhari-vefat"
+      ],
+      "releaseApproved": 0
+    },
+    "history-004-20261129": {
+      "questionIds": [
+        "v9-history-006",
+        "v9-history-007",
+        "v9-history-008",
+        "v9-history-009",
+        "v9-history-010",
+        "v10-history-001",
+        "v10-history-002",
+        "v10-history-003",
+        "v10-history-004",
+        "v10-history-005",
+        "v10-history-006",
+        "v10-history-007",
+        "v10-history-008",
+        "v10-history-009",
+        "v10-history-010",
+        "v10-history-011",
+        "v10-history-012",
+        "v10-history-013",
+        "v10-history-014",
+        "v11-history-001"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-004-20261129": {
+      "questionIds": [
+        "v9-prophets-006",
+        "v9-prophets-007",
+        "v9-prophets-008",
+        "v9-prophets-009",
+        "v9-prophets-010",
+        "v10-prophets-001",
+        "v10-prophets-002",
+        "v10-prophets-003",
+        "v10-prophets-004",
+        "v10-prophets-005",
+        "v10-prophets-006",
+        "v10-prophets-007",
+        "v10-prophets-008",
+        "v10-prophets-009",
+        "v10-prophets-010",
+        "v10-prophets-011",
+        "v10-prophets-012",
+        "v10-prophets-013",
+        "v10-prophets-014",
+        "v11-prophets-001"
+      ],
+      "releaseApproved": 0
+    },
+    "general-004-20261129": {
+      "questionIds": [
+        "v9-general-008",
+        "v9-general-009",
+        "v9-general-010",
+        "v10-general-001",
+        "v10-general-002",
+        "v10-general-003",
+        "v10-general-004",
+        "v10-general-005",
+        "v10-general-006",
+        "v10-general-007",
+        "v10-general-008",
+        "v10-general-009",
+        "v10-general-010",
+        "v10-general-011",
+        "v10-general-012",
+        "v10-general-013",
+        "v10-general-014",
+        "v11-general-001",
+        "v11-general-002",
+        "v11-general-003"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-004-20261129": {
+      "questionIds": [
+        "v9-quran-002",
+        "v9-quran-003",
+        "v9-quran-004",
+        "v9-quran-005",
+        "v9-quran-006",
+        "v9-quran-007",
+        "v9-quran-008",
+        "v9-quran-009",
+        "v9-quran-010",
+        "v10-quran-001",
+        "v10-quran-002",
+        "v10-quran-003",
+        "v10-quran-004",
+        "v10-quran-005",
+        "v10-quran-006",
+        "v10-quran-007",
+        "v10-quran-008",
+        "v10-quran-009",
+        "v10-quran-010",
+        "v10-quran-011"
       ],
       "releaseApproved": 0
     },
@@ -412,6 +512,18 @@
   },
   "editorialFlags": [
     {
+      "id": "v10-prophets-011",
+      "note": "Keeps the specific Kur'an Yolu interpretation of right side of the valley. English is a paraphrase of the named Turkish rendering, not a quote from an English Qur'an edition; focused editorial review required."
+    },
+    {
+      "id": "v10-quran-002",
+      "note": "Turkish prompt explicitly asks for the Turkish meaning of qasas. English asks for its meaning; concept/key retained, cross-language difficulty needs editorial review."
+    },
+    {
+      "id": "v10-quran-011",
+      "note": "Turkish prompt refers to common Turkish renderings of ahsan al-qasas. English paraphrases the same interpretation and preserves alternatives; interpretation and difficulty need editorial review."
+    },
+    {
       "id": "e150-prophets-035",
       "note": "Retain dependence on the named Diyanet rendering for Maryam 19:7; do not turn one interpretation into an unqualified universal statement."
     },
@@ -460,24 +572,24 @@
   },
   "categoryAndDifficultyAllDrafts": {
     "quran": {
-      "easy": 37,
-      "medium": 30,
-      "hard": 13
+      "easy": 50,
+      "medium": 36,
+      "hard": 14
     },
     "prophets": {
-      "easy": 33,
-      "medium": 31,
-      "hard": 16
+      "easy": 37,
+      "medium": 43,
+      "hard": 20
     },
     "history": {
       "easy": 31,
-      "medium": 36,
-      "hard": 13
+      "medium": 48,
+      "hard": 21
     },
     "general": {
-      "easy": 55,
-      "medium": 17,
-      "hard": 8
+      "easy": 62,
+      "medium": 27,
+      "hard": 11
     }
   },
   "fullEnglishReady": false,

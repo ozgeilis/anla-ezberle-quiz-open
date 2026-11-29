@@ -665,3 +665,115 @@ test("all existing server error codes have unchanged Turkish and safe English pr
   visit(source);
   assert.equal(codes.length, Object.keys(onlineErrorMessages.en).length);
 });
+
+test("online lobby presentation covers every stored match state and scope", async () => {
+  const ts = (await import("typescript")).default;
+  const { presentSocialText } =
+    await import("../src/localization/social-presentation");
+  const source = ts.createSourceFile(
+    "OnlineScreen.tsx",
+    readFileSync("src/features/online/OnlineScreen.tsx", "utf8"),
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX,
+  );
+  const names = new Set(["stateLabel", "contentScopeLabel"]);
+  const checked = new Set<string>();
+  function visit(node: import("typescript").Node) {
+    if (
+      ts.isVariableDeclaration(node) &&
+      names.has(node.name.getText(source)) &&
+      node.initializer &&
+      ts.isObjectLiteralExpression(node.initializer)
+    ) {
+      checked.add(node.name.getText(source));
+      for (const property of node.initializer.properties) {
+        assert(
+          ts.isPropertyAssignment(property) &&
+            ts.isStringLiteral(property.initializer),
+        );
+        const copy = property.initializer.text;
+        assert.equal(presentSocialText("tr", copy), copy);
+        assert.notEqual(
+          presentSocialText("en", copy),
+          translate("en", "online.error.generic"),
+        );
+        assert.notEqual(presentSocialText("en", copy), copy);
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(source);
+  assert.deepEqual([...checked].sort(), [...names].sort());
+  assert.equal(
+    translate("en", "online.view.start", { slot: "B" }),
+    "Start Player B's round",
+  );
+  assert.equal(
+    translate("tr", "online.view.accuracy", { correct: 7, wrong: 3 }),
+    "7 doğru · 3 yanlış",
+  );
+  assert.equal(
+    presentSocialText("en", "Yanıt sunucuya kaydedildi ve kilitlendi."),
+    "Your answer has been saved and locked on the server.",
+  );
+});
+
+test("localized result tiers retain canonical percentages, artwork tiers and visual parameters across all scores", async () => {
+  const { localizedResultPresentation, localizedPlayerTitle } =
+    await import("../src/localization/result-presentation");
+  const { resultPresentation } =
+    await import("../src/features/results/presentation");
+  const { playerTitle } = await import("../src/domain/scoring/progress");
+  const numerical = (
+    p: Pick<
+      ReturnType<typeof resultPresentation>,
+      | "tier"
+      | "percent"
+      | "fraction"
+      | "confetti"
+      | "accent"
+      | "fill"
+      | "background"
+    >,
+  ) => ({
+    tier: p.tier,
+    percent: p.percent,
+    fraction: p.fraction,
+    confetti: p.confetti,
+    accent: p.accent,
+    fill: p.fill,
+    background: p.background,
+  });
+  for (const total of [1, 5, 10, 20, 100]) {
+    for (let correct = 0; correct <= total; correct++) {
+      const original = resultPresentation(correct, total);
+      assert.deepEqual(
+        localizedResultPresentation(correct, total, "tr"),
+        original,
+      );
+      const english = localizedResultPresentation(correct, total, "en");
+      assert.deepEqual(numerical(english), numerical(original));
+      for (const field of ["title", "message", "advice", "label"] as const)
+        assert.notEqual(english[field], original[field]);
+    }
+  }
+  for (let level = 1; level <= 100; level++) {
+    assert.equal(localizedPlayerTitle(level, "tr"), playerTitle(level));
+    assert.notEqual(
+      localizedPlayerTitle(level, "en"),
+      translate("en", "language.unavailable"),
+    );
+  }
+  assert.throws(() => localizedResultPresentation(11, 10, "en"), RangeError);
+  assert.equal(
+    translate("en", "result.share.message", {
+      app: "Islamic Quiz",
+      score: 800,
+      correct: 8,
+      total: 10,
+      time: "1:20",
+    }),
+    "I scored 800 points in Islamic Quiz! 8/10 correct · 1:20. Test your knowledge, learn and progress!",
+  );
+});

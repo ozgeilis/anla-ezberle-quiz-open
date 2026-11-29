@@ -1,3 +1,4 @@
+import { presentSocialText } from "../../localization/social-presentation";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { presentAuthText } from "../../localization/auth-presentation";
 import { OnlineQuestionTimer } from "./OnlineQuestionTimer";
@@ -94,7 +95,7 @@ export function OnlineScreen() {
   return <OnlineAccountScreen key={session?.user.id ?? "guest"} />;
 }
 function OnlineAccountScreen() {
-  const { language, t } = useLanguage();
+  const { language, locale, t } = useLanguage();
   const router = useRouter();
   const theme = useTheme();
   const auth = useOnlineAuth();
@@ -413,7 +414,9 @@ function OnlineAccountScreen() {
     >
       <View style={{ gap: 18 }}>
         <Chip icon="shield">
-          {match ? contentScopeLabel[match.scope] : t("auth.online.verified")}
+          {match
+            ? presentSocialText(language, contentScopeLabel[match.scope])
+            : t("auth.online.verified")}
         </Chip>
         {!match && auth.session && (
           <LinearGradient
@@ -444,24 +447,23 @@ function OnlineAccountScreen() {
               color={c.white}
               style={{ textAlign: "center" }}
             >
-              İki hesap. Ortak bir meydan okuma.
+              {t("online.view.hero.title")}
             </Txt>
             <Txt color={c.tealLight} style={{ textAlign: "center" }}>
-              10 soru · Doğru yanıt 100 puan · En fazla 1.000 puan. Eşit skor
-              beraberliktir. Oyuncu adıyla arayıp meydan okuyabilirsin.
+              {t("online.view.hero.detail")}
             </Txt>
           </LinearGradient>
         )}
         {!match && auth.session && (
           <Card>
-            <Txt>
-              Soru havuzunu sunucu belirler; maçta kullanılan kapsam maç
-              ekranında gösterilir. Çevrimiçi skorlar yerel XP, rozet veya
-              antrenman geçmişine eklenmez.
-            </Txt>
+            <Txt>{t("online.view.scope.detail")}</Txt>
           </Card>
         )}
-        {!!inbox.error && <Txt accessibilityRole="alert">{inbox.error}</Txt>}
+        {!!inbox.error && (
+          <Txt accessibilityRole="alert">
+            {presentSocialText(language, inbox.error)}
+          </Txt>
+        )}
         {!!auth.notice && (
           <Txt accessibilityRole="alert">
             {presentAuthText(language, auth.notice)}
@@ -470,7 +472,9 @@ function OnlineAccountScreen() {
         {!!error && !feedback && (
           <Card>
             <Txt color={c.danger} accessibilityRole="alert">
-              {auth.session ? error : presentAuthText(language, error)}
+              {auth.session
+                ? presentSocialText(language, error)
+                : presentAuthText(language, error)}
             </Txt>
           </Card>
         )}
@@ -479,7 +483,7 @@ function OnlineAccountScreen() {
             color={theme.dark ? c.tealLight : c.successInk}
             accessibilityLiveRegion="polite"
           >
-            {info}
+            {presentSocialText(language, info)}
           </Txt>
         )}
         {!onlineConfigured ? (
@@ -634,34 +638,34 @@ function OnlineAccountScreen() {
             {!match && (
               <Card style={{ gap: 12 }}>
                 <Button
-                  title="Davetler ve Bildirimler"
+                  title={t("nav.inbox")}
                   icon="bell"
                   variant="orange"
                   onPress={() => router.push("/online/inbox")}
                 />
                 <Txt weight="heavy" size={18}>
-                  Çevrimiçi profil
+                  {t("online.view.profile")}
                 </Txt>
                 <Txt size={12}>
-                  E-posta:{" "}
+                  {t("online.view.email")}{" "}
                   {auth.session.user.email_confirmed_at
-                    ? "doğrulandı"
-                    : "doğrulama bekliyor"}{" "}
-                  · Çevrimiçi hesap
+                    ? t("online.view.email.confirmed")
+                    : t("online.view.email.pending")}{" "}
+                  {t("online.view.account")}
                 </Txt>
                 <Button
-                  title="Kullanıcı adım ve gizlilik"
+                  title={t("online.view.privacy")}
                   icon="user"
                   onPress={() => router.push("/settings")}
                 />
                 <Button
-                  title="Oyuncu Ara ve Arkadaşlarım"
+                  title={t("online.view.players")}
                   icon="users"
                   variant="orange"
                   onPress={() => router.push("/online/players")}
                 />
                 <Button
-                  title="Çıkış yap"
+                  title={t("online.view.signOut")}
                   variant="outline"
                   disabled={busy}
                   onPress={() => void run(auth.signOut)}
@@ -670,7 +674,7 @@ function OnlineAccountScreen() {
             )}
             {!self && (
               <Button
-                title="Hesap erişimini yeniden kontrol et"
+                title={t("online.view.checkAccount")}
                 variant="outline"
                 disabled={busy}
                 onPress={() =>
@@ -690,7 +694,7 @@ function OnlineAccountScreen() {
                 {!match && (
                   <>
                     <Button
-                      title="Yeni çevrimiçi maç oluştur"
+                      title={t("online.view.create")}
                       icon="zap"
                       variant="orange"
                       disabled={busy}
@@ -698,15 +702,15 @@ function OnlineAccountScreen() {
                     />
                     <Card style={{ gap: 12 }}>
                       <Txt size={18} weight="heavy">
-                        Arkadaşının davetine katıl
+                        {t("online.view.join.title")}
                       </Txt>
                       {field(
-                        "Davet bağlantısı veya kodu",
+                        t("online.view.join.field"),
                         invitation,
                         setInvitation,
                       )}
                       <Button
-                        title="Daveti doğrula ve katıl"
+                        title={t("online.view.join.button")}
                         variant="blue"
                         disabled={busy || !parseInvite(invitation)}
                         onPress={() =>
@@ -729,12 +733,12 @@ function OnlineAccountScreen() {
                     {self.matches.length > 0 && (
                       <Card style={{ gap: 12 }}>
                         <Txt size={18} weight="heavy">
-                          Çevrimiçi maçların
+                          {t("online.view.matches")}
                         </Txt>
                         {self.matches.map((item, index) => (
                           <Button
                             key={item.id}
-                            title={`${index === 0 ? "Son maç" : `${index + 1}. maç`} · ${stateLabel[item.state]} · ${new Date(item.createdAt).toLocaleDateString("tr-TR")}`}
+                            title={`${index === 0 ? t("online.view.latest") : t("online.view.matchNumber", { number: index + 1 })} · ${presentSocialText(language, stateLabel[item.state])} · ${new Date(item.createdAt).toLocaleDateString(locale)}`}
                             variant="outline"
                             disabled={busy}
                             onPress={() => void run(() => act("get", item.id))}
@@ -751,33 +755,37 @@ function OnlineAccountScreen() {
                         style={[s.row, { justifyContent: "space-between" }]}
                       >
                         <Txt weight="bold">
-                          Oyuncu {match.slot.toUpperCase()} ·{" "}
+                          {t("online.view.player", {
+                            slot: match.slot.toUpperCase(),
+                          })}{" "}
+                          ·{" "}
                           {match.state === "completed"
-                            ? "Doğrulanmış sonuç"
-                            : "Sunucu turu"}
+                            ? t("online.view.result.verified")
+                            : t("online.view.round.server")}
                         </Txt>
                         <IconButton
                           name="refresh-cw"
-                          label="Sunucudan yenile"
+                          label={t("online.view.refresh")}
                           onPress={() => void run(refresh)}
                         />
                       </View>
                     ) : (
                       <Card style={{ gap: 10 }}>
                         <Txt size={18} weight="heavy">
-                          {stateLabel[match.state]}
+                          {presentSocialText(language, stateLabel[match.state])}
                         </Txt>
                         <Txt>
-                          Sen Oyuncu {match.slot.toUpperCase()} olarak
-                          oynuyorsun.
+                          {t("online.view.playingAs", {
+                            slot: match.slot.toUpperCase(),
+                          })}
                         </Txt>
                         <Txt size={12}>
-                          Son tarih:{" "}
-                          {new Date(match.expiresAt).toLocaleString("tr-TR")} ·
-                          Sunucu saati geçerlidir.
+                          {t("online.view.deadline")}{" "}
+                          {new Date(match.expiresAt).toLocaleString(locale)} ·
+                          {t("online.view.serverTime")}
                         </Txt>
                         <Button
-                          title="Sunucudan yenile"
+                          title={t("online.view.refresh")}
                           variant="outline"
                           disabled={busy}
                           onPress={() => void run(refresh)}
@@ -790,12 +798,9 @@ function OnlineAccountScreen() {
                       !terminal && (
                         <Card style={{ gap: 12 }}>
                           <Txt weight="heavy" size={18}>
-                            Güvenli arkadaş daveti
+                            {t("online.view.invite.title")}
                           </Txt>
-                          <Txt>
-                            Davet 24 saat geçerli. Yalnızca bir farklı hesap
-                            katılabilir.
-                          </Txt>
+                          <Txt>{t("online.view.invite.detail")}</Txt>
                           {!!shareLink && (
                             <>
                               {showInvite && (
@@ -806,14 +811,14 @@ function OnlineAccountScreen() {
                               <Button
                                 title={
                                   showInvite
-                                    ? "Bağlantıyı gizle"
-                                    : "Davet bağlantısını göster"
+                                    ? t("online.view.invite.hide")
+                                    : t("online.view.invite.show")
                                 }
                                 variant="outline"
                                 onPress={() => setShowInvite(!showInvite)}
                               />
                               <Button
-                                title="Davet bağlantısını paylaş"
+                                title={t("online.view.invite.share")}
                                 variant="blue"
                                 disabled={busy}
                                 onPress={() =>
@@ -827,8 +832,8 @@ function OnlineAccountScreen() {
                           <Button
                             title={
                               shareLink
-                                ? "Eski daveti kapat, yeni bağlantı oluştur"
-                                : "Yeni davet bağlantısı oluştur"
+                                ? t("online.view.invite.replace")
+                                : t("online.view.invite.new")
                             }
                             variant="outline"
                             disabled={busy}
@@ -838,7 +843,9 @@ function OnlineAccountScreen() {
                       )}
                     {!terminal && !match.started && (
                       <Button
-                        title={`Oyuncu ${match.slot.toUpperCase()} turunu başlat`}
+                        title={t("online.view.start", {
+                          slot: match.slot.toUpperCase(),
+                        })}
                         variant="orange"
                         disabled={
                           busy ||
@@ -857,7 +864,9 @@ function OnlineAccountScreen() {
                         <>
                           <View style={s.row}>
                             <Txt weight="heavy">
-                              Soru {match.answers.length + 1} / 10
+                              {t("online.view.question", {
+                                number: match.answers.length + 1,
+                              })}
                             </Txt>
                             {!!match.answerSeconds &&
                               !!match.questionOpenedAt &&
@@ -947,12 +956,9 @@ function OnlineAccountScreen() {
                       )}
                     {!!pending && !terminal && (
                       <Card style={{ gap: 12 }}>
-                        <Txt>
-                          Gönderimi kesinleşmemiş yanıt var. Seçim kilitli; aynı
-                          istek kimliğiyle güvenle tekrar gönderilebilir.
-                        </Txt>
+                        <Txt>{t("online.view.pending")}</Txt>
                         <Button
-                          title="Aynı yanıtı tekrar gönder"
+                          title={t("online.view.retryAnswer")}
                           disabled={busy}
                           onPress={() => void run(() => send(pending))}
                         />
@@ -961,12 +967,9 @@ function OnlineAccountScreen() {
                     {!terminal && match.finished && (
                       <Card>
                         <Txt size={18} weight="heavy">
-                          Turun tamamlandı!
+                          {t("online.view.finished")}
                         </Txt>
-                        <Txt>
-                          Rakibin turu bekleniyor. Skor, doğruluk ve açıklamalar
-                          iki oyuncu da tamamlayınca sunucudan açılacak.
-                        </Txt>
+                        <Txt>{t("online.view.waiting")}</Txt>
                       </Card>
                     )}
                     {match.state === "completed" && (
@@ -995,34 +998,41 @@ function OnlineAccountScreen() {
                             ))}
                           <Txt weight="heavy" size={22} color={c.gold}>
                             {match.result?.winner === "tie"
-                              ? "Berabere!"
-                              : `Oyuncu ${match.result?.winner.toUpperCase()} kazandı!`}
+                              ? t("online.view.tie")
+                              : t("online.view.winner", {
+                                  slot:
+                                    match.result?.winner.toUpperCase() ?? "",
+                                })}
                           </Txt>
-                          <Txt color={c.white}>
-                            Sonuç sunucuda kesinleştirildi.
-                          </Txt>
+                          <Txt color={c.white}>{t("online.view.final")}</Txt>
                         </LinearGradient>
                         {match.players.map((p) => (
                           <Card key={p.slot} style={{ gap: 6 }}>
                             <Txt weight="heavy" size={19}>
-                              {p.name} · Oyuncu {p.slot.toUpperCase()}
+                              {p.name} ·{" "}
+                              {t("online.view.player", {
+                                slot: p.slot.toUpperCase(),
+                              })}
                             </Txt>
                             <Txt size={24} weight="heavy">
-                              {p.score} puan
+                              {t("online.view.score", { score: p.score ?? "" })}
                             </Txt>
                             <Txt>
-                              {p.correct} doğru · {p.wrong} yanlış
+                              {t("online.view.accuracy", {
+                                correct: p.correct ?? "",
+                                wrong: p.wrong ?? "",
+                              })}
                             </Txt>
                           </Card>
                         ))}
                         <Button
-                          title="Tekrar maç yap"
+                          title={t("online.view.rematch")}
                           variant="orange"
                           disabled={busy}
                           onPress={() => void run(createMatch)}
                         />
                         <Button
-                          title="Yanıtlarını ve açıklamaları incele"
+                          title={t("online.view.review")}
                           variant="outline"
                           onPress={() => setReview(!review)}
                         />
@@ -1033,7 +1043,7 @@ function OnlineAccountScreen() {
                                 {index + 1}. {q.prompt}
                               </Txt>
                               <Txt>
-                                Yanıtın:{" "}
+                                {t("online.view.yourAnswer")}{" "}
                                 {
                                   q.options.find(
                                     (o) =>
@@ -1042,7 +1052,7 @@ function OnlineAccountScreen() {
                                 }
                               </Txt>
                               <Txt>
-                                Doğru yanıt:{" "}
+                                {t("online.view.correctAnswer")}{" "}
                                 {
                                   q.options.find(
                                     (o) =>
@@ -1058,7 +1068,7 @@ function OnlineAccountScreen() {
                     )}
                     {(terminal || match.finished) && (
                       <Button
-                        title="Maç listesine dön"
+                        title={t("online.view.back")}
                         variant="outline"
                         disabled={busy}
                         onPress={() =>
@@ -1078,17 +1088,14 @@ function OnlineAccountScreen() {
                     )}
                     {match.slot === "a" && !terminal && (
                       <Button
-                        title="Maçı iptal et"
+                        title={t("online.view.cancel")}
                         variant="outline"
                         disabled={busy}
                         onPress={() => setCancel(true)}
                       />
                     )}
                     {!terminal && (
-                      <Txt size={12}>
-                        Buradan ayrılıp daha sonra aynı hesapla devam
-                        edebilirsin. Doğru cevaplar tur sırasında açıklanmaz.
-                      </Txt>
+                      <Txt size={12}>{t("online.view.resume")}</Txt>
                     )}
                   </>
                 )}
@@ -1097,13 +1104,13 @@ function OnlineAccountScreen() {
           </>
         )}
         <Button
-          title="Yerel iki oyunculu demo"
+          title={t("online.view.demo")}
           variant="outline"
           disabled={busy}
           onPress={() => router.replace("/duel")}
         />
         <Button
-          title="Hesapsız antrenmana dön"
+          title={t("online.view.practice")}
           variant="outline"
           disabled={busy}
           onPress={() => router.replace("/")}
@@ -1111,22 +1118,20 @@ function OnlineAccountScreen() {
       </View>
       <Dialog
         visible={cancel}
-        title="Maç iptal edilsin mi?"
+        title={t("online.view.cancel.title")}
         onClose={() => setCancel(false)}
       >
         <View style={{ gap: 14 }}>
-          <Txt>
-            Rakip başlamadıysa maç kapanır. Tek oyunculu kayıtların etkilenmez.
-          </Txt>
+          <Txt>{t("online.view.cancel.detail")}</Txt>
           <Button
-            title="Maçı kapat"
+            title={t("online.view.cancel.confirm")}
             onPress={() => {
               setCancel(false);
               void run(() => act("cancel"));
             }}
           />
           <Button
-            title="Vazgeç"
+            title={t("online.view.cancel.back")}
             variant="outline"
             onPress={() => setCancel(false)}
           />
@@ -1141,6 +1146,12 @@ function OnlineAccountScreen() {
                 message: presentAuthText(language, feedback.message),
               }
             : feedback
+              ? {
+                  ...feedback,
+                  title: presentSocialText(language, feedback.title),
+                  message: presentSocialText(language, feedback.message),
+                }
+              : null
         }
         onClose={() => setFeedback(null)}
       />

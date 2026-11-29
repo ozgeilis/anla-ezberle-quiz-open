@@ -1,7 +1,10 @@
+import { useLanguage } from "../../localization/LanguageProvider";
+import {
+  localizedPlayerTitle,
+  presentResultText,
+} from "../../localization/result-presentation";
 import { leaveResults } from "../ads/roundCompletion";
-import { brand } from "../../branding/identity";
 import { useSound } from "../audio/SoundProvider";
-import { stageDefinition } from "../../domain/game/stages";
 import React, { useEffect, useState } from "react";
 import { Platform, Share, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -15,6 +18,7 @@ import { useTheme } from "../../theme/tokens";
 import { useAds } from "../ads/AdProvider";
 
 export function ResultsScreen() {
+  const { language, t } = useLanguage();
   const router = useRouter();
   const { data, result, start, saving, saveResult } = useGame();
   const { play } = useSound();
@@ -40,14 +44,18 @@ export function ResultsScreen() {
     return (
       <View style={{ padding: 24, flex: 1, justifyContent: "center", gap: 20 }}>
         <Txt size={25} weight="heavy">
-          Yeni bir sonuç için yeni bir tur!
+          {t("result.empty.title")}
         </Txt>
-        <Txt>Önceki skorlarını kişisel geçmişinde görebilirsin.</Txt>
+        <Txt>{t("result.empty.detail")}</Txt>
         <Button
-          title="Kişisel geçmişim"
+          title={t("result.history")}
           onPress={() => router.replace("/ranking")}
         />
-        <Button title="Ana sayfaya dön" variant="outline" onPress={home} />
+        <Button
+          title={t("result.home.empty")}
+          variant="outline"
+          onPress={home}
+        />
       </View>
     );
   const appearance = resultPresentation(
@@ -69,7 +77,13 @@ export function ResultsScreen() {
     saved && progress(data.games).level > progress(previous).level;
   const repeatedSet = awardedXp === 0 && summary.correct > 0;
   const isRecord = saved && summary.score > progress(previous).best;
-  const message = `${brand.title}’de ${summary.score} puan kazandım! ${summary.correct}/${total} doğru · ${formatTime(summary.seconds)}. Bilgini sına, öğren, ilerle!`;
+  const message = t("result.share.message", {
+    app: t("app.title"),
+    score: summary.score,
+    correct: summary.correct,
+    total,
+    time: formatTime(summary.seconds),
+  });
   const replay = () => {
     const started = start(
       result.mode === "daily" ? "mixed" : result.mode,
@@ -132,31 +146,32 @@ export function ResultsScreen() {
       >
         {levelUp && (
           <Chip icon="star">
-            Seviye atladın! Seviye {progress(data.games).level} ·{" "}
-            {progress(data.games).title}
+            {t("result.levelUp", {
+              level: progress(data.games).level,
+              title: localizedPlayerTitle(progress(data.games).level, language),
+            })}
           </Chip>
         )}
         {result.stage && (
           <Chip icon="award">
-            {stageDefinition(result.stage).title} aşaması
+            {t("result.stage", { title: t(`stage.${result.stage}`) })}
           </Chip>
         )}
         {repeatedSet && (
           <Txt size={11} color="#D9F3E9">
-            Bu soru seti daha önce tamamlandı. Skorun saklanır; tekrar XP veya
-            yeni başarı ilerlemesi vermez.
+            {t("result.repeat")}
           </Txt>
         )}
         {!saved && !saving && (
           <Button
-            title="Sonucu yeniden kaydet"
+            title={t("result.retrySave")}
             icon="save"
             variant="outline"
             onPress={() => void saveResult()}
           />
         )}
         <Button
-          title="Tekrar Oyna"
+          title={t("result.replay")}
           variant={
             appearance.tier === "steady"
               ? "mustard"
@@ -169,7 +184,7 @@ export function ResultsScreen() {
           onPress={() => exit(replay)}
         />
         <Button
-          title="Ana Sayfaya Dön"
+          title={t("result.home")}
           icon="home"
           variant="outline"
           onPress={() => exit(home)}
@@ -181,29 +196,29 @@ export function ResultsScreen() {
           style={{ textAlign: "center" }}
         >
           {saving
-            ? "Sonucun kaydediliyor…"
+            ? t("result.saving")
             : saved
-              ? "Sonucun bu cihazda kaydedildi. ✓"
-              : "Sonucun henüz kaydedilmedi."}
+              ? t("result.saved")
+              : t("result.notSaved")}
         </Txt>
         <TextAction
           color="#D9F3E9"
-          title="Yanlış cevapları incele"
+          title={t("result.review")}
           onPress={() => router.push("/results/review")}
         />
         <TextAction
           color="#D9F3E9"
-          title="Diğer işlemler"
+          title={t("result.more")}
           onPress={() => setOptionsOpen(true)}
         />
       </ResultExperience>
       <Dialog
         visible={optionsOpen}
-        title="Sonuç İşlemleri"
+        title={t("result.actions")}
         onClose={() => setOptionsOpen(false)}
       >
         <Button
-          title="Paylaş"
+          title={t("result.share")}
           icon="share-2"
           onPress={() => {
             setOptionsOpen(false);
@@ -211,7 +226,7 @@ export function ResultsScreen() {
           }}
         />
         <Button
-          title="Sıralamaya Bak"
+          title={t("result.ranking")}
           variant="outline"
           onPress={() => {
             setOptionsOpen(false);
@@ -219,7 +234,7 @@ export function ResultsScreen() {
           }}
         />
         <Button
-          title="Arkadaşına Meydan Oku"
+          title={t("result.challenge")}
           variant="outline"
           onPress={() => {
             setOptionsOpen(false);
@@ -229,21 +244,26 @@ export function ResultsScreen() {
       </Dialog>
       <Dialog
         visible={shareOpen}
-        title="Skorunu paylaş"
+        title={t("result.share.title")}
         onClose={() => setShareOpen(false)}
       >
         <Txt selectable>{message}</Txt>
         <Txt size={12} color={theme.muted}>
-          Yalnızca bu skor, doğru sayısı ve süre paylaşılır. Profil adı ve diğer
-          oyunların eklenmez.
+          {t("result.share.detail")}
         </Txt>
         <Button
-          title={Platform.OS === "web" ? "Skoru kopyala" : "Paylaşımı aç"}
+          title={
+            Platform.OS === "web"
+              ? t("result.share.copy")
+              : t("result.share.open")
+          }
           icon="share-2"
           onPress={() => void doShare()}
         />
         {!!shareMessage && (
-          <Txt accessibilityLiveRegion="polite">{shareMessage}</Txt>
+          <Txt accessibilityLiveRegion="polite">
+            {presentResultText(language, shareMessage)}
+          </Txt>
         )}
       </Dialog>
     </>

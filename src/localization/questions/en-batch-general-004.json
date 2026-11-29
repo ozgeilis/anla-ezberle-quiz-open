@@ -1,0 +1,702 @@
+[
+  {
+    "id": "v9-general-008",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "eb58827f4c8d49e3ff1e01d0e0f27f9f2c62630d5fc61390e26532784f54e902",
+    "question": "Which type of knowledge is based on transmitting sayings and reports attributed to Prophet Muhammad?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Fatwa"
+      },
+      {
+        "id": "o4",
+        "text": "Translation of the Qur'an's meanings"
+      },
+      {
+        "id": "o2",
+        "text": "Hadith"
+      },
+      {
+        "id": "o1",
+        "text": "Tafsir"
+      }
+    ],
+    "explanation": "Hadith refers to reports about sayings, actions and approvals attributed to Prophet Muhammad.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v9-general-009",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "10af0212fec4cdc0d6ca34036ce05afb74a986bccd461102f755def0a8dc8403",
+    "question": "In Islamic legal terminology, what is asking for a fatwa on a matter called?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Istifta"
+      },
+      {
+        "id": "o1",
+        "text": "Ifta"
+      },
+      {
+        "id": "o3",
+        "text": "Ijtihad"
+      },
+      {
+        "id": "o4",
+        "text": "Qada"
+      }
+    ],
+    "explanation": "Istifta is requesting a fatwa from a qualified person on a religious or legal matter.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v9-general-010",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "394621d5c561036d5170c68e151a7894ba5fbb9abfc2c6c4f55298a5371fa0b0",
+    "question": "Which overarching concept includes acts such as Salah, fasting and Hajj?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Ethics"
+      },
+      {
+        "id": "o4",
+        "text": "Law"
+      },
+      {
+        "id": "o2",
+        "text": "Worship (Ibadah)"
+      },
+      {
+        "id": "o1",
+        "text": "Belief"
+      }
+    ],
+    "explanation": "Worship is not limited to particular rituals; it can also include good actions performed with the aim of pleasing Allah.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v10-general-001",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "59fd1315ae567ab4ed108e5c0af2e6ca481d4c0b2742d6eb67a112a1d30ca484",
+    "question": "What is an educational institution for teaching the Qur'an and training people to memorize it called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Dar al-Hadith"
+      },
+      {
+        "id": "o2",
+        "text": "Dar al-Qurra"
+      },
+      {
+        "id": "o3",
+        "text": "Observatory"
+      },
+      {
+        "id": "o4",
+        "text": "Caravanserai"
+      }
+    ],
+    "explanation": "Dar al-Qurra is an institution for teaching the Qur'an, training its memorizers and providing instruction in recitation.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v10-general-002",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "416b42ec36e772dfcc736752bff3801084ddbbd975ba9f96b30ba99ab0f0b26d",
+    "question": "What is a specialized madrasa devoted to teaching Hadith called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Dar al-Shifa"
+      },
+      {
+        "id": "o2",
+        "text": "Dar al-Hadith"
+      },
+      {
+        "id": "o3",
+        "text": "Dar al-Qurra"
+      },
+      {
+        "id": "o4",
+        "text": "Ribat"
+      }
+    ],
+    "explanation": "Dar al-Hadith is a type of madrasa established for teaching and studying Hadith.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v10-general-003",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "f9324f6979d086adf0262d345e04a3e80fa0d3374003e9b20b0412c5b5a450e4",
+    "question": "Which document sets out where and how a waqf's income is to be used?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Fatwa"
+      },
+      {
+        "id": "o2",
+        "text": "Waqf deed (Waqfiyyah)"
+      },
+      {
+        "id": "o3",
+        "text": "Certificate of authorization (Ijazah)"
+      },
+      {
+        "id": "o4",
+        "text": "Official patent (Berat)"
+      }
+    ],
+    "explanation": "A waqfiyyah records the purposes for which endowed property is set aside and how it is to be administered.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v10-general-004",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "f175ee36bb41499920f05b5ce26eef0b2a34d641146bbe36781d3624c09ad9fb",
+    "question": "In Islamic ethics, what attitude does 'tawakkul' describe?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Making the necessary effort and trusting in Allah"
+      },
+      {
+        "id": "o1",
+        "text": "Valuing blessings and giving thanks"
+      },
+      {
+        "id": "o3",
+        "text": "Turning away from wrongdoing and asking Allah's forgiveness"
+      },
+      {
+        "id": "o4",
+        "text": "Showing endurance and perseverance in hardship"
+      }
+    ],
+    "explanation": "Tawakkul includes trusting in Allah and leaving the outcome to Him while making the necessary effort.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v10-general-005",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "57009cefddcd893b78e58d298e13df1b770ba7618c16eaec6199b4d076f755b9",
+    "question": "Which attitude is associated with 'shukr' in religious ethics?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Gentleness and dignity when faced with anger"
+      },
+      {
+        "id": "o3",
+        "text": "Seeking others' views when making a decision"
+      },
+      {
+        "id": "o4",
+        "text": "Endurance and perseverance in hardship"
+      },
+      {
+        "id": "o2",
+        "text": "Gratitude for blessings and kindness"
+      }
+    ],
+    "explanation": "Shukr is expressing gratitude in words and actions for blessings and kindness received from Allah or other people.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v10-general-006",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "6251e8a7562d042d0cfda4043a2118bf3b1c6642dd0a0366296b033a0376a4de",
+    "question": "Which concept describes abandoning wrongdoing and turning to Allah?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Repentance (Tawbah)"
+      },
+      {
+        "id": "o1",
+        "text": "Trust in Allah (Tawakkul)"
+      },
+      {
+        "id": "o3",
+        "text": "Reflection (Tafakkur)"
+      },
+      {
+        "id": "o4",
+        "text": "Humility (Tawadu)"
+      }
+    ],
+    "explanation": "Tawbah means turning away from behaviour regarded as religiously wrong and towards what is right and good.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v10-general-007",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "414d81ea205370606159a8b65a941287be5c34e83fd15d9296664933fce59cd1",
+    "question": "What is addressing a group with advice on religious and ethical matters called?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Independent legal reasoning (Ijtihad)"
+      },
+      {
+        "id": "o4",
+        "text": "Debate (Munazarah)"
+      },
+      {
+        "id": "o2",
+        "text": "Admonitory preaching (Wa'z)"
+      },
+      {
+        "id": "o1",
+        "text": "Consultation (Istisharah)"
+      }
+    ],
+    "explanation": "Wa'z is a talk that advises people on religious and ethical matters and encourages them towards good.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v10-general-008",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "1c62593166ca38f2ced04054a7363c96c94058be7fa6d92b551c8c3659ccaa74",
+    "question": "What is linking a report to its original speaker by listing its transmitters in order before the Hadith text called?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Isnad"
+      },
+      {
+        "id": "o1",
+        "text": "Takhrij"
+      },
+      {
+        "id": "o3",
+        "text": "Jarh"
+      },
+      {
+        "id": "o4",
+        "text": "Ta'dil"
+      }
+    ],
+    "explanation": "Isnad is the method of tracing a report to its original speaker by listing the transmitters who passed on its text.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v10-general-009",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "22e34313fa34402a594f29a2431706d56e2dfb95934b4b023146bafb38c9a8e7",
+    "question": "In Hadith studies, which basic role does a 'rawi' perform?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "A mukharrij who investigates a Hadith's sources"
+      },
+      {
+        "id": "o2",
+        "text": "A person who learns and transmits a Hadith"
+      },
+      {
+        "id": "o1",
+        "text": "A commentator who explains the Hadith text"
+      },
+      {
+        "id": "o3",
+        "text": "A compiler who collects Hadith in a book"
+      }
+    ],
+    "explanation": "A rawi passes a report on to the next person; the isnad shows the chain of these transmitters.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v10-general-010",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "eca4a081ae638519f954a1f225bfd33d724cf018850a962eea75e57878c7ad06",
+    "question": "In Islamic jurisprudence, which method extends a known ruling to a new case because they share an effective cause?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Istihsan"
+      },
+      {
+        "id": "o2",
+        "text": "Qiyas"
+      },
+      {
+        "id": "o1",
+        "text": "Ijma"
+      },
+      {
+        "id": "o3",
+        "text": "Istishab"
+      }
+    ],
+    "explanation": "Qiyas determines a ruling for a new case by comparing it with an established case that shares the relevant characteristic.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v10-general-011",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "eb33a8c508525fb6e67fd5da28d866cd10e5898bed0515258e33bf717e0ba211",
+    "question": "Which discipline studies the methods of deriving legal rulings from religious evidence?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Principles of Hadith (Usul al-Hadith)"
+      },
+      {
+        "id": "o4",
+        "text": "Principles of Qur'anic exegesis (Usul al-Tafsir)"
+      },
+      {
+        "id": "o2",
+        "text": "Principles of jurisprudence (Usul al-Fiqh)"
+      },
+      {
+        "id": "o1",
+        "text": "Substantive jurisprudence (Furu al-Fiqh)"
+      }
+    ],
+    "explanation": "Usul al-Fiqh studies the sources of Islamic jurisprudence and how rulings are derived from them.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v10-general-012",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "4e1f963950b78e12762c3a783c003576851776de886976c1225350941accefaa",
+    "question": "What is the agreement of a period's qualified jurists on a religious ruling after Prophet Muhammad's death called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Qiyas"
+      },
+      {
+        "id": "o3",
+        "text": "Istihsan"
+      },
+      {
+        "id": "o4",
+        "text": "Istishab"
+      },
+      {
+        "id": "o2",
+        "text": "Ijma"
+      }
+    ],
+    "explanation": "In legal theory, ijma means agreement on a religious ruling among jurists who meet the required qualifications.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v10-general-013",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "53bcee7419f75a35d64d3d59bb703528c9f7bd2b568b292af84f9bb09d9b8144",
+    "question": "Which historical title was used for a teacher in a madrasa?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Muezzin"
+      },
+      {
+        "id": "o2",
+        "text": "Mudarris"
+      },
+      {
+        "id": "o3",
+        "text": "Mutawalli"
+      },
+      {
+        "id": "o4",
+        "text": "Khatib"
+      }
+    ],
+    "explanation": "Mudarris was the title for a senior teacher who taught students in a madrasa.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v10-general-014",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c8e544e822741df613a42b542c156b0ddb87b1ed557111f799a10c8fb11e746a",
+    "question": "In the endowment deed of the Ashrafiyyah Dar al-Hadith, what is the administrator responsible for income and expenditure called?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Muqri"
+      },
+      {
+        "id": "o4",
+        "text": "Hadith reader"
+      },
+      {
+        "id": "o2",
+        "text": "Nazir"
+      },
+      {
+        "id": "o1",
+        "text": "Khazin"
+      }
+    ],
+    "explanation": "In the Ashrafiyyah Dar al-Hadith endowment deed described by the TDV Encyclopaedia, the nazir administers the institution, collects its income and spends it where required. This does not imply that all waqf administrators always held the same title.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-general-001",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "9362720575239861c88a4f79cf4930acfe6fdb77d4530f2fa92a91d612e47987",
+    "question": "In the general fivefold classification of Islamic legal theory, which act is discouraged without a definitive, binding prohibition?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Obligatory (Fard)"
+      },
+      {
+        "id": "o4",
+        "text": "Recommended (Mandub)"
+      },
+      {
+        "id": "o2",
+        "text": "Disliked (Makruh)"
+      },
+      {
+        "id": "o1",
+        "text": "Permissible (Mubah)"
+      }
+    ],
+    "explanation": "The general definition describes makruh as a non-binding discouragement; the Hanafi distinction of tahriman makruh must be considered separately.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-general-002",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "d630d16b12e1c8852867f28d3163b4e14fa082dfa8a09dfc9b19aa7f2ad9be35",
+    "question": "According to Al-Jumu'ah 62:11, what did some people turn towards, leaving the Messenger standing?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "A peace meeting"
+      },
+      {
+        "id": "o4",
+        "text": "Rescuing a travelling caravan"
+      },
+      {
+        "id": "o2",
+        "text": "Trade or entertainment"
+      },
+      {
+        "id": "o1",
+        "text": "Preparations for a funeral"
+      }
+    ],
+    "explanation": "The verse speaks of people turning towards trade or entertainment when they see it, and reminds them that what is with Allah is better.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-general-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0c6c755e5032514184c97459f660f7922c0bc57a6e19e635ecba339a156b9483",
+    "question": "What is the religious address that forms part of Friday and Eid prayers called?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Khutbah"
+      },
+      {
+        "id": "o1",
+        "text": "Admonitory talk (Wa'z)"
+      },
+      {
+        "id": "o3",
+        "text": "Lesson"
+      },
+      {
+        "id": "o4",
+        "text": "Informal religious conversation"
+      }
+    ],
+    "explanation": "The khutbah is a religious address delivered to the congregation, particularly during Friday and Eid prayers.",
+    "batchId": "general-004-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

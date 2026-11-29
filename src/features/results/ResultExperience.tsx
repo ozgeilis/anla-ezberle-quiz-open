@@ -1,3 +1,5 @@
+import { useLanguage } from "../../localization/LanguageProvider";
+import { localizedResultPresentation } from "../../localization/result-presentation";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Animated,
@@ -14,7 +16,6 @@ import Svg, { Defs, Ellipse, RadialGradient, Stop } from "react-native-svg";
 import { Icon, IconButton, Txt, useReducedMotion } from "../../components/ui";
 import { BackButton } from "../../components/ui/BackButton";
 import { resultArtwork } from "./artwork";
-import { resultPresentation } from "./presentation";
 import { useTheme } from "../../theme/tokens";
 
 export function ResultExperience({
@@ -39,7 +40,8 @@ export function ResultExperience({
   isRecord: boolean;
   onHome: () => void;
 }>) {
-  const outcome = resultPresentation(correct, total),
+  const { language, locale, t } = useLanguage();
+  const outcome = localizedResultPresentation(correct, total, language),
     theme = useTheme(),
     reduced = useReducedMotion();
   const { fontScale } = useWindowDimensions();
@@ -109,7 +111,7 @@ export function ResultExperience({
           <BackButton onPress={onHome} />
           <IconButton
             name="x"
-            label="Sonucu kapat ve ana sayfaya dön"
+            label={t("result.close")}
             onPress={onHome}
             light
           />
@@ -277,7 +279,7 @@ export function ResultExperience({
                 }}
               >
                 <Txt size={14} color={ink} weight="heavy">
-                  Skorun
+                  {t("result.score")}
                 </Txt>
                 <Txt
                   testID="result-score-value"
@@ -285,7 +287,7 @@ export function ResultExperience({
                   weight="heavy"
                   color={ink}
                 >
-                  {score.toLocaleString("tr-TR")}
+                  {score.toLocaleString(locale)}
                 </Txt>
               </View>
               <Txt size={12} color={muted} weight="bold">
@@ -299,7 +301,7 @@ export function ResultExperience({
                 color={outcome.accent}
                 style={{ marginBottom: 10 }}
               >
-                Yeni kişisel rekor!
+                {t("result.record")}
               </Txt>
             )}
             <View
@@ -312,13 +314,13 @@ export function ResultExperience({
                 {
                   name: "check" as const,
                   value: String(correct),
-                  label: "Doğru",
+                  label: t("result.correct"),
                   colors: ["#26F0AB", "#009871"] as const,
                 },
                 {
                   name: "x" as const,
                   value: String(wrong),
-                  label: "Yanlış",
+                  label: t("result.wrong"),
                   colors: ["#FF8C68", "#EF4558"] as const,
                 },
                 ...(unanswered
@@ -326,7 +328,7 @@ export function ResultExperience({
                       {
                         name: "minus" as const,
                         value: String(unanswered),
-                        label: "Cevapsız",
+                        label: t("result.unanswered"),
                         colors: ["#FFD56B", "#C4831B"] as const,
                       },
                     ]
@@ -334,7 +336,7 @@ export function ResultExperience({
                 {
                   name: "clock" as const,
                   value: seconds,
-                  label: "Süre",
+                  label: t("result.time"),
                   colors: ["#68BEFF", "#176DE4"] as const,
                 },
               ].map((item, i) => (
@@ -380,10 +382,13 @@ export function ResultExperience({
               }}
             >
               <Txt size={13} weight="bold" color={ink}>
-                Başarı Oranı
+                {t("result.accuracy")}
               </Txt>
               <Txt size={19} weight="heavy" color={ink}>
-                %{outcome.percent.toLocaleString("tr-TR")}
+                {new Intl.NumberFormat(locale, {
+                  style: "percent",
+                  maximumFractionDigits: 1,
+                }).format(outcome.percent / 100)}
               </Txt>
             </View>
             <View
@@ -392,7 +397,7 @@ export function ResultExperience({
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={outcome.percent}
-              accessibilityLabel="Başarı oranı"
+              accessibilityLabel={t("result.accuracy.label")}
               accessibilityValue={{ min: 0, max: 100, now: outcome.percent }}
               style={{
                 height: 12,

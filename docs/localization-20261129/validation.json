@@ -163,5 +163,35 @@
     "targetedLocalizationTestsPassed": 21,
     "releaseApproved": 0,
     "independentExpertApproval": 0
+  },
+  "onlineAndResultPresentation": {
+    "questionDrafts": 400,
+    "messageKeys": 1035,
+    "localizationTestsPassed": 23,
+    "protectedCallbacksUnchanged": 13,
+    "actualEnglishGameplayAccepted": false,
+    "browserResultCopy": "pending next CI",
+    "physicalDeviceAccepted": false,
+    "targetedLocalizationResultsAndAdTestsPassed": 40,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "originalTurkishBankSha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c"
+  },
+  "question320Ci": {
+    "commit": "b8f91a512c0c5b817b9964d8f894d6dec446dbd9",
+    "runs": [
+      {
+        "id": 46286171457,
+        "name": "TR EN localization foundation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46286171483,
+        "name": "v74 content and isolated server acceptance",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
   }
 }
