@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-29",
+  "appName": "İslami Quiz",
+  "status": "uploaded_draft_not_submitted",
+  "iconSource": "approved 49604bf logo; exact existing assets/store/play-store-icon-512.png",
+  "featureGraphic": "Existing editable AppKit design regenerated with only title/icon replacement and exact 1024x500 bitmap context; no generative image editing",
+  "screenshots": "Four unchanged real AnlaTimerAuth34 Android QA captures from Nov28, no crop/resize/compositing or generated interface",
+  "screenshotSourceCommit": "5d839100efbea1b9e4363047a556e0dd52c168e3",
+  "previousAssetsPreserved": "Git history, original phone-screenshots directory, local backup and Google Play media library",
+  "files": [
+    {
+      "file": "store/google-play/icon-512.png",
+      "pixels": [
+        512,
+        512
+      ],
+      "bytes": 287095,
+      "sha256": "220d45fbad08f0b6ebf962dd3ae18b17e9487ad0df985b32ab3177e4d636818d"
+    },
+    {
+      "file": "store/google-play/tr-TR/feature-graphic-1024x500.png",
+      "pixels": [
+        1024,
+        500
+      ],
+      "bytes": 573667,
+      "sha256": "45efca3dd2925cd5e09c5c08d55a9b8355a77392f7208331e6801dbf875ca996"
+    },
+    {
+      "file": "store/google-play/tr-TR/phone-screenshots-012/01-home-islami-quiz.png",
+      "pixels": [
+        1080,
+        1920
+      ],
+      "bytes": 1283042,
+      "sha256": "ab3a45233648891dd69d314cddf203b0abfc46e59a3884d14642f858287add67"
+    },
+    {
+      "file": "store/google-play/tr-TR/phone-screenshots-012/02-categories-islami-quiz.png",
+      "pixels": [
+        1080,
+        1920
+      ],
+      "bytes": 1691835,
+      "sha256": "a54873143809aa5d71f11220f577d3040dc0cf4b428d6705eaf57822b33fc389"
+    },
+    {
+      "file": "store/google-play/tr-TR/phone-screenshots-012/03-quiz-islami-quiz.png",
+      "pixels": [
+        1080,
+        1920
+      ],
+      "bytes": 983899,
+      "sha256": "f732d68c7f6a0ca30d2c46e365f97f675256f2824129828a142845b7a5cfac41"
+    },
+    {
+      "file": "store/google-play/tr-TR/phone-screenshots-012/04-profile-islami-quiz.png",
+      "pixels": [
+        1080,
+        1920
+      ],
+      "bytes": 281065,
+      "sha256": "75584924efad5885e274cbc01de24c006041a5ed457490ac7f71f13968efdf14"
+    }
+  ],
+  "reviewSubmitted": false,
+  "aiAssetDeclaration": {
+    "ownerConfirmedLogoAiGenerated": true,
+    "labelledAssets": [
+      "store/google-play/icon-512.png",
+      "store/google-play/tr-TR/feature-graphic-1024x500.png"
+    ],
+    "screenshots": "Unmodified actual Android app captures; not AI generated or edited screenshot files",
+    "officialHelp": "https://support.google.com/googleplay/android-developer/answer/17262077?hl=en",
+    "finalStoreSaveVerified": false
+  }
+}
