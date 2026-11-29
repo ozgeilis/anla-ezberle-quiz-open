@@ -1,3 +1,4 @@
+import { useRoundLanguage } from "../../localization/useRoundLanguage";
 import { localizedGameQuestion } from "../../localization/questions/game-presentation";
 import { TranslationUnavailable } from "../../localization/questions/catalog";
 import { useLanguage } from "../../localization/LanguageProvider";
@@ -104,9 +105,12 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const [leave, setLeave] = useState(false);
   const disablePrevention = usePreventRemove(!!session, () => setLeave(true));
-  // A started solo round retains its question language even if the preference changes.
-  // The local prototype demo remains explicitly Turkish until its own integration gate.
-  const questionLanguage = demo ? "tr" : solo.questionLanguage;
+  // Each mounted demo round retains its language too; unavailable English never falls back to Turkish.
+  const demoQuestionLanguage = useRoundLanguage(
+    demo ? session?.id : undefined,
+    language,
+  );
+  const questionLanguage = demo ? demoQuestionLanguage : solo.questionLanguage;
   const question = useMemo(() => {
     if (!session) return undefined;
     try {

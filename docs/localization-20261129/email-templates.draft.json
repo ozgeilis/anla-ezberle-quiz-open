@@ -1,0 +1,25 @@
+{
+  "status": "copy prepared, not installed or accepted in hosted Auth",
+  "confirmationUrlVariable": "{{ .ConfirmationURL }}",
+  "languageSelectionImplemented": false,
+  "tr": {
+    "confirmation": {
+      "subject": "İslami Quiz — E-posta adresini doğrula",
+      "html": "<!doctype html><html lang=\"tr\"><meta charset=\"utf-8\"><title>E-posta adresini doğrula</title><body><h1>İslami Quiz</h1><p>Hesabının e-posta adresini doğrulamak için aşağıdaki bağlantıyı kullan.</p><p><a href=\"{{ .ConfirmationURL }}\">E-posta adresimi doğrula</a></p><p>Bu hesabı sen oluşturmadıysan e-postayı yok sayabilirsin. Parolanı veya doğrulama bağlantını kimseyle paylaşma.</p><p>Kovynel Studio</p></body></html>"
+    },
+    "recovery": {
+      "subject": "İslami Quiz — Şifreni yenile",
+      "html": "<!doctype html><html lang=\"tr\"><meta charset=\"utf-8\"><title>Şifreni yenile</title><body><h1>İslami Quiz</h1><p>Şifreni yenileme isteğin için aşağıdaki bağlantıyı kullan. Bağlantıdan sonra uygulamadaki güvenli adımları tamamla.</p><p><a href=\"{{ .ConfirmationURL }}\">Şifremi yenile</a></p><p>Bu isteği sen yapmadıysan e-postayı yok sayabilirsin. Parolanı veya sıfırlama bağlantını kimseyle paylaşma.</p><p>Kovynel Studio</p></body></html>"
+    }
+  },
+  "en": {
+    "confirmation": {
+      "subject": "Islamic Quiz — Verify your email address",
+      "html": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Verify your email address</title><body><h1>Islamic Quiz</h1><p>Use the link below to verify the email address for your account.</p><p><a href=\"{{ .ConfirmationURL }}\">Verify my email address</a></p><p>If you did not create this account, you can ignore this email. Never share your password or verification link.</p><p>Kovynel Studio</p></body></html>"
+    },
+    "recovery": {
+      "subject": "Islamic Quiz — Reset your password",
+      "html": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Reset your password</title><body><h1>Islamic Quiz</h1><p>Use the link below for your password reset request. Then complete the secure steps in the app.</p><p><a href=\"{{ .ConfirmationURL }}\">Reset my password</a></p><p>If you did not request this, you can ignore this email. Never share your password or reset link.</p><p>Kovynel Studio</p></body></html>"
+    }
+  }
+}

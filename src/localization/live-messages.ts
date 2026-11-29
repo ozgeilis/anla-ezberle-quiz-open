@@ -1,6 +1,8 @@
 /** Live-room view copy; authoritative state, clocks, grading and requests stay unchanged. */
 export const liveMessages = {
   tr: {
+    "live.announce.locked":
+      "Yanıtın kilitlendi. Doğru cevap süre bitince gösterilecek.",
     "live.learn": "Birlikte öğrenelim",
     "live.ready": "Hazır",
     "live.waiting": "Bekliyor",
@@ -136,6 +138,8 @@ export const liveMessages = {
     "live.error.room": "Oda isteği güvenle saklanamadı. Yeniden dene.",
   },
   en: {
+    "live.announce.locked":
+      "Your answer is locked. The correct answer will be shown when time runs out.",
     "live.learn": "Let's learn together",
     "live.ready": "Ready",
     "live.waiting": "Waiting",

@@ -8,7 +8,7 @@
     "Dynamic templates and backend/email templates need a separate manual audit",
     "Proper names, usernames and source publication titles must not be blindly translated"
   ],
-  "uniqueCandidates": 553,
+  "uniqueCandidates": 494,
   "rows": [
     {
       "key": "ui.00b5e683f62038e2",
@@ -70,7 +70,7 @@
       "locations": [
         {
           "file": "src/features/live/LiveScreen.tsx",
-          "line": 326,
+          "line": 335,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -230,17 +230,6 @@
       ]
     },
     {
-      "key": "ui.08f0986e983888e5",
-      "source": "Tek oyunculu kayıtların korunuyor.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 385,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.098f8437b0c1fb2d",
       "source": "Uygulama arka plana geçtiği için izin kontrolü tamamlanmadı. Yeniden dene.",
       "locations": [
@@ -291,17 +280,6 @@
         {
           "file": "src/features/audio/SoundProvider.tsx",
           "line": 102,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.0c7ef34069435868",
-      "source": "Eşit puan beraberliktir. Süre kazananı değiştirmez.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 197,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -507,7 +485,7 @@
       "locations": [
         {
           "file": "src/features/live/useLiveRoom.ts",
-          "line": 342,
+          "line": 44,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -562,7 +540,7 @@
       "locations": [
         {
           "file": "src/features/live/LiveScreen.tsx",
-          "line": 1121,
+          "line": 1130,
           "kind": "jsx-text"
         },
         {
@@ -610,17 +588,6 @@
         {
           "file": "src/domain/game/engine.ts",
           "line": 525,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.17759d740b780109",
-      "source": "Demo maç kapatıldı. Yarım kalan maç için kazanan belirlenmez.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 384,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -682,17 +649,6 @@
           "file": "src/features/online/googleAuth.ts",
           "line": 234,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.1a70ca490cf7d870",
-      "source": "Demo Daveti Oluştur",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 237,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -763,17 +719,6 @@
       ]
     },
     {
-      "key": "ui.1cf462094504bd6c",
-      "source": "Test reklamı",
-      "locations": [
-        {
-          "file": "src/features/ads/AdBanner.tsx",
-          "line": 30,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.1dcfde3c4d48b8b9",
       "source": "Hesabın ve çevrimiçi kişisel verilerin sunucudan silindi. Yerel tek oyunculu geçmişin korunuyor.",
       "locations": [
@@ -790,7 +735,7 @@
       "locations": [
         {
           "file": "src/features/live/useLiveRoom.ts",
-          "line": 360,
+          "line": 363,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -917,17 +862,6 @@
       ]
     },
     {
-      "key": "ui.2204371abab4fa9c",
-      "source": "Maçın süresi doldu",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 47,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.233a449279a91e4a",
       "source": "Bu maça erişimin yok veya maç bulunamadı.",
       "locations": [
@@ -945,17 +879,6 @@
         {
           "file": "src/features/quiz/ResultsScreen.tsx",
           "line": 129,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.23712c476f2d4e7d",
-      "source": "Yeni Demo Maç Oluştur",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 456,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -1049,17 +972,6 @@
       ]
     },
     {
-      "key": "ui.2781ea44cc2696f2",
-      "source": "Oyuncu B henüz yanıtlamadı.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 344,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.27dbbe5fee3841ba",
       "source": "Gümüş",
       "locations": [
@@ -1136,18 +1048,7 @@
       "locations": [
         {
           "file": "src/features/live/LiveScreen.tsx",
-          "line": 710,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.29a6abde0c80822a",
-      "source": "Evet, demo maçı iptal et",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 494,
+          "line": 719,
           "kind": "presentation-property"
         }
       ]
@@ -1208,17 +1109,6 @@
       ]
     },
     {
-      "key": "ui.2da64e7e06b24b27",
-      "source": "Maç iptal edildi",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 45,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.2e4b3f20c4d71c79",
       "source": "Silme doğrulanamadı. Aynı işlemi yeniden dene.",
       "locations": [
@@ -1252,23 +1142,12 @@
       ]
     },
     {
-      "key": "ui.2ec26eba760ff59c",
-      "source": "Bu bir internet bağlantısı değildir; başka cihazda kullanılamaz ve kimseye gönderilmez. Demo maç 24 saat içinde tamamlanabilir.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 263,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.2f658f892fa7cf38",
       "source": "WhatsApp açılamadı. Telefonun paylaşım menüsünü kullan.",
       "locations": [
         {
           "file": "src/features/live/LiveScreen.tsx",
-          "line": 319,
+          "line": 328,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -1455,17 +1334,6 @@
       ]
     },
     {
-      "key": "ui.35baa1e13eac4635",
-      "source": "Düello tamamlandı!",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 35,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.363b8948afa26344",
       "source": "Şifren Kaydedildi",
       "locations": [
@@ -1588,17 +1456,6 @@
           "file": "src/branding/identity.ts",
           "line": 9,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.39d29b04cf117fbc",
-      "source": "Oyuncu A turunu bitirdi.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 361,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -1742,17 +1599,6 @@
           "file": "src/features/online/useAuthCallback.ts",
           "line": 134,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.3c0d969fc0cf374f",
-      "source": "/10 yanıt kaydedildi. Seçilen yanıtlar değiştirilemez.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 285,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -1937,28 +1783,6 @@
       ]
     },
     {
-      "key": "ui.43d2528f004063d8",
-      "source": "Demo ilerlemesi bu cihazda ayrı tutulur. Yeni demo oluşturunca önceki demo değiştirilir; tek oyunculu geçmişin korunur.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 479,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.44508b396661b3f3",
-      "source": "10 soru. İki oyuncu. Tek düello.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 140,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.452c59cd4327f4f1",
       "source": "Önce doğrulanmış hesabınla giriş yap.",
       "locations": [
@@ -1966,17 +1790,6 @@
           "file": "src/features/achievements/AchievementProvider.tsx",
           "line": 148,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.455eb948753b2893",
-      "source": "Oyuncu A ve B aynı soru setinde yarışacak. Sonuçlar tek oyunculu puan, XP veya rozetlerine eklenmez.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 232,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -2118,17 +1931,6 @@
       ]
     },
     {
-      "key": "ui.4b94ff1c4e278293",
-      "source": "Maça devam et",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 492,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.4c1918d4b56bdcf0",
       "source": "İki oyuncu da turunu bitirmeli.",
       "locations": [
@@ -2151,23 +1953,12 @@
       ]
     },
     {
-      "key": "ui.4d20386701f09377",
-      "source": "Kaynak açılamadı. İnternet bağlantını kontrol edebilirsin.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 401,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.4d44ddfe58f93c00",
       "source": "Paylaşım açılamadı. Oda kodunu kopyalayabilirsin.",
       "locations": [
         {
           "file": "src/features/live/LiveScreen.tsx",
-          "line": 310,
+          "line": 319,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -2191,17 +1982,6 @@
           "file": "src/features/online/AccountDeletionScreen.tsx",
           "line": 357,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.506efeb44681a37a",
-      "source": "Demo kaydı okunuyor…",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 173,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -2409,17 +2189,6 @@
       ]
     },
     {
-      "key": "ui.58e33054ae179150",
-      "source": "Demo maçın hazır",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 41,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.58e9ccda9b02aabc",
       "source": "Açıklamalara göz at; öğrendiğin her bilgi seninle kalır.",
       "locations": [
@@ -2438,17 +2207,6 @@
           "file": "src/features/notifications/model.ts",
           "line": 71,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.5a9a2052aaef7f91",
-      "source": "Gerçek arkadaş daveti gönderilmez. İki demo rolünü de bu cihazda sen oynarsın.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 147,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -2541,17 +2299,6 @@
       ]
     },
     {
-      "key": "ui.5f4930b3ee0e5270",
-      "source": "Demo kaydını yeniden dene",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 159,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.5f6364d8242c0107",
       "source": "Profil adı 3–24 karakter olmalı; bağlantı veya kontrol karakteri içermemeli.",
       "locations": [
@@ -2591,17 +2338,6 @@
         {
           "file": "src/domain/achievements/catalog.ts",
           "line": 145,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.622670a63aeb33c3",
-      "source": "Arkadaşına meydan oku",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 48,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -2748,34 +2484,12 @@
       ]
     },
     {
-      "key": "ui.6b81e6311b09c3b9",
-      "source": "Bu maç kapanır ve kalan tur oynanamaz. Tek oyunculu puanların etkilenmez.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 489,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.6bea707e4ae642ec",
       "source": "Deneyimli araştırmacı",
       "locations": [
         {
           "file": "src/domain/scoring/progress.ts",
           "line": 71,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.6bf9e5117ace718d",
-      "source": "Skorlar hazır!",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 38,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -2832,17 +2546,6 @@
           "file": "src/features/online/safety/rules.ts",
           "line": 5,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.6d3afa32964190dc",
-      "source": "Kapalı çevrimiçi test yalnızca sentetik sorular içerir. Aşağıdaki yerel demo aynı cihazda çalışır.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 75,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -2908,17 +2611,6 @@
           "file": "src/features/online/appleAuth.ts",
           "line": 52,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.7082cf966ca84789",
-      "source": "Düello nasıl oynanır?",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 180,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -3140,39 +2832,6 @@
       ]
     },
     {
-      "key": "ui.79c5f89f6a7bebb2",
-      "source": "Bu yerel demo maçın 24 saatlik süresi doldu. Yarım kalan maç için kazanan belirlenmez.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 383,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.79ce10ebc3240199",
-      "source": "Yanıtları Gizle",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 393,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.7a07d2987d859dfb",
-      "source": "Her doğru 100 puan; yanlış 0. En yüksek skor 1.000.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 189,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.7a29498c0504974c",
       "source": "E-posta veya şifre eşleşmedi. Bilgilerini kontrol et.",
       "locations": [
@@ -3288,7 +2947,7 @@
       "locations": [
         {
           "file": "src/features/live/useLiveRoom.ts",
-          "line": 51,
+          "line": 57,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -3420,17 +3079,6 @@
       ]
     },
     {
-      "key": "ui.8296886679acd8d0",
-      "source": "Oyuncu B",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 130,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.8351ea8f088137da",
       "source": "Paylaşım penceresi açıldı.",
       "locations": [
@@ -3449,17 +3097,6 @@
           "file": "src/features/online/googleAuth.ts",
           "line": 198,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.8484b8d6058aeb08",
-      "source": "Maç Sonucunu Gör",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 353,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -3623,7 +3260,7 @@
       "locations": [
         {
           "file": "src/features/live/LiveScreen.tsx",
-          "line": 481,
+          "line": 490,
           "kind": "presentation-property"
         }
       ]
@@ -3645,7 +3282,7 @@
       "locations": [
         {
           "file": "src/features/duel/DuelScreen.tsx",
-          "line": 125,
+          "line": 130,
           "kind": "jsx-text"
         },
         {
@@ -3699,17 +3336,6 @@
       ]
     },
     {
-      "key": "ui.8ed61caf1c133d86",
-      "source": "Oyuncu A:",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 414,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.8f24615744c850e5",
       "source": "Bu odaya erişimin yok. Davet koduyla yeniden katıl.",
       "locations": [
@@ -3726,7 +3352,7 @@
       "locations": [
         {
           "file": "src/features/live/useLiveRoom.ts",
-          "line": 171,
+          "line": 177,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -3831,28 +3457,6 @@
       ]
     },
     {
-      "key": "ui.95130f52a87efc62",
-      "source": "Bu demo yalnızca geliştirme prototipinde açıktır. Gerçek çevrimiçi maçlar henüz kullanılamıyor.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 168,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.951620da2ffd9f30",
-      "source": "DEMO DAVET KODU",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 253,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.9563499b6b6f3cb7",
       "source": "Ses ayarları kaydedilemedi. Önceki ayarların korundu; yeniden deneyebilirsin.",
       "locations": [
@@ -3896,12 +3500,12 @@
       "locations": [
         {
           "file": "src/features/live/useLiveRoom.ts",
-          "line": 258,
+          "line": 264,
           "kind": "turkish-literal-needs-triage"
         },
         {
           "file": "src/features/live/useLiveRoom.ts",
-          "line": 263,
+          "line": 269,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -3984,28 +3588,6 @@
       ]
     },
     {
-      "key": "ui.987ad7753e33062e",
-      "source": "Oyuncu A",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 121,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.993b6e80d1b0b8cb",
-      "source": "Demo Turuna Devam Et",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 288,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.9962a0c2f7cb13ae",
       "source": "Demo kaydı yazılamadı. Bu açılışta devam edebilirsin; yeniden açılışta son adımlar eksik olabilir.",
       "locations": [
@@ -4057,17 +3639,6 @@
           "file": "src/features/results/presentation.ts",
           "line": 37,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.9d6b98f5e0297e9a",
-      "source": "Yerel Demo · Çevrimiçi bağlantı yok",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 85,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -4176,17 +3747,6 @@
       ]
     },
     {
-      "key": "ui.a0ce296645108a35",
-      "source": "Yanıtları Birlikte İncele",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 393,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.a0e6109012ac5a10",
       "source": "Bildirim artık bulunamıyor.",
       "locations": [
@@ -4242,34 +3802,12 @@
       ]
     },
     {
-      "key": "ui.a2f28b7de3d2c9a8",
-      "source": "Yalnızca bu cihazda geçerli",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 228,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.a3e37c1f56543067",
-      "source": "Oyuncu A Olarak Başla",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 268,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.a4ad25e5ed6a2b91",
       "source": "Kopyalanamadı. Oda kodunu elle paylaşabilirsin.",
       "locations": [
         {
           "file": "src/features/live/LiveScreen.tsx",
-          "line": 328,
+          "line": 337,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -4286,17 +3824,6 @@
       ]
     },
     {
-      "key": "ui.a51a77d92d3d9615",
-      "source": "Demo Maçı İptal Et",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 468,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.a52123b61b26547a",
       "source": "Yardım",
       "locations": [
@@ -4304,17 +3831,6 @@
           "file": "src/features/settings/SettingsScreen.tsx",
           "line": 57,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.a5546b1c76e566e1",
-      "source": "İki oyuncuya aynı 10 soru ve aynı seçenek sırası.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 185,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -4452,17 +3968,6 @@
           "file": "src/features/online/client.ts",
           "line": 184,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.ac2e5883d99dd7ae",
-      "source": "Bilgi paylaştıkça çoğalır. Yeni bir tura hazır mısınız?",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 112,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -4719,17 +4224,6 @@
       ]
     },
     {
-      "key": "ui.b9c2d8ee28ad284f",
-      "source": "Oyuncu B:",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 422,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.b9ed38d383f57961",
       "source": "Taciz",
       "locations": [
@@ -4932,7 +4426,7 @@
       "locations": [
         {
           "file": "src/features/live/useLiveRoom.ts",
-          "line": 332,
+          "line": 338,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -5010,17 +4504,6 @@
           "file": "src/domain/achievements/catalog.ts",
           "line": 135,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.c49a5103c041cd71",
-      "source": "Demo Oyuncu B’ye Geç",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 370,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -5189,17 +4672,6 @@
       ]
     },
     {
-      "key": "ui.ca0e811e78b120b1",
-      "source": "Demo davetin hazır",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 43,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.cb6ee317821e1f10",
       "source": "Biraz daha pratikle çok daha iyi sonuçlar elde edebilirsin.",
       "locations": [
@@ -5299,17 +4771,6 @@
       ]
     },
     {
-      "key": "ui.cfda72f3895f7b4a",
-      "source": "Demo Maç Oluştur",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 210,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.d05cd3b50eb0429e",
       "source": "Geçersiz hesap kimliği.",
       "locations": [
@@ -5317,17 +4778,6 @@
           "file": "src/features/online/deletionLocal.ts",
           "line": 4,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.d06529c5cb6950d5",
-      "source": "Çevrimiçi düello · Kapalı test",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 79,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -5711,17 +5161,6 @@
       ]
     },
     {
-      "key": "ui.e358bdb56772b175",
-      "source": "Demo maç iptal edilsin mi?",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 485,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.e44acc22ab034bb5",
       "source": "Servis durumuna ulaşılamadı.",
       "locations": [
@@ -5837,28 +5276,6 @@
         {
           "file": "src/features/notifications/device.ts",
           "line": 28,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.e804342c8490a160",
-      "source": "turuna devam et",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 281,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.e888c33751be229e",
-      "source": "Tekrar Demo Maç Yap",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 455,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -6149,17 +5566,6 @@
       ]
     },
     {
-      "key": "ui.f3be0b19acfe112f",
-      "source": "Ayrı cihazda bir arkadaşınla oyna",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 73,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.f3ccd634b3116450",
       "source": "Muharrem ve Aşure",
       "locations": [
@@ -6171,28 +5577,6 @@
         {
           "file": "src/features/categories/category-visuals.ts",
           "line": 62,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.f3ddc0ed844ea0fc",
-      "source": "Doğru yanıt:",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 433,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.f463b54275f35ca4",
-      "source": "Ana sayfa",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 66,
           "kind": "presentation-property"
         }
       ]
@@ -6231,17 +5615,6 @@
       ]
     },
     {
-      "key": "ui.f6bd72fd535571c9",
-      "source": "Aynı cihazda iki oyuncu, ortak bir keşif.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 62,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.f772dc279d2dac7d",
       "source": "Yarışma için tek bir geçerli kategori ve zorluk seç.",
       "locations": [
@@ -6260,17 +5633,6 @@
           "file": "src/features/online/notifications.ts",
           "line": 38,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.f8d7bf58c5c0768b",
-      "source": "Demo Oyuncu B’nin turu bekleniyor. Şimdi aynı cihazda B rolüne geçebilirsin; gerçek bir rakibe bildirim gitmedi.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 364,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -6363,17 +5725,6 @@
         {
           "file": "src/features/online/account.ts",
           "line": 71,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.fd7fe850a63934c1",
-      "source": "Önce A oynar, sonra bu cihazda B’nin turuna geçilir.",
-      "locations": [
-        {
-          "file": "src/features/duel/DuelScreen.tsx",
-          "line": 193,
           "kind": "turkish-literal-needs-triage"
         }
       ]

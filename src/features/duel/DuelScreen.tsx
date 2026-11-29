@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useState } from "react";
 import { Linking, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
@@ -15,7 +16,8 @@ import {
   s,
   Txt,
 } from "../../components/ui";
-import { gameQuestion } from "../../content/questions/registry";
+import { localizedGameQuestion } from "../../localization/questions/game-presentation";
+import { TranslationUnavailable } from "../../localization/questions/catalog";
 import { CONTENT_CHANNEL } from "../../content/questions";
 import { demoPlayers, Role, terminal } from "../../domain/duel/machine";
 import { stats } from "../../domain/game/engine";
@@ -23,6 +25,7 @@ import { useDuel } from "../../storage/DuelProvider";
 import { colors as c, gradients, radius, useTheme } from "../../theme/tokens";
 
 export function DuelScreen() {
+  const { language, t } = useLanguage();
   const router = useRouter();
   const { match, ready, error, create, act, retry } = useDuel();
   const theme = useTheme();
@@ -32,20 +35,20 @@ export function DuelScreen() {
   const state = match?.state;
   const title =
     state === "completed"
-      ? "Düello tamamlandı!"
+      ? t("demo.completed")
       : state === "waiting_for_result"
         ? match?.players.b.result
-          ? "Skorlar hazır!"
-          : "Rakibin bekleniyor"
+          ? t("demo.scoresReady")
+          : t("demo.waiting")
         : state === "created"
-          ? "Demo maçın hazır"
+          ? t("demo.created")
           : state === "waiting_for_opponent"
-            ? "Demo davetin hazır"
+            ? t("demo.invited")
             : state === "cancelled"
-              ? "Maç iptal edildi"
+              ? t("demo.cancelled")
               : state === "expired"
-                ? "Maçın süresi doldu"
-                : "Arkadaşına meydan oku";
+                ? t("demo.expired")
+                : t("demo.challenge");
   const start = (role: Role) => {
     if (
       act({
@@ -59,30 +62,27 @@ export function DuelScreen() {
   return (
     <Page
       title={title}
-      subtitle="Aynı cihazda iki oyuncu, ortak bir keşif."
+      subtitle={t("demo.subtitle")}
       right={
         <IconButton
           name="home"
-          label="Ana sayfa"
+          label={t("demo.home")}
           onPress={() => router.replace("/")}
         />
       }
     >
       <View style={{ gap: 18 }}>
         <Card style={{ gap: 10 }}>
-          <Txt weight="heavy">Ayrı cihazda bir arkadaşınla oyna</Txt>
-          <Txt size={12}>
-            Kapalı çevrimiçi test yalnızca sentetik sorular içerir. Aşağıdaki
-            yerel demo aynı cihazda çalışır.
-          </Txt>
+          <Txt weight="heavy">{t("demo.remote")}</Txt>
+          <Txt size={12}>{t("demo.remoteDetail")}</Txt>
           <Button
-            title="Çevrimiçi düello · Kapalı test"
+            title={t("demo.remoteOpen")}
             variant="blue"
             icon="wifi"
             onPress={() => router.push("/online")}
           />
         </Card>
-        <Chip icon="tool">Yerel Demo · Çevrimiçi bağlantı yok</Chip>
+        <Chip icon="tool">{t("demo.local")}</Chip>
         <LinearGradient
           colors={state === "completed" ? gradients.reward : gradients.hero}
           style={{
@@ -105,11 +105,16 @@ export function DuelScreen() {
                 style={{ textAlign: "center" }}
               >
                 {match?.outcome?.winner === "tie"
-                  ? "Berabere!"
-                  : `${match?.outcome?.winner === "a" ? "Oyuncu A" : "Oyuncu B"} kazandı!`}
+                  ? t("demo.tie")
+                  : t("demo.won", {
+                      player:
+                        match?.outcome?.winner === "a"
+                          ? t("demo.playerA")
+                          : t("demo.playerB"),
+                    })}
               </Txt>
               <Txt color={c.white} style={{ textAlign: "center" }}>
-                Bilgi paylaştıkça çoğalır. Yeni bir tura hazır mısınız?
+                {t("demo.resultDetail")}
               </Txt>
             </View>
           ) : (
@@ -118,7 +123,7 @@ export function DuelScreen() {
                 <View style={{ alignItems: "center", gap: 8 }}>
                   <Avatar size={62} variant={1} />
                   <Txt color={c.white} weight="bold">
-                    Oyuncu A
+                    {t("demo.playerA")}
                   </Txt>
                 </View>
                 <Txt color={c.gold} size={27} weight="heavy">
@@ -127,7 +132,7 @@ export function DuelScreen() {
                 <View style={{ alignItems: "center", gap: 8 }}>
                   <Avatar size={62} variant={2} />
                   <Txt color={c.white} weight="bold">
-                    Oyuncu B
+                    {t("demo.playerB")}
                   </Txt>
                 </View>
               </View>
@@ -137,15 +142,14 @@ export function DuelScreen() {
                 size={23}
                 style={{ textAlign: "center" }}
               >
-                10 soru. İki oyuncu. Tek düello.
+                {t("demo.ten")}
               </Txt>
               <Txt
                 color={c.tealLight}
                 size={13}
                 style={{ textAlign: "center" }}
               >
-                Gerçek arkadaş daveti gönderilmez. İki demo rolünü de bu cihazda
-                sen oynarsın.
+                {t("demo.roles")}
               </Txt>
             </>
           )}
@@ -153,10 +157,10 @@ export function DuelScreen() {
         {error && (
           <Card style={{ gap: 12 }}>
             <Txt accessibilityRole="alert" color={c.danger}>
-              {error}
+              {language === "tr" ? error : t("quiz.error")}
             </Txt>
             <Button
-              title="Demo kaydını yeniden dene"
+              title={t("demo.retry")}
               variant="outline"
               onPress={() => void retry()}
             />
@@ -164,38 +168,23 @@ export function DuelScreen() {
         )}
         {!demo ? (
           <Card>
-            <Txt>
-              Bu demo yalnızca geliştirme prototipinde açıktır. Gerçek çevrimiçi
-              maçlar henüz kullanılamıyor.
-            </Txt>
+            <Txt>{t("demo.prototypeOnly")}</Txt>
           </Card>
         ) : !ready ? (
-          <Txt>Demo kaydı okunuyor…</Txt>
+          <Txt>{t("demo.loading")}</Txt>
         ) : (
           <>
             {!match && (
               <>
                 <Card style={{ gap: 13 }}>
                   <Txt size={20} weight="heavy">
-                    Düello nasıl oynanır?
+                    {t("demo.how")}
                   </Txt>
                   {[
-                    [
-                      "book-open",
-                      "İki oyuncuya aynı 10 soru ve aynı seçenek sırası.",
-                    ],
-                    [
-                      "star",
-                      "Her doğru 100 puan; yanlış 0. En yüksek skor 1.000.",
-                    ],
-                    [
-                      "users",
-                      "Önce A oynar, sonra bu cihazda B’nin turuna geçilir.",
-                    ],
-                    [
-                      "flag",
-                      "Eşit puan beraberliktir. Süre kazananı değiştirmez.",
-                    ],
+                    ["book-open", t("demo.sameQuestions")],
+                    ["star", t("demo.scoring")],
+                    ["users", t("demo.order")],
+                    ["flag", t("demo.tieRule")],
                   ].map(([icon, text]) => (
                     <View
                       key={text}
@@ -207,7 +196,7 @@ export function DuelScreen() {
                   ))}
                 </Card>
                 <Button
-                  title="Demo Maç Oluştur"
+                  title={t("demo.create")}
                   icon="zap"
                   variant="orange"
                   onPress={() => {
@@ -225,16 +214,13 @@ export function DuelScreen() {
                     <View style={s.row}>
                       <Icon name="mail" color={c.deepBlue} />
                       <Txt size={20} weight="heavy">
-                        Yalnızca bu cihazda geçerli
+                        {t("demo.deviceOnly")}
                       </Txt>
                     </View>
-                    <Txt>
-                      Oyuncu A ve B aynı soru setinde yarışacak. Sonuçlar tek
-                      oyunculu puan, XP veya rozetlerine eklenmez.
-                    </Txt>
+                    <Txt>{t("demo.noXp")}</Txt>
                     {state === "created" ? (
                       <Button
-                        title="Demo Daveti Oluştur"
+                        title={t("demo.invite")}
                         icon="mail"
                         variant="blue"
                         onPress={() => act({ type: "invite" })}
@@ -250,7 +236,7 @@ export function DuelScreen() {
                           }}
                         >
                           <Txt color={c.darkGold} weight="bold">
-                            DEMO DAVET KODU
+                            {t("demo.code")}
                           </Txt>
                           <Txt
                             color={c.navy}
@@ -259,13 +245,9 @@ export function DuelScreen() {
                             selectable
                           >{`DEMO-${match.id.slice(-8).toUpperCase()}`}</Txt>
                         </View>
-                        <Txt color={theme.muted}>
-                          Bu bir internet bağlantısı değildir; başka cihazda
-                          kullanılamaz ve kimseye gönderilmez. Demo maç 24 saat
-                          içinde tamamlanabilir.
-                        </Txt>
+                        <Txt color={theme.muted}>{t("demo.codeDetail")}</Txt>
                         <Button
-                          title="Oyuncu A Olarak Başla"
+                          title={t("demo.startA")}
                           icon="play"
                           variant="orange"
                           onPress={() => start("a")}
@@ -277,15 +259,22 @@ export function DuelScreen() {
                 {state === "in_progress" && (
                   <Card style={{ gap: 14 }}>
                     <Txt size={21} weight="heavy">
-                      {match.activeRole === "a" ? "Oyuncu A" : "Oyuncu B"}{" "}
-                      turuna devam et
+                      {t("demo.resumePlayer", {
+                        player:
+                          match.activeRole === "a"
+                            ? t("demo.playerA")
+                            : t("demo.playerB"),
+                      })}
                     </Txt>
                     <Txt>
-                      {match.players[match.activeRole!].session?.answers.length}
-                      /10 yanıt kaydedildi. Seçilen yanıtlar değiştirilemez.
+                      {t("demo.answered", {
+                        count:
+                          match.players[match.activeRole!].session?.answers
+                            .length ?? 0,
+                      })}
                     </Txt>
                     <Button
-                      title="Demo Turuna Devam Et"
+                      title={t("demo.resume")}
                       icon="play"
                       onPress={() => router.push("/duel/play")}
                     />
@@ -321,7 +310,11 @@ export function DuelScreen() {
                                   size={18}
                                   style={{ flexShrink: 1 }}
                                 >
-                                  {p.name}
+                                  {language === "tr"
+                                    ? p.name
+                                    : t("demo.demoPlayer", {
+                                        slot: role === "a" ? "A" : "B",
+                                      })}
                                 </Txt>
                               </View>
                               <Icon
@@ -335,13 +328,16 @@ export function DuelScreen() {
                               color={theme.dark ? c.gold : c.teal}
                             >
                               {summary
-                                ? `${summary.score} puan`
-                                : "Tur bekleniyor"}
+                                ? t("demo.points", { score: summary.score })
+                                : t("demo.roundPending")}
                             </Txt>
                             <Txt color={theme.muted}>
                               {summary
-                                ? `${summary.correct} doğru · ${summary.wrong} yanlış`
-                                : "Oyuncu B henüz yanıtlamadı."}
+                                ? t("demo.answers", {
+                                    correct: summary.correct,
+                                    wrong: summary.wrong,
+                                  })
+                                : t("demo.bPending")}
                             </Txt>
                           </Card>
                         );
@@ -350,7 +346,7 @@ export function DuelScreen() {
                     {state === "waiting_for_result" &&
                       (match.players.b.result ? (
                         <Button
-                          title="Maç Sonucunu Gör"
+                          title={t("demo.resolve")}
                           icon="award"
                           onPress={() => act({ type: "resolve" })}
                         />
@@ -358,16 +354,12 @@ export function DuelScreen() {
                         <>
                           <Card style={{ gap: 9, backgroundColor: c.paleGold }}>
                             <Txt color={c.darkGold} weight="heavy">
-                              Oyuncu A turunu bitirdi.
+                              {t("demo.aFinished")}
                             </Txt>
-                            <Txt color={c.ink}>
-                              Demo Oyuncu B’nin turu bekleniyor. Şimdi aynı
-                              cihazda B rolüne geçebilirsin; gerçek bir rakibe
-                              bildirim gitmedi.
-                            </Txt>
+                            <Txt color={c.ink}>{t("demo.bNext")}</Txt>
                           </Card>
                           <Button
-                            title="Demo Oyuncu B’ye Geç"
+                            title={t("demo.switchB")}
                             icon="users"
                             variant="blue"
                             onPress={() => start("b")}
@@ -380,38 +372,51 @@ export function DuelScreen() {
                   <Card>
                     <Txt>
                       {state === "expired"
-                        ? "Bu yerel demo maçın 24 saatlik süresi doldu. Yarım kalan maç için kazanan belirlenmez."
-                        : "Demo maç kapatıldı. Yarım kalan maç için kazanan belirlenmez."}{" "}
-                      Tek oyunculu kayıtların korunuyor.
+                        ? t("demo.expiredDetail")
+                        : t("demo.cancelledDetail")}{" "}
+                      {t("demo.soloSafe")}
                     </Txt>
                   </Card>
                 )}
                 {state === "completed" && (
                   <>
                     <Button
-                      title={
-                        review ? "Yanıtları Gizle" : "Yanıtları Birlikte İncele"
-                      }
+                      title={review ? t("demo.hide") : t("demo.review")}
                       icon="book-open"
                       variant="outline"
                       onPress={() => setReview(!review)}
                     />
                     {sourceError && (
                       <Txt accessibilityRole="alert" color={c.danger}>
-                        Kaynak açılamadı. İnternet bağlantını kontrol
-                        edebilirsin.
+                        {t("demo.sourceError")}
                       </Txt>
                     )}
                     {review &&
                       match.manifest.questionIds.map((id, i) => {
-                        const q = gameQuestion(match.players.a.result!, id)!;
+                        let q;
+                        try {
+                          q = localizedGameQuestion(
+                            match.players.a.result!,
+                            id,
+                            language,
+                          );
+                        } catch (error) {
+                          if (!(error instanceof TranslationUnavailable))
+                            throw error;
+                        }
+                        if (!q)
+                          return (
+                            <Card key={id}>
+                              <Txt>{t("language.unavailable")}</Txt>
+                            </Card>
+                          );
                         return (
                           <Card key={id} style={{ gap: 10 }}>
                             <Txt weight="heavy" size={18}>
                               {i + 1}. {q.text}
                             </Txt>
                             <Txt>
-                              Oyuncu A:{" "}
+                              {t("demo.answerA")}{" "}
                               {
                                 q.options[
                                   match.players.a.result!.answers[i]!.option
@@ -419,7 +424,7 @@ export function DuelScreen() {
                               }
                             </Txt>
                             <Txt>
-                              Oyuncu B:{" "}
+                              {t("demo.answerB")}{" "}
                               {
                                 q.options[
                                   match.players.b.result!.answers[i]!.option
@@ -430,7 +435,8 @@ export function DuelScreen() {
                               weight="bold"
                               color={theme.dark ? c.tealLight : c.successInk}
                             >
-                              Doğru yanıt: {q.options[q.correct]}
+                              {t("demo.correct")}
+                              {q.options[q.correct]}
                             </Txt>
                             <Txt>{q.explanation}</Txt>
                             <Button
@@ -451,9 +457,7 @@ export function DuelScreen() {
                 {terminal(match.state) && (
                   <Button
                     title={
-                      state === "completed"
-                        ? "Tekrar Demo Maç Yap"
-                        : "Yeni Demo Maç Oluştur"
+                      state === "completed" ? t("demo.again") : t("demo.new")
                     }
                     icon="rotate-cw"
                     variant="orange"
@@ -465,7 +469,7 @@ export function DuelScreen() {
                 )}
                 {!terminal(match.state) && (
                   <Button
-                    title="Demo Maçı İptal Et"
+                    title={t("demo.cancel")}
                     icon="x"
                     variant="outline"
                     onPress={() => setCancel(true)}
@@ -476,22 +480,18 @@ export function DuelScreen() {
           </>
         )}
         <Txt color={theme.muted} size={12}>
-          Demo ilerlemesi bu cihazda ayrı tutulur. Yeni demo oluşturunca önceki demo değiştirilir;
-          tek oyunculu geçmişin korunur.
+          {t("demo.storage")}
         </Txt>
       </View>
       <Dialog
         visible={cancel}
-        title="Demo maç iptal edilsin mi?"
+        title={t("demo.cancelQuestion")}
         onClose={() => setCancel(false)}
       >
-        <Txt>
-          Bu maç kapanır ve kalan tur oynanamaz. Tek oyunculu puanların
-          etkilenmez.
-        </Txt>
-        <Button title="Maça devam et" onPress={() => setCancel(false)} />
+        <Txt>{t("demo.cancelDetail")}</Txt>
+        <Button title={t("demo.keep")} onPress={() => setCancel(false)} />
         <Button
-          title="Evet, demo maçı iptal et"
+          title={t("demo.cancelConfirm")}
           variant="outline"
           onPress={() => {
             act({ type: "cancel" });

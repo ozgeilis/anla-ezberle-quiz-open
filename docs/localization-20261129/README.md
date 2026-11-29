@@ -6,7 +6,7 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-3,000 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
+3,000 question drafts, 0 release-approved; 1,452 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
 gameplay is not ready: editorial release approval, remaining presentation and hosted
 email/native acceptance remain. Current details are generated in
@@ -56,9 +56,9 @@ translation-status.json; this is a draft PR, not a release candidate.
   missing and mismatched versions throw a typed unavailable error; no Turkish fallback.
   An online prompt projection returns only prompt/options, never adds answer/review
   fields. It retains the server's shuffled option order and does not mutate payloads.
-- Round-language binding utility is tested in isolation, **not yet integrated into
-  all solo/demo/online/live render paths**. No end-to-end mid-round language acceptance
-  is claimed. Existing active Turkish questions have not been rewritten.
+- Round-language binding is integrated into solo, mounted demo, async and live
+  presentation. Full end-to-end mid-round/cold-process acceptance is still pending.
+  Existing active Turkish question records have not been rewritten.
 
 ## Controlled content batches
 
@@ -96,7 +96,9 @@ names and narration terminology still need focused editorial review before appro
   exercises tr-TR / en-US / fr-FR and persistence; its result must be checked, not
   inferred from the manual browser session. No production language override was added.
 - `protected-source.json`: frozen banks, game engine, scoring, persistence schema,
-  ads, Auth transports/verification, live transport/types/rules, backend and store-build configuration stay byte-identical.
+  Auth transports/verification, ad policy/runtime, live requests/rules, backend and
+  store-build configuration stay byte-identical. Narrow caption/spoken-copy/type
+  exceptions are recorded in protected-source.json and separately compared.
 
 ## Browser observations
 
@@ -216,9 +218,9 @@ notification read state, request body or provider subscription was changed.
 
 ## Remaining mandatory work
 
-1. Finish sample semantic/source review, then translate the other 1,400 questions in
-   traceable batches without regenerating the current 1,600. Mark ambiguous items for
-   review; approve only genuinely reviewed content.
+1. Complete semantic/source review of the 3,000 existing English drafts. Resolve
+   flagged terminology, source qualifications and difficulty without regenerating
+   accepted drafts; approve only genuinely reviewed content.
 2. Complete every remaining UI/domain/error/email/notification message and dynamic
    date/number formatting. The candidate inventory still contains untranslated text.
 3. Integrate approved translations into local/daily/Quick Play, result review,
@@ -623,3 +625,29 @@ presentation, hosted email templates and signed-in bilingual/native acceptance.
 The 2,525 checkpoint ff41794 passed 545 automated tests and real Chromium
 tr-TR/en-US/fr-FR guest/persistence fixtures (46303873120), plus isolated
 v74/live-contract acceptance (46303873144). New content is audited separately.
+
+### Demo presentation completion
+
+The local prototype duel now uses the shared dictionary for its lobby, roles,
+results and review controls. The quiz renderer binds its demo language per
+mounted session instead of forcing Turkish. English demo questions and review
+use the same exact-bank adapter as solo play; unapproved/old-bank content shows
+an explicit unavailable message. No default draft opt-in, new game state,
+persistence key, grading, timers or ad trigger is added. Raw provider errors
+use the existing safe English failure message.
+
+One spoken live answer acknowledgement accepts optional view-supplied copy
+through a ref; the original Turkish default, requests, stored errors and
+subscriptions remain canonical. This file is a narrow documented exception
+to byte protection and its inverse diff is checked separately. Native
+screen-reader acceptance and hosted signed-in gameplay are still pending.
+
+The banner's live/test caption also uses shared TR/EN keys. An inverse source
+comparison confirms the SDK, width handling, loading/error state and callbacks
+are unchanged; no advertising policy, frequency, UMP or ATT decision changes.
+Demo interaction callbacks (16) and the existing operation callbacks (39)
+remain equivalent. Targeted localization/demo/ads tests: 58 passed. The first
+new demo fixture mistakenly asserted object identity for registry projections;
+its corrected assertion compares immutable content, and the two-player 20-answer
+fixture now verifies 1,000/900-point canonical results with draft presentation.
+This is an automated fixture, not native or physical game acceptance.

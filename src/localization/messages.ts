@@ -1,3 +1,4 @@
+import { demoMessages } from "./demo-messages";
 import { liveMessages } from "./live-messages";
 import { shellMessages } from "./shell-messages";
 import { rankingMessages } from "./ranking-messages";
@@ -18,6 +19,7 @@ import { catalogueMessages } from "./catalogue-messages";
 /** Stable presentation keys. Game IDs, backend keys and error codes stay unchanged. */
 export const messages = {
   tr: {
+    ...demoMessages.tr,
     ...catalogueMessages.tr,
     ...authMessages.tr,
     ...socialMessages.tr,
@@ -125,9 +127,10 @@ export const messages = {
       "Dil tercihin kaydedildi. Devam eden turun soru sırası ve cevapların korunur; soru dili yeni turda değişir.",
     "language.unavailable": "Bu içerik için onaylı İngilizce çeviri henüz yok.",
     "language.preview":
-      "İngilizce geliştirme önizlemesidir. Arayüzün ve soru bankasının tamamı henüz çevrilmedi.",
+      "İngilizce geliştirme önizlemesidir. Çevirilerin son incelemesi ve tüm oyun akışlarının kabulü henüz tamamlanmadı.",
   },
   en: {
+    ...demoMessages.en,
     ...catalogueMessages.en,
     ...authMessages.en,
     ...socialMessages.en,
@@ -236,7 +239,7 @@ export const messages = {
     "language.unavailable":
       "An approved English translation is not yet available for this content.",
     "language.preview":
-      "English development preview: the interface and question bank are not fully translated yet.",
+      "English development preview: final translation review and acceptance of all game flows are not yet complete.",
   },
 } as const;
 export type MessageKey = keyof typeof messages.tr;

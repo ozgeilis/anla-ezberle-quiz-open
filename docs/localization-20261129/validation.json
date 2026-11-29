@@ -577,5 +577,35 @@
     "wholeRepositoryLint": "passed",
     "canonicalProtectionAnd39Callbacks": "passed",
     "frozenFingerprintOptionIdentityAudit": "passed"
+  },
+  "demoPresentation": {
+    "typedUiKeys": 1452,
+    "targetedLocalizationDemoAndAdsPassed": 58,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "demoInteractionCallbacksUnchanged": 16,
+    "existingOperationCallbacksUnchanged": 39,
+    "liveTransportDifference": "only optional spoken acknowledgement",
+    "bannerDifference": "only live/test caption",
+    "runtimeDraftOptIn": false,
+    "fullEnglishGameplayAccepted": false,
+    "nativePhysicalAccepted": false,
+    "browser": "pending next CI",
+    "fixtureCorrection": "Object identity assertion replaced with deep content equality for independent registry projections; no application correction required."
+  },
+  "checkpoint3000Ci": {
+    "commit": "b04b780",
+    "localizationRun": 46305562727,
+    "v74AndLiveScopeRun": 46305562724,
+    "conclusion": "success",
+    "physicalDeviceTested": false
+  },
+  "emailCopyDraft": {
+    "languages": ["tr", "en"],
+    "actions": ["confirmation", "recovery"],
+    "generatedConfirmationUrlKept": true,
+    "languageRoutingImplemented": false,
+    "installedInHostedAuth": false,
+    "realEmailAcceptance": false
   }
 }

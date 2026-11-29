@@ -222,7 +222,13 @@ function LiveController({
     theme = useTheme(),
     { width } = useWindowDimensions();
   const actor = session?.user.id;
-  const live = useLiveRoom(actor, inbox.ready, code, initialRoom),
+  const live = useLiveRoom(
+      actor,
+      inbox.ready,
+      code,
+      initialRoom,
+      tr("live.announce.locked"),
+    ),
     { room } = live;
   const [join, setJoin] = useState(code ?? ""),
     [notice, setNotice] = useState(""),

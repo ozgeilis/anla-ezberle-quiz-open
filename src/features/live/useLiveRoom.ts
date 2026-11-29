@@ -41,7 +41,13 @@ export function useLiveRoom(
   ready: boolean,
   code?: string,
   initialRoom?: string,
+  answerLockedAnnouncement = "Yanıtın kilitlendi. Doğru cevap süre bitince gösterilecek.",
 ) {
+  // Presentation is supplied by the view; requests and stored server messages stay canonical.
+  const announcement = useRef(answerLockedAnnouncement);
+  useEffect(() => {
+    announcement.current = answerLockedAnnouncement;
+  }, [answerLockedAnnouncement]);
   const [room, setRoom] = useState<LiveRoom | null>(null),
     [combinations, setCombinations] = useState<LiveCombination[]>([]),
     [rooms, setRooms] = useState<LiveListItem[]>([]),
@@ -337,10 +343,7 @@ export function useLiveRoom(
     }
     const next = await run("room_answer", value);
     if (!next) await refresh();
-    else
-      AccessibilityInfo.announceForAccessibility(
-        "Yanıtın kilitlendi. Doğru cevap süre bitince gösterilecek.",
-      );
+    else AccessibilityInfo.announceForAccessibility(announcement.current);
   };
   const create = async () => {
     if (!actor || createLock.current) return;

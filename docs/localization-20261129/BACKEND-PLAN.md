@@ -55,12 +55,38 @@ infer v74 from current flags.
 
 App labels and email body templates are different systems. Existing verified sessions,
 PKCE, nonce, callback validation, recovery and account deletion must stay unchanged.
-English Supabase email templates/custom mail localization have not been implemented.
+English confirmation/recovery copy is prepared in `email-templates.draft.json`;
+template installation and language selection have not been implemented or accepted.
 Do not claim the confirmation/recovery email is English merely because its app page is.
 A later template plan may use a user-controlled presentation-language value, validated
 against tr/en, solely for rendering; it must never determine authorization/RLS. Hosted
 email/hook/template changes and any user metadata write require the relevant separate
 approval under the no-live-mutation boundary.
+
+The current official [template variables](https://supabase.com/docs/guides/auth/auth-email-templates)
+include the generated confirmation URL and user metadata. Keep the generated URL
+intact; these draft bodies do not reconstruct token, hash, action type or redirect
+parameters. Do not place user metadata in authorization or RLS decisions. The
+official [Send Email Hook](https://supabase.com/docs/guides/auth/auth-hooks/send-email-hook)
+can localize mail, but replaces the built-in sender; adding a hook solely for
+this task is not yet justified.
+
+Before any hosted rollout:
+
+1. Capture existing confirmation/recovery subjects, bodies and redirect allow-list
+   privately for rollback; never commit a real confirmation URL or token.
+2. In isolation, validate a tr/en-only presentation value from new signup and
+   authenticated preference updates. Never update another account or infer phone
+   language from IP. Existing accounts without a value need an explicit legacy
+   fallback; an anonymous reset cannot safely assume the caller owns the account.
+3. Verify each real local email action through the existing PKCE/callback flow,
+   including resend, wrong/expired links, both languages and unchanged cooldowns.
+   Plain HTML rendering is not proof of successful Auth exchange.
+4. Obtain separate approval for the exact hosted template/preference plan. Restore
+   prior templates if acceptance fails; keep users, sessions and Auth security.
+
+The draft does not enable SMTP, confirmations, signup, a mail hook or a user-data
+write. Hosted English email acceptance remains a release blocker.
 
 ## Read-only hosted contract inspection (2026-11-29)
 

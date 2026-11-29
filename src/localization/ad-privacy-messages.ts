@@ -1,6 +1,8 @@
 /** Translates existing privacy statements; does not configure or request ads. */
 export const adPrivacyMessages = {
   tr: {
+    "ads.banner.live": "Reklam",
+    "ads.banner.test": "Test reklamı",
     "ads.privacy.title": "Reklam Gizlilik Tercihleri",
     "ads.privacy.live": "Bu sürüm Google AdMob reklamlarını kullanır.",
     "ads.privacy.test":
@@ -43,6 +45,8 @@ export const adPrivacyMessages = {
       "Reklam gizlilik işlemi tamamlanamadı. Oyuna devam edebilirsin.",
   },
   en: {
+    "ads.banner.live": "Advertisement",
+    "ads.banner.test": "Test ad",
     "ads.privacy.title": "Ad Privacy Preferences",
     "ads.privacy.live": "This version uses Google AdMob ads.",
     "ads.privacy.test": "This test version uses only Google's test ads.",

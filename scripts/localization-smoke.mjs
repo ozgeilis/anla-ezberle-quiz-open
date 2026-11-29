@@ -251,6 +251,28 @@ try {
     await page
       .getByRole("button", { name: "Return home", exact: true })
       .waitFor();
+    await page.goto(`${origin}/duel`);
+    await page
+      .getByRole("heading", { name: "Challenge a friend", exact: true })
+      .waitFor();
+    await page
+      .getByText("10 questions. Two players. One duel.", { exact: true })
+      .waitFor();
+    await page
+      .getByText("Local Demo · No online connection", { exact: true })
+      .waitFor();
+    assert(
+      !/Oyuncu|Düello|Arkadaşına/.test(await page.locator("body").innerText()),
+    );
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    );
+    await page.screenshot({
+      path: join(output, `${locale}-english-demo.png`),
+      fullPage: true,
+    });
     await page.goto(`${origin}/online`);
     await page.getByText("Sign in", { exact: true }).first().waitFor();
     const email = page.getByRole("textbox", { name: "Email", exact: true });
@@ -349,6 +371,7 @@ try {
       englishEmptyQuizAndReviewCopy: true,
       englishGuestRankingAndPersonalRecords: true,
       englishLiveGuestAndCodePreservation: true,
+      englishPrototypeDemoEntryCopy: true,
       incompleteEnglishGameBlocked: true,
     });
     await ctx.close();

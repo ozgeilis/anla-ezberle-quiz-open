@@ -33,7 +33,6 @@
     "src/features/online/types.ts",
     "src/domain/profile/avatars.ts",
     "src/features/audio/SoundProvider.tsx",
-    "src/features/ads/AdBanner.tsx",
     "src/features/ads/AdProvider.tsx",
     "src/features/ads/adConfig.ts",
     "src/features/ads/adPolicy.ts",
@@ -73,7 +72,6 @@
     "src/features/ranking/useLeaderboard.ts",
     "src/features/online/leaderboard.ts",
     "src/storage/startNotice.ts",
-    "src/features/live/useLiveRoom.ts",
     "src/domain/live",
     ":(exclude)supabase/migrations/20261129190033_live_content_scope_localization.sql",
     ":(exclude)supabase/tests/live_content_scope_localization.sql"
@@ -110,5 +108,15 @@
     "appliedToHosted": false,
     "isolatedAcceptance": "passed 46299555988 at d60eccc"
   },
-  "liveTypeBoundary": "Only optional contentScope response metadata added; all existing type fields preserved. Source byte comparison after removing this addition is recorded in online-result-boundaries.json."
+  "liveTypeBoundary": "Only optional contentScope response metadata added; all existing type fields preserved. Source byte comparison after removing this addition is recorded in online-result-boundaries.json.",
+  "presentationOnlyLiveAnnouncement": {
+    "file": "src/features/live/useLiveRoom.ts",
+    "scope": "Optional view-supplied spoken answer acknowledgement; original Turkish default preserved. Request bodies, callback dependencies, persistence, subscriptions and server messages unchanged.",
+    "requiresSeparateSourceEquivalenceCheck": true
+  },
+  "bannerLabelOnly": {
+    "file": "src/features/ads/AdBanner.tsx",
+    "scope": "Only live/test caption uses shared dictionary; mode, SDK Banner identity, dimensions, loaded/failed state and callbacks remain identical.",
+    "requiresSeparateSourceEquivalenceCheck": true
+  }
 }
