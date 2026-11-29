@@ -1,13 +1,13 @@
 {
   "turkishQuestions": 3000,
-  "englishDrafts": 640,
+  "englishDrafts": 880,
   "initialSampleDrafts": 80,
-  "sourceFingerprintAndOptionIdentityValidated": 640,
-  "sourceComparedByAgent": 640,
+  "sourceFingerprintAndOptionIdentityValidated": 880,
+  "sourceComparedByAgent": 880,
   "independentlyExpertApproved": 0,
   "releaseApprovedEnglishQuestions": 0,
-  "remainingToTranslate": 2360,
-  "translatedUiKeys": 1181,
+  "remainingToTranslate": 2120,
+  "translatedUiKeys": 1242,
   "batches": {
     "initial-sample-quran": {
       "questionIds": [
@@ -106,6 +106,306 @@
         "q49-biruni-001",
         "q59-katib-kesf",
         "q68-buhari-vefat"
+      ],
+      "releaseApproved": 0
+    },
+    "general-010-20261129": {
+      "questionIds": [
+        "q48-ebu-hureyre-027",
+        "q48-ebu-hureyre-028",
+        "q49-biruni-002",
+        "q49-biruni-003",
+        "q49-biruni-004",
+        "q49-biruni-005",
+        "q49-biruni-006",
+        "q49-biruni-007",
+        "q49-biruni-008",
+        "q49-ihya-017",
+        "q49-ihya-018",
+        "q49-ihya-019",
+        "q49-ihya-020",
+        "q49-ihya-021",
+        "q49-ihya-022",
+        "q49-ihya-023",
+        "q49-ihya-024",
+        "q49-kutub-025",
+        "q49-kutub-026",
+        "q49-kutub-027"
+      ],
+      "releaseApproved": 0
+    },
+    "history-010-20261129": {
+      "questionIds": [
+        "q47-beyat-015",
+        "q47-beyat-016",
+        "q47-beyat-017",
+        "q47-beyat-018",
+        "q48-esma-001",
+        "q48-esma-002",
+        "q48-esma-003",
+        "q48-esma-004",
+        "q48-esma-005",
+        "q48-esma-006",
+        "q48-esma-007",
+        "q48-ummu-seleme-008",
+        "q48-ummu-seleme-009",
+        "q48-ummu-seleme-010",
+        "q48-ummu-seleme-011",
+        "q48-ummu-seleme-012",
+        "q48-ummu-seleme-013",
+        "q48-ummu-seleme-014",
+        "q48-hicret-015",
+        "q48-hicret-016"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-010-20261129": {
+      "questionIds": [
+        "q57-musadeniz",
+        "q57-davudzebur",
+        "q57-davudcalut",
+        "q61-hud-ad",
+        "q61-hud-ahkaf",
+        "q61-hud-firtina",
+        "q61-hud-sure",
+        "q61-hud-bina",
+        "q61-salihpeygamber-semud",
+        "q61-salihpeygamber-deve",
+        "q61-salihpeygamber-su",
+        "q61-salihpeygamber-zarar",
+        "q61-salihpeygamber-hocr",
+        "q61-salihpeygamber-birlik",
+        "q61-salihpeygamber-son",
+        "q61-meryem-annesi",
+        "q61-meryem-himaye",
+        "q61-meryem-ruya",
+        "q61-meryem-dogum",
+        "q61-meryem-sus"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-010-20261129": {
+      "questionIds": [
+        "q44-insirah-4",
+        "q44-insirah-5",
+        "q44-insirah-7",
+        "q44-insirah-8",
+        "q44-tin-2",
+        "q44-tin-3",
+        "q44-tin-6",
+        "q53-fecr-001",
+        "q53-fecr-002",
+        "q53-fecr-003",
+        "q53-fecr-004",
+        "q53-fecr-005",
+        "q53-fecr-006",
+        "q53-fecr-007",
+        "q53-fecr-008",
+        "q53-fecr-009",
+        "q53-beled-010",
+        "q53-beled-011",
+        "q53-beled-012",
+        "q53-beled-013"
+      ],
+      "releaseApproved": 0
+    },
+    "history-009-20261129": {
+      "questionIds": [
+        "learn-history-019",
+        "learn-women-007",
+        "learn-women-009",
+        "q45-biruni-konu",
+        "q45-biruni-yil",
+        "q45-biruni-sehir",
+        "q47-bedir-001",
+        "q47-bedir-002",
+        "q47-bedir-003",
+        "q47-bedir-004",
+        "q47-bedir-005",
+        "q47-bedir-006",
+        "q47-bedir-007",
+        "q47-hudeybiye-008",
+        "q47-hudeybiye-009",
+        "q47-hudeybiye-010",
+        "q47-hudeybiye-011",
+        "q47-hudeybiye-012",
+        "q47-hudeybiye-013",
+        "q47-beyat-014"
+      ],
+      "releaseApproved": 0
+    },
+    "general-009-20261129": {
+      "questionIds": [
+        "q47-hac-036",
+        "q47-hac-037",
+        "q47-hac-038",
+        "q47-hac-039",
+        "q47-hac-040",
+        "q47-vakfe-041",
+        "q47-vakfe-042",
+        "q47-vakfe-043",
+        "q47-vakfe-044",
+        "q47-teyemmum-045",
+        "q47-teyemmum-046",
+        "q47-teyemmum-047",
+        "q47-oruç-048",
+        "q47-oruç-049",
+        "q47-oruç-050",
+        "q48-ebu-hureyre-022",
+        "q48-ebu-hureyre-023",
+        "q48-ebu-hureyre-024",
+        "q48-ebu-hureyre-025",
+        "q48-ebu-hureyre-026"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-009-20261129": {
+      "questionIds": [
+        "q50-zekeriyya-022",
+        "q50-zekeriyya-023",
+        "q57-nuh950",
+        "q57-nuhalay",
+        "q57-nuhcift",
+        "q57-nuhogul",
+        "q57-yunuszun",
+        "q57-yunuskura",
+        "q57-yunusbitki",
+        "q57-yunuskavim",
+        "q57-yusufruya",
+        "q57-yusufzindan",
+        "q57-yusufgomlek",
+        "q57-yusufbagis",
+        "q57-suaybmed",
+        "q57-suaybolcu",
+        "q57-suaybeyke",
+        "q57-musaasa",
+        "q57-musayed",
+        "q57-musaharun"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-009-20261129": {
+      "questionIds": [
+        "q43-abese-25",
+        "q43-abese-29",
+        "q43-abese-32",
+        "q43-mutaffifin-1",
+        "q43-mutaffifin-2",
+        "q43-mutaffifin-4",
+        "q43-mutaffifin-9",
+        "q44-leyl-5",
+        "q44-leyl-8",
+        "q44-leyl-11",
+        "q44-leyl-12",
+        "q44-leyl-18",
+        "q44-leyl-20",
+        "q44-duha-3",
+        "q44-duha-4",
+        "q44-duha-6",
+        "q44-duha-9",
+        "q44-duha-10",
+        "q44-duha-11",
+        "q44-insirah-1"
+      ],
+      "releaseApproved": 0
+    },
+    "history-008-20261129": {
+      "questionIds": [
+        "learn-history-007",
+        "learn-history-008",
+        "learn-history-009",
+        "learn-history-011",
+        "learn-history-012",
+        "learn-history-013",
+        "learn-history-014",
+        "learn-history-015",
+        "learn-history-016",
+        "learn-history-017",
+        "learn-history-018",
+        "learn-history-020",
+        "learn-women-015",
+        "learn-women-016",
+        "learn-women-019",
+        "learn-women-024",
+        "learn-women-025",
+        "learn-women-026",
+        "learn-women-027",
+        "learn-women-028"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-008-20261129": {
+      "questionIds": [
+        "q50-hud-002",
+        "q50-hud-003",
+        "q50-hud-004",
+        "q50-hud-005",
+        "q50-suayb-006",
+        "q50-suayb-007",
+        "q50-suayb-008",
+        "q50-suayb-009",
+        "q50-suayb-010",
+        "q50-suayb-011",
+        "q50-lut-012",
+        "q50-lut-013",
+        "q50-lut-014",
+        "q50-lut-015",
+        "q50-lut-016",
+        "q50-zekeriyya-017",
+        "q50-zekeriyya-018",
+        "q50-zekeriyya-019",
+        "q50-zekeriyya-020",
+        "q50-zekeriyya-021"
+      ],
+      "releaseApproved": 0
+    },
+    "general-008-20261129": {
+      "questionIds": [
+        "learn-dua-019",
+        "learn-dua-020",
+        "learn-dua-011",
+        "learn-dua-015",
+        "learn-dua-014",
+        "q45-haldun-mukaddime",
+        "q45-haldun-umran",
+        "q45-haldun-bedevi",
+        "q45-haldun-ilim",
+        "q45-cezeri-kitap",
+        "q45-cezeri-saat",
+        "q45-cezeri-tulumba",
+        "q45-cezeri-amir",
+        "q45-ibnsina-kitap",
+        "q45-ibnsina-ilac",
+        "q45-ibnsina-organ",
+        "q45-ibnsina-recete",
+        "q45-harizmi-eser",
+        "q45-harizmi-donem",
+        "q47-hac-035"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-008-20261129": {
+      "questionIds": [
+        "q42-lokman-28",
+        "q42-lokman-29",
+        "q42-lokman-31",
+        "q42-lokman-34",
+        "q43-mulk-3",
+        "q43-mulk-8",
+        "q43-mulk-10",
+        "q43-mulk-13",
+        "q43-mulk-15",
+        "q43-mulk-30",
+        "q43-insan-3",
+        "q43-insan-8",
+        "q43-insan-9",
+        "q43-insan-12",
+        "q43-nebe-6",
+        "q43-nebe-8",
+        "q43-nebe-9",
+        "q43-nebe-10",
+        "q43-abese-1",
+        "q43-abese-24"
       ],
       "releaseApproved": 0
     },
@@ -812,6 +1112,50 @@
   },
   "editorialFlags": [
     {
+      "id": "q48-esma-006",
+      "note": "Transliterations of Turkish bookbinding terms retained as named distractors; review terminology and English difficulty."
+    },
+    {
+      "id": "q61-meryem-ruya",
+      "note": "Retains the named rendering's ruh terminology as spirit, distinguished from nafs/soul in the distractors. Review terminology and cross-language difficulty."
+    },
+    {
+      "id": "q61-meryem-sus",
+      "note": "Retains Kur'an Yolu's explicit silence-vow interpretation; not a general retranslation of sawm as abstinence from food. Review the named rendering."
+    },
+    {
+      "id": "q53-fecr-006",
+      "note": "English paraphrase of the named Diyanet Turkish rendering, not a quotation from an English Qur'an edition. Review semantic equivalence and difficulty."
+    },
+    {
+      "id": "q47-oruç-050",
+      "note": "The question inherently tests a Turkish word and Persian etymology. Those terms are retained; English-language recognizability/difficulty needs review."
+    },
+    {
+      "id": "q57-nuhcift",
+      "note": "Preserves the explicitly named Turkish rendering rather than selecting a different English translation tradition. Review wording, interpretation and cross-language difficulty before release approval."
+    },
+    {
+      "id": "q44-duha-4",
+      "note": "Preserves the explicitly named Turkish rendering rather than selecting a different English translation tradition. Review wording, interpretation and cross-language difficulty before release approval."
+    },
+    {
+      "id": "q44-duha-9",
+      "note": "Preserves the explicitly named Turkish rendering rather than selecting a different English translation tradition. Review wording, interpretation and cross-language difficulty before release approval."
+    },
+    {
+      "id": "q44-duha-10",
+      "note": "Preserves the explicitly named Turkish rendering rather than selecting a different English translation tradition. Review wording, interpretation and cross-language difficulty before release approval."
+    },
+    {
+      "id": "q50-lut-012",
+      "note": "Appearance of young men is attributed specifically to the cited TDV narrative; it is not presented as an explicit detail of Hud 11:77."
+    },
+    {
+      "id": "q45-haldun-bedevi",
+      "note": "Badawi/hadari are retained as the named Ibn Khaldun concepts; the rural/Bedouin versus urban explanation requires terminology and difficulty review rather than reducing all badawi life to nomadism."
+    },
+    {
       "id": "learn-women-017",
       "note": "Retains the Turkish cultural name Hala Sultan rather than translating it; recognition and cross-language difficulty need review."
     },
@@ -908,24 +1252,24 @@
   },
   "categoryAndDifficultyAllDrafts": {
     "quran": {
-      "easy": 93,
-      "medium": 52,
-      "hard": 15
+      "easy": 111,
+      "medium": 91,
+      "hard": 18
     },
     "prophets": {
-      "easy": 52,
-      "medium": 83,
-      "hard": 25
+      "easy": 58,
+      "medium": 130,
+      "hard": 32
     },
     "history": {
-      "easy": 39,
-      "medium": 85,
-      "hard": 36
+      "easy": 40,
+      "medium": 119,
+      "hard": 61
     },
     "general": {
-      "easy": 95,
-      "medium": 51,
-      "hard": 14
+      "easy": 106,
+      "medium": 76,
+      "hard": 38
     }
   },
   "fullEnglishReady": false,

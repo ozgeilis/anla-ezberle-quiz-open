@@ -1,0 +1,702 @@
+[
+  {
+    "id": "q48-ebu-hureyre-027",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "9a5ebcd5e9cc62f7308bac4449e208f9fb334bed53c935a755c9ef83269a28c4",
+    "question": "How does the TDV article heading record Abu Hurayrah's name?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "'Abdullah ibn Mas'ud"
+      },
+      {
+        "id": "o2",
+        "text": "'Abd al-Rahman ibn Sakhr"
+      },
+      {
+        "id": "o1",
+        "text": "'Abd al-Rahman ibn 'Awf"
+      },
+      {
+        "id": "o3",
+        "text": "'Abdullah ibn 'Amr"
+      }
+    ],
+    "explanation": "The TDV Encyclopaedia of Islam identifies Abu Hurayrah as 'Abd al-Rahman ibn Sakhr al-Dawsi. Different accounts of his earlier names also exist.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q48-ebu-hureyre-028",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "31f9b03d4692fa28c52e42095104f5bf51a25f5a2be4394eb731309a3bf6b3fe",
+    "question": "When Abu Hurayrah first arrived in Madinah, where did he go to join Prophet Muhammad in a conquest?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Hunayn"
+      },
+      {
+        "id": "o2",
+        "text": "Khaybar"
+      },
+      {
+        "id": "o1",
+        "text": "Makkah"
+      },
+      {
+        "id": "o3",
+        "text": "Ta'if"
+      }
+    ],
+    "explanation": "TDV states that Abu Hurayrah took part in part of the conquest of Khaybar and in subsequent campaigns.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-biruni-002",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "02bf72713ec1906ce4789b5af2ebc823d9c328641076b59798890c14a458fdcc",
+    "question": "According to TDV, which method is prominent in Al-Biruni's Tahqiq ma li-l-Hind?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Annual chronicles arranged by dynasty"
+      },
+      {
+        "id": "o3",
+        "text": "Cataloguing coins and inscriptions"
+      },
+      {
+        "id": "o4",
+        "text": "Listing rulers' treaties"
+      },
+      {
+        "id": "o2",
+        "text": "Comparative observation and description"
+      }
+    ],
+    "explanation": "TDV describes Al-Biruni's effort in Tahqiq ma li-l-Hind to understand Indian religions and culture, establish facts and make comparisons. This does not claim that every judgement in the work is impartial or that it covers no other subjects.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-biruni-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "7678248ca3e3b4960f1ff82340f8d8c3ecc1a2977f61f4faff14a4d6498c9867",
+    "question": "According to TDV, what is the modern name of the measurement field developed in Al-Biruni's Tahdid nihayat al-amakin?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Astronomy"
+      },
+      {
+        "id": "o3",
+        "text": "Optics"
+      },
+      {
+        "id": "o4",
+        "text": "Mechanics"
+      },
+      {
+        "id": "o2",
+        "text": "Geodesy"
+      }
+    ],
+    "explanation": "According to TDV, this work on distances, geographical locations, latitude and longitude relates to the field now called geodesy.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-biruni-004",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0c139669640d78ccaef56d7a27963eeb22eede5d2e18a6b669209d99293dc909",
+    "question": "In TDV's article on Al-Biruni, Al-Tafhim is described as an introduction to what?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "The astronomical sciences"
+      },
+      {
+        "id": "o1",
+        "text": "The profession of pharmacy"
+      },
+      {
+        "id": "o3",
+        "text": "Mineralogical research"
+      },
+      {
+        "id": "o4",
+        "text": "Historical writing"
+      }
+    ],
+    "explanation": "Al-Biruni's Al-Tafhim is an introduction to the astronomical sciences. It also includes mathematics, geography and the astrological concepts of its time.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-biruni-005",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "238860fb14afb0fb3101f819d88b76393e83002bdff68fff351531fc766896f8",
+    "question": "To which Ghaznavid ruler did Al-Biruni dedicate his famous astronomical encyclopaedia?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mahmud"
+      },
+      {
+        "id": "o3",
+        "text": "Sebuktegin"
+      },
+      {
+        "id": "o4",
+        "text": "Mawdud"
+      },
+      {
+        "id": "o2",
+        "text": "Mas'ud"
+      }
+    ],
+    "explanation": "The TDV article states that Al-Biruni dedicated his astronomical work Al-Qanun al-Mas'udi to the Ghaznavid ruler Mas'ud.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-biruni-006",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "35d2f91bdc52fd38015ea0562493bce37da045ac1eb7b8a985290c916a704ffe",
+    "question": "What is the main subject of the second part of Al-Biruni's Al-Jamahir?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Plants and medicines"
+      },
+      {
+        "id": "o3",
+        "text": "Stars and orbits"
+      },
+      {
+        "id": "o4",
+        "text": "Cities and coordinates"
+      },
+      {
+        "id": "o2",
+        "text": "Precious stones and minerals"
+      }
+    ],
+    "explanation": "Al-Biruni's Al-Jamahir contains information on mineralogy and precious stones. TDV lists it among his principal works.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-biruni-007",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b0a1ffdcb388334f1dd552fee4548e9324120e142a5ca2ea4a70299526c1fd3f",
+    "question": "Which medical field is prominent in Al-Biruni's Al-Saydalah fi al-tibb?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Anatomy"
+      },
+      {
+        "id": "o2",
+        "text": "Pharmacy"
+      },
+      {
+        "id": "o1",
+        "text": "Surgery"
+      },
+      {
+        "id": "o3",
+        "text": "Ophthalmology"
+      }
+    ],
+    "explanation": "Al-Saydalah fi al-tibb, one of Al-Biruni's last major works, brings together information on pharmacy, medicine and plants.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-biruni-008",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "56aa2872e555f580d79228608928e6a17a172b4172fc1d7c3eff572777f8bd20",
+    "question": "Around which CE year was Al-Biruni's book on India completed?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "1040"
+      },
+      {
+        "id": "o4",
+        "text": "1050"
+      },
+      {
+        "id": "o2",
+        "text": "1030"
+      },
+      {
+        "id": "o1",
+        "text": "1020"
+      }
+    ],
+    "explanation": "The TDV article on Al-Biruni states that Tahqiq ma li-l-Hind was completed in 421 AH, corresponding to 1030 CE.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-ihya-017",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0d23bb76d84317571f8084625c0bcaa700d7b34316ec254b4fe9b79392f3e1b6",
+    "question": "According to the etiquette of sneezing described by TDV, what is recommended while sneezing?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Tilting the head back"
+      },
+      {
+        "id": "o2",
+        "text": "Covering the mouth with a hand or handkerchief"
+      },
+      {
+        "id": "o3",
+        "text": "Rinsing the nose and mouth with water"
+      },
+      {
+        "id": "o4",
+        "text": "Pausing a conversation briefly"
+      }
+    ],
+    "explanation": "Covering the mouth while sneezing is included in good etiquette, encouraging both respectful behaviour and consideration for others.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-ihya-018",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "2b34f1e35ea90fce2544c7bf6481b29a18e14326bdf6b6f23b13e999622bcbfc",
+    "question": "Which two fields are primarily associated with the Ihya in TDV's introduction?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Sufism and ethics"
+      },
+      {
+        "id": "o1",
+        "text": "The principles of jurisprudence and theology"
+      },
+      {
+        "id": "o3",
+        "text": "Hadith methodology and narrator studies"
+      },
+      {
+        "id": "o4",
+        "text": "Qur'anic commentary methodology and recitation"
+      }
+    ],
+    "explanation": "Al-Ghazali's Ihya is particularly known for addressing the ethical and spiritual dimensions of religious life.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-ihya-019",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "621eef7622847ca70dcfbe2f72e35b2abbfb4011c17b5c0826395a43937a73d4",
+    "question": "Which agricultural activity does Al-Waqi'ah 56:63 ask people to reflect on?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Weighing produce"
+      },
+      {
+        "id": "o2",
+        "text": "Sowing seeds"
+      },
+      {
+        "id": "o3",
+        "text": "Pruning vines"
+      },
+      {
+        "id": "o4",
+        "text": "Digging a well"
+      }
+    ],
+    "explanation": "People are asked to reflect on the seeds they sow. The following verse asks who causes them to grow.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-ihya-020",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "db5a60b1d745754f6b6fca618202fa536ffd3c826687589d76eda206b134cb6e",
+    "question": "What does the first volume of the Ihya, titled Rub' al-'Ibadat, examine?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Moral faults that corrupt the heart"
+      },
+      {
+        "id": "o4",
+        "text": "Virtues that lead to salvation"
+      },
+      {
+        "id": "o2",
+        "text": "Acts of worship and their meaning"
+      },
+      {
+        "id": "o1",
+        "text": "Daily life and social relationships"
+      }
+    ],
+    "explanation": "The first section, Rub' al-'Ibadat, discusses acts of worship such as purification, Salah, Zakat, fasting, Hajj and Dhikr, also emphasising their inner meanings.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-ihya-021",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "11f9454f4bd59cf4b69b400faf41b151ac0dc16e07e11fc6918129103f170c2c",
+    "question": "Which two spiritual conditions are specifically exemplified alongside the outward rules of worship in the Ihya's first volume?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Chastity and contentment"
+      },
+      {
+        "id": "o3",
+        "text": "Generosity and compassion"
+      },
+      {
+        "id": "o4",
+        "text": "Forbearance and humility"
+      },
+      {
+        "id": "o2",
+        "text": "Sincerity and reverent attentiveness"
+      }
+    ],
+    "explanation": "The TDV article on the Ihya explains its emphasis on acts of the heart, such as ikhlas (sincerity) and khushu' (reverent attentiveness), alongside the outward rules of worship.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-ihya-022",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "fd369a97a79a5af7cd7d14557ec6475a700d5fb8a8755456b97285f3a7273812",
+    "question": "During which period of Al-Ghazali's life is the Ihya understood to have been written?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "His years of seclusion"
+      },
+      {
+        "id": "o1",
+        "text": "His teaching period in Baghdad"
+      },
+      {
+        "id": "o3",
+        "text": "His student years in Nishapur"
+      },
+      {
+        "id": "o4",
+        "text": "His early education in Tus"
+      }
+    ],
+    "explanation": "According to TDV, Ihya 'ulum al-din is among the works Al-Ghazali wrote during his period of seclusion between 1095 and 1105.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-ihya-023",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "23078068ea343f192e8396310165a0a9b16b52963fed0207e29b2b36d16b9ad9",
+    "question": "What central criticism of attitudes to knowledge does Al-Ghazali make in the Ihya's preface?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Scholars being unable to teach in distant lands"
+      },
+      {
+        "id": "o2",
+        "text": "Knowledge losing its purpose for the Hereafter and being reduced to outward form"
+      },
+      {
+        "id": "o1",
+        "text": "Education being limited to elite families"
+      },
+      {
+        "id": "o3",
+        "text": "Translations of religious works losing their original meaning"
+      }
+    ],
+    "explanation": "The TDV article describes the Ihya as a reforming response to problems such as religious and moral deterioration and the loss of substance in the sciences.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-ihya-024",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "7f6f60e5555bef97f717c4d6796bde46de6be3ea4f786073b06b61c919768854",
+    "question": "How many main subjects are discussed under the heading kitab in the Ihya's first volume?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Three"
+      },
+      {
+        "id": "o2",
+        "text": "Ten"
+      },
+      {
+        "id": "o3",
+        "text": "Twenty"
+      },
+      {
+        "id": "o4",
+        "text": "Forty"
+      }
+    ],
+    "explanation": "In TDV's description of its structure, the Ihya has four volumes, each examining ten subjects under the heading kitab.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-kutub-025",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "c65fc012705fad62991e5ebbfba42182dcc5ec0e505197e3fb3e258881da7437",
+    "question": "How many Hadith collections does the name Al-Kutub al-Sittah refer to?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Three"
+      },
+      {
+        "id": "o2",
+        "text": "Six"
+      },
+      {
+        "id": "o3",
+        "text": "Five"
+      },
+      {
+        "id": "o4",
+        "text": "Seven"
+      }
+    ],
+    "explanation": "In Hadith literature, Al-Kutub al-Sittah generally refers to six widely recognised major Hadith collections.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-kutub-026",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "dd5b43aab48aaad7014ffbe9a748906e61f04cadffcaec8e31c1318be45d9453",
+    "question": "In Al-Qasas 28:17, what does Musa pledge in response to the blessings he has received?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Never to travel"
+      },
+      {
+        "id": "o4",
+        "text": "Never to trade again"
+      },
+      {
+        "id": "o2",
+        "text": "Not to support wrongdoers"
+      },
+      {
+        "id": "o1",
+        "text": "Not to hold office in the city"
+      }
+    ],
+    "explanation": "In response to Allah's blessing, Musa declares that he will not support wrongdoers.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-kutub-027",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "551160f1739b45867ffb898c602e1faa6b4f805d8f8717c2489a2c10b1c0e86a",
+    "question": "Who wrote the generally recognised sixth collection in Al-Kutub al-Sittah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Darimi"
+      },
+      {
+        "id": "o3",
+        "text": "Malik ibn Anas"
+      },
+      {
+        "id": "o4",
+        "text": "Ahmad ibn Hanbal"
+      },
+      {
+        "id": "o2",
+        "text": "Ibn Majah"
+      }
+    ],
+    "explanation": "The TDV article on Al-Kutub al-Sittah notes that although other choices exist for the sixth book, Ibn Majah's Sunan is included in the widely used arrangement.",
+    "batchId": "general-010-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

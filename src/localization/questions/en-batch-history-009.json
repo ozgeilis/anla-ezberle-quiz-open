@@ -1,0 +1,702 @@
+[
+  {
+    "id": "learn-history-019",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "88f312e47552e4ae49bc4f3da5939dae802c58b409804a78d2238a782e3a6107",
+    "question": "Which Ottoman sultan commissioned Selimiye Mosque in Edirne?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sultan Suleiman the Magnificent"
+      },
+      {
+        "id": "o2",
+        "text": "Selim II"
+      },
+      {
+        "id": "o3",
+        "text": "Murad III"
+      },
+      {
+        "id": "o4",
+        "text": "Bayezid II"
+      }
+    ],
+    "explanation": "According to the TDV Encyclopaedia of Islam, Sultan Selim II commissioned Edirne's Selimiye Mosque and complex, with the principal buildings constructed by Mimar Sinan. Its patron was Selim II, who should not be confused with its architect.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "learn-women-007",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "37ba15572daa0ff88031c04313b1dd90d2f86098f47bd869702e77937eb9a05e",
+    "question": "According to the TDV Encyclopaedia, which of Prophet Muhammad's wives narrated the most Hadith after Aishah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Umm Habibah"
+      },
+      {
+        "id": "o2",
+        "text": "Umm Salamah"
+      },
+      {
+        "id": "o3",
+        "text": "Hafsah bint Umar"
+      },
+      {
+        "id": "o4",
+        "text": "Zaynab bint Jahsh"
+      }
+    ],
+    "explanation": "According to the TDV Encyclopaedia, Umm Salamah narrated the most Hadith among the Prophet's wives after Aishah, with 378 reports attributed to her.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "learn-women-009",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1f35dc0b18fea327f36b9bb6c408268ccb789db3c947b03ee61c8597e953e791",
+    "question": "Which female companion's report about the waiting period and maintenance after divorce is discussed in jurisprudence?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Asma bint Abi Bakr"
+      },
+      {
+        "id": "o2",
+        "text": "Fatimah bint Qays"
+      },
+      {
+        "id": "o3",
+        "text": "Umm Umarah"
+      },
+      {
+        "id": "o4",
+        "text": "Fatimah bint Asad"
+      }
+    ],
+    "explanation": "Fatimah bint Qays's report about her divorce, accommodation and maintenance during the waiting period has been discussed in legal literature. Scholars and schools differ on the rulings derived from it.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q45-biruni-konu",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "1fd7478752f7092d8bd310f4ad72cfc9595aad98ec549192bc46327fe112886d",
+    "question": "With which fields is Al-Biruni's Al-Athar al-Baqiyah associated?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Algebra, geometry and arithmetic"
+      },
+      {
+        "id": "o2",
+        "text": "Chronology, history and ethnology"
+      },
+      {
+        "id": "o1",
+        "text": "Medicine, pharmacy and surgery"
+      },
+      {
+        "id": "o3",
+        "text": "Poetry, rhetoric and grammar"
+      }
+    ],
+    "explanation": "The TDV article introduces Al-Athar al-Baqiyah as Al-Biruni's work containing information on calendars and chronology, history and communities.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q45-biruni-yil",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c2523f0267ab49dc904a7057a7d988c68e58847735a69b3e7cb9c59cd2c7b907",
+    "question": "In which year CE did Al-Biruni write Al-Athar al-Baqiyah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "995"
+      },
+      {
+        "id": "o3",
+        "text": "1005"
+      },
+      {
+        "id": "o4",
+        "text": "1010"
+      },
+      {
+        "id": "o2",
+        "text": "1000"
+      }
+    ],
+    "explanation": "The TDV Encyclopaedia of Islam states that Al-Biruni wrote Al-Athar al-Baqiyah in 390 AH / 1000 CE.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q45-biruni-sehir",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "4c60a19d4a89acb7198f824ae2b22f1477bd95ce5558766acdaddf986c8f53f0",
+    "question": "In which city did Al-Biruni write Al-Athar al-Baqiyah?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Rayy"
+      },
+      {
+        "id": "o4",
+        "text": "Bukhara"
+      },
+      {
+        "id": "o2",
+        "text": "Jurjan"
+      },
+      {
+        "id": "o1",
+        "text": "Ghazni"
+      }
+    ],
+    "explanation": "According to the TDV article, Al-Biruni wrote Al-Athar al-Baqiyah in Jurjan; it is among the works of the Khwarazm period of his life.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q47-bedir-001",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "172f8e004cb41eab6757178e645385586ffd9e334d219f90571a2b86310ced63",
+    "question": "Who led the Quraysh caravan before the expedition to Badr?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Abu Jahl"
+      },
+      {
+        "id": "o2",
+        "text": "Abu Sufyan"
+      },
+      {
+        "id": "o3",
+        "text": "Suhayl ibn Amr"
+      },
+      {
+        "id": "o4",
+        "text": "Umayyah ibn Khalaf"
+      }
+    ],
+    "explanation": "The TDV Battle of Badr article states that the Quraysh trading caravan returning from Syria in 624 CE was led by Abu Sufyan.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q47-bedir-002",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "ddd5858d968ac250b11777f49e7cfba618ea49cf0c0b74538bae1eea52e74ffb",
+    "question": "Which route did the trading caravan approaching Badr use to avoid an encounter?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The inland Najd route"
+      },
+      {
+        "id": "o2",
+        "text": "The coastal route"
+      },
+      {
+        "id": "o3",
+        "text": "The Ta'if pass"
+      },
+      {
+        "id": "o4",
+        "text": "The Yemen route"
+      }
+    ],
+    "explanation": "Abu Sufyan directed the caravan along the less-used coastal route, farther from Badr, to protect it from a possible attack.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q47-bedir-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "2cd7c3854a6a15d6b2b43cb47ad56da5fb1e3fa7cefac2a68fd2478f72d8e868",
+    "question": "Who commanded the Quraysh army before Badr?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Abu Sufyan"
+      },
+      {
+        "id": "o2",
+        "text": "Abu Jahl"
+      },
+      {
+        "id": "o3",
+        "text": "Khalid ibn al-Walid"
+      },
+      {
+        "id": "o4",
+        "text": "Amr ibn al-As"
+      }
+    ],
+    "explanation": "According to the TDV Badr account, the Quraysh army of about a thousand that left Makkah was commanded by Abu Jahl.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q47-bedir-004",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1bccb552a365527588798507c5cac8e37f8655c8c647f7d91ef09c5d60f05fc4",
+    "question": "Which companion suggested a strategy concerning the wells at Badr?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Bilal al-Habashi"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Hubab ibn al-Mundhir"
+      },
+      {
+        "id": "o3",
+        "text": "Zayd ibn Thabit"
+      },
+      {
+        "id": "o4",
+        "text": "Abdullah ibn Rawahah"
+      }
+    ],
+    "explanation": "After arriving at Badr first, Al-Hubab ibn al-Mundhir's suggestion about the wells' positions was considered and arrangements made concerning the water sources.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q47-bedir-005",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b909e192b26d427fde7d925ba738f1b9b5a0237b498a0100a3c07aee6322cc4b",
+    "question": "Who was tasked with conveying the proposal that Quraysh return without fighting before Badr?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Abdullah ibn Rawahah"
+      },
+      {
+        "id": "o2",
+        "text": "Umar ibn al-Khattab"
+      },
+      {
+        "id": "o1",
+        "text": "Abu Ubaydah ibn al-Jarrah"
+      },
+      {
+        "id": "o3",
+        "text": "Mus'ab ibn Umayr"
+      }
+    ],
+    "explanation": "The TDV Battle of Badr article reports that Umar conveyed to Quraysh the proposal to return without fighting before the battle.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q47-bedir-006",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "189c6bffa38a3748906599467057c0e47b6539a62061f2f43ac6ae41872c3be0",
+    "question": "Who was among those sent to the Badr wells to gather information about the caravan?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Abu Ubaydah ibn al-Jarrah"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Zubayr ibn al-Awwam"
+      },
+      {
+        "id": "o1",
+        "text": "Abd al-Rahman ibn Awf"
+      },
+      {
+        "id": "o3",
+        "text": "Mus'ab ibn Umayr"
+      }
+    ],
+    "explanation": "The companions sent to scout the Badr wells included Al-Zubayr ibn al-Awwam, Ali and Sa'd ibn Abi Waqqas.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q47-bedir-007",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b002df1f929c2732e6db69dee8c19cdfb9bcebf773421ad236f77943367cc2f9",
+    "question": "Who was among the companions left in charge of Madinah during the Badr expedition?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Ibn Umm Maktum"
+      },
+      {
+        "id": "o1",
+        "text": "Sa'd ibn Mu'adh"
+      },
+      {
+        "id": "o3",
+        "text": "Sa'd ibn Ubadah"
+      },
+      {
+        "id": "o4",
+        "text": "Usayd ibn Hudayr"
+      }
+    ],
+    "explanation": "It is recorded that Prophet Muhammad left Abdullah ibn Umm Maktum in charge on departing Madinah for Badr and later appointed Abu Lubabah.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q47-hudeybiye-008",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "fd3c97939ba8c2d2647145bbf81d2c6713700128623890a0480071d22aa4d3f3",
+    "question": "Who led the delegation negotiating on behalf of Quraysh at Hudaybiyyah?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Huwaytib ibn Abd al-Uzza"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Sufyan"
+      },
+      {
+        "id": "o2",
+        "text": "Suhayl ibn Amr"
+      },
+      {
+        "id": "o1",
+        "text": "Mikraz ibn Hafs"
+      }
+    ],
+    "explanation": "Suhayl ibn Amr was the principal representative sent by Quraysh for the treaty negotiations at Hudaybiyyah.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q47-hudeybiye-009",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c3873b8932fb13638b21590ac6a6bb39584bf2f33276cd014efcf6d971500d18",
+    "question": "Which companion wrote the text of the Treaty of Hudaybiyyah?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Ubayy ibn Ka'b"
+      },
+      {
+        "id": "o4",
+        "text": "Abdullah ibn Rawahah"
+      },
+      {
+        "id": "o2",
+        "text": "Ali ibn Abi Talib"
+      },
+      {
+        "id": "o1",
+        "text": "Zayd ibn Thabit"
+      }
+    ],
+    "explanation": "The TDV Encyclopaedia states that Ali wrote the text of the Treaty of Hudaybiyyah.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q47-hudeybiye-010",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "e9c42a61535359e6bed3eec62c2ddd2c410c69f9e0360bbdc3c5a8737d116ce8",
+    "question": "For how many years was peace intended to last under the Treaty of Hudaybiyyah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Three years"
+      },
+      {
+        "id": "o2",
+        "text": "Ten years"
+      },
+      {
+        "id": "o3",
+        "text": "Five years"
+      },
+      {
+        "id": "o4",
+        "text": "Twenty years"
+      }
+    ],
+    "explanation": "The terms of Hudaybiyyah provided that the two sides would not fight for ten years and would accept certain mutual obligations.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q47-hudeybiye-011",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "e10a264320f24fe4fb47b4195bf369b05cdeb6cd0f90d597b22dcdaf8db08897",
+    "question": "In which year after the Hijrah was the compensatory Umrah following Hudaybiyyah performed?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "The seventh year"
+      },
+      {
+        "id": "o1",
+        "text": "The sixth year"
+      },
+      {
+        "id": "o3",
+        "text": "The eighth year"
+      },
+      {
+        "id": "o4",
+        "text": "The ninth year"
+      }
+    ],
+    "explanation": "The Treaty of Hudaybiyyah was made in 6 AH. The Umrah that could not be performed was completed the following year, 7 AH, as Umrat al-Qada.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q47-hudeybiye-012",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b162f5e1b2e07b2e0afd9c19ec3d61030b330abb53720de22ef537a9c2d7fc20",
+    "question": "Which son of Suhayl ibn Amr fled Makkah and was returned during the Hudaybiyyah negotiations?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Abu Jandal"
+      },
+      {
+        "id": "o1",
+        "text": "Abu Basir"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Walid ibn al-Walid"
+      },
+      {
+        "id": "o4",
+        "text": "Salamah ibn Hisham"
+      }
+    ],
+    "explanation": "Abu Jandal arrived as a Muslim while the Hudaybiyyah terms were still being discussed, but was handed over to his father Suhayl ibn Amr because of the treaty's return clause.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q47-hudeybiye-013",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "afba47619939bcf24ea4d94a3657a9e3e4189fe053ab50998a1019f1d6ba09f2",
+    "question": "What did the Treaty of Hudaybiyyah's clause concerning other Arab tribes regulate?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Choosing the commander of a joint army"
+      },
+      {
+        "id": "o2",
+        "text": "Choosing the side with which to form an alliance"
+      },
+      {
+        "id": "o1",
+        "text": "Determining caravan taxes"
+      },
+      {
+        "id": "o3",
+        "text": "Dividing settlements between the sides"
+      }
+    ],
+    "explanation": "One clause of the Treaty of Hudaybiyyah allowed other Arab tribes to ally with whichever of the two sides they wished.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q47-beyat-014",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "a5a0c22b029707b8f8e0cc3010b5f0c74fcc73ea100f0cb4519728fe2f0ee87b",
+    "question": "Where did the Pledge of Ridwan take place?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Badr"
+      },
+      {
+        "id": "o2",
+        "text": "Hudaybiyyah"
+      },
+      {
+        "id": "o3",
+        "text": "Tabuk"
+      },
+      {
+        "id": "o4",
+        "text": "Khaybar"
+      }
+    ],
+    "explanation": "The TDV Encyclopaedia states that the Pledge of Ridwan was made between Prophet Muhammad and the companions at Hudaybiyyah in the sixth year after the Hijrah.",
+    "batchId": "history-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

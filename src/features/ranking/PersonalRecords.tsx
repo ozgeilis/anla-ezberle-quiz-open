@@ -1,4 +1,5 @@
-import { stageDefinition } from "../../domain/game/stages";
+import { useLanguage } from "../../localization/LanguageProvider";
+import { localizedSubjectTitle } from "../../localization/subject-presentation";
 import React from "react";
 import { View } from "react-native";
 import { Card, Icon, s, Txt } from "../../components/ui";
@@ -11,6 +12,7 @@ import { progress } from "../../domain/scoring/progress";
 import { useGame } from "../../storage/GameProvider";
 import { colors as c, useTheme } from "../../theme/tokens";
 export function PersonalRecords() {
+  const { t: tr, language, locale } = useLanguage();
   const { data } = useGame();
   const theme = useTheme();
   const p = progress(data.games);
@@ -27,28 +29,33 @@ export function PersonalRecords() {
       >
         <JewelStat
           twoColumns
-          title="En iyi skorun"
-          value={p.best}
+          title={tr("ranking.records.best")}
+          value={p.best.toLocaleString(locale)}
           icon="award"
         />
         <JewelStat
           twoColumns
-          title="Tamamlanan tur"
-          value={data.games.length}
+          title={tr("ranking.records.completed")}
+          value={data.games.length.toLocaleString(locale)}
           icon="flag"
           blue
         />
         <JewelStat
           twoColumns
-          title="Toplam kazanılan XP"
-          value={p.xp}
+          title={tr("ranking.records.xp")}
+          value={p.xp.toLocaleString(locale)}
           icon="star"
         />
         <JewelStat
           twoColumns
-          title="Doğruluk oranı"
+          title={tr("ranking.records.accuracy")}
           value={
-            summary.accuracy === null ? "Henüz yok" : `%${summary.accuracy}`
+            summary.accuracy === null
+              ? tr("ranking.records.none")
+              : new Intl.NumberFormat(locale, {
+                  style: "percent",
+                  maximumFractionDigits: 1,
+                }).format(summary.accuracy / 100)
           }
           icon="target"
           blue
@@ -60,17 +67,15 @@ export function PersonalRecords() {
         weight="heavy"
         style={{ marginTop: 26, marginBottom: 16 }}
       >
-        Kişisel skor geçmişin
+        {tr("ranking.records.title")}
       </Txt>
       {data.games.length === 0 && (
         <Card style={{ gap: 10 }}>
           <Icon name="flag" color={c.emerald} />
           <Txt weight="heavy" size={18}>
-            İlk skorun seni bekliyor!
+            {tr("ranking.records.empty")}
           </Txt>
-          <Txt color={theme.muted}>
-            Bir yarışmayı tamamladığında gerçek skorun burada görünecek.
-          </Txt>
+          <Txt color={theme.muted}>{tr("ranking.records.emptyDetail")}</Txt>
         </Card>
       )}
       <View style={{ gap: 12 }}>
@@ -95,31 +100,34 @@ export function PersonalRecords() {
                 <View style={{ flex: 1, minWidth: 0, gap: 8 }}>
                   <Txt weight="heavy" size={16}>
                     {game.learningTopic
-                      ? learningTopicName(game.learningTopic)
+                      ? localizedSubjectTitle(
+                          language,
+                          learningTopicName(game.learningTopic),
+                        )
                       : game.mode === "daily"
-                        ? "Günün Yarışması"
+                        ? tr("home.daily")
                         : game.mode === "focus" && game.focus
-                          ? categoryName(game.focus)
-                          : "Karma yarışma"}
+                          ? localizedSubjectTitle(
+                              language,
+                              categoryName(game.focus),
+                            )
+                          : tr("ranking.records.mixed")}
                   </Txt>
                   {game.stage && (
                     <Txt size={12} color={theme.accent}>
-                      {stageDefinition(game.stage).title} aşaması
+                      {tr("result.stage", { title: tr(`stage.${game.stage}`) })}
                     </Txt>
                   )}
                   <View style={[s.row, { flexWrap: "wrap", gap: 8 }]}>
                     <View style={[s.row, { gap: 4 }]}>
                       <Icon name="calendar" size={13} color={theme.muted} />
                       <Txt size={12} color={theme.muted}>
-                        {new Date(game.completedAt).toLocaleDateString(
-                          "tr-TR",
-                          {
-                            timeZone: "Europe/Istanbul",
-                            day: "numeric",
-                            month: "short",
-                            year: "numeric",
-                          },
-                        )}
+                        {new Date(game.completedAt).toLocaleDateString(locale, {
+                          timeZone: "Europe/Istanbul",
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                        })}
                       </Txt>
                     </View>
                     <View style={[s.row, { gap: 4 }]}>
@@ -129,7 +137,9 @@ export function PersonalRecords() {
                         color={theme.accent}
                       />
                       <Txt size={12} color={theme.muted}>
-                        {summary.correct}/10 doğru
+                        {tr("ranking.records.correct", {
+                          correct: summary.correct,
+                        })}
                       </Txt>
                     </View>
                     <View style={[s.row, { gap: 4 }]}>
@@ -155,7 +165,7 @@ export function PersonalRecords() {
                     {summary.score}
                   </Txt>
                   <Txt size={10} color={c.tealLight}>
-                    puan
+                    {tr("ranking.records.points")}
                   </Txt>
                 </View>
               </Card>
@@ -164,8 +174,7 @@ export function PersonalRecords() {
       </View>
       {data.games.length > 30 && (
         <Txt size={12} color={theme.muted} style={{ marginTop: 16 }}>
-          Son 30 tur gösteriliyor. Toplam {data.games.length} kayıt cihazda
-          korunuyor.
+          {tr("ranking.records.retained", { count: data.games.length })}
         </Txt>
       )}
     </View>

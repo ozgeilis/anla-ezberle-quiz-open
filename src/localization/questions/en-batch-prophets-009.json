@@ -1,0 +1,703 @@
+[
+  {
+    "id": "q50-zekeriyya-022",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "9be7e1064d185a73b5070efb8f5b229282f829b278ed4ded7634b8f88da13999",
+    "question": "In how many places is Zakariyya named in the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Two"
+      },
+      {
+        "id": "o2",
+        "text": "Six"
+      },
+      {
+        "id": "o3",
+        "text": "Eleven"
+      },
+      {
+        "id": "o4",
+        "text": "Twenty-seven"
+      }
+    ],
+    "explanation": "The TDV Zakariyya article states that he is named in six places in the Qur'an and identifies the relevant surahs.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q50-zekeriyya-023",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0c3387912ea40723c5f15c0574c80d8610fc376dd2a3b890b79993602f9477a9",
+    "question": "According to a Hadith report, which occupation did Zakariyya practise?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Carpentry"
+      },
+      {
+        "id": "o1",
+        "text": "Weaving"
+      },
+      {
+        "id": "o3",
+        "text": "Leatherworking"
+      },
+      {
+        "id": "o4",
+        "text": "Pottery"
+      }
+    ],
+    "explanation": "The TDV Zakariyya article states that, according to a Hadith narrated in Muslim, Zakariyya worked as a carpenter. This information comes from a report, not the Qur'an.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-nuh950",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "0129d1a2c94d04d71f5d58f1430666757bd964ee0a32ee24afe40a2cfc51cf1b",
+    "question": "According to Al-Ankabut 29:14, how many years did Nuh remain among his people?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "950 years"
+      },
+      {
+        "id": "o2",
+        "text": "500 years"
+      },
+      {
+        "id": "o3",
+        "text": "100 years"
+      },
+      {
+        "id": "o4",
+        "text": "70 years"
+      }
+    ],
+    "explanation": "Al-Ankabut 29:14 states that Nuh remained among his people for 950 years; it does not say this was his entire lifespan.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-nuhalay",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "9eafd5a76e6dbb60d3a869fae15a6517216c37a9aea6541a75793965d18ec19a",
+    "question": "In Hud 11:41, what does Nuh ask to be done both when the ark moves and when it rests?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Remember Allah's name"
+      },
+      {
+        "id": "o1",
+        "text": "Postpone the journey"
+      },
+      {
+        "id": "o2",
+        "text": "Keep the course close to shore"
+      },
+      {
+        "id": "o3",
+        "text": "Count the cargo at every stop"
+      }
+    ],
+    "explanation": "Nuh tells the passengers he calls onto the ark to remember Allah's name during its movement and rest.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-nuhcift",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "ce9c0b7f9181c8a9fde414ad253eab7fb503e9276fff95c3e25c9efc5129ee31",
+    "question": "In Diyanet's Kur'an Yolu rendering of Hud 11:40, which event is described before the command to board the ark?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "The waters surging and rising"
+      },
+      {
+        "id": "o1",
+        "text": "The wind blowing violently"
+      },
+      {
+        "id": "o2",
+        "text": "The ground drying and cracking"
+      },
+      {
+        "id": "o4",
+        "text": "The sky becoming covered in smoke"
+      }
+    ],
+    "explanation": "Diyanet's Kur'an Yolu rendering presents the sign in Hud 11:40 as the waters surging and rising. The note also mentions different renderings of farat al-tannur; the question follows this rendering's explicit wording.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Preserves the explicitly named Turkish rendering rather than selecting a different English translation tradition. Review wording, interpretation and cross-language difficulty before release approval."
+    }
+  },
+  {
+    "id": "q57-nuhogul",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b8b6d96a1030a217719b1ee2ef15262fc8bb33b9faea2de028a9bdb783abf3ef",
+    "question": "In Hud 11:42–43, where does Nuh's son say he will seek refuge from the water?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "In a cave"
+      },
+      {
+        "id": "o4",
+        "text": "On a shore"
+      },
+      {
+        "id": "o2",
+        "text": "On a mountain"
+      },
+      {
+        "id": "o1",
+        "text": "In a tower"
+      }
+    ],
+    "explanation": "Nuh's son says he will seek refuge on a mountain from the water. Hud 11:43 states that a wave came between them and he was among those drowned.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-yunuszun",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "b9b462fdc0eecd3b959884f0e973753037d65de4f827cebdeb100c20e1671b49",
+    "question": "By which title is Yunus referred to in Al-Anbiya 21:87?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Dhun-Nun"
+      },
+      {
+        "id": "o2",
+        "text": "Dhu al-Qarnayn"
+      },
+      {
+        "id": "o3",
+        "text": "Dhu al-Kifl"
+      },
+      {
+        "id": "o4",
+        "text": "The Messiah"
+      }
+    ],
+    "explanation": "Verse 87 of Surah Al-Anbiya uses the title Dhun-Nun for Yunus; the TDV article also records the title Sahib al-Hut.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-yunuskura",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "f8c923f84f1aa36306cf5ad12dedceca507d3665e0b984a633d70abddbb5f3fc",
+    "question": "In As-Saffat 37:141, which procedure does Yunus take part in?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Acting as a guarantor"
+      },
+      {
+        "id": "o4",
+        "text": "Casting lots"
+      },
+      {
+        "id": "o1",
+        "text": "Voting"
+      },
+      {
+        "id": "o2",
+        "text": "Making a contract"
+      }
+    ],
+    "explanation": "As-Saffat 37:140–142 describes Yunus boarding a ship, lots being cast and his subsequently being swallowed by a fish.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-yunusbitki",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "4e0d2520725cd77b27ff27c09aace0ddd7bd1b71f911ef3fc4feb4996d5be74c",
+    "question": "Which plant is said to have been made to grow beside Yunus in As-Saffat 37:146?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Zaqqum"
+      },
+      {
+        "id": "o2",
+        "text": "Tuba"
+      },
+      {
+        "id": "o3",
+        "text": "Yaqtin"
+      },
+      {
+        "id": "o4",
+        "text": "Sidrah"
+      }
+    ],
+    "explanation": "As-Saffat 37:146 states that a broad-leaved yaqtin plant was made to grow to give Yunus shade.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-yunuskavim",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "046e5f9702b7fef5900ea19c8e5862e669118d38cc367370bf7fb4b488aac68f",
+    "question": "In Yunus 10:98, to which response is the removal of punishment from his people linked?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Their coming to believe"
+      },
+      {
+        "id": "o1",
+        "text": "Their making a vow"
+      },
+      {
+        "id": "o3",
+        "text": "Their fasting"
+      },
+      {
+        "id": "o4",
+        "text": "Their distributing charity"
+      }
+    ],
+    "explanation": "Yunus 10:98 describes the approaching punishment being removed from Yunus's people when they believed.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-yusufruya",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "e7859706300f5df759834e5c7cd9f001b8eebf0e556800a38e923cf45d2b9b18",
+    "question": "According to Yusuf 12:4, how many stars did Yusuf see in his dream?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Eleven"
+      },
+      {
+        "id": "o2",
+        "text": "Seven"
+      },
+      {
+        "id": "o3",
+        "text": "Twelve"
+      },
+      {
+        "id": "o4",
+        "text": "Nine"
+      }
+    ],
+    "explanation": "Yusuf 12:4 describes a dream in which eleven stars, together with the sun and moon, turn towards him.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-yusufzindan",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0821f4324303507ddc92bdd4433fbe01c63655da4c501fb3f1fe745c03a71f7b",
+    "question": "In Yusuf 12:73, which two accusations do the brothers reject together?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Lying and slander"
+      },
+      {
+        "id": "o2",
+        "text": "Bribery and abuse of office"
+      },
+      {
+        "id": "o3",
+        "text": "Seizure and damage to property"
+      },
+      {
+        "id": "o4",
+        "text": "Causing corruption and theft"
+      }
+    ],
+    "explanation": "In Yusuf 12:73, the brothers say that they did not come to cause corruption and that they are not thieves. All options describe negative accusations, so there is no lone positive-behaviour clue.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-yusufgomlek",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "2b2d47b0e3601aa498bb6502dde7b6abe777d7b5cd9c92ba52d98b8902bb77a3",
+    "question": "In Yusuf 12:93–96, which of Ya'qub's senses is restored through the shirt?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hearing"
+      },
+      {
+        "id": "o2",
+        "text": "Smell"
+      },
+      {
+        "id": "o4",
+        "text": "Taste"
+      },
+      {
+        "id": "o3",
+        "text": "Sight"
+      }
+    ],
+    "explanation": "Ya'qub's sight returns when Yusuf's shirt is placed over his face; the event is described in Surah Yusuf.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-yusufbagis",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "60312090543268ab510d86a38d6c08a6693117e46f60154287f7c4a57978b79b",
+    "question": "In Yusuf 12:92, how does Yusuf respond to his brothers?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "He forgoes reproach and prays for forgiveness"
+      },
+      {
+        "id": "o1",
+        "text": "He compensates their losses and sends them away"
+      },
+      {
+        "id": "o3",
+        "text": "He obtains a guarantee and releases them"
+      },
+      {
+        "id": "o4",
+        "text": "He hears witnesses and makes a decision"
+      }
+    ],
+    "explanation": "In Yusuf 12:92, Yusuf declares that he will not reproach his brothers and asks Allah to forgive them.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-suaybmed",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b453b0d1f87181f8f1b3516f1e9d0997de8b66e8ac0cb15c9bcdf909b5e1532c",
+    "question": "How is the disaster that overtakes those who reject Shu'ayb named in Ash-Shu'ara 26:189?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The punishment of the day of the shadow"
+      },
+      {
+        "id": "o2",
+        "text": "The attack of the elephant army"
+      },
+      {
+        "id": "o3",
+        "text": "The withering of the garden"
+      },
+      {
+        "id": "o4",
+        "text": "The collapse of the well"
+      }
+    ],
+    "explanation": "The verse calls it the punishment of the day of the shadow; there is no need to invent physical details from that expression.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-suaybolcu",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "ad000fa58c2ff7ef5aea1416f5d8eb812ff9268249e79d638db16b231d498290",
+    "question": "In At-Tawbah 9:107, which social aim is attributed to those who build a mosque for harmful purposes?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Establishing a new market"
+      },
+      {
+        "id": "o4",
+        "text": "Creating division among believers"
+      },
+      {
+        "id": "o1",
+        "text": "Opening a caravan route"
+      },
+      {
+        "id": "o2",
+        "text": "Sharing a water well"
+      }
+    ],
+    "explanation": "The verse explicitly criticizes the aim of dividing believers and causing harm under the appearance of establishing a mosque.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-suaybeyke",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "3788b26b5d6ad7fbe288cc60456937bc46d76b60b28907dab740c7ef59033d7c",
+    "question": "In Al-A'raf 7:88, what threat do Shu'ayb and the believers face?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "An increase in their taxes"
+      },
+      {
+        "id": "o3",
+        "text": "Expulsion from the town unless they return to the old religion"
+      },
+      {
+        "id": "o1",
+        "text": "Being barred from trading in the market"
+      },
+      {
+        "id": "o2",
+        "text": "The confiscation of their flocks"
+      }
+    ],
+    "explanation": "The arrogant leaders of the people pressure Shu'ayb and the believers to return to their religion or face exile.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-musaasa",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "4509771c5ca5958506ef7add29215a4aca61918de3c21a7a84041eec8ca664be",
+    "question": "In Ta-Ha 20:67–68, what reassurance is given to Musa when he feels afraid?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "That he will certainly prevail"
+      },
+      {
+        "id": "o1",
+        "text": "That the encounter will be postponed"
+      },
+      {
+        "id": "o3",
+        "text": "That Pharaoh will leave the place"
+      },
+      {
+        "id": "o4",
+        "text": "That the magicians will not join him"
+      }
+    ],
+    "explanation": "Musa is told not to fear and assured that he will certainly prevail.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-musayed",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "7008a2b0e68eedbf8e2eb7dad47d64d53d65a639ba1660baf1fcfe3cec1bf0c3",
+    "question": "With which part of Musa's body is the miracle known as 'yad al-bayda' associated?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "His hand"
+      },
+      {
+        "id": "o2",
+        "text": "His foot"
+      },
+      {
+        "id": "o3",
+        "text": "His ear"
+      },
+      {
+        "id": "o4",
+        "text": "His eye"
+      }
+    ],
+    "explanation": "In Al-Qasas 28:32, Musa's hand appearing white and radiant after he draws it out from his chest is among the signs granted to him.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-musaharun",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "7ba63de47b8d163993af3da67611f5d6d4e350c0159478a2d981a85804f3c904",
+    "question": "What explanation is given about Musa's hand appearing white in Ta-Ha 20:22?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "That it results from a burn"
+      },
+      {
+        "id": "o2",
+        "text": "That it is a sign of old age"
+      },
+      {
+        "id": "o3",
+        "text": "That it results from dye"
+      },
+      {
+        "id": "o4",
+        "text": "That it is not caused by an illness"
+      }
+    ],
+    "explanation": "The hand appearing white is presented as a miracle, with explicit emphasis that it does not result from an illness.",
+    "batchId": "prophets-009-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

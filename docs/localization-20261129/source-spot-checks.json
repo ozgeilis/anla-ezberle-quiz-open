@@ -1,7 +1,7 @@
 {
   "scope": "selected primary-source spot checks; not full-bank religious approval",
   "date": "2026-11-29",
-  "questionsChecked": 5,
+  "questionsChecked": 7,
   "independentExpertApproved": false,
   "releaseApproved": false,
   "checks": [
@@ -32,6 +32,18 @@
       "officialSource": "https://islamansiklopedisi.org.tr/yusuf-suresi",
       "locator": "Electronic lines 98–101",
       "result": "Live primary reference discusses multiple interpretations of ahsan al-qasas. English explanation preserves the interpretation alternatives; language adaptation and difficulty remain editorially flagged. Not independent expert or release approval."
+    },
+    {
+      "questionIds": ["q45-harizmi-eser"],
+      "officialSource": "https://islamansiklopedisi.org.tr/imale--kiraat",
+      "locator": "Electronic lines 96 and 99",
+      "result": "Primary reference describes fathah approaching kasrah and alif approaching ya, rather than completely changing into them. Compared against the actual source question, not the historical ID topic. Agent spot check, not independent expert or release approval."
+    },
+    {
+      "questionIds": ["q50-lut-012"],
+      "officialSource": "https://islamansiklopedisi.org.tr/lut",
+      "locator": "Electronic lines 125–133, especially 128",
+      "result": "Primary reference describes the guests appearing as young men. Draft explicitly attributes this narrative detail to TDV rather than claiming it is a direct detail of Hud 11:77. Agent spot check, not independent expert or release approval."
     }
   ]
 }

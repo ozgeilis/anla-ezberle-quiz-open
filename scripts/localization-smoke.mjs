@@ -173,6 +173,27 @@ try {
     await page
       .getByText("Sign in with your permanent account.", { exact: true })
       .waitFor();
+    await page.goto(`${origin}/ranking`);
+    await page
+      .getByRole("heading", { name: "Rankings", exact: true })
+      .waitFor();
+    await page.getByRole("tab", { name: "Global", exact: true }).waitFor();
+    await page.getByRole("tab", { name: "My Friends", exact: true }).click();
+    await page.getByRole("button", { name: "Sign In", exact: true }).waitFor();
+    await page.getByRole("tab", { name: "My Records", exact: true }).click();
+    await page
+      .getByRole("heading", { name: "Your Score History", exact: true })
+      .waitFor();
+    await page.getByText("Your first score awaits!", { exact: true }).waitFor();
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    );
+    await page.screenshot({
+      path: join(output, `${locale}-english-records.png`),
+      fullPage: true,
+    });
     await page.goto(`${origin}/results`);
     await page
       .getByText("Play another round for a new result!", { exact: true })

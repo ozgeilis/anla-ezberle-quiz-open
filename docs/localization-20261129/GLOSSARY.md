@@ -56,3 +56,8 @@ Second history/general batches preserve the distinction between Ruku/Sujud/Qiyam
 Third Quran/general batches retain Kufan-count qualifications, common-interpretation qualifiers and differences between schools of law. Surah names in distractors do not include English glosses that would reveal the answer. `v8-quran-001` is flagged for language-specific wording review.
 
 Third prophet/history batches retain source-specific interpretation of Maryam 19:7, the scope of Uthman’s recitation-dispute policy and the distinction between the Khaybar crop share, land ownership and Khums. No new reference or answer key is substituted.
+
+Checkpoint: 880 draft questions; 0 release-approved. Named renderings remain
+paraphrases of their cited Turkish source, not quotations from an English edition.
+Bookbinding and other specialist distractors retain their proper terminology and
+are flagged where recognition difficulty can differ across languages.

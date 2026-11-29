@@ -70,7 +70,9 @@
     "src/features/online/safety/rules.ts",
     "src/features/online/usernames.ts",
     "src/features/online/safety/useSafetyReady.ts",
-    "src/features/online/SocialIdentityProvider.tsx"
+    "src/features/online/SocialIdentityProvider.tsx",
+    "src/features/ranking/useLeaderboard.ts",
+    "src/features/online/leaderboard.ts"
   ],
   "v74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
   "liveBackendChanged": false,

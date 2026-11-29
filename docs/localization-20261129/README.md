@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-640 question drafts, 0 release-approved; 1,181 typed UI message keys. Phone-language
+880 question drafts, 0 release-approved; 1,242 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 2,360 questions plus remaining online/live presentation and
+gameplay is not ready: 2,120 questions plus remaining online/live presentation and
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -371,3 +371,27 @@ are flagged. Release-approved English questions: zero; 2,360 remain untranslated
 The preceding d3807d9 source passed localization CI 46288228336 (532 tests and real
 three-locale Chromium) and isolated v74 acceptance 46288228291. New guest
 player/blocked-screen browser checks await this checkpoint's CI.
+
+## Ranking presentation and tenth-batch checkpoint
+
+Rankings, privacy opt-in guidance, podium/player labels and personal score history
+now use the shared language catalog. Date/number display follows the selected
+language; Europe/Istanbul history dates and all canonical saved records, XP,
+ranking scopes, tie-breaks and server requests stay unchanged. The leaderboard
+transport and hook are added to the protected source list. Guest ranking and
+personal-empty-history browser checks are included for the next CI; signed-in
+ranking acceptance is not claimed.
+
+Eighth, ninth and tenth batches add 240 drafts (880 total, 220 per original
+category). All retain frozen Turkish fingerprints, option identities and answer
+keys. Historical-looking question IDs are explicitly tested against their current
+content. Named Turkish Qur'an renderings and cross-language terminology/difficulty
+remain flagged for editorial review. Seven selected questions have primary-source
+spot checks; this is not a full-bank source audit or independent expert approval.
+There are 2,120 untranslated questions and zero release-approved English questions.
+
+The 640-draft source d62f732 passed localization CI 46290281259 (real three-locale
+Chromium, including guest player/safety views) and isolated v74 CI 46290281232.
+The current 28-test localization/leaderboard suite, TypeScript and whole-repository
+lint passed. Physical/native language acceptance,
+full English rounds, hosted email templates and async/live projection remain pending.

@@ -942,3 +942,31 @@ test("player safety and username presentation retain report identifiers and auth
     "12 players found.",
   );
 });
+
+test("historical-looking IDs translate their current frozen question rather than the topic suggested by their name", () => {
+  const translated = (id: string) =>
+    localizeQuestion(
+      questionsV74.find((q) => q.id === id)!,
+      "en",
+      74,
+      true,
+    );
+  const children = translated("q45-haldun-umran");
+  assert.match(children.question, /An-Nisa 4:75/);
+  assert.equal(
+    children.options.find((o) => o.id === children.correctOptionId)!.text,
+    "Children",
+  );
+  const recitation = translated("q45-harizmi-eser");
+  assert.match(recitation.question, /imalah/);
+  assert.equal(
+    recitation.options.find((o) => o.id === recitation.correctOptionId)!.text,
+    "Kasrah and ya",
+  );
+  const salih = translated("q50-lut-015");
+  assert.match(salih.question, /Salih/);
+  assert.equal(
+    salih.options.find((o) => o.id === salih.correctOptionId)!.text,
+    "By demanding the punishment he warned of",
+  );
+});
