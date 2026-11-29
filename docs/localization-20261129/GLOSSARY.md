@@ -34,7 +34,7 @@ canonical Turkish question. Proper names in citations are not stray Turkish UI.
 The translation files contain no substituted or invented religious references.
 English paraphrases are not presented as an authorised English Qur'an edition.
 
-Current 1,840 translations are drafts compared with the frozen Turkish text. This
+Current 2,000 translations are drafts compared with the frozen Turkish text. This
 is not an assertion of independent religious-expert approval. The audit records
 identity/option/reference fingerprints separately from semantic review and release
 approval. Technical recitation terms, historical formal society names and quoted
@@ -77,3 +77,11 @@ legal-school qualifications must survive editorial review.
 Use fi’li/taqriri as technical labels in question prompts when an explanatory
 English label would reveal the correct answer. Explanations can clarify action
 and tacit approval. Keep legal-historical qualifiers and narration-specific counts.
+
+Legal-method labels remain distinct: istihsan, istishab, maslahah, urf, rukhsah
+and sadd al-dhara’i. Hadith count categories ahad/mutawatir are not authenticity
+grades; keep mursal/mawquf/maqtu and ijazah/jarh/takhrij distinct.
+
+Keep ahliyyat al-wujub (holding rights/bearing obligations) distinct from ahliyyat
+al-ada (personally performing legal acts). Ijarah, kafalah, rahn, hibah, hawalah,
+ghasb and istisna are distinct contracts/concepts, not interchangeable loan labels.

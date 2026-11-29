@@ -490,5 +490,38 @@
     "NOTICE:  PASS live stored v73/v74 scope, original prompt/order/clock/review/history, pre-reveal secrecy, ACL/RLS and records preserved",
     "NOTICE:  PASS exact live response rollback without deleting rooms, answers, rewards or profiles",
     "NOTICE:  PASS unexpected function drift rejected without partial change"
-  ]
+  ],
+  "twentyThirdBatches": {
+    "drafts": 1920,
+    "perOriginalCategory": 480,
+    "sourceComparedByAgent": 1920,
+    "remainingToTranslate": 1080,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "physicalDeviceTested": false,
+    "localizationTestsPassed": 34
+  },
+  "twentyFourthBatches": {
+    "drafts": 2000,
+    "perOriginalCategory": 500,
+    "sourceComparedByAgent": 2000,
+    "remainingToTranslate": 1000,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "physicalDeviceTested": false,
+    "localizationTestsPassed": 34,
+    "frozenFingerprintOptionIdentityAudit": "passed"
+  },
+  "checkpoint1840Ci": {
+    "commit": "8307ab46c03a2fa86c557b892123672152b1030b",
+    "localizationRun": 46300597146,
+    "v74AndLiveScopeRun": 46300597186,
+    "conclusion": "success",
+    "fullTestSummary": [
+      "tests 544",
+      "pass 544",
+      "fail 0"
+    ],
+    "physicalDeviceTested": false
+  }
 }

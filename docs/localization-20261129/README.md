@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-1,840 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
+2,000 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 1,160 questions plus remaining presentation and hosted
+gameplay is not ready: 1,000 questions plus remaining presentation and hosted
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -548,3 +548,19 @@ passed full localization CI (46299555976) and isolated v74/live-scope acceptance
 (46299555988), including forward/replay/rollback and source-drift rejection.
 Later content-only batches pass the structural audit and targeted localization
 tests separately. No hosted migration, new native package or physical acceptance.
+
+### Twenty-third controlled batches
+
+There are now 1,920 English drafts (480 per original category), with 1,080
+untranslated. Qualifications about evidence-based legal methods, intention versus
+visibility, narration counts, historical attribution and conditional statements
+remain explicit. These are source-compared drafts, not release approvals.
+
+### Twenty-fourth controlled batches
+
+The catalog now contains 2,000 English drafts (500 per original category), with
+1,000 untranslated. No question, option identity, canonical answer key, Turkish
+source, source reference, XP or history record is regenerated. Legal-capacity
+categories, contractual guarantees, narration attribution versus authenticity
+and historical chronology remain distinct and editorially flagged as needed.
+These structural/source comparisons are not independent expert or release approval.
