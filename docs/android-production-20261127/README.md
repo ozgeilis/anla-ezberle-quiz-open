@@ -1,8 +1,12 @@
 # Android first Production candidate — 2026-11-27
 
-Base: integration/ios011-native-source-20261126 at b172111ef16071c3d7bead97e3ce2372bb8cf692. Main remains 1c6a3d876a4ae01661feff22db5823cad4c1b926. Work is isolated on release/android-production-20261127; no main merge or Play Production upload is authorized by this preparation.
+Base: integration/ios011-native-source-20261126 at b172111ef16071c3d7bead97e3ce2372bb8cf692. Current main is 61868e3e7afbb4ff50e9d1157cabdd3614c90ada after separately approved CI #35 and privacy #34 merges; this Android branch has not been merged. Work is isolated on release/android-production-20261127; no main merge or Play Production upload is authorized by this preparation.
 
 ## Current checkpoint
+
+**2026-11-29 latest: Play name, current full description, approved icon, updated feature graphic and four genuine Android screenshots are saved. Data Safety and the owner's existing reviewer password are saved, not submitted. Production targets178 regions; Alpha remains separately9. Managed publishing is now enabled to prevent automatic release. One authorized production AAB build6356de30-cddc-4c55-afc2-f28840df372c is IN_PROGRESS, version0.1.2/code7, sourcee0fa1469be621117454c2d23d65f58738b54256d. No AAB is yet verified or uploaded to Play.**
+
+Earlier checkpoints below retain the original QA and policy preparation evidence.
 
 **2026-11-28 latest: owner explicitly authorized ADB emulator screenshot/tap automation. Five complete rounds / 50 questions passed in the same app process, each displaying a Google test interstitial before Results. Cold offline gameplay/result, Google browser PKCE login, retained session after restart, local sign-out, name/icon and cumulative progress passed. Disposable email registration, native verification return, password login, session persistence and owner-completed account deletion passed; a read-only hosted query found zero remaining users for that disposable email. No Production AAB or Play upload/review has occurred.**
 
