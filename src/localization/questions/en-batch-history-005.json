@@ -1,0 +1,702 @@
+[
+  {
+    "id": "v11-history-002",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "4939fb1c9e0bd7861a0ff609a43d1ff32d24c4da7c221eb3648edba105fea85b",
+    "question": "Which famous work is associated with Al-Farabi's idea of a virtuous society?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Tahafut al-Falasifah"
+      },
+      {
+        "id": "o3",
+        "text": "Hayy ibn Yaqzan"
+      },
+      {
+        "id": "o4",
+        "text": "Fasl al-Maqal"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Madinah al-Fadilah"
+      }
+    ],
+    "explanation": "Al-Farabi's Al-Madinah al-Fadilah concerns the idea of the virtuous city and society.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-history-003",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d8f54a8a5a3a54bcd025a19995ec60cde7b121d7750e02650e908af94b3ed737",
+    "question": "What is the famous work Ibn Khaldun wrote as an introduction to his world history called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Qanun fi al-Tibb"
+      },
+      {
+        "id": "o2",
+        "text": "The Muqaddimah"
+      },
+      {
+        "id": "o3",
+        "text": "Cihannuma"
+      },
+      {
+        "id": "o4",
+        "text": "Kitab-i Bahriye"
+      }
+    ],
+    "explanation": "Ibn Khaldun wrote the Muqaddimah as the introduction to his historical work; it later became famous as an independent work too.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-history-004",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "4637304629869476cbbfcaa74688d4b501d4c37ed6476987574aaac75d78b0cc",
+    "question": "What name did Ibn Khaldun give his new science of historical and social life?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The science of politics"
+      },
+      {
+        "id": "o3",
+        "text": "The science of ethics"
+      },
+      {
+        "id": "o4",
+        "text": "The science of logic"
+      },
+      {
+        "id": "o2",
+        "text": "The science of Umran"
+      }
+    ],
+    "explanation": "Ibn Khaldun grounded his approach to explaining the structure and changes of societies in the science of Umran.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-history-005",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "c05baa7ca46f4dffe8b4996ba0a51e5f10d319ea3c54a1ad9bd4a922db125e49",
+    "question": "What is Piri Reis's work on navigation and coastlines called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Madinah al-Fadilah"
+      },
+      {
+        "id": "o2",
+        "text": "Kitab-i Bahriye"
+      },
+      {
+        "id": "o3",
+        "text": "Seyahatname"
+      },
+      {
+        "id": "o4",
+        "text": "The Muqaddimah"
+      }
+    ],
+    "explanation": "Kitab-i Bahriye is Piri Reis's work on navigation and the coasts of the Aegean and Mediterranean.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-history-006",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "24192917c573c5ef7748fde344b48b9d102cb8cff15f13df951b88377e70ecf5",
+    "question": "In which year was Piri Reis's first world map prepared?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "1453"
+      },
+      {
+        "id": "o2",
+        "text": "1513"
+      },
+      {
+        "id": "o3",
+        "text": "1571"
+      },
+      {
+        "id": "o4",
+        "text": "1600"
+      }
+    ],
+    "explanation": "The surviving part of Piri Reis's 1513 world map is a celebrated work of cartography.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-history-007",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "3d4c647d2f56ec4790f950ab2985e6986b9fa4d5347e9744f099641ce10385aa",
+    "question": "Which Ottoman sultan patronized Ali Qushji after he arrived in Istanbul?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sultan Selim I"
+      },
+      {
+        "id": "o2",
+        "text": "Sultan Mehmed the Conqueror"
+      },
+      {
+        "id": "o3",
+        "text": "Ahmed I"
+      },
+      {
+        "id": "o4",
+        "text": "Selim III"
+      }
+    ],
+    "explanation": "The astronomer and mathematician Ali Qushji received the patronage of Sultan Mehmed the Conqueror after arriving in Istanbul.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-history-008",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "4b7685c57aabdc120bd91e945524379cbcffbd387ba38a9151856670695030c9",
+    "question": "Which is Ibn Sina's famous medical work?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Al-Qanun fi al-Tibb"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Hawi fi al-Tibb"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Tasrif"
+      },
+      {
+        "id": "o4",
+        "text": "Kamil al-Sina'ah al-Tibbiyyah"
+      }
+    ],
+    "explanation": "Ibn Sina's Al-Qanun fi al-Tibb influenced medical education for centuries.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-history-009",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "c814dd4fa95d0a7ae741370a83de1c6a7256363348889c4ddd601708dd261b7b",
+    "question": "In which year CE did Ibn Battuta leave Tangier on his first major journey, intending to perform Hajj?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "1304"
+      },
+      {
+        "id": "o3",
+        "text": "1349"
+      },
+      {
+        "id": "o4",
+        "text": "1368"
+      },
+      {
+        "id": "o2",
+        "text": "1325"
+      }
+    ],
+    "explanation": "According to the TDV Ibn Battuta article, the traveller left Tangier on 14 June 1325 with the intention of performing Hajj. He was born in 1304.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-history-010",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "789788738e092a9f8958fe76629d7067c48aff5219628a201608e981e9527bb4",
+    "question": "Who wrote the extensive bibliography Kashf al-Zunun?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ibn Khaldun"
+      },
+      {
+        "id": "o2",
+        "text": "Katip Celebi"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Farabi"
+      },
+      {
+        "id": "o4",
+        "text": "Piri Reis"
+      }
+    ],
+    "explanation": "Kashf al-Zunun is the Ottoman scholar Katip Celebi's bibliographical work introducing books and branches of knowledge.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-history-011",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d3a5d5b4d29477d71d768414ff4344e62c07958815e9bde11e2f414bd9526731",
+    "question": "Which mosque did Mimar Sinan describe as his 'journeyman work'?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sehzade Mosque"
+      },
+      {
+        "id": "o2",
+        "text": "Suleymaniye Mosque"
+      },
+      {
+        "id": "o3",
+        "text": "Selimiye Mosque"
+      },
+      {
+        "id": "o4",
+        "text": "Sultan Ahmed Mosque"
+      }
+    ],
+    "explanation": "Mimar Sinan regarded Istanbul's Suleymaniye Mosque as the work of the journeyman stage of his career.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-history-012",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "6ef75acfbddb0747d9f34093b897553ae4c9db0e26a1e4aea7efa3fba5ba847d",
+    "question": "Which famous mosque did Mimar Sinan build in Edirne?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Suleymaniye Mosque"
+      },
+      {
+        "id": "o2",
+        "text": "Selimiye Mosque"
+      },
+      {
+        "id": "o3",
+        "text": "Mihrimah Sultan Mosque"
+      },
+      {
+        "id": "o4",
+        "text": "Fatih Mosque"
+      }
+    ],
+    "explanation": "Selimiye Mosque, built by Sinan in Edirne for Selim II, is a distinguished example of Ottoman architecture.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-history-001",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c0c79f61247ec8d28c7eeb777c605c2f73d84fbc9f5e8671c5f356b2cb1930a7",
+    "question": "Which famous work by Ibn al-Haytham made a major contribution to medieval optics?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Kitab al-Manazir"
+      },
+      {
+        "id": "o1",
+        "text": "Tanqih al-Manazir"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Majisti"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Jabr wa al-Muqabalah"
+      }
+    ],
+    "explanation": "Kitab al-Manazir is Ibn al-Haytham's important work on optics, containing his studies of light, vision and reflection.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-history-002",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "f4f3c014b3abf8cb835c58e1fa51b0e7f187d5ba86e5179dcf65d4ec363833b5",
+    "question": "With which field is Al-Biruni's study of Indian culture and beliefs closely associated?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Iranian studies"
+      },
+      {
+        "id": "o2",
+        "text": "Indology"
+      },
+      {
+        "id": "o1",
+        "text": "Sinology"
+      },
+      {
+        "id": "o3",
+        "text": "Turkology"
+      }
+    ],
+    "explanation": "Al-Biruni was a pioneer in Indology through his work on India's beliefs and culture.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-history-003",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "43a055506748c3be33ac989a278e71617fdc1447a7f612eed696a50fd8e2f8d0",
+    "question": "Al-Biruni's Al-Qanun al-Mas'udi is primarily an encyclopaedia of which field?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Botany"
+      },
+      {
+        "id": "o2",
+        "text": "Astronomy"
+      },
+      {
+        "id": "o1",
+        "text": "Medicine"
+      },
+      {
+        "id": "o3",
+        "text": "Chemistry"
+      }
+    ],
+    "explanation": "Although it contains information from other sciences, Al-Qanun al-Mas'udi is primarily an astronomical encyclopaedia. The question does not imply that Al-Biruni worked only in that field.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-history-004",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "ed4b8171bde72c3295d46e0d53ed8b43738b085e260592867a15073749b4c481",
+    "question": "To whom in Istanbul was Evliya Celebi's Seyahatname sent from Egypt in 1742?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Koprulu Mehmed Pasha"
+      },
+      {
+        "id": "o2",
+        "text": "Haci Besir Agha"
+      },
+      {
+        "id": "o1",
+        "text": "Damad Ibrahim Pasha"
+      },
+      {
+        "id": "o3",
+        "text": "Hekimoglu Ali Pasha"
+      }
+    ],
+    "explanation": "According to the TDV Seyahatname article, the work was sent from Egypt to Haci Besir Agha in 1742, and he had copies made.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-history-005",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3a89c4468739bb615680e27ded94646e3cfedb2b0e92199db967fd0bb5287cb3",
+    "question": "Which Ottoman traveller wrote the ten-volume Seyahatname?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Seydi Ali Reis"
+      },
+      {
+        "id": "o3",
+        "text": "Asik Mehmed"
+      },
+      {
+        "id": "o4",
+        "text": "Katip Celebi"
+      },
+      {
+        "id": "o2",
+        "text": "Evliya Celebi"
+      }
+    ],
+    "explanation": "Evliya Celebi described his journeys through Ottoman lands and neighbouring regions in the Seyahatname.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-history-006",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "cd34a569914871cd353e56e16c6c5be267044dcd360c2c8dc7ae4ae7fc663083",
+    "question": "Which sultan founded the Sahn-i Seman madrasas in Istanbul?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mahmud II"
+      },
+      {
+        "id": "o2",
+        "text": "Sultan Mehmed the Conqueror"
+      },
+      {
+        "id": "o3",
+        "text": "Ahmed I"
+      },
+      {
+        "id": "o4",
+        "text": "Selim III"
+      }
+    ],
+    "explanation": "The Sahn-i Seman were advanced madrasas established in Istanbul by Sultan Mehmed the Conqueror.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-history-007",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "b862b3a771ec9f164c57c0debf04bb71fa3515ba4747290ce096dc1406763804",
+    "question": "How many advanced madrasas were known as the Sahn-i Seman?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Four"
+      },
+      {
+        "id": "o2",
+        "text": "Eight"
+      },
+      {
+        "id": "o3",
+        "text": "Six"
+      },
+      {
+        "id": "o4",
+        "text": "Twelve"
+      }
+    ],
+    "explanation": "The name Sahn-i Seman refers to the eight advanced madrasas in the Fatih complex.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-history-008",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "dd29506045ca7d03dc75966ea4521cc39a8eaffc1089a5885cc04558ab69171e",
+    "question": "What were the madrasas that prepared students for the Sahn-i Seman called?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Tetimme madrasas"
+      },
+      {
+        "id": "o1",
+        "text": "Dar al-Hadith madrasas"
+      },
+      {
+        "id": "o3",
+        "text": "Dar al-Qurra madrasas"
+      },
+      {
+        "id": "o4",
+        "text": "Medical madrasas"
+      }
+    ],
+    "explanation": "The Fatih Tetimme madrasas were preparatory institutions established to train students for the Sahn-i Seman.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-history-009",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "a8a585354d5d632036d222c216bdce46c4c7a74089e9e0d7dd24bd43a04c67f2",
+    "question": "From which century did the Akhi organization particularly begin to appear in Anatolia?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "The 14th century"
+      },
+      {
+        "id": "o2",
+        "text": "The 13th century"
+      },
+      {
+        "id": "o1",
+        "text": "The 11th century"
+      },
+      {
+        "id": "o3",
+        "text": "The 12th century"
+      }
+    ],
+    "explanation": "The Akhi organization was a religious and social institution that spread through Anatolia from the 13th century onwards.",
+    "batchId": "history-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

@@ -8,7 +8,7 @@
     "Dynamic templates and backend/email templates need a separate manual audit",
     "Proper names, usernames and source publication titles must not be blindly translated"
   ],
-  "uniqueCandidates": 814,
+  "uniqueCandidates": 779,
   "rows": [
     {
       "key": "ui.000f20fcc1738181",
@@ -56,17 +56,6 @@
           "file": "src/domain/game/engine.ts",
           "line": 516,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.00f00f49f2b3c770",
-      "source": "Turdan ayrıl",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 545,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -329,17 +318,6 @@
         {
           "file": "src/domain/achievements/catalog.ts",
           "line": 78,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.0860c16e5b9de6c1",
-      "source": "Yanıtın kilitlendi",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 488,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -803,17 +781,6 @@
       ]
     },
     {
-      "key": "ui.12701a7a94b93850",
-      "source": "Sonuca dön",
-      "locations": [
-        {
-          "file": "src/app/results/review.tsx",
-          "line": 85,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.127e36b3ee209214",
       "source": "Meydan Oku",
       "locations": [
@@ -992,17 +959,6 @@
       ]
     },
     {
-      "key": "ui.1872a96bf56b1d0f",
-      "source": "Harika, doğru cevap!",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 492,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.1883ae9121c6997f",
       "source": "Engellenen Oyuncular",
       "locations": [
@@ -1058,17 +1014,6 @@
           "file": "src/features/online/googleAuth.ts",
           "line": 234,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.19c9304ab120eb01",
-      "source": "Oyuna devam et",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 543,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -1167,17 +1112,6 @@
         {
           "file": "src/features/ads/AdBanner.tsx",
           "line": 30,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.1d5e50666ad3de96",
-      "source": "Demo turu şu an açık değil. Maç ekranından devam edebilirsin.",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 215,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -1332,17 +1266,6 @@
         {
           "file": "src/features/categories/preparation.ts",
           "line": 191,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.215d9594eda09e98",
-      "source": "Bu tur henüz tamamlanmadı. Ayrılırsan bu turdaki yanıtlar ve puanlar kaydedilmez.",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 541,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -1536,17 +1459,6 @@
           "file": "src/features/notifications/NotificationSettings.tsx",
           "line": 20,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.25e410d76db77fde",
-      "source": "Cevabını seç",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 529,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -1792,17 +1704,6 @@
       ]
     },
     {
-      "key": "ui.2d5d0206c2c63f65",
-      "source": "Kusursuz tur! ★",
-      "locations": [
-        {
-          "file": "src/app/results/review.tsx",
-          "line": 37,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.2da64e7e06b24b27",
       "source": "Maç iptal edildi",
       "locations": [
@@ -1952,11 +1853,6 @@
         {
           "file": "src/features/live/LiveScreen.tsx",
           "line": 817,
-          "kind": "jsx-text"
-        },
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 282,
           "kind": "jsx-text"
         }
       ]
@@ -2510,17 +2406,6 @@
       ]
     },
     {
-      "key": "ui.3d86a21066bfa5fa",
-      "source": "Sayaç durdu",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuestionCountdown.tsx",
-          "line": 58,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.3d8e3e4f85a4298a",
       "source": "Bu sürümde reklam izin hizmeti kullanılamıyor.",
       "locations": [
@@ -2887,17 +2772,6 @@
         {
           "file": "src/features/online/InboxProvider.tsx",
           "line": 213,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.486067ca784a945f",
-      "source": "Tüm cevapları göster",
-      "locations": [
-        {
-          "file": "src/app/results/review.tsx",
-          "line": 29,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -3397,17 +3271,6 @@
       ]
     },
     {
-      "key": "ui.5a4537bc663f6230",
-      "source": "Yanıtlanan sorular",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 307,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.5a9a2052aaef7f91",
       "source": "Gerçek arkadaş daveti gönderilmez. İki demo rolünü de bu cihazda sen oynarsın.",
       "locations": [
@@ -3481,17 +3344,6 @@
           "file": "src/features/online/secureStorage.ts",
           "line": 24,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.5d51b8279129598f",
-      "source": "Yarışmadan ayrıl",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 242,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -3869,22 +3721,6 @@
       ]
     },
     {
-      "key": "ui.67c6902532498a06",
-      "source": "Süre doldu · Cevapsız",
-      "locations": [
-        {
-          "file": "src/app/results/review.tsx",
-          "line": 55,
-          "kind": "turkish-literal-needs-triage"
-        },
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 490,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.67df3cc43e581fae",
       "source": "Kabul Et",
       "locations": [
@@ -4132,17 +3968,6 @@
           "file": "src/features/notifications/NotificationSettings.tsx",
           "line": 21,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.6e22de52742241a9",
-      "source": "Yanlış cevap.",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 152,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -4475,17 +4300,6 @@
       ]
     },
     {
-      "key": "ui.78c4625d130d61c9",
-      "source": "Sonuç kaydediliyor…",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 526,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.78f447ebfbcfcc32",
       "source": "Oyun aşaması yalnız karma veya öğrenme turunda, ayrı zorluk filtresi olmadan seçilebilir.",
       "locations": [
@@ -4616,17 +4430,6 @@
       ]
     },
     {
-      "key": "ui.7c67fabef2e89408",
-      "source": "KİLİTLENDİ",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuestionCountdown.tsx",
-          "line": 101,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.7c6f3f5f37bcb676",
       "source": "Tamamlandı",
       "locations": [
@@ -4721,17 +4524,6 @@
         {
           "file": "src/domain/scoring/progress.ts",
           "line": 67,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.7ddfbfc0b21a6ddb",
-      "source": "Yanıtın kilitlendi. Maç sonunda iki skor karşılaştırılacak.",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 151,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -4907,17 +4699,6 @@
       ]
     },
     {
-      "key": "ui.82711d628967f627",
-      "source": "Bu oturumda incelenecek sonuç yok.",
-      "locations": [
-        {
-          "file": "src/app/results/review.tsx",
-          "line": 23,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.8296886679acd8d0",
       "source": "Oyuncu B",
       "locations": [
@@ -5061,17 +4842,6 @@
       ]
     },
     {
-      "key": "ui.8877e233a795af31",
-      "source": "Ayrılırsan demo maç iptal edilir. Tek oyunculu kayıtların etkilenmez.",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 540,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.887e35536c7b0f7e",
       "source": "Demo seçenek sırası geçersiz.",
       "locations": [
@@ -5167,17 +4937,6 @@
           "file": "src/features/online/AccountDeletionScreen.tsx",
           "line": 94,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.8c0e5a3f79f26b45",
-      "source": "Bu turda yanlış cevabın yok. Yeni bir turda farklı bilgileri keşfedebilirsin.",
-      "locations": [
-        {
-          "file": "src/app/results/review.tsx",
-          "line": 40,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -5401,17 +5160,6 @@
         {
           "file": "src/features/live/LiveScreen.tsx",
           "line": 969,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.921578c64d2e88fc",
-      "source": "Aktif yarışma yok. Yeniden açılan uygulamada yalnızca tamamlanmış yarışmalar korunur.",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 216,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -5822,17 +5570,6 @@
       ]
     },
     {
-      "key": "ui.994e0a1bd7e8e0bd",
-      "source": "Kaynaklı açıklamalar",
-      "locations": [
-        {
-          "file": "src/app/results/review.tsx",
-          "line": 26,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.9962a0c2f7cb13ae",
       "source": "Demo kaydı yazılamadı. Bu açılışta devam edebilirsin; yeniden açılışta son adımlar eksik olabilir.",
       "locations": [
@@ -6189,17 +5926,6 @@
       ]
     },
     {
-      "key": "ui.a255a6c9b0ca6d6b",
-      "source": "Oyundan çıkış onayını aç",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 258,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.a2f28b7de3d2c9a8",
       "source": "Yalnızca bu cihazda geçerli",
       "locations": [
@@ -6371,17 +6097,6 @@
         {
           "file": "src/features/notifications/device.ts",
           "line": 89,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.a648b150bec077ac",
-      "source": ", yanlış seçimin",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 392,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -6678,17 +6393,6 @@
       ]
     },
     {
-      "key": "ui.b00495a4f94670b9",
-      "source": "Yanlış ve cevapsızları göster",
-      "locations": [
-        {
-          "file": "src/app/results/review.tsx",
-          "line": 29,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.b01fcf00eb0cf3a6",
       "source": "İlk adım",
       "locations": [
@@ -6897,17 +6601,6 @@
       ]
     },
     {
-      "key": "ui.b714e5a890511b8c",
-      "source": "Süre doldu. Soru cevapsız.",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 152,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.b761ba6ec8ed3ccc",
       "source": "Hesabına giriş yap",
       "locations": [
@@ -7085,17 +6778,6 @@
           "file": "src/features/results/presentation.ts",
           "line": 8,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.bac1fa6bf792636b",
-      "source": "Turdan ayrılmak istiyor musun?",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 535,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -7953,11 +7635,6 @@
       "source": "Birlikte öğrenelim",
       "locations": [
         {
-          "file": "src/app/results/review.tsx",
-          "line": 19,
-          "kind": "presentation-property"
-        },
-        {
           "file": "src/features/live/LiveScreen.tsx",
           "line": 83,
           "kind": "jsx-text"
@@ -8016,17 +7693,6 @@
           "file": "src/features/online/OnlineScreen.tsx",
           "line": 160,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.d7f5c5e73806f368",
-      "source": "Yeni bir tura hazır mısın?",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 211,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -8130,17 +7796,6 @@
       ]
     },
     {
-      "key": "ui.db5114b9b24fcd90",
-      "source": "Doğru cevap!",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 152,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.db66d75cf2fc33c9",
       "source": "Bağlantı yenileniyor; süre sunucuda devam ediyor.",
       "locations": [
@@ -8174,17 +7829,6 @@
       ]
     },
     {
-      "key": "ui.dc0fcb2ee853e8bb",
-      "source": "KALAN SÜRE",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuestionCountdown.tsx",
-          "line": 101,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.dc1356403d5c2bb3",
       "source": "Ana sayfaya dön",
       "locations": [
@@ -8192,16 +7836,6 @@
           "file": "src/app/+not-found.tsx",
           "line": 17,
           "kind": "presentation-property"
-        },
-        {
-          "file": "src/app/results/review.tsx",
-          "line": 85,
-          "kind": "turkish-literal-needs-triage"
-        },
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 219,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -8235,28 +7869,6 @@
           "file": "src/domain/duel/machine.ts",
           "line": 220,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.deb1bca3112ecfce",
-      "source": "Demo maça dön",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 219,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.dee73ed7d5419d60",
-      "source": "Yerel demo",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 301,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -8470,17 +8082,6 @@
         {
           "file": "src/features/online/AccountDeletionScreen.tsx",
           "line": 100,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.e493d1c0538a7d77",
-      "source": "Yanlış cevap · Doğru yanıt yeşille gösterildi",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 493,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -8985,17 +8586,6 @@
       ]
     },
     {
-      "key": "ui.f271f79abbf943bd",
-      "source": ", doğru cevap",
-      "locations": [
-        {
-          "file": "src/features/quiz/QuizScreen.tsx",
-          "line": 392,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.f3526296cc3e0706",
       "source": "Aktif hesap değişti. Yeniden giriş yap.",
       "locations": [
@@ -9064,11 +8654,6 @@
       "key": "ui.f3ddc0ed844ea0fc",
       "source": "Doğru yanıt:",
       "locations": [
-        {
-          "file": "src/app/results/review.tsx",
-          "line": 62,
-          "kind": "jsx-text"
-        },
         {
           "file": "src/features/duel/DuelScreen.tsx",
           "line": 433,

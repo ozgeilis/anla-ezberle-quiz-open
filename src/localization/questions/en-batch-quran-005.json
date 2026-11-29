@@ -1,0 +1,703 @@
+[
+  {
+    "id": "v10-quran-012",
+    "bankVersion": 74,
+    "questionVersion": 5,
+    "sourceSha256": "cc71e8d20019e6badde8ddb6e8a14cc526abddc3c350860c87187c66a867372e",
+    "question": "Which concept is also expressed by 'asr' in the title of Surah Al-Asr?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Time"
+      },
+      {
+        "id": "o1",
+        "text": "Place"
+      },
+      {
+        "id": "o3",
+        "text": "Number"
+      },
+      {
+        "id": "o4",
+        "text": "Direction"
+      }
+    ],
+    "explanation": "Asr can mean an age or time. The surah explains principles for escaping loss.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-quran-002",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "6ebd9e91f0a3bfcabc59c57f03de9772ca2bf85e005f32ed429107b16d989a0a",
+    "question": "In An-Nisa 4:114, which kinds of private conversation are excepted from those described as having no good in them?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Encouraging charity, kindness or reconciliation between people"
+      },
+      {
+        "id": "o1",
+        "text": "Spreading another person's faults"
+      },
+      {
+        "id": "o3",
+        "text": "Preparing a slanderous accusation"
+      },
+      {
+        "id": "o4",
+        "text": "Concealing unjust gain"
+      }
+    ],
+    "explanation": "While most secret conversations are criticized, those encouraging help, goodness and reconciliation are excepted.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-quran-003",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "05d72e82b1af0e0f0fd051c48674fa30fb04befdf41b738fbf40e2ccace0997b",
+    "question": "Who is named in Surah Al-Masad, also known as Tabbat?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Abu Ayyub"
+      },
+      {
+        "id": "o2",
+        "text": "Abu Lahab"
+      },
+      {
+        "id": "o3",
+        "text": "Abu Hurayrah"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Talib"
+      }
+    ],
+    "explanation": "Abu Lahab is mentioned in the first verse of Surah Al-Masad, which criticizes his conduct.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-quran-004",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "9171b81a6406b4c2f9f673abd2ffdd69563fac814d5e00307c186c6efd13e2d9",
+    "question": "What is described as shaking in the first verse of Surah Az-Zalzalah?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "The seas"
+      },
+      {
+        "id": "o2",
+        "text": "The earth"
+      },
+      {
+        "id": "o1",
+        "text": "The sky"
+      },
+      {
+        "id": "o3",
+        "text": "The mountains"
+      }
+    ],
+    "explanation": "Surah Az-Zalzalah begins by describing the earth shaking violently in connection with the Day of Judgement.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-quran-005",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "ce592a8d15bc826d65700c16f0d66e1390f98daf7174e48b4e229eb6f5f4c09c",
+    "question": "On which night does the first verse of Surah Al-Qadr say the Qur'an was sent down?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The night of mid-Sha'ban"
+      },
+      {
+        "id": "o2",
+        "text": "The Night of Decree (Laylat al-Qadr)"
+      },
+      {
+        "id": "o3",
+        "text": "The night of the Ascension"
+      },
+      {
+        "id": "o4",
+        "text": "The night of the Hijrah"
+      }
+    ],
+    "explanation": "Al-Qadr 97:1 states that the Qur'an was sent down on Laylat al-Qadr. Al-Baqarah 2:185 also associates its revelation with Ramadan.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-quran-006",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "ff7eb2dbdc19e683401f1c8862fc5ec4fd67095e4c2f5426a86cfae73bb7ffea",
+    "question": "Which belief is particularly emphasized in Surah Al-Ikhlas?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "The prophets' exemplary conduct"
+      },
+      {
+        "id": "o2",
+        "text": "The oneness of Allah"
+      },
+      {
+        "id": "o1",
+        "text": "Resurrection in the Hereafter"
+      },
+      {
+        "id": "o3",
+        "text": "The sending of revelation"
+      }
+    ],
+    "explanation": "Surah Al-Ikhlas concisely expresses Allah's oneness and uniqueness.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-quran-007",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "4500706df0c3ca25d424d45a6808ca1947a13dd67c01f6e957465e17dcd82bb6",
+    "question": "Against which danger does Surah An-Nas particularly teach seeking refuge in Allah?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "The hidden suggestions of the whisperer"
+      },
+      {
+        "id": "o1",
+        "text": "The envy of an envious person"
+      },
+      {
+        "id": "o3",
+        "text": "The magic performed by a sorcerer"
+      },
+      {
+        "id": "o4",
+        "text": "The danger brought by darkness"
+      }
+    ],
+    "explanation": "Surah An-Nas teaches seeking refuge in Allah from the stealthy evil that whispers into people's hearts.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-quran-008",
+    "bankVersion": 74,
+    "questionVersion": 5,
+    "sourceSha256": "cfd14bbf468d76955012698e910eb82a4498d7017c0bee50ed0bd1601842ca3f",
+    "question": "In Diyanet's rendering of Al-Falaq 113:1, what does 'falaq' refer to?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Evening"
+      },
+      {
+        "id": "o2",
+        "text": "Morning"
+      },
+      {
+        "id": "o1",
+        "text": "Night"
+      },
+      {
+        "id": "o3",
+        "text": "Noon"
+      }
+    ],
+    "explanation": "Diyanet's Kur'an Yolu rendering describes seeking refuge in the Lord of the morning in the first verse of Surah Al-Falaq. Other interpretations of the word fall outside this question, which is tied to that rendering.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Paraphrases the named Diyanet Turkish rendering. Morning retained, not generalized across all interpretations of falaq; focused semantic review required."
+    }
+  },
+  {
+    "id": "v11-quran-009",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "f6f43038ac6d2e9881155c9c8b01a47f242513654f1569f198850be5de7af71b",
+    "question": "What does 'saff' in the title of Surah As-Saff refer to?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Gathering in a circle"
+      },
+      {
+        "id": "o3",
+        "text": "Advancing in a scattered formation"
+      },
+      {
+        "id": "o4",
+        "text": "Splitting into small groups"
+      },
+      {
+        "id": "o2",
+        "text": "Standing in rows"
+      }
+    ],
+    "explanation": "Surah As-Saff takes its name from the verse describing those who stand in rows in Allah's cause like a firmly joined structure.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-quran-010",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "ad136808e855026ea513d04ec1128b60e141eb20dd31f92a9639091c6d9b539c",
+    "question": "Which day of the week gives Surah Al-Jumu'ah its name?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sunday"
+      },
+      {
+        "id": "o2",
+        "text": "Friday"
+      },
+      {
+        "id": "o3",
+        "text": "Tuesday"
+      },
+      {
+        "id": "o4",
+        "text": "Thursday"
+      }
+    ],
+    "explanation": "Surah Al-Jumu'ah advises leaving trade when the call to Friday prayer is made.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-quran-011",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "0e09a33295d376d26f2b27c354d2ec2cda51409867912051c70628ab1a960355",
+    "question": "Which is one of the main subjects of Surah Al-Munafiqun?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Acting hypocritically while pretending to believe"
+      },
+      {
+        "id": "o1",
+        "text": "Cheating in weights and measures"
+      },
+      {
+        "id": "o3",
+        "text": "Being distracted by boasting about greater wealth"
+      },
+      {
+        "id": "o4",
+        "text": "Slandering and belittling people"
+      }
+    ],
+    "explanation": "Surah Al-Munafiqun contains warnings about hypocrisy and its social consequences.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-quran-012",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "e62aaf0501a26cd5b9cfd5707e83224faf4b25683c8da53db41ecc70ebb2b2dc",
+    "question": "Which expression describes human creation in At-Tin 95:4?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "A pure innate nature"
+      },
+      {
+        "id": "o2",
+        "text": "The finest form"
+      },
+      {
+        "id": "o1",
+        "text": "The straight path"
+      },
+      {
+        "id": "o3",
+        "text": "An exalted position"
+      }
+    ],
+    "explanation": "At-Tin 95:4 states that the human being was created in the finest form. The question concerns the expression in this verse, not the religious value of the other positive concepts.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-quran-013",
+    "bankVersion": 74,
+    "questionVersion": 5,
+    "sourceSha256": "0dac486a30c97cdabeab4ea03f409d62295069a9be469ec7634c6f1b301800ea",
+    "question": "What does 'naba', the word in the title of Surah An-Naba, mean?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Question"
+      },
+      {
+        "id": "o4",
+        "text": "Answer"
+      },
+      {
+        "id": "o2",
+        "text": "News"
+      },
+      {
+        "id": "o1",
+        "text": "Command"
+      }
+    ],
+    "explanation": "Naba means news; the surah includes the expression 'the great news'.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-quran-001",
+    "bankVersion": 74,
+    "questionVersion": 5,
+    "sourceSha256": "47000f7b4b05786acea59dc5f8daad39d56357861359e199eb25e4fb9bb59c6c",
+    "question": "With which aim is the obligation of fasting associated in Al-Baqarah 2:183?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Reaching agreement through consultation"
+      },
+      {
+        "id": "o2",
+        "text": "Developing awareness of Allah (Taqwa)"
+      },
+      {
+        "id": "o1",
+        "text": "Developing a habit of giving"
+      },
+      {
+        "id": "o3",
+        "text": "Developing a sense of responsibility for trusts"
+      }
+    ],
+    "explanation": "Al-Baqarah 2:183 associates fasting with mindfulness and restraint. Taqwa involves awareness of obeying Allah's commands and avoiding His prohibitions; the option gives an explanatory rendering.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-quran-002",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "a5932b1c6a92ad0af7870fbc3b639fceedff4fbb6bf3582955def648aacda5bf",
+    "question": "Which month is named in Al-Baqarah 2:185 as the month in which the Qur'an was sent down?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Muharram"
+      },
+      {
+        "id": "o2",
+        "text": "Ramadan"
+      },
+      {
+        "id": "o3",
+        "text": "Sha'ban"
+      },
+      {
+        "id": "o4",
+        "text": "Safar"
+      }
+    ],
+    "explanation": "Al-Baqarah 2:185 identifies Ramadan as the month in which the Qur'an was sent down.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-quran-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "2c23b6ee03131c1acaddf3bcd908f37346153202f1a99e6db4fd19779ac9d06b",
+    "question": "Which example illustrates the blessings of spending in Allah's cause in Al-Baqarah 2:261?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "A sapling producing seven shoots"
+      },
+      {
+        "id": "o4",
+        "text": "A plant producing seven flowers"
+      },
+      {
+        "id": "o2",
+        "text": "A grain producing seven ears"
+      },
+      {
+        "id": "o1",
+        "text": "A branch producing seven fruits"
+      }
+    ],
+    "explanation": "Al-Baqarah 2:261 uses the example of a single grain producing seven ears to describe the reward for spending in Allah's cause.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-quran-004",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "da1c232b8023946376c55e295817e0261e756c0f43499e5e563a6456ec954d48",
+    "question": "Which basic principle concerning religion is stated in Al-Baqarah 2:256?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Returning trusts to their owners"
+      },
+      {
+        "id": "o4",
+        "text": "Keeping promises"
+      },
+      {
+        "id": "o2",
+        "text": "There is no compulsion in religion"
+      },
+      {
+        "id": "o1",
+        "text": "Making decisions through consultation"
+      }
+    ],
+    "explanation": "Surah Al-Baqarah explicitly states that there is no compulsion in religion.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-quran-005",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "6fac2f4a3dc8057850c0735673e7fef3030b0f454df2d14b4a68614ab09aa7c4",
+    "question": "What is advised for debts payable at a future date in Al-Baqarah 2:282?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Taking collateral for the debt"
+      },
+      {
+        "id": "o3",
+        "text": "Extending the debt's due date"
+      },
+      {
+        "id": "o4",
+        "text": "Forgiving part of the debt"
+      },
+      {
+        "id": "o2",
+        "text": "Documenting the debt in writing"
+      }
+    ],
+    "explanation": "This Qur'anic verse on debt emphasizes documenting debts with a future due date in writing.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-quran-006",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "01a0012da0092bb30f12dba004562d3a948b484a9b1b8d17fd9a90bc41e9551c",
+    "question": "Which condemned behaviour in Al-Hujurat 49:12 includes speaking ill of people behind their backs?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Backbiting (Ghibah)"
+      },
+      {
+        "id": "o1",
+        "text": "Slander (Iftira)"
+      },
+      {
+        "id": "o3",
+        "text": "Envy (Hasad)"
+      },
+      {
+        "id": "o4",
+        "text": "Spying (Tajassus)"
+      }
+    ],
+    "explanation": "Al-Hujurat 49:12 lists speaking ill of others behind their backs among prohibited behaviours.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v12-quran-007",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "d4b13777b295f43c910b5c6d7568dd6c169ce0e498660e76f4dcc5d307bf3d13",
+    "question": "In Al-Hujurat 49:13, why are people made into different peoples and tribes?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "So that they may know one another"
+      },
+      {
+        "id": "o1",
+        "text": "So that they may compete in good deeds"
+      },
+      {
+        "id": "o3",
+        "text": "So that they may encourage one another to be patient"
+      },
+      {
+        "id": "o4",
+        "text": "So that they may advise one another to uphold truth"
+      }
+    ],
+    "explanation": "Al-Hujurat 49:13 explains that the purpose of being divided into peoples and tribes is to know one another.",
+    "batchId": "quran-005-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

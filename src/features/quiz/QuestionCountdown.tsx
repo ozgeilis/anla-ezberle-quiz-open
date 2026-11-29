@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useRef, useState } from "react";
 import { AppState, Platform, View } from "react-native";
 import Svg, { Path, Rect, Defs, LinearGradient, Stop } from "react-native-svg";
@@ -15,6 +16,7 @@ export function QuestionCountdown({
   stopped: boolean;
   onExpire: () => void;
 }) {
+  const { t } = useLanguage();
   const [remaining, setRemaining] = useState(() => clock.remaining());
   const last = useRef(Math.ceil(clock.remaining() / 1000)),
     { play } = useSound();
@@ -55,7 +57,9 @@ export function QuestionCountdown({
     <View
       accessible
       accessibilityLabel={
-        stopped ? "Sayaç durdu" : `Kalan süre ${seconds} saniye`
+        stopped
+          ? t("quiz.timer.stopped")
+          : t("quiz.timer.remaining", { seconds })
       }
       style={{
         flexDirection: "row",
@@ -98,7 +102,7 @@ export function QuestionCountdown({
       </Svg>
       <View>
         <Txt size={10} color={theme.muted}>
-          {stopped ? "KİLİTLENDİ" : "KALAN SÜRE"}
+          {stopped ? t("quiz.timer.locked") : t("quiz.timer.title")}
         </Txt>
         <Txt size={17} weight="heavy" color={theme.text}>
           00:{String(seconds).padStart(2, "0")}

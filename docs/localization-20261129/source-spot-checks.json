@@ -1,7 +1,7 @@
 {
   "scope": "selected primary-source spot checks; not full-bank religious approval",
   "date": "2026-11-29",
-  "questionsChecked": 3,
+  "questionsChecked": 5,
   "independentExpertApproved": false,
   "releaseApproved": false,
   "checks": [
@@ -20,6 +20,18 @@
       "physicalPdfPage": 335,
       "reference": "Quran 20:97",
       "result": "English draft retains the interpretation in the frozen Turkish source; text and rendered page inspected."
+    },
+    {
+      "questionIds": ["v10-quran-002"],
+      "officialSource": "https://islamansiklopedisi.org.tr/kasas-suresi",
+      "locator": "Opening paragraph, electronic lines 96–100",
+      "result": "Live primary reference states qasas is the plural of qissa and discusses Musa's life. English preserves the story concept and key; removing the explicit Turkish-language wording remains flagged for cross-language difficulty review. Not independent expert or release approval."
+    },
+    {
+      "questionIds": ["v10-quran-011"],
+      "officialSource": "https://islamansiklopedisi.org.tr/yusuf-suresi",
+      "locator": "Electronic lines 98–101",
+      "result": "Live primary reference discusses multiple interpretations of ahsan al-qasas. English explanation preserves the interpretation alternatives; language adaptation and difficulty remain editorially flagged. Not independent expert or release approval."
     }
   ]
 }

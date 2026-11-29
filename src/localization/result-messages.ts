@@ -1,6 +1,20 @@
 /** Result copy only. Tier thresholds, counts, XP, artwork and ad events are canonical. */
 export const resultMessages = {
   tr: {
+    "result.review.title": "Birlikte öğrenelim",
+    "result.review.subtitle":
+      "{count} yanlış veya cevapsız soru · Her yanıt yeni bir fırsat",
+    "result.review.empty": "Bu oturumda incelenecek sonuç yok.",
+    "result.review.sources": "Kaynaklı açıklamalar",
+    "result.review.wrong": "Yanlış ve cevapsızları göster",
+    "result.review.all": "Tüm cevapları göster",
+    "result.review.perfect": "Kusursuz tur! ★",
+    "result.review.perfectDetail":
+      "Bu turda yanlış cevabın yok. Yeni bir turda farklı bilgileri keşfedebilirsin.",
+    "result.review.answer": "Yanıtın: {answer}",
+    "result.review.correct": "Doğru yanıt: {answer}",
+    "result.review.source": "Kaynağı aç, {title}",
+    "result.review.back": "Sonuca dön",
     "result.perfect.title": "Mükemmel!",
     "result.perfect.message":
       "Tüm soruları doğru cevapladın. Muhteşem bir başarı!",
@@ -83,6 +97,20 @@ export const resultMessages = {
     "result.playerTitle.100": "Yüzüncü seviye kâşifi",
   },
   en: {
+    "result.review.title": "Let's learn together",
+    "result.review.subtitle":
+      "{count} incorrect or unanswered questions · Every answer is a new opportunity",
+    "result.review.empty": "There is no result to review in this session.",
+    "result.review.sources": "Explanations with sources",
+    "result.review.wrong": "Show incorrect and unanswered questions",
+    "result.review.all": "Show all answers",
+    "result.review.perfect": "A perfect round! ★",
+    "result.review.perfectDetail":
+      "You have no incorrect answers in this round. Explore more knowledge in a new round.",
+    "result.review.answer": "Your answer: {answer}",
+    "result.review.correct": "Correct answer: {answer}",
+    "result.review.source": "Open source, {title}",
+    "result.review.back": "Back to results",
     "result.perfect.title": "Perfect!",
     "result.perfect.message":
       "You answered every question correctly. A wonderful achievement!",

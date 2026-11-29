@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-400 question drafts, 0 release-approved; 1,035 typed UI message keys. Phone-language
+480 question drafts, 0 release-approved; 1,085 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 2,600 questions plus quiz/online/live question presentation and
+gameplay is not ready: 2,520 questions plus quiz/online/live question presentation and
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -71,11 +71,11 @@ Four subsequent batches add 20 distinct drafts per original category; a second s
 of 20 per category brings the total to 240; a third batch of 20 per category brings it to 320. The batch
 exporter skips every existing draft and refuses to overwrite prior evidence.
 
-All 320 were compared against the frozen Turkish wording while drafting. Identity,
+All 480 were compared against the frozen Turkish wording while drafting. Identity,
 source fingerprint, source version, distinct option text, correct-option identity
 and interpolation validation passed. These checks are not proof of religious or
 linguistic correctness. Independent expert approval: zero; release-approved English
-questions: zero. The 2,680 remaining questions have **not** been translated. No fake
+questions: zero. The 2,520 remaining questions have **not** been translated. No fake
 English copies, source regeneration, per-language IDs or answer-key changes were made.
 
 The initial sample intentionally includes old corrected option-ID arrangements;
@@ -216,8 +216,8 @@ notification read state, request body or provider subscription was changed.
 
 ## Remaining mandatory work
 
-1. Finish sample semantic/source review, then translate the other 2,680 questions in
-   traceable batches without regenerating the current 320. Mark ambiguous items for
+1. Finish sample semantic/source review, then translate the other 2,520 questions in
+   traceable batches without regenerating the current 480. Mark ambiguous items for
    review; approve only genuinely reviewed content.
 2. Complete every remaining UI/domain/error/email/notification message and dynamic
    date/number formatting. The candidate inventory still contains untranslated text.
@@ -249,7 +249,7 @@ and 25 targeted tests. The extended browser category/setup checks await their
 new CI run; prior browser evidence does not prove these later UI changes.
 
 Selected primary-source spot-checks cover 3 of the initial sample questions, not
-all 320. See source-spot-checks.json. Agent comparison against the Turkish source
+all 480. See source-spot-checks.json. Agent comparison against the Turkish source
 is distinct from independent religious expert approval.
 
 Local full automated run: **518/518 passed**. TypeScript, whole-repository ESLint,
@@ -302,3 +302,38 @@ Localized result presentation retains exact Turkish tier copy, thresholds, inval
 count rejection, percentages, colours, confetti and artwork-tier selection. Actual
 English games and question review screens remain pending; an English empty-results
 browser assertion was added and awaits CI. No native acceptance or package was made.
+
+## Quiz presentation checkpoint
+
+38 further keys translate quiz headers, feedback, exit confirmation, score copy,
+countdown labels and accessibility announcements (1,073 total keys). The existing
+clock effect and its dependencies are unchanged. A separate effect updates only the
+announcement translator reference; changing language does not rerun answer effects.
+Five additional quiz command/completion callback ASTs match the base. Question
+projections and round-language binding remain pending integration: this checkpoint
+does not claim English questions appear in play. 37 targeted localization, timer,
+feedback and round-completion tests passed. No native test or package was created.
+
+Two further live TDV primary-reference checks were recorded for the Kasas/Yusuf
+word-meaning questions, giving five selected primary-source checks in total.
+Language/difficulty editorial flags stay open; no independent expert approval or
+release approval is implied.
+
+## Saved-game review and fifth content batch
+
+The saved-answer review now uses a language-specific presentation adapter. It keeps
+original game bank/version, option order, answer index and reference identity.
+Approved English text is required; old versions and drafts yield an explicit missing
+translation card rather than a Turkish fallback. Turkish review still resolves the
+original historical registry. This is review integration, not full game integration.
+A further 12 review keys bring the catalog to 1,085.
+
+The fifth 20-question batch per category brings drafts to 480 (120 per category).
+All 480 retain the canonical source fingerprint, source version and answer/option
+identities. No release approval or independent expert approval; 2,520 remain.
+Specific Turkish-rendering and word-recognition adaptations carry editorial flags.
+24 localization tests passed after these batches. 40 relevant quiz/timer/feedback/
+result/ad tests passed before the last content-only additions; TypeScript and whole
+repository lint are checked again for the final source. Existing 400-draft commit
+8256621 passed localization CI 46287292256 and isolated v74 CI 46287292243.
+Physical iOS/Android and native-language acceptance have not been performed.

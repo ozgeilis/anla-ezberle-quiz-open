@@ -1,9 +1,9 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import { useAds } from "../ads/AdProvider";
 import { oncePerRound, finishBeforeResults } from "../ads/roundCompletion";
 import { useSound } from "../audio/SoundProvider";
 import { useAudioObservation } from "../audio/useAudioObservation";
 import { quizAudioCues } from "../audio/events";
-import { brand } from "../../branding/identity";
 import { useFeedbackAdvance } from "./useFeedbackAdvance";
 import { QuestionCountdown } from "./QuestionCountdown";
 import React, {
@@ -52,6 +52,11 @@ import {
 } from "../../theme/tokens";
 
 export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
+  const { language, t } = useLanguage();
+  const announcement = useRef(t);
+  useEffect(() => {
+    announcement.current = t;
+  }, [t]);
   const router = useRouter();
   const { play } = useSound();
   const solo = useGame();
@@ -148,8 +153,17 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
     if (chosen && question)
       AccessibilityInfo.announceForAccessibility(
         demo
-          ? "Yanıtın kilitlendi. Maç sonunda iki skor karşılaştırılacak."
-          : `${chosen.timedOut ? "Süre doldu. Soru cevapsız." : chosen.option === question.correct ? "Doğru cevap!" : "Yanlış cevap."} Doğru yanıt: ${question.options[question.correct]}. Birazdan sonraki soru.`,
+          ? announcement.current("quiz.announce.demo")
+          : announcement.current("quiz.announce.answer", {
+              status: announcement.current(
+                chosen.timedOut
+                  ? "quiz.announce.timeout"
+                  : chosen.option === question.correct
+                    ? "quiz.announce.correct"
+                    : "quiz.announce.wrong",
+              ),
+              answer: question.options[question.correct] ?? "",
+            }),
       );
   }, [chosen, question, demo]);
   const goNext = async () => {
@@ -208,15 +222,11 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
     return (
       <View style={{ padding: 24, flex: 1, justifyContent: "center", gap: 20 }}>
         <Txt size={26} weight="heavy">
-          Yeni bir tura hazır mısın?
+          {t("quiz.empty.title")}
         </Txt>
-        <Txt>
-          {demo
-            ? "Demo turu şu an açık değil. Maç ekranından devam edebilirsin."
-            : "Aktif yarışma yok. Yeniden açılan uygulamada yalnızca tamamlanmış yarışmalar korunur."}
-        </Txt>
+        <Txt>{demo ? t("quiz.empty.demo") : t("quiz.empty.solo")}</Txt>
         <Button
-          title={demo ? "Demo maça dön" : "Ana sayfaya dön"}
+          title={demo ? t("quiz.demo.back") : t("quiz.home")}
           onPress={() => router.replace(demo ? "/duel" : "/")}
         />
       </View>
@@ -239,7 +249,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
         <View style={s.row}>
           <IconButton
             name="chevron-left"
-            label="Yarışmadan ayrıl"
+            label={t("quiz.leave.label")}
             light
             onPress={() => setLeave(true)}
           />
@@ -250,12 +260,12 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             style={{ flex: 1, textAlign: "center" }}
           >
             {demo
-              ? `Yerel Demo · Oyuncu ${role === "a" ? "A" : "B"}`
-              : brand.subtitle}
+              ? t("quiz.demo.player", { slot: role === "a" ? "A" : "B" })
+              : t("quiz.subtitle")}
           </Txt>
           <IconButton
             name="x"
-            label="Oyundan çıkış onayını aç"
+            label={t("quiz.leave.open")}
             light
             onPress={() => setLeave(true)}
           />
@@ -279,7 +289,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
         >
           <View>
             <Txt weight="heavy" size={14}>
-              Soru {session.cursor + 1} / 10
+              {t("quiz.question", { number: session.cursor + 1 })}
             </Txt>
           </View>
           {(demo ? duel.questionClock : solo.questionClock) ? (
@@ -298,13 +308,13 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             />
           ) : (
             <Txt size={12} color={theme.muted}>
-              Yerel demo
+              {t("quiz.demo")}
             </Txt>
           )}
         </View>
         <View
           accessibilityRole="progressbar"
-          accessibilityLabel="Yanıtlanan sorular"
+          accessibilityLabel={t("quiz.answered")}
           accessibilityValue={{ min: 0, max: 10, now: session.answers.length }}
           style={{ flexDirection: "row", gap: space.xs }}
         >
@@ -389,7 +399,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             return (
               <Tap
                 key={`${question.id}-${i}`}
-                label={`${"ABCD"[i]}. ${option}${chosen && !demo ? (correct ? ", doğru cevap" : wrong ? ", yanlış seçimin" : "") : ""}`}
+                label={`${"ABCD"[i]}. ${option}${chosen && !demo ? (correct ? t("quiz.option.correct") : wrong ? t("quiz.option.wrong") : "") : ""}`}
                 disabled={
                   !!chosen ||
                   (session.timingVersion !== undefined &&
@@ -453,7 +463,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
         </View>
         {demo && duel.error && (
           <Txt accessibilityRole="alert" color={c.danger}>
-            {duel.error}
+            {language === "tr" ? duel.error : t("quiz.error")}
           </Txt>
         )}
         {chosen && (
@@ -485,12 +495,12 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             />
             <Txt size={13} weight="bold" style={{ flex: 1 }}>
               {demo
-                ? "Yanıtın kilitlendi"
+                ? t("quiz.feedback.demo")
                 : chosen.timedOut
-                  ? "Süre doldu · Cevapsız"
+                  ? t("quiz.feedback.timeout")
                   : chosen.option === question.correct
-                    ? "Harika, doğru cevap!"
-                    : "Yanlış cevap · Doğru yanıt yeşille gösterildi"}
+                    ? t("quiz.feedback.correct")
+                    : t("quiz.feedback.wrong")}
             </Txt>
           </View>
         )}
@@ -513,8 +523,8 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
         >
           <Chip icon="star">
             {demo
-              ? `${session.answers.length}/10 yanıt · Demo`
-              : `${score} puan`}
+              ? t("quiz.demo.answers", { count: session.answers.length })
+              : t("quiz.score", { score })}
           </Chip>
           <Txt
             size={11}
@@ -523,26 +533,22 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             style={{ flexShrink: 1 }}
           >
             {finishing
-              ? "Sonuç kaydediliyor…"
+              ? t("quiz.saving")
               : chosen
-                ? "Birazdan otomatik devam…"
-                : "Cevabını seç"}
+                ? t("quiz.next")
+                : t("quiz.choose")}
           </Txt>
         </View>
       </View>
       <Dialog
         visible={leave}
-        title="Turdan ayrılmak istiyor musun?"
+        title={t("quiz.leave.title")}
         onClose={() => setLeave(false)}
       >
-        <Txt>
-          {demo
-            ? "Ayrılırsan demo maç iptal edilir. Tek oyunculu kayıtların etkilenmez."
-            : "Bu tur henüz tamamlanmadı. Ayrılırsan bu turdaki yanıtlar ve puanlar kaydedilmez."}
-        </Txt>
-        <Button title="Oyuna devam et" onPress={() => setLeave(false)} />
+        <Txt>{demo ? t("quiz.leave.demo") : t("quiz.leave.solo")}</Txt>
+        <Button title={t("quiz.continue")} onPress={() => setLeave(false)} />
         <Button
-          title="Turdan ayrıl"
+          title={t("quiz.leave.confirm")}
           variant="outline"
           onPress={() => {
             abandon();

@@ -1,3 +1,4 @@
+import { quizMessages } from "./quiz-messages";
 import { resultMessages } from "./result-messages";
 import { onlineViewMessages } from "./online-view-messages";
 import { socialMessages } from "./social-messages";
@@ -18,6 +19,7 @@ export const messages = {
     ...socialMessages.tr,
     ...onlineViewMessages.tr,
     ...resultMessages.tr,
+    ...quizMessages.tr,
     ...onlineErrorMessages.tr,
     ...notificationMessages.tr,
     ...privacyMessages.tr,
@@ -123,6 +125,7 @@ export const messages = {
     ...socialMessages.en,
     ...onlineViewMessages.en,
     ...resultMessages.en,
+    ...quizMessages.en,
     ...onlineErrorMessages.en,
     ...notificationMessages.en,
     ...privacyMessages.en,

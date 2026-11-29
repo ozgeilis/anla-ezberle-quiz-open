@@ -66,6 +66,36 @@
       "file": "src/features/quiz/ResultsScreen.tsx",
       "name": "doShare",
       "astSha256": "6e8f716dae015a397270144a672cb09bd6e36a4711c55334b6c2433329d6b79b"
+    },
+    {
+      "file": "src/features/quiz/QuizScreen.tsx",
+      "name": "command",
+      "astSha256": "3e90d9ce562e66f27a50623cbdf6e74638d205552458feaed98297c9094767a3"
+    },
+    {
+      "file": "src/features/quiz/QuizScreen.tsx",
+      "name": "answer",
+      "astSha256": "22a6588ea7cc200223aae21480b00841f74a6e3f2129ee1d8ec2a03607f75857"
+    },
+    {
+      "file": "src/features/quiz/QuizScreen.tsx",
+      "name": "next",
+      "astSha256": "d110918cfad36c8b3786dafc1846d27c69697e7dcadfc0969ebd0a0e55666957"
+    },
+    {
+      "file": "src/features/quiz/QuizScreen.tsx",
+      "name": "abandon",
+      "astSha256": "99393a7f6127940620a18071d8bd10db3a99f7e5812fc3973e7681a1675f35ea"
+    },
+    {
+      "file": "src/features/quiz/QuizScreen.tsx",
+      "name": "goNext",
+      "astSha256": "4e33644f20f1c0923b82a332982fd7805e93f80aa329e391946b10437b80a6a6"
+    },
+    {
+      "file": "src/features/quiz/QuestionCountdown.tsx",
+      "name": "update",
+      "astSha256": "d52e0667c9ff1db13f0378375f425db31038438900a94e65f50f09b95fba38bd"
     }
   ],
   "note": "Source AST equivalence, not physical or authenticated acceptance."

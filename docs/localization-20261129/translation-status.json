@@ -1,13 +1,13 @@
 {
   "turkishQuestions": 3000,
-  "englishDrafts": 400,
+  "englishDrafts": 480,
   "initialSampleDrafts": 80,
-  "sourceFingerprintAndOptionIdentityValidated": 400,
-  "sourceComparedByAgent": 400,
+  "sourceFingerprintAndOptionIdentityValidated": 480,
+  "sourceComparedByAgent": 480,
   "independentlyExpertApproved": 0,
   "releaseApprovedEnglishQuestions": 0,
-  "remainingToTranslate": 2600,
-  "translatedUiKeys": 1035,
+  "remainingToTranslate": 2520,
+  "translatedUiKeys": 1085,
   "batches": {
     "initial-sample-quran": {
       "questionIds": [
@@ -106,6 +106,106 @@
         "q49-biruni-001",
         "q59-katib-kesf",
         "q68-buhari-vefat"
+      ],
+      "releaseApproved": 0
+    },
+    "general-005-20261129": {
+      "questionIds": [
+        "v11-general-004",
+        "v11-general-005",
+        "v11-general-006",
+        "v11-general-007",
+        "v11-general-008",
+        "v11-general-009",
+        "v11-general-010",
+        "v11-general-012",
+        "v12-general-001",
+        "v12-general-002",
+        "v12-general-003",
+        "v12-general-004",
+        "v12-general-005",
+        "v12-general-006",
+        "v12-general-007",
+        "v12-general-008",
+        "v12-general-009",
+        "v12-general-010",
+        "v12-general-011",
+        "v12-general-012"
+      ],
+      "releaseApproved": 0
+    },
+    "history-005-20261129": {
+      "questionIds": [
+        "v11-history-002",
+        "v11-history-003",
+        "v11-history-004",
+        "v11-history-005",
+        "v11-history-006",
+        "v11-history-007",
+        "v11-history-008",
+        "v11-history-009",
+        "v11-history-010",
+        "v11-history-011",
+        "v11-history-012",
+        "v12-history-001",
+        "v12-history-002",
+        "v12-history-003",
+        "v12-history-004",
+        "v12-history-005",
+        "v12-history-006",
+        "v12-history-007",
+        "v12-history-008",
+        "v12-history-009"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-005-20261129": {
+      "questionIds": [
+        "v11-prophets-002",
+        "v11-prophets-003",
+        "v11-prophets-004",
+        "v11-prophets-005",
+        "v11-prophets-006",
+        "v11-prophets-007",
+        "v11-prophets-008",
+        "v11-prophets-009",
+        "v11-prophets-010",
+        "v11-prophets-011",
+        "v11-prophets-012",
+        "v11-prophets-013",
+        "v12-prophets-001",
+        "v12-prophets-002",
+        "v12-prophets-003",
+        "v12-prophets-004",
+        "v12-prophets-005",
+        "v12-prophets-006",
+        "v12-prophets-007",
+        "v12-prophets-008"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-005-20261129": {
+      "questionIds": [
+        "v10-quran-012",
+        "v11-quran-002",
+        "v11-quran-003",
+        "v11-quran-004",
+        "v11-quran-005",
+        "v11-quran-006",
+        "v11-quran-007",
+        "v11-quran-008",
+        "v11-quran-009",
+        "v11-quran-010",
+        "v11-quran-011",
+        "v11-quran-012",
+        "v11-quran-013",
+        "v12-quran-001",
+        "v12-quran-002",
+        "v12-quran-003",
+        "v12-quran-004",
+        "v12-quran-005",
+        "v12-quran-006",
+        "v12-quran-007"
       ],
       "releaseApproved": 0
     },
@@ -512,6 +612,22 @@
   },
   "editorialFlags": [
     {
+      "id": "v12-general-001",
+      "note": "English uff renders the Turkish expression of irritation of. Review cross-language recognizability/difficulty while preserving the cited verse and answer identity."
+    },
+    {
+      "id": "v12-prophets-007",
+      "note": "English seat of honour paraphrases the specific Turkish makam rendering; retain the source-specific qualification and review against the cited rendering, not a universal throne wording."
+    },
+    {
+      "id": "v12-prophets-008",
+      "note": "Pain and sorrow are an English paraphrase of the named Turkish aci/keder pair; review difficulty and semantic distinctions, not a quote from an English Qur'an translation."
+    },
+    {
+      "id": "v11-quran-008",
+      "note": "Paraphrases the named Diyanet Turkish rendering. Morning retained, not generalized across all interpretations of falaq; focused semantic review required."
+    },
+    {
       "id": "v10-prophets-011",
       "note": "Keeps the specific Kur'an Yolu interpretation of right side of the valley. English is a paraphrase of the named Turkish rendering, not a quote from an English Qur'an edition; focused editorial review required."
     },
@@ -572,23 +688,23 @@
   },
   "categoryAndDifficultyAllDrafts": {
     "quran": {
-      "easy": 50,
-      "medium": 36,
+      "easy": 68,
+      "medium": 38,
       "hard": 14
     },
     "prophets": {
-      "easy": 37,
-      "medium": 43,
+      "easy": 41,
+      "medium": 59,
       "hard": 20
     },
     "history": {
-      "easy": 31,
-      "medium": 48,
-      "hard": 21
+      "easy": 33,
+      "medium": 59,
+      "hard": 28
     },
     "general": {
-      "easy": 62,
-      "medium": 27,
+      "easy": 75,
+      "medium": 34,
       "hard": 11
     }
   },

@@ -193,5 +193,35 @@
         "conclusion": "success"
       }
     ]
+  },
+  "quizPresentation": {
+    "messageKeys": 1073,
+    "drafts": 400,
+    "targetedTestsPassed": 37,
+    "typeScript": "passed",
+    "targetedLint": "passed",
+    "clockEffectChanged": false,
+    "quizCompletionCallbacksPreserved": 5,
+    "englishQuestionRendererIntegrated": false,
+    "physicalDeviceTested": false
+  },
+  "question400Ci": {
+    "commit": "8256621d1d363149f979f44ea1816ede1e6df450",
+    "localizationRun": 46287292256,
+    "v74Run": 46287292243,
+    "conclusion": "success"
+  },
+  "reviewAndFifthBatches": {
+    "drafts": 480,
+    "perOriginalCategory": 120,
+    "messageKeys": 1085,
+    "localizationTestsPassed": 24,
+    "beforeContentOnlyAdditionTargetedTestsPassed": 40,
+    "originalGameOptionOrderAndAnswerIndexTested": true,
+    "historicalBankAndUnapprovedTranslationRejected": true,
+    "releaseApproved": 0,
+    "independentlyExpertApproved": 0,
+    "physicalDeviceTested": false,
+    "browser": "pending new CI"
   }
 }

@@ -777,3 +777,53 @@ test("localized result tiers retain canonical percentages, artwork tiers and vis
     "I scored 800 points in Islamic Quiz! 8/10 correct · 1:20. Test your knowledge, learn and progress!",
   );
 });
+
+test("saved-game translation follows the original option order and rejects old banks or unapproved content", async () => {
+  const { localizedGameQuestion } =
+    await import("../src/localization/questions/game-presentation");
+  const { gameQuestion } = await import("../src/content/questions/registry");
+  const source = questionsV74.find((q) => q.id === englishTranslations[0]!.id)!;
+  const order = source.options.map((o) => o.id).reverse();
+  const game = { bankVersion: 74, optionOrders: { [source.id]: order } };
+  const before = JSON.stringify(game);
+  const turkish = gameQuestion(game, source.id)!;
+  assert.deepEqual(localizedGameQuestion(game, source.id, "tr"), turkish);
+  assert.throws(
+    () => localizedGameQuestion(game, source.id, "en"),
+    TranslationUnavailable,
+  );
+  const english = localizedGameQuestion(game, source.id, "en", true)!;
+  const translated = localizeQuestion(source, "en", 74, true);
+  assert.equal(english.correct, turkish.correct);
+  assert.equal(english.id, turkish.id);
+  assert.equal(english.version, turkish.version);
+  assert.equal(english.source, turkish.source);
+  assert.deepEqual(
+    english.options,
+    order.map((id) => translated.options.find((o) => o.id === id)!.text),
+  );
+  assert.equal(
+    english.options[english.correct],
+    translated.options.find((o) => o.id === source.correctOptionId)!.text,
+  );
+  assert.equal(JSON.stringify(game), before);
+  for (const bankVersion of [1, 73, 75])
+    assert.throws(
+      () =>
+        localizedGameQuestion({ ...game, bankVersion }, source.id, "en", true),
+      TranslationUnavailable,
+    );
+  assert.throws(
+    () =>
+      localizedGameQuestion(
+        {
+          ...game,
+          optionOrders: { [source.id]: ["invalid", ...order.slice(1)] },
+        },
+        source.id,
+        "en",
+        true,
+      ),
+    TranslationUnavailable,
+  );
+});

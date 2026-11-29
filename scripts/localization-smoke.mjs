@@ -174,6 +174,20 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth + 1,
       ),
     );
+    await page.goto(`${origin}/results/review`);
+    await page
+      .getByRole("heading", { name: "Let's learn together", exact: true })
+      .waitFor();
+    await page
+      .getByText("There is no result to review in this session.", {
+        exact: true,
+      })
+      .waitFor();
+    await page.goto(`${origin}/quiz`);
+    await page.getByText("Ready for a new round?", { exact: true }).waitFor();
+    await page
+      .getByRole("button", { name: "Return home", exact: true })
+      .waitFor();
     await page.goto(`${origin}/online`);
     await page.getByText("Sign in", { exact: true }).first().waitFor();
     const email = page.getByRole("textbox", { name: "Email", exact: true });
@@ -268,6 +282,7 @@ try {
       englishGuestProfileBadgesAndDeletionCopy: true,
       englishPrivacyPolicyAndNotificationSettings: true,
       englishEmptyResultsCopy: true,
+      englishEmptyQuizAndReviewCopy: true,
       incompleteEnglishGameBlocked: true,
     });
     await ctx.close();
