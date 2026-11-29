@@ -278,3 +278,68 @@ test("catalogue presentation covers every stable category and preparation reason
       assert.notEqual(translate("en", status.messageKey), status.message);
     }
 });
+
+test("Auth presentation translates safe errors, password guidance and cooldowns without revealing unknown provider payloads", async () => {
+  const { presentAuthText } =
+    await import("../src/localization/auth-presentation");
+  const { authMessage, authFailureMessage, passwordError } =
+    await import("../src/features/online/account");
+  const codes = [
+    "invalid_credentials",
+    "email_address_invalid",
+    "validation_failed",
+    "request_timeout",
+    "unexpected_failure",
+    "email_provider_disabled",
+    "session_not_found",
+    "refresh_token_not_found",
+    "bad_code_verifier",
+    "pkce_code_verifier_not_found",
+    "flow_state_expired",
+    "flow_state_not_found",
+    "reauthentication_needed",
+    "signup_disabled",
+    "email_address_not_authorized",
+    "email_not_confirmed",
+    "over_email_send_rate_limit",
+    "over_request_rate_limit",
+    "otp_expired",
+    "user_already_exists",
+    "same_password",
+    "weak_password",
+  ];
+  const known = [
+    ...codes.map(authMessage),
+    authFailureMessage({ status: 0 }),
+    authFailureMessage({ status: 503 }),
+    passwordError("short")!,
+    passwordError("a".repeat(129))!,
+  ];
+  for (const text of known) {
+    assert.equal(presentAuthText("tr", text), text);
+    const english = presentAuthText("en", text);
+    assert.notEqual(english, text);
+    assert.notEqual(english, translate("en", "auth.error.generic"));
+    assert.equal(presentAuthText("tr", english), text);
+  }
+  assert.equal(
+    presentAuthText("en", "Yeni e-posta istemeden önce 47 saniye bekle."),
+    "Wait 47 seconds before requesting another email.",
+  );
+  assert.equal(
+    presentAuthText(
+      "en",
+      "unknown provider description https://example.invalid/?token=private",
+    ),
+    translate("en", "auth.error.generic"),
+  );
+  assert.equal(presentAuthText("en", ""), "");
+  const provider = readFileSync(
+    "src/features/online/OnlineProvider.tsx",
+    "utf8",
+  );
+  assert(
+    !provider.includes("useLanguage"),
+    "Language selection must not restart Auth subscription or verification effects",
+  );
+});

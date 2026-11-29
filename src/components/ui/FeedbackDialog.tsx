@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect } from "react";
 import {
   AccessibilityInfo,
@@ -24,6 +25,7 @@ export function FeedbackDialog({
   onClose: () => void;
   onAction?: () => void;
 }) {
+  const { t } = useLanguage();
   const theme = useTheme(),
     reduced = useReducedMotion();
   useEffect(() => {
@@ -139,7 +141,7 @@ export function FeedbackDialog({
                 />
               )}
               <Button
-                title="Tamam"
+                title={t("common.ok")}
                 variant={tone === "error" ? "outline" : "mustard"}
                 onPress={onClose}
               />

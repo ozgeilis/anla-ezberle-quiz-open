@@ -1,4 +1,5 @@
-import { brand } from "../../branding/identity";
+import { useLanguage } from "../../localization/LanguageProvider";
+import { presentAuthText } from "../../localization/auth-presentation";
 import { OnlineQuestionTimer } from "./OnlineQuestionTimer";
 import { AppleSignInButton } from "./AppleSignInButton";
 import { GoogleSignInButton } from "./GoogleSignInButton";
@@ -93,6 +94,7 @@ export function OnlineScreen() {
   return <OnlineAccountScreen key={session?.user.id ?? "guest"} />;
 }
 function OnlineAccountScreen() {
+  const { language, t } = useLanguage();
   const router = useRouter();
   const theme = useTheme();
   const auth = useOnlineAuth();
@@ -365,13 +367,13 @@ function OnlineAccountScreen() {
         editable={!busy}
         autoCapitalize="none"
         autoCorrect={false}
-        keyboardType={label === "E-posta" ? "email-address" : "default"}
+        keyboardType={label === t("auth.email") ? "email-address" : "default"}
         autoComplete={
           secret
             ? register
               ? "new-password"
               : "current-password"
-            : label === "E-posta"
+            : label === t("auth.email")
               ? "email"
               : "off"
         }
@@ -394,26 +396,24 @@ function OnlineAccountScreen() {
   const playing = !!match?.started && !match.finished && !terminal;
   return (
     <Page
-      title="Çevrimiçi düello"
+      title={t("auth.online.title")}
       scrollResetKey={
         match
           ? `${match.id}:${match.started}:${match.answers.length}:${match.state}`
           : "lobby"
       }
-      subtitle="Arkadaşını bul, meydan oku, birlikte keşfet."
+      subtitle={t("auth.online.subtitle")}
       right={
         <IconButton
           name="home"
-          label="Ana sayfa"
+          label={t("nav.home")}
           onPress={() => router.replace("/")}
         />
       }
     >
       <View style={{ gap: 18 }}>
         <Chip icon="shield">
-          {match
-            ? contentScopeLabel[match.scope]
-            : "Sunucuda doğrulanan çevrimiçi düello"}
+          {match ? contentScopeLabel[match.scope] : t("auth.online.verified")}
         </Chip>
         {!match && auth.session && (
           <LinearGradient
@@ -462,11 +462,15 @@ function OnlineAccountScreen() {
           </Card>
         )}
         {!!inbox.error && <Txt accessibilityRole="alert">{inbox.error}</Txt>}
-        {!!auth.notice && <Txt accessibilityRole="alert">{auth.notice}</Txt>}
+        {!!auth.notice && (
+          <Txt accessibilityRole="alert">
+            {presentAuthText(language, auth.notice)}
+          </Txt>
+        )}
         {!!error && !feedback && (
           <Card>
             <Txt color={c.danger} accessibilityRole="alert">
-              {error}
+              {auth.session ? error : presentAuthText(language, error)}
             </Txt>
           </Card>
         )}
@@ -481,42 +485,41 @@ function OnlineAccountScreen() {
         {!onlineConfigured ? (
           <Card style={{ gap: 12 }}>
             <Txt weight="heavy" size={18}>
-              Çevrimiçi servis hazır değil
+              {t("auth.online.unconfigured")}
             </Txt>
-            <Txt>
-              Bu cihazda geliştirme bağlantısı yapılandırılmadı. Antrenman ve
-              yerel iki oyunculu demo çalışmaya devam eder.
-            </Txt>
+            <Txt>{t("auth.online.unconfiguredDetail")}</Txt>
           </Card>
         ) : !auth.ready ? (
-          <Txt>Güvenli oturum kontrol ediliyor…</Txt>
+          <Txt>{t("auth.session.checking")}</Txt>
         ) : !auth.session ? (
           <Card style={{ gap: 12 }}>
             <Txt size={18} weight="bold">
-              {brand.title}
+              {t("app.title")}
             </Txt>
             <Txt size={22} weight="heavy">
-              {register ? "Hesap oluştur" : "Giriş yap"}
+              {t(register ? "auth.register" : "auth.signIn")}
             </Txt>
             {register ? (
               <>
                 {!auth.registrationEnabled && (
-                  <Txt>
-                    E-posta servisi yapılandırılınca yeni hesap kaydı açılacak.
-                    Mevcut hesabınla giriş yapıp düello oynayabilirsin.
-                  </Txt>
+                  <Txt>{t("auth.registration.closed")}</Txt>
                 )}
-                {field("E-posta", email, setEmail)}
-                {field("Şifre", password, setPassword, true)}
+                {field(t("auth.email"), email, setEmail)}
+                {field(t("auth.password"), password, setPassword, true)}
                 {field(
-                  "Şifreyi tekrarla",
+                  t("auth.repeatPassword"),
                   confirmPassword,
                   setConfirmPassword,
                   true,
                 )}
-                <Txt size={12}>{passwordError(password) ?? "Şifre uygun."}</Txt>
+                <Txt size={12}>
+                  {presentAuthText(
+                    language,
+                    passwordError(password) ?? "Şifre uygun.",
+                  )}
+                </Txt>
                 <Button
-                  title="Hesabımı Oluştur"
+                  title={t("auth.register.button")}
                   disabled={
                     busy ||
                     !auth.registrationEnabled ||
@@ -539,7 +542,7 @@ function OnlineAccountScreen() {
                   }
                 />
                 <Button
-                  title="Doğrulama E-postasını Yeniden Gönder"
+                  title={t("auth.verify.resend")}
                   variant="outline"
                   disabled={busy}
                   onPress={() =>
@@ -552,10 +555,10 @@ function OnlineAccountScreen() {
               </>
             ) : (
               <>
-                {field("E-posta", email, setEmail)}
-                {field("Şifre", password, setPassword, true)}
+                {field(t("auth.email"), email, setEmail)}
+                {field(t("auth.password"), password, setPassword, true)}
                 <Button
-                  title={busy ? "Giriş yapılıyor…" : "Giriş yap"}
+                  title={t(busy ? "auth.signingIn" : "auth.signIn")}
                   disabled={busy || !email.trim() || !password}
                   onPress={() =>
                     void run(async () => {
@@ -566,7 +569,7 @@ function OnlineAccountScreen() {
                 />
 
                 <Tap
-                  label="Şifremi Unuttum"
+                  label={t("auth.forgot")}
                   disabled={busy}
                   onPress={() =>
                     router.push({
@@ -577,7 +580,7 @@ function OnlineAccountScreen() {
                   style={{ justifyContent: "center" }}
                 >
                   <Txt size={14} color={theme.accent}>
-                    Şifremi Unuttum
+                    {t("auth.forgot")}
                   </Txt>
                 </Tap>
               </>
@@ -595,20 +598,22 @@ function OnlineAccountScreen() {
               onPress={() => void run(() => auth.signInApple())}
             />
             <Tap
-              label={register ? "Giriş ekranına dön" : "Hesap Oluştur"}
+              label={t(
+                register
+                  ? "auth.signIn.switchLabel"
+                  : "auth.register.switchLabel",
+              )}
               disabled={busy}
               onPress={() => setRegister(!register)}
               style={{ justifyContent: "center", alignItems: "center" }}
             >
               <Txt size={14} color={theme.accent}>
-                {register
-                  ? "Hesabın var mı? Giriş Yap"
-                  : "Hesabın yok mu? Kayıt Ol"}
+                {t(register ? "auth.signIn.switch" : "auth.register.switch")}
               </Txt>
             </Tap>
             {!register && (
               <Tap
-                label="E-postamı Doğrula"
+                label={t("auth.verify.mine")}
                 disabled={busy}
                 onPress={() =>
                   router.push({
@@ -619,7 +624,7 @@ function OnlineAccountScreen() {
                 style={{ justifyContent: "center", alignItems: "center" }}
               >
                 <Txt size={12} color={theme.muted}>
-                  E-postamı Doğrula
+                  {t("auth.verify.mine")}
                 </Txt>
               </Tap>
             )}
@@ -1127,7 +1132,18 @@ function OnlineAccountScreen() {
           />
         </View>
       </Dialog>
-      <FeedbackDialog feedback={feedback} onClose={() => setFeedback(null)} />
+      <FeedbackDialog
+        feedback={
+          !auth.session && feedback
+            ? {
+                ...feedback,
+                title: presentAuthText(language, feedback.title),
+                message: presentAuthText(language, feedback.message),
+              }
+            : feedback
+        }
+        onClose={() => setFeedback(null)}
+      />
     </Page>
   );
 }

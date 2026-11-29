@@ -67,6 +67,41 @@ try {
         .getAttribute("aria-checked"),
       "true",
     );
+    await page.goto(`${origin}/online`);
+    await page.getByText("Sign in", { exact: true }).first().waitFor();
+    const email = page.getByRole("textbox", { name: "Email", exact: true });
+    await email.waitFor();
+    assert.equal(await email.getAttribute("inputmode"), "email");
+    await page
+      .getByRole("button", { name: "Create Account", exact: true })
+      .click();
+    await page.getByText("Create an account", { exact: true }).waitFor();
+    await page
+      .getByRole("button", { name: "Create My Account", exact: true })
+      .waitFor();
+    await page.goto(`${origin}/online/forgot-password`);
+    await page
+      .getByRole("heading", { name: "Forgot Password", exact: true })
+      .waitFor();
+    await page
+      .getByRole("button", { name: "Send Password Reset Link", exact: true })
+      .waitFor();
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    );
+    await page.goto(`${origin}/online/verify-email`);
+    await page
+      .getByRole("heading", { name: "Verify your email", exact: true })
+      .waitFor();
+    await page
+      .getByRole("button", { name: "Resend Verification Email", exact: true })
+      .waitFor();
+    await page.screenshot({
+      path: join(output, `${locale}-english-verification.png`),
+      fullPage: true,
+    });
     await page.goto(`${origin}/categories`);
     await page
       .getByRole("radiogroup", { name: "Category selection", exact: true })
@@ -121,6 +156,7 @@ try {
       automaticLanguage: language,
       manualChoicePersists: true,
       englishCategoryAndDifficultySetup: true,
+      englishAuthFormsWithoutSendingCredentials: true,
       incompleteEnglishGameBlocked: true,
     });
     await ctx.close();

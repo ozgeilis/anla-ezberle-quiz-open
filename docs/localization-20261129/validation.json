@@ -52,5 +52,25 @@
     "browserCategorySetup": "pending next CI",
     "drafts": 160,
     "messageKeys": 147
+  },
+  "categoryCiCheckpoint": {
+    "commit": "c770b91",
+    "localizationRun": 46281716655,
+    "v74Run": 46281716698,
+    "conclusion": "success",
+    "englishCategorySetupBrowserTested": true
+  },
+  "authPresentationCheckpoint": {
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "fullAutomatedSuite": {
+      "passed": 521,
+      "failed": 0
+    },
+    "safeAuthMessageTests": true,
+    "actualHostedSignIn": "not tested for localization",
+    "browserAuthForms": "pending CI",
+    "messageKeys": 277,
+    "drafts": 160
   }
 }

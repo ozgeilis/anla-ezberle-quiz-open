@@ -41,6 +41,9 @@ jobs:
         env:
           EXPO_NO_DOTENV: "1"
           EXPO_PUBLIC_CONTENT_CHANNEL: production
+          # Non-credential loopback fixture: browser tests abort every non-preview request.
+          EXPO_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_localization_fixture_only
         run: pnpm exec expo export --platform web --max-workers 2
       - name: Real Chromium automatic-language and preference checks
         run: |

@@ -12,15 +12,37 @@
     "src/domain/scoring",
     "src/storage/schema.ts",
     "src/features/ads",
-    "src/features/online",
     "src/features/live",
     "supabase",
     "config/admob.js",
     "config/ios.js",
-    "eas.json"
+    "eas.json",
+    "src/features/online/OnlineProvider.tsx",
+    "src/features/online/account.ts",
+    "src/features/online/client.ts",
+    "src/features/online/secureStorage.ts",
+    "src/features/online/appleAuth.ts",
+    "src/features/online/appleFlow.ts",
+    "src/features/online/appleDeletion.ts",
+    "src/features/online/googleAuth.ts",
+    "src/features/online/googleNative.ts",
+    "src/features/online/googleFlow.ts",
+    "src/features/online/googleCompletion.ts",
+    "src/features/online/verifyLink.ts",
+    "src/features/online/useAuthCallback.ts",
+    "src/features/online/authLinks.ts",
+    "src/features/online/authCallbackUrl.ts",
+    "src/features/online/types.ts",
+    "src/features/online/AccountDeletionScreen.tsx"
   ],
   "v74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
   "liveBackendChanged": false,
   "storeMetadataChanged": false,
-  "newIpaOrAabBuilt": false
+  "newIpaOrAabBuilt": false,
+  "presentationChangesExcluded": [
+    "src/features/online/OnlineScreen.tsx",
+    "src/features/online/AuthEmailScreen.tsx",
+    "src/features/online/AuthCallbackScreen.tsx",
+    "src/features/online/GoogleSignInButton.tsx"
+  ]
 }

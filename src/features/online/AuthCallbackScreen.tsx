@@ -1,3 +1,5 @@
+import { useLanguage } from "../../localization/LanguageProvider";
+import { presentAuthText } from "../../localization/auth-presentation";
 import React, { useEffect, useRef, useState } from "react";
 import { TextInput, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -8,6 +10,7 @@ import { Feedback, FeedbackDialog } from "../../components/ui/FeedbackDialog";
 import { useOnlineAuth } from "./OnlineProvider";
 import { useAuthCallback } from "./useAuthCallback";
 export function AuthCallbackScreen() {
+  const { language, t } = useLanguage();
   const router = useRouter(),
     theme = useTheme(),
     auth = useOnlineAuth();
@@ -46,18 +49,22 @@ export function AuthCallbackScreen() {
   }, [callback.state, auth.ready, auth.session, router]);
   return (
     <Page
-      title={recovery ? "Yeni Şifre Oluştur" : "Hesabını doğrula"}
-      subtitle="Güvenli çevrimiçi hesabın"
+      title={t(recovery ? "auth.newPassword.title" : "auth.verifyAccount")}
+      subtitle={t("auth.secureAccount")}
     >
       <Card style={{ gap: 16 }}>
-        {!feedback && <Txt accessibilityLiveRegion="polite">{message}</Txt>}
+        {!feedback && (
+          <Txt accessibilityLiveRegion="polite">
+            {presentAuthText(language, message)}
+          </Txt>
+        )}
         {callback.state.status === "error" && (
-          <Button title="Tekrar Dene" onPress={callback.retry} />
+          <Button title={t("common.retry")} onPress={callback.retry} />
         )}
         {verified && recovery && (
           <View style={{ gap: 12 }}>
             <TextInput
-              accessibilityLabel="Yeni şifre"
+              accessibilityLabel={t("auth.newPassword")}
               value={password}
               onChangeText={setPassword}
               secureTextEntry
@@ -74,7 +81,7 @@ export function AuthCallbackScreen() {
               }}
             />
             <TextInput
-              accessibilityLabel="Yeni şifreyi tekrarla"
+              accessibilityLabel={t("auth.newPassword.repeat")}
               value={confirmPassword}
               onChangeText={setConfirmPassword}
               secureTextEntry
@@ -91,13 +98,16 @@ export function AuthCallbackScreen() {
               }}
             />
             <Txt size={12} color={theme.muted}>
-              {passwordError(password) ?? "Şifre uygun."}
+              {presentAuthText(
+                language,
+                passwordError(password) ?? "Şifre uygun.",
+              )}
             </Txt>
             {!!confirmPassword && password !== confirmPassword && (
-              <Txt accessibilityRole="alert">Şifreler eşleşmiyor.</Txt>
+              <Txt accessibilityRole="alert">{t("auth.password.mismatch")}</Txt>
             )}
             <Button
-              title="Yeni Şifreyi Kaydet"
+              title={t("auth.password.save")}
               disabled={
                 busy ||
                 !!passwordError(password) ||
@@ -136,31 +146,37 @@ export function AuthCallbackScreen() {
         )}
         {verified && !recovery && (
           <Button
-            title="Profilime Git"
+            title={t("auth.profile")}
             onPress={() => router.replace("/profile")}
           />
         )}
         {!verified && !isGoogleCallback && (
           <>
             <Button
-              title="Yeni Doğrulama Bağlantısı İste"
+              title={t("auth.verify.newLink")}
               onPress={() => router.replace("/online/verify-email")}
             />
             <Button
-              title="Şifre Sıfırlama Bağlantısı İste"
+              title={t("auth.reset.request")}
               variant="outline"
               onPress={() => router.replace("/online/forgot-password")}
             />
           </>
         )}
         <Button
-          title="Giriş Ekranına Dön"
+          title={t("auth.back")}
           variant="outline"
           onPress={() => router.replace("/online")}
         />
       </Card>
       <FeedbackDialog
-        feedback={feedback}
+        feedback={
+          feedback && {
+            ...feedback,
+            title: presentAuthText(language, feedback.title),
+            message: presentAuthText(language, feedback.message),
+          }
+        }
         onClose={() => setFeedback(null)}
         onAction={() => {
           const success = feedback?.tone === "success";

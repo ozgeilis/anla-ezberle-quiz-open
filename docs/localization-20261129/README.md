@@ -39,7 +39,8 @@ release has been changed by this task.
 - Category catalogue, stable category/topic names, difficulty selection and quiz
   preparation UI now use the shared dictionary. Preparation status keeps its
   original Turkish text and eligibility; a stable presentation key was added.
-  147 message keys are translated. The English launch guard remains active.
+  Category changes raised the dictionary to 147 keys; the subsequent Auth
+  presentation batch raises it to 277. The English launch guard remains active.
 - English is explicitly labelled a development preview. English new solo rounds are
   blocked until content and integration readiness pass, rather than silently playing
   Turkish questions. Remaining screens and online game presentation are not complete.
@@ -86,7 +87,7 @@ names and narration terminology still need focused editorial review before appro
   exercises tr-TR / en-US / fr-FR and persistence; its result must be checked, not
   inferred from the manual browser session. No production language override was added.
 - `protected-source.json`: frozen banks, game engine, scoring, persistence schema,
-  ads, online/live modules, backend and store-build configuration stay byte-identical.
+  ads, Auth transports/verification, live modules, backend and store-build configuration stay byte-identical.
 
 ## Browser observations
 
@@ -104,6 +105,22 @@ fr-FR then passed language detection, persistence, the incomplete-content guard 
 390px overflow checks. Authenticated account persistence, full English quiz gameplay
 and physical/native acceptance are **not** claimed. No new simulator/device app,
 IPA or AAB was built.
+
+## Auth presentation checkpoint
+
+Guest login/registration, Google custom button copy, email verification/reset
+request screens, callback/recovery form copy and known safe Auth error messages
+use the shared catalog. Existing session ownership, credentials, verification,
+PKCE and all Auth operations are byte-identical to the base. Language changes
+do not subscribe again or re-run verification effects. Unknown provider errors
+are not echoed raw in English. Native Apple/Google system UI remains SDK/OS-owned.
+
+Local TypeScript, whole-repository lint and all **521** automated tests passed.
+The category checkpoint `c770b91` also passed both GitHub workflows, including
+the real three-locale category/setup browser matrix. The later Auth browser
+checks use non-credential loopback configuration and abort every non-preview
+request: they do not sign in, create users, send email or prove hosted Auth.
+Those later browser results are pending their CI run.
 
 ## Remaining mandatory work
 
