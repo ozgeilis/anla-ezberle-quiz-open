@@ -1,3 +1,12 @@
+import { useRoundLanguage } from "../../localization/useRoundLanguage";
+import {
+  localizedMatchQuestion,
+  localizedMatchReview,
+} from "../../localization/questions/async-presentation";
+import {
+  englishReleaseReady,
+  TranslationUnavailable,
+} from "../../localization/questions/catalog";
 import { presentSocialText } from "../../localization/social-presentation";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { presentAuthText } from "../../localization/auth-presentation";
@@ -11,7 +20,13 @@ import { duelAudioCues } from "../audio/events";
 import { Feedback, FeedbackDialog } from "../../components/ui/FeedbackDialog";
 import { passwordError, validEmail } from "./account";
 import { useInbox } from "./InboxProvider";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Platform, Share, TextInput, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Linking from "expo-linking";
@@ -393,7 +408,21 @@ function OnlineAccountScreen() {
   );
   const terminal =
     !!match && ["completed", "expired", "cancelled"].includes(match.state);
-  const question = match?.questions[match.answers.length];
+  const questionLanguage = useRoundLanguage(
+    match?.started ? match.id : undefined,
+    language,
+  );
+  const originalQuestion = match?.questions[match.answers.length];
+  const question = useMemo(() => {
+    if (!match || !originalQuestion) return undefined;
+    try {
+      return localizedMatchQuestion(match, originalQuestion, questionLanguage);
+    } catch (error) {
+      if (error instanceof TranslationUnavailable) return undefined;
+      throw error;
+    }
+  }, [match, originalQuestion, questionLanguage]);
+  const englishUnavailable = language === "en" && !englishReleaseReady;
   const playing = !!match?.started && !match.finished && !terminal;
   return (
     <Page
@@ -693,11 +722,14 @@ function OnlineAccountScreen() {
               <>
                 {!match && (
                   <>
+                    {englishUnavailable && (
+                      <Txt>{t("language.unavailable")}</Txt>
+                    )}
                     <Button
                       title={t("online.view.create")}
                       icon="zap"
                       variant="orange"
-                      disabled={busy}
+                      disabled={busy || englishUnavailable}
                       onPress={() => void run(createMatch)}
                     />
                     <Card style={{ gap: 12 }}>
@@ -712,7 +744,9 @@ function OnlineAccountScreen() {
                       <Button
                         title={t("online.view.join.button")}
                         variant="blue"
-                        disabled={busy || !parseInvite(invitation)}
+                        disabled={
+                          busy || englishUnavailable || !parseInvite(invitation)
+                        }
                         onPress={() =>
                           void run(async () => {
                             if (!actor) return;
@@ -849,6 +883,7 @@ function OnlineAccountScreen() {
                         variant="orange"
                         disabled={
                           busy ||
+                          englishUnavailable ||
                           (match.slot === "b" &&
                             !match.direct &&
                             !match.players.find((p) => p.slot === "a")
@@ -856,6 +891,20 @@ function OnlineAccountScreen() {
                         }
                         onPress={() => void run(() => act("start"))}
                       />
+                    )}
+                    {!terminal &&
+                      match.started &&
+                      !match.finished &&
+                      originalQuestion &&
+                      !question && (
+                        <Card>
+                          <Txt accessibilityRole="alert">
+                            {t("language.unavailable")}
+                          </Txt>
+                        </Card>
+                      )}
+                    {playing && questionLanguage !== language && (
+                      <Txt>{t("language.roundNotice")}</Txt>
                     )}
                     {!terminal &&
                       match.started &&
@@ -1028,7 +1077,7 @@ function OnlineAccountScreen() {
                         <Button
                           title={t("online.view.rematch")}
                           variant="orange"
-                          disabled={busy}
+                          disabled={busy || englishUnavailable}
                           onPress={() => void run(createMatch)}
                         />
                         <Button
@@ -1037,33 +1086,56 @@ function OnlineAccountScreen() {
                           onPress={() => setReview(!review)}
                         />
                         {review &&
-                          match.questions.map((q, index) => (
-                            <Card key={q.id} style={{ gap: 8 }}>
-                              <Txt weight="heavy">
-                                {index + 1}. {q.prompt}
-                              </Txt>
-                              <Txt>
-                                {t("online.view.yourAnswer")}{" "}
-                                {
-                                  q.options.find(
-                                    (o) =>
-                                      o.id === match.answers[index]?.optionId,
-                                  )?.text
-                                }
-                              </Txt>
-                              <Txt>
-                                {t("online.view.correctAnswer")}{" "}
-                                {
-                                  q.options.find(
-                                    (o) =>
-                                      o.id ===
-                                      match.review[index]?.correctOptionId,
-                                  )?.text
-                                }
-                              </Txt>
-                              <Txt>{match.review[index]?.explanation}</Txt>
-                            </Card>
-                          ))}
+                          match.questions.map((q, index) => {
+                            try {
+                              const presented = localizedMatchQuestion(
+                                match,
+                                q,
+                                language,
+                              );
+                              const revealed = localizedMatchReview(
+                                match,
+                                q,
+                                index,
+                                language,
+                              );
+                              return (
+                                <Card key={q.id} style={{ gap: 8 }}>
+                                  <Txt weight="heavy">
+                                    {index + 1}. {presented.prompt}
+                                  </Txt>
+                                  <Txt>
+                                    {t("online.view.yourAnswer")}{" "}
+                                    {
+                                      presented.options.find(
+                                        (o) =>
+                                          o.id ===
+                                          match.answers[index]?.optionId,
+                                      )?.text
+                                    }
+                                  </Txt>
+                                  <Txt>
+                                    {t("online.view.correctAnswer")}{" "}
+                                    {
+                                      presented.options.find(
+                                        (o) =>
+                                          o.id === revealed?.correctOptionId,
+                                      )?.text
+                                    }
+                                  </Txt>
+                                  <Txt>{revealed?.explanation}</Txt>
+                                </Card>
+                              );
+                            } catch (error) {
+                              if (!(error instanceof TranslationUnavailable))
+                                throw error;
+                              return (
+                                <Card key={q.id}>
+                                  <Txt>{t("language.unavailable")}</Txt>
+                                </Card>
+                              );
+                            }
+                          })}
                       </>
                     )}
                     {(terminal || match.finished) && (

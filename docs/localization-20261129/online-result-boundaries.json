@@ -3,6 +3,31 @@
   "protectedSourceUnchanged": true,
   "callbacks": [
     {
+      "file": "src/features/live/LiveScreen.tsx",
+      "name": "share",
+      "astSha256": "be4c3d570ebefde0c1014672646c651f64bf71470b6abfd15c6211aaad73a98b"
+    },
+    {
+      "file": "src/features/live/LiveScreen.tsx",
+      "name": "whatsapp",
+      "astSha256": "ac14af34676925af1b1f5a371fb89b3640162c0de4ef94da948a8e3df54fc3aa"
+    },
+    {
+      "file": "src/features/live/LiveScreen.tsx",
+      "name": "copy",
+      "astSha256": "a1b78b53f9cec52221d090a13c9839920d9635950b6bc620d727b0ed86fe56a7"
+    },
+    {
+      "file": "src/features/live/LiveScreen.tsx",
+      "name": "change",
+      "astSha256": "880313c5cfae3feebd27a92228e1b63791a70b2b45d42791745c1b723c669f88"
+    },
+    {
+      "file": "src/features/live/LiveScreen.tsx",
+      "name": "available",
+      "astSha256": "b66bc359c844c84e6b4f9bb983b23da53425e5628c13011a960c59c0257fc519"
+    },
+    {
       "file": "src/features/online/OnlineScreen.tsx",
       "name": "parseInvite",
       "astSha256": "9260c653106611339eadd15917076583f5fcd79663fe812370de7aa931ae85aa"

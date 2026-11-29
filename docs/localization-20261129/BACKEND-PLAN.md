@@ -18,6 +18,13 @@ presentation in the server's order. The server still grades its stored option ID
 Explanations may be localized only when the server has actually released the review.
 Do not add correct-answer data to an active prompt response.
 
+The exact async adapter is now wired into the view. English review additionally
+checks the server-released original explanation and answer key before projecting
+text. Default runtime calls reject drafts. This does not require a new table or
+server request field and does not establish hosted bilingual acceptance.
+Live English content remains explicitly unavailable until dataset identity is
+resolved; the new view guard is not a hosted permission or membership change.
+
 LiveRoom currently has no dataset/bankVersion field in its public type. Latest known
 quiz_private.live_view response must be inspected against the exact hosted definition
 before a change. A conservative future proposal is an additive contentScope field

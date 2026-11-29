@@ -1,13 +1,13 @@
 {
   "turkishQuestions": 3000,
-  "englishDrafts": 1200,
+  "englishDrafts": 1280,
   "initialSampleDrafts": 80,
-  "sourceFingerprintAndOptionIdentityValidated": 1200,
-  "sourceComparedByAgent": 1200,
+  "sourceFingerprintAndOptionIdentityValidated": 1280,
+  "sourceComparedByAgent": 1280,
   "independentlyExpertApproved": 0,
   "releaseApprovedEnglishQuestions": 0,
-  "remainingToTranslate": 1800,
-  "translatedUiKeys": 1266,
+  "remainingToTranslate": 1720,
+  "translatedUiKeys": 1384,
   "batches": {
     "initial-sample-quran": {
       "questionIds": [
@@ -106,6 +106,106 @@
         "q49-biruni-001",
         "q59-katib-kesf",
         "q68-buhari-vefat"
+      ],
+      "releaseApproved": 0
+    },
+    "general-015-20261129": {
+      "questionIds": [
+        "q62-hac-konu",
+        "q62-hac-arafat",
+        "q62-hac-ihram",
+        "q62-hac-hanefi",
+        "q62-tavaf-anlam",
+        "q62-tavaf-sayisi",
+        "q62-tavaf-baslangic",
+        "q62-tavaf-metaf",
+        "q62-tavaf-ziyaret",
+        "q62-tavaf-veda",
+        "q62-tavaf-kudum",
+        "q62-vakfe-iki",
+        "q62-arafat-konum",
+        "q62-arafat-arefe",
+        "q62-arafat-hadis",
+        "q62-say-mekan",
+        "q62-say-sayi",
+        "q62-nisab-anlam",
+        "q62-nisab-ihtiyac",
+        "q62-zekat-ayet"
+      ],
+      "releaseApproved": 0
+    },
+    "history-015-20261129": {
+      "questionIds": [
+        "q60-erkam-safa",
+        "q60-erkam-hizmet",
+        "q60-erkam-omer",
+        "q60-suffe-kim",
+        "q60-suffe-adi",
+        "q60-suffe-egitim",
+        "q60-nebevi-ilk",
+        "q60-nebevi-kasva",
+        "q60-nebevi-misafir",
+        "q60-nebevi-yetim",
+        "q60-nebevi-kible",
+        "q60-nebevi-kibledeg",
+        "q63-karatay-sehir",
+        "q63-karatay-tarih",
+        "q63-karatay-bani",
+        "q63-karatay-sultan",
+        "q63-konya-sircali",
+        "q63-konya-minare",
+        "q63-bursa-ulucami",
+        "q63-bursa-bitis"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-015-20261129": {
+      "questionIds": [
+        "new74-prophets-065",
+        "new74-prophets-066",
+        "new74-prophets-067",
+        "new74-prophets-068",
+        "new74-prophets-069",
+        "new74-prophets-070",
+        "new74-prophets-071",
+        "new74-prophets-072",
+        "new74-prophets-073",
+        "new74-prophets-074",
+        "new74-prophets-076",
+        "new74-prophets-077",
+        "new74-prophets-078",
+        "new74-prophets-079",
+        "new74-prophets-081",
+        "new74-prophets-082",
+        "new74-prophets-083",
+        "new74-prophets-084",
+        "new74-prophets-085",
+        "new74-prophets-086"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-015-20261129": {
+      "questionIds": [
+        "q65-isra-22",
+        "q65-isra-23",
+        "q65-isra-25",
+        "q65-isra-28",
+        "q65-isra-30",
+        "q65-isra-31",
+        "q65-isra-32",
+        "q65-isra-33",
+        "q65-isra-34",
+        "q65-isra-35",
+        "q65-isra-36",
+        "q65-isra-37",
+        "q65-furkan-63",
+        "q65-furkan-64",
+        "q65-furkan-65",
+        "q65-furkan-66",
+        "q65-furkan-67",
+        "q65-furkan-70",
+        "q65-furkan-72",
+        "q65-furkan-73"
       ],
       "releaseApproved": 0
     },
@@ -1512,6 +1612,34 @@
   },
   "editorialFlags": [
     {
+      "id": "q62-hac-hanefi",
+      "note": "Uses fard requirements rather than three pillars: Ihram remains a condition and the other two pillars in the cited Hanafi classification."
+    },
+    {
+      "id": "q62-tavaf-baslangic",
+      "note": "Seed follows the named Kur'an Yolu explanation; does not replace the specific interpretation with another translation."
+    },
+    {
+      "id": "q62-nisab-anlam",
+      "note": "Trustee paraphrases vekil in the named source. Review religious terminology and alternative English renderings before release approval."
+    },
+    {
+      "id": "q60-suffe-kim",
+      "note": "Six Scripts labels retain the distinction between Riqa' and the Riq'ah distractor. Specialist transliteration and recognition difficulty need review."
+    },
+    {
+      "id": "q60-suffe-adi",
+      "note": "English paraphrase of the named Turkish rendering's safa sürmek, not a quotation from an English Quran edition."
+    },
+    {
+      "id": "q65-isra-28",
+      "note": "Comforting preserves the cited Kur'an Yolu adjective rahatlatıcı; review against that named rendering rather than another English Quran edition."
+    },
+    {
+      "id": "q65-furkan-63",
+      "note": "Keeps the named footnote's wish-for-peace response distinct from the separate walking-with-humility clause."
+    },
+    {
       "id": "q60-suffe-misafir",
       "note": "The Persian ab/dast etymology is preserved; abdest remains the object being defined rather than silently replacing it with the Arabic wudu."
     },
@@ -1804,24 +1932,24 @@
   },
   "categoryAndDifficultyAllDrafts": {
     "quran": {
-      "easy": 130,
-      "medium": 152,
-      "hard": 18
+      "easy": 132,
+      "medium": 169,
+      "hard": 19
     },
     "prophets": {
-      "easy": 82,
-      "medium": 156,
-      "hard": 62
+      "easy": 93,
+      "medium": 158,
+      "hard": 69
     },
     "history": {
-      "easy": 50,
-      "medium": 151,
-      "hard": 99
+      "easy": 53,
+      "medium": 160,
+      "hard": 107
     },
     "general": {
-      "easy": 121,
-      "medium": 121,
-      "hard": 58
+      "easy": 125,
+      "medium": 136,
+      "hard": 59
     }
   },
   "fullEnglishReady": false,

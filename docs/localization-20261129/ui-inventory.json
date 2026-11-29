@@ -8,30 +8,8 @@
     "Dynamic templates and backend/email templates need a separate manual audit",
     "Proper names, usernames and source publication titles must not be blindly translated"
   ],
-  "uniqueCandidates": 654,
+  "uniqueCandidates": 553,
   "rows": [
-    {
-      "key": "ui.0021e57dc36c8b3a",
-      "source": "· Doğru cevap:",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1123,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.00732a4b02b447e9",
-      "source": "Yarışmayı hazırla",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 639,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
     {
       "key": "ui.00b5e683f62038e2",
       "source": "Odaklı tur için kategori seçilmelidir.",
@@ -44,17 +22,6 @@
         {
           "file": "src/domain/game/engine.ts",
           "line": 516,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.018f739884c549d8",
-      "source": "Süre doldu. Sunucu sonucu bekleniyor.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 977,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -103,7 +70,7 @@
       "locations": [
         {
           "file": "src/features/live/LiveScreen.tsx",
-          "line": 285,
+          "line": 301,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -115,17 +82,6 @@
         {
           "file": "src/domain/game/play-categories.ts",
           "line": 27,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.03b721bb2e07aafd",
-      "source": "Paylaş",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 546,
           "kind": "presentation-property"
         }
       ]
@@ -219,17 +175,6 @@
       ]
     },
     {
-      "key": "ui.0735d6f5013f691d",
-      "source": "Özel Oda Oluştur",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 426,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.074d0c6c8440ed49",
       "source": "İnanç, güzel davranış ve sorumluluk",
       "locations": [
@@ -296,17 +241,6 @@
       ]
     },
     {
-      "key": "ui.095c7515402b2a05",
-      "source": "Bilgiyi paylaş, heyecanı yaşa!",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 372,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.098f8437b0c1fb2d",
       "source": "Uygulama arka plana geçtiği için izin kontrolü tamamlanmadı. Yeniden dene.",
       "locations": [
@@ -347,17 +281,6 @@
           "file": "src/features/online/appleDeletion.ts",
           "line": 52,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.0c1f5a44fd460479",
-      "source": "doğru /",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1087,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -536,17 +459,6 @@
       ]
     },
     {
-      "key": "ui.102d7e92ab59b89a",
-      "source": "/ 8 oyuncu",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 643,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.1166c140de6efecd",
       "source": "Meraklı kâşif",
       "locations": [
@@ -575,17 +487,6 @@
           "file": "src/features/results/presentation.ts",
           "line": 7,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.11a4f92c9c3f5635",
-      "source": "Bu kez olmadı. Açıklamayla pekiştirelim.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 968,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -623,17 +524,6 @@
       ]
     },
     {
-      "key": "ui.126e334e041b9f4a",
-      "source": "Son odaların",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 479,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.12d6876f387386e2",
       "source": "Silme doğrulanamadı.",
       "locations": [
@@ -656,22 +546,6 @@
       ]
     },
     {
-      "key": "ui.141c2919f12bedf5",
-      "source": "Bekleme odası",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 484,
-          "kind": "turkish-literal-needs-triage"
-        },
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 565,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.14359f0bbd19cf86",
       "source": "Günlük şikâyet sınırına ulaştın. Acil bir durum için destek adresimize yaz.",
       "locations": [
@@ -688,7 +562,7 @@
       "locations": [
         {
           "file": "src/features/live/LiveScreen.tsx",
-          "line": 1040,
+          "line": 1094,
           "kind": "jsx-text"
         },
         {
@@ -1054,44 +928,6 @@
       ]
     },
     {
-      "key": "ui.225e07f0ec3bc620",
-      "source": "İncelemeyi Kapat",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1108,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.22748dcebc7fbebf",
-      "source": "boş",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1037,
-          "kind": "jsx-text"
-        },
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1088,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.22e453c86e85fbd4",
-      "source": "Hazır Değilim",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 603,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.233a449279a91e4a",
       "source": "Bu maça erişimin yok veya maç bulunamadı.",
       "locations": [
@@ -1142,39 +978,6 @@
         {
           "file": "src/domain/scoring/progress.ts",
           "line": 42,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.242839d7c74578c4",
-      "source": "Bu soru seti için daha önce ödül aldın veya günlük ödül sınırına ulaştın. Skorun korunur, ek XP verilmez.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1047,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.248b2b1c68df0b48",
-      "source": "Canlı Yarışma",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 321,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.2497e137af5b2882",
-      "source": "Yeni Oda Oluştur",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1147,
           "kind": "presentation-property"
         }
       ]
@@ -1306,22 +1109,6 @@
       ]
     },
     {
-      "key": "ui.292d15fca29e466a",
-      "source": "Odadan Ayrıl",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1157,
-          "kind": "presentation-property"
-        },
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1193,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.295b7a91811e63e0",
       "source": "Yeşil Yolcu",
       "locations": [
@@ -1349,7 +1136,7 @@
       "locations": [
         {
           "file": "src/features/live/LiveScreen.tsx",
-          "line": 666,
+          "line": 685,
           "kind": "presentation-property"
         }
       ]
@@ -1481,7 +1268,7 @@
       "locations": [
         {
           "file": "src/features/live/LiveScreen.tsx",
-          "line": 278,
+          "line": 294,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -1492,7 +1279,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 65,
+          "line": 80,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -1538,17 +1325,6 @@
           "file": "src/features/online/appleAuth.ts",
           "line": 87,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.30fca02f28122b20",
-      "source": "Soru",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 817,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -1629,7 +1405,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 541,
+          "line": 570,
           "kind": "presentation-property"
         }
       ]
@@ -1664,17 +1440,6 @@
           "file": "src/domain/profile/avatars.ts",
           "line": 8,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.343aa5943e1fa1d3",
-      "source": "Yalnız yeterli bağımsız sorusu olan birleşimler seçilebilir. Ayarlar değişince herkes yeniden hazır olur.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 771,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -1822,28 +1587,6 @@
         {
           "file": "src/branding/identity.ts",
           "line": 9,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.39a8d28c1c6b8f0c",
-      "source": "Vazgeç",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1203,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.39c709efd701cbd3",
-      "source": "Oda sahibi olarak ayrılırsan oda herkes için kapanır. Bu oda için ödül verilmez.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1189,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -2063,17 +1806,6 @@
       ]
     },
     {
-      "key": "ui.3e4d3eac60ae9e71",
-      "source": "Kodla Odaya Katıl",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 469,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.3e50e82e2f607d10",
       "source": "Oyuncu bulunamadı veya bulunabilirliğini kapattı.",
       "locations": [
@@ -2152,28 +1884,6 @@
           "file": "src/domain/achievements/catalog.ts",
           "line": 192,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.415fafac7aaa7d83",
-      "source": "Odadan ayrılmak istiyor musun?",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1183,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.42bbb812ba7f2bfd",
-      "source": "Seviye",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 706,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -2275,13 +1985,8 @@
       "source": "Süresi doldu",
       "locations": [
         {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 484,
-          "kind": "turkish-literal-needs-triage"
-        },
-        {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 69,
+          "line": 84,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -2353,17 +2058,6 @@
       ]
     },
     {
-      "key": "ui.47c6ac5ae9aff9ed",
-      "source": "Her soru yeni bir şey öğrenmek için fırsat.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1017,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.480f682ef31cfa6d",
       "source": "Davet isteği bu cihazda saklanamadı. Yeniden dene.",
       "locations": [
@@ -2397,17 +2091,6 @@
         {
           "file": "src/features/online/account.ts",
           "line": 33,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.4a83dd40c5e0a2b9",
-      "source": "Bir cevap seç. Sonradan değiştirilemez.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 978,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -2457,17 +2140,6 @@
       ]
     },
     {
-      "key": "ui.4ca1766ddb1f3dde",
-      "source": "Ayarları Düzenle",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 648,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.4cafe7c9184fbf62",
       "source": "Kıymetli bir gece",
       "locations": [
@@ -2495,7 +2167,7 @@
       "locations": [
         {
           "file": "src/features/live/LiveScreen.tsx",
-          "line": 269,
+          "line": 285,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -2611,17 +2283,6 @@
       ]
     },
     {
-      "key": "ui.52d3b0720f5faa66",
-      "source": "Hesabımla Giriş Yap",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 385,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.52da12521dfe8c9f",
       "source": "Google girişi sunucuda tamamlanamadı. Yeni hesap kaydı kapalı test iznine bağlıdır. Mevcut hesabınla giriş yapabilir veya destek isteyebilirsin.",
       "locations": [
@@ -2720,7 +2381,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 66,
+          "line": 81,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -2748,17 +2409,6 @@
       ]
     },
     {
-      "key": "ui.579d18249cb922b1",
-      "source": "Doğru cevap! +100 puan.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 967,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.58e33054ae179150",
       "source": "Demo maçın hazır",
       "locations": [
@@ -2781,17 +2431,6 @@
       ]
     },
     {
-      "key": "ui.593492fbe818f54a",
-      "source": "Oda sahibi",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 594,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.59d1b34f89a4eeb2",
       "source": "Geçersiz bildirim tercihi",
       "locations": [
@@ -2803,34 +2442,12 @@
       ]
     },
     {
-      "key": "ui.5a318a34a164ab37",
-      "source": "Herkes hazır!",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 788,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.5a9a2052aaef7f91",
       "source": "Gerçek arkadaş daveti gönderilmez. İki demo rolünü de bu cihazda sen oynarsın.",
       "locations": [
         {
           "file": "src/features/duel/DuelScreen.tsx",
           "line": 147,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.5ae64efa9ff57d47",
-      "source": "Bilgi buluşması",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 416,
           "kind": "jsx-text"
         }
       ]
@@ -2887,17 +2504,6 @@
           "file": "src/features/online/appleDeletion.ts",
           "line": 96,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.5d930776d8c8c29c",
-      "source": "puan",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1033,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -3034,23 +2640,12 @@
       ]
     },
     {
-      "key": "ui.62f089ca28d373e3",
-      "source": " · Yeterli bağımsız soru yok",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 722,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.643f2c5b4ff3e9d7",
       "source": "İşlem tamamlanamadı.",
       "locations": [
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 155,
+          "line": 170,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -3116,17 +2711,6 @@
       ]
     },
     {
-      "key": "ui.66d1e84c0484edfb",
-      "source": "Aynı anda, aynı sorular. Birlikte keşfet!",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 335,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.679399931492b9be",
       "source": "Google girişi için güncel uygulama derlemesi gerekli.",
       "locations": [
@@ -3138,50 +2722,28 @@
       ]
     },
     {
-      "key": "ui.6ac289ce497669cd",
-      "source": "Profilimi Tamamla",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 348,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.6adff6ce71951441",
       "source": "Sunucuda doğrulanan yarışma",
       "locations": [
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 45,
+          "line": 60,
           "kind": "turkish-literal-needs-triage"
         },
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 46,
+          "line": 61,
           "kind": "turkish-literal-needs-triage"
         },
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 47,
+          "line": 62,
           "kind": "turkish-literal-needs-triage"
         },
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 48,
+          "line": 63,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.6b78cf6de38db8c3",
-      "source": "Özel oda · 2–8 oyuncu",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 418,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -3306,19 +2868,8 @@
       "locations": [
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 353,
+          "line": 368,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.6e0fef2ab4f677b0",
-      "source": "Kategorini ve seviyeni seç. Herkes hazır olduğunda 3’ten geriye sayıp birlikte başlayın.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 422,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -3390,17 +2941,6 @@
           "file": "src/features/online/client.ts",
           "line": 214,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.70e5fb03d815da1a",
-      "source": "yanlış ·",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1036,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -3503,17 +3043,6 @@
       ]
     },
     {
-      "key": "ui.756cfa6e7310bff9",
-      "source": "Herkes hazır olduğunda oda sahibi başlatabilir.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 633,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.75ad7f6b3cbea5ab",
       "source": "Yanlışlarını incele, bir sonraki turda hedefe biraz daha yaklaş.",
       "locations": [
@@ -3525,56 +3054,12 @@
       ]
     },
     {
-      "key": "ui.75b978a08e78fbed",
-      "source": "Ödülün çevrimiçi profiline kaydedildi.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1052,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.75fd09cad93dfec1",
-      "source": ". sıra",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 181,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.76af5df374366ab1",
-      "source": "Kaç soru?",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 749,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.771c0aa14ce9e363",
       "source": "İlk Arkadaş",
       "locations": [
         {
           "file": "src/domain/achievements/catalog.ts",
           "line": 322,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.7755c48c7ef4de1a",
-      "source": " · Seçimin",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 882,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -3710,23 +3195,12 @@
       ]
     },
     {
-      "key": "ui.7b75e3810a9bcde7",
-      "source": "Çevrimiçi profilin hazırlanıyor. Kullanıcı adını oluşturduktan sonra odalara katılabilirsin.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 400,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.7c6f3f5f37bcb676",
       "source": "Tamamlandı",
       "locations": [
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 68,
+          "line": 83,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -3738,17 +3212,6 @@
         {
           "file": "src/storage/DuelProvider.tsx",
           "line": 109,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.7c9be5e1fb9dd17b",
-      "source": "Yanıtın kilitli. Doğru cevap süre bitince açılacak.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 971,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -3772,17 +3235,6 @@
           "file": "src/features/online/appleDeletion.ts",
           "line": 103,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.7d3df71617cd4ca1",
-      "source": "WhatsApp ile Davet Et",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 554,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -3979,17 +3431,6 @@
       ]
     },
     {
-      "key": "ui.82ebccaa33d2c4af",
-      "source": "2–8 arkadaşınla özel bir odada yarış. Soru süresi sunucudan belirlenir; her doğru cevap için 100 puan.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 376,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.8351ea8f088137da",
       "source": "Paylaşım penceresi açıldı.",
       "locations": [
@@ -4028,19 +3469,8 @@
       "locations": [
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 543,
+          "line": 572,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.8507f967593b9393",
-      "source": "Odanın süresi doldu",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1139,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -4144,17 +3574,6 @@
       ]
     },
     {
-      "key": "ui.8a87572044cd3099",
-      "source": "saniye / soru ·",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 642,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.8b03bcbfe02fb082",
       "source": "İleri",
       "locations": [
@@ -4173,17 +3592,6 @@
           "file": "src/features/online/client.ts",
           "line": 169,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.8bd378cf0310bc64",
-      "source": ". Girişten sonra korunacak.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 381,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -4215,19 +3623,8 @@
       "locations": [
         {
           "file": "src/features/live/LiveScreen.tsx",
-          "line": 446,
+          "line": 456,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.8c8ee9e55708e7b7",
-      "source": "Davet kodun",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 381,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -4253,7 +3650,7 @@
         },
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 440,
+          "line": 469,
           "kind": "jsx-text"
         }
       ]
@@ -4276,17 +3673,6 @@
         {
           "file": "src/features/online/appleDeletion.ts",
           "line": 47,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.8e7f4d257e003b36",
-      "source": "Sonuç",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 484,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -4346,17 +3732,6 @@
       ]
     },
     {
-      "key": "ui.90c93e6f4627c178",
-      "source": "Kodu paylaş, arkadaşların katılsın.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 528,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.9180a487657efa4c",
       "source": "Arkadaşının izin verilen profilini görüntüle.",
       "locations": [
@@ -4385,17 +3760,6 @@
         {
           "file": "src/features/online/AccountDeletionScreen.tsx",
           "line": 348,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.91eee9a03ba9b95f",
-      "source": "Bu soru cevapsız kaldı. Birlikte öğrenelim.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 969,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -4434,28 +3798,6 @@
       ]
     },
     {
-      "key": "ui.9382bf904722fe25",
-      "source": "Doğru 100 puan · Yanlış veya boş 0 puan. Eşit puanlar aynı dereceyi paylaşır.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 433,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.93d9406af2d1574a",
-      "source": "Oturum hazırlanıyor",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 385,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.93ff573287d12d9b",
       "source": "Silme doğrulanamadı. Yeniden dene.",
       "locations": [
@@ -4463,17 +3805,6 @@
           "file": "src/features/online/appleDeletion.ts",
           "line": 125,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.9448a6ebe5a1e868",
-      "source": "yanlış /",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1087,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -4580,24 +3911,8 @@
       "source": "Hazır",
       "locations": [
         {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 115,
-          "kind": "turkish-literal-needs-triage"
-        },
-        {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 64,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.9743951a55bb15a6",
-      "source": "Hazırım",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 603,
+          "line": 79,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -4636,17 +3951,6 @@
       ]
     },
     {
-      "key": "ui.98313a6f4298d6ce",
-      "source": "Oda kapatıldı",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1140,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.9831f9e2e4bc24a6",
       "source": "Aktif hesap değişti; yeni hesabının verileri temizlenmedi.",
       "locations": [
@@ -4664,17 +3968,6 @@
         {
           "file": "src/features/online/account.ts",
           "line": 87,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.9855a7d1575c70e9",
-      "source": "Birinciliği paylaştınız!",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1013,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -4724,28 +4017,6 @@
       ]
     },
     {
-      "key": "ui.99c9288d41089806",
-      "source": "Bu oda için yarışma ödülü verilmedi. Yeni bir odada tekrar buluşabilirsiniz.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1143,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.9a9d8dd3130b1409",
-      "source": "Arkadaşlarınla Oyna",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 324,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.9ab936ba64af46c8",
       "source": "Ses",
       "locations": [
@@ -4753,17 +4024,6 @@
           "file": "src/features/settings/SettingsScreen.tsx",
           "line": 32,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.9b0097741a967cd3",
-      "source": "Seçimin:",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1120,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -4801,17 +4061,6 @@
       ]
     },
     {
-      "key": "ui.9d45850fd8be68e3",
-      "source": "Davet kodun var mı?",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 439,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.9d6b98f5e0297e9a",
       "source": "Yerel Demo · Çevrimiçi bağlantı yok",
       "locations": [
@@ -4830,17 +4079,6 @@
           "file": "src/features/achievements/presentation.ts",
           "line": 8,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.9d83466fc0b91dbd",
-      "source": "Senin bilgi odan",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 512,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -4921,7 +4159,7 @@
         },
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 522,
+          "line": 551,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -5031,18 +4269,7 @@
       "locations": [
         {
           "file": "src/features/live/LiveScreen.tsx",
-          "line": 287,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.a4c53a97abdb152f",
-      "source": "Başlamak için en az iki oyuncu gerekli.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 631,
+          "line": 303,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -5081,17 +4308,6 @@
       ]
     },
     {
-      "key": "ui.a53d1fc3cd546c85",
-      "source": "Tekrar Oyna · Yeni Oda",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1098,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.a5546b1c76e566e1",
       "source": "İki oyuncuya aynı 10 soru ve aynı seçenek sırası.",
       "locations": [
@@ -5114,45 +4330,12 @@
       ]
     },
     {
-      "key": "ui.a590aeb637fc0dab",
-      "source": "Ayarları Gizle",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 648,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.a5a2c07cf42479bf",
-      "source": " · Bu ayarlarda yeterli bağımsız soru yok",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 679,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.a5afde0e9fba4c58",
       "source": "E-posta adresini doğruladıktan sonra giriş yapabilirsin.",
       "locations": [
         {
           "file": "src/features/online/account.ts",
           "line": 57,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.a5d5229a89ea10fc",
-      "source": "Birlikte öğrendiniz!",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1014,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -5180,17 +4363,6 @@
       ]
     },
     {
-      "key": "ui.a6baf118ccf267a6",
-      "source": "Ana Sayfaya Dön",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1170,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.a7f2eba4b054353c",
       "source": "Bu kullanıcı adına izin verilmiyor. Başka bir ad seç.",
       "locations": [
@@ -5209,17 +4381,6 @@
           "file": "src/domain/scoring/progress.ts",
           "line": 75,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.a8bcca42d9ce52ed",
-      "source": "Kopyala",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 537,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -5388,17 +4549,6 @@
       ]
     },
     {
-      "key": "ui.b24088e79f316489",
-      "source": "Oda kodu",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 445,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.b2575c2dd0988ce8",
       "source": "Arkadaşlık kaydı kaldırıldı.",
       "locations": [
@@ -5464,7 +4614,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 44,
+          "line": 59,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -5662,17 +4812,6 @@
       ]
     },
     {
-      "key": "ui.bc42cead5d50c87a",
-      "source": "Cevaplarımı İncele",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1108,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.bc61a6a935bea568",
       "source": "E-posta Gönderilemedi",
       "locations": [
@@ -5706,17 +4845,6 @@
       ]
     },
     {
-      "key": "ui.bedf573e77a05472",
-      "source": " · Doğru cevap",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 882,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.bfa8fc6f0a1cb62a",
       "source": "Aktif hesap değişti; yeni hesabına dokunulmadı.",
       "locations": [
@@ -5745,17 +4873,6 @@
         {
           "file": "src/domain/achievements/catalog.ts",
           "line": 363,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.bff18109bdd82106",
-      "source": "Yanıtın doğrulanıyor. Bağlantı gelince aynı isteği yeniden gönderebilirsin.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 973,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -5886,17 +5003,6 @@
       ]
     },
     {
-      "key": "ui.c40b204df7d6ce11",
-      "source": "Sonuç tablosu",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1062,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.c480f6e7ba622925",
       "source": "doğru cevap",
       "locations": [
@@ -5925,17 +5031,6 @@
         {
           "file": "src/features/online/PlayersScreen.tsx",
           "line": 78,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.c55c91e7c64e6e58",
-      "source": "Kapatıldı",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 484,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -6127,17 +5222,6 @@
       ]
     },
     {
-      "key": "ui.cbc13f39f148c83c",
-      "source": "Yarışmayı Başlat",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 616,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.cbdfea379f71c0df",
       "source": "4 farklı kategoride odaklı tur tamamla.",
       "locations": [
@@ -6156,17 +5240,6 @@
           "file": "src/features/categories/preparation.ts",
           "line": 134,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.cd613d82a1a6621e",
-      "source": "Kategori",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 657,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -6270,17 +5343,6 @@
       ]
     },
     {
-      "key": "ui.d0de01129f756b93",
-      "source": "Yarışma Sonucu",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 323,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.d1491313d3bb25d3",
       "source": "Doğrulama bağlantısı geçersiz veya süresi dolmuş. Yeni bağlantı iste.",
       "locations": [
@@ -6336,17 +5398,6 @@
       ]
     },
     {
-      "key": "ui.d3e97ea5769a810a",
-      "source": "Senin turun",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1030,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.d428beaadb27a0a1",
       "source": "Ses efektlerini ayarla",
       "locations": [
@@ -6376,17 +5427,6 @@
           "file": "src/storage/DuelProvider.tsx",
           "line": 131,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.d56efa63665ed629",
-      "source": "Birlikte öğrenelim",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 83,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -6440,7 +5480,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 160,
+          "line": 175,
           "kind": "presentation-property"
         }
       ]
@@ -6490,17 +5530,6 @@
       ]
     },
     {
-      "key": "ui.db66d75cf2fc33c9",
-      "source": "Bağlantı yenileniyor; süre sunucuda devam ediyor.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 975,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.db8d19668c7cb6ee",
       "source": "Oyuncu güvenliği servisi için sunucu güncellemesi bekleniyor.",
       "locations": [
@@ -6517,7 +5546,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 70,
+          "line": 85,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -6572,17 +5601,6 @@
       ]
     },
     {
-      "key": "ui.df76edb581ce4459",
-      "source": "Herkes hazır! Oda sahibi yarışmayı başlatabilir.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 634,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.dfa4b83ea1a77065",
       "source": "Cevap seçeneği geçersiz.",
       "locations": [
@@ -6590,17 +5608,6 @@
           "file": "src/domain/duel/machine.ts",
           "line": 264,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.e03b3915d3186135",
-      "source": "doğru ·",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1036,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -6649,23 +5656,12 @@
       ]
     },
     {
-      "key": "ui.e139d0d5e9c1b256",
-      "source": "Aynı Yanıtı Yeniden Gönder",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 982,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.e1a9a7d6b8409562",
       "source": "Bağlantını kontrol edip güncel soruyu yenile.",
       "locations": [
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 305,
+          "line": 320,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -6722,17 +5718,6 @@
           "file": "src/features/duel/DuelScreen.tsx",
           "line": 485,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.e3bbee6999a540a7",
-      "source": "yanıtladı",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 851,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -6868,17 +5853,6 @@
       ]
     },
     {
-      "key": "ui.e84329793b06c81d",
-      "source": "soru",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 780,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.e888c33751be229e",
       "source": "Tekrar Demo Maç Yap",
       "locations": [
@@ -6929,17 +5903,6 @@
         {
           "file": "src/domain/game/engine.ts",
           "line": 749,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.ea14176fa59b27fc",
-      "source": "Cevapsız",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1122,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -7017,17 +5980,6 @@
         {
           "file": "src/features/online/client.ts",
           "line": 223,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.ee953b52400a2a62",
-      "source": "Kullanılmayan oda 30 dakika içinde kapanır. Bağlantı, uygulama yüklüyse veya yayınlanan web adresinde açılır.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 560,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -7159,34 +6111,12 @@
       ]
     },
     {
-      "key": "ui.f2040fe5ff8ff4ad",
-      "source": "Arkadaşının paylaştığı 6 karakterli kodu yaz.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 442,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.f20d5f02876bc477",
       "source": "Çocuklar İçin hazırlanıyor: kaynak ve yaş uygunluğu incelemesi tamamlanmadı.",
       "locations": [
         {
           "file": "src/domain/game/engine.ts",
           "line": 538,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.f253a30796c4738a",
-      "source": "Bu yerel önizleme adresi diğer telefonlarda açılmaz. Oda kodunu paylaş veya kurulu uygulama bağlantısını kullan.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 559,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -7284,7 +6214,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineScreen.tsx",
-          "line": 208,
+          "line": 223,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -7297,28 +6227,6 @@
           "file": "src/features/online/appleAuth.ts",
           "line": 44,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.f5fbfcbb0ead6dac",
-      "source": "Başlıyoruz",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 800,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.f60f1d6ed9d272ae",
-      "source": "Sunucudan Yenile",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 355,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -7400,17 +6308,6 @@
       ]
     },
     {
-      "key": "ui.fa688d257edde071",
-      "source": "Profilimi Aç",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 404,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.fb64eb7756b0eff5",
       "source": "Google girişini doğrulayamadık. Giriş ekranından yeniden dene.",
       "locations": [
@@ -7422,17 +6319,6 @@
         {
           "file": "src/features/online/googleFlow.ts",
           "line": 56,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.fbc57b6219fa0d7d",
-      "source": "Turun süresi devam eder. Cevaplamadığın sorular 0 puandır. Kodla yeniden bağlanabilirsin.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 1190,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -7467,17 +6353,6 @@
           "file": "src/features/results/presentation.ts",
           "line": 34,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.fcf9267b026b968a",
-      "source": "Oda ayarları",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 639,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -7560,17 +6435,6 @@
           "file": "src/domain/achievements/catalog.ts",
           "line": 185,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.ffa708ca4fab88ea",
-      "source": "Aynı sorular, aynı sıra, aynı heyecan.",
-      "locations": [
-        {
-          "file": "src/features/live/LiveScreen.tsx",
-          "line": 804,
-          "kind": "jsx-text"
         }
       ]
     }

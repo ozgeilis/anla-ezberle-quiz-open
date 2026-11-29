@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-1,200 question drafts, 0 release-approved; 1,266 typed UI message keys. Phone-language
+1,280 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 1,800 questions plus remaining online/live presentation and
+gameplay is not ready: 1,720 questions plus remaining online/live presentation and
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -96,7 +96,7 @@ names and narration terminology still need focused editorial review before appro
   exercises tr-TR / en-US / fr-FR and persistence; its result must be checked, not
   inferred from the manual browser session. No production language override was added.
 - `protected-source.json`: frozen banks, game engine, scoring, persistence schema,
-  ads, Auth transports/verification, live modules, backend and store-build configuration stay byte-identical.
+  ads, Auth transports/verification, live transport/types/rules, backend and store-build configuration stay byte-identical.
 
 ## Browser observations
 
@@ -216,8 +216,8 @@ notification read state, request body or provider subscription was changed.
 
 ## Remaining mandatory work
 
-1. Finish sample semantic/source review, then translate the other 1,800 questions in
-   traceable batches without regenerating the current 1,200. Mark ambiguous items for
+1. Finish sample semantic/source review, then translate the other 1,720 questions in
+   traceable batches without regenerating the current 1,280. Mark ambiguous items for
    review; approve only genuinely reviewed content.
 2. Complete every remaining UI/domain/error/email/notification message and dynamic
    date/number formatting. The candidate inventory still contains untranslated text.
@@ -461,3 +461,28 @@ For the final 1,200-draft source, TypeScript, whole-repository lint, 42 targeted
 resource/ads/brand/localization tests and the 34-operation boundary check passed.
 No Turkish sentence-marker candidates were found in a limited lexical scan; that
 scan is not linguistic, religious or interface-completeness approval.
+
+## Live chrome, exact async projection and fifteenth-batch checkpoint
+
+The live-room view gains 118 TR/EN key pairs (1,384 total). Its transport/types/domain
+rules stay byte-identical, while five live operation callback ASTs join the prior 34
+preservation checks. This is an explicit view exception to the earlier whole-live-
+directory freeze, not a claim that the translated screen is byte-identical.
+
+Async question and completed-review views now use exact v74 projections and a
+mounted-round language binding. English controls remain guarded while content and
+integration readiness are incomplete; missing content is explicit rather than a
+Turkish fallback. Live English question/history content is blocked until the room's
+dataset identity is resolved. Original server bodies, actor checks, grades, saved
+records and XP stay unchanged. See ONLINE-LANGUAGE-ACCEPTANCE.md for the precise
+contract, timing, restoration and acceptance limits.
+
+Fifteenth batches add 80 source-compared drafts: 1,280 total, 320 per original
+category, with 1,720 left. Named renderings, Six Scripts terminology and the Hanafi
+condition-versus-pillar distinction are flagged for focused review. Primary-source
+spot checks remain seven selected questions; release/expert approvals remain zero.
+The 51 relevant local tests, TypeScript and whole-repository lint passed. New guest
+live/code browser checks await CI; no full English or physical game acceptance.
+
+Preceding head 2aec1d3 passed all 538 automated tests and three-locale Chromium
+(46294259096), plus isolated v74 SQL/HTTP/Turkish Quick Play (46294259093).

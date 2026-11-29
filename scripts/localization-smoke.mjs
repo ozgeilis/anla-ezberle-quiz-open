@@ -159,6 +159,28 @@ try {
       path: join(output, `${locale}-english-theme.png`),
       fullPage: true,
     });
+    await page.goto(`${origin}/live?code=ABC234`);
+    await page
+      .getByRole("heading", { name: "Play with Friends", exact: true })
+      .waitFor();
+    await page
+      .getByRole("button", { name: "Sign In with My Account", exact: true })
+      .waitFor();
+    await page
+      .getByText(
+        "Your invitation code is ABC234. It will be kept after sign-in.",
+        { exact: true },
+      )
+      .waitFor();
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    );
+    await page.screenshot({
+      path: join(output, `${locale}-english-live-guest.png`),
+      fullPage: true,
+    });
     await page.goto(`${origin}/online/players`);
     await page
       .getByRole("heading", { name: "Find Players", exact: true })
@@ -326,6 +348,7 @@ try {
       englishGuestPlayerAndBlockedScreens: true,
       englishEmptyQuizAndReviewCopy: true,
       englishGuestRankingAndPersonalRecords: true,
+      englishLiveGuestAndCodePreservation: true,
       incompleteEnglishGameBlocked: true,
     });
     await ctx.close();

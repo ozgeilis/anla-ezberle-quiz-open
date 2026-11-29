@@ -996,3 +996,247 @@ test("shell notices translate presentation without changing domain errors or exp
     translate("en", "language.unavailable"),
   );
 });
+
+test("live view translates every canonical topic and level without changing identifiers or ranking rules", async () => {
+  const { liveLevels, liveTopics } = await import("../src/domain/live/rules");
+  const { learningTopicsV1 } =
+    await import("../src/content/questions/learning-topics-v1");
+  const { difficultyName } = await import("../src/content/questions/model");
+  const { gameStages } = await import("../src/domain/game/stages");
+  const { liveLevelTitle, liveTopicTitle, liveBadgeTitle } =
+    await import("../src/localization/live-presentation");
+  for (const level of liveLevels) {
+    const original =
+      difficultyName[level as keyof typeof difficultyName] ??
+      gameStages.find((s) => s.id === level)?.title;
+    assert.equal(liveLevelTitle(level, "tr"), original);
+    assert.notEqual(liveLevelTitle(level, "en"), original);
+  }
+  for (const topic of liveTopics) {
+    const original =
+      topic === "mixed"
+        ? "Karma"
+        : learningTopicsV1.find((entry) => entry.id === topic)!.title;
+    assert.equal(liveTopicTitle(topic, "tr"), original);
+    assert.notEqual(liveTopicTitle(topic, "en"), original);
+  }
+  assert.equal(liveLevelTitle("unknown-level", "en"), "unknown-level");
+  assert.equal(liveTopicTitle("unknown-topic", "en"), "unknown-topic");
+  assert.equal(liveBadgeTitle("unknown-badge", "en"), "unknown-badge");
+});
+
+test("live transport and sharing notices remain canonical but have safe English display copy", async () => {
+  const ts = (await import("typescript")).default;
+  const { presentLiveText } =
+    await import("../src/localization/live-presentation");
+  const { liveMessages } = await import("../src/localization/live-messages");
+  let checked = 0;
+  for (const file of [
+    "src/features/live/useLiveRoom.ts",
+    "src/features/live/LiveScreen.tsx",
+  ]) {
+    const tree = ts.createSourceFile(
+      file,
+      readFileSync(file, "utf8"),
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX,
+    );
+    function visit(node: import("typescript").Node) {
+      if (
+        ts.isCallExpression(node) &&
+        ["setError", "setConnection", "setNotice"].includes(
+          node.expression.getText(tree),
+        )
+      ) {
+        const value = node.arguments[0];
+        if (value && ts.isStringLiteral(value) && value.text) {
+          assert.equal(presentLiveText("tr", value.text), value.text);
+          assert.notEqual(presentLiveText("en", value.text), value.text);
+          assert.notEqual(
+            presentLiveText("en", value.text),
+            translate("en", "online.error.generic"),
+          );
+          checked++;
+        }
+      }
+      ts.forEachChild(node, visit);
+    }
+    visit(tree);
+  }
+  assert(checked >= 10);
+  assert.equal(presentLiveText("en", ""), "");
+  assert.equal(
+    presentLiveText("en", "private payload"),
+    translate("en", "online.error.generic"),
+  );
+  const link = "anla-ezberle-quiz://live?code=ABC234";
+  assert.equal(
+    translate("tr", "live.invite", {
+      title: "İslami Quiz",
+      code: "ABC234",
+      link,
+    }),
+    `İslami Quiz’de birlikte yarışalım! Oda kodu: ABC234\n${link}`,
+  );
+  assert(
+    translate("en", "live.invite", {
+      title: "Islamic Quiz",
+      code: "ABC234",
+      link,
+    }).endsWith(link),
+  );
+  assert.equal(
+    presentLiveText("en", "Canlı bağlantı"),
+    liveMessages.en["live.connection.live"],
+  );
+});
+
+test("async question/review projection requires exact v74 identity and a server-released review", async () => {
+  const { localizedMatchQuestion, localizedMatchReview } =
+    await import("../src/localization/questions/async-presentation");
+  const source = questionsV74.find((q) => q.id === "quran-001")!;
+  const question = {
+    id: source.id,
+    version: source.version,
+    prompt: source.question,
+    options: [...source.options].reverse(),
+  };
+  const match: import("../src/features/online/types").OnlineMatch = {
+    id: "synthetic-match",
+    state: "in_progress",
+    revision: 1,
+    createdAt: "2026-11-29T00:00:00Z",
+    expiresAt: "2026-11-30T00:00:00Z",
+    manifestHash: "fixture",
+    ruleVersion: 1,
+    scope: "bank-v74",
+    slot: "a",
+    started: true,
+    finished: false,
+    questions: [question],
+    answers: [],
+    players: [],
+    result: null,
+    review: [],
+  };
+  const before = JSON.stringify(match);
+  assert.equal(localizedMatchQuestion(match, question, "tr"), question);
+  assert.throws(
+    () => localizedMatchQuestion(match, question, "en"),
+    TranslationUnavailable,
+  );
+  const presented = localizedMatchQuestion(match, question, "en", true);
+  assert.deepEqual(
+    Object.keys(presented).sort(),
+    ["id", "version", "prompt", "options"].sort(),
+  );
+  assert.deepEqual(
+    presented.options.map((o) => o.id),
+    question.options.map((o) => o.id),
+  );
+  assert.throws(
+    () => localizedMatchReview(match, question, 0, "en", true),
+    TranslationUnavailable,
+  );
+  const revealed = {
+    id: source.id,
+    version: source.version,
+    correctOptionId: source.correctOptionId,
+    explanation: source.explanation,
+  };
+  const completed = {
+    ...match,
+    state: "completed" as const,
+    review: [revealed],
+  };
+  assert.equal(localizedMatchReview(completed, question, 0, "tr"), revealed);
+  assert.equal(
+    localizedMatchReview(completed, question, 0, "en", true)!.explanation,
+    localizeQuestion(source, "en", 74, true).explanation,
+  );
+  assert.throws(
+    () =>
+      localizedMatchReview(
+        { ...completed, state: "in_progress" },
+        question,
+        0,
+        "en",
+        true,
+      ),
+    TranslationUnavailable,
+  );
+  for (const scope of [
+    "bank-v73",
+    "bank-v72",
+    "owner_approved_v13",
+    "synthetic_test",
+  ] as const)
+    assert.throws(
+      () => localizedMatchQuestion({ ...match, scope }, question, "en", true),
+      TranslationUnavailable,
+    );
+  assert.throws(
+    () =>
+      localizedMatchQuestion(
+        match,
+        { ...question, prompt: "different historical content" },
+        "en",
+        true,
+      ),
+    TranslationUnavailable,
+  );
+  for (const changed of [
+    { ...revealed, version: revealed.version + 1 },
+    { ...revealed, id: "other-question" },
+    { ...revealed, correctOptionId: "wrong-key" },
+    { ...revealed, explanation: "different historical explanation" },
+  ])
+    assert.throws(
+      () =>
+        localizedMatchReview(
+          { ...completed, review: [changed] },
+          question,
+          0,
+          "en",
+          true,
+        ),
+      TranslationUnavailable,
+    );
+  assert.equal(JSON.stringify(match), before);
+});
+
+test("React round-language state retains the active binding across preference renders and resets only for a different round", async () => {
+  const React = await import("react");
+  const { createRequire } = await import("node:module");
+  const require = createRequire(`${process.cwd()}/package.json`);
+  const { renderToString } = require("react-dom/server") as {
+    renderToString: (element: import("react").ReactNode) => string;
+  };
+  const { useRoundLanguage } =
+    await import("../src/localization/useRoundLanguage");
+  const steps: {
+    id: string | undefined;
+    preferred: "tr" | "en";
+    expected: "tr" | "en";
+  }[] = [
+    { id: undefined, preferred: "tr", expected: "tr" },
+    { id: undefined, preferred: "en", expected: "en" },
+    { id: "round-a", preferred: "tr", expected: "tr" },
+    { id: "round-a", preferred: "en", expected: "tr" },
+    { id: "round-b", preferred: "en", expected: "en" },
+    { id: "round-b", preferred: "tr", expected: "en" },
+    { id: undefined, preferred: "tr", expected: "tr" },
+  ];
+  function Probe() {
+    const [index, setIndex] = React.useState(0);
+    const [existingAnswerIds] = React.useState(["o2", "o4"]);
+    const step = steps[index]!;
+    const language = useRoundLanguage(step.id, step.preferred);
+    assert.equal(language, step.expected);
+    assert.deepEqual(existingAnswerIds, ["o2", "o4"]);
+    if (index < steps.length - 1) setIndex(index + 1);
+    return React.createElement("span", null, language);
+  }
+  assert.equal(renderToString(React.createElement(Probe)), "<span>tr</span>");
+});

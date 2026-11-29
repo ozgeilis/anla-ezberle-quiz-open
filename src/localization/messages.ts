@@ -1,3 +1,4 @@
+import { liveMessages } from "./live-messages";
 import { shellMessages } from "./shell-messages";
 import { rankingMessages } from "./ranking-messages";
 import { playerMessages } from "./player-messages";
@@ -23,6 +24,7 @@ export const messages = {
     ...playerMessages.tr,
     ...rankingMessages.tr,
     ...shellMessages.tr,
+    ...liveMessages.tr,
     ...onlineViewMessages.tr,
     ...resultMessages.tr,
     ...quizMessages.tr,
@@ -132,6 +134,7 @@ export const messages = {
     ...playerMessages.en,
     ...rankingMessages.en,
     ...shellMessages.en,
+    ...liveMessages.en,
     ...onlineViewMessages.en,
     ...resultMessages.en,
     ...quizMessages.en,
