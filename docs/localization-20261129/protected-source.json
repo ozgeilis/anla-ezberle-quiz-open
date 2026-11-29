@@ -75,7 +75,9 @@
     "src/storage/startNotice.ts",
     "src/features/live/types.ts",
     "src/features/live/useLiveRoom.ts",
-    "src/domain/live"
+    "src/domain/live",
+    ":(exclude)supabase/migrations/20261129190033_live_content_scope_localization.sql",
+    ":(exclude)supabase/tests/live_content_scope_localization.sql"
   ],
   "v74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
   "liveBackendChanged": false,
@@ -102,5 +104,11 @@
     "src/features/online/safety/BlockedPlayersScreen.tsx",
     "src/features/live/LiveScreen.tsx"
   ],
-  "deletionViewBoundaryCheck": "deletion-boundary.json: erase/finishLocal equivalent after normalizing UI confirmation word"
+  "deletionViewBoundaryCheck": "deletion-boundary.json: erase/finishLocal equivalent after normalizing UI confirmation word",
+  "localOnlyBackendProposal": {
+    "migration": "20261129190033_live_content_scope_localization.sql",
+    "behavior": "add contentScope from immutable room dataset; exact function hash guard",
+    "appliedToHosted": false,
+    "isolatedAcceptance": "pending CI"
+  }
 }

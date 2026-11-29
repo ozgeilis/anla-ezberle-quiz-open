@@ -1,0 +1,702 @@
+[
+  {
+    "id": "q69-zeydbsabit-annesi",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "8c31e182ed9534ba3ab8110ed62126b768cdd9ffaef2232ac5c741b49ef7c7bc",
+    "question": "What was the name of Zayd ibn Thabit's mother?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Umm Sulaym"
+      },
+      {
+        "id": "o2",
+        "text": "Umm Salama"
+      },
+      {
+        "id": "o3",
+        "text": "Fatimah bint Asad"
+      },
+      {
+        "id": "o4",
+        "text": "Nawwar bint Malik"
+      }
+    ],
+    "explanation": "The TDV biography explicitly identifies Zayd ibn Thabit's mother as Nawwar bint Malik.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-zeydbsabit-sure",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "e2604dfda4b616425cf73aa833b3502c1eea1d430f9213ca84930f6b9fe0629f",
+    "question": "How many surahs had Zayd ibn Thabit memorized before Prophet Muhammad arrived in Madinah?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Twenty-one"
+      },
+      {
+        "id": "o3",
+        "text": "Seventeen"
+      },
+      {
+        "id": "o1",
+        "text": "Fifteen"
+      },
+      {
+        "id": "o2",
+        "text": "Nineteen"
+      }
+    ],
+    "explanation": "According to TDV, Zayd ibn Thabit had memorized seventeen surahs as a child before the Hijrah and later recited them to Prophet Muhammad.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-zeydbsabit-dil",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c53e7eb3c975a6dec41c94411407b8695dc9165de3b5c866860a3384ec3c1dd5",
+    "question": "Which written language did Zayd ibn Thabit learn to assist with Prophet Muhammad's correspondence?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Coptic or Ethiopic"
+      },
+      {
+        "id": "o4",
+        "text": "Arabic or Nabataean"
+      },
+      {
+        "id": "o2",
+        "text": "Hebrew or Syriac"
+      },
+      {
+        "id": "o1",
+        "text": "Persian or Greek"
+      }
+    ],
+    "explanation": "TDV reports that, at Prophet Muhammad's request, Zayd quickly learned to write Hebrew or Syriac.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-zeydbsabit-uhud",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "5d33389acfbe909ac6d0a29f42480ad4f00ba43caf9ccfa4d68fa2b6e0ae53b6",
+    "question": "Why was Zayd ibn Thabit not permitted to participate in the Battle of Uhud?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "He was too young"
+      },
+      {
+        "id": "o2",
+        "text": "He was ill"
+      },
+      {
+        "id": "o3",
+        "text": "His eyesight was weak"
+      },
+      {
+        "id": "o4",
+        "text": "His foot was injured"
+      }
+    ],
+    "explanation": "Zayd was not allowed to join the Battle of Uhud because of his young age and was assigned to protect those remaining in the city.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-zeydbsabit-hayber",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "1a266fc1a637fa54bd77446900d69347cd1fa3319b04e694e1ed343deecd018b",
+    "question": "What task was Zayd ibn Thabit given at the conquest of Khaybar?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Recording the spoils"
+      },
+      {
+        "id": "o2",
+        "text": "Calculating food requirements"
+      },
+      {
+        "id": "o3",
+        "text": "Writing down the captives' names"
+      },
+      {
+        "id": "o4",
+        "text": "Counting the Muslims"
+      }
+    ],
+    "explanation": "The TDV entry on Zayd ibn Thabit states that he was tasked with determining the number of Muslims during the conquest of Khaybar.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-zeydbsabit-cem",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "3cb7f5e5aaa91a04ed0dc95a5a3ccfc3649421f25c312277d7687e66a54e03a9",
+    "question": "How does the fine slit in a reed pen's tip assist writing?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "It holds ink like a small reservoir and allows it to flow"
+      },
+      {
+        "id": "o1",
+        "text": "It scrapes ink off the paper"
+      },
+      {
+        "id": "o2",
+        "text": "It draws evenly spaced writing lines"
+      },
+      {
+        "id": "o4",
+        "text": "It coats the nib to protect it from wear"
+      }
+    ],
+    "explanation": "The slit, called shaqq al-qalam, helps retain ink and allows it to flow downwards.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-zeydbsabit-istinsah",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "99209e6917575e07e24263736c73456e333ea5180de5d833ac0bb03587208442",
+    "question": "Who headed the committee that produced copies of the Qur'an during Uthman's caliphate?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ubayy ibn Ka'b"
+      },
+      {
+        "id": "o3",
+        "text": "Abdullah ibn Mas'ud"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Musa Al-Ash'ari"
+      },
+      {
+        "id": "o2",
+        "text": "Zayd ibn Thabit"
+      }
+    ],
+    "explanation": "According to TDV, Zayd ibn Thabit headed the committee that copied the Qur'an manuscripts for dispatch to different centers during Uthman's caliphate.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-zeydbsabit-danisman",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "3397f448dcd373019ed883384e0801ed55562b756a0ba931a65d1e59aa553526",
+    "question": "According to TDV, which Companion did Umar consult on cases in Madinah and leave in charge when he left the city?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Anas ibn Malik"
+      },
+      {
+        "id": "o3",
+        "text": "Abu Hurayrah"
+      },
+      {
+        "id": "o4",
+        "text": "Abdullah ibn Amr"
+      },
+      {
+        "id": "o1",
+        "text": "Zayd ibn Thabit"
+      }
+    ],
+    "explanation": "TDV explains that Umar appointed Zayd ibn Thabit as an adviser and consulted him on cases in Madinah and matters of Islamic law.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-abdullahbabbas-amca",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "54bbd0bc81229bd42b36a961bf5d21af7b5d43c60f04012c87ba8ab39e1dec80",
+    "question": "How was Abdullah ibn Abbas's father, Abbas, related to Prophet Muhammad?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "He was his grandfather"
+      },
+      {
+        "id": "o3",
+        "text": "He was his older brother"
+      },
+      {
+        "id": "o4",
+        "text": "He was his paternal uncle"
+      },
+      {
+        "id": "o1",
+        "text": "He was his maternal uncle"
+      }
+    ],
+    "explanation": "The TDV biography identifies Abdullah ibn Abbas as the son of Abbas ibn Abd Al-Muttalib, Prophet Muhammad's paternal uncle.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-abdullahbabbas-anne",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "9bf58b86d639c4b1013736ab09b049862e6ea8bdcb0ba63060b8dbab5aa14463",
+    "question": "Who was Abdullah ibn Abbas's mother?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Umm Sulaym"
+      },
+      {
+        "id": "o2",
+        "text": "Umm Habibah"
+      },
+      {
+        "id": "o3",
+        "text": "Umm Al-Fadl Lubabah"
+      },
+      {
+        "id": "o4",
+        "text": "Umm Salama"
+      }
+    ],
+    "explanation": "The TDV biography names Abdullah ibn Abbas's mother as Umm Al-Fadl Lubabah and describes her as one of the earliest Muslim women.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-abdullahbabbas-teyze",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0922ce2f110c851737ae3b603b4bad74a562d502f2ad6c4edf2e189f0a258ae5",
+    "question": "Which wife of Prophet Muhammad was Abdullah ibn Abbas's maternal aunt?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sawdah"
+      },
+      {
+        "id": "o2",
+        "text": "Maymunah"
+      },
+      {
+        "id": "o3",
+        "text": "Hafsah"
+      },
+      {
+        "id": "o4",
+        "text": "Aishah"
+      }
+    ],
+    "explanation": "According to TDV, Maymunah was Ibn Abbas's maternal aunt. This relationship allowed him to spend time in the Prophet's household.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-abdullahbabbas-dua",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "49b03023fd5776dc344b8ba26ec9442ef8cb3be56aaf30a89997965acfd83689",
+    "question": "In which field did Prophet Muhammad particularly pray for Abdullah ibn Abbas to gain deep understanding?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Religious knowledge and understanding of the Book"
+      },
+      {
+        "id": "o2",
+        "text": "Medicine and healing the sick"
+      },
+      {
+        "id": "o3",
+        "text": "Arithmetic and dividing inheritance"
+      },
+      {
+        "id": "o4",
+        "text": "Poetry and eloquence"
+      }
+    ],
+    "explanation": "The TDV entry on Ibn Abbas reports Prophet Muhammad's prayer that he learn religious knowledge and understand the Book.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-abdullahbabbas-hac",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "34fba81e3bebf0abfcff3b6b8481875b0941e1611b0f167d7fda398124f5c944",
+    "question": "To which office did Uthman appoint Abdullah ibn Abbas in 656 CE?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Governor of Egypt"
+      },
+      {
+        "id": "o3",
+        "text": "Governor of Damascus"
+      },
+      {
+        "id": "o4",
+        "text": "Leader of the Hajj"
+      },
+      {
+        "id": "o1",
+        "text": "Judge of Madinah"
+      }
+    ],
+    "explanation": "According to TDV's biography of Ibn Abbas, Uthman appointed him to lead the Hajj in 656 CE.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-abdullahbabbas-basra",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "721a695723d5e802fc984cdee58359bdf6522fc25a055237c57b71acbf8677a6",
+    "question": "Of which city did Ali appoint Abdullah ibn Abbas governor?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Makkah"
+      },
+      {
+        "id": "o4",
+        "text": "Damascus"
+      },
+      {
+        "id": "o3",
+        "text": "Basra"
+      },
+      {
+        "id": "o1",
+        "text": "Kufa"
+      }
+    ],
+    "explanation": "TDV records that Ali appointed Abdullah ibn Abbas governor of Basra in 39 AH (659 CE).",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-abdullahbabbas-rivayet",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "48f2a4eae6c1109d40eae22df1196d5e409f26ae9ac9aaf52758fc0897640b5f",
+    "question": "According to TDV, how many hadiths did Abdullah ibn Abbas narrate?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "1,660"
+      },
+      {
+        "id": "o1",
+        "text": "1,760"
+      },
+      {
+        "id": "o3",
+        "text": "1,560"
+      },
+      {
+        "id": "o4",
+        "text": "1,860"
+      }
+    ],
+    "explanation": "The TDV biography gives the number of hadiths narrated by Ibn Abbas as 1,660, based on compilations in hadith sources.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-enesbmalik-kunye",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c40ef35de1d1408403976c0c45e228c3528ad261d7799ad8bd2bb163220d6389",
+    "question": "What is Anas ibn Malik's commonly used kunyah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Abu Hamzah"
+      },
+      {
+        "id": "o2",
+        "text": "Abu Hurayrah"
+      },
+      {
+        "id": "o3",
+        "text": "Abu Al-Fadl"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Kharijah"
+      }
+    ],
+    "explanation": "The TDV biography uses the kunyah Abu Hamzah for Anas ibn Malik and reports that Prophet Muhammad gave it to him.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-enesbmalik-lakap",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "350c83e9c89d8e3d423df8ebe96ba185383ce9ccfd54dfd78b1e38fc35323752",
+    "question": "Which title did Anas ibn Malik receive because of his service to Prophet Muhammad?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Servant of the Prophet"
+      },
+      {
+        "id": "o1",
+        "text": "Scribe of Revelation"
+      },
+      {
+        "id": "o2",
+        "text": "Interpreter of the Qur'an"
+      },
+      {
+        "id": "o3",
+        "text": "Trustworthy One of the Community"
+      }
+    ],
+    "explanation": "Anas ibn Malik was known as Khadim Al-Nabi, or Servant of the Prophet, because he served Prophet Muhammad for ten years.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-enesbmalik-anne",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "268311792ada7a7755dd2cab6f8dfea8d985c50f9e253802f1639d00cc57c196",
+    "question": "Which Companion was Anas ibn Malik's brother?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Al-Bara ibn Malik"
+      },
+      {
+        "id": "o1",
+        "text": "Ka'b ibn Malik"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Bara ibn Azib"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Talhah"
+      }
+    ],
+    "explanation": "The TDV entry on Anas ibn Malik distinguishes his brother Al-Bara ibn Malik from his stepfather Abu Talhah among his well-known family members.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-enesbmalik-teyze",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "00a632477f6b9e2d9edfddc75a9ef42e3d6428340d6484f4623f821563a0213b",
+    "question": "What was the name of Anas ibn Malik's maternal aunt?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Nusaybah bint Ka'b"
+      },
+      {
+        "id": "o2",
+        "text": "Umm Haram"
+      },
+      {
+        "id": "o3",
+        "text": "Asma bint Abi Bakr"
+      },
+      {
+        "id": "o4",
+        "text": "Fatimah bint Asad"
+      }
+    ],
+    "explanation": "The TDV biography names Anas's maternal aunt as Umm Haram and describes this family as Companions from Madinah.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-enesbmalik-yil",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "a0fb859bab7008d781cbf001e70b1e94409cf943f5f9ee18d95e768fb38e5774",
+    "question": "For approximately how many years did Anas ibn Malik serve Prophet Muhammad?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ten years"
+      },
+      {
+        "id": "o2",
+        "text": "Six years"
+      },
+      {
+        "id": "o3",
+        "text": "Eight years"
+      },
+      {
+        "id": "o4",
+        "text": "Twelve years"
+      }
+    ],
+    "explanation": "Anas ibn Malik served Prophet Muhammad for about ten years, from the Hijrah until the Prophet's death.",
+    "batchId": "history-018-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

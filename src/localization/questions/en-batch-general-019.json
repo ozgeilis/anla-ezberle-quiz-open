@@ -1,0 +1,704 @@
+[
+  {
+    "id": "q68-ibnmace-vefat",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "89bf2512c9bd7611cc6939515fb9d95345dab1676891defdb3e7e14f89654b15",
+    "question": "In which CE year did Ibn Majah, a compiler of the Six Books, die?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "870"
+      },
+      {
+        "id": "o2",
+        "text": "875"
+      },
+      {
+        "id": "o3",
+        "text": "915"
+      },
+      {
+        "id": "o4",
+        "text": "887"
+      }
+    ],
+    "explanation": "The TDV biography dates Ibn Majah's death to 21 Ramadan 273 AH, corresponding to 19 February 887 CE, and rejects the account giving 889.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-ebu-hanife-asli",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "266b78ab5f5e3c66eb633b239175ea3d7a333c05ddbce489b2d11c4d7d465255",
+    "question": "What is Abu Hanifah's personal name as recorded in historical sources?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Nu'man ibn Thabit"
+      },
+      {
+        "id": "o2",
+        "text": "Muhammad ibn Idris"
+      },
+      {
+        "id": "o3",
+        "text": "Malik ibn Anas"
+      },
+      {
+        "id": "o4",
+        "text": "Ahmad ibn Hanbal"
+      }
+    ],
+    "explanation": "The TDV biography records his personal name as Al-Nu'man ibn Thabit. Abu Hanifah is his widely used kunyah.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-ebu-hanife-dogum",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "8504f99a2bd9ad6015a04db0dd3026934463b1548d9c084afcb95626176d9858",
+    "question": "In which city was Abu Hanifah born?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Madinah"
+      },
+      {
+        "id": "o2",
+        "text": "Gaza"
+      },
+      {
+        "id": "o3",
+        "text": "Tus"
+      },
+      {
+        "id": "o4",
+        "text": "Kufa"
+      }
+    ],
+    "explanation": "The TDV entry states that Abu Hanifah was born in Kufa, Iraq, in 80 AH (699 CE).",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-ebu-hanife-lakap",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "7d609dab490036d87cdbb6615460bb3b1691c2fa01961ac3ad9cd918e2ff4cfb",
+    "question": "Which fear is raised as an objection to following guidance in Al-Qasas 28:57?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Being driven from their homeland"
+      },
+      {
+        "id": "o1",
+        "text": "Forgetting the language of trade"
+      },
+      {
+        "id": "o2",
+        "text": "Changing their family names"
+      },
+      {
+        "id": "o4",
+        "text": "Missing the harvest season"
+      }
+    ],
+    "explanation": "The people addressed express fear that following guidance would lead to their being driven from their homeland.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-ebu-hanife-ticaret",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "5b66894f2a1d398069b7500baf166570e871dd0d68de15cb8ff9de18e70b1211",
+    "question": "In which trade did Abu Hanifah work before devoting himself to scholarship?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Grain"
+      },
+      {
+        "id": "o3",
+        "text": "Spices"
+      },
+      {
+        "id": "o4",
+        "text": "Leather"
+      },
+      {
+        "id": "o2",
+        "text": "Cloth"
+      }
+    ],
+    "explanation": "The biographical section of the TDV entry records that Abu Hanifah worked as a cloth merchant in Kufa before turning to scholarship.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-ebu-hanife-mezhep",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "29718c959542ff72d4fe02cc546605329bf08f714e57151dab510fb62bba72f2",
+    "question": "Which school of Islamic law developed from the Iraqi legal tradition and takes its name from Abu Hanifah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The Hanafi school"
+      },
+      {
+        "id": "o2",
+        "text": "The Maliki school"
+      },
+      {
+        "id": "o3",
+        "text": "The Shafi'i school"
+      },
+      {
+        "id": "o4",
+        "text": "The Hanbali school"
+      }
+    ],
+    "explanation": "The Hanafi school developed as Abu Hanifah's students elaborated his method and was named after his kunyah.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-ebu-hanife-kadi",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "cf442728c0fb28335bee2021e61cd20b38d6316cf7d1a3fa97c0e3631d6fe1f9",
+    "question": "Which post was among those offered to Abu Hanifah through Ibn Hubayrah under Umayyad rule?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Governor of Basra"
+      },
+      {
+        "id": "o2",
+        "text": "Prayer leader in Madinah"
+      },
+      {
+        "id": "o3",
+        "text": "Army commander in Damascus"
+      },
+      {
+        "id": "o4",
+        "text": "Judge of Kufa"
+      }
+    ],
+    "explanation": "The TDV entry reports that Abu Hanifah was offered the judgeship of Kufa or stewardship of the treasury and was punished for refusing.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-safii-dogum",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "504543a945b5c3b5d0e9ae607ae375057c732cf96a7632f60fa56777ff9d12e2",
+    "question": "Which birthplace for Imam Al-Shafi'i does the TDV biography favor?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Madinah"
+      },
+      {
+        "id": "o2",
+        "text": "Basra"
+      },
+      {
+        "id": "o3",
+        "text": "Gaza"
+      },
+      {
+        "id": "o4",
+        "text": "Kufa"
+      }
+    ],
+    "explanation": "The TDV biography gives Gaza as Al-Shafi'i's birthplace in 150 AH (767 CE), while also noting an account naming Ashkelon.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Preserves the named source’s preference for Gaza and its acknowledgement of the Ashkelon account."
+    }
+  },
+  {
+    "id": "q70-safii-anne",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3d9a23ba9a788c6f5c28bc60a6629a1996a55d57de2b1116f8f3d6a0899033ed",
+    "question": "To which city did Al-Shafi'i's mother take him after his father's death?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Damascus"
+      },
+      {
+        "id": "o2",
+        "text": "Makkah"
+      },
+      {
+        "id": "o3",
+        "text": "Baghdad"
+      },
+      {
+        "id": "o4",
+        "text": "Cordoba"
+      }
+    ],
+    "explanation": "The TDV entry describes his mother Fatimah taking him from Gaza to Makkah when he was two years old.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-safii-ilk",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "7f42cb5144327a656b0e6a9214de08a692a40a7252f0d026bfd58df469994830",
+    "question": "At which sacred site did Imam Al-Shafi'i begin teaching the Qur'an at the age of thirteen?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Masjid Al-Haram"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Masjid Al-Aqsa"
+      },
+      {
+        "id": "o3",
+        "text": "The Umayyad Mosque"
+      },
+      {
+        "id": "o4",
+        "text": "Quba Mosque"
+      }
+    ],
+    "explanation": "According to the TDV biography, Al-Shafi'i began teaching the Qur'an at Al-Masjid Al-Haram when he was thirteen.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-safii-huzeyl",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "4234607b3df4fd3293756617d73ac67ce9e950da7d177d81dbe80c6205de047b",
+    "question": "Among which tribe did Al-Shafi'i live to learn Arabic language and poetry?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Banu Al-Najjar"
+      },
+      {
+        "id": "o2",
+        "text": "Banu Sa'idah"
+      },
+      {
+        "id": "o3",
+        "text": "Banu Makhzum"
+      },
+      {
+        "id": "o4",
+        "text": "Banu Hudhayl"
+      }
+    ],
+    "explanation": "The TDV biography records that Al-Shafi'i spent time among Banu Hudhayl learning language, poetry and oral culture.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-safii-cedid",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c942eab700c6ff3afb8c8b0557ee0b823ca26dcb2f055b647a0eb50aa32148ed",
+    "question": "Which country was the center of Al-Shafi'i's later, 'new' period of legal thought?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Iraq"
+      },
+      {
+        "id": "o3",
+        "text": "The Hijaz"
+      },
+      {
+        "id": "o4",
+        "text": "Yemen"
+      },
+      {
+        "id": "o2",
+        "text": "Egypt"
+      }
+    ],
+    "explanation": "The TDV entry on Al-Risalah places Al-Shafi'i's final approach, known as jadid, in his Egyptian period from 814 to 820 CE.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-safii-beyan",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "6ccd477988173af553328676f5f60a9922211b7646b657671b5c48dd1079a48c",
+    "question": "Which concept does Imam Al-Shafi'i place at the center of the theoretical framework in Al-Risalah?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Ijma"
+      },
+      {
+        "id": "o4",
+        "text": "Istihsan"
+      },
+      {
+        "id": "o1",
+        "text": "Bayan"
+      },
+      {
+        "id": "o2",
+        "text": "Qiyas"
+      }
+    ],
+    "explanation": "The TDV entry explains that Al-Shafi'i begins the work by using bayan to classify the ways in which rulings are made clear.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-malik-b-enes-dogum",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "2f7604b9025f79b8867a3eefef05f16d5f7bcec6ce902b32c3bcb26a43480cd2",
+    "question": "Which birth year for Imam Malik does the TDV biography favor?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "699"
+      },
+      {
+        "id": "o2",
+        "text": "767"
+      },
+      {
+        "id": "o3",
+        "text": "780"
+      },
+      {
+        "id": "o4",
+        "text": "712"
+      }
+    ],
+    "explanation": "The TDV biography gives 93 AH (712 CE) as the preferred date for Malik's birth, while noting other accounts.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-malik-b-enes-egitim",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "8343f8b84b00385681ac8238dd832736e83146e348f10e55117bf320aef45e31",
+    "question": "In which city did Imam Malik pursue his scholarly life?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Basra"
+      },
+      {
+        "id": "o3",
+        "text": "Madinah"
+      },
+      {
+        "id": "o1",
+        "text": "Makkah"
+      },
+      {
+        "id": "o2",
+        "text": "Kufa"
+      }
+    ],
+    "explanation": "Imam Malik studied and taught hadith and Islamic law in Madinah, a major center of learning in his time.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-malik-b-enes-ilk-hoca",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "fc12784220d256975e97aa9437719c00252c5db4b87a97e59a652fc8e693c09e",
+    "question": "According to Malik's own account, from whom did he first take lessons when beginning his studies?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Abdullah ibn Yazid ibn Hurmuz"
+      },
+      {
+        "id": "o1",
+        "text": "Nafi, the freedman of Abdullah ibn Umar"
+      },
+      {
+        "id": "o3",
+        "text": "Muhammad ibn Muslim Al-Zuhri"
+      },
+      {
+        "id": "o4",
+        "text": "Rabi'ah ibn Abi Abd Al-Rahman"
+      }
+    ],
+    "explanation": "TDV quotes Malik's account that he first studied with Abdullah ibn Yazid ibn Hurmuz. Nafi, Al-Zuhri and Rabi'ah also belonged to the scholarly circles of Madinah in that era; the question asks about the first teacher in this account.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-malik-b-enes-eser",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3c507ef2c34047673d8492bff7ae605bc02ee69f7aea6620d242ef26c7c18458",
+    "question": "Which famous work of Imam Malik collects reports and also serves as a source for Islamic law?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Muwatta"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Risalah"
+      },
+      {
+        "id": "o3",
+        "text": "Ihya Ulum Al-Din"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Musnad"
+      }
+    ],
+    "explanation": "The TDV entry on Imam Malik counts Al-Muwatta among the important early examples of classified hadith collections.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-malik-b-enes-amel",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b508328d69c8737220b66373244cf161fe8a11b22bbcf61eff6558dd4b70760c",
+    "question": "What is the special importance given to the practice of the people of Madinah in Maliki legal thought called?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Amal ahl Al-Madinah"
+      },
+      {
+        "id": "o1",
+        "text": "Qawl Al-Sahabi"
+      },
+      {
+        "id": "o2",
+        "text": "Ijma Al-Ummah"
+      },
+      {
+        "id": "o3",
+        "text": "Urf and custom"
+      }
+    ],
+    "explanation": "TDV explains that Imam Malik gave particular importance to the practice of the people of Madinah, where the legacy of hadith and Sunnah was lived.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Amal ahl Al-Madinah is a specialist label; do not conflate it with general consensus or customary practice."
+    }
+  },
+  {
+    "id": "q70-malik-b-enes-vefat",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "bf1377f59e0d0a73b1b25cf8db16a26d54550dfc618a737b912a975d298681ff",
+    "question": "In which city did Imam Malik die?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Damascus"
+      },
+      {
+        "id": "o2",
+        "text": "Isfahan"
+      },
+      {
+        "id": "o3",
+        "text": "Madinah"
+      },
+      {
+        "id": "o4",
+        "text": "Gaza"
+      }
+    ],
+    "explanation": "According to the TDV biography, Imam Malik died in Madinah in 179 AH (795 CE) and was buried in Al-Baqi Cemetery.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-malik-b-enes-tazi",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "9b66257be20f436562c00e4d842a5dd018f26d3a70dfa7f2c4dc3512b456af4c",
+    "question": "Of which school of Islamic law is Imam Malik considered the founding imam?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hanbali"
+      },
+      {
+        "id": "o2",
+        "text": "Maliki"
+      },
+      {
+        "id": "o3",
+        "text": "Hanafi"
+      },
+      {
+        "id": "o4",
+        "text": "Shafi'i"
+      }
+    ],
+    "explanation": "TDV describes Malik ibn Anas as the imam of the Maliki school, a major independent jurist and a hadith scholar.",
+    "batchId": "general-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

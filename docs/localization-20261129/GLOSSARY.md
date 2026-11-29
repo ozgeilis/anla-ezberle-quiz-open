@@ -34,7 +34,7 @@ canonical Turkish question. Proper names in citations are not stray Turkish UI.
 The translation files contain no substituted or invented religious references.
 English paraphrases are not presented as an authorised English Qur'an edition.
 
-Current 640 translations are drafts compared with the frozen Turkish text. This
+Current 1,600 translations are drafts compared with the frozen Turkish text. This
 is not an assertion of independent religious-expert approval. The audit records
 identity/option/reference fingerprints separately from semantic review and release
 approval. Technical recitation terms, historical formal society names and quoted
@@ -66,3 +66,14 @@ At 1,040 drafts, keep Fard and Wajib as distinct technical answer labels when th
 question tests school-specific classification. Generic English "obligatory" must
 not collapse two distractors. Qiblah, waqf terms and Ottoman art-tool names remain
 context-dependent; glossary consistency is not independent doctrinal approval.
+
+Seventeenth/eighteenth batches retain specialist labels Al-Raqim, Naskh/Kufic,
+Tawqi/Riqa, fam-i muhsin, isnad, jarh/ta’dil, da’if/mawdu, iqlab and kaffarah.
+Makkah/Madinah follow this glossary; English city spellings are not new places.
+Named-commentary paraphrases remain paraphrases, not quotations from an
+authorised English Qur’an translation. Qualified historical alternatives and
+legal-school qualifications must survive editorial review.
+
+Use fi’li/taqriri as technical labels in question prompts when an explanatory
+English label would reveal the correct answer. Explanations can clarify action
+and tacit approval. Keep legal-historical qualifiers and narration-specific counts.

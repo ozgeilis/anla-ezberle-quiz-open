@@ -175,6 +175,23 @@ DO $$ DECLARE f record; BEGIN FOR f IN SELECT p.oid::regprocedure signature FROM
   console.log(
     sql(readFileSync("supabase/tests/canonical_bank_v74.sql", "utf8")),
   );
+  const scopeForward = readFileSync(
+    "supabase/migrations/20261129190033_live_content_scope_localization.sql",
+    "utf8",
+  );
+  const scopeRollback = readFileSync(
+    "docs/localization-20261129/live-content-scope-rollback.sql",
+    "utf8",
+  );
+  // One transaction on the isolated database; replay and rollback must both be safe.
+  const scopeFixture = readFileSync(
+    "supabase/tests/live_content_scope_localization.sql",
+    "utf8",
+  )
+    .replace("-- LOCAL_APPLY_FORWARD", `${scopeForward}\n${scopeForward}`)
+    .replace("-- LOCAL_APPLY_ROLLBACK", `${scopeRollback}\n${scopeRollback}`)
+    .replace("-- LOCAL_DRIFT_FORWARD", scopeForward);
+  console.log(sql(scopeFixture));
   for (const file of [
     "async_recent_questions.sql",
     "live_recent_questions.sql",

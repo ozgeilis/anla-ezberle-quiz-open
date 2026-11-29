@@ -1,0 +1,703 @@
+[
+  {
+    "id": "q69-enesbmalik-basra",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0fac22f647a8b8dd5ea8800ff4faac23b269c13c668151819a9b481930c6c10f",
+    "question": "In which major Iraqi city did Anas ibn Malik settle and teach?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Mosul"
+      },
+      {
+        "id": "o3",
+        "text": "Wasit"
+      },
+      {
+        "id": "o4",
+        "text": "Basra"
+      },
+      {
+        "id": "o1",
+        "text": "Kufa"
+      }
+    ],
+    "explanation": "The TDV biography states that Anas led Salah and taught hadith and Islamic law in Basra, where he spent the later part of his life.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-enesbmalik-veda",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "96c3453d210e4bb91fc3bb52d88849b488f300fb130cfec2d6eed2f096e52cd9",
+    "question": "What kind of major journey did Anas ibn Malik make with the Prophet in 10 AH?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "A campaign led by the Prophet"
+      },
+      {
+        "id": "o4",
+        "text": "A military expedition led by another commander"
+      },
+      {
+        "id": "o3",
+        "text": "Hajj"
+      },
+      {
+        "id": "o1",
+        "text": "Umrah"
+      }
+    ],
+    "explanation": "The TDV entry on Anas ibn Malik records that he accompanied Prophet Muhammad on the Farewell Hajj.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-bilalihabesi-anne",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "5c4326d70c8302f4227aec430fb358849df4652783fa87ac31ff45b7ec80bede",
+    "question": "What was the name of Bilal Al-Habashi's mother?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Umm Haram"
+      },
+      {
+        "id": "o2",
+        "text": "Hamamah"
+      },
+      {
+        "id": "o3",
+        "text": "Lubabah"
+      },
+      {
+        "id": "o4",
+        "text": "Nawwar"
+      }
+    ],
+    "explanation": "The TDV biography identifies Bilal's mother as Hamamah and reports that she too suffered persecution for being Muslim.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-bilalihabesi-vasita",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "dd8e7672e023b6f1df91823f03be5e3f715ec9bbdf0c50151d024824381b178a",
+    "question": "Through which Companion did Bilal Al-Habashi embrace Islam?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Abu Bakr"
+      },
+      {
+        "id": "o2",
+        "text": "Umar"
+      },
+      {
+        "id": "o3",
+        "text": "Ali"
+      },
+      {
+        "id": "o4",
+        "text": "Uthman"
+      }
+    ],
+    "explanation": "The TDV entry on Bilal states that he became Muslim through Abu Bakr.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-bilalihabesi-azat",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "a6801cf119f31ac63dcca2b20bbccab6de6de199c80903cc2967caea89ececda",
+    "question": "Which Companion purchased Bilal Al-Habashi and freed him from slavery?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Salman Al-Farisi"
+      },
+      {
+        "id": "o2",
+        "text": "Khalid ibn Al-Walid"
+      },
+      {
+        "id": "o3",
+        "text": "Abu Ayyub"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Bakr"
+      }
+    ],
+    "explanation": "According to TDV, Bilal gained his freedom when Abu Bakr purchased him from his owner and set him free.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-bilalihabesi-kardes",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "842e5cabccb508287079b5c7bfcce24ca2bd05904f33d3dc13d841766a17108a",
+    "question": "With which Companion was Bilal Al-Habashi paired in brotherhood after the Hijrah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Zayd ibn Thabit"
+      },
+      {
+        "id": "o2",
+        "text": "Talhah ibn Ubaydullah"
+      },
+      {
+        "id": "o3",
+        "text": "Abu Ruwayhah"
+      },
+      {
+        "id": "o4",
+        "text": "Anas ibn Malik"
+      }
+    ],
+    "explanation": "The TDV biography records a bond of brotherhood in Madinah between Bilal and Abu Ruwayhah Abdullah ibn Abd Al-Rahman.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-bilalihabesi-sabah",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "d8b50b010c8f8d819441b4fc8fed0bec3a084eb30e7b7fc0688bb8aa0e903564",
+    "question": "What does the special phrase Bilal Al-Habashi added to the dawn adhan mean?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Allah is the greatest"
+      },
+      {
+        "id": "o2",
+        "text": "Salah is better than sleep"
+      },
+      {
+        "id": "o1",
+        "text": "Come to prayer and success"
+      },
+      {
+        "id": "o3",
+        "text": "There is no god but Allah"
+      }
+    ],
+    "explanation": "The TDV entry reports that Bilal added the phrase Al-Salatu khayrun min al-nawm to the dawn adhan and that this practice was accepted.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-bilalihabesi-kabe",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "86fd6e0096ad201d599a3206410dc46b027dcdc48b5d8a50c3cf56346b73f5f6",
+    "question": "Which Companion called the adhan from the roof of the Ka'bah at the conquest of Makkah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Bilal Al-Habashi"
+      },
+      {
+        "id": "o2",
+        "text": "Zayd ibn Thabit"
+      },
+      {
+        "id": "o3",
+        "text": "Ibn Umar"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Hurayrah"
+      }
+    ],
+    "explanation": "According to the TDV entry, Bilal called the adhan from the roof of the Ka'bah on the day of the conquest at Prophet Muhammad's instruction.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-bilalihabesi-suriye",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "930d1ad39a5b3c5d5edd5233ccc1837f9cc3393da2feed8b0d847065d4be3b2a",
+    "question": "In which region's conquests did Bilal Al-Habashi participate after Prophet Muhammad's death?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Syria"
+      },
+      {
+        "id": "o1",
+        "text": "Iraq"
+      },
+      {
+        "id": "o2",
+        "text": "Egypt"
+      },
+      {
+        "id": "o3",
+        "text": "Iran"
+      }
+    ],
+    "explanation": "The TDV biography states that Bilal participated in the conquests in Syria during Umar's caliphate.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-ebueyyubelensari-kabile",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0a52bd764d95929923907ee566b517779197632b568a10e2c9fddf430bb0ac49",
+    "question": "To which branch of the Khazraj tribe did Abu Ayyub Al-Ansari belong?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Banu Tamim"
+      },
+      {
+        "id": "o2",
+        "text": "Banu Umayyah"
+      },
+      {
+        "id": "o3",
+        "text": "Banu Al-Najjar"
+      },
+      {
+        "id": "o4",
+        "text": "Banu Makhzum"
+      }
+    ],
+    "explanation": "The TDV biography identifies Abu Ayyub as a member of the Banu Al-Najjar branch of Khazraj.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-ebueyyubelensari-akabe",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "1ae7116130745092fbdf159ddb2ce5f7cc33366d208092abdbc5b17d9e6e1d6b",
+    "question": "Which caliph left Abu Ayyub Al-Ansari in charge of Madinah when departing for Iraq?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Ali"
+      },
+      {
+        "id": "o1",
+        "text": "Abu Bakr"
+      },
+      {
+        "id": "o3",
+        "text": "Umar"
+      },
+      {
+        "id": "o4",
+        "text": "Uthman"
+      }
+    ],
+    "explanation": "The TDV biography reports that Ali left Abu Ayyub as his deputy in Madinah when he went to Iraq during his caliphate.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-ebueyyubelensari-muahat",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d51d0bca3b2bf36c4486f01b43e148bfb95cd4db803318988ace2df8a5d2ccc3",
+    "question": "Which Companion was paired in brotherhood with Abu Ayyub Al-Ansari after the Hijrah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mus'ab ibn Umayr"
+      },
+      {
+        "id": "o2",
+        "text": "Abu Hurayrah"
+      },
+      {
+        "id": "o3",
+        "text": "Zayd ibn Harithah"
+      },
+      {
+        "id": "o4",
+        "text": "Abdullah ibn Abbas"
+      }
+    ],
+    "explanation": "The TDV entry describes Prophet Muhammad establishing a bond of brotherhood between Abu Ayyub and Mus'ab ibn Umayr.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-ebueyyubelensari-kitap",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "a66002a6f55e587d944b99a956de07921c7229b38b0ee66a28342266e81d3797",
+    "question": "Which texts does the TDV biography associate with Abu Ayyub's service as a scribe?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Trade documents"
+      },
+      {
+        "id": "o3",
+        "text": "Diplomatic letters"
+      },
+      {
+        "id": "o4",
+        "text": "Qur'anic verses"
+      },
+      {
+        "id": "o1",
+        "text": "Treaty documents"
+      }
+    ],
+    "explanation": "The TDV biography identifies Abu Ayyub as a scribe of revelation who contributed to the gathering of Qur'anic verses. The question asks which texts the biography connects with this writing service.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-ebueyyubelensari-kibris",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c1e17ccac2516a27f1fbbf2a69776d99feb4d7c1c58078a5ffb1604084d41fed",
+    "question": "Which naval expedition did Abu Ayyub Al-Ansari join during Uthman's caliphate?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Crete"
+      },
+      {
+        "id": "o4",
+        "text": "Sicily"
+      },
+      {
+        "id": "o3",
+        "text": "Cyprus"
+      },
+      {
+        "id": "o1",
+        "text": "Rhodes"
+      }
+    ],
+    "explanation": "The TDV entry records his participation in the Cyprus expedition of 28 AH.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-ebueyyubelensari-istanbul",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "2044307bbeaba6a39f1fc50546350e7a9c84289271dd6bf842e183cbedbd9b32",
+    "question": "Which city was the target of Abu Ayyub Al-Ansari's final military expedition?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Alexandria"
+      },
+      {
+        "id": "o4",
+        "text": "Damascus"
+      },
+      {
+        "id": "o2",
+        "text": "Constantinople (Istanbul)"
+      },
+      {
+        "id": "o1",
+        "text": "Antioch"
+      }
+    ],
+    "explanation": "TDV states that Abu Ayyub Al-Ansari joined the siege of Constantinople in old age and died during the siege.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Constantinople (Istanbul) identifies the same city as the Turkish source with the historical English name; no target city or question identity changes."
+    }
+  },
+  {
+    "id": "q69-selmanifarisi-asli",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "301fa0b7b6e4bee195e86cbc2f946186c282f74780f9dc4536eac8b79b8243a5",
+    "question": "Which religion did Salman Al-Farisi's family follow in his early home environment in Iran?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Christianity"
+      },
+      {
+        "id": "o3",
+        "text": "Judaism"
+      },
+      {
+        "id": "o4",
+        "text": "Sabianism"
+      },
+      {
+        "id": "o1",
+        "text": "Zoroastrianism"
+      }
+    ],
+    "explanation": "The TDV biography describes Salman's family as Zoroastrian and says that he served at a fire temple. He later adopted Christianity and eventually embraced Islam after his search.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-selmanifarisi-sehir",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "4b4179dfd35e9b7f2709c327bdae5eeed43d398e4800d88308273e1a45ced8d8",
+    "question": "Which place does TDV identify as Salman Al-Farisi's birthplace?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Ramhurmuz"
+      },
+      {
+        "id": "o1",
+        "text": "Isfahan"
+      },
+      {
+        "id": "o2",
+        "text": "Nishapur"
+      },
+      {
+        "id": "o3",
+        "text": "Hamadan"
+      }
+    ],
+    "explanation": "The TDV entry records Ramhurmuz as his birthplace; his family moved to another settlement during his childhood.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-selmanifarisi-seyahat",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "ce6dd9958b00376d6ac701524442fa0e3a4dfaea95a86b009b7b32551229782f",
+    "question": "Which Anatolian city did Salman Al-Farisi reach in his search for religious truth?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Bursa"
+      },
+      {
+        "id": "o2",
+        "text": "Antioch"
+      },
+      {
+        "id": "o3",
+        "text": "Amorium"
+      },
+      {
+        "id": "o4",
+        "text": "Konya"
+      }
+    ],
+    "explanation": "According to the TDV biography, Salman continued his religious search in Amorium after travelling through Damascus, Mosul and Nisibis.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-selmanifarisi-mukatebe",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "d79444f82ef9c51e94b82ac61f08e4c62455213d4ce94f536e23a5be39c959af",
+    "question": "How many date-palm saplings were to be planted under the agreement for Salman Al-Farisi's emancipation?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Two hundred"
+      },
+      {
+        "id": "o3",
+        "text": "Four hundred"
+      },
+      {
+        "id": "o4",
+        "text": "Five hundred"
+      },
+      {
+        "id": "o2",
+        "text": "Three hundred"
+      }
+    ],
+    "explanation": "The TDV biography mentions planting three hundred date-palm saplings as a condition of Salman's freedom, along with an additional payment.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q69-selmanifarisi-kardes",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "638c592d3ddbc03c69ec5e45bc9d1283131c973285b706a63578dac9de0f1f15",
+    "question": "With which Companion did Prophet Muhammad pair Salman Al-Farisi in brotherhood?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Abu Al-Darda"
+      },
+      {
+        "id": "o2",
+        "text": "Bilal Al-Habashi"
+      },
+      {
+        "id": "o3",
+        "text": "Abdullah ibn Abbas"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Ayyub"
+      }
+    ],
+    "explanation": "The TDV biography reports that Prophet Muhammad established a bond of brotherhood between Salman and Abu Al-Darda.",
+    "batchId": "history-019-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-1,360 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
+1,600 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 1,640 questions plus remaining online/live presentation and
+gameplay is not ready: 1,400 questions plus remaining online/live presentation and
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -216,8 +216,8 @@ notification read state, request body or provider subscription was changed.
 
 ## Remaining mandatory work
 
-1. Finish sample semantic/source review, then translate the other 1,640 questions in
-   traceable batches without regenerating the current 1,360. Mark ambiguous items for
+1. Finish sample semantic/source review, then translate the other 1,400 questions in
+   traceable batches without regenerating the current 1,600. Mark ambiguous items for
    review; approve only genuinely reviewed content.
 2. Complete every remaining UI/domain/error/email/notification message and dynamic
    date/number formatting. The candidate inventory still contains untranslated text.
@@ -489,8 +489,8 @@ Preceding head 2aec1d3 passed all 538 automated tests and three-locale Chromium
 
 ## Sixteenth content batch
 
-A further 80 source-compared English drafts bring the count to 1,360 (340 per
-original category), with 1,640 remaining. All original question/option IDs, keys,
+A further 80 source-compared English drafts bring the count to 1,600 (340 per
+original category), with 1,400 remaining. All original question/option IDs, keys,
 versions and source fingerprints remain unchanged. Named meal wording, muhkam
 terminology, stylised motif origins and defined legal concepts are explicitly
 flagged for review. The 32-test localization suite and structural audit pass;
@@ -508,4 +508,13 @@ guest invitation-code view), and isolated v74 SQL/HTTP acceptance. Runs:
 [localization 46296469323](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/46296469323)
 and [v74 46296469341](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/46296469341).
 This is not hosted bilingual gameplay or physical-device acceptance. The later
-1,360-draft batch passed its 32 targeted localization tests and TypeScript locally.
+1,600-draft batch passed its 32 targeted localization tests and TypeScript locally.
+
+### Seventeenth through nineteenth controlled batches
+
+Added 240 drafts after the 1,360 checkpoint: 60 per original category. All were
+compared with the frozen Turkish prompt, original option sequence and explanation.
+Specialist terminology, named-commentary renderings and qualified historical
+accounts are flagged for editorial review. Technical hadith labels stay in two
+prompts to avoid giving away the answer through an explanatory English label.
+There are 1,600 drafts, zero release approvals and 1,400 translations still missing.

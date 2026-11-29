@@ -44,9 +44,11 @@ Existing room manifests, answers, keys, rewards, history and RPC permissions sta
 6. Rollback restores the exact previous response definition. It never deletes a room,
    translation, user, answer, score or reward; new clients must handle absent scope.
 
-No migration file is supplied as already validated or applied: that contract change
-has not yet been implemented or tested. It may be avoidable only if source/version
-identity can be proved by the existing response; do not infer v74 from current flags.
+The CLI-created migration `20261129190033_live_content_scope_localization.sql`
+now prepares the additive response field, with an exact prior/next function hash
+guard and an inverse rollback in `live-content-scope-rollback.sql`. It is not
+applied to any hosted project. Isolated SQL verification is pending CI; the live
+client still does not consume English content. Never infer v74 from current flags.
 
 ## Auth emails
 
@@ -67,6 +69,22 @@ inventory. A metadata-only SELECT of `pg_get_functiondef` confirmed that hosted
 after normalizing outer whitespace and the SQL-file terminal semicolon. It reads each stored room dataset,
 but its response exposes no dataset/contentScope/bankVersion identity. No user,
 room, answer or credential data was queried; no hosted statement mutated state.
-The proposed additive response field remains unimplemented and requires isolated
+The additive response field is prepared locally and requires isolated
 verification plus separate live approval. The current global dataset is not safe
 proof of an old room’s content identity.
+
+## Local forward/rollback acceptance fixture
+
+The existing isolated v74 runner now tests old v73 and new v74 rooms in answer,
+reveal and completed phases. It compares every original response field except
+serverNow, checks pre-reveal secrecy, snapshots room/answer/reward/profile rows
+and function/table ACL, RLS and search_path, runs the migration twice, runs its
+inverse twice and tests rejection of an unexpected function definition. All
+fixture writes are inside a rolled-back transaction on the isolated CI database.
+No translation table, answer-key endpoint, auth/provider/registration change,
+production command or automatic hosted rollout is added. The original Supabase
+files remain protected; only these two new proposed SQL files are excluded from
+the immutable-source comparison. No successful SQL result is claimed yet.
+
+Primary guidance: [Supabase function security](https://supabase.com/docs/guides/database/functions)
+and [local database testing](https://supabase.com/docs/guides/local-development/testing/overview).

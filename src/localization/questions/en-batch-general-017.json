@@ -1,0 +1,706 @@
+[
+  {
+    "id": "q68-hadis-fiili",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b913b40ba0ce69e1884d710360ac732152567fdc01a6af87b4d12af4fca8d819",
+    "question": "Which aspect of Prophet Muhammad does the term 'fi’li hadith' refer to?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "His words"
+      },
+      {
+        "id": "o3",
+        "text": "His approvals"
+      },
+      {
+        "id": "o4",
+        "text": "His physical characteristics"
+      },
+      {
+        "id": "o2",
+        "text": "His actions"
+      }
+    ],
+    "explanation": "The TDV entry on hadith defines hadith of action as reports concerning Prophet Muhammad's acts and behavior.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Uses the technical label in the prompt so that translating it as hadith of action does not give away the answer."
+    }
+  },
+  {
+    "id": "q68-hadis-takriri",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c237dfa6a19af71515b29e01ae19b6d4fff67e4cd132b9313d8feb6beaa0ce5c",
+    "question": "What does the term 'taqriri hadith' describe?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Muhammad approving an action"
+      },
+      {
+        "id": "o2",
+        "text": "A statement made by Prophet Muhammad himself"
+      },
+      {
+        "id": "o3",
+        "text": "An action performed by Prophet Muhammad himself"
+      },
+      {
+        "id": "o4",
+        "text": "A physical characteristic of Prophet Muhammad"
+      }
+    ],
+    "explanation": "The TDV entry on hadith explains that Prophet Muhammad's approval or endorsement of an action falls within the category of tacit-approval hadith.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Uses the technical label in the prompt rather than giving away the answer with tacit approval."
+    }
+  },
+  {
+    "id": "q68-hadis-ehadis",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "c5c1b43fabdd6d26dc1431337431ab6cdd1f98ddf926872952f846f823813e63",
+    "question": "Which is one of the Arabic plural forms of 'hadith'?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Akhlaf"
+      },
+      {
+        "id": "o2",
+        "text": "Awqaf"
+      },
+      {
+        "id": "o3",
+        "text": "Ansab"
+      },
+      {
+        "id": "o4",
+        "text": "Ahadith"
+      }
+    ],
+    "explanation": "The TDV entry on hadith presents ahadith as a plural of hadith and discusses the word's lexical and technical meanings separately.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-hadis-semail",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0ddecaa41290d38f7f67e378823040598f1381d6d8e1b29ea87d669f29b67ae3",
+    "question": "Which features of Prophet Muhammad are central to works of Shama'il?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "The legal classification of his rulings"
+      },
+      {
+        "id": "o3",
+        "text": "His physical and moral qualities"
+      },
+      {
+        "id": "o1",
+        "text": "The chronological details of his battles"
+      },
+      {
+        "id": "o2",
+        "text": "The ordering of his hadiths' transmission chains"
+      }
+    ],
+    "explanation": "Shama'il literature concerns Prophet Muhammad's appearance, character and manner of living. The question does not concern arranging hadiths by transmission chain or legal topic.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-hadis-riayet",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "aa854b45fbc480621ea3f4f4e271b5824cca72f30405b88932cc99e94f06a086",
+    "question": "In teaching Qur'an recitation, what does learning from a 'fam-i muhsin' mean?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Listening to a qualified teacher who recites the Qur'an correctly and beautifully"
+      },
+      {
+        "id": "o1",
+        "text": "Listening to a commentator who explains the Qur'an's meaning"
+      },
+      {
+        "id": "o3",
+        "text": "Listening to a poet skilled in reciting Arabic verse"
+      },
+      {
+        "id": "o4",
+        "text": "Listening to an author of a history of recitation"
+      }
+    ],
+    "explanation": "Listening to a skilled reciter is essential to learning the sounds and their durations correctly.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retains the source-specific term fam-i muhsin as a technical label; the answer explains a qualified reciter, not an exegete."
+    }
+  },
+  {
+    "id": "q68-ravi-zincir",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "08740d592f9fb098e1734ea0817edc5e874c08e7fa93e554fe8757213c6dfb27",
+    "question": "Why is it important to investigate from whom a hadith narrator received a report?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "To assess the reliability of the transmission chain"
+      },
+      {
+        "id": "o2",
+        "text": "To arrange hadiths by legal topic"
+      },
+      {
+        "id": "o3",
+        "text": "To compare different wordings of a hadith"
+      },
+      {
+        "id": "o4",
+        "text": "To extend a hadith's ruling by analogy"
+      }
+    ],
+    "explanation": "Knowing from whom narrators received their reports is important for examining the isnad and evaluating a narration.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-ravi-cerh",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0e5ab17a9e472c67020270b884c262046fb19a7887addcc2c5abfd360bf3ae3f",
+    "question": "What is a negative assessment of a hadith narrator's reliability called?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Jarh"
+      },
+      {
+        "id": "o1",
+        "text": "Ta'dil"
+      },
+      {
+        "id": "o2",
+        "text": "Takhrij"
+      },
+      {
+        "id": "o3",
+        "text": "Ijazah"
+      }
+    ],
+    "explanation": "In jarh wa ta'dil, the discipline that examines narrators' reliability, jarh refers to an adverse assessment of a narrator.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-ravi-tadil",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0bf27dd50ef080ad3143ef1cc0f9ee5ce2791ae9270016bd911936042bcb135a",
+    "question": "In the discipline of jarh wa ta'dil, what does 'ta'dil' mean?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Identifying the teacher from whom a narrator received hadith"
+      },
+      {
+        "id": "o4",
+        "text": "Comparing a narrator's wordings of the same hadith"
+      },
+      {
+        "id": "o3",
+        "text": "Assessing a narrator favorably in terms of reliability"
+      },
+      {
+        "id": "o1",
+        "text": "Rejecting a narrator because of an identified defect"
+      }
+    ],
+    "explanation": "In assessing hadith narrators, ta'dil denotes a positive evaluation of a narrator's reliability.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-zayif-tanim",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "1aae46d48f9f32fe4bb45810116170219f02849eadf1f5c06254e6254888af42",
+    "question": "What is a report that lacks at least one condition required for classification as sahih or hasan called?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Hasan"
+      },
+      {
+        "id": "o4",
+        "text": "Mutawatir"
+      },
+      {
+        "id": "o2",
+        "text": "Da'if"
+      },
+      {
+        "id": "o1",
+        "text": "Sahih"
+      }
+    ],
+    "explanation": "The TDV entry on weak hadith defines da'if reports as those lacking one or more of the conditions for acceptance as sahih or hasan.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-zayif-sebep",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b266381f9c09fb2cc01fabf94c4e489393d7c301e7ac32d1e41a0643e3f7267e",
+    "question": "What does a break (inqita) in an isnad mean as a cause of weakness in a hadith?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "A missing connection in the transmission chain"
+      },
+      {
+        "id": "o2",
+        "text": "A narrator's weakened memory"
+      },
+      {
+        "id": "o3",
+        "text": "The text contradicting sound reports"
+      },
+      {
+        "id": "o4",
+        "text": "Uncertainty about a narrator's truthfulness"
+      }
+    ],
+    "explanation": "The TDV entry on weak hadith identifies breaks in transmission chains as an important reason for classifying hadiths as weak.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-zayif-uydurma",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "5f0c00201179952e16e611e1c364ee2ac59825b30b8454d95475c0647250021c",
+    "question": "Which statement correctly distinguishes a weak (da'if) hadith from a fabricated (mawdu) one?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "A weak report goes back to a Companion, a fabricated one to a Successor"
+      },
+      {
+        "id": "o2",
+        "text": "A weak report has one route, a fabricated one has many"
+      },
+      {
+        "id": "o3",
+        "text": "A weak report has a broken chain, a fabricated one an unbroken chain"
+      },
+      {
+        "id": "o4",
+        "text": "A weak report lacks an acceptance condition, while a fabricated one is invented"
+      }
+    ],
+    "explanation": "The TDV entry treats fabrication as a separate problem. Weakness means that conditions of authenticity are lacking; it does not by itself show that a report was invented.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-zayif-hasen",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "227b491b9c470abdbb9b2ec2308087cfb4120a22c945579ddbe37c45741a1a3e",
+    "question": "In iqlab, what sound replaces a non-vowelled nun or tanwin before the letter ba?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Lam"
+      },
+      {
+        "id": "o2",
+        "text": "Ra"
+      },
+      {
+        "id": "o3",
+        "text": "Mim"
+      },
+      {
+        "id": "o4",
+        "text": "Alif"
+      }
+    ],
+    "explanation": "Iqlab is the recitation of a non-vowelled nun or tanwin as mim when it comes before ba.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-sitte-anlam",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "93b4cf4c2ee816ea9bdac412af09e34ab46600694e03be0c6449537f33be8e94",
+    "question": "What are financial or physical acts of worship required as reparation and expiation for certain religious violations called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mahr"
+      },
+      {
+        "id": "o2",
+        "text": "Kaffarah"
+      },
+      {
+        "id": "o3",
+        "text": "Nafaqah"
+      },
+      {
+        "id": "o4",
+        "text": "Inheritance"
+      }
+    ],
+    "explanation": "The grounds for kaffarah and the ways of fulfilling it are established by religious evidence; a person cannot count any payment of their choice as expiation for every violation.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-sitte-eser",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c392149dfd2e9b61f225abb263dd11409b6b9adb7b119863c7db65cb91828731",
+    "question": "What collective title is used for the compilers of the Six Books of Hadith?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Compilers of the Four Books"
+      },
+      {
+        "id": "o4",
+        "text": "The Four Imams"
+      },
+      {
+        "id": "o1",
+        "text": "The Six Imams"
+      },
+      {
+        "id": "o2",
+        "text": "The Seven Jurists"
+      }
+    ],
+    "explanation": "The TDV entry on the Six Books states that the scholars who compiled these six hadith collections are called the Six Imams.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "English translations of collective titles may make the numerical cue easier than the Arabic-derived Turkish labels; review difficulty before release."
+    }
+  },
+  {
+    "id": "q68-sitte-sahihayn",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "1fe46957ab99e3331e1cd956f4e9b6bfa6a5bc25756a79bbfbdb2d1728a2dee0",
+    "question": "What is wiping certain parts, such as the head, with a wet hand instead of washing them during wudu called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Istinja"
+      },
+      {
+        "id": "o2",
+        "text": "Istibra"
+      },
+      {
+        "id": "o3",
+        "text": "Iqamah"
+      },
+      {
+        "id": "o4",
+        "text": "Masah"
+      }
+    ],
+    "explanation": "Masah means wiping with the moisture on the hand. Details about where and how much to wipe can differ among schools of Islamic law.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-sitte-buhari",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "745947b42620e6457d46a1a33e7449686b8439f02f9a572977f972d442e23563",
+    "question": "Who is Muhammad ibn Isma'il, known for his Sahih among the Six Books of Hadith?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Tirmidhi"
+      },
+      {
+        "id": "o2",
+        "text": "Ibn Majah"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Bukhari"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Nasa'i"
+      }
+    ],
+    "explanation": "The TDV entry on the Six Books lists Muhammad ibn Isma'il Al-Bukhari's Al-Jami Al-Sahih among the group's central works.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-sitte-muslim",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "d9cbb44efc35cb06480e09d6a7727d5b533eccca02b1886216b57c4bbed84a87",
+    "question": "Apart from Al-Bukhari, which scholar among the Six Books is known for his Sahih?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Abu Dawud"
+      },
+      {
+        "id": "o2",
+        "text": "Muslim ibn Al-Hajjaj"
+      },
+      {
+        "id": "o3",
+        "text": "Ibn Majah"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Darimi"
+      }
+    ],
+    "explanation": "The TDV entry on the Six Books presents Muslim ibn Al-Hajjaj's Al-Jami Al-Sahih as the second of the two Sahih collections.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-sitte-tirmizi",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b1ee044a62acf9d0b30b9db04dee4994832463ff756a5bd2ee705a456db65de6",
+    "question": "Who compiled the work known as both Jami and Sunan that discusses the grades of hadiths?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Al-Bukhari"
+      },
+      {
+        "id": "o3",
+        "text": "Muslim"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Nasa'i"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Tirmidhi"
+      }
+    ],
+    "explanation": "The TDV entry on the Six Books includes Al-Tirmidhi's Al-Jami Al-Sahih among the six principal hadith collections.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-sitte-davud",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "cb76953ae77e4e98d7a17d97b4f32542287fdecb9a81e308e5dab28836f9d976",
+    "question": "Which author of a Sunan among the Six Books is known by the attribution 'Al-Sijistani'?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Abu Dawud"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Nasa'i"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Tirmidhi"
+      },
+      {
+        "id": "o3",
+        "text": "Ibn Majah"
+      }
+    ],
+    "explanation": "The TDV entry on the Six Books includes Abu Dawud Al-Sijistani's Al-Sunan among the six collections.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-sitte-nesai",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "748d400e7517494c566a2136da4de8c908ddbcd4f6425bff860f3c9d8f81c0f4",
+    "question": "Which compiler of the Six Books settled in Egypt and is known for his Al-Sunan?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Al-Nasa'i"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Tirmidhi"
+      },
+      {
+        "id": "o2",
+        "text": "Ibn Majah"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Dawud"
+      }
+    ],
+    "explanation": "The TDV entry on the Six Books names Al-Nasa'i as the author of Al-Sunan.",
+    "batchId": "general-017-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

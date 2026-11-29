@@ -12,6 +12,10 @@ on:
       - "scripts/quick-play-smoke.mjs"
       - "supabase/migrations/*canonical_bank_v74.sql"
       - "supabase/tests/canonical_bank_v74.sql"
+      - "supabase/migrations/*live_content_scope_localization.sql"
+      - "supabase/tests/live_content_scope_localization.sql"
+      - "docs/localization-20261129/live-content-scope-rollback.sql"
+      - "scripts/check-canonical-bank-local.ts"
       - ".github/workflows/content-v74.yml"
 permissions:
   contents: read
