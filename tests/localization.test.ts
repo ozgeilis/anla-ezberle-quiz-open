@@ -101,9 +101,10 @@ test("an active round keeps its language after a preference change; next round g
   assert.equal(rounds.bind("round-1", "en"), "tr");
   assert.equal(rounds.bind("round-2", "en"), "en");
 });
-test("all 80 drafts retain source versions, IDs, reference fingerprints and 4 option identities", () => {
+test("all drafts retain source versions, IDs, reference fingerprints and 4 option identities", () => {
   const audit = auditTranslations();
-  assert.equal(audit.englishDrafts, 80);
+  assert.equal(audit.initialSampleDrafts, 80);
+  assert(audit.englishDrafts >= 80);
   for (const distribution of Object.values(audit.categoryAndDifficultySample)) {
     assert.equal(distribution.easy, 6);
     assert.equal(distribution.medium, 7);
@@ -200,4 +201,28 @@ test("interpolation retains values and Auth/game providers are not keyed on the 
   const layout = readFileSync("src/localization/LanguageProvider.tsx", "utf8");
   assert(!layout.includes("key={language}"));
   assert(!layout.includes("signOut"));
+});
+
+test("next editorial batch excludes all existing drafts and exports only unchanged source identities", async () => {
+  const { nextTranslationBatch } = await import("../scripts/translation-batch");
+  const existing = new Set(englishTranslations.map((row) => row.id));
+  for (const category of ["quran", "prophets", "history", "general"] as const) {
+    const batch = nextTranslationBatch(category);
+    assert.equal(batch.length, 20);
+    for (const item of batch) {
+      assert(!existing.has(item.canonicalSource.id));
+      assert.equal(item.canonicalSource.categoryId, category);
+      const original = questionsV74.find(
+        (q) => q.id === item.canonicalSource.id,
+      )!;
+      assert.equal(
+        item.canonicalSource.correctOptionId,
+        original.correctOptionId,
+      );
+      assert.equal(item.canonicalSource.options, original.options);
+      assert(!("question" in item)); // No generated or fake English content.
+    }
+  }
+  assert.throws(() => nextTranslationBatch("quran", 0));
+  assert.throws(() => nextTranslationBatch("quran", 81));
 });

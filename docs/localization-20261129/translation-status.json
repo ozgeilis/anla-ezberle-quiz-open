@@ -1,16 +1,39 @@
 {
   "turkishQuestions": 3000,
-  "englishDrafts": 80,
-  "sourceFingerprintAndOptionIdentityValidated": 80,
-  "sourceComparedByAgent": 80,
+  "englishDrafts": 100,
+  "initialSampleDrafts": 80,
+  "sourceFingerprintAndOptionIdentityValidated": 100,
+  "sourceComparedByAgent": 100,
   "independentlyExpertApproved": 0,
   "releaseApprovedEnglishQuestions": 0,
-  "remainingToTranslate": 2920,
+  "remainingToTranslate": 2900,
   "translatedUiKeys": 77,
   "categoryAndDifficultySample": {
     "quran": {
       "easy": 6,
       "medium": 7,
+      "hard": 7
+    },
+    "prophets": {
+      "easy": 6,
+      "medium": 7,
+      "hard": 7
+    },
+    "history": {
+      "easy": 6,
+      "medium": 7,
+      "hard": 7
+    },
+    "general": {
+      "easy": 6,
+      "medium": 7,
+      "hard": 7
+    }
+  },
+  "categoryAndDifficultyAllDrafts": {
+    "quran": {
+      "easy": 22,
+      "medium": 11,
       "hard": 7
     },
     "prophets": {

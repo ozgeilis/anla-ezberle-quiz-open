@@ -49,16 +49,19 @@ release has been changed by this task.
 
 ## Controlled content batches
 
-80 English **drafts**: four JSON files, 20 per category; each contains 6 easy,
+Initial sample: 80 English **drafts** in four JSON files, 20 per category; each contains 6 easy,
 7 medium and 7 hard questions. Every draft includes prompt, four option texts,
 explanation, source SHA256 and review provenance. Original references are inherited
 unchanged from the canonical question. See GLOSSARY.md and translation-status.json.
 
-All 80 were compared against the frozen Turkish wording while drafting. Identity,
+The first subsequent Quran batch adds 20 distinct drafts (100 total). The batch
+exporter skips every existing draft and refuses to overwrite prior evidence.
+
+All 100 were compared against the frozen Turkish wording while drafting. Identity,
 source fingerprint, source version, distinct option text, correct-option identity
 and interpolation validation passed. These checks are not proof of religious or
 linguistic correctness. Independent expert approval: zero; release-approved English
-questions: zero. The 2,920 remaining questions have **not** been translated. No fake
+questions: zero. The 2,900 remaining questions have **not** been translated. No fake
 English copies, source regeneration, per-language IDs or answer-key changes were made.
 
 The initial sample intentionally includes old corrected option-ID arrangements;
@@ -92,15 +95,16 @@ Actual local Chrome at 127.0.0.1:8159, no browser-generated translation:
 5. Turkish could be selected again.
 
 The first preview exposed remaining Turkish settings labels. Those labels were
-subsequently moved to the catalog; that later settings change has TypeScript/lint
-validation, not a second visual pass. Authenticated account persistence, full English
-quiz gameplay, narrow-screen overflow and physical/native acceptance are **not**
-claimed. No new simulator/device app, IPA or AAB was built.
+subsequently moved to the catalog. Real CI Chromium contexts at tr-TR, en-US and
+fr-FR then passed language detection, persistence, the incomplete-content guard and
+390px overflow checks. Authenticated account persistence, full English quiz gameplay
+and physical/native acceptance are **not** claimed. No new simulator/device app,
+IPA or AAB was built.
 
 ## Remaining mandatory work
 
-1. Finish sample semantic/source review, then translate the other 2,920 questions in
-   traceable batches without regenerating the current 80. Mark ambiguous items for
+1. Finish sample semantic/source review, then translate the other 2,900 questions in
+   traceable batches without regenerating the current 100. Mark ambiguous items for
    review; approve only genuinely reviewed content.
 2. Complete every remaining UI/domain/error/email/notification message and dynamic
    date/number formatting. The candidate inventory still contains untranslated text.
@@ -120,6 +124,17 @@ The requested full bilingual success criterion has **not** been achieved. Do not
 merge or publish this draft as complete English support.
 
 ## Validation checkpoint
+
+Pushed checkpoint `d13d28d6`: localization workflow [46279898509](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/46279898509)
+and v74 isolated SQL/HTTP/browser workflow [46279898477](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/46279898477)
+completed successfully. The localization artifact contains actual Chromium evidence
+for three locales. The later 100-draft batch and source-export helper have 11/11
+local targeted tests; that is distinct from this prior full CI checkpoint.
+
+Selected primary-source spot-checks cover 3 of the initial sample questions, not
+all 100. See source-spot-checks.json. Agent comparison against the Turkish source
+is distinct from independent religious expert approval.
+
 
 Local full automated run: **518/518 passed**. TypeScript, whole-repository ESLint,
 frozen bank integrity, 80-draft source/option checks and web export passed. The

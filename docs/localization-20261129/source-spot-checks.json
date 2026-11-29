@@ -1,0 +1,25 @@
+{
+  "scope": "selected primary-source spot checks; not full-bank religious approval",
+  "date": "2026-11-29",
+  "questionsChecked": 3,
+  "independentExpertApproved": false,
+  "releaseApproved": false,
+  "checks": [
+    {
+      "questionIds": ["new74-prophets-371", "new74-prophets-372"],
+      "officialSource": "https://hadislerleislam.diyanet.gov.tr/pdf/hadislerle_islam_cilt6.pdf",
+      "sha256": "251438aeadc0040be9aae3908d6b6a5ff5cd4fb3804a840f77d46452ba5a3517",
+      "physicalPdfPage": 231,
+      "result": "Narration terminology compared to official Turkish source; no changed citation or answer key. Text and rendered page inspected."
+    },
+    {
+      "questionIds": ["new74-prophets-115"],
+      "officialSource": "https://dijital.diyanet.gov.tr/File/Download?id=429&path=429_1.pdf",
+      "copy": "existing project cached PDF, not a newly verified remote byte match",
+      "sha256": "0938e0a5b94234d2a92714e099591f502d9b70bb5cb46ed40ffff086aec7237f",
+      "physicalPdfPage": 335,
+      "reference": "Quran 20:97",
+      "result": "English draft retains the interpretation in the frozen Turkish source; text and rendered page inspected."
+    }
+  ]
+}

@@ -4,7 +4,10 @@ import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { questionsV74 } from "../src/content/questions/questions-v74";
 import type { Question } from "../src/content/questions/model";
-import { englishTranslations } from "../src/localization/questions/catalog";
+import {
+  englishTranslations,
+  englishSampleTranslations,
+} from "../src/localization/questions/catalog";
 import { messages } from "../src/localization/messages";
 
 export function sourcePayload(q: Question) {
@@ -28,6 +31,13 @@ export function auditTranslations() {
     englishTranslations.length,
   );
   const counts: Record<string, Record<string, number>> = {};
+  const sampleCounts: Record<string, Record<string, number>> = {};
+  for (const row of englishSampleTranslations) {
+    const q = bank.get(row.id)!;
+    sampleCounts[q.categoryId] ??= {};
+    sampleCounts[q.categoryId]![q.difficulty] =
+      (sampleCounts[q.categoryId]![q.difficulty] ?? 0) + 1;
+  }
   let approved = 0;
   for (const row of englishTranslations) {
     const source = bank.get(row.id);
@@ -86,6 +96,7 @@ export function auditTranslations() {
   return {
     turkishQuestions: bank.size,
     englishDrafts: englishTranslations.length,
+    initialSampleDrafts: englishSampleTranslations.length,
     sourceFingerprintAndOptionIdentityValidated: englishTranslations.length,
     sourceComparedByAgent: englishTranslations.filter(
       (row) => row.review.sourceCompared,
@@ -96,7 +107,8 @@ export function auditTranslations() {
     releaseApprovedEnglishQuestions: approved,
     remainingToTranslate: bank.size - englishTranslations.length,
     translatedUiKeys: Object.keys(messages.en).length,
-    categoryAndDifficultySample: counts,
+    categoryAndDifficultySample: sampleCounts,
+    categoryAndDifficultyAllDrafts: counts,
     fullEnglishReady:
       approved === bank.size && Object.values(readiness).every(Boolean),
     integrationReadiness: readiness,

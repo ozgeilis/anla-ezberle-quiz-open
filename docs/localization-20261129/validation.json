@@ -29,5 +29,20 @@
   "onlineBilingualEndToEndTested": false,
   "storePublished": false,
   "hostedBackendChanged": false,
-  "newIpaOrAab": false
+  "newIpaOrAab": false,
+  "ciCheckpoint": {
+    "commit": "d13d28d6c6dfe71ab54ae9f9767eb030463ff6e8",
+    "localizationRun": 46279898509,
+    "v74IsolatedAcceptanceRun": 46279898477,
+    "conclusion": "success",
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
+    "viewportWidth": 390,
+    "fullSuitePassed": 518
+  },
+  "subsequentBatchTargetedTests": {
+    "passed": 11,
+    "failed": 0,
+    "drafts": 100,
+    "scope": "source-export helper and 100 draft integrity, not full English gameplay"
+  }
 }

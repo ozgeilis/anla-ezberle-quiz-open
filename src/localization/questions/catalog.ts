@@ -1,3 +1,4 @@
+import quranBatch001 from "./en-batch-quran-001.json";
 import readiness from "../readiness.json";
 import quran from "./en-sample-quran.json";
 import prophets from "./en-sample-prophets.json";
@@ -22,11 +23,15 @@ export interface QuestionTranslation {
     independentExpertApproved: boolean;
   };
 }
-export const englishTranslations: readonly QuestionTranslation[] = [
+export const englishSampleTranslations: readonly QuestionTranslation[] = [
   ...quran,
   ...prophets,
   ...history,
   ...general,
+];
+export const englishTranslations: readonly QuestionTranslation[] = [
+  ...englishSampleTranslations,
+  ...quranBatch001,
 ];
 const byId = new Map(englishTranslations.map((row) => [row.id, row]));
 /** Translation completeness is separate from frozen Turkish editorial approval. */
