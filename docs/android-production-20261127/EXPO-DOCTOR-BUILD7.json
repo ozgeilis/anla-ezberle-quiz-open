@@ -1,0 +1,13 @@
+{
+  "check": "Expo recommended dependency versions",
+  "passedChecks": 19,
+  "totalChecks": 20,
+  "failedChecks": 1,
+  "outdatedPackagesReported": 19,
+  "qaLockfileChanged": false,
+  "sourceLockfilePreserved": true,
+  "sdkUpgraded": false,
+  "warningSuppressed": false,
+  "buildContinued": true,
+  "evidence": "RUN_EXPO_DOCTOR in cloud build6356de30-cddc-4c55-afc2-f28840df372c; subsequent native Gradle phase observed"
+}

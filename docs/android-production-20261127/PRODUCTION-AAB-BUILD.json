@@ -5,10 +5,16 @@
   "sourcePayloadSha256": "14db3450b9ed81bd6ceecfc98377a7fc847e12b574e840b1a516a89ccba59621",
   "version": "0.1.2",
   "versionCode": 7,
-  "status": "IN_PROGRESS",
-  "artifactVerified": false,
+  "status": "FINISHED",
+  "artifactVerified": true,
   "playUploaded": false,
   "playReviewSubmitted": false,
   "managedPublishingEnabled": true,
-  "ownerFinalUploadReviewApprovalRequired": true
+  "ownerFinalUploadReviewApprovalRequired": true,
+  "completedAt": "2026-11-29T07:09:07.681Z",
+  "aabSha256": "e32d3ee427a6f7b77a915af9bd84cf90da90abc3d694ad07a8a0d57ebe77e60e",
+  "aabBytes": 87495753,
+  "expoDoctorPassedChecks": 19,
+  "expoDoctorTotalChecks": 20,
+  "expoDoctorRecommendedVersionsWarning": true
 }

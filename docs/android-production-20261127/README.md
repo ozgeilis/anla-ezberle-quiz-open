@@ -4,7 +4,13 @@ Base: integration/ios011-native-source-20261126 at b172111ef16071c3d7bead97e3ce2
 
 ## Current checkpoint
 
-**2026-11-29 latest: Play name, current full description, approved icon, updated feature graphic and four genuine Android screenshots are saved. Data Safety and the owner's existing reviewer password are saved, not submitted. Production targets178 regions; Alpha remains separately9. Managed publishing is now enabled to prevent automatic release. One authorized production AAB build6356de30-cddc-4c55-afc2-f28840df372c is IN_PROGRESS, version0.1.2/code7, sourcee0fa1469be621117454c2d23d65f58738b54256d. No AAB is yet verified or uploaded to Play.**
+**2026-11-29 latest: The single Production AAB finished and passed artifact verification: 0.1.2 / versionCode 7, source e0fa1469be621117454c2d23d65f58738b54256d. The upload signature, target API36, all 3,000 v74 IDs, actual production public client configuration and real Android AdMob units were verified inside the artifact. All 52 ELF64 libraries have 16 KiB load alignment and the bundle specifies PAGE_ALIGNMENT_16K. The one-build gate is closed again. Play name/icon/feature graphic/four genuine screenshots, Data Safety and private reviewer access are saved. Production targets 178 regions; Alpha remains separately nine. Managed publishing is enabled. No Play upload or review submission has occurred; both require final owner approval.**
+
+Expo Doctor passed 19/20 checks; the remaining check reports 19 packages behind current recommended versions. Package.json and pnpm-lock.yaml are unchanged from the accepted QA source. The actual cloud build succeeded; no SDK was upgraded and no warning was suppressed. This is recorded as a dependency-maintenance risk, not a clean Doctor result.
+
+The AAB is 87,495,753 bytes (about 83.44 MiB); that is not the user’s Play download size. SHA256: `e32d3ee427a6f7b77a915af9bd84cf90da90abc3d694ad07a8a0d57ebe77e60e`. See PRODUCTION-AAB-VERIFICATION.json and PRODUCTION-AAB-BUILD.json.
+
+Remaining limits: no physical Android device or Play-delivered install acceptance; EEA UMP rejection was not exercised. Existing Google-account login passed on the emulator; the Google Cloud audience is currently External / In production, verified read-only. AdMob still requires public Play association and app review and may restrict ad serving. The Play trader declaration is an owner-only legal step and was not accepted by the agent.
 
 Earlier checkpoints below retain the original QA and policy preparation evidence.
 
