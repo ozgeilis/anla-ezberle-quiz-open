@@ -34,7 +34,7 @@ canonical Turkish question. Proper names in citations are not stray Turkish UI.
 The translation files contain no substituted or invented religious references.
 English paraphrases are not presented as an authorised English Qur'an edition.
 
-Current 2,000 translations are drafts compared with the frozen Turkish text. This
+Current 2,160 translations are drafts compared with the frozen Turkish text. This
 is not an assertion of independent religious-expert approval. The audit records
 identity/option/reference fingerprints separately from semantic review and release
 approval. Technical recitation terms, historical formal society names and quoted
@@ -85,3 +85,9 @@ grades; keep mursal/mawquf/maqtu and ijazah/jarh/takhrij distinct.
 Keep ahliyyat al-wujub (holding rights/bearing obligations) distinct from ahliyyat
 al-ada (personally performing legal acts). Ijarah, kafalah, rahn, hibah, hawalah,
 ghasb and istisna are distinct contracts/concepts, not interchangeable loan labels.
+
+Hadith terminology: dabt (precision/preservation), muttasil (connected), mu’dal
+(consecutive omissions), musalsal (repeated transmission feature), mustadrak
+(supplement), mustakhraj (alternative chains), musahhaf (qualified dot-change
+usage), tahrif (alteration), shudhudh (anomalous contradiction) and illah (hidden
+defect). Continuity and classification alone do not guarantee authenticity.

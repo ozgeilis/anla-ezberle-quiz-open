@@ -1,0 +1,706 @@
+[
+  {
+    "id": "new74-general-102",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d4b1bb9adeffecf84d87a9b7c3ef09a7eb87ca8264bcf06a389d986f61d59d9b",
+    "question": "What is learning hadith by personally listening to a teacher recite reports called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Wijadah"
+      },
+      {
+        "id": "o2",
+        "text": "Sama"
+      },
+      {
+        "id": "o3",
+        "text": "Munawalah"
+      },
+      {
+        "id": "o4",
+        "text": "I'lam"
+      }
+    ],
+    "explanation": "In sama, the teacher speaks or reads and the student learns by hearing.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-103",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "ec80f8e6c418d6f29d1e2989b48c8773388e925ee88ea5c1a5ceb6286f4f4d87",
+    "question": "Which method involves a student reading reports to a teacher for checking and authorization to transmit?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Wijadah"
+      },
+      {
+        "id": "o2",
+        "text": "I'lam"
+      },
+      {
+        "id": "o3",
+        "text": "Qira'ah"
+      },
+      {
+        "id": "o4",
+        "text": "Wasiyyah"
+      }
+    ],
+    "explanation": "In this hadith method of qira'ah, the text is presented to the teacher and read under their supervision.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-104",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "c17bfd6def7a8af135d196e7ce1875996d6f0803bb1225fb62c5df9822d8e62c",
+    "question": "What is obtaining a teacher's written hadith text without hearing from them or receiving authorization called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sama"
+      },
+      {
+        "id": "o2",
+        "text": "Qira'ah"
+      },
+      {
+        "id": "o3",
+        "text": "Munawalah"
+      },
+      {
+        "id": "o4",
+        "text": "Wijadah"
+      }
+    ],
+    "explanation": "Wijadah involves obtaining the text; the transmitter must not present it as though they heard it from the teacher.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-105",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "eda7ea626091b62ba93811342c3e53e6aaa8ab4cc5a61d1bf70fb1991b2cd85c",
+    "question": "Which method has a teacher dictate hadiths for students to write down?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Imla"
+      },
+      {
+        "id": "o2",
+        "text": "Wijadah"
+      },
+      {
+        "id": "o3",
+        "text": "I'lam"
+      },
+      {
+        "id": "o4",
+        "text": "Wasiyyah"
+      }
+    ],
+    "explanation": "Imla is a teacher having students write what the teacher reads or says.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-106",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "5cb37660deabd6f9dc831e17729b9cd615b845e7383ec269b63e4a90041f4440",
+    "question": "Which method involves a teacher handing a student a copy containing the teacher's reports?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sama"
+      },
+      {
+        "id": "o2",
+        "text": "Munawalah"
+      },
+      {
+        "id": "o3",
+        "text": "Qira'ah"
+      },
+      {
+        "id": "o4",
+        "text": "Wijadah"
+      }
+    ],
+    "explanation": "Munawalah concerns handing over or endorsing a copy; forms with and without authorization are distinguished separately.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-107",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "77d22189eea1b161de9b8a339d82afe024fcbffdcc8eba0c79b8666daef97b15",
+    "question": "What is a teacher's sending reports in writing, personally or by dictation, to someone elsewhere called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sama"
+      },
+      {
+        "id": "o2",
+        "text": "Qira'ah"
+      },
+      {
+        "id": "o3",
+        "text": "Kitabah or mukatabah"
+      },
+      {
+        "id": "o4",
+        "text": "Wijadah"
+      }
+    ],
+    "explanation": "Kitabah is sending reports in writing; whether transmission permission is explicitly given is assessed separately.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-108",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "6d32eedb6f21289f5d4b781ecaf78a3b433158ca3c7a0a6b2fc0d4e806a9b573",
+    "question": "Which term describes a teacher identifying hadiths in a book as their own reports without explicitly granting permission to transmit?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ijazah"
+      },
+      {
+        "id": "o2",
+        "text": "Sama"
+      },
+      {
+        "id": "o3",
+        "text": "Qira'ah"
+      },
+      {
+        "id": "o4",
+        "text": "I'lam"
+      }
+    ],
+    "explanation": "I'lam is declaring the reports' attribution; whether that alone gives authority to transmit is disputed.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Declaring attribution and granting transmission authority remain distinct; the disputed authority question is retained."
+    }
+  },
+  {
+    "id": "new74-general-109",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "cc2b2c753dee9cfe35aaa865a4661873f0af18dfb94fce71d21e40088889985d",
+    "question": "Which method involves a teacher bequeathing hadith books to someone before death or departure on a journey?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Wasiyyah"
+      },
+      {
+        "id": "o2",
+        "text": "Sama"
+      },
+      {
+        "id": "o3",
+        "text": "Qira'ah"
+      },
+      {
+        "id": "o4",
+        "text": "Imla"
+      }
+    ],
+    "explanation": "In receiving hadith, wasiyyah concerns leaving books to someone. Opinions differ about the resulting permission to transmit.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-110",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "c1bbbf541e429351e5e902840ffe6750ec2c359fb0b1d78a34f40901bdf9d324",
+    "question": "What is a scholarly journey to learn hadith and obtain information about narrators called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Munawalah"
+      },
+      {
+        "id": "o2",
+        "text": "Rihlah"
+      },
+      {
+        "id": "o3",
+        "text": "Idraj"
+      },
+      {
+        "id": "o4",
+        "text": "Abridgment"
+      }
+    ],
+    "explanation": "Rihlah is travelling to learn hadith and investigate reports.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-111",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "49270bd9b06affd320889f0d92f9de018138d43a8f52b565049359a375c10d6e",
+    "question": "What is comparing a student's written copy with the teacher's original to check errors called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Wijadah"
+      },
+      {
+        "id": "o2",
+        "text": "I'lam"
+      },
+      {
+        "id": "o3",
+        "text": "Muqabalah"
+      },
+      {
+        "id": "o4",
+        "text": "Munawalah"
+      }
+    ],
+    "explanation": "This muqabalah checks a written copy against its original; it is not merely writing beautifully.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-112",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d6f48af23ec2a8cf157b0eedebc7e3061f48588332a58b7ec2f6965c18259dc9",
+    "question": "In established usage, which activity locates a report in principal hadith sources and investigates its chain and authenticity?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Idraj"
+      },
+      {
+        "id": "o2",
+        "text": "Tashif"
+      },
+      {
+        "id": "o3",
+        "text": "Ta'liq"
+      },
+      {
+        "id": "o4",
+        "text": "Takhrij"
+      }
+    ],
+    "explanation": "Takhrij links a report in a work with original hadith sources and examines its standing.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-113",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "88e8efeb2af9964df66d99dbe73500451037cc828cd26f5570a9aa17a2c6fa3d",
+    "question": "In hadith studies, what is reciprocal transmission between two peer narrators called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mudabbaj"
+      },
+      {
+        "id": "o2",
+        "text": "Mu'allaq"
+      },
+      {
+        "id": "o3",
+        "text": "Mu'dal"
+      },
+      {
+        "id": "o4",
+        "text": "Maqtu"
+      }
+    ],
+    "explanation": "Mudabbaj describes two narrators transmitting from one another; under the common definition, they are peers.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-114",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "a28db5bb9a59383abd5039a8fa9ab4e675ab59128df3168f958a93242902ed31",
+    "question": "Which field explains uncommon or difficult words in hadiths?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Jarh wa ta'dil"
+      },
+      {
+        "id": "o2",
+        "text": "Gharib Al-Hadith"
+      },
+      {
+        "id": "o3",
+        "text": "Occasions of Qur'anic revelation"
+      },
+      {
+        "id": "o4",
+        "text": "Inheritance law"
+      }
+    ],
+    "explanation": "Gharib Al-Hadith focuses on linguistic and vocabulary explanations of report texts.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Gharib Al-Hadith concerns vocabulary, not the chain-count or authenticity classification of an individual gharib narration."
+    }
+  },
+  {
+    "id": "new74-general-115",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "6db53c7eca8289ecd0f93713c5dc89678c7eae2f41259408e41b13444b8f228b",
+    "question": "Which discipline examines hadiths of equal authenticity whose meanings appear to conflict?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Gharib Al-Hadith"
+      },
+      {
+        "id": "o2",
+        "text": "Rijal Al-Hadith"
+      },
+      {
+        "id": "o3",
+        "text": "Mukhtalif Al-Hadith"
+      },
+      {
+        "id": "o4",
+        "text": "Occasions of Qur'anic revelation"
+      }
+    ],
+    "explanation": "This discipline addresses apparent contradictions; the full range of difficulties in understanding reports is a broader subject.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-116",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "20ef4ea902a25e15943df44520b769222f1d27ec8b0686b22f953bf147b45168",
+    "question": "What is the later deterioration of a reliable narrator's transmission capacity, for reasons such as old age or severe grief, called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ittisal"
+      },
+      {
+        "id": "o2",
+        "text": "Ijazah"
+      },
+      {
+        "id": "o3",
+        "text": "Imla"
+      },
+      {
+        "id": "o4",
+        "text": "Ikhtilat"
+      }
+    ],
+    "explanation": "Ikhtilat is a later impairment involving mental capacity or records. Earlier and later reports are therefore examined separately.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-117",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "b3dffa4edf6c66bc79a5348465ae7459541618942b0f665392da0ce87bf35e4e",
+    "question": "For a narrator who does not practice tadlis transmitting with 'an,' which relationship to the teacher does Muslim ibn Al-Hajjaj consider sufficient?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Being contemporaries"
+      },
+      {
+        "id": "o2",
+        "text": "Being born in the same city"
+      },
+      {
+        "id": "o3",
+        "text": "Being relatives"
+      },
+      {
+        "id": "o4",
+        "text": "Following the same occupation"
+      }
+    ],
+    "explanation": "Muslim considers contemporaneity sufficient, whereas Al-Bukhari advocates the stricter criterion of at least one known meeting.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Preserves the source’s stated Muslim/Bukhari comparison and non-tadlis qualification; review the full specialist conditions before release."
+    }
+  },
+  {
+    "id": "new74-general-118",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "de10f5a3b837f9aa7c3dabb18087ae0e64957e3d4cb522d46ad03b0b4fc5bfd7",
+    "question": "Besides Prophetic reports, whose words and deeds commonly appear in musannaf collections?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Later commentators and copyists"
+      },
+      {
+        "id": "o2",
+        "text": "The Companions and Successors"
+      },
+      {
+        "id": "o3",
+        "text": "The compiler's contemporaries and students"
+      },
+      {
+        "id": "o4",
+        "text": "Linguists and poetry transmitters"
+      }
+    ],
+    "explanation": "Musannafs also contain many accounts from Companions and Successors arranged by legal topics.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-119",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "c214f011a43d803b543a5c8d2c720aedd13dd173f8a76f11ecf4939d73d17fd0",
+    "question": "How much of a report's text do atraf books generally give to identify it?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The entire hadith with a detailed commentary"
+      },
+      {
+        "id": "o2",
+        "text": "Translations into different languages"
+      },
+      {
+        "id": "o3",
+        "text": "A portion sufficient to recall the hadith"
+      },
+      {
+        "id": "o4",
+        "text": "Only the narrator's biography, without any text"
+      }
+    ],
+    "explanation": "Atraf works use a short text fragment to facilitate access to a report's sources and transmission chains.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-120",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "dda5628a4ac4c8c6f3e3d01f6dd60ff1f7d02c5d9ad6d609f739b2b9fe17bfa8",
+    "question": "For a child's hearing of hadith, what ability is generally emphasized rather than one fixed age alone?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Being able to trade"
+      },
+      {
+        "id": "o2",
+        "text": "Being able to govern a city"
+      },
+      {
+        "id": "o3",
+        "text": "Necessarily being married"
+      },
+      {
+        "id": "o4",
+        "text": "Understanding and distinguishing what is heard"
+      }
+    ],
+    "explanation": "Discernment concerns the child's understanding of what they hear; a report learned in childhood may be transmitted later.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retains discernment rather than asserting a fixed universal age for hearing hadith."
+    }
+  },
+  {
+    "id": "new74-general-121",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "0c18cedb48d106554effc642ceb87e0b7059fffe3108e951885586ec4fe7ea07",
+    "question": "What is bidding to raise a price without intending to buy called in Islamic law?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Najash"
+      },
+      {
+        "id": "o2",
+        "text": "Salam"
+      },
+      {
+        "id": "o3",
+        "text": "Qard"
+      },
+      {
+        "id": "o4",
+        "text": "Tawliyah"
+      }
+    ],
+    "explanation": "Najash is making a bid that raises the price without a genuine intention to purchase.",
+    "batchId": "general-026-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

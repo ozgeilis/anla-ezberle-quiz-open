@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-2,000 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
+2,160 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 1,000 questions plus remaining presentation and hosted
+gameplay is not ready: 840 questions plus remaining presentation and hosted
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -564,3 +564,18 @@ source, source reference, XP or history record is regenerated. Legal-capacity
 categories, contractual guarantees, narration attribution versus authenticity
 and historical chronology remain distinct and editorially flagged as needed.
 These structural/source comparisons are not independent expert or release approval.
+
+### Twenty-fifth controlled batches
+
+The catalog contains 2,080 drafts (520 per original category), with 920 still
+untranslated. Isnad continuity, attribution and authenticity are kept separate;
+specialized hadith terminology and historical attribution uncertainty carry
+editorial notes. No runtime draft opt-in or release approval is introduced.
+
+### Twenty-sixth controlled batches
+
+The catalog contains 2,160 English drafts (540 per original category), with 840
+untranslated. The original category totals are Quran 825, Prophets 605, History
+776 and General 794; later batches will stop individually at these frozen totals.
+Ritual versus physical purity, hadith acquisition/authorization methods, conditional
+metaphors and circumstance-specific reports retain their source qualifications.

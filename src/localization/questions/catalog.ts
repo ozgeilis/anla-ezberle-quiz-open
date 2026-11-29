@@ -1,3 +1,11 @@
+import generalBatch026 from "./en-batch-general-026.json";
+import historyBatch026 from "./en-batch-history-026.json";
+import prophetsBatch026 from "./en-batch-prophets-026.json";
+import quranBatch026 from "./en-batch-quran-026.json";
+import generalBatch025 from "./en-batch-general-025.json";
+import historyBatch025 from "./en-batch-history-025.json";
+import prophetsBatch025 from "./en-batch-prophets-025.json";
+import quranBatch025 from "./en-batch-quran-025.json";
 import generalBatch024 from "./en-batch-general-024.json";
 import historyBatch024 from "./en-batch-history-024.json";
 import prophetsBatch024 from "./en-batch-prophets-024.json";
@@ -128,6 +136,14 @@ export const englishSampleTranslations: readonly QuestionTranslation[] = [
 ];
 export const englishTranslations: readonly QuestionTranslation[] = [
   ...englishSampleTranslations,
+  ...generalBatch026,
+  ...historyBatch026,
+  ...prophetsBatch026,
+  ...quranBatch026,
+  ...generalBatch025,
+  ...historyBatch025,
+  ...prophetsBatch025,
+  ...quranBatch025,
   ...generalBatch024,
   ...historyBatch024,
   ...prophetsBatch024,

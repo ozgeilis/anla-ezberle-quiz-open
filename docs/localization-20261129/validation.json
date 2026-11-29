@@ -523,5 +523,38 @@
       "fail 0"
     ],
     "physicalDeviceTested": false
+  },
+  "twentyFifthBatches": {
+    "drafts": 2080,
+    "perOriginalCategory": 520,
+    "sourceComparedByAgent": 2080,
+    "remainingToTranslate": 920,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "physicalDeviceTested": false,
+    "localizationTestsPassed": 34
+  },
+  "twentySixthBatches": {
+    "drafts": 2160,
+    "perOriginalCategory": 540,
+    "sourceComparedByAgent": 2160,
+    "remainingToTranslate": 840,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "physicalDeviceTested": false,
+    "localizationTestsPassed": 34,
+    "frozenFingerprintOptionIdentityAudit": "passed"
+  },
+  "checkpoint2000Ci": {
+    "commit": "8d3b5fdf558a3281303619eba33bab64a6c5f03b",
+    "localizationRun": 46301380561,
+    "v74AndLiveScopeRun": 46301380567,
+    "conclusion": "success",
+    "fullTestSummary": [
+      "tests 544",
+      "pass 544",
+      "fail 0"
+    ],
+    "physicalDeviceTested": false
   }
 }
