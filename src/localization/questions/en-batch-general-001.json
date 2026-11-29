@@ -1,0 +1,702 @@
+[
+  {
+    "id": "general-001",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "4039915d7d74d8aff216d2f4a24fd615111f9c665ead2b3e88ecaabc02e199e9",
+    "question": "What is the special call announcing that the time for Salah has begun called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Khutbah"
+      },
+      {
+        "id": "o2",
+        "text": "Adhan"
+      },
+      {
+        "id": "o3",
+        "text": "Iqamah"
+      },
+      {
+        "id": "o4",
+        "text": "Sermon of advice"
+      }
+    ],
+    "explanation": "The Adhan is the special call announcing that the prayer time has begun. In this respect it differs from an address such as a sermon or a khutbah.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "general-002",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c66599fcddea0a28a228e275c3994fd48cf334033a8c007fbd19472a032a7f5e",
+    "question": "In Islam, which Hijri month is associated with the obligatory month-long fast?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Muharram"
+      },
+      {
+        "id": "o2",
+        "text": "Safar"
+      },
+      {
+        "id": "o3",
+        "text": "Rajab"
+      },
+      {
+        "id": "o4",
+        "text": "Ramadan"
+      }
+    ],
+    "explanation": "Ramadan is associated with obligatory fasting. This does not mean that no fasting takes place at other times of the year.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "general-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0c54e8d66239376b191b7244f5a8b65192d9dcf39362160a982663db43edee43",
+    "question": "In which city is the Ka'bah, towards which Muslims face in Salah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Madinah"
+      },
+      {
+        "id": "o2",
+        "text": "Jerusalem"
+      },
+      {
+        "id": "o3",
+        "text": "Makkah"
+      },
+      {
+        "id": "o4",
+        "text": "Damascus"
+      }
+    ],
+    "explanation": "The Ka'bah is in Makkah. Facing its direction in Salah means facing the Qiblah.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "general-004",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "f405576a09d741780a03677f0b089837367042f0c2a8386df69b3b0d3d8fc376",
+    "question": "Which act of worship is the obligatory share given from qualifying wealth to specified eligible recipients?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Zakat"
+      },
+      {
+        "id": "o2",
+        "text": "Fidyah"
+      },
+      {
+        "id": "o3",
+        "text": "Kaffarah"
+      },
+      {
+        "id": "o4",
+        "text": "Qard"
+      }
+    ],
+    "explanation": "Zakat is the obligatory share set aside from the wealth of a Muslim who meets the religious threshold of wealth, for specified eligible recipients. Fidyah and kaffarah arise for different reasons; qard means lending. This question is not about calculating an individual's Zakat or the rate for a particular asset.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "general-005",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "4161f3fe9f51c43031174a878efd46cdaaf8aa8fc69b539fc6760998918d8017",
+    "question": "What is the purification performed by washing and wiping specified parts of the body in preparation for Salah called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Tawaf"
+      },
+      {
+        "id": "o2",
+        "text": "Wudu"
+      },
+      {
+        "id": "o3",
+        "text": "I'tikaf"
+      },
+      {
+        "id": "o4",
+        "text": "Recitation"
+      }
+    ],
+    "explanation": "Wudu is the name for purification through washing and wiping specified parts of the body.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "general-006",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "85318238e4a7700c98a5964e9cae6ffb5953af11392e362aa5dc512f423331a7",
+    "question": "What is the meal eaten before the start of the fast in preparation for fasting called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Iftar"
+      },
+      {
+        "id": "o2",
+        "text": "Suhoor"
+      },
+      {
+        "id": "o3",
+        "text": "Refreshments"
+      },
+      {
+        "id": "o4",
+        "text": "A feast"
+      }
+    ],
+    "explanation": "Suhoor is the meal eaten before the fast begins, in preparation for fasting. Iftar concerns breaking the fast at the end of the day.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "general-007",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "c9db34753fa49f85ed89effca55b5390bb6bb15d5fda6ca204fdc4bc72d4264d",
+    "question": "Which term refers to breaking the fast when the appointed time arrives?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Imsak"
+      },
+      {
+        "id": "o2",
+        "text": "I'tikaf"
+      },
+      {
+        "id": "o3",
+        "text": "Iftar"
+      },
+      {
+        "id": "o4",
+        "text": "Suhoor"
+      }
+    ],
+    "explanation": "Iftar refers to breaking the fast at its appointed time. It differs from Suhoor, the meal eaten in preparation for fasting.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "general-008",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "add9e1b5df3af4b26764ade4490f3831f299db5f5e80f9d75457c04b93141612",
+    "question": "Which architectural feature of a mosque marks the Qiblah direction and the imam's position?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mihrab"
+      },
+      {
+        "id": "o2",
+        "text": "Minbar"
+      },
+      {
+        "id": "o3",
+        "text": "Minaret"
+      },
+      {
+        "id": "o4",
+        "text": "Ablution fountain"
+      }
+    ],
+    "explanation": "The mihrab is the architectural feature indicating the Qiblah direction. It should not be confused with the minbar, the stepped structure used for delivering the khutbah.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "general-009",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "355482d08f4b34feaafb2250d326afbc1220f590ea133c8ace01cbbb4e7b05c6",
+    "question": "What is the stepped structure that the speaker ascends to deliver the Friday and Eid khutbah called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mihrab"
+      },
+      {
+        "id": "o2",
+        "text": "Gallery"
+      },
+      {
+        "id": "o3",
+        "text": "Minaret balcony"
+      },
+      {
+        "id": "o4",
+        "text": "Minbar"
+      }
+    ],
+    "explanation": "The minbar is the stepped structure ascended to deliver the khutbah. It helps the congregation see and hear the speaker.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "general-010",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "5080172b0d2e8bf75dcaea8c74572323720c86815ff79a3e7bbfb8918ccf5d6c",
+    "question": "What institution permanently dedicates the benefit of property to a charitable purpose?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Caravanserai"
+      },
+      {
+        "id": "o2",
+        "text": "Guild"
+      },
+      {
+        "id": "o3",
+        "text": "Waqf"
+      },
+      {
+        "id": "o4",
+        "text": "Diwan"
+      }
+    ],
+    "explanation": "A waqf is based on making the benefit of dedicated property continuously available for a specified purpose. Waqfs have supported services such as education and healthcare throughout history.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "general-011",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "280b291045e610c7d1a19d76451c42615d50bd247d7ee791156cbbc9e6c70351",
+    "question": "What is the art of writing Arabic letters beautifully according to aesthetic principles called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Illumination"
+      },
+      {
+        "id": "o2",
+        "text": "Islamic calligraphy"
+      },
+      {
+        "id": "o3",
+        "text": "Miniature painting"
+      },
+      {
+        "id": "o4",
+        "text": "Paper marbling"
+      }
+    ],
+    "explanation": "Islamic calligraphy is the art of writing the Arabic script beautifully according to aesthetic principles. A practitioner is a calligrapher.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "general-012",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "d0c87e7ce478d635dff6ca16c1061025292c897e5d78eda61db45775f825b664",
+    "question": "What is the arrangement of illuminated writing hung between two minarets during Ramadan called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mahya"
+      },
+      {
+        "id": "o2",
+        "text": "Finial"
+      },
+      {
+        "id": "o3",
+        "text": "Minaret balcony"
+      },
+      {
+        "id": "o4",
+        "text": "Minbar"
+      }
+    ],
+    "explanation": "Mahya is an arrangement of lights forming writing or images between minarets. It is especially associated with the Ramadan tradition.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "pilot-general-001",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "2622b8a23fd9ed7a6d02dc39721656aa8ef53ebff3221bc744c048427ffdf7f0",
+    "question": "What is the person who recites the Adhan at a mosque called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Khatib"
+      },
+      {
+        "id": "o2",
+        "text": "Muezzin"
+      },
+      {
+        "id": "o3",
+        "text": "Mufassir"
+      },
+      {
+        "id": "o4",
+        "text": "Scribe"
+      }
+    ],
+    "explanation": "A muezzin is the person who recites the Adhan and calls people to prayer.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "pilot-general-002",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "3efae68a7c71945a036331b1fef091396aaac3121599408ecdc5c1f0d9fb9706",
+    "question": "What is the ritual of circling the Ka'bah in the prescribed manner during Hajj and Umrah called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sa'i"
+      },
+      {
+        "id": "o2",
+        "text": "Tawaf"
+      },
+      {
+        "id": "o3",
+        "text": "I'tikaf"
+      },
+      {
+        "id": "o4",
+        "text": "Khutbah"
+      }
+    ],
+    "explanation": "This act of worship performed around the Ka'bah is called Tawaf.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "pilot-general-003",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "f50121f979a78c33d8162ee76124aba9897a19d62098e85ebfd30bcfc33dc7e2",
+    "question": "As a term in Fiqh, what is the ritual of going between Safa and Marwah during Hajj and Umrah called?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Sa'i"
+      },
+      {
+        "id": "o1",
+        "text": "Tawaf"
+      },
+      {
+        "id": "o3",
+        "text": "Ihram"
+      },
+      {
+        "id": "o4",
+        "text": "Wuquf"
+      }
+    ],
+    "explanation": "In Fiqh, going between Safa and Marwah is called Sa'i. Tawaf means circling the Ka'bah, while Wuquf means remaining at a specified place; Ihram is a separate Hajj and Umrah term. These technical distinctions should not be confused with the lexical use of the verb tawaf in Al-Baqarah 2:158.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "pilot-general-004",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "a3678f6fcf9e0a4091d0175ede4aa07bf1b7aa89921a5d5bb2a79ffb00155c51",
+    "question": "What is a single complete circuit around the Ka'bah during Tawaf called?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Sa'i"
+      },
+      {
+        "id": "o4",
+        "text": "Wuquf"
+      },
+      {
+        "id": "o2",
+        "text": "Shawt"
+      },
+      {
+        "id": "o1",
+        "text": "Tawaf"
+      }
+    ],
+    "explanation": "A circuit around the Ka'bah, starting at the Black Stone and ending at the same point, is called a Shawt. A single circuit and the whole Tawaf are not the same unit.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-general-001",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "e97f9d1d60fea0b3567990e48cc9f3302a95d8b2f99860c2046755e2f71e5e9f",
+    "question": "Which term marks the daily beginning of the fast in Islam?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Iftar"
+      },
+      {
+        "id": "o2",
+        "text": "Imsak"
+      },
+      {
+        "id": "o3",
+        "text": "Suhoor"
+      },
+      {
+        "id": "o4",
+        "text": "Eid"
+      }
+    ],
+    "explanation": "Imsak is the term associated with the time when the fast begins.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-general-002",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "7ab603cdecfbef468af2067c3876ab90c9624ceab383c4e4711472625dbd90eb",
+    "question": "At which of the following times does the daily fast end?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sunrise"
+      },
+      {
+        "id": "o2",
+        "text": "Sunset"
+      },
+      {
+        "id": "o3",
+        "text": "Noon"
+      },
+      {
+        "id": "o4",
+        "text": "Midnight"
+      }
+    ],
+    "explanation": "The prohibition on eating and drinking during the fast ends at sunset.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-general-005",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "0d7fa35ae8cf98b4e873c57f597a712f548809f9d0814d6ccd3a094c70aa2941",
+    "question": "What is the term for repeating an act of worship in full within its prescribed time after first performing it incompletely?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ada"
+      },
+      {
+        "id": "o2",
+        "text": "I'adah"
+      },
+      {
+        "id": "o3",
+        "text": "Qada"
+      },
+      {
+        "id": "o4",
+        "text": "Kaffarah"
+      }
+    ],
+    "explanation": "TDV calls repeating an act of worship in full within its prescribed time I'adah, distinguishing it from Qada, which takes place after that time has passed.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-general-007",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "b57387d38984b4011aa8e7216d484dbc7dda2a93a3919628d550b4a53097cacd",
+    "question": "What is the announcement, using specified words, that an obligatory prayer is about to begin called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Khutbah"
+      },
+      {
+        "id": "o3",
+        "text": "Talbiyah"
+      },
+      {
+        "id": "o4",
+        "text": "Sala call"
+      },
+      {
+        "id": "o2",
+        "text": "Iqamah"
+      }
+    ],
+    "explanation": "The Iqamah announces that an obligatory prayer is about to begin. It is not the same term as the Adhan, which announces that the prayer time has arrived.",
+    "batchId": "general-001-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

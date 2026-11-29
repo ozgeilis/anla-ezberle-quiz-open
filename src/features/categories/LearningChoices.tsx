@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import { type PlayCategoryId } from "../../domain/game/play-categories";
@@ -26,13 +27,14 @@ function PaintedCategory({
   selected?: boolean;
   onPress: () => void;
 }) {
+  const { t } = useLanguage();
   const theme = useTheme();
   const { width, fontScale } = useWindowDimensions();
   return (
     <Tap
       fill
       role="radio"
-      label={`${title}. ${subtitle}${footer ? `. ${footer}` : ""}${selected ? ". Seçili" : ""}`}
+      label={`${title}. ${subtitle}${footer ? `. ${footer}` : ""}${selected ? `. ${t("common.selected")}` : ""}`}
       selected={selected}
       onPress={onPress}
       style={{
@@ -109,12 +111,13 @@ export function LearningChoices({
   onSelect: (topic: PlayCategoryId) => void;
   onSelectMixed: () => void;
 }) {
+  const { t } = useLanguage();
   const theme = useTheme();
   const columns = useWindowDimensions().fontScale > 1.6 ? "100%" : "46%";
   return (
     <View
       accessibilityRole="radiogroup"
-      accessibilityLabel="Kategori seçimi"
+      accessibilityLabel={t("category.select")}
       style={{ gap: 12 }}
     >
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
@@ -124,20 +127,20 @@ export function LearningChoices({
             style={{ flexBasis: columns, flexGrow: 1, minWidth: 0 }}
           >
             <PaintedCategory
-              title={topic.title}
-              subtitle={topic.subtitle}
+              title={t(`category.${topic.id}.title`)}
+              subtitle={t(`category.${topic.id}.subtitle`)}
               illustration={topic.artwork}
               colors={topicVisuals[topic.artwork].colors}
               selected={selected === topic.id}
               onPress={() => onSelect(topic.id)}
-              footer={topic.exhausted ? "Yeni tur tamamlandı" : undefined}
+              footer={topic.exhausted ? t("category.exhausted") : undefined}
             />
           </View>
         ))}
       </View>
       <Tap
         role="radio"
-        label="Karma: Tüm öğrenme konularından sorular"
+        label={t("category.mixed.label")}
         selected={selectedMixed}
         onPress={onSelectMixed}
         style={{
@@ -162,10 +165,10 @@ export function LearningChoices({
               weight="heavy"
               color={selectedMixed ? theme.goldInk : theme.text}
             >
-              Karma
+              {t("category.mixed")}
             </Txt>
             <Txt size={12} color={theme.muted}>
-              Bütün konulardan karışık bir tur
+              {t("category.mixed.detail")}
             </Txt>
           </View>
           <Icon

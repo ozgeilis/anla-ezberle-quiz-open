@@ -1,6 +1,8 @@
+import { catalogueMessages } from "./catalogue-messages";
 /** Stable presentation keys. Game IDs, backend keys and error codes stay unchanged. */
 export const messages = {
   tr: {
+    ...catalogueMessages.tr,
     "settings.profile.title": "Profil",
     "settings.profile.subtitle": "Profilini ve avatarını düzenle",
     "settings.sound.title": "Ses",
@@ -90,6 +92,7 @@ export const messages = {
       "İngilizce geliştirme önizlemesidir. Arayüzün ve soru bankasının tamamı henüz çevrilmedi.",
   },
   en: {
+    ...catalogueMessages.en,
     "settings.profile.title": "Profile",
     "settings.profile.subtitle": "Edit your profile and avatar",
     "settings.sound.title": "Sound",

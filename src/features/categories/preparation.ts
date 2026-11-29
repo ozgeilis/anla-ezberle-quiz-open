@@ -102,12 +102,14 @@ export function preparationStatus(
       return {
         canStart: false,
         eligibleCount: null,
+        messageKey: "prepare.status.singleCategory" as const,
         message: "Tek bir kategori seç.",
       };
     if (selection.playCategory === "children")
       return {
         canStart: false,
         eligibleCount: null,
+        messageKey: "prepare.status.children" as const,
         message: childrenCategory.reason,
       };
   }
@@ -118,6 +120,7 @@ export function preparationStatus(
     return {
       canStart: false,
       eligibleCount: null,
+      messageKey: "prepare.status.singleCategory" as const,
       message: "Tek bir kategori seç.",
     };
   if (
@@ -127,6 +130,7 @@ export function preparationStatus(
     return {
       canStart: false,
       eligibleCount: null,
+      messageKey: "prepare.status.singleDifficulty" as const,
       message: "Zorluk veya oyun aşamasından birini seç.",
     };
   const hasSubject = !!(
@@ -138,6 +142,12 @@ export function preparationStatus(
     return {
       canStart: false,
       eligibleCount: null,
+      messageKey:
+        !hasSubject && !selection.difficulty && !selection.stage
+          ? ("prepare.status.chooseBoth" as const)
+          : !hasSubject
+            ? ("prepare.status.chooseCategory" as const)
+            : ("prepare.status.chooseDifficulty" as const),
       message:
         !hasSubject && !selection.difficulty && !selection.stage
           ? "Bir kategori ve zorluk seç. Sırası sana kalmış."
@@ -172,6 +182,11 @@ export function preparationStatus(
           );
   return {
     ...status,
+    messageKey: status.canStart
+      ? ("prepare.status.ready" as const)
+      : "exhausted" in status && status.exhausted
+        ? ("prepare.status.exhausted" as const)
+        : ("prepare.status.unavailable" as const),
     message: status.canStart
       ? "Yarışmaya hazırsın!"
       : "exhausted" in status && status.exhausted

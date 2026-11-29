@@ -1,8 +1,9 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Icon, Tap, Txt } from "../../components/ui";
-import { type Difficulty, difficultyName } from "../../content/questions";
+import { type Difficulty } from "../../content/questions";
 const styles = {
   easy: { colors: ["#12AD8C", "#006C63"] as const, stars: 1 },
   medium: { colors: ["#FFD565", "#DA911A"] as const, stars: 2 },
@@ -17,12 +18,14 @@ export function CategoryDifficulty({
   selected: boolean;
   onPress: () => void;
 }) {
+  const { t } = useLanguage();
+  const name = t(`difficulty.${level}`);
   const paint = styles[level];
   const ink = level === "medium" ? "#4A2D00" : "#FFFFFF";
   return (
     <Tap
       role="radio"
-      label={`Zorluk: ${difficultyName[level]}`}
+      label={t("difficulty.label", { name })}
       selected={selected}
       onPress={onPress}
       style={{
@@ -56,7 +59,7 @@ export function CategoryDifficulty({
         <View style={{ flexDirection: "row", gap: 4, alignItems: "center" }}>
           {selected && <Icon name="check-circle" size={14} color={ink} />}
           <Txt size={14} weight="heavy" color={ink}>
-            {difficultyName[level]}
+            {name}
           </Txt>
         </View>
       </LinearGradient>

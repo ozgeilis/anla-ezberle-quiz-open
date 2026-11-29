@@ -67,6 +67,31 @@ try {
         .getAttribute("aria-checked"),
       "true",
     );
+    await page.goto(`${origin}/categories`);
+    await page
+      .getByRole("radiogroup", { name: "Category selection", exact: true })
+      .waitFor();
+    await page
+      .getByRole("radio", { name: /^Qur'an and Supplications\./ })
+      .click();
+    await page
+      .getByRole("heading", { name: "Quiz Setup", exact: true })
+      .waitFor();
+    await page
+      .getByRole("radio", { name: "Difficulty: Easy", exact: true })
+      .click();
+    await page
+      .getByRole("button", { name: "Start Quiz", exact: true })
+      .waitFor();
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    );
+    await page.screenshot({
+      path: join(output, `${locale}-english-setup.png`),
+      fullPage: true,
+    });
     await page.goto(origin);
     await page
       .getByRole("button", {
@@ -95,6 +120,7 @@ try {
       deviceLocale: locale,
       automaticLanguage: language,
       manualChoicePersists: true,
+      englishCategoryAndDifficultySetup: true,
       incompleteEnglishGameBlocked: true,
     });
     await ctx.close();

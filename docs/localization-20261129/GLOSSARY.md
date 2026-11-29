@@ -34,8 +34,14 @@ canonical Turkish question. Proper names in citations are not stray Turkish UI.
 The translation files contain no substituted or invented religious references.
 English paraphrases are not presented as an authorised English Qur'an edition.
 
-Current 80 translations are drafts compared with the frozen Turkish text. This
+Current 160 translations are drafts compared with the frozen Turkish text. This
 is not an assertion of independent religious-expert approval. The audit records
 identity/option/reference fingerprints separately from semantic review and release
 approval. Technical recitation terms, historical formal society names and quoted
 narration terminology must receive a focused review before release approval.
+
+Batch terminology: Makkah/Madinah, Sirah, Tawrah, Injil, Zabur, Muhajirun, Ansar,
+Mu'akhah, Suffah, Adhan/Iqamah, Suhoor/Iftar/Imsak, Mihrab/Minbar, Waqf,
+Shawt (one circuit), I'adah/Qada (within/after the prescribed time). Keep these
+concepts distinct. `history-011` intentionally asks for a Turkish proper name
+(Şam); its difficulty for English learners is explicitly flagged for review.

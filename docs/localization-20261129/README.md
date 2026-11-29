@@ -36,6 +36,10 @@ release has been changed by this task.
   Existing Auth/game providers are not keyed/remounted on language changes.
 - Settings selector; centralized typed TR/EN keys; home, tab navigation, title plaque,
   player-header labels, settings-menu labels and help/data explanatory copy.
+- Category catalogue, stable category/topic names, difficulty selection and quiz
+  preparation UI now use the shared dictionary. Preparation status keeps its
+  original Turkish text and eligibility; a stable presentation key was added.
+  147 message keys are translated. The English launch guard remains active.
 - English is explicitly labelled a development preview. English new solo rounds are
   blocked until content and integration readiness pass, rather than silently playing
   Turkish questions. Remaining screens and online game presentation are not complete.
@@ -54,14 +58,14 @@ Initial sample: 80 English **drafts** in four JSON files, 20 per category; each 
 explanation, source SHA256 and review provenance. Original references are inherited
 unchanged from the canonical question. See GLOSSARY.md and translation-status.json.
 
-The first subsequent Quran batch adds 20 distinct drafts (100 total). The batch
+Four subsequent batches add 20 distinct drafts per original category (160 total). The batch
 exporter skips every existing draft and refuses to overwrite prior evidence.
 
-All 100 were compared against the frozen Turkish wording while drafting. Identity,
+All 160 were compared against the frozen Turkish wording while drafting. Identity,
 source fingerprint, source version, distinct option text, correct-option identity
 and interpolation validation passed. These checks are not proof of religious or
 linguistic correctness. Independent expert approval: zero; release-approved English
-questions: zero. The 2,900 remaining questions have **not** been translated. No fake
+questions: zero. The 2,840 remaining questions have **not** been translated. No fake
 English copies, source regeneration, per-language IDs or answer-key changes were made.
 
 The initial sample intentionally includes old corrected option-ID arrangements;
@@ -103,8 +107,8 @@ IPA or AAB was built.
 
 ## Remaining mandatory work
 
-1. Finish sample semantic/source review, then translate the other 2,900 questions in
-   traceable batches without regenerating the current 100. Mark ambiguous items for
+1. Finish sample semantic/source review, then translate the other 2,840 questions in
+   traceable batches without regenerating the current 160. Mark ambiguous items for
    review; approve only genuinely reviewed content.
 2. Complete every remaining UI/domain/error/email/notification message and dynamic
    date/number formatting. The candidate inventory still contains untranslated text.
@@ -128,11 +132,15 @@ merge or publish this draft as complete English support.
 Pushed checkpoint `d13d28d6`: localization workflow [46279898509](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/46279898509)
 and v74 isolated SQL/HTTP/browser workflow [46279898477](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/46279898477)
 completed successfully. The localization artifact contains actual Chromium evidence
-for three locales. The later 100-draft batch and source-export helper have 11/11
-local targeted tests; that is distinct from this prior full CI checkpoint.
+for three locales. The subsequent 100-draft/helper checkpoint `1412379` passed localization CI
+[46281134361](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/46281134361)
+and v74 CI [46281134259](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/46281134259).
+The later category presentation changes passed TypeScript, whole-repository lint
+and 25 targeted tests. The extended browser category/setup checks await their
+new CI run; prior browser evidence does not prove these later UI changes.
 
 Selected primary-source spot-checks cover 3 of the initial sample questions, not
-all 100. See source-spot-checks.json. Agent comparison against the Turkish source
+all 160. See source-spot-checks.json. Agent comparison against the Turkish source
 is distinct from independent religious expert approval.
 
 

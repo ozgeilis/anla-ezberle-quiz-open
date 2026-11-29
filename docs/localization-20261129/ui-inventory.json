@@ -8,7 +8,7 @@
     "Dynamic templates and backend/email templates need a separate manual audit",
     "Proper names, usernames and source publication titles must not be blindly translated"
   ],
-  "uniqueCandidates": 1204,
+  "uniqueCandidates": 1179,
   "rows": [
     {
       "key": "ui.000f20fcc1738181",
@@ -218,17 +218,6 @@
       ]
     },
     {
-      "key": "ui.03e40cc4355da3c2",
-      "source": "Tüm zorlukları göster",
-      "locations": [
-        {
-          "file": "src/features/categories/CategoriesScreen.tsx",
-          "line": 107,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.0401c70bdb1b7eed",
       "source": "Daha güçlü bir şifre seç.",
       "locations": [
@@ -328,17 +317,6 @@
       ]
     },
     {
-      "key": "ui.058e6fcb42e95edb",
-      "source": "Kategori Değiştir",
-      "locations": [
-        {
-          "file": "src/features/categories/PreparationScreen.tsx",
-          "line": 113,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.05b8e1853c11b9ff",
       "source": "Demo işlem zamanı geçersiz.",
       "locations": [
@@ -346,22 +324,6 @@
           "file": "src/domain/duel/machine.ts",
           "line": 150,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.05c2ace45f24c662",
-      "source": "Oyun Hazırlığı",
-      "locations": [
-        {
-          "file": "src/features/categories/CategoriesScreen.tsx",
-          "line": 56,
-          "kind": "presentation-property"
-        },
-        {
-          "file": "src/features/categories/PreparationScreen.tsx",
-          "line": 85,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -393,19 +355,8 @@
       "locations": [
         {
           "file": "src/features/categories/preparation.ts",
-          "line": 145,
+          "line": 155,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.06c03954912ab49d",
-      "source": "Karma: Tüm öğrenme konularından sorular",
-      "locations": [
-        {
-          "file": "src/features/categories/LearningChoices.tsx",
-          "line": 140,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -708,11 +659,6 @@
       "key": "ui.0c50960c09a01e46",
       "source": "Oyuna Başla",
       "locations": [
-        {
-          "file": "src/features/categories/PreparationScreen.tsx",
-          "line": 174,
-          "kind": "turkish-literal-needs-triage"
-        },
         {
           "file": "src/features/profile/ThemePreview.tsx",
           "line": 94,
@@ -1577,17 +1523,6 @@
       ]
     },
     {
-      "key": "ui.1a401d547e906b9e",
-      "source": "Seçimin açılıyor…",
-      "locations": [
-        {
-          "file": "src/features/categories/CategoriesScreen.tsx",
-          "line": 57,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.1a70ca490cf7d870",
       "source": "Demo Daveti Oluştur",
       "locations": [
@@ -1595,17 +1530,6 @@
           "file": "src/features/duel/DuelScreen.tsx",
           "line": 237,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.1afac4ba7b0a83f8",
-      "source": ". Seçili",
-      "locations": [
-        {
-          "file": "src/features/categories/LearningChoices.tsx",
-          "line": 35,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -1972,7 +1896,7 @@
       "locations": [
         {
           "file": "src/features/categories/preparation.ts",
-          "line": 176,
+          "line": 191,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -2007,17 +1931,6 @@
           "file": "src/features/online/notifications.ts",
           "line": 56,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.2180b00c97070ac4",
-      "source": "Zorluk seçimi",
-      "locations": [
-        {
-          "file": "src/features/categories/PreparationScreen.tsx",
-          "line": 117,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -2208,17 +2121,6 @@
       ]
     },
     {
-      "key": "ui.24359ded74e466fa",
-      "source": ". İstersen yukarıdan zorluk seçebilirsin.",
-      "locations": [
-        {
-          "file": "src/features/categories/PreparationScreen.tsx",
-          "line": 149,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.248b2b1c68df0b48",
       "source": "Canlı Yarışma",
       "locations": [
@@ -2378,17 +2280,6 @@
       ]
     },
     {
-      "key": "ui.282aff152f17002d",
-      "source": "Zorluğa göre filtrele",
-      "locations": [
-        {
-          "file": "src/features/categories/CategoriesScreen.tsx",
-          "line": 85,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.28653dc1545f5d88",
       "source": "Sunucu hesabın silindi; cihazındaki profil adı temizlenemedi. Yeniden dene.",
       "locations": [
@@ -2507,11 +2398,6 @@
       "key": "ui.296e71a396fdd4cf",
       "source": "Karma",
       "locations": [
-        {
-          "file": "src/features/categories/LearningChoices.tsx",
-          "line": 165,
-          "kind": "jsx-text"
-        },
         {
           "file": "src/features/live/LiveScreen.tsx",
           "line": 666,
@@ -2723,23 +2609,12 @@
       ]
     },
     {
-      "key": "ui.2e51240a4b0e9bbd",
-      "source": "Önceki bağlantı:",
-      "locations": [
-        {
-          "file": "src/features/categories/PreparationScreen.tsx",
-          "line": 149,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.2e543945e10f70f9",
       "source": "Bu kategorideki yeni soruları tamamladın. Başka seçim yapabilir veya isteğe bağlı yeniden oynayabilirsin.",
       "locations": [
         {
           "file": "src/features/categories/preparation.ts",
-          "line": 178,
+          "line": 193,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -4290,17 +4165,6 @@
       ]
     },
     {
-      "key": "ui.4b176f1cad6dbe90",
-      "source": "Seçimini yap, yarışmaya başla",
-      "locations": [
-        {
-          "file": "src/features/categories/PreparationScreen.tsx",
-          "line": 109,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.4b48779dc0fc3c8e",
       "source": "olarak oynuyorsun.",
       "locations": [
@@ -4454,17 +4318,6 @@
       ]
     },
     {
-      "key": "ui.4d24ef8939dbef96",
-      "source": "Zorluk seç",
-      "locations": [
-        {
-          "file": "src/features/categories/PreparationScreen.tsx",
-          "line": 161,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.4d44ddfe58f93c00",
       "source": "Paylaşım açılamadı. Oda kodunu kopyalayabilirsin.",
       "locations": [
@@ -4527,28 +4380,6 @@
           "file": "src/features/online/AccountDeletionScreen.tsx",
           "line": 201,
           "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.4eefa71caa82e45c",
-      "source": "Zorluk Seviyesi",
-      "locations": [
-        {
-          "file": "src/features/categories/PreparationScreen.tsx",
-          "line": 121,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.4faa89983e7cc6b1",
-      "source": "Kategori seçimi",
-      "locations": [
-        {
-          "file": "src/features/categories/LearningChoices.tsx",
-          "line": 117,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -4840,17 +4671,6 @@
           "file": "src/domain/game/engine.ts",
           "line": 514,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.54f947177905bcdd",
-      "source": "Görülen sorularla yeniden oyna",
-      "locations": [
-        {
-          "file": "src/features/categories/PreparationScreen.tsx",
-          "line": 187,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -5156,7 +4976,7 @@
       "locations": [
         {
           "file": "src/features/categories/preparation.ts",
-          "line": 143,
+          "line": 153,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -6612,17 +6432,6 @@
       ]
     },
     {
-      "key": "ui.77ff499af34674fe",
-      "source": "Kategori seç",
-      "locations": [
-        {
-          "file": "src/features/categories/PreparationScreen.tsx",
-          "line": 50,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.7803e389eae0f70d",
       "source": "Bu oyuncunun turu henüz başlayamaz.",
       "locations": [
@@ -7570,17 +7379,6 @@
       ]
     },
     {
-      "key": "ui.8ad8d593c66f507b",
-      "source": "Zorluk filtresi",
-      "locations": [
-        {
-          "file": "src/features/categories/CategoriesScreen.tsx",
-          "line": 92,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.8aef25f02e154783",
       "source": "Toplam Skor",
       "locations": [
@@ -7599,17 +7397,6 @@
           "file": "src/domain/game/stages.ts",
           "line": 29,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.8b0b66851b4d0043",
-      "source": "Yeni tur tamamlandı",
-      "locations": [
-        {
-          "file": "src/features/categories/LearningChoices.tsx",
-          "line": 133,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -8677,17 +8464,6 @@
       ]
     },
     {
-      "key": "ui.9b7347fdb6ae4a44",
-      "source": "Sorular hazırlanıyor…",
-      "locations": [
-        {
-          "file": "src/features/categories/PreparationScreen.tsx",
-          "line": 174,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.9bef37684af3e991",
       "source": "Bilginle yüksel, arkadaşlarınla yarış!",
       "locations": [
@@ -9040,17 +8816,6 @@
           "file": "src/features/quiz/QuizScreen.tsx",
           "line": 258,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.a2c25fab3d5cd05f",
-      "source": "Devam eden bir yarışman var.",
-      "locations": [
-        {
-          "file": "src/features/categories/PreparationScreen.tsx",
-          "line": 198,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -9554,12 +9319,12 @@
       "locations": [
         {
           "file": "src/features/categories/preparation.ts",
-          "line": 105,
+          "line": 106,
           "kind": "presentation-property"
         },
         {
           "file": "src/features/categories/preparation.ts",
-          "line": 121,
+          "line": 124,
           "kind": "presentation-property"
         }
       ]
@@ -9981,17 +9746,6 @@
       ]
     },
     {
-      "key": "ui.b59f0a0b05635c5d",
-      "source": "Kategorilere Dön",
-      "locations": [
-        {
-          "file": "src/features/categories/PreparationScreen.tsx",
-          "line": 206,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.b5ac6e6afd3c14c9",
       "source": "Henüz belirlenmedi",
       "locations": [
@@ -10326,17 +10080,6 @@
       ]
     },
     {
-      "key": "ui.ba1b6ceb75742076",
-      "source": "Yarışmana dön",
-      "locations": [
-        {
-          "file": "src/features/categories/PreparationScreen.tsx",
-          "line": 200,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.ba1eaaef9b1af1b9",
       "source": "Demo işlem türü geçersiz.",
       "locations": [
@@ -10601,17 +10344,6 @@
           "file": "src/features/quiz/ResultsScreen.tsx",
           "line": 191,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.becab5f7d2d84d83",
-      "source": ", seçili",
-      "locations": [
-        {
-          "file": "src/components/game/CategoryCard.tsx",
-          "line": 25,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -10999,17 +10731,6 @@
       ]
     },
     {
-      "key": "ui.c5f98f6bd94179bb",
-      "source": "Bütün konulardan karışık bir tur",
-      "locations": [
-        {
-          "file": "src/features/categories/LearningChoices.tsx",
-          "line": 168,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.c5fb5c5afec74e6d",
       "source": "Yeni arkadaşlık isteğin var",
       "locations": [
@@ -11300,7 +11021,7 @@
       "locations": [
         {
           "file": "src/features/categories/preparation.ts",
-          "line": 130,
+          "line": 134,
           "kind": "presentation-property"
         }
       ]
@@ -12426,7 +12147,7 @@
       "locations": [
         {
           "file": "src/features/categories/preparation.ts",
-          "line": 179,
+          "line": 194,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -12773,17 +12494,6 @@
           "file": "src/domain/game/engine.ts",
           "line": 301,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.e9371667baa4ccd3",
-      "source": "Kategoriler",
-      "locations": [
-        {
-          "file": "src/features/categories/CategoriesScreen.tsx",
-          "line": 82,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -14039,7 +13749,7 @@
       "locations": [
         {
           "file": "src/features/categories/preparation.ts",
-          "line": 146,
+          "line": 156,
           "kind": "turkish-literal-needs-triage"
         }
       ]

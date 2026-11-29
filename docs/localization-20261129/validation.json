@@ -44,5 +44,13 @@
     "failed": 0,
     "drafts": 100,
     "scope": "source-export helper and 100 draft integrity, not full English gameplay"
+  },
+  "laterCategoryPresentation": {
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "targetedTestsPassed": 25,
+    "browserCategorySetup": "pending next CI",
+    "drafts": 160,
+    "messageKeys": 147
   }
 }

@@ -226,3 +226,55 @@ test("next editorial batch excludes all existing drafts and exports only unchang
   assert.throws(() => nextTranslationBatch("quran", 0));
   assert.throws(() => nextTranslationBatch("quran", 81));
 });
+
+test("catalogue presentation covers every stable category and preparation reason without changing Turkish labels", async () => {
+  const { categories, difficultyName } =
+    await import("../src/content/questions");
+  const { playCategories, childrenCategory } =
+    await import("../src/domain/game/play-categories");
+  const { learningTopicsV1 } =
+    await import("../src/content/questions/learning-topics-v1");
+  const { gameStages } = await import("../src/domain/game/stages");
+  const { preparationStatus } =
+    await import("../src/features/categories/preparation");
+  for (const category of [...categories, ...playCategories, childrenCategory]) {
+    assert.equal(
+      translate("tr", `category.${category.id}.title`),
+      category.title,
+    );
+    assert(translate("en", `category.${category.id}.title`).trim());
+  }
+  for (const category of playCategories)
+    assert.equal(
+      translate("tr", `category.${category.id}.subtitle`),
+      category.subtitle,
+    );
+  for (const topic of learningTopicsV1)
+    assert.equal(translate("tr", `topic.${topic.id}`), topic.title);
+  for (const stage of gameStages)
+    assert.equal(translate("tr", `stage.${stage.id}`), stage.title);
+  for (const difficulty of ["easy", "medium", "hard"] as const)
+    assert.equal(
+      translate("tr", `difficulty.${difficulty}`),
+      difficultyName[difficulty],
+    );
+  const selections = [
+    {},
+    { difficulty: "easy" as const },
+    { category: "mixed" as const },
+    { category: "mixed" as const, topic: "quran" as const },
+    { playCategory: "children" as const, difficulty: "easy" as const },
+    {
+      stage: "beginner" as const,
+      difficulty: "easy" as const,
+      category: "mixed" as const,
+    },
+    { category: "mixed" as const, difficulty: "easy" as const },
+  ];
+  for (const pool of [questionsV74, []])
+    for (const selection of selections) {
+      const status = preparationStatus(pool, selection);
+      assert.equal(translate("tr", status.messageKey), status.message);
+      assert.notEqual(translate("en", status.messageKey), status.message);
+    }
+});
