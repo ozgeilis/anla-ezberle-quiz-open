@@ -1,0 +1,705 @@
+[
+  {
+    "id": "q70-ahmed-b-hanbel-dogum",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "58514c35fc8967744332a04a039e8706f72edeac59cc123f06eaad850e4bace3",
+    "question": "Which birthplace does TDV give for Ahmad ibn Hanbal?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Baghdad"
+      },
+      {
+        "id": "o2",
+        "text": "Madinah"
+      },
+      {
+        "id": "o3",
+        "text": "Tus"
+      },
+      {
+        "id": "o4",
+        "text": "Gaza"
+      }
+    ],
+    "explanation": "The TDV biography states that Ahmad ibn Hanbal was born in Baghdad in 164 AH (780 CE), while also noting an account naming Merv.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-ahmed-b-hanbel-annesinin-adi",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "cc61d03627926b66c922b9fab3db1c29622b64cae502979f807d9d5fd0355768",
+    "question": "To which tribe did Ahmad ibn Hanbal's mother, Safiyyah bint Maymunah, belong?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Banu Sulaym"
+      },
+      {
+        "id": "o2",
+        "text": "Banu Asad"
+      },
+      {
+        "id": "o3",
+        "text": "Banu Azd"
+      },
+      {
+        "id": "o4",
+        "text": "Banu Shayban"
+      }
+    ],
+    "explanation": "The TDV biography identifies his mother as Safiyyah bint Maymunah of Banu Shayban and states that she raised him after his father's death.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-ahmed-b-hanbel-hoca",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "67b94754eacce081bf44a83667c4848fbf7b19bf567460981353fa2bcfd97297",
+    "question": "According to TDV, which teacher particularly taught Ahmad ibn Hanbal Islamic law and legal methodology?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hushaym ibn Bashir"
+      },
+      {
+        "id": "o2",
+        "text": "Waki ibn Al-Jarrah"
+      },
+      {
+        "id": "o4",
+        "text": "Abd Al-Razzaq ibn Hammam"
+      },
+      {
+        "id": "o3",
+        "text": "Imam Al-Shafi'i"
+      }
+    ],
+    "explanation": "TDV states that Ahmad ibn Hanbal learned Islamic law and its methodology from Imam Al-Shafi'i.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-ahmed-b-hanbel-yemen",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "f011c745ac4f90c06d2e20a02f9b37b048d53d6158275abacdbf616147f6f888",
+    "question": "To which region did Ahmad ibn Hanbal travel to study hadith with Abd Al-Razzaq ibn Hammam?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Egypt"
+      },
+      {
+        "id": "o2",
+        "text": "Yemen"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Andalus"
+      },
+      {
+        "id": "o4",
+        "text": "Anatolia"
+      }
+    ],
+    "explanation": "The TDV entry describes the difficult journey Ahmad ibn Hanbal made to Yemen to study with his hadith teacher Abd Al-Razzaq ibn Hammam.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-ahmed-b-hanbel-eser",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "98b5944c229b6917654741873c06b24cdd0a1ebd36ec3c4baa96b6d98556019d",
+    "question": "What is the name of Ahmad ibn Hanbal's extensive hadith collection?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Al-Sunan"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Musnad"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Muwatta"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Risalah"
+      }
+    ],
+    "explanation": "Al-Musnad, containing Ahmad ibn Hanbal's hadith reports, is among his best-known works.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-ahmed-b-hanbel-vefat",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "e55aaf6d0f4a694d4a4fcd6e4c2a073a090bddf98324cc5837a77bb18dd9dec2",
+    "question": "In which city did Ahmad ibn Hanbal die?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Kufa"
+      },
+      {
+        "id": "o2",
+        "text": "Damascus"
+      },
+      {
+        "id": "o3",
+        "text": "Cairo"
+      },
+      {
+        "id": "o4",
+        "text": "Baghdad"
+      }
+    ],
+    "explanation": "The TDV biography records Ahmad ibn Hanbal's death in Baghdad in 241 AH (855 CE).",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-gazzali-dogum",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "c5cbc7596eb5be2712f88d21b3630d3ffe74381b4b40561472f281a3d9afdac0",
+    "question": "In which city of Khurasan was Al-Ghazali born?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Balkh"
+      },
+      {
+        "id": "o3",
+        "text": "Tus"
+      },
+      {
+        "id": "o1",
+        "text": "Nishapur"
+      },
+      {
+        "id": "o2",
+        "text": "Merv"
+      }
+    ],
+    "explanation": "The TDV biography records Al-Ghazali's birth in Tus in the Khurasan region in 450 AH (1058 CE).",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-gazzali-lakap",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "ae79cc968cd906cc5e2b88392179d3b9074bdeafbfcad4c64af3884da08532a3",
+    "question": "Which epithet appears alongside Zayn Al-Din in the introduction to TDV's biography of Al-Ghazali?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Shaykh Al-Ra'is"
+      },
+      {
+        "id": "o4",
+        "text": "Sultan Al-Ulama"
+      },
+      {
+        "id": "o1",
+        "text": "Hujjat Al-Islam"
+      },
+      {
+        "id": "o2",
+        "text": "Imam Al-Haramayn"
+      }
+    ],
+    "explanation": "The TDV entry lists Hujjat Al-Islam among Al-Ghazali's honorific titles.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-gazzali-ihya",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "4fefc7a8cdca76ddaef1a5acb3af4d6e12cd1725b3146e3f57baf78be127628e",
+    "question": "Which work did Al-Ghazali arrange in four main sections: worship, customs, destructive traits and saving virtues?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Al-Iqtisad fi Al-I'tiqad"
+      },
+      {
+        "id": "o4",
+        "text": "Ihya Ulum Al-Din"
+      },
+      {
+        "id": "o1",
+        "text": "Tahafut Al-Falasifah"
+      },
+      {
+        "id": "o2",
+        "text": "Maqasid Al-Falasifah"
+      }
+    ],
+    "explanation": "The TDV entry on Ihya Ulum Al-Din explains its four main parts: acts of worship, customs, destructive behavior and saving virtues.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-gazzali-sam",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0c5ffb16e76680246e12b09995dc63ba725ba175dbe1ef7c2b65f8fd8abbd3f8",
+    "question": "According to TDV's account of his own narrative, to which city did Al-Ghazali go after Baghdad for retreat in the Umayyad Mosque?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Madinah"
+      },
+      {
+        "id": "o3",
+        "text": "Damascus"
+      },
+      {
+        "id": "o1",
+        "text": "Jerusalem"
+      },
+      {
+        "id": "o2",
+        "text": "Cairo"
+      }
+    ],
+    "explanation": "TDV states that Al-Ghazali went from Baghdad to Damascus and spent about two years there in worship and spiritual discipline.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-gazzali-kudus",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "8ce030c9aa3a4ea7a3c773aec04a0240b4f9e4931ea56634b9182ba17dc68934",
+    "question": "According to his narrative in Al-Munqidh as reported by TDV, in which city did Al-Ghazali spend time in retreat after Damascus?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Jerusalem"
+      },
+      {
+        "id": "o1",
+        "text": "Makkah"
+      },
+      {
+        "id": "o3",
+        "text": "Madinah"
+      },
+      {
+        "id": "o4",
+        "text": "Ta'if"
+      }
+    ],
+    "explanation": "The TDV entry states that Al-Ghazali went from Damascus to Jerusalem and continued his life of retreat there.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-gazzali-kimya",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "53dc7e3d765c80d294f7ba98f4febdf82a16332445d5989e799da63b81ae7ee5",
+    "question": "Which of Al-Ghazali's works on ethics and religious life was written in Persian?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Al-Mustasfa"
+      },
+      {
+        "id": "o1",
+        "text": "Kimiya-yi Sa'adat"
+      },
+      {
+        "id": "o2",
+        "text": "Ihya Ulum Al-Din"
+      },
+      {
+        "id": "o3",
+        "text": "Tahafut Al-Falasifah"
+      }
+    ],
+    "explanation": "The TDV entry states that Kimiya-yi Sa'adat was written in Persian and is related to the Ihya in its organization of subjects.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q71-kurban-kalb",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "c322cbef984193257456c28026844c6aafb8f5095c94772401b58d91bfd85ab4",
+    "question": "Which condition, sufficiently held in the heart, gives a ritual sacrifice its intention as worship?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sincerity"
+      },
+      {
+        "id": "o2",
+        "text": "God-consciousness"
+      },
+      {
+        "id": "o3",
+        "text": "Trust in Allah"
+      },
+      {
+        "id": "o4",
+        "text": "Intention"
+      }
+    ],
+    "explanation": "The TDV entry on sacrifice explains that what matters is the intention in the heart; stating it verbally is not a requirement.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q71-kurban-vek",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "cbc52c0cb6a591bc01f8691026869056f58657795fbd0bc1db8e6d53f0d2ee14",
+    "question": "What term denotes authorizing someone else to perform the slaughter of a ritual sacrifice on one's behalf?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hibah"
+      },
+      {
+        "id": "o2",
+        "text": "Kafalah"
+      },
+      {
+        "id": "o4",
+        "text": "Hawalah"
+      },
+      {
+        "id": "o3",
+        "text": "Wakalah"
+      }
+    ],
+    "explanation": "Someone unable to slaughter their own sacrificial animal may authorize another person to do so. The question asks for the term for this representative authority.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q71-kurban-koyun",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "93d05394e2135125e9b9635da7417ea26b993661def642397fb936c2b327cc1e",
+    "question": "In Hanafi practice, a sheep counts as how many people's separate shares of a ritual sacrifice?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Seven"
+      },
+      {
+        "id": "o2",
+        "text": "One"
+      },
+      {
+        "id": "o1",
+        "text": "Two"
+      },
+      {
+        "id": "o3",
+        "text": "Three"
+      }
+    ],
+    "explanation": "According to the TDV entry, a sheep or goat may be sacrificed for one person. Conditions for sharing larger livestock are different.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q71-kurban-buyuk",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "287e7836835277d360e374fbd8c7422cf6b7d6b93d01847c530b6fa266fbfb00",
+    "question": "Under the shared position of the Hanafi, Shafi'i and Hanbali schools, what is the maximum number of people who may share a cattle sacrifice?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Seven"
+      },
+      {
+        "id": "o2",
+        "text": "Three"
+      },
+      {
+        "id": "o3",
+        "text": "Ten"
+      },
+      {
+        "id": "o4",
+        "text": "Twelve"
+      }
+    ],
+    "explanation": "The TDV entry records that these schools allow up to seven people to share cattle, buffalo or camels, while noting a different Maliki ruling.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q71-kurban-tur",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "000b4aaefdd83c3775a657446a2e4323b985c4bce92a5a745253506a2fcb5132",
+    "question": "Which of these animals belongs to a species accepted for ritual sacrifice?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Chicken"
+      },
+      {
+        "id": "o4",
+        "text": "Goat"
+      },
+      {
+        "id": "o1",
+        "text": "Horse"
+      },
+      {
+        "id": "o2",
+        "text": "Gazelle"
+      }
+    ],
+    "explanation": "The TDV entry lists sheep, goats, cattle, buffalo and camels as sacrificial animals; chickens and geese are not included.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q71-kurban-cins",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "976f7db19e3bad4a6cec166dc003e85c8a40f72356f3e5d74f6d258831660d9c",
+    "question": "How does TDV assess whether a sacrificial animal is male or female?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Validity is unchanged, though a preference for merit may differ"
+      },
+      {
+        "id": "o1",
+        "text": "Validity is unchanged, though slaughter dates may differ"
+      },
+      {
+        "id": "o2",
+        "text": "Validity is unchanged, though the minimum age may differ"
+      },
+      {
+        "id": "o4",
+        "text": "Validity is unchanged, though health requirements may differ"
+      }
+    ],
+    "explanation": "Being male or female does not by itself change validity for eligible species. TDV reports a preference for males among sheep and females among other species; age and health requirements are not separate rules based on sex.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retains the distinction between validity and reported preference; species-specific age and health rules are not changed by sex."
+    }
+  },
+  {
+    "id": "q71-kurban-sahip",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c39716a9bed9568e286a28dfb7b56cc617ac3e395a89070b8f3baee3809284aa",
+    "question": "In the three-part sharing tradition described by TDV, to whom is the second portion given as a gift?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The owner and household"
+      },
+      {
+        "id": "o3",
+        "text": "Poor people who have not offered a sacrifice"
+      },
+      {
+        "id": "o4",
+        "text": "Groups travelling for Hajj"
+      },
+      {
+        "id": "o2",
+        "text": "Friends and relatives"
+      }
+    ],
+    "explanation": "In TDV's account, the first portion goes to the household, the second to friends and relatives, and the third to poor people who have not offered a sacrifice. This is not a fixed, unchangeable ratio; needs may affect distribution. Separate rules for vowed and expiatory sacrifices are outside this question.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Preserves the customary, flexible three-part distribution and excludes separate vowed/expiatory sacrifice rules."
+    }
+  },
+  {
+    "id": "new74-general-001",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "fa8e475e2e247ec4806c6a98b26fc349d1523a1d07fde8c1ac4e49b0fc3fe175",
+    "question": "What is principally sought through Istikharah prayer and supplication?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Asking Allah to grant what is good in a matter"
+      },
+      {
+        "id": "o2",
+        "text": "Forgiveness for a committed sin"
+      },
+      {
+        "id": "o3",
+        "text": "Rain during a drought"
+      },
+      {
+        "id": "o4",
+        "text": "Knowledge of a religious ruling"
+      }
+    ],
+    "explanation": "Istikharah seeks a good outcome in a matter from Allah; it is not a way of obtaining certain knowledge of the unseen.",
+    "batchId": "general-020-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Istikharah is asking for good, not guaranteed knowledge of the unseen; no promise of dream revelation is added."
+    }
+  }
+]

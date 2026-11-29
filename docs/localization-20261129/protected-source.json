@@ -73,7 +73,6 @@
     "src/features/ranking/useLeaderboard.ts",
     "src/features/online/leaderboard.ts",
     "src/storage/startNotice.ts",
-    "src/features/live/types.ts",
     "src/features/live/useLiveRoom.ts",
     "src/domain/live",
     ":(exclude)supabase/migrations/20261129190033_live_content_scope_localization.sql",
@@ -110,5 +109,6 @@
     "behavior": "add contentScope from immutable room dataset; exact function hash guard",
     "appliedToHosted": false,
     "isolatedAcceptance": "pending CI"
-  }
+  },
+  "liveTypeBoundary": "Only optional contentScope response metadata added; all existing type fields preserved. Source byte comparison after removing this addition is recorded in online-result-boundaries.json."
 }

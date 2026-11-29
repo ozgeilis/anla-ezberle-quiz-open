@@ -1,3 +1,7 @@
+import generalBatch020 from "./en-batch-general-020.json";
+import historyBatch020 from "./en-batch-history-020.json";
+import prophetsBatch020 from "./en-batch-prophets-020.json";
+import quranBatch020 from "./en-batch-quran-020.json";
 import generalBatch019 from "./en-batch-general-019.json";
 import historyBatch019 from "./en-batch-history-019.json";
 import prophetsBatch019 from "./en-batch-prophets-019.json";
@@ -108,6 +112,10 @@ export const englishSampleTranslations: readonly QuestionTranslation[] = [
 ];
 export const englishTranslations: readonly QuestionTranslation[] = [
   ...englishSampleTranslations,
+  ...generalBatch020,
+  ...historyBatch020,
+  ...prophetsBatch020,
+  ...quranBatch020,
   ...generalBatch019,
   ...historyBatch019,
   ...prophetsBatch019,

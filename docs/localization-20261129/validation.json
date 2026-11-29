@@ -35,11 +35,7 @@
     "localizationRun": 46279898509,
     "v74IsolatedAcceptanceRun": 46279898477,
     "conclusion": "success",
-    "browserLocales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ],
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
     "viewportWidth": 390,
     "fullSuitePassed": 518
   },
@@ -98,11 +94,7 @@
     "commit": "9cd6b64",
     "run": 46283054826,
     "conclusion": "success",
-    "locales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ],
+    "locales": ["tr-TR", "en-US", "fr-FR"],
     "formsSubmitCredentials": false,
     "visualInspection": [
       "en-US-english-verification.png",
@@ -238,11 +230,7 @@
     "v74Run": 46288228291,
     "conclusion": "success",
     "fullTestsPassed": 532,
-    "browserLocales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ]
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"]
   },
   "soloAndPlayerCheckpoint": {
     "drafts": 640,
@@ -263,11 +251,7 @@
     "localizationRun": 46290281259,
     "v74Run": 46290281232,
     "conclusion": "success",
-    "browserLocales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ],
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
     "physicalDeviceTested": false
   },
   "rankingAndTenthBatches": {
@@ -289,11 +273,7 @@
     "v74Run": 46291860767,
     "conclusion": "success",
     "fullTestsPassed": 535,
-    "browserLocales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ],
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
     "visualInspection": "en-US personal records, 390px",
     "physicalDeviceTested": false
   },
@@ -359,11 +339,7 @@
     "v74Run": 46294259093,
     "fullTestsPassed": 538,
     "conclusion": "success",
-    "browserLocales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ],
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
     "physicalDeviceTested": false
   },
   "liveAsyncAndFifteenthBatches": {
@@ -401,11 +377,7 @@
     "v74Run": 46296469341,
     "fullTestsPassed": 542,
     "conclusion": "success",
-    "browserLocales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ],
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
     "physicalDeviceTested": false
   },
   "seventeenthThroughNineteenthBatches": {
@@ -427,16 +399,35 @@
     "forwardPrepared": true,
     "rollbackPrepared": true,
     "isolatedSqlAcceptance": "pending CI",
-    "clientEnglishLiveProjection": "pending",
+    "clientEnglishLiveProjection": "wired; no draft runtime opt-in; absent scope rejected",
     "originalSupabaseFilesPreserved": true,
     "originalDefinitionSha256": "81f54e92fe90043c641fcb83c35d4101c79368f4de742d82a80c416d424d3db6",
-    "forwardDefinitionSha256": "dde2e653dcef5b2f5a4aaebf695c4b8bf04f9237035cc79686d31f2a15082dda"
+    "forwardDefinitionSha256": "dde2e653dcef5b2f5a4aaebf695c4b8bf04f9237035cc79686d31f2a15082dda",
+    "firstSqlRun": {
+      "run": 46298764940,
+      "conclusion": "failure",
+      "reason": "synthetic fixture bank activation lacked content approval",
+      "correction": "approval inside rolled-back isolated transaction only; rerun pending"
+    }
   },
   "checkpoint1360Ci": {
     "commit": "a5a588176a8d23cfd0649b3fd267ba35e65a13fc",
     "localizationRun": 46297373021,
     "v74Run": 46297372903,
     "conclusion": "success",
+    "physicalDeviceTested": false
+  },
+  "liveProjectionAndTwentiethBatches": {
+    "drafts": 1680,
+    "perOriginalCategory": 420,
+    "sourceComparedByAgent": 1680,
+    "remainingToTranslate": 1320,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "targetedTestsPassed": 41,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "hostedMigrationApplied": false,
     "physicalDeviceTested": false
   }
 }

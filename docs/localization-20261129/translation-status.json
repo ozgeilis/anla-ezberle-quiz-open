@@ -1,12 +1,12 @@
 {
   "turkishQuestions": 3000,
-  "englishDrafts": 1600,
+  "englishDrafts": 1680,
   "initialSampleDrafts": 80,
-  "sourceFingerprintAndOptionIdentityValidated": 1600,
-  "sourceComparedByAgent": 1600,
+  "sourceFingerprintAndOptionIdentityValidated": 1680,
+  "sourceComparedByAgent": 1680,
   "independentlyExpertApproved": 0,
   "releaseApprovedEnglishQuestions": 0,
-  "remainingToTranslate": 1400,
+  "remainingToTranslate": 1320,
   "translatedUiKeys": 1384,
   "batches": {
     "initial-sample-quran": {
@@ -106,6 +106,106 @@
         "q49-biruni-001",
         "q59-katib-kesf",
         "q68-buhari-vefat"
+      ],
+      "releaseApproved": 0
+    },
+    "general-020-20261129": {
+      "questionIds": [
+        "q70-ahmed-b-hanbel-dogum",
+        "q70-ahmed-b-hanbel-annesinin-adi",
+        "q70-ahmed-b-hanbel-hoca",
+        "q70-ahmed-b-hanbel-yemen",
+        "q70-ahmed-b-hanbel-eser",
+        "q70-ahmed-b-hanbel-vefat",
+        "q70-gazzali-dogum",
+        "q70-gazzali-lakap",
+        "q70-gazzali-ihya",
+        "q70-gazzali-sam",
+        "q70-gazzali-kudus",
+        "q70-gazzali-kimya",
+        "q71-kurban-kalb",
+        "q71-kurban-vek",
+        "q71-kurban-koyun",
+        "q71-kurban-buyuk",
+        "q71-kurban-tur",
+        "q71-kurban-cins",
+        "q71-kurban-sahip",
+        "new74-general-001"
+      ],
+      "releaseApproved": 0
+    },
+    "history-020-20261129": {
+      "questionIds": [
+        "q69-selmanifarisi-vali",
+        "q69-abdullahbomerbhattab-hafsa",
+        "q69-abdullahbomerbhattab-uhud",
+        "q69-abdullahbomerbhattab-hendek",
+        "q69-abdullahbomerbhattab-hadis",
+        "q69-abdullahbomerbhattab-zincir",
+        "q71-hatice-anne",
+        "q71-hatice-tahire",
+        "q71-hatice-meysere",
+        "q71-fatima-zehra",
+        "q71-fatima-betul",
+        "q71-aise-anne",
+        "q71-aise-kunye",
+        "q71-aise-ifk",
+        "new74-history-001",
+        "new74-history-002",
+        "new74-history-003",
+        "new74-history-004",
+        "new74-history-005",
+        "new74-history-006"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-020-20261129": {
+      "questionIds": [
+        "new74-prophets-168",
+        "new74-prophets-169",
+        "new74-prophets-170",
+        "new74-prophets-171",
+        "new74-prophets-172",
+        "new74-prophets-173",
+        "new74-prophets-174",
+        "new74-prophets-175",
+        "new74-prophets-176",
+        "new74-prophets-177",
+        "new74-prophets-178",
+        "new74-prophets-179",
+        "new74-prophets-180",
+        "new74-prophets-181",
+        "new74-prophets-182",
+        "new74-prophets-183",
+        "new74-prophets-184",
+        "new74-prophets-185",
+        "new74-prophets-186",
+        "new74-prophets-187"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-020-20261129": {
+      "questionIds": [
+        "q67-kasas-22",
+        "q67-kasas-23",
+        "q67-kasas-24",
+        "q67-kasas-26",
+        "q67-kasas-27",
+        "q67-kasas-29",
+        "q67-kasas-30",
+        "q67-kasas-34",
+        "q67-kasas-38",
+        "q67-kasas-40",
+        "q67-kasas-76",
+        "q67-kasas-77",
+        "q67-kasas-78",
+        "q67-kasas-81",
+        "q67-kasas-83",
+        "q67-kasas-88",
+        "q67-ankebut-2",
+        "q67-ankebut-3",
+        "q67-ankebut-6",
+        "q67-ankebut-8"
       ],
       "releaseApproved": 0
     },
@@ -2012,6 +2112,30 @@
   },
   "editorialFlags": [
     {
+      "id": "q71-kurban-cins",
+      "note": "Retains the distinction between validity and reported preference; species-specific age and health rules are not changed by sex."
+    },
+    {
+      "id": "q71-kurban-sahip",
+      "note": "Preserves the customary, flexible three-part distribution and excludes separate vowed/expiatory sacrifice rules."
+    },
+    {
+      "id": "new74-general-001",
+      "note": "Istikharah is asking for good, not guaranteed knowledge of the unseen; no promise of dream revelation is added."
+    },
+    {
+      "id": "new74-prophets-170",
+      "note": "Preserves the source caveat connecting this passage to later related verses; not a universal independent ruling on seeking forgiveness."
+    },
+    {
+      "id": "new74-prophets-179",
+      "note": "Preserves the stated hasan gharib grading attributed to Al-Tirmidhi; no upgrading to sahih or invented reference."
+    },
+    {
+      "id": "q67-kasas-88",
+      "note": "Allah Himself follows the Turkish source zat wording; it is a paraphrase, not a quotation of an authorised English rendering or a new interpretation of divine attributes."
+    },
+    {
       "id": "q70-safii-dogum",
       "note": "Preserves the named source’s preference for Gaza and its acknowledgement of the Ashkelon account."
     },
@@ -2448,24 +2572,24 @@
   },
   "categoryAndDifficultyAllDrafts": {
     "quran": {
-      "easy": 142,
-      "medium": 237,
-      "hard": 21
+      "easy": 146,
+      "medium": 252,
+      "hard": 22
     },
     "prophets": {
-      "easy": 125,
-      "medium": 181,
-      "hard": 94
+      "easy": 136,
+      "medium": 184,
+      "hard": 100
     },
     "history": {
       "easy": 62,
-      "medium": 192,
-      "hard": 146
+      "medium": 206,
+      "hard": 152
     },
     "general": {
-      "easy": 141,
-      "medium": 173,
-      "hard": 86
+      "easy": 147,
+      "medium": 185,
+      "hard": 88
     }
   },
   "fullEnglishReady": false,

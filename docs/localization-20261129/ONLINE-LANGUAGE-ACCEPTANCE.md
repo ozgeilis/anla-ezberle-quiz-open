@@ -30,18 +30,26 @@ notices, scoring/results, podium labels, leave confirmation and accessibility la
 Topic, difficulty/stage and badge IDs stay canonical. The podium's existing sort
 locale, ties, timers, room eligibility, reward calculations and transport are intact.
 
-The existing LiveRoom contract does not expose a dataset/bank identity. English
-question/history presentation therefore displays unavailable copy instead of
-assuming that a restored room belongs to the globally current bank. English new-room,
-join/start and replay controls are guarded while English readiness is incomplete.
-Automatic incoming/restored room handling is unchanged; this is not a server-side
-membership restriction. No hosted contract or flag was changed.
+LiveRoom now accepts optional contentScope metadata. The exact hosted response was
+inspected read-only and still omits this field. A hash-guarded additive migration
+and exact inverse are prepared locally; the isolated SQL fixture must pass before
+any separate hosted approval is requested.
 
-The source-protection inventory was narrowed from the entire live directory to its
-transport, types and domain rules so the requested view can be translated. Five live
-operation callbacks (share, WhatsApp, copy, settings change and availability) retain
-their original ASTs, alongside the existing 34 operation checks. This change does
-not declare the whole LiveScreen byte-identical.
+The view projects English only for explicit bank-v74 scope and exact original
+prompt, version and shuffled option ID/text pairs. A current review must be the
+actual room review in playing/reveal phase for the actual current question. A
+history review must be an actual entry in a completed room. Both require matching
+canonical answer key and original explanation. Prompt projection adds no answer
+key. Normal application calls reject drafts. Missing scope, old banks and mismatched
+or unapproved text show unavailable copy; no Turkish fallback is introduced.
+
+English new-room/join/start/replay controls stay guarded while English readiness is
+incomplete. Incoming/restored room handling remains unchanged; this is not a hosted
+membership restriction. The original transport/domain code and command bodies are
+preserved. LiveRoom's only type addition is optional contentScope; a source comparison
+removes that exact addition and verifies that all previous type bytes remain equal.
+The existing 39 operation callback AST comparisons continue to pass. Provider-owned
+receipt announcements and full signed-in bilingual accessibility remain unaccepted.
 
 ## Round preference changes
 
@@ -68,3 +76,17 @@ Actual three-locale Chromium guest live-room/code-preservation checks are added 
 this checkpoint's CI. No login credentials are submitted or hosted requests allowed
 by the browser fixture. Full English 10-question rounds and differing-language
 opponents remain unaccepted. readiness.json remains false.
+
+## Latest local proof and first SQL attempt
+
+The 41-test localization/live/timer/ad-completion selection, TypeScript and whole
+repository lint pass for the live projection. It tests source mismatch, absent/old
+scope, draft rejection, original server option order, actual released-review object
+identity, changed key/explanation rejection and unchanged source payloads. The first
+SQL CI attempt failed on a synthetic bank activation lacking fixture-only content
+approval. The fixture correction is inside the rolled-back isolated transaction;
+no hosted bank/flag changed. The new SQL rerun is pending.
+
+Real Chromium at commit 13a48e8 passed tr-TR/en-US/fr-FR guest views, device/manual
+language behavior and live invitation-code preservation. This does not exercise
+signed-in English live gameplay. All English release-readiness gates remain false.

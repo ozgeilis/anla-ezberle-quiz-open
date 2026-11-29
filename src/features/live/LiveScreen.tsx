@@ -1,5 +1,12 @@
 import { useRoundLanguage } from "../../localization/useRoundLanguage";
-import { englishReleaseReady } from "../../localization/questions/catalog";
+import {
+  englishReleaseReady,
+  TranslationUnavailable,
+} from "../../localization/questions/catalog";
+import {
+  localizedLiveQuestion,
+  localizedLiveReview,
+} from "../../localization/questions/live-presentation";
 import { useLanguage } from "../../localization/LanguageProvider";
 import {
   presentLiveText,
@@ -9,7 +16,7 @@ import {
 } from "../../localization/live-presentation";
 import { useAudioObservation } from "../audio/useAudioObservation";
 import { liveAudioCues } from "../audio/events";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   AccessibilityInfo,
   Linking,
@@ -228,10 +235,29 @@ function LiveController({
     language,
   );
   const englishUnavailable = language === "en" && !englishReleaseReady;
-  const announcement = useRef({ questionLanguage, tr });
+  const presentation = useMemo(() => {
+    if (!room?.question) return null;
+    try {
+      return {
+        question: localizedLiveQuestion(room, room.question, questionLanguage),
+        review: room.review
+          ? localizedLiveReview(
+              room,
+              room.question,
+              room.review,
+              questionLanguage,
+            )
+          : null,
+      };
+    } catch (error) {
+      if (error instanceof TranslationUnavailable) return null;
+      throw error;
+    }
+  }, [room, questionLanguage]);
+  const announcement = useRef({ questionLanguage, presentation, tr });
   useEffect(() => {
-    announcement.current = { questionLanguage, tr };
-  }, [questionLanguage, tr]);
+    announcement.current = { questionLanguage, presentation, tr };
+  }, [questionLanguage, presentation, tr]);
   const completed = room?.state === "completed";
   useAudioObservation(
     room
@@ -260,9 +286,11 @@ function LiveController({
       AccessibilityInfo.announceForAccessibility(
         announcement.current.questionLanguage === "tr"
           ? `Soru ${room.position}. ${room.question.prompt}`
-          : announcement.current.tr("language.unavailable"),
+          : announcement.current.presentation
+            ? `${announcement.current.tr("live.question", { number: room.position, total: room.settings.count })}. ${announcement.current.presentation.question.prompt}`
+            : announcement.current.tr("language.unavailable"),
       );
-  }, [room?.position, room?.question]);
+  }, [room?.position, room?.question, room?.settings.count]);
   const localWeb =
     Platform.OS === "web" &&
     /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
@@ -832,7 +860,7 @@ function LiveController({
                 </Txt>
               </Jewel>
             ) : room.state === "playing" && room.question ? (
-              questionLanguage === "en" ? (
+              !presentation ? (
                 <Card>
                   <Txt accessibilityRole="alert">
                     {tr("language.unavailable")}
@@ -906,11 +934,11 @@ function LiveController({
                       weight="heavy"
                       style={{ textAlign: "center" }}
                     >
-                      {room.question.prompt}
+                      {presentation.question.prompt}
                     </Txt>
                   </Card>
                   <View style={{ gap: 12 }}>
-                    {room.question.options.map((option, i) => {
+                    {presentation.question.options.map((option, i) => {
                       const chosen =
                           (room.answer?.optionId ?? live.pending?.optionId) ===
                           option.id,
@@ -1034,7 +1062,9 @@ function LiveController({
                       onPress={() => void live.send()}
                     />
                   )}
-                  {room.review && <Review review={room.review} />}
+                  {presentation.review && (
+                    <Review review={presentation.review} />
+                  )}
                 </>
               )
             ) : completed ? (
@@ -1167,32 +1197,49 @@ function LiveController({
                   variant="outline"
                   onPress={() => setShowReview(!showReview)}
                 />
-                {showReview && questionLanguage === "en" && (
-                  <Card>
-                    <Txt>{tr("language.unavailable")}</Txt>
-                  </Card>
-                )}
                 {showReview &&
-                  questionLanguage === "tr" &&
-                  room.history.map((h) => (
-                    <Card key={h.position} style={{ gap: 12 }}>
-                      <Txt weight="heavy" size={18}>
-                        {h.position}. {h.question.prompt}
-                      </Txt>
-                      <Txt color={theme.muted}>
-                        {tr("live.selection")}{" "}
-                        {h.question.options.find((o) => o.id === h.optionId)
-                          ?.text ?? tr("live.unanswered")}{" "}
-                        {tr("live.correctAnswer")}{" "}
-                        {
-                          h.question.options.find(
-                            (o) => o.id === h.correctOptionId,
-                          )?.text
-                        }
-                      </Txt>
-                      <Review review={h} />
-                    </Card>
-                  ))}
+                  room.history.map((h) => {
+                    try {
+                      const question = localizedLiveQuestion(
+                        room,
+                        h.question,
+                        questionLanguage,
+                      );
+                      const review = localizedLiveReview(
+                        room,
+                        h.question,
+                        h,
+                        questionLanguage,
+                      );
+                      return (
+                        <Card key={h.position} style={{ gap: 12 }}>
+                          <Txt weight="heavy" size={18}>
+                            {h.position}. {question.prompt}
+                          </Txt>
+                          <Txt color={theme.muted}>
+                            {tr("live.selection")}{" "}
+                            {question.options.find((o) => o.id === h.optionId)
+                              ?.text ?? tr("live.unanswered")}{" "}
+                            {tr("live.correctAnswer")}{" "}
+                            {
+                              question.options.find(
+                                (o) => o.id === h.correctOptionId,
+                              )?.text
+                            }
+                          </Txt>
+                          <Review review={review} />
+                        </Card>
+                      );
+                    } catch (error) {
+                      if (!(error instanceof TranslationUnavailable))
+                        throw error;
+                      return (
+                        <Card key={h.position}>
+                          <Txt>{tr("language.unavailable")}</Txt>
+                        </Card>
+                      );
+                    }
+                  })}
               </>
             ) : (
               <Jewel>

@@ -25,9 +25,9 @@ server request field and does not establish hosted bilingual acceptance.
 Live English content remains explicitly unavailable until dataset identity is
 resolved; the new view guard is not a hosted permission or membership change.
 
-LiveRoom currently has no dataset/bankVersion field in its public type. Latest known
-quiz_private.live_view response must be inspected against the exact hosted definition
-before a change. A conservative future proposal is an additive contentScope field
+LiveRoom now accepts an optional contentScope response field for compatibility with
+older servers. The exact hosted definition was inspected read-only before preparing
+the additive contentScope field
 mapped from the room's stored dataset, never from the globally current dataset.
 Existing room manifests, answers, keys, rewards, history and RPC permissions stay intact.
 
@@ -48,7 +48,8 @@ The CLI-created migration `20261129190033_live_content_scope_localization.sql`
 now prepares the additive response field, with an exact prior/next function hash
 guard and an inverse rollback in `live-content-scope-rollback.sql`. It is not
 applied to any hosted project. Isolated SQL verification is pending CI; the live
-client still does not consume English content. Never infer v74 from current flags.
+client projection is wired but rejects missing scope and unapproved drafts. Never
+infer v74 from current flags.
 
 ## Auth emails
 
@@ -88,3 +89,8 @@ the immutable-source comparison. No successful SQL result is claimed yet.
 
 Primary guidance: [Supabase function security](https://supabase.com/docs/guides/database/functions)
 and [local database testing](https://supabase.com/docs/guides/local-development/testing/overview).
+
+The first isolated CI attempt (46298764940) reached the new fixture but rejected
+its test-only global-bank switch with “Explicit content release approval required”.
+The corrected fixture grants approval to its synthetic v74 bank only inside the
+rolled-back transaction. That correction is not a hosted release approval.

@@ -28,6 +28,8 @@ export interface LiveSettings {
   seconds: 10 | 15 | 20;
 }
 export interface LiveRoom {
+  /** Optional for older servers/rooms; never infer this from current global flags. */
+  contentScope?: string;
   id: string;
   code: string;
   hostId: string | null;

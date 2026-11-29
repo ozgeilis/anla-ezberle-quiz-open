@@ -38,6 +38,8 @@ DECLARE a uuid; item record; v jsonb; snapshot jsonb;
 BEGIN
  SELECT (value->>0)::uuid INTO a FROM quiz_private.v72_test_state WHERE key='actors';
  -- Deliberately different from old v73 rooms: never infer scope from the global setting.
+ -- Synthetic fixture approval only; this transaction is rolled back in the isolated DB.
+ UPDATE quiz_private.bank_release_approval SET content_approved=true WHERE dataset='bank-v74';
  UPDATE quiz_private.live_config SET dataset='bank-v74';
  FOR item IN SELECT * FROM localization_scope_rooms LOOP
   v=quiz_private.live_view(a,item.id)-'serverNow';

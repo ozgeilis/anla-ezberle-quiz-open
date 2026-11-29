@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-1,600 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
+1,680 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 1,400 questions plus remaining online/live presentation and
+gameplay is not ready: 1,320 questions plus remaining presentation and hosted
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -27,7 +27,7 @@ translation-status.json; this is a draft PR, not a release candidate.
 - Canonical 3,000 questions: `src/content/questions/questions-v74.ts`.
   `registry.ts` resolves historical banks separately. Option orders and canonical
   option IDs control grading; array index must never be assumed to mean `o1..o4`.
-- `OnlineMatch.scope` carries bank-v74; live-room types currently omit an explicit
+- `OnlineMatch.scope` carries bank-v74; live-room types accept optional contentScope, but the hosted response still omits
   dataset identity. Server grading uses stored manifests/option IDs, never translated
   prose. Backend transition options are in BACKEND-PLAN.md.
 
@@ -71,11 +71,11 @@ Four subsequent batches add 20 distinct drafts per original category; a second s
 of 20 per category brings the total to 240; a third batch of 20 per category brings it to 320. The batch
 exporter skips every existing draft and refuses to overwrite prior evidence.
 
-All 640 were compared against the frozen Turkish wording while drafting. Identity,
+At the historical 640-draft checkpoint, all 640 were compared against the frozen Turkish wording while drafting. Identity,
 source fingerprint, source version, distinct option text, correct-option identity
 and interpolation validation passed. These checks are not proof of religious or
 linguistic correctness. Independent expert approval: zero; release-approved English
-questions: zero. The 2,360 remaining questions have **not** been translated. No fake
+questions: zero. At that checkpoint, 2,360 questions had not yet been translated. No fake
 English copies, source regeneration, per-language IDs or answer-key changes were made.
 
 The initial sample intentionally includes old corrected option-ID arrangements;
@@ -489,8 +489,8 @@ Preceding head 2aec1d3 passed all 538 automated tests and three-locale Chromium
 
 ## Sixteenth content batch
 
-A further 80 source-compared English drafts bring the count to 1,600 (340 per
-original category), with 1,400 remaining. All original question/option IDs, keys,
+At the sixteenth checkpoint, a further 80 drafts brought the count to 1,360
+(340 per original category), with 1,640 remaining. All original question/option IDs, keys,
 versions and source fingerprints remain unchanged. Named meal wording, muhkam
 terminology, stylised motif origins and defined legal concepts are explicitly
 flagged for review. The 32-test localization suite and structural audit pass;
@@ -508,7 +508,7 @@ guest invitation-code view), and isolated v74 SQL/HTTP acceptance. Runs:
 [localization 46296469323](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/46296469323)
 and [v74 46296469341](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/46296469341).
 This is not hosted bilingual gameplay or physical-device acceptance. The later
-1,600-draft batch passed its 32 targeted localization tests and TypeScript locally.
+1,360-draft batch passed its 32 targeted localization tests and TypeScript locally.
 
 ### Seventeenth through nineteenth controlled batches
 
@@ -518,3 +518,15 @@ Specialist terminology, named-commentary renderings and qualified historical
 accounts are flagged for editorial review. Technical hadith labels stay in two
 prompts to avoid giving away the answer through an explanatory English label.
 There are 1,600 drafts, zero release approvals and 1,400 translations still missing.
+
+### Twentieth content batches and live projection
+
+There are now 1,680 drafts (420 per original category), zero release approvals and
+1,320 still missing. The live view now projects exact v74 prompt/options and only
+server-released current/history explanations. Missing optional contentScope, older
+banks, mismatched source or unapproved drafts produce explicit unavailable copy.
+Existing commands, answer IDs, clocks, rewards and history records are unchanged.
+The hosted contract has not changed; the prepared additive migration and inverse
+are pending isolated CI. A first synthetic test failed because its deliberate
+global-bank switch lacked fixture-only content approval; the fixture was corrected
+inside its rolled-back local transaction. No hosted approval or flag was changed.
