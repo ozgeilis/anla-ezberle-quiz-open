@@ -47,3 +47,9 @@ A private CSV derived from the latest official 782-row export contains exactly t
 The first prepared CSV was rejected by Play with an invalid header error. It contained a three-byte UTF-8 BOM absent from both the official sample and the current export. Removing only those three bytes preserved all 782 rows and twelve selected data types. The corrected UTF-8 file was reselected and Play showed “CSV dosyası başarıyla yüklendi” with Import enabled. This verifies file validation, not import, save, attestation or publication. The owner is completing the import.
 
 PR #34 Preview was subsequently opened through the existing Vercel account. The new Android SDK data/consent/age paragraph, revision date and server-dependent signup wording were visually verified; main/deployment approval is still pending.
+
+## 2026-11-29 saved owner declaration checkpoint
+
+The owner reimported the byte-correct UTF-8 CSV after the unsaved tab reset. All twelve types and OAuth were retained; draft save succeeded. The completed processing form reached Preview, listing the twelve collected types, five shared SDK types, TLS, account-delete and privacy URLs. After the approved PR #34 deployment and actual live-policy browser verification, the owner personally completed final Save. Play displayed Change saved; submit from Publishing overview. This is a saved declaration awaiting review, not an approved/public Data Safety update. No review send occurred.
+
+PR #34 is merged at61868e3 after all nine Actions jobs plus Vercel passed; the owner separately approved CI-only PR #35 at90f3df3. The Production policy is now live and its Android advertising paragraph was verified in Chrome. Earlier pending/unapproved statements above describe the historical preparation checkpoints.
