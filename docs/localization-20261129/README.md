@@ -216,8 +216,8 @@ notification read state, request body or provider subscription was changed.
 
 ## Remaining mandatory work
 
-1. Finish sample semantic/source review, then translate the other 2,360 questions in
-   traceable batches without regenerating the current 640. Mark ambiguous items for
+1. Finish sample semantic/source review, then translate the other 1,800 questions in
+   traceable batches without regenerating the current 1,200. Mark ambiguous items for
    review; approve only genuinely reviewed content.
 2. Complete every remaining UI/domain/error/email/notification message and dynamic
    date/number formatting. The candidate inventory still contains untranslated text.
