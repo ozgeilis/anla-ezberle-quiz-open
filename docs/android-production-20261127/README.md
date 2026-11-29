@@ -90,3 +90,11 @@ The new production gate is closed pending exact QA APK and payload verification.
 - PR #34 Vercel Preview text was verified in the actual browser, including the full Android NPA/G/TFUA/first-party-ID paragraph. The narrow main/Vercel approval was requested only after these checks; no merge/deployment has occurred.
 - Play was refreshed on 2026-11-28: Production inactive with access granted, uploaded version codes 6, 5 and 2, highest 6. Alpha 0.1.0(6) remains distributed. Its 9/178 field is country coverage, not a tester count. Code 7 remains an unreserved candidate; no AAB exists.
 - Owner selected broader Production distribution; the exact countries are requested and have not been selected. Android, iOS and other worktrees are preserved.
+
+## 2026-11-29 owner decisions and CI blocker
+
+- Owner imported the corrected CSV. A fresh Play form export was compared with the prepared file: all 782 question/response rows match, twelve selected data types, zero differences. Final attestation/save is still pending; no legal declaration is inferred from import.
+- Owner explicitly approved only PR #34 main/Vercel publication and selected all supported Google Play countries/regions for Production preparation. Production availability is not yet saved; no upload/review approval was given.
+- PR #34 has eight failed Actions checks, despite successful local checks and Vercel Preview. Actual job logs show Playwright 1.56.1 (settings/canonical) and 1.59.0 (audio Chromium) cannot install browsers on ubuntu26.04-x64. The affected browser tests did not start. Main was not merged with failed checks.
+- A separate draft PR #35, commit 30689f557052a6789a80169d162530475b6df997, changes only three standard hosted runner labels to ubuntu-24.04 and the corresponding CI documentation. No SDK/test logic/security permission changes. Its real Actions runs are in progress. This separate CI main merge still needs narrow owner approval after verification; PR #34 approval does not cover it.
+- Chrome native UI access timed out twice after interruption; owner asked to check Mac/Chrome access. No new AAB, store save, main merge, Alpha or hosted backend change occurred.
