@@ -590,7 +590,7 @@
     "runtimeDraftOptIn": false,
     "fullEnglishGameplayAccepted": false,
     "nativePhysicalAccepted": false,
-    "browser": "pending next CI",
+    "browser": "passed real Chromium tr-TR/en-US/fr-FR guest demo entry copy and horizontal overflow checks",
     "fixtureCorrection": "Object identity assertion replaced with deep content equality for independent registry projections; no application correction required."
   },
   "checkpoint3000Ci": {
@@ -607,5 +607,24 @@
     "languageRoutingImplemented": false,
     "installedInHostedAuth": false,
     "realEmailAcceptance": false
+  },
+  "englishCollisionAudit": {
+    "drafts": 3000,
+    "normalizedPromptCollisions": 0,
+    "withinQuestionNormalizedOptionCollisions": 0,
+    "semanticEquivalenceCertified": false
+  },
+  "checkpointDemoCi": {
+    "commit": "3a5ffcf3e521906c78f68fe51b2af505d3b88b30",
+    "localizationRun": 46306355821,
+    "v74AndLiveScopeRun": 46306355834,
+    "conclusion": "success",
+    "fullTestsPassed": 546,
+    "isolatedServerTestsPassed": 40,
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
+    "englishDemoEntryCopy": true,
+    "fullEnglishGameplayAccepted": false,
+    "physicalDeviceTested": false,
+    "visualInspection": "en-US-english-demo.png at 390px: English labels, wrapped text and no visible clipping"
   }
 }

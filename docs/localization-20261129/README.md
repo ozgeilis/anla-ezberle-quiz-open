@@ -651,3 +651,16 @@ new demo fixture mistakenly asserted object identity for registry projections;
 its corrected assertion compares immutable content, and the two-player 20-answer
 fixture now verifies 1,000/900-point canonical results with draft presentation.
 This is an automated fixture, not native or physical game acceptance.
+
+### Latest verified code checkpoint
+
+Commit `3a5ffcf` passed TypeScript, whole-repository lint, all 546 automated
+tests and real Chromium tr-TR/en-US/fr-FR checks, now including the English
+prototype demo entry and 390px horizontal-overflow guard:
+[localization CI](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/46306355821).
+[Isolated v74/live acceptance](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/46306355834)
+also passed 40 server tests. A separate normalized text audit found zero duplicate
+English prompts and zero within-question option collisions across 3,000 drafts.
+These are structural/presentation checks, not full semantic or physical acceptance.
+There are 195 editorial notes and zero release approvals; the English release
+check correctly exits with ENGLISH_RELEASE_BLOCKED.

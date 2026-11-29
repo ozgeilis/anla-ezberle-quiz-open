@@ -48,8 +48,8 @@ incomplete. Incoming/restored room handling remains unchanged; this is not a hos
 membership restriction. The original transport/domain code and command bodies are
 preserved. LiveRoom's only type addition is optional contentScope; a source comparison
 removes that exact addition and verifies that all previous type bytes remain equal.
-The existing 39 operation callback AST comparisons continue to pass. Provider-owned
-receipt announcements and full signed-in bilingual accessibility remain unaccepted.
+The existing 39 operation callback AST comparisons continue to pass. The answer-receipt announcement now takes view-supplied translated copy;
+full signed-in bilingual/native accessibility remains unaccepted.
 
 ## Round preference changes
 
@@ -96,3 +96,19 @@ field, repeated application, exact rollback, unexpected-definition rejection,
 pre-reveal secrecy and original room/profile/reward records all passed. The same
 code passed full localization/browser CI 46299555976. This supersedes the pending
 SQL rerun note above; no hosted migration or release flag was applied.
+
+## Complete draft bank and prototype presentation
+
+All 3,000 English question drafts are present, but runtime continues to require
+release approval. Demo lobby/results, banner captions and the spoken live
+acknowledgement use the dictionary too. A two-player automated demo fixture
+plays 20 answers through the real duel machine with explicit unit-only draft
+projection; the unchanged canonical results are 1,000 and 900. It is not
+physical or hosted game acceptance. The English demo renderer no longer forces
+Turkish and rejects missing, historical or unapproved English content explicitly.
+
+The shared language preference is not yet a hosted per-user/per-device push
+language. In-app invitation/notification presentation is translated; remotely
+rendered operating-system push payloads must not be called accepted in English.
+Do not enable general push, change device ownership, or write language metadata
+on a hosted service without the separate rollout plan and approval.

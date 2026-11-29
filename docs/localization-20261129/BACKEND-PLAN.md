@@ -122,3 +122,16 @@ The first isolated CI attempt (46298764940) reached the new fixture but rejected
 its test-only global-bank switch with “Explicit content release approval required”.
 The corrected fixture grants approval to its synthetic v74 bank only inside the
 rolled-back transaction. That correction is not a hosted release approval.
+
+## Remotely rendered notification copy
+
+In-app notification cards translate stable notification kinds while preserving
+actor names, IDs, recipient ownership and read state. That does not translate
+a push payload already rendered by a server. Before claiming full native
+English notification support, prepare a tr/en-only presentation preference
+scoped to the existing device registration, with authenticated ownership,
+legacy fallback and two-account/device-isolation tests. The server must use
+trusted event kinds and canonical IDs, not accept arbitrary client notification
+text. Preserve opt-outs, blocked-player rules, deduplication, links and quiet
+behaviour. No hosted schema, registration, general-push flag or sender changes
+are made in this PR; any proposal needs isolated acceptance and live approval.
