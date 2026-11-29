@@ -1,0 +1,702 @@
+[
+  {
+    "id": "e150-history-006",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "318d8d41edb92c5d9ed7496bcb9afcd67892349740f86ea8f4a0d987b9e1e9d3",
+    "question": "What meaning is associated with the Arabic root from which the word Ansar is derived?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Making an agreement"
+      },
+      {
+        "id": "o4",
+        "text": "Consulting"
+      },
+      {
+        "id": "o2",
+        "text": "Helping"
+      },
+      {
+        "id": "o1",
+        "text": "Migrating"
+      }
+    ],
+    "explanation": "Ansar is derived from the root nasr, associated with helping.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-007",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1d1aecbe7a8842f43742d69133158ff997f00386cb1a801d864fdb80eae0ccdf",
+    "question": "What are the two main tribes of Madinah to which the Ansar belonged?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Quraysh and Thaqif"
+      },
+      {
+        "id": "o2",
+        "text": "Aws and Khazraj"
+      },
+      {
+        "id": "o3",
+        "text": "Ad and Thamud"
+      },
+      {
+        "id": "o4",
+        "text": "Tamim and Tayy"
+      }
+    ],
+    "explanation": "The two main tribes of the Ansar were Aws and Khazraj.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-009",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "e55050559636bca8b74cd0587280968537f065ce9b70c24713d1cbe6d0077e64",
+    "question": "Which Companion accompanied Prophet Muhammad on the Hijrah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Uthman"
+      },
+      {
+        "id": "o2",
+        "text": "Abu Bakr"
+      },
+      {
+        "id": "o3",
+        "text": "Bilal"
+      },
+      {
+        "id": "o4",
+        "text": "Khalid ibn al-Walid"
+      }
+    ],
+    "explanation": "Abu Bakr accompanied the Prophet on the Hijrah journey.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-010",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "45bf09360ca5783eff5a9173aaa47554c510b5ab38c592d196ed3e03b8addaa5",
+    "question": "Which mosque in Madinah is associated with the Sacred Chamber containing the Prophet's grave?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Aqsa Mosque"
+      },
+      {
+        "id": "o2",
+        "text": "The Prophet's Mosque"
+      },
+      {
+        "id": "o3",
+        "text": "Quba Mosque"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Masjid al-Haram"
+      }
+    ],
+    "explanation": "The Sacred Chamber containing the Prophet's grave is associated with the Prophet's Mosque in Madinah. Quba Mosque is a separate building.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-011",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "2bd329caa0c02c6b14c1411f698fb292457c5e4eeafce450203acd31b7a86834",
+    "question": "Which mosque did the Prophet help build during the Hijrah journey before entering Madinah?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Al-Aqsa Mosque"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Masjid al-Haram"
+      },
+      {
+        "id": "o2",
+        "text": "Quba Mosque"
+      },
+      {
+        "id": "o1",
+        "text": "The Prophet's Mosque"
+      }
+    ],
+    "explanation": "During the Hijrah, the Prophet took part in building the mosque at Quba before entering the centre of Madinah.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-012",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "7ca00bd837b1fb2175f8e2f29e4525f415c5d152a6f758cc5d57fe4864320922",
+    "question": "What was the focus of the education given at the Suffah by the Prophet and the teachers he appointed?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Poetry and public speaking"
+      },
+      {
+        "id": "o3",
+        "text": "Trade and arithmetic"
+      },
+      {
+        "id": "o4",
+        "text": "Tribal genealogies"
+      },
+      {
+        "id": "o2",
+        "text": "The Qur'an and religious knowledge"
+      }
+    ],
+    "explanation": "Teaching the Qur'an and religious knowledge was important at the Suffah. Its members working or acquiring other skills is a separate matter from this educational focus.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-013",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "ebbf5bc56e5351f5272e4ede49a7ed960d5ae46699c4c414bc8a02a290b6f0bd",
+    "question": "According to TDV, what did able members of the Suffah sell to help support themselves?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Grain"
+      },
+      {
+        "id": "o2",
+        "text": "Firewood"
+      },
+      {
+        "id": "o1",
+        "text": "Cloth"
+      },
+      {
+        "id": "o3",
+        "text": "Leather"
+      }
+    ],
+    "explanation": "TDV's Suffah article describes able members contributing to their livelihood through daytime work such as carrying water and selling firewood they brought in.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-014",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "c6e198f9c83b5f7c5721516be81d23162695068b778b5078f291f8c6125ad7d2",
+    "question": "In Ad-Duha 93:8, which blessing concerning his material circumstances is the Prophet reminded of?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Becoming the commander of an army"
+      },
+      {
+        "id": "o3",
+        "text": "Becoming the ruler of a country"
+      },
+      {
+        "id": "o4",
+        "text": "Becoming the keeper of a treasury"
+      },
+      {
+        "id": "o2",
+        "text": "Being enriched after poverty"
+      }
+    ],
+    "explanation": "This verse of Surah Ad-Duha recalls being found poor and then enriched.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-015",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "96bc830fa97769abb3af2587801e88d4ea6c932ee1a9789efb2b6f9be433e26f",
+    "question": "In which economic activity did Khadijah form a partnership with Prophet Muhammad?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Trade"
+      },
+      {
+        "id": "o1",
+        "text": "Agriculture"
+      },
+      {
+        "id": "o3",
+        "text": "Weaving"
+      },
+      {
+        "id": "o4",
+        "text": "Pottery"
+      }
+    ],
+    "explanation": "Khadijah formed a trading partnership with Prophet Muhammad and sent him with a trading caravan to Sham.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-016",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "78f7a757207888b4bb7ecae9741b4db7a810dd6882bb98bb5341660ba2725f23",
+    "question": "Which wife supported Prophet Muhammad after he received the first revelation?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hafsah"
+      },
+      {
+        "id": "o2",
+        "text": "Khadijah"
+      },
+      {
+        "id": "o3",
+        "text": "Safiyyah"
+      },
+      {
+        "id": "o4",
+        "text": "Umm Salamah"
+      }
+    ],
+    "explanation": "Khadijah supported the Prophet after the first revelation.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-017",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "847ab81c8078d6a2c697ca11e40588841dc1acc40f12c2b3002adc15e959a28a",
+    "question": "In which month of the Hijri calendar did the Battle of Badr take place?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Muharram"
+      },
+      {
+        "id": "o2",
+        "text": "Ramadan"
+      },
+      {
+        "id": "o3",
+        "text": "Rajab"
+      },
+      {
+        "id": "o4",
+        "text": "Shawwal"
+      }
+    ],
+    "explanation": "The Battle of Badr took place in Ramadan in the second year after the Hijrah.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-018",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "2d0366b411b8378157d8da894ddd1969ec270b73fd6c9c78d7f9dc8864657865",
+    "question": "According to TDV, who was sent to bring news of the victory at Badr to Madinah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ali ibn Abi Talib and Az-Zubayr ibn al-Awwam"
+      },
+      {
+        "id": "o3",
+        "text": "Ammar ibn Yasir and Abdullah ibn Masud"
+      },
+      {
+        "id": "o4",
+        "text": "Musab ibn Umayr and Sad ibn Muadh"
+      },
+      {
+        "id": "o2",
+        "text": "Zayd ibn Harithah and Abdullah ibn Rawahah"
+      }
+    ],
+    "explanation": "TDV's Battle of Badr article states that the Prophet sent Zayd ibn Harithah and Abdullah ibn Rawahah to Madinah to announce the victory. Those sent on reconnaissance were different people.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-019",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "a3d7bbca2e99348a33fad9065704ac1e65ce1b8eda84240da793131a4879d68f",
+    "question": "Where did the main force opposing the Muslims at the Battle of Badr come from?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Sana'a"
+      },
+      {
+        "id": "o2",
+        "text": "Makkah"
+      },
+      {
+        "id": "o1",
+        "text": "Ta'if"
+      },
+      {
+        "id": "o3",
+        "text": "Jerusalem"
+      }
+    ],
+    "explanation": "The Quraysh army opposing the Muslims at Badr came from Makkah.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-020",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "301d840e408f74776db381657e676bae06c12e5eb38a00a935bd8aaa1150a22e",
+    "question": "In which year after the Hijrah did the Battle of Uhud take place?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "2"
+      },
+      {
+        "id": "o2",
+        "text": "3"
+      },
+      {
+        "id": "o3",
+        "text": "5"
+      },
+      {
+        "id": "o4",
+        "text": "8"
+      }
+    ],
+    "explanation": "The Battle of Uhud took place in the third year after the Hijrah.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-021",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "b549314511ef67e4bf4e17aa5d6849e04d8a40aa56c5f690f8c38bf8b3e7b572",
+    "question": "Around which mountain was the battle against the Makkan polytheists near Madinah in 3 AH / 625 CE fought?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Jabal an-Nur"
+      },
+      {
+        "id": "o3",
+        "text": "Mount Thawr"
+      },
+      {
+        "id": "o4",
+        "text": "Mount Arafat"
+      },
+      {
+        "id": "o2",
+        "text": "Mount Uhud"
+      }
+    ],
+    "explanation": "The Battle of Uhud, fought in the third year after the Hijrah, in 625 CE, took place around Mount Uhud north of Madinah.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-023",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "097907d1e20f1a50a03bc10d229a83384ca06862648c03b31f90f3539782d042",
+    "question": "In which year after the Hijrah was the Treaty of Hudaybiyyah concluded?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "2"
+      },
+      {
+        "id": "o2",
+        "text": "6"
+      },
+      {
+        "id": "o3",
+        "text": "3"
+      },
+      {
+        "id": "o4",
+        "text": "8"
+      }
+    ],
+    "explanation": "The Treaty of Hudaybiyyah was concluded in the sixth year after the Hijrah.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-024",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "844368e17b8ebf7f71c06d7b6b691cd8900ec0a6675a0a51a036eda9a1dc4ec7",
+    "question": "Near which city was the Treaty of Hudaybiyyah concluded?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Madinah"
+      },
+      {
+        "id": "o3",
+        "text": "Ta'if"
+      },
+      {
+        "id": "o4",
+        "text": "Khaybar"
+      },
+      {
+        "id": "o2",
+        "text": "Makkah"
+      }
+    ],
+    "explanation": "Hudaybiyyah is the area near Makkah that gave the treaty its name.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-025",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "ab40732dc754879aa0c44b51f8c74711a91ed2f9ca158d2df2faad3b779227f8",
+    "question": "What was sprinkled from a rihdan to dry ink quickly in old official documents?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Rih, a fine drying sand"
+      },
+      {
+        "id": "o1",
+        "text": "Gum arabic"
+      },
+      {
+        "id": "o3",
+        "text": "Water thickened with tragacanth"
+      },
+      {
+        "id": "o4",
+        "text": "Melted beeswax"
+      }
+    ],
+    "explanation": "Rih is fine sand that helps writing ink dry.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-026",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "b6f8bedc3e6f007e96f0d0ed701ed8310ffafc18e8113bb5808c65997a8c5902",
+    "question": "In TDV's account, by what other name is the First Pledge of Aqabah known?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Bay'at ar-Ridwan"
+      },
+      {
+        "id": "o3",
+        "text": "Hilf al-Fudul"
+      },
+      {
+        "id": "o4",
+        "text": "The Constitution of Madinah"
+      },
+      {
+        "id": "o2",
+        "text": "Bay'at an-Nisa"
+      }
+    ],
+    "explanation": "The First Pledge of Aqabah is also known as Bay'at an-Nisa because it did not include matters relating to warfare. This name does not mean that only women took part in the pledge.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-history-028",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "f18f6f1e1d065182890349d21f6eabb7fc335015c541ea64fbc3266350a1bbef",
+    "question": "Which Companion was sent to Madinah as a teacher of the Qur'an after the First Pledge of Aqabah?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Bilal ibn Rabah"
+      },
+      {
+        "id": "o2",
+        "text": "Musab ibn Umayr"
+      },
+      {
+        "id": "o1",
+        "text": "Abdullah ibn Masud"
+      },
+      {
+        "id": "o3",
+        "text": "Zayd ibn Harithah"
+      }
+    ],
+    "explanation": "After the First Pledge of Aqabah, the Prophet sent Musab ibn Umayr to Madinah to teach the Qur'an and Islam.",
+    "batchId": "history-002-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

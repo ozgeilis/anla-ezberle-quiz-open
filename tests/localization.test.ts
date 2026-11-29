@@ -399,3 +399,77 @@ test("localized deletion instructions require explicit confirmation and preserve
   assert.match(presentDeletionText("en", text), /account was not deleted/);
   assert.equal(presentDeletionText("en", ""), "");
 });
+
+test("ad privacy guidance translates every existing consent block without changing consent decisions", async () => {
+  const { consentBlockMessage } =
+    await import("../src/features/ads/consentFlow");
+  const { presentAdPrivacyText } =
+    await import("../src/localization/ad-privacy-presentation");
+  const context = {
+    enabled: true,
+    loaded: true,
+    busy: false,
+    playing: false,
+    foreground: true,
+    path: "/",
+  };
+  const cases = [
+    { enabled: false },
+    { loaded: false },
+    { busy: true },
+    { playing: true },
+    { foreground: false },
+    { path: "/quiz" },
+  ];
+  for (const change of cases) {
+    const text = consentBlockMessage({ ...context, ...change }, true)!;
+    assert.equal(presentAdPrivacyText("tr", text), text);
+    assert.notEqual(
+      presentAdPrivacyText("en", text),
+      translate("en", "ads.error.generic"),
+    );
+    assert.notEqual(presentAdPrivacyText("en", text), text);
+  }
+  assert.equal(consentBlockMessage(context, true), null);
+  assert.equal(presentAdPrivacyText("en", ""), "");
+  assert.match(translate("en", "ads.error.denied"), /without ads/);
+  assert.match(translate("en", "ads.privacy.att"), /IDFA is not used/);
+});
+
+test("every badge has English presentation without altering IDs, goals, eligibility or Turkish source", async () => {
+  const { badgeCatalog } = await import("../src/domain/achievements/catalog");
+  const { badgeCopy, localizedBadgeState, localizedBadgeProgress } =
+    await import("../src/localization/badge-presentation");
+  const { achievements } = await import("../src/domain/achievements/evaluate");
+  const { localizedSubjectTitle } =
+    await import("../src/localization/subject-presentation");
+  const original = JSON.stringify(badgeCatalog);
+  for (const b of badgeCatalog) {
+    assert.deepEqual(badgeCopy(b, "tr"), {
+      title: b.title,
+      description: b.description,
+    });
+    const en = badgeCopy(b, "en");
+    assert(en.title && en.description);
+    assert.notEqual(en.title, b.title);
+  }
+  const states = achievements([]);
+  for (const badge of states) {
+    const state = localizedBadgeState(badge, "en");
+    assert(["Earned", "Coming Soon", "Locked"].includes(state.label));
+    if (badge.group === "seasonal" && !badge.available)
+      assert.equal(
+        localizedBadgeProgress(badge, "en"),
+        "Progress will start when this set opens.",
+      );
+  }
+  assert.equal(JSON.stringify(badgeCatalog), original);
+  assert.equal(
+    localizedSubjectTitle("en", "Kur'an ve Dualar"),
+    "Qur'an and Supplications",
+  );
+  assert.equal(
+    localizedSubjectTitle("tr", "Kur'an ve Dualar"),
+    "Kur'an ve Dualar",
+  );
+});

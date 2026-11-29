@@ -8,7 +8,7 @@
     "Dynamic templates and backend/email templates need a separate manual audit",
     "Proper names, usernames and source publication titles must not be blindly translated"
   ],
-  "uniqueCandidates": 1034,
+  "uniqueCandidates": 978,
   "rows": [
     {
       "key": "ui.000f20fcc1738181",
@@ -149,17 +149,6 @@
           "file": "src/features/online/InboxScreen.tsx",
           "line": 85,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.02cade4b80507d93",
-      "source": "Bu cihazdaki tamamlanan turlar",
-      "locations": [
-        {
-          "file": "src/features/profile/PlayerStatsGrid.tsx",
-          "line": 27,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -378,17 +367,6 @@
         {
           "file": "src/features/ads/AdProvider.tsx",
           "line": 180,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.08089c52e9ce8f5f",
-      "source": "En fazla üç sosyal rozet seçebilirsin.",
-      "locations": [
-        {
-          "file": "src/features/achievements/ProfileAchievements.tsx",
-          "line": 101,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -694,11 +672,6 @@
           "kind": "presentation-property"
         },
         {
-          "file": "src/features/achievements/AchievementsScreen.tsx",
-          "line": 121,
-          "kind": "presentation-property"
-        },
-        {
           "file": "src/features/online/InboxScreen.tsx",
           "line": 163,
           "kind": "presentation-property"
@@ -910,17 +883,6 @@
       ]
     },
     {
-      "key": "ui.11bde37226c6da89",
-      "source": "Bu test sürümü yalnız Google’ın test reklamlarını kullanır.",
-      "locations": [
-        {
-          "file": "src/features/ads/AdPrivacySettings.tsx",
-          "line": 18,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.11c874ca9d6fe5d9",
       "source": "Canlı Yarışmada Tam İsabet",
       "locations": [
@@ -950,17 +912,6 @@
           "file": "src/domain/achievements/catalog.ts",
           "line": 87,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.1232a9da0618e8bc",
-      "source": "Reklam izinlerini yeniden kontrol et",
-      "locations": [
-        {
-          "file": "src/features/ads/AdPrivacySettings.tsx",
-          "line": 25,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -1460,17 +1411,6 @@
       ]
     },
     {
-      "key": "ui.1e5e5e880a997623",
-      "source": "Reklamlar hazır değil. Gerekli izinler ana sayfada kontrol edilir; istersen burada yeniden deneyebilirsin.",
-      "locations": [
-        {
-          "file": "src/features/ads/AdPrivacySettings.tsx",
-          "line": 52,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.1f1e6d5143178667",
       "source": "Profilime dön",
       "locations": [
@@ -1496,11 +1436,6 @@
       "key": "ui.1f77b946be717e7b",
       "source": "Henüz yok",
       "locations": [
-        {
-          "file": "src/features/profile/PlayerStatsGrid.tsx",
-          "line": 47,
-          "kind": "turkish-literal-needs-triage"
-        },
         {
           "file": "src/features/ranking/PersonalRecords.tsx",
           "line": 51,
@@ -1630,17 +1565,6 @@
       ]
     },
     {
-      "key": "ui.20feee43bedd72c7",
-      "source": "Gizlilik kontrolleri tamamlandı. Uygun reklam alanlarında reklam gösterilebilir.",
-      "locations": [
-        {
-          "file": "src/features/ads/AdPrivacySettings.tsx",
-          "line": 51,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.210899afe33cc6b7",
       "source": "Yarışmaya hazırsın!",
       "locations": [
@@ -1730,17 +1654,6 @@
           "file": "src/app/privacy.tsx",
           "line": 83,
           "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.22d2db8027ae03ae",
-      "source": "Rozet albümünü aç",
-      "locations": [
-        {
-          "file": "src/features/achievements/ProfileAchievements.tsx",
-          "line": 64,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -2057,17 +1970,6 @@
       ]
     },
     {
-      "key": "ui.294346780f839a76",
-      "source": "İlerleme için hesabına giriş yap.",
-      "locations": [
-        {
-          "file": "src/features/achievements/AchievementsScreen.tsx",
-          "line": 169,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.295b7a91811e63e0",
       "source": "Yeşil Yolcu",
       "locations": [
@@ -2152,17 +2054,6 @@
           "file": "src/domain/achievements/catalog.ts",
           "line": 330,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.2abf25f926df0f48",
-      "source": "Albümünden kazandığın en fazla üç rozeti vitrinine seç.",
-      "locations": [
-        {
-          "file": "src/features/achievements/ProfileAchievements.tsx",
-          "line": 60,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -2350,17 +2241,6 @@
           "file": "src/storage/schema.ts",
           "line": 321,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.2fe00fbb1aa0e62e",
-      "source": "Google gizlilik formu bölgende sunuluyorsa izinlerini yukarıdaki düğmeyle değiştirebilir veya geri alabilirsin.",
-      "locations": [
-        {
-          "file": "src/features/ads/AdPrivacySettings.tsx",
-          "line": 43,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -2629,17 +2509,6 @@
           "file": "src/features/duel/DuelScreen.tsx",
           "line": 35,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.361509c8af6cdb35",
-      "source": "Herkese açık başarılar ·",
-      "locations": [
-        {
-          "file": "src/features/achievements/PublicAchievements.tsx",
-          "line": 18,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -3153,17 +3022,6 @@
       ]
     },
     {
-      "key": "ui.3f77233433e4451c",
-      "source": "Yeni rozet!",
-      "locations": [
-        {
-          "file": "src/features/achievements/RewardBanner.tsx",
-          "line": 55,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.4011e2581ba6f6a0",
       "source": "Başarı Oranı",
       "locations": [
@@ -3273,11 +3131,6 @@
         {
           "file": "src/features/online/PlayersScreen.tsx",
           "line": 122,
-          "kind": "jsx-text"
-        },
-        {
-          "file": "src/features/profile/PlayerIdentityCard.tsx",
-          "line": 76,
           "kind": "jsx-text"
         },
         {
@@ -3468,17 +3321,6 @@
       ]
     },
     {
-      "key": "ui.465270d9ff1f275b",
-      "source": "Rozet Vitrini ·",
-      "locations": [
-        {
-          "file": "src/features/achievements/ProfileAchievements.tsx",
-          "line": 43,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.46aaad080ec46add",
       "source": "E-posta gönderim sınırına ulaşıldı. Bir süre sonra yeniden dene.",
       "locations": [
@@ -3578,17 +3420,6 @@
       ]
     },
     {
-      "key": "ui.49117ad822da7f12",
-      "source": "Arkadaşlarına açık çevrimiçi koleksiyon",
-      "locations": [
-        {
-          "file": "src/features/achievements/ProfileAchievements.tsx",
-          "line": 70,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.4a33b8cbd7f4f2cf",
       "source": "Kişisel geçmişim",
       "locations": [
@@ -3671,22 +3502,6 @@
       ]
     },
     {
-      "key": "ui.4b652e3fdee3ccc2",
-      "source": "Çevrimiçi rozetlerimi paylaş",
-      "locations": [
-        {
-          "file": "src/features/achievements/ProfileAchievements.tsx",
-          "line": 77,
-          "kind": "jsx-text"
-        },
-        {
-          "file": "src/features/achievements/ProfileAchievements.tsx",
-          "line": 79,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.4b6d19bdd017f281",
       "source": "Ustalar Arenası",
       "locations": [
@@ -3705,17 +3520,6 @@
           "file": "src/features/duel/DuelScreen.tsx",
           "line": 492,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.4bc65e254bb93853",
-      "source": "Gizlilik koşulları uygunsa ana sayfada ve tur sonrasında reklam gösterilir; soru sırasında reklam gösterilmez. Doğum tarihin veya yaşın istenmez; reklamlar herkes için kişiselleştirilmemiş ve genel izleyiciye uygun içerikle istenir.",
-      "locations": [
-        {
-          "file": "src/features/ads/AdPrivacySettings.tsx",
-          "line": 19,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -3870,17 +3674,6 @@
           "file": "src/features/online/AuthEmailScreen.tsx",
           "line": 98,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.51e08c86d3aaa140",
-      "source": "Arkadaş ekle",
-      "locations": [
-        {
-          "file": "src/features/profile/FriendsPreview.tsx",
-          "line": 72,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -4061,17 +3854,6 @@
         {
           "file": "src/features/online/notifications.ts",
           "line": 43,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.555dc22c683799b1",
-      "source": "Oynanan Oyun",
-      "locations": [
-        {
-          "file": "src/features/profile/PlayerStatsGrid.tsx",
-          "line": 36,
           "kind": "presentation-property"
         }
       ]
@@ -4282,11 +4064,6 @@
           "file": "src/features/online/PlayersScreen.tsx",
           "line": 223,
           "kind": "presentation-property"
-        },
-        {
-          "file": "src/features/profile/FriendsPreview.tsx",
-          "line": 83,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -4298,17 +4075,6 @@
           "file": "src/features/ranking/RankingScreen.tsx",
           "line": 345,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.5c012f1ac473b83e",
-      "source": "Rozet ödül bildirimini kapat",
-      "locations": [
-        {
-          "file": "src/features/achievements/RewardBanner.tsx",
-          "line": 39,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -4598,17 +4364,6 @@
       ]
     },
     {
-      "key": "ui.62d1fcb47b9d65ec",
-      "source": "Günlük Seri",
-      "locations": [
-        {
-          "file": "src/features/profile/PlayerStatsGrid.tsx",
-          "line": 70,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.62e93a4750b2595d",
       "source": "Apple doğrulaması başlatılamadı.",
       "locations": [
@@ -4638,17 +4393,6 @@
           "file": "src/features/online/PlayersScreen.tsx",
           "line": 278,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.62ffe7e4927fe7dd",
-      "source": "Rozet",
-      "locations": [
-        {
-          "file": "src/features/achievements/AchievementsScreen.tsx",
-          "line": 102,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -4856,17 +4600,6 @@
       ]
     },
     {
-      "key": "ui.6779d6f181750a69",
-      "source": "Vitrinden çıkar",
-      "locations": [
-        {
-          "file": "src/features/achievements/AchievementsScreen.tsx",
-          "line": 175,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.679399931492b9be",
       "source": "Google girişi için güncel uygulama derlemesi gerekli.",
       "locations": [
@@ -4927,17 +4660,6 @@
           "file": "src/features/online/notification-cards/NotificationSectionTabs.tsx",
           "line": 18,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.694848ac11dfa6fe",
-      "source": "Rozet Vitrini",
-      "locations": [
-        {
-          "file": "src/features/profile/BadgeShowcase.tsx",
-          "line": 32,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -5074,17 +4796,6 @@
           "file": "src/features/ranking/RankingScreen.tsx",
           "line": 258,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.6c9bb8d99a1f64ba",
-      "source": "Doğruluk Oranı",
-      "locations": [
-        {
-          "file": "src/features/profile/PlayerStatsGrid.tsx",
-          "line": 43,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -5231,17 +4942,6 @@
       ]
     },
     {
-      "key": "ui.6f229e7ae25e7ee7",
-      "source": "Profilim",
-      "locations": [
-        {
-          "file": "src/features/profile/ProfileScreen.tsx",
-          "line": 56,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.704872cab5f38cf6",
       "source": "Hesap servisi yapılandırılmadı.",
       "locations": [
@@ -5293,17 +4993,6 @@
           "file": "src/features/online/client.ts",
           "line": 214,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.70d13d78b2d0895e",
-      "source": "Rozetler bilgi oyunu başarılarıdır; dinî yetkinlik göstergesi değildir.",
-      "locations": [
-        {
-          "file": "src/features/achievements/AchievementsScreen.tsx",
-          "line": 146,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -5512,17 +5201,6 @@
           "file": "src/features/live/LiveScreen.tsx",
           "line": 633,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.75a9b1ca77edbf9e",
-      "source": "İlk rozetini kazandığında burada sergileyebilirsin.",
-      "locations": [
-        {
-          "file": "src/features/profile/BadgeShowcase.tsx",
-          "line": 67,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -5779,17 +5457,6 @@
           "file": "src/features/online/account.ts",
           "line": 32,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.7a6c71efc6afbe9c",
-      "source": "Henüz çevrimiçi rozet kazanılmadı.",
-      "locations": [
-        {
-          "file": "src/features/achievements/PublicAchievements.tsx",
-          "line": 43,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -6217,17 +5884,6 @@
       ]
     },
     {
-      "key": "ui.83bd86402666af9a",
-      "source": "Google cihaz/ağ ve reklam etkileşimi verilerini işleyebilir.",
-      "locations": [
-        {
-          "file": "src/features/ads/AdPrivacySettings.tsx",
-          "line": 39,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.8408bb5f515fa6d9",
       "source": "Google girişi tamamlanmadı.",
       "locations": [
@@ -6338,17 +5994,6 @@
       ]
     },
     {
-      "key": "ui.87689ad6a33ddd99",
-      "source": "Seviye ilerlemesi",
-      "locations": [
-        {
-          "file": "src/features/profile/PlayerIdentityCard.tsx",
-          "line": 82,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.87df191beaaac666",
       "source": "Bağlantını kontrol edip yeniden dene.",
       "locations": [
@@ -6356,17 +6001,6 @@
           "file": "src/features/online/AuthCallbackScreen.tsx",
           "line": 136,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.880bed365b4a8999",
-      "source": "İstatistiklerim",
-      "locations": [
-        {
-          "file": "src/features/profile/PlayerStatsGrid.tsx",
-          "line": 24,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -6444,17 +6078,6 @@
           "file": "src/features/live/LiveScreen.tsx",
           "line": 642,
           "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.8aef25f02e154783",
-      "source": "Toplam Skor",
-      "locations": [
-        {
-          "file": "src/features/profile/PlayerStatsGrid.tsx",
-          "line": 50,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -7034,17 +6657,6 @@
       ]
     },
     {
-      "key": "ui.95b42f28b5bbb461",
-      "source": "Google reklam gizlilik seçenekleri",
-      "locations": [
-        {
-          "file": "src/features/ads/AdPrivacySettings.tsx",
-          "line": 32,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.95d66069585df543",
       "source": "Arkadaşına Meydan Oku",
       "locations": [
@@ -7090,17 +6702,6 @@
           "file": "src/features/online/client.ts",
           "line": 233,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.9624c2220973b8f3",
-      "source": "Rozet koleksiyonu gizli",
-      "locations": [
-        {
-          "file": "src/features/achievements/PublicAchievements.tsx",
-          "line": 47,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -7708,28 +7309,6 @@
       ]
     },
     {
-      "key": "ui.a138e1a8f8bec627",
-      "source": "Vitrin için en fazla 3 rozet seç. Önce birini çıkar.",
-      "locations": [
-        {
-          "file": "src/features/achievements/AchievementsScreen.tsx",
-          "line": 47,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.a13e64aa8cdb8dc2",
-      "source": "Birlikte öğrenmek için ilk arkadaşını ekle.",
-      "locations": [
-        {
-          "file": "src/features/profile/FriendsPreview.tsx",
-          "line": 67,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.a19c31dd2ef3c23e",
       "source": "Destek ve uygulama hakkında",
       "locations": [
@@ -7852,17 +7431,6 @@
           "file": "src/features/live/LiveScreen.tsx",
           "line": 287,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.a4b6f13fce57f167",
-      "source": "Arkadaşların yükleniyor…",
-      "locations": [
-        {
-          "file": "src/features/profile/FriendsPreview.tsx",
-          "line": 35,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -7999,17 +7567,6 @@
       ]
     },
     {
-      "key": "ui.a63cb41cfb35561e",
-      "source": "Arkadaşların şu anda yüklenemedi.",
-      "locations": [
-        {
-          "file": "src/features/profile/FriendsPreview.tsx",
-          "line": 40,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.a648b150bec077ac",
       "source": ", yanlış seçimin",
       "locations": [
@@ -8059,17 +7616,6 @@
       ]
     },
     {
-      "key": "ui.a6cf39084c2743b0",
-      "source": " Apple takip iznini reddedersen IDFA kullanılmaz; kararını iOS Ayarlar → Gizlilik ve Güvenlik → Takip bölümünden değiştirebilirsin.",
-      "locations": [
-        {
-          "file": "src/features/ads/AdPrivacySettings.tsx",
-          "line": 41,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.a6d4dec80718ee04",
       "source": "Birlikte keşfet, yeni arkadaşlar edin.",
       "locations": [
@@ -8077,28 +7623,6 @@
           "file": "src/features/online/PlayersScreen.tsx",
           "line": 143,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.a700a1772cf3d42e",
-      "source": "sosyal rozet ve çevrimiçi seviyen görünür. Vitrindeki yerel rozetler buraya yüklenmez.",
-      "locations": [
-        {
-          "file": "src/features/achievements/ProfileAchievements.tsx",
-          "line": 73,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.a7e10db1a573ea2d",
-      "source": "En üst seviye",
-      "locations": [
-        {
-          "file": "src/features/profile/PlayerIdentityCard.tsx",
-          "line": 89,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -8290,17 +7814,6 @@
         {
           "file": "src/features/online/InboxScreen.tsx",
           "line": 191,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.ac0b9109228c793e",
-      "source": "Albümüne eklendi.",
-      "locations": [
-        {
-          "file": "src/features/achievements/RewardBanner.tsx",
-          "line": 59,
           "kind": "jsx-text"
         }
       ]
@@ -8509,22 +8022,6 @@
       ]
     },
     {
-      "key": "ui.b2a30f263f37e6a8",
-      "source": "Tümünü Gör",
-      "locations": [
-        {
-          "file": "src/features/profile/BadgeShowcase.tsx",
-          "line": 35,
-          "kind": "presentation-property"
-        },
-        {
-          "file": "src/features/profile/FriendsPreview.tsx",
-          "line": 31,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.b2d71bafa5d973d6",
       "source": "İlk sıralama sonuçları bekleniyor.",
       "locations": [
@@ -8635,17 +8132,6 @@
         {
           "file": "src/features/notifications/usePendingPush.ts",
           "line": 49,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.b5ac6e6afd3c14c9",
-      "source": "Henüz belirlenmedi",
-      "locations": [
-        {
-          "file": "src/features/profile/PlayerStatsGrid.tsx",
-          "line": 65,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -9090,17 +8576,6 @@
       ]
     },
     {
-      "key": "ui.be5e175eafb44199",
-      "source": "Geri Dön",
-      "locations": [
-        {
-          "file": "src/components/ui/BackButton.tsx",
-          "line": 13,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.bec394d8dd2d7c0e",
       "source": "Yanlış cevapları incele",
       "locations": [
@@ -9185,17 +8660,6 @@
           "file": "src/features/results/presentation.ts",
           "line": 47,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.c0301d8ecf43b92c",
-      "source": "Bu sürüm Google AdMob reklamlarını kullanır.",
-      "locations": [
-        {
-          "file": "src/features/ads/AdPrivacySettings.tsx",
-          "line": 17,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -9714,17 +9178,6 @@
       ]
     },
     {
-      "key": "ui.ccc85c7205f311aa",
-      "source": "Diğer rozetler:",
-      "locations": [
-        {
-          "file": "src/features/achievements/PublicAchievements.tsx",
-          "line": 35,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.cd53667917771257",
       "source": "Zorluk veya oyun aşamasından birini seç.",
       "locations": [
@@ -9758,17 +9211,6 @@
       ]
     },
     {
-      "key": "ui.ce56da6a9c89724f",
-      "source": "Rozet koleksiyonu",
-      "locations": [
-        {
-          "file": "src/features/achievements/AchievementsScreen.tsx",
-          "line": 112,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.ce7e726ba927c399",
       "source": "Kendi maçına rakip olarak katılamazsın.",
       "locations": [
@@ -9776,17 +9218,6 @@
           "file": "src/features/online/client.ts",
           "line": 231,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.ceef7a683ab9570e",
-      "source": "Yerel oyun kayıtların cihazında kalır. Paylaşımı açarsan sunucunun doğruladığı",
-      "locations": [
-        {
-          "file": "src/features/achievements/ProfileAchievements.tsx",
-          "line": 72,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -9852,17 +9283,6 @@
         {
           "file": "src/features/ranking/RankingScreen.tsx",
           "line": 185,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.d02c5d9fc2db1ee2",
-      "source": "Favori Kategori",
-      "locations": [
-        {
-          "file": "src/features/profile/PlayerStatsGrid.tsx",
-          "line": 64,
           "kind": "presentation-property"
         }
       ]
@@ -10131,17 +9551,6 @@
       ]
     },
     {
-      "key": "ui.d7a6e1e5d760a008",
-      "source": "Çevrimiçi rozet gizliliğin kaydedildi.",
-      "locations": [
-        {
-          "file": "src/features/achievements/ProfileAchievements.tsx",
-          "line": 30,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.d7bd45d3d01d3272",
       "source": "Sonucun henüz kaydedilmedi.",
       "locations": [
@@ -10399,17 +9808,6 @@
       ]
     },
     {
-      "key": "ui.de675304418f48c8",
-      "source": "Arkadaşlar",
-      "locations": [
-        {
-          "file": "src/features/profile/FriendsPreview.tsx",
-          "line": 29,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.deb1bca3112ecfce",
       "source": "Demo maça dön",
       "locations": [
@@ -10634,7 +10032,7 @@
       "locations": [
         {
           "file": "src/features/achievements/AchievementsScreen.tsx",
-          "line": 92,
+          "line": 99,
           "kind": "jsx-text"
         }
       ]
@@ -10713,17 +10111,6 @@
           "file": "src/features/notifications/NotificationSettings.tsx",
           "line": 176,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.e44960b887676148",
-      "source": "Herkese açık vitrin için en fazla üç sosyal rozet seç:",
-      "locations": [
-        {
-          "file": "src/features/achievements/ProfileAchievements.tsx",
-          "line": 86,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -11193,17 +10580,6 @@
       ]
     },
     {
-      "key": "ui.ef13b4a99bb15cdf",
-      "source": "Profil avatarını düzenle",
-      "locations": [
-        {
-          "file": "src/features/profile/PlayerIdentityCard.tsx",
-          "line": 44,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.ef19204ab290e35e",
       "source": "Sonuç bilgisi henüz doğrulanamadı.",
       "locations": [
@@ -11255,17 +10631,6 @@
           "file": "src/features/results/presentation.ts",
           "line": 19,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.efcb783462462e74",
-      "source": "Reklam Gizlilik Tercihleri",
-      "locations": [
-        {
-          "file": "src/features/ads/AdPrivacySettings.tsx",
-          "line": 14,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -11418,17 +10783,6 @@
         {
           "file": "src/features/live/LiveScreen.tsx",
           "line": 559,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.f25c0a3abc078b35",
-      "source": "Arkadaşlarını görmek için hesabını bağla.",
-      "locations": [
-        {
-          "file": "src/features/profile/FriendsPreview.tsx",
-          "line": 68,
           "kind": "turkish-literal-needs-triage"
         }
       ]

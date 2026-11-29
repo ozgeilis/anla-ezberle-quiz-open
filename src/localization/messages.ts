@@ -1,3 +1,5 @@
+import { profileMessages } from "./profile-messages";
+import { adPrivacyMessages } from "./ad-privacy-messages";
 import { deletionMessages } from "./deletion-messages";
 import { preferenceMessages } from "./preference-messages";
 import { authMessages } from "./auth-messages";
@@ -7,6 +9,8 @@ export const messages = {
   tr: {
     ...catalogueMessages.tr,
     ...authMessages.tr,
+    ...profileMessages.tr,
+    ...adPrivacyMessages.tr,
     ...deletionMessages.tr,
     ...preferenceMessages.tr,
     "settings.profile.title": "Profil",
@@ -48,6 +52,7 @@ export const messages = {
     "player.hello": "Merhaba",
     "nav.inbox": "Davetler ve Bildirimler",
     "nav.unread": "Davetler ve Bildirimler, {count} okunmamış",
+    "profile.stats.otherSubject": "Diğer kategori",
     "app.title": "İslami Quiz",
     "app.title.primary": "İslami",
     "app.title.secondary": "Quiz",
@@ -103,6 +108,8 @@ export const messages = {
   en: {
     ...catalogueMessages.en,
     ...authMessages.en,
+    ...profileMessages.en,
+    ...adPrivacyMessages.en,
     ...deletionMessages.en,
     ...preferenceMessages.en,
     "settings.profile.title": "Profile",
@@ -144,6 +151,7 @@ export const messages = {
     "player.hello": "Hello",
     "nav.inbox": "Invitations and notifications",
     "nav.unread": "Invitations and notifications, {count} unread",
+    "profile.stats.otherSubject": "Other category",
     "app.title": "Islamic Quiz",
     "app.title.primary": "Islamic",
     "app.title.secondary": "Quiz",

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
@@ -18,6 +19,7 @@ export function PlayerIdentityCard({
   avatar: number;
   progress: ReturnType<typeof progress>;
 }) {
+  const { t: tr } = useLanguage();
   const router = useRouter();
   return (
     <LinearGradient
@@ -41,7 +43,7 @@ export function PlayerIdentityCard({
       </View>
       <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
         <Tap
-          label="Profil avatarını düzenle"
+          label={tr("profile.editAvatar")}
           onPress={() => router.push("/settings/profile")}
           style={{ padding: 3, borderRadius: 44, backgroundColor: "#F5C451" }}
         >
@@ -68,25 +70,27 @@ export function PlayerIdentityCard({
             {name}
           </Txt>
           <Txt size={12} color="#BBE4DE">
-            {username ? `@${username}` : "Misafir Oyuncu"}
+            {username ? `@${username}` : tr("profile.guest")}
           </Txt>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
             <Icon name="star" size={16} color="#F5C451" />
             <Txt size={13} weight="semibold" color="#FFE39B">
-              Seviye {p.level}
+              {tr("player.level", { level: p.level })}
             </Txt>
           </View>
         </View>
       </View>
       <ProgressMeter
-        label="Seviye ilerlemesi"
+        label={tr("player.levelProgress")}
         value={p.levelPercent}
         max={100}
         onJewel
         tone="gold"
       />
       <Txt size={12} color="#D6EDE8" style={{ textAlign: "right" }}>
-        {p.level === 100 ? "En üst seviye" : `${p.levelXp} / ${p.requiredXp} XP`}
+        {p.level === 100
+          ? tr("player.maxLevel")
+          : `${p.levelXp} / ${p.requiredXp} XP`}
       </Txt>
     </LinearGradient>
   );

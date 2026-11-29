@@ -59,15 +59,15 @@ Initial sample: 80 English **drafts** in four JSON files, 20 per category; each 
 explanation, source SHA256 and review provenance. Original references are inherited
 unchanged from the canonical question. See GLOSSARY.md and translation-status.json.
 
-Four subsequent batches add 20 distinct drafts per original category; two more
-Quran/prophet batches bring the total to 200. The batch
+Four subsequent batches add 20 distinct drafts per original category; a second set
+of 20 per category brings the total to 240. The batch
 exporter skips every existing draft and refuses to overwrite prior evidence.
 
-All 200 were compared against the frozen Turkish wording while drafting. Identity,
+All 240 were compared against the frozen Turkish wording while drafting. Identity,
 source fingerprint, source version, distinct option text, correct-option identity
 and interpolation validation passed. These checks are not proof of religious or
 linguistic correctness. Independent expert approval: zero; release-approved English
-questions: zero. The 2,800 remaining questions have **not** been translated. No fake
+questions: zero. The 2,760 remaining questions have **not** been translated. No fake
 English copies, source regeneration, per-language IDs or answer-key changes were made.
 
 The initial sample intentionally includes old corrected option-ID arrangements;
@@ -155,10 +155,27 @@ forms without submitting credentials, category/setup, sound/theme and persistenc
 The English verification/theme screenshots were also visually inspected.
 User-entered names and historical saved data remain in their original form.
 
+## Profile, badge and ad-copy checkpoint
+
+Profile labels/statistics, friend previews and all canonical badge titles and
+descriptions are translated as presentation. Badge requirements, stable IDs,
+eligibility and local/online reward evaluation remain unchanged. Numeric and
+percentage displays follow the selected language; the original calendar and
+scoring logic remain intact. 30 targeted localization/badge/profile tests passed.
+
+Ad privacy settings and existing consent-block messages are translated only at
+the view boundary. AdProvider, SDK calls, UMP/ATT, placement, frequency and consent
+decisions are byte-identical to the base. The ad-copy target suite passed 21 tests.
+Neither Google nor Apple system-owned forms are rewritten by this dictionary.
+
+Deletion checkpoint 44e1f20 passed localization CI 46283641025. Later guest
+profile/badge/deletion browser checks await the next CI; real signed-in social
+flows and actual SDK/system localization remain unaccepted.
+
 ## Remaining mandatory work
 
-1. Finish sample semantic/source review, then translate the other 2,800 questions in
-   traceable batches without regenerating the current 200. Mark ambiguous items for
+1. Finish sample semantic/source review, then translate the other 2,760 questions in
+   traceable batches without regenerating the current 240. Mark ambiguous items for
    review; approve only genuinely reviewed content.
 2. Complete every remaining UI/domain/error/email/notification message and dynamic
    date/number formatting. The candidate inventory still contains untranslated text.
@@ -190,7 +207,7 @@ and 25 targeted tests. The extended browser category/setup checks await their
 new CI run; prior browser evidence does not prove these later UI changes.
 
 Selected primary-source spot-checks cover 3 of the initial sample questions, not
-all 200. See source-spot-checks.json. Agent comparison against the Turkish source
+all 240. See source-spot-checks.json. Agent comparison against the Turkish source
 is distinct from independent religious expert approval.
 
 

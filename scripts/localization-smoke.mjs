@@ -67,6 +67,48 @@ try {
         .getAttribute("aria-checked"),
       "true",
     );
+    await page.goto(`${origin}/profile`);
+    await page
+      .getByRole("heading", { name: "My Profile", exact: true })
+      .waitFor();
+    await page
+      .getByRole("heading", { name: "My Statistics", exact: true })
+      .waitFor();
+    await page.getByText("Games Played", { exact: true }).waitFor();
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    );
+    await page.screenshot({
+      path: join(output, `${locale}-english-profile.png`),
+      fullPage: true,
+    });
+    await page.goto(`${origin}/achievements`);
+    await page.getByRole("heading", { name: "Badges", exact: true }).waitFor();
+    await page
+      .getByText("Qur'an · First Discovery", { exact: true })
+      .first()
+      .waitFor();
+    await page
+      .getByText("Rozetler", { exact: true })
+      .waitFor({ state: "hidden" });
+    await page.screenshot({
+      path: join(output, `${locale}-english-badges.png`),
+      fullPage: true,
+    });
+    await page.goto(`${origin}/account-delete`);
+    await page
+      .getByRole("heading", { name: "Delete My Account", exact: true })
+      .waitFor();
+    await page
+      .getByRole("button", { name: "Sign In to My Account", exact: true })
+      .waitFor();
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    );
     await page.goto(`${origin}/settings/sound`);
     await page
       .getByRole("heading", { name: "Sound Effects", exact: true })
@@ -184,6 +226,7 @@ try {
       englishCategoryAndDifficultySetup: true,
       englishAuthFormsWithoutSendingCredentials: true,
       englishSoundAndThemeControls: true,
+      englishGuestProfileBadgesAndDeletionCopy: true,
       incompleteEnglishGameBlocked: true,
     });
     await ctx.close();

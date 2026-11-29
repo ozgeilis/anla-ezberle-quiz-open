@@ -1,3 +1,5 @@
+import { badgeCopy } from "../../localization/badge-presentation";
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
@@ -8,6 +10,7 @@ import { useGameLibrary } from "../../storage/GameProvider";
 import { showcaseBadges } from "../achievements/presentation";
 import { useTheme } from "../../theme/tokens";
 export function BadgeShowcase() {
+  const { t: tr, language } = useLanguage();
   const router = useRouter();
   const { badges } = useAchievements(),
     { data } = useGameLibrary(),
@@ -29,10 +32,10 @@ export function BadgeShowcase() {
           accessibilityRole="header"
           style={{ flexGrow: 1 }}
         >
-          Rozet Vitrini
+          {tr("badges.showcase")}
         </Txt>
         <TextAction
-          title="Tümünü Gör"
+          title={tr("profile.viewAll")}
           onPress={() => router.push("/achievements")}
         />
       </View>
@@ -40,7 +43,7 @@ export function BadgeShowcase() {
         {preview.map((b) => (
           <Tap
             key={b.id}
-            label={`${b.title}, rozet detayını aç`}
+            label={tr("badges.open", { title: badgeCopy(b, language).title })}
             onPress={() =>
               router.push({
                 pathname: "/achievements",
@@ -57,14 +60,14 @@ export function BadgeShowcase() {
           >
             <BadgeArt badge={b} earned size={66} />
             <Txt size={11} style={{ textAlign: "center" }}>
-              {b.title}
+              {badgeCopy(b, language).title}
             </Txt>
           </Tap>
         ))}
       </View>
       {!preview.length && (
         <Txt size={12} color={t.muted}>
-          İlk rozetini kazandığında burada sergileyebilirsin.
+          {tr("badges.showcase.empty")}
         </Txt>
       )}
     </Card>

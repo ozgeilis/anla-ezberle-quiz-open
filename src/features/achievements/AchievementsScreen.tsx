@@ -1,3 +1,10 @@
+import {
+  badgeCopy,
+  localizedBadgeState,
+  localizedBadgeProgress,
+  presentBadgeText,
+} from "../../localization/badge-presentation";
+import { useLanguage } from "../../localization/LanguageProvider";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { BackButton } from "../../components/ui/BackButton";
 import React, { useState } from "react";
@@ -11,9 +18,9 @@ import { useTheme } from "../../theme/tokens";
 import { useAchievements } from "./AchievementProvider";
 import { BadgeCard } from "./BadgeCard";
 import { BadgeArt } from "./BadgeArt";
-import { badgePresentation, badgeProgressCaption } from "./presentation";
 
 export function AchievementsScreen() {
+  const { t: tr, language, locale } = useLanguage();
   const router = useRouter();
   const { data, updateShowcase } = useGame(),
     { badges, error, refresh } = useAchievements(),
@@ -44,15 +51,15 @@ export function AchievementsScreen() {
       ? current.filter((x) => x !== id)
       : [...current, id];
     if (next.length > 3) {
-      setNotice("Vitrin için en fazla 3 rozet seç. Önce birini çıkar.");
+      setNotice(tr("badges.showcase.limit"));
       return;
     }
     setSaving(true);
     try {
       setNotice(
         (await updateShowcase(next))
-          ? "Vitrinin kaydedildi."
-          : "Vitrin kaydedilemedi. Yeniden dene.",
+          ? tr("badges.showcase.saved")
+          : tr("badges.showcase.failed"),
       );
     } finally {
       setSaving(false);
@@ -99,26 +106,31 @@ export function AchievementsScreen() {
               >
                 <Medal size={40} />
                 <Txt size={16} weight="semibold" style={{ flex: 1 }}>
-                  {earned.length}/{badges.length} Rozet
+                  {tr("badges.count", {
+                    earned: earned.length,
+                    total: badges.length,
+                  })}
                 </Txt>
                 <Txt size={12} color={t.muted}>
-                  %
-                  {badges.length
-                    ? Math.round((earned.length / badges.length) * 100)
-                    : 0}
+                  {new Intl.NumberFormat(locale, {
+                    style: "percent",
+                    maximumFractionDigits: 0,
+                  }).format(badges.length ? earned.length / badges.length : 0)}
                 </Txt>
               </View>
               <ProgressMeter
-                label="Rozet koleksiyonu"
+                label={tr("badges.collection")}
                 value={earned.length}
                 max={badges.length}
               />
             </Card>
             {!!error && (
               <View>
-                <Txt accessibilityRole="alert">{error}</Txt>
+                <Txt accessibilityRole="alert">
+                  {presentBadgeText(language, error)}
+                </Txt>
                 <TextAction
-                  title="Yeniden Dene"
+                  title={tr("common.retry")}
                   onPress={() => void refresh()}
                 />
               </View>
@@ -143,37 +155,40 @@ export function AchievementsScreen() {
         )}
         ListFooterComponent={
           <Txt size={11} color={t.muted} style={{ marginTop: 8 }}>
-            Rozetler bilgi oyunu başarılarıdır; dinî yetkinlik göstergesi
-            değildir.
+            {tr("badges.disclaimer")}
           </Txt>
         }
       />
       {badge && (
-        <Dialog visible title={badge.title} onClose={closeDetail}>
+        <Dialog
+          visible
+          title={badgeCopy(badge, language).title}
+          onClose={closeDetail}
+        >
           <View style={{ alignItems: "center", gap: 12 }}>
             <BadgeArt badge={badge} earned={badge.earned} size={104} />
             <Txt size={14} style={{ textAlign: "center" }}>
-              {badge.description}
+              {badgeCopy(badge, language).description}
             </Txt>
             <Txt size={12} color={t.muted}>
-              {badgePresentation(badge).label}
+              {localizedBadgeState(badge, language).label}
             </Txt>
           </View>
           <ProgressMeter
-            label={`${badge.title} ilerlemesi`}
+            label={`${badgeCopy(badge, language).title} ilerlemesi`}
             value={Math.round(badge.fraction * 100)}
             max={100}
           />
-          <Txt size={12}>{badgeProgressCaption(badge)}</Txt>
+          <Txt size={12}>{localizedBadgeProgress(badge, language)}</Txt>
           {badge.group === "social" && !badge.available && (
-            <Txt size={12}>İlerleme için hesabına giriş yap.</Txt>
+            <Txt size={12}>{tr("badges.signIn")}</Txt>
           )}
           {badge.earned && (
             <Button
               title={
                 (data.showcase ?? []).includes(badge.id)
-                  ? "Vitrinden çıkar"
-                  : "Vitrine ekle"
+                  ? tr("badges.showcase.remove")
+                  : tr("badges.showcase.add")
               }
               loading={saving}
               onPress={() => selectShowcase(badge.id)}
@@ -181,7 +196,7 @@ export function AchievementsScreen() {
           )}
           {!!notice && (
             <Txt size={12} accessibilityLiveRegion="polite">
-              {notice}
+              {presentBadgeText(language, notice)}
             </Txt>
           )}
         </Dialog>

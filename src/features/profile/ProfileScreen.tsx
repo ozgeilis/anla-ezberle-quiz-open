@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useMemo, useState, useCallback } from "react";
 import { ScrollView, View } from "react-native";
 import { SettingsButton } from "../../components/ui/SettingsButton";
@@ -15,6 +16,7 @@ import { PlayerStatsGrid } from "./PlayerStatsGrid";
 import { BadgeShowcase } from "./BadgeShowcase";
 import { FriendsPreview } from "./FriendsPreview";
 export function ProfileScreen() {
+  const { t: tr } = useLanguage();
   const { data } = useGameLibrary(),
     { displayName, self } = usePlayerIdentity(),
     t = useTheme();
@@ -53,7 +55,7 @@ export function ProfileScreen() {
           accessibilityRole="header"
           style={{ flex: 1 }}
         >
-          Profilim
+          {tr("profile.title")}
         </Txt>
         <SettingsButton />
       </View>

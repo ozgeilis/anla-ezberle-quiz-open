@@ -1,30 +1,38 @@
+import { useLanguage } from "../../localization/LanguageProvider";
+import { localizedSubjectTitle } from "../../localization/subject-presentation";
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
 import { Txt } from "../../components/ui";
 import { useTheme } from "../../theme/tokens";
 import { profileSummary } from "./summary";
 import { StatCard } from "./StatCard";
-const number = (n: number) =>
-  n >= 10000
-    ? new Intl.NumberFormat("tr-TR", {
-        notation: "compact",
-        maximumFractionDigits: 1,
-      }).format(n)
-    : n.toLocaleString("tr-TR");
 export function PlayerStatsGrid({
   summary: s,
 }: {
   summary: ReturnType<typeof profileSummary>;
 }) {
+  const { t: tr, language, locale } = useLanguage();
+  const number = (n: number) =>
+    new Intl.NumberFormat(
+      locale,
+      n >= 10000 ? { notation: "compact", maximumFractionDigits: 1 } : {},
+    ).format(n);
+  const accuracy =
+    s.accuracy === null
+      ? "—"
+      : new Intl.NumberFormat(locale, {
+          style: "percent",
+          maximumFractionDigits: 0,
+        }).format(s.accuracy / 100);
   const t = useTheme(),
     { fontScale, width } = useWindowDimensions();
   return (
     <View style={{ gap: 10 }}>
       <Txt size={18} weight="bold" accessibilityRole="header">
-        İstatistiklerim
+        {tr("profile.stats")}
       </Txt>
       <Txt size={12} color={t.muted}>
-        Bu cihazdaki tamamlanan turlar
+        {tr("profile.stats.scope")}
       </Txt>
       <View
         style={{
@@ -33,25 +41,30 @@ export function PlayerStatsGrid({
         }}
       >
         <StatCard
-          title="Oynanan Oyun"
+          title={tr("profile.stats.games")}
           value={number(s.games)}
           tone="green"
           icon="gamepad"
-          description={`Oynanan Oyun: ${s.games}`}
+          description={tr("profile.stats.gamesDetail", { count: s.games })}
         />
         <StatCard
-          title="Doğruluk Oranı"
-          value={s.accuracy === null ? "—" : `%${s.accuracy}`}
+          title={tr("profile.stats.accuracy")}
+          value={accuracy}
           tone="blue"
           icon="target"
-          description={`Doğruluk Oranı: ${s.accuracy === null ? "Henüz yok" : `yüzde ${s.accuracy}`}. Cevapsızlar dahildir.`}
+          description={tr("profile.stats.accuracyDetail", {
+            value:
+              s.accuracy === null ? tr("profile.stats.noAccuracy") : accuracy,
+          })}
         />
         <StatCard
-          title="Toplam Skor"
+          title={tr("profile.stats.totalScore")}
           value={number(s.totalScore)}
           tone="gold"
           icon="award"
-          description={`Toplam Skor: ${s.totalScore.toLocaleString("tr-TR")}`}
+          description={tr("profile.stats.scoreDetail", {
+            score: number(s.totalScore),
+          })}
         />
       </View>
       <View
@@ -61,14 +74,18 @@ export function PlayerStatsGrid({
         }}
       >
         <StatCard
-          title="Favori Kategori"
-          value={s.favorite ?? "Henüz belirlenmedi"}
+          title={tr("profile.stats.favorite")}
+          value={
+            s.favorite
+              ? localizedSubjectTitle(language, s.favorite)
+              : tr("profile.stats.noFavorite")
+          }
           tone="purple"
           icon="book-open"
         />
         <StatCard
-          title="Günlük Seri"
-          value={`${s.streak} gün`}
+          title={tr("profile.stats.streak")}
+          value={tr("profile.stats.days", { count: s.streak })}
           tone="coral"
           icon="flame"
         />

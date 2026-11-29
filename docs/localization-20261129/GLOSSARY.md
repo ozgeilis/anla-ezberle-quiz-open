@@ -34,7 +34,7 @@ canonical Turkish question. Proper names in citations are not stray Turkish UI.
 The translation files contain no substituted or invented religious references.
 English paraphrases are not presented as an authorised English Qur'an edition.
 
-Current 200 translations are drafts compared with the frozen Turkish text. This
+Current 240 translations are drafts compared with the frozen Turkish text. This
 is not an assertion of independent religious-expert approval. The audit records
 identity/option/reference fingerprints separately from semantic review and release
 approval. Technical recitation terms, historical formal society names and quoted
@@ -50,3 +50,5 @@ Follow-up source-bound flags: `e150-prophets-014` retains the named Turkish
 rendering's chest/container terminology; `e150-prophets-015` and `016` use the
 idiomatic “put his heart at ease” for the Turkish expression about easing the
 chest. These have explicit editorial notes and remain drafts pending review.
+
+Second history/general batches preserve the distinction between Ruku/Sujud/Qiyam/Qa'dah, Ihram/Tawaf/Sa'i/Wuquf and Harwalah/Ramal/Idtiba/Istilam.
