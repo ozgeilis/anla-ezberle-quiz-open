@@ -39,3 +39,9 @@ Kovynel Studio
 - Dört gerçek Android emülatör PNG görseli hazır: ana sayfa, kategoriler, soru ve profil; her biri 1080×1920. Görüntüler birleştirilmedi, kırpılmadı veya ölçeklenmedi. Dosyalar özel kabul klasöründe korunuyor; henüz Play’e yüklenmedi.
 - İsim ve açıklama metni yukarıda hazırdır; Play'de Taslak olarak kaydet veya incelemeye gönder adımı çalıştırılmadı. Önceki form-doldurma tercihi ve son Production yükleme/onay sınırı korunuyor.
 - Güncel sunucu salt-okunur kontrolünde Google signup, OAuth ve silme açık. Yeni Android QA’da Google hesabıyla browser PKCE girişi ve yeniden açılışta oturum kalıcılığı geçti; önceki kapalı kayıt ifadesi otomatik bir sunucu değişikliği yapılmadan kaldırılacak metin önerisi olarak hazırlanmıştır.
+
+## 29 Kasım 2026 — Play kaydı doğrulandı
+
+Uygulama adı yalnız **İslami Quiz**; tam açıklama 3.000 soru ve Hemen Oyna ile güncellendi, eski kapalı Google kayıt ifadesi kaldırıldı. Kısa açıklama, destek/gizlilik/hesap silme adresleri korundu. Onaylı simge, mevcut çizim kaynağından yeni ad/logoyla oluşturulan 1024×500 özellik grafiği ve dört değişmemiş gerçek Android 1080×1920 ekran görüntüsü yüklendi. Eski görseller medya kitaplığı, yerel yedek ve Git geçmişinde korunuyor. Tablet/masaüstü/XR alanları boştu; sahte cihaz görseli eklenmedi.
+
+Sahibi logonun AI ile üretildiğini doğruladı. Simge ve bu simgeyi içeren özellik grafiği ayrı ayrı AI etiketiyle kaydedildi; ekran görüntüsü dosyaları gerçek çekimlerdir. Son Kaydet ardından Play “Değişiklik kaydedildi” gösterdi ve Console uygulama başlığı İslami Quiz oldu. İncelemeye gönderilmedi. Ayrıntılar store/google-play/tr-TR/branding-012-manifest.json dosyasında.
