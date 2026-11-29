@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-280 question drafts, 0 release-approved; 898 typed UI message keys. Phone-language
+320 question drafts, 0 release-approved; 898 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 2,720 questions plus quiz/online/live presentation and
+gameplay is not ready: 2,680 questions plus quiz/online/live presentation and
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -68,14 +68,14 @@ explanation, source SHA256 and review provenance. Original references are inheri
 unchanged from the canonical question. See GLOSSARY.md and translation-status.json.
 
 Four subsequent batches add 20 distinct drafts per original category; a second set
-of 20 per category brings the total to 240; a third Quran/general batch pair brings it to 280. The batch
+of 20 per category brings the total to 240; a third batch of 20 per category brings it to 320. The batch
 exporter skips every existing draft and refuses to overwrite prior evidence.
 
-All 280 were compared against the frozen Turkish wording while drafting. Identity,
+All 320 were compared against the frozen Turkish wording while drafting. Identity,
 source fingerprint, source version, distinct option text, correct-option identity
 and interpolation validation passed. These checks are not proof of religious or
 linguistic correctness. Independent expert approval: zero; release-approved English
-questions: zero. The 2,720 remaining questions have **not** been translated. No fake
+questions: zero. The 2,680 remaining questions have **not** been translated. No fake
 English copies, source regeneration, per-language IDs or answer-key changes were made.
 
 The initial sample intentionally includes old corrected option-ID arrangements;
@@ -216,8 +216,8 @@ notification read state, request body or provider subscription was changed.
 
 ## Remaining mandatory work
 
-1. Finish sample semantic/source review, then translate the other 2,720 questions in
-   traceable batches without regenerating the current 280. Mark ambiguous items for
+1. Finish sample semantic/source review, then translate the other 2,680 questions in
+   traceable batches without regenerating the current 320. Mark ambiguous items for
    review; approve only genuinely reviewed content.
 2. Complete every remaining UI/domain/error/email/notification message and dynamic
    date/number formatting. The candidate inventory still contains untranslated text.
@@ -249,7 +249,7 @@ and 25 targeted tests. The extended browser category/setup checks await their
 new CI run; prior browser evidence does not prove these later UI changes.
 
 Selected primary-source spot-checks cover 3 of the initial sample questions, not
-all 280. See source-spot-checks.json. Agent comparison against the Turkish source
+all 320. See source-spot-checks.json. Agent comparison against the Turkish source
 is distinct from independent religious expert approval.
 
 

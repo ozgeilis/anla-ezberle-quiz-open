@@ -34,7 +34,7 @@ canonical Turkish question. Proper names in citations are not stray Turkish UI.
 The translation files contain no substituted or invented religious references.
 English paraphrases are not presented as an authorised English Qur'an edition.
 
-Current 280 translations are drafts compared with the frozen Turkish text. This
+Current 320 translations are drafts compared with the frozen Turkish text. This
 is not an assertion of independent religious-expert approval. The audit records
 identity/option/reference fingerprints separately from semantic review and release
 approval. Technical recitation terms, historical formal society names and quoted
@@ -54,3 +54,5 @@ chest. These have explicit editorial notes and remain drafts pending review.
 Second history/general batches preserve the distinction between Ruku/Sujud/Qiyam/Qa'dah, Ihram/Tawaf/Sa'i/Wuquf and Harwalah/Ramal/Idtiba/Istilam.
 
 Third Quran/general batches retain Kufan-count qualifications, common-interpretation qualifiers and differences between schools of law. Surah names in distractors do not include English glosses that would reveal the answer. `v8-quran-001` is flagged for language-specific wording review.
+
+Third prophet/history batches retain source-specific interpretation of Maryam 19:7, the scope of Uthman’s recitation-dispute policy and the distinction between the Khaybar crop share, land ownership and Khums. No new reference or answer key is substituted.

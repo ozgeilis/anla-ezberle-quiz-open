@@ -1,12 +1,12 @@
 {
   "turkishQuestions": 3000,
-  "englishDrafts": 280,
+  "englishDrafts": 320,
   "initialSampleDrafts": 80,
-  "sourceFingerprintAndOptionIdentityValidated": 280,
-  "sourceComparedByAgent": 280,
+  "sourceFingerprintAndOptionIdentityValidated": 320,
+  "sourceComparedByAgent": 320,
   "independentlyExpertApproved": 0,
   "releaseApprovedEnglishQuestions": 0,
-  "remainingToTranslate": 2720,
+  "remainingToTranslate": 2680,
   "translatedUiKeys": 898,
   "batches": {
     "initial-sample-quran": {
@@ -106,6 +106,56 @@
         "q49-biruni-001",
         "q59-katib-kesf",
         "q68-buhari-vefat"
+      ],
+      "releaseApproved": 0
+    },
+    "history-003-20261129": {
+      "questionIds": [
+        "e150-history-029",
+        "e150-history-032",
+        "e150-history-033",
+        "e150-history-034",
+        "e150-history-035",
+        "v7-history-001",
+        "v7-history-002",
+        "v7-history-003",
+        "v7-history-004",
+        "v7-history-005",
+        "v8-history-001",
+        "v8-history-002",
+        "v8-history-003",
+        "v8-history-004",
+        "v8-history-005",
+        "v9-history-001",
+        "v9-history-002",
+        "v9-history-003",
+        "v9-history-004",
+        "v9-history-005"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-003-20261129": {
+      "questionIds": [
+        "e150-prophets-035",
+        "e150-prophets-036",
+        "e150-prophets-037",
+        "e150-prophets-039",
+        "e150-prophets-040",
+        "v7-prophets-001",
+        "v7-prophets-002",
+        "v7-prophets-003",
+        "v7-prophets-004",
+        "v7-prophets-005",
+        "v8-prophets-001",
+        "v8-prophets-002",
+        "v8-prophets-003",
+        "v8-prophets-004",
+        "v8-prophets-005",
+        "v9-prophets-001",
+        "v9-prophets-002",
+        "v9-prophets-003",
+        "v9-prophets-004",
+        "v9-prophets-005"
       ],
       "releaseApproved": 0
     },
@@ -362,6 +412,10 @@
   },
   "editorialFlags": [
     {
+      "id": "e150-prophets-035",
+      "note": "Retain dependence on the named Diyanet rendering for Maryam 19:7; do not turn one interpretation into an unqualified universal statement."
+    },
+    {
       "id": "v8-quran-001",
       "note": "Source asks for the Turkish equivalent of Arabic tin; English asks for its meaning without pretending the English options are Turkish words. Same fig concept and option ID; review cross-language difficulty."
     },
@@ -411,14 +465,14 @@
       "hard": 13
     },
     "prophets": {
-      "easy": 29,
-      "medium": 22,
-      "hard": 9
+      "easy": 33,
+      "medium": 31,
+      "hard": 16
     },
     "history": {
-      "easy": 27,
-      "medium": 23,
-      "hard": 10
+      "easy": 31,
+      "medium": 36,
+      "hard": 13
     },
     "general": {
       "easy": 55,

@@ -95,7 +95,7 @@ test("rapid selections persist in order rather than racing", async () => {
   await Promise.all([preference.select("en"), preference.select("tr")]);
   assert.deepEqual(calls, ["en", "tr"]);
 });
-test("an active round keeps its language after a preference change; next round gets new preference", () => {
+test("round-language utility keeps the first binding; renderer integration remains a separate pending gate", () => {
   const rounds = createRoundLanguages();
   assert.equal(rounds.bind("round-1", "tr"), "tr");
   assert.equal(rounds.bind("round-1", "en"), "tr");
