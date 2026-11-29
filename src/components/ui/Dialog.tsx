@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import {
   KeyboardAvoidingView,
@@ -28,6 +29,7 @@ export function Dialog({
   scrollable?: boolean;
   back?: boolean;
 }>) {
+  const { t } = useLanguage();
   const theme = useTheme();
   const reduced = useReducedMotion();
   const { height } = useWindowDimensions();
@@ -72,7 +74,7 @@ export function Dialog({
             {back && (
               <IconButton
                 name="chevron-left"
-                label="Geri Dön"
+                label={t("dialog.back")}
                 onPress={onClose}
               />
             )}
@@ -84,7 +86,7 @@ export function Dialog({
             >
               {title}
             </Txt>
-            <IconButton name="x" label="Pencereyi kapat" onPress={onClose} />
+            <IconButton name="x" label={t("common.close")} onPress={onClose} />
           </View>
           {scrollable ? (
             <ScrollView

@@ -362,3 +362,40 @@ test("avatar localization preserves append-only IDs and Turkish names; preferenc
     "Decrease Effects Volume",
   );
 });
+
+test("localized deletion instructions require explicit confirmation and preserve distinct Apple/password/code explanations", async () => {
+  const { deletionConfirmationWord, presentDeletionText } =
+    await import("../src/localization/deletion-presentation");
+  assert.equal(deletionConfirmationWord("tr"), "SİL");
+  assert.equal(deletionConfirmationWord("en"), "DELETE");
+  for (const language of ["tr", "en"] as const) {
+    const word = deletionConfirmationWord(language);
+    for (const invalid of [
+      "",
+      word.toLowerCase(),
+      word + " ",
+      word.slice(0, -1),
+    ])
+      assert.notEqual(invalid, word);
+    assert(
+      translate(language, "delete.passwordInstruction", { word }).includes(
+        word,
+      ),
+    );
+    assert(
+      translate(language, "delete.googleInstruction", { word }).includes(word),
+    );
+    assert(
+      translate(language, "delete.appleInstruction", { word }).includes(word),
+    );
+  }
+  assert.match(
+    translate("en", "delete.appleInstruction", { word: "DELETE" }),
+    /No app password is required/,
+  );
+  const text =
+    "Apple doğrulaması tamamlanmadı veya iptal edildi. Hesabın silinmedi.";
+  assert.equal(presentDeletionText("tr", text), text);
+  assert.match(presentDeletionText("en", text), /account was not deleted/);
+  assert.equal(presentDeletionText("en", ""), "");
+});

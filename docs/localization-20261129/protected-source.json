@@ -33,7 +33,6 @@
     "src/features/online/authLinks.ts",
     "src/features/online/authCallbackUrl.ts",
     "src/features/online/types.ts",
-    "src/features/online/AccountDeletionScreen.tsx",
     "src/domain/profile/avatars.ts",
     "src/features/audio/SoundProvider.tsx"
   ],
@@ -45,6 +44,8 @@
     "src/features/online/OnlineScreen.tsx",
     "src/features/online/AuthEmailScreen.tsx",
     "src/features/online/AuthCallbackScreen.tsx",
-    "src/features/online/GoogleSignInButton.tsx"
-  ]
+    "src/features/online/GoogleSignInButton.tsx",
+    "src/features/online/AccountDeletionScreen.tsx"
+  ],
+  "deletionViewBoundaryCheck": "deletion-boundary.json: erase/finishLocal equivalent after normalizing UI confirmation word"
 }

@@ -89,5 +89,25 @@
     "drafts": 200,
     "nativeAcceptance": "not performed",
     "browser": "pending corrected CI"
+  },
+  "correctedAuthPreferencesBrowser": {
+    "commit": "9cd6b64",
+    "run": 46283054826,
+    "conclusion": "success",
+    "locales": ["tr-TR", "en-US", "fr-FR"],
+    "formsSubmitCredentials": false,
+    "visualInspection": [
+      "en-US-english-verification.png",
+      "en-US-english-theme.png"
+    ],
+    "physical": false
+  },
+  "deletionPresentation": {
+    "targetedPassed": 57,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "serverOperationsChanged": false,
+    "hostedAccountDeleted": false,
+    "physicalDeviceTested": false
   }
 }

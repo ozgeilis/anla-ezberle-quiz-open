@@ -1,3 +1,4 @@
+import { deletionMessages } from "./deletion-messages";
 import { preferenceMessages } from "./preference-messages";
 import { authMessages } from "./auth-messages";
 import { catalogueMessages } from "./catalogue-messages";
@@ -6,6 +7,7 @@ export const messages = {
   tr: {
     ...catalogueMessages.tr,
     ...authMessages.tr,
+    ...deletionMessages.tr,
     ...preferenceMessages.tr,
     "settings.profile.title": "Profil",
     "settings.profile.subtitle": "Profilini ve avatarını düzenle",
@@ -83,6 +85,7 @@ export const messages = {
       "Yanıtlarını sonuç ekranından açıklamalarıyla inceleyebilirsin.",
     "common.understood": "Anladım",
     "common.retry": "Tekrar dene",
+    "dialog.back": "Geri Dön",
     "language.title": "Dil / Language",
     "language.detail": "Uygulamanın dilini seç",
     "language.tr": "🇹🇷 Türkçe",
@@ -100,6 +103,7 @@ export const messages = {
   en: {
     ...catalogueMessages.en,
     ...authMessages.en,
+    ...deletionMessages.en,
     ...preferenceMessages.en,
     "settings.profile.title": "Profile",
     "settings.profile.subtitle": "Edit your profile and avatar",
@@ -177,6 +181,7 @@ export const messages = {
       "Review your answers and their explanations on the results screen.",
     "common.understood": "Got it",
     "common.retry": "Try again",
+    "dialog.back": "Go back",
     "language.title": "Dil / Language",
     "language.detail": "Choose the app language",
     "language.tr": "🇹🇷 Türkçe",

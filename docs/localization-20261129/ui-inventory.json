@@ -8,7 +8,7 @@
     "Dynamic templates and backend/email templates need a separate manual audit",
     "Proper names, usernames and source publication titles must not be blindly translated"
   ],
-  "uniqueCandidates": 1083,
+  "uniqueCandidates": 1034,
   "rows": [
     {
       "key": "ui.000f20fcc1738181",
@@ -306,17 +306,6 @@
       ]
     },
     {
-      "key": "ui.065ae0195ac52851",
-      "source": "Kod e-postana gönderildi. Beş dakika içinde kullan.",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 351,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.066e6d621395bb71",
       "source": "Demo maç sağlayıcısı bulunamadı.",
       "locations": [
@@ -520,22 +509,6 @@
       ]
     },
     {
-      "key": "ui.0ad23c38d91fbb29",
-      "source": "SİL",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 110,
-          "kind": "turkish-literal-needs-triage"
-        },
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 427,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.0af8190bc7afbc6c",
       "source": "Son güncelleme: 28 Kasım 2026",
       "locations": [
@@ -642,17 +615,6 @@
           "file": "src/domain/duel/machine.ts",
           "line": 160,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.0ce638816834cc6a",
-      "source": "Hesap silme",
-      "locations": [
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 83,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -841,17 +803,6 @@
           "file": "src/features/online/safety/BlockedPlayersScreen.tsx",
           "line": 92,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.100ede95d3cba623",
-      "source": "Kalıcı silme ve güvenli kimlik doğrulaması için mevcut hesap silme ekranına geç.",
-      "locations": [
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 86,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -1057,7 +1008,7 @@
       "locations": [
         {
           "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 160,
+          "line": 167,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -1295,17 +1246,6 @@
       ]
     },
     {
-      "key": "ui.18951ac25ed53c8a",
-      "source": "Hesap silme doğrulama kodu",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 371,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.18a6a71fcbc5ec5b",
       "source": "Gayet iyi!",
       "locations": [
@@ -1351,17 +1291,6 @@
           "file": "src/features/online/NotificationDetail.tsx",
           "line": 266,
           "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.19b3e62945e5211e",
-      "source": "Yerel oyun kayıtların, XP ve rozetlerin korunuyor.",
-      "locations": [
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 49,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -1559,17 +1488,6 @@
         {
           "file": "src/features/notifications/device.web.ts",
           "line": 15,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.1f590be662cce58b",
-      "source": "Apple hesabını silerken iPhone uygulamasında yeniden Apple doğrulaması gerekir. Diğer cihazlarda destek adresimizden yardım isteyebilirsin.",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 246,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -1997,17 +1915,6 @@
       ]
     },
     {
-      "key": "ui.25c16ceaf65c319f",
-      "source": "Hesaptan Çık",
-      "locations": [
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 37,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.25e410d76db77fde",
       "source": "Cevabını seç",
       "locations": [
@@ -2106,7 +2013,7 @@
       "locations": [
         {
           "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 49,
+          "line": 56,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -2134,17 +2041,6 @@
       ]
     },
     {
-      "key": "ui.28f7f70229c4ff25",
-      "source": "Çevrimiçi hesabın ve sana ait sunucu verileri kalıcı silinir. Yerel tek oyunculu kayıtların korunur. Bu işlemi geri alamazsın.",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 276,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.292d15fca29e466a",
       "source": "Odadan Ayrıl",
       "locations": [
@@ -2168,17 +2064,6 @@
           "file": "src/features/achievements/AchievementsScreen.tsx",
           "line": 169,
           "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.2953942000aca1ac",
-      "source": "Oturum Kapatıldı",
-      "locations": [
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 47,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -2366,17 +2251,6 @@
           "file": "src/app/results/review.tsx",
           "line": 37,
           "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.2d8210ac32bb5c9e",
-      "source": "SİL yazıp devam ettiğinde Apple hesabınla yeniden doğrulama istenir. Uygulama parolası gerekmez. Apple yetkisi iptal edilmeden hesabın silinmez.",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 296,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -2759,17 +2633,6 @@
       ]
     },
     {
-      "key": "ui.35f18ebc0e9114e9",
-      "source": "E-posta doğrulamanı tamamla",
-      "locations": [
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 29,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.361509c8af6cdb35",
       "source": "Herkese açık başarılar ·",
       "locations": [
@@ -2940,16 +2803,6 @@
         {
           "file": "src/features/notifications/NotificationSettings.tsx",
           "line": 200,
-          "kind": "presentation-property"
-        },
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 279,
-          "kind": "presentation-property"
-        },
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 408,
           "kind": "presentation-property"
         },
         {
@@ -3267,17 +3120,6 @@
       ]
     },
     {
-      "key": "ui.3ead5a1749c6b6fb",
-      "source": "E-posta veya Google hesabını bu sayfadan da silebilirsin. İşlem durumu sunucu yanıtından sonra gösterilir.",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 247,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.3f0a3653ae48122c",
       "source": "Kilitli",
       "locations": [
@@ -3318,17 +3160,6 @@
           "file": "src/features/achievements/RewardBanner.tsx",
           "line": 55,
           "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.400e4da7b54f60d5",
-      "source": "E-posta doğrulama",
-      "locations": [
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 76,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -3421,17 +3252,6 @@
         {
           "file": "src/app/privacy.tsx",
           "line": 51,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.425c52d7697fdfb5",
-      "source": "Diğer oyuncuların kazanılmış puanları korunur; ortak geçmişte sana ait kimlik bağlantıları kaldırılır. Devam eden ilişkili maçlar iptal edilir.",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 180,
           "kind": "jsx-text"
         }
       ]
@@ -3977,17 +3797,6 @@
       ]
     },
     {
-      "key": "ui.4d83b720f4ea9348",
-      "source": "Yerel oyun geçmişin bu cihazda korunur. Çevrimiçi özellikler için hesabını bağla.",
-      "locations": [
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 66,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.4dc738559bc41692",
       "source": "E-postan doğrulandı. Profilin açılıyor…",
       "locations": [
@@ -3995,17 +3804,6 @@
           "file": "src/features/online/useAuthCallback.ts",
           "line": 150,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.4e709a5fa5666d92",
-      "source": "Sunucu hesabın silindi. Bu cihazdaki oturum temizliği tamamlanmadan çıkış başarılı sayılmayacak.",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 201,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -4093,17 +3891,6 @@
         {
           "file": "src/features/online/client.ts",
           "line": 185,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.521ba1ad65aac864",
-      "source": "Çevrimiçi hesabın",
-      "locations": [
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 21,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -4444,17 +4231,6 @@
       ]
     },
     {
-      "key": "ui.59e711a448ad36c1",
-      "source": "Sunucudan silme onayı bekleniyor…",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 420,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.5a318a34a164ab37",
       "source": "Herkes hazır!",
       "locations": [
@@ -4495,17 +4271,6 @@
           "file": "src/features/live/LiveScreen.tsx",
           "line": 416,
           "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.5b1a77154666805a",
-      "source": "Çıkış tamamlanamadı",
-      "locations": [
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 55,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -5199,28 +4964,6 @@
       ]
     },
     {
-      "key": "ui.69b0597281c0fd0e",
-      "source": "Anladım, ikinci onaya geç",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 280,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.69fbb458f5f096dd",
-      "source": "Çıkış yapılıyor…",
-      "locations": [
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 37,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.6ac289ce497669cd",
       "source": "Profilimi Tamamla",
       "locations": [
@@ -5307,7 +5050,7 @@
       "locations": [
         {
           "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 147,
+          "line": 154,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -5592,7 +5335,7 @@
       "locations": [
         {
           "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 42,
+          "line": 49,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -5839,17 +5582,6 @@
       ]
     },
     {
-      "key": "ui.76fb76aea336a61b",
-      "source": "Şifremi sıfırla",
-      "locations": [
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 32,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.770ea519d4ec77bb",
       "source": "· Seviye",
       "locations": [
@@ -6029,17 +5761,6 @@
       ]
     },
     {
-      "key": "ui.79dc88453bc2e1ce",
-      "source": "Kalıcı hesap silme",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 272,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.7a07d2987d859dfb",
       "source": "Her doğru 100 puan; yanlış 0. En yüksek skor 1.000.",
       "locations": [
@@ -6139,22 +5860,6 @@
       ]
     },
     {
-      "key": "ui.7c99bb3ba354bf9c",
-      "source": "E-posta koduyla doğrula",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 306,
-          "kind": "turkish-literal-needs-triage"
-        },
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 320,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.7c9be5e1fb9dd17b",
       "source": "Yanıtın kilitli. Doğru cevap süre bitince açılacak.",
       "locations": [
@@ -6184,22 +5889,6 @@
           "file": "src/features/online/account.ts",
           "line": 46,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.7cedd5e9a71dec2c",
-      "source": "Hesabımı Sil",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 169,
-          "kind": "presentation-property"
-        },
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 90,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -6539,17 +6228,6 @@
       ]
     },
     {
-      "key": "ui.840658a1437bcaf1",
-      "source": "Gizlilik bilgisini oku",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 263,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.8408bb5f515fa6d9",
       "source": "Google girişi tamamlanmadı.",
       "locations": [
@@ -6599,7 +6277,7 @@
       "locations": [
         {
           "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 214,
+          "line": 207,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -6634,17 +6312,6 @@
           "file": "src/features/online/useAuthCallback.ts",
           "line": 163,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.863e6951ebaa6330",
-      "source": "Bu işlem hesaptan çıkıştan farklıdır ve geri alınamaz. E-posta/giriş hesabın, çevrimiçi profilin, arkadaşlıkların, bildirimlerin, kendi yanıtların ve çevrimiçi puanların silinir.",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 175,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -6688,11 +6355,6 @@
         {
           "file": "src/features/online/AuthCallbackScreen.tsx",
           "line": 136,
-          "kind": "presentation-property"
-        },
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 56,
           "kind": "presentation-property"
         }
       ]
@@ -6846,7 +6508,7 @@
       "locations": [
         {
           "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 87,
+          "line": 94,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -7114,7 +6776,7 @@
       "locations": [
         {
           "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 346,
+          "line": 348,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -7579,7 +7241,7 @@
       "locations": [
         {
           "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 44,
+          "line": 51,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -8595,17 +8257,6 @@
       ]
     },
     {
-      "key": "ui.aa3f6c546aa9125e",
-      "source": "Bu cihazdaki tek oyunculu geçmiş, XP, rozetler, avatar ve ayarlar korunur. Profil adı Oyuncu olarak sıfırlanır; hesabına ait çevrimiçi bekleyen yanıt/davet kayıtları ve oturum temizlenir. Başka cihazlardaki yerel kayıtları bu işlem silemez.",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 185,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.aa49e18d719e5356",
       "source": "Tek bir kategori seç.",
       "locations": [
@@ -8721,17 +8372,6 @@
       ]
     },
     {
-      "key": "ui.acfbcfef06af9d8d",
-      "source": "Hesap Oluştur / Giriş Yap",
-      "locations": [
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 70,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.ad92a417c6c629c1",
       "source": "Çevrimiçi yarışmanın sonucu hazır olduğunda haber al.",
       "locations": [
@@ -8761,17 +8401,6 @@
           "file": "src/domain/game/engine.ts",
           "line": 394,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.af528b75d0659b2c",
-      "source": "Pencereyi kapat",
-      "locations": [
-        {
-          "file": "src/components/ui/Dialog.tsx",
-          "line": 87,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -9022,17 +8651,6 @@
       ]
     },
     {
-      "key": "ui.b5f4ef6f1f61ad44",
-      "source": "Servis durumu kontrol ediliyor…",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 191,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.b61d1c546fe637cd",
       "source": "Katıldığın odada oyun başladığında haber al.",
       "locations": [
@@ -9117,17 +8735,6 @@
           "file": "src/features/ranking/RankingScreen.tsx",
           "line": 138,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.b76a4ada85430969",
-      "source": "Hesabın üzerindeki kontrol sende",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 172,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -9230,7 +8837,7 @@
       "locations": [
         {
           "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 146,
+          "line": 153,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -9490,11 +9097,6 @@
           "file": "src/components/ui/BackButton.tsx",
           "line": 13,
           "kind": "presentation-property"
-        },
-        {
-          "file": "src/components/ui/Dialog.tsx",
-          "line": 75,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -9605,17 +9207,6 @@
           "file": "src/features/online/OnlineScreen.tsx",
           "line": 447,
           "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.c067235a8b4e037b",
-      "source": "Silme onayı, SİL yaz",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 392,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -9811,17 +9402,6 @@
       ]
     },
     {
-      "key": "ui.c4b0a238c9a00175",
-      "source": "Son onay ve kimlik doğrulama",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 285,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.c5382a68d204a31e",
       "source": "Bulunabilir oyuncu bulunamadı.",
       "locations": [
@@ -9986,17 +9566,6 @@
       ]
     },
     {
-      "key": "ui.c8b617feb941ed2a",
-      "source": "Hesap silme için güncel parola",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 372,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.c9009d79e1250729",
       "source": "Bu davet yanıtlanmış, iptal edilmiş veya süresi dolmuş.",
       "locations": [
@@ -10134,17 +9703,6 @@
       ]
     },
     {
-      "key": "ui.cc8ce12d953a1dc0",
-      "source": "Doğrulama kodu gönder",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 329,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.ccc6fc3425ccb9a5",
       "source": "Arkadaşın ✓",
       "locations": [
@@ -10218,17 +9776,6 @@
           "file": "src/features/online/client.ts",
           "line": 231,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.ce8c32a1557f73a8",
-      "source": "Hesabımla giriş yap",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 223,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -10475,17 +10022,6 @@
       ]
     },
     {
-      "key": "ui.d48916be53b21a4e",
-      "source": "Silme işlemini yeniden dene",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 422,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.d4c396016304d842",
       "source": "Kaydı yeniden oku",
       "locations": [
@@ -10525,17 +10061,6 @@
           "file": "src/features/live/LiveScreen.tsx",
           "line": 83,
           "kind": "jsx-text"
-        }
-      ]
-    },
-    {
-      "key": "ui.d59d812fc45f69eb",
-      "source": "E-posta doğrulandı",
-      "locations": [
-        {
-          "file": "src/features/settings/AccountSettings.tsx",
-          "line": 28,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -10580,17 +10105,6 @@
           "file": "src/features/notifications/device.ts",
           "line": 54,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.d6b9078600bf8b53",
-      "source": "Hesabımı silme adımlarını aç",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 233,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -10690,17 +10204,6 @@
           "file": "src/features/online/OnlineScreen.tsx",
           "line": 1081,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.d99a54280e427567",
-      "source": "Hesabımı kalıcı olarak sil",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 423,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -10859,17 +10362,6 @@
           "file": "src/domain/achievements/catalog.ts",
           "line": 183,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.dd14e42ca85d0a73",
-      "source": "Hesap silme servisi henüz etkin değil. Sunucu güncellemesi bekleniyor; hesabında işlem yapılmadı.",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 194,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -11060,17 +10552,6 @@
       ]
     },
     {
-      "key": "ui.e056dc37fcfbd2d4",
-      "source": "Cihaz oturumunu temizlemeyi yeniden dene",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 205,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.e0a7fac386484a51",
       "source": "Önce mevcut demo maçı tamamla veya iptal et.",
       "locations": [
@@ -11252,7 +10733,7 @@
       "locations": [
         {
           "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 93,
+          "line": 100,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -11296,7 +10777,7 @@
       "locations": [
         {
           "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 257,
+          "line": 250,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -11345,7 +10826,7 @@
       "locations": [
         {
           "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 123,
+          "line": 130,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -11477,17 +10958,6 @@
         {
           "file": "src/features/online/client.ts",
           "line": 189,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.e9a0def692d00d57",
-      "source": "E-postana gönderilen tek kullanımlık kodu gir ve SİL yaz. Kod bu hesaba bağlıdır; beş dakika geçerlidir.",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 298,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -11631,17 +11101,6 @@
           "file": "src/features/online/NotificationDetail.tsx",
           "line": 377,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.ec87f5e4958b055f",
-      "source": "Yalnız giriş yaptığın hesap silinebilir. Devam etmek için güncel parolanı gir ve SİL yaz. Dosyalar önce temizlenir; bir hata oluşursa hesabın açık kalırken bazı dosyalar silinmiş olabilir.",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 299,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -11860,17 +11319,6 @@
       ]
     },
     {
-      "key": "ui.f08a3d2ed7436419",
-      "source": "Destek üzerinden silme talebi",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 250,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.f0b974497250a8c0",
       "source": "Düzenli pratik bilgilerini daha da kalıcı kılar.",
       "locations": [
@@ -11911,22 +11359,6 @@
           "file": "src/features/online/OnlineScreen.tsx",
           "line": 709,
           "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.f162ad3ab65bf857",
-      "source": "Şifrem varsa şifreyle doğrula",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 305,
-          "kind": "turkish-literal-needs-triage"
-        },
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 319,
-          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -12143,17 +11575,6 @@
         {
           "file": "src/features/online/OnlineProvider.tsx",
           "line": 230,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.f4e5f5eeedacc941",
-      "source": "Doğrulama kodu gönderiliyor…",
-      "locations": [
-        {
-          "file": "src/features/online/AccountDeletionScreen.tsx",
-          "line": 328,
           "kind": "turkish-literal-needs-triage"
         }
       ]

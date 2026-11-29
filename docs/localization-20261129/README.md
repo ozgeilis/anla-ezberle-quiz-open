@@ -138,6 +138,23 @@ actually emits type=email for keyboardType=email-address. The assertion was
 corrected to type=email; no Auth operation was changed to satisfy it. The same
 checkpoint passed all 521 automated tests and v74 isolated CI 46282363544.
 
+## Deletion presentation checkpoint
+
+Account settings and deletion instructions/errors are localized. The UI requires
+exact SİL in Turkish or DELETE in English, with matching input length and labels.
+The server command remains DELETE in both languages. After normalizing this UI
+word, erase and finishLocal function bodies match the base (deletion-boundary.json).
+Apple proof/revocation, password/code authentication, retries, actor checks and
+local-progress preservation are unchanged. 57 relevant automated tests passed;
+no hosted account was deleted or created by this work. Localized physical-device
+delete/cancel/retry acceptance remains pending.
+
+The corrected 9cd6b64 localization CI (46283054826) passed the real three-locale
+browser matrix, including email field type, registration/recovery/verification
+forms without submitting credentials, category/setup, sound/theme and persistence.
+The English verification/theme screenshots were also visually inspected.
+User-entered names and historical saved data remain in their original form.
+
 ## Remaining mandatory work
 
 1. Finish sample semantic/source review, then translate the other 2,800 questions in
