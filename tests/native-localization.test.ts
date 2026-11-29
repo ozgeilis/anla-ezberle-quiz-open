@@ -50,7 +50,7 @@ test("installed Expo resolver separates iOS ATT/name strings from Android app na
   assert.equal(config.name, base.expo.name);
   assert.equal(config.android?.package, base.expo.android.package);
   assert.equal(config.ios?.infoPlist?.CFBundleDisplayName, base.expo.name);
-  assert.equal(config.ios?.infoPlist?.CFBundleDevelopmentRegion, "tr");
+  assert.equal(config.ios?.infoPlist?.CFBundleDevelopmentRegion, "en");
   assert.equal(config.ios?.infoPlist?.CFBundleAllowMixedLocalizations, true);
   const ads = config.plugins?.find(
     (plugin) =>

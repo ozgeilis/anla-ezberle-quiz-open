@@ -11,10 +11,13 @@ The English version conveys the same device-identifier sharing, ad-serving and
 measurement purposes and the ability to continue playing without permission.
 Only localized presentation is added. Tracking authorization, SDK initialization,
 UMP/ATT ordering, ad age/frequency policy and Auth configuration are unchanged.
-CFBundleAllowMixedLocalizations is enabled as documented by Expo. The existing
-Turkish development-region fallback and default product name remain unchanged;
-unsupported native-system language fallback is not claimed English. The in-app
-JS language resolver still selects English for unsupported device languages.
+CFBundleAllowMixedLocalizations is enabled as documented by Expo. The default product name remains Turkish. The iOS development-region fallback is
+English for the case where none of the OS-preferred languages is supported. Apple
+can select a later supported language from the OS preference list before using
+that fallback; its system dialog selection is not forced to match the app's
+first-preferred-language resolver or saved manual choice. The app's JS resolver
+still follows the requested first-language rule. Android default launcher branding
+remains Turkish when no matching resource exists; the in-app UI uses English.
 
 The app's manual language selector does not force a second ATT prompt or replace
 Apple/Google-owned form controls. Native permission text uses the OS-selected app
@@ -39,6 +42,7 @@ Official references, checked 2026-11-29:
 
 - [Expo localization guide](https://docs.expo.dev/guides/localization/): locales JSON, platform sections, mixed-localization flag and localized permission text.
 - [Expo TrackingTransparency](https://docs.expo.dev/versions/latest/sdk/tracking-transparency/): localized NSUserTrackingUsageDescription belongs in iOS locale resources.
+- [Apple language selection](https://developer.apple.com/library/archive/qa/qa1828/_index.html): preferred supported languages and development-region fallback.
 - [Apple Core Foundation keys](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html): CFBundleDisplayName localization.
 
 Do not mark cross-platform acceptance or complete English support true based on

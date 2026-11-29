@@ -1,0 +1,705 @@
+[
+  {
+    "id": "q55-infitar-013",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "233e5b9bbd23f6b22dca6d025330b2c76b2c5e4f699e190e23a78d904a0aea80",
+    "question": "Which scene concerning the seas is described in Al-Infitar 82:3?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Their receding"
+      },
+      {
+        "id": "o4",
+        "text": "Their becoming calm"
+      },
+      {
+        "id": "o2",
+        "text": "Their overflowing"
+      },
+      {
+        "id": "o1",
+        "text": "Their freezing"
+      }
+    ],
+    "explanation": "Kur'an Yolu's rendering of Al-Infitar 82:3 describes the seas overflowing in a scene of the Last Hour. The options compare physical changes of state.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Overflowing preserves the named Kur'an Yolu rendering; do not substitute another English edition's physical imagery."
+    }
+  },
+  {
+    "id": "q55-infitar-014",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "1404b35a4ec80f5d12ba539a168d39eeb99813d43509c8a700f5235cb78a1371",
+    "question": "Which change to graves is described in the cited rendering of Al-Infitar 82:4?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Their being deepened"
+      },
+      {
+        "id": "o4",
+        "text": "Their being covered with soil"
+      },
+      {
+        "id": "o2",
+        "text": "Their being overturned"
+      },
+      {
+        "id": "o1",
+        "text": "Their being opened and widened"
+      }
+    ],
+    "explanation": "Al-Infitar 82:4 describes graves being turned upside down. What follows states that people will understand what they have and have not done.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-infitar-015",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "150d363f69786a2c77fce24116d5e2d03c50cd9a427b33fbfd0ea923c216d0f1",
+    "question": "Which pair of contrasting actions describes what people will understand in Kur'an Yolu's rendering of Al-Infitar 82:5?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "What they did and did not do"
+      },
+      {
+        "id": "o1",
+        "text": "What they knew and did not know"
+      },
+      {
+        "id": "o3",
+        "text": "What they saw and did not see"
+      },
+      {
+        "id": "o4",
+        "text": "What they loved and did not love"
+      }
+    ],
+    "explanation": "Kur'an Yolu's rendering of Al-Infitar 82:5 states that people will understand what they did and did not do in this life. The question concerns that rendering's contrast.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retains what was done/not done in the named Turkish rendering rather than importing a sent-ahead/left-behind wording from another edition."
+    }
+  },
+  {
+    "id": "q55-infitar-016",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "4f4899498531af310a33e0c059498e5cf150f5b71c5a65c4c4ebc28268667c4e",
+    "question": "Which attribute describes the Lord in Kur'an Yolu's rendering of Al-Infitar 82:6?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Merciful"
+      },
+      {
+        "id": "o4",
+        "text": "Forgiving"
+      },
+      {
+        "id": "o2",
+        "text": "Exalted"
+      },
+      {
+        "id": "o1",
+        "text": "Powerful"
+      }
+    ],
+    "explanation": "Kur'an Yolu's rendering uses the expression exalted Lord in Al-Infitar 82:6. This question asks about that description, not whether other divine attributes are true.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Exalted follows the named Kur'an Yolu rendering's yuce rather than substituting a different edition's generous. Review before approval; distractors are not denials of other divine attributes."
+    }
+  },
+  {
+    "id": "q55-infitar-017",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "4a9b33498e3d79dca78ad83d86967c7a5e255421320990cba751d06b7e09b64a",
+    "question": "How are those who record human actions described in Al-Infitar 82:10–11?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Those standing in rows"
+      },
+      {
+        "id": "o4",
+        "text": "Trustworthy messengers"
+      },
+      {
+        "id": "o2",
+        "text": "Noble scribes"
+      },
+      {
+        "id": "o1",
+        "text": "Those brought near"
+      }
+    ],
+    "explanation": "Al-Infitar 82:10–11 states that guardians and noble scribes watch over people, relating to the angels' recording of deeds.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-infitar-018",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c444ca020ee9de2f9981f07e203738b024a0f51f7f3aeb07017e35111fc5386c",
+    "question": "What does Al-Infitar 82:12 state about the noble scribes?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "They know what people do"
+      },
+      {
+        "id": "o1",
+        "text": "They distribute people's sustenance"
+      },
+      {
+        "id": "o3",
+        "text": "They convey people's prayers"
+      },
+      {
+        "id": "o4",
+        "text": "They take people's souls"
+      }
+    ],
+    "explanation": "Al-Infitar 82:12 recalls the recording of deeds by stating that the noble scribes know what people do.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-insikak-019",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "1d1c526532645d57a5fa93f0473a6beb41b6888a90b7e7036e85e4450888a244",
+    "question": "What are the mountains at the Last Hour compared to in Al-Qari'ah 101:5?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Carded coloured wool"
+      },
+      {
+        "id": "o1",
+        "text": "Rising white smoke"
+      },
+      {
+        "id": "o3",
+        "text": "Heaped gold"
+      },
+      {
+        "id": "o4",
+        "text": "Surging, overflowing water"
+      }
+    ],
+    "explanation": "The mountains' scattered, light state is described through the image of carded coloured wool.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-insikak-020",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "e6ec23fa4027687d9c355609923878da26ada353d00c212e7cc328878af1c14a",
+    "question": "What happens to the earth in Al-Inshiqaq 84:3–4?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "It is made firm with mountains"
+      },
+      {
+        "id": "o4",
+        "text": "It is divided into roads"
+      },
+      {
+        "id": "o2",
+        "text": "It is stretched out and levelled"
+      },
+      {
+        "id": "o1",
+        "text": "It becomes green with rain"
+      }
+    ],
+    "explanation": "Al-Inshiqaq 84:3–4 describes the earth being spread out and levelled, casting out its contents and becoming empty.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-insikak-021",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "4edf0835634134a9e13f0eff3fcd817e1f33cb148ac73176cfcbcee5fb1053ca",
+    "question": "Whom does Al-Inshiqaq 84:6 say people will meet at the end of their striving?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Their Lord"
+      },
+      {
+        "id": "o1",
+        "text": "Their prophet"
+      },
+      {
+        "id": "o3",
+        "text": "The recording angel"
+      },
+      {
+        "id": "o4",
+        "text": "Their people"
+      }
+    ],
+    "explanation": "Al-Inshiqaq 84:6 states that human beings labour and strive until they come before their Lord.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-insikak-022",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "128ee8ae858fcdfc2dbd951c105de2e67bf8d85bb22e6131b8c4671690f24034",
+    "question": "From which side is the person given their record in Al-Inshiqaq 84:7?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "From behind"
+      },
+      {
+        "id": "o4",
+        "text": "From in front"
+      },
+      {
+        "id": "o2",
+        "text": "From the right"
+      },
+      {
+        "id": "o1",
+        "text": "From the left"
+      }
+    ],
+    "explanation": "Al-Inshiqaq 84:7–9 states that the person given their record from the right will have an easy reckoning and return joyfully.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-insikak-023",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "05cbcbfd66fcf5dbbe1cc96e46720a52a633b5d378299dbf001339874caf2606",
+    "question": "How is the person given their record from the right brought to account in Al-Inshiqaq 84:8?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "With an easy reckoning"
+      },
+      {
+        "id": "o1",
+        "text": "With a detailed reckoning"
+      },
+      {
+        "id": "o3",
+        "text": "With a postponed reckoning"
+      },
+      {
+        "id": "o4",
+        "text": "With a secret reckoning"
+      }
+    ],
+    "explanation": "Al-Inshiqaq 84:8 states that the person given their record from the right will receive an easy reckoning.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-insikak-024",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "23418de5b332389ff66fc711a1673545d3f5a9688b82d07702c08ecea4bed498",
+    "question": "From which direction does the warned person receive their record in Al-Inshiqaq 84:10?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "From the right"
+      },
+      {
+        "id": "o3",
+        "text": "From in front"
+      },
+      {
+        "id": "o4",
+        "text": "From above"
+      },
+      {
+        "id": "o2",
+        "text": "From behind"
+      }
+    ],
+    "explanation": "Al-Inshiqaq 84:10–12 describes the person given their record from behind calling for destruction and facing fire.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-insikak-025",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "3bf6b1db0fceaa967897e7ccb9a6d9bc346ce7d84d3ae0a9e34a8a020c69fb42",
+    "question": "What does the person given their record from behind encounter in Al-Inshiqaq 84:11–12?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Boiling water"
+      },
+      {
+        "id": "o3",
+        "text": "Choking smoke"
+      },
+      {
+        "id": "o4",
+        "text": "Thorny food"
+      },
+      {
+        "id": "o2",
+        "text": "A blazing fire"
+      }
+    ],
+    "explanation": "Al-Inshiqaq 84:11–12 describes the person given their record from behind calling for destruction and entering a blazing fire.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-insikak-026",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "ccdecf0a3f28d12268ef7abd118d3b0a7f24e5e0564727c7071ba1cf963036db",
+    "question": "In Ash-Shu'ara 26:49–50, to whom do the believing magicians say they will return in response to Pharaoh's threat?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Their former teachers"
+      },
+      {
+        "id": "o4",
+        "text": "Their tribal chiefs"
+      },
+      {
+        "id": "o2",
+        "text": "Their Lord"
+      },
+      {
+        "id": "o1",
+        "text": "The palace officials"
+      }
+    ],
+    "explanation": "In response to the threat, the magicians remain steadfast, saying that they will ultimately return to their Lord.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-kiyamet-027",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "99a2ca90d9d180422c77fc3d1522b94e3780e343f917e45ee5fa3a8917161474",
+    "question": "Which belief does the oath in Al-Qiyamah 75:1 particularly recall?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Belief in holy scriptures"
+      },
+      {
+        "id": "o4",
+        "text": "The existence of angels"
+      },
+      {
+        "id": "o2",
+        "text": "Resurrection after death"
+      },
+      {
+        "id": "o1",
+        "text": "Belief in the prophets"
+      }
+    ],
+    "explanation": "Through an oath by the Day of Resurrection, Al-Qiyamah 75:1 recalls resurrection after death and the reckoning.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-kiyamet-028",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "319792733851f66445efa8e19fb8bae56229ca879b0606c98b90be266465bc00",
+    "question": "How is the soul sworn by in Al-Qiyamah 75:2 described?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "At peace"
+      },
+      {
+        "id": "o3",
+        "text": "Commanding evil"
+      },
+      {
+        "id": "o4",
+        "text": "Pleased with its Lord"
+      },
+      {
+        "id": "o2",
+        "text": "Self-reproaching"
+      }
+    ],
+    "explanation": "Al-Qiyamah 75:2 draws attention to conscience and moral responsibility through an oath by the self-reproaching soul.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-kiyamet-029",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "46dee49b3e92212307b29aaa34270865a8012e1a59530417d8c465337379c662",
+    "question": "What does the person question about resurrection in Al-Qiyamah 75:3?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The shaping of organs"
+      },
+      {
+        "id": "o3",
+        "text": "The restoration of the senses"
+      },
+      {
+        "id": "o4",
+        "text": "Life being breathed into the body"
+      },
+      {
+        "id": "o2",
+        "text": "The reassembling of bones"
+      }
+    ],
+    "explanation": "Al-Qiyamah 75:3 challenges the human assumption that the bones cannot be brought together again.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-kiyamet-030",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "29468f610421bc4fab5e9a3765d99bb362bd254eeafd155a998e5110adb6c443",
+    "question": "Which detail illustrates the power to recreate in Al-Qiyamah 75:4?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Restoring the fingertips"
+      },
+      {
+        "id": "o1",
+        "text": "Colouring the pupils"
+      },
+      {
+        "id": "o3",
+        "text": "Growing strands of hair"
+      },
+      {
+        "id": "o4",
+        "text": "Thickening the lines of the skin"
+      }
+    ],
+    "explanation": "Al-Qiyamah 75:4 states that Allah has the power to restore even a person's fingertips.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-kiyamet-031",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "7b98fb63255b300aeb6add784342edb3e4b870461bb7352718e5ef92515a9f20",
+    "question": "What does Al-Qiyamah 75:11 explicitly say will not be available?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "A place of refuge"
+      },
+      {
+        "id": "o1",
+        "text": "A friend to intercede"
+      },
+      {
+        "id": "o3",
+        "text": "A ransom to pay"
+      },
+      {
+        "id": "o4",
+        "text": "An extension of time"
+      }
+    ],
+    "explanation": "Al-Qiyamah 75:11 states that there will be nowhere to flee for refuge, emphasising the inevitability of the Day of Reckoning.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q55-kiyamet-032",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "09316299e64bf74ddfb2f5bfe84837cd0b0c0ef0fe8fb0047b79c9b014b8f835",
+    "question": "Which expression describes the final destination in Al-Qiyamah 75:12?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "The scales at the gathering"
+      },
+      {
+        "id": "o4",
+        "text": "The place where records of deeds are opened"
+      },
+      {
+        "id": "o2",
+        "text": "The presence of your Lord"
+      },
+      {
+        "id": "o1",
+        "text": "The recreated earth"
+      }
+    ],
+    "explanation": "Al-Qiyamah 75:12 states that the final place of return that day is before the Lord.",
+    "batchId": "quran-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

@@ -1,12 +1,12 @@
 {
   "turkishQuestions": 3000,
-  "englishDrafts": 1120,
+  "englishDrafts": 1200,
   "initialSampleDrafts": 80,
-  "sourceFingerprintAndOptionIdentityValidated": 1120,
-  "sourceComparedByAgent": 1120,
+  "sourceFingerprintAndOptionIdentityValidated": 1200,
+  "sourceComparedByAgent": 1200,
   "independentlyExpertApproved": 0,
   "releaseApprovedEnglishQuestions": 0,
-  "remainingToTranslate": 1880,
+  "remainingToTranslate": 1800,
   "translatedUiKeys": 1266,
   "batches": {
     "initial-sample-quran": {
@@ -106,6 +106,106 @@
         "q49-biruni-001",
         "q59-katib-kesf",
         "q68-buhari-vefat"
+      ],
+      "releaseApproved": 0
+    },
+    "general-014-20261129": {
+      "questionIds": [
+        "q59-beyt-diller",
+        "q59-evliya-cilt",
+        "q59-evliya-yazim",
+        "q59-evliya-asli",
+        "q59-battuta-eser",
+        "q59-battuta-kabile",
+        "q59-kuscu-alan",
+        "q59-kuscu-hoca",
+        "q59-kuscu-risale",
+        "q59-katib-cihan",
+        "q59-katib-dil",
+        "q59-katib-bolum",
+        "q60-suffe-anlam",
+        "q60-suffe-misafir",
+        "q60-haram-konum",
+        "q60-haram-uc",
+        "q60-aksa-sehir",
+        "q60-aksa-beyt",
+        "q60-aksa-uzak",
+        "q60-aksa-isra"
+      ],
+      "releaseApproved": 0
+    },
+    "history-014-20261129": {
+      "questionIds": [
+        "q58-seleme-hud",
+        "q58-seleme-sefer",
+        "q58-suleym-anne",
+        "q58-suleym-kardes",
+        "q58-suleym-ogul",
+        "q58-suleym-rivayet",
+        "q59-beyt-sehir",
+        "q59-beyt-mamun",
+        "q59-beyt-mansur",
+        "q59-beyt-benimusa",
+        "q59-beyt-yikil",
+        "q59-evliya-ilk",
+        "q59-evliya-son",
+        "q59-battuta-dogum",
+        "q59-battuta-kadi",
+        "q59-battuta-yuz",
+        "q59-kuscu-semer",
+        "q59-kuscu-medrese",
+        "q59-katib-ilgi",
+        "q60-erkam-sahip"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-014-20261129": {
+      "questionIds": [
+        "new74-prophets-045",
+        "new74-prophets-046",
+        "new74-prophets-047",
+        "new74-prophets-048",
+        "new74-prophets-049",
+        "new74-prophets-050",
+        "new74-prophets-051",
+        "new74-prophets-052",
+        "new74-prophets-053",
+        "new74-prophets-054",
+        "new74-prophets-055",
+        "new74-prophets-056",
+        "new74-prophets-057",
+        "new74-prophets-058",
+        "new74-prophets-059",
+        "new74-prophets-060",
+        "new74-prophets-061",
+        "new74-prophets-062",
+        "new74-prophets-063",
+        "new74-prophets-064"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-014-20261129": {
+      "questionIds": [
+        "q55-infitar-013",
+        "q55-infitar-014",
+        "q55-infitar-015",
+        "q55-infitar-016",
+        "q55-infitar-017",
+        "q55-infitar-018",
+        "q55-insikak-019",
+        "q55-insikak-020",
+        "q55-insikak-021",
+        "q55-insikak-022",
+        "q55-insikak-023",
+        "q55-insikak-024",
+        "q55-insikak-025",
+        "q55-insikak-026",
+        "q55-kiyamet-027",
+        "q55-kiyamet-028",
+        "q55-kiyamet-029",
+        "q55-kiyamet-030",
+        "q55-kiyamet-031",
+        "q55-kiyamet-032"
       ],
       "releaseApproved": 0
     },
@@ -1412,6 +1512,38 @@
   },
   "editorialFlags": [
     {
+      "id": "q60-suffe-misafir",
+      "note": "The Persian ab/dast etymology is preserved; abdest remains the object being defined rather than silently replacing it with the Arabic wudu."
+    },
+    {
+      "id": "q60-aksa-uzak",
+      "note": "Retains the superlative farthest in the answer and the explanatory distance-from-Makkah note; review recognition difficulty."
+    },
+    {
+      "id": "q58-suleym-anne",
+      "note": "Tahnik and naming remain separate practices; technical distractors preserved for focused terminology review."
+    },
+    {
+      "id": "new74-prophets-045",
+      "note": "The disparaging class description is explicitly attributed to rejecting leaders, not endorsed by the narrator or verse."
+    },
+    {
+      "id": "new74-prophets-055",
+      "note": "Retains the family-and-as-many-again wording without adding an unsupported account of how this occurred."
+    },
+    {
+      "id": "q55-infitar-013",
+      "note": "Overflowing preserves the named Kur'an Yolu rendering; do not substitute another English edition's physical imagery."
+    },
+    {
+      "id": "q55-infitar-015",
+      "note": "Retains what was done/not done in the named Turkish rendering rather than importing a sent-ahead/left-behind wording from another edition."
+    },
+    {
+      "id": "q55-infitar-016",
+      "note": "Exalted follows the named Kur'an Yolu rendering's yuce rather than substituting a different edition's generous. Review before approval; distractors are not denials of other divine attributes."
+    },
+    {
       "id": "q57-oruclft",
       "note": "Definitive/probabilistic evidence preserves the Hanafi methodological distinction; do not collapse Fard and Wajib or generalise to all schools."
     },
@@ -1672,24 +1804,24 @@
   },
   "categoryAndDifficultyAllDrafts": {
     "quran": {
-      "easy": 123,
-      "medium": 139,
+      "easy": 130,
+      "medium": 152,
       "hard": 18
     },
     "prophets": {
-      "easy": 74,
-      "medium": 154,
-      "hard": 52
+      "easy": 82,
+      "medium": 156,
+      "hard": 62
     },
     "history": {
-      "easy": 49,
-      "medium": 142,
-      "hard": 89
+      "easy": 50,
+      "medium": 151,
+      "hard": 99
     },
     "general": {
-      "easy": 118,
-      "medium": 110,
-      "hard": 52
+      "easy": 121,
+      "medium": 121,
+      "hard": 58
     }
   },
   "fullEnglishReady": false,

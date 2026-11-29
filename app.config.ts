@@ -71,7 +71,8 @@ export default function ({ config }: ConfigContext): ExpoConfig {
         ...config.ios?.infoPlist,
         CFBundleDisplayName: config.name!,
         ITSAppUsesNonExemptEncryption: false,
-        CFBundleDevelopmentRegion: "tr",
+        // Native fallback when none of the OS-preferred languages is supported.
+        CFBundleDevelopmentRegion: "en",
         CFBundleAllowMixedLocalizations: true,
       },
     },

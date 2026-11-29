@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-1,120 question drafts, 0 release-approved; 1,266 typed UI message keys. Phone-language
+1,200 question drafts, 0 release-approved; 1,266 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 1,880 questions plus remaining online/live presentation and
+gameplay is not ready: 1,800 questions plus remaining online/live presentation and
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -429,8 +429,9 @@ between general commentary methods and overlapping approaches remain flagged.
 
 Native tr/en resources now prepare the OS-selected app name and iOS ATT explanation,
 using Expo's supported platform-specific locales configuration. Turkish default
-copy and region, bundle/package identifiers, ad policy, Auth and SDK initialization
-are unchanged. The actual installed resolver and Android resource writer pass two
+copy, bundle/package identifiers, ad policy, Auth and SDK initialization are
+unchanged. The native iOS fallback is English when no OS preference is supported;
+system dialogs still follow Apple's own supported-language selection. The actual installed resolver and Android resource writer pass two
 isolated integration tests. This is not an iOS build or system-prompt/device test;
 see NATIVE-LOCALIZATION.md for the exact limits and official references.
 
@@ -441,3 +442,22 @@ physical acceptance. Full English gameplay remains blocked.
 
 Corrected TypeScript, whole-repository lint and all 42 targeted localization/native/
 iOS-ad/brand tests passed for this source. No native compilation was performed.
+
+## Fourteenth-batch checkpoint
+
+There are now 1,200 English drafts (300 per original category), compared against
+frozen Turkish questions, all four options and explanations. The original bank,
+question versions, keys, references and game/XP schemas are unchanged. Named meal
+renderings and specialist terminology retain explicit review flags; 1,800 questions
+remain untranslated. Primary-source spot checks still cover only seven selected
+questions; new batches do not inherit primary-source or expert approval.
+
+Native iOS development-region fallback was corrected to English after checking
+Apple QA1828. This does not force a system-owned prompt to ignore the OS preferred
+supported-language list, nor does it change any ATT authorization state. The
+corrected resource/ads/brand/localization tests are checked before committing.
+
+For the final 1,200-draft source, TypeScript, whole-repository lint, 42 targeted
+resource/ads/brand/localization tests and the 34-operation boundary check passed.
+No Turkish sentence-marker candidates were found in a limited lexical scan; that
+scan is not linguistic, religious or interface-completeness approval.

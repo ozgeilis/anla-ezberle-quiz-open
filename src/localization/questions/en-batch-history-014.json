@@ -1,0 +1,703 @@
+[
+  {
+    "id": "q58-seleme-hud",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "6d94c8b1c4d647257c9d18fd7500b92b38c5f14cb2704221c0a783ba4b52f263",
+    "question": "Which material is widely used for traditional calligraphy pens because it suits the movement of the script?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Metal"
+      },
+      {
+        "id": "o2",
+        "text": "Bone"
+      },
+      {
+        "id": "o3",
+        "text": "Reed"
+      },
+      {
+        "id": "o4",
+        "text": "Wood"
+      }
+    ],
+    "explanation": "Calligraphers used reed pens because they suited the forms of their scripts.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q58-seleme-sefer",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "38269a5a9d428ac8e309bf64e8dad589b0fe651f61996b11aae6ea9c7b252f4f",
+    "question": "Which pair of expeditions with the Prophet is explicitly named in TDV's article on Umm Salamah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Khaybar and Badr"
+      },
+      {
+        "id": "o3",
+        "text": "Badr and Tabuk"
+      },
+      {
+        "id": "o4",
+        "text": "Tabuk and Mu'tah"
+      },
+      {
+        "id": "o2",
+        "text": "Khaybar and Ta'if"
+      }
+    ],
+    "explanation": "The TDV article records that Umm Salamah accompanied Prophet Muhammad on the Khaybar and Ta'if expeditions.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q58-suleym-anne",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "86b22a3fd1cfb96cd6f7020c8a2db50fd4da9d044d87bede614e83cab9882e4d",
+    "question": "What is the practice of rubbing softened date on a baby's palate, performed for Umm Sulaym's son 'Abdullah?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Tasmiyah"
+      },
+      {
+        "id": "o4",
+        "text": "Mawlid"
+      },
+      {
+        "id": "o1",
+        "text": "Tahnik"
+      },
+      {
+        "id": "o2",
+        "text": "'Aqiqah"
+      }
+    ],
+    "explanation": "TDV's Tahnik article recounts the practice for Umm Sulaym's son 'Abdullah: rubbing softened date inside a baby's mouth is called tahnik. Naming is a separate practice.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Tahnik and naming remain separate practices; technical distractors preserved for focused terminology review."
+    }
+  },
+  {
+    "id": "q58-suleym-kardes",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "aa1eee0f3c4668965af6904c12e23e655299de0a515b115f039583d6b91de173",
+    "question": "According to decrees dated 1572, where were Selimiye Mosque's tiles specially ordered from?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Cairo"
+      },
+      {
+        "id": "o2",
+        "text": "Samarkand"
+      },
+      {
+        "id": "o3",
+        "text": "Cordoba"
+      },
+      {
+        "id": "o4",
+        "text": "Iznik"
+      }
+    ],
+    "explanation": "Selimiye's tile orders were placed with Iznik.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q58-suleym-ogul",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "a7a8f1d7da0da96d7fb85aa8222b5c323d85abc38f5146879520f125911f69b0",
+    "question": "Which Companion was Umm Sulaym's husband and Anas ibn Malik's stepfather?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sa'd ibn Mu'adh"
+      },
+      {
+        "id": "o2",
+        "text": "'Ubadah ibn al-Samit"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Ayyub al-Ansari"
+      },
+      {
+        "id": "o3",
+        "text": "Abu Talhah"
+      }
+    ],
+    "explanation": "The TDV article on Anas ibn Malik names his mother Umm Sulaym and his stepfather Abu Talhah in the same family introduction.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q58-suleym-rivayet",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "4da4edab648b3f1b2db1c62f3c4a960200761ae7e10fdffd679b256b586b2d62",
+    "question": "According to TDV, how many Hadith did Umm Sulaym narrate from Prophet Muhammad?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Twelve"
+      },
+      {
+        "id": "o3",
+        "text": "Sixteen"
+      },
+      {
+        "id": "o4",
+        "text": "Eighteen"
+      },
+      {
+        "id": "o2",
+        "text": "Fourteen"
+      }
+    ],
+    "explanation": "The TDV article on Umm Sulaym records fourteen Hadith narrated by her from Prophet Muhammad.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q59-beyt-sehir",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "f6294ebb41e82e2f86bd860e2f7dcac778c8b0aaa55a2da53e7d74ce06c0082b",
+    "question": "In which city was Bayt al-Hikmah, which developed under the Abbasids?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Makkah"
+      },
+      {
+        "id": "o2",
+        "text": "Kufa"
+      },
+      {
+        "id": "o3",
+        "text": "Cordoba"
+      },
+      {
+        "id": "o4",
+        "text": "Baghdad"
+      }
+    ],
+    "explanation": "According to TDV, Bayt al-Hikmah developed into a centre of scholarly translation and research in Baghdad, the Abbasid capital.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q59-beyt-mamun",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "65853038a818c2225a2d5f74710adf6183db472d6c3bc6d82d3bcfb751847c0e",
+    "question": "Which Abbasid caliph developed Bayt al-Hikmah into a comprehensive scholarly academy?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Mutawakkil"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Muqtadir"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Ma'mun"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Mu'tasim"
+      }
+    ],
+    "explanation": "TDV notes that the founding date is disputed but that Al-Ma'mun developed Bayt al-Hikmah into a major research centre.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q59-beyt-mansur",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "1ee244bde44b291fd280e5ed9ee60a866bfd31c0c173facd8404ccb8be77ee25",
+    "question": "Under which caliph did the Khizanat al-Hikmah library, a precursor of Bayt al-Hikmah, emerge?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Mahdi"
+      },
+      {
+        "id": "o3",
+        "text": "Harun al-Rashid"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Ma'mun"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Mansur"
+      }
+    ],
+    "explanation": "According to TDV, Al-Mansur's palace library, Khizanat al-Hikmah, formed the nucleus of the later Bayt al-Hikmah.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q59-beyt-benimusa",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "edb096d5dbd79b2b2bd23c92f1d5facb2308eb5a92d45248a68c0f9d68543ee4",
+    "question": "By which name are the three famous brothers who supported translation and research in Baghdad known?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Banu Hashim"
+      },
+      {
+        "id": "o2",
+        "text": "Banu Umayyah"
+      },
+      {
+        "id": "o3",
+        "text": "Banu Qaynuqa'"
+      },
+      {
+        "id": "o4",
+        "text": "Banu Musa"
+      }
+    ],
+    "explanation": "According to TDV, the Banu Musa brothers, Muhammad, Ahmad and Hasan, supported translation initiatives that included Hunayn ibn Ishaq.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q59-beyt-yikil",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "a954fed35a6a8e2e351a3bac13277f19be6d833291f3a4594ef3b91b51b7433f",
+    "question": "In which year's Mongol invasion was Bayt al-Hikmah in Baghdad destroyed?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "1219"
+      },
+      {
+        "id": "o2",
+        "text": "1243"
+      },
+      {
+        "id": "o4",
+        "text": "1260"
+      },
+      {
+        "id": "o3",
+        "text": "1258"
+      }
+    ],
+    "explanation": "The TDV article states that Bayt al-Hikmah was destroyed when Hulagu captured Baghdad in 1258.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q59-evliya-ilk",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "107287587c9af70da1c38871763ad2c74e2220e8ad169d05ec6de7232781091a",
+    "question": "From which city did Evliya Çelebi begin his travels in the 1630s?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Tabriz"
+      },
+      {
+        "id": "o2",
+        "text": "Cairo"
+      },
+      {
+        "id": "o3",
+        "text": "Bukhara"
+      },
+      {
+        "id": "o4",
+        "text": "Istanbul"
+      }
+    ],
+    "explanation": "According to TDV, Evliya Çelebi began his travel accounts in Istanbul in the 1630s and went on to cover a wide area.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q59-evliya-son",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "1f2bb5da92fe84b5341a2f8b1fc9771bdf858791b860ed39cff7e1754c281f93",
+    "question": "According to TDV, until approximately which year did the journeys recounted in Evliya Çelebi's Seyahatname continue?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "1691"
+      },
+      {
+        "id": "o4",
+        "text": "1661"
+      },
+      {
+        "id": "o3",
+        "text": "1681"
+      },
+      {
+        "id": "o1",
+        "text": "1671"
+      }
+    ],
+    "explanation": "TDV records the journeys beginning in the 1630s and continuing until approximately 1681.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q59-battuta-dogum",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "674025945329b00386e843b5652965651504f244b0f2ca99f10db6d43345fb80",
+    "question": "In which city was Ibn Battuta born?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Baghdad"
+      },
+      {
+        "id": "o2",
+        "text": "Samarkand"
+      },
+      {
+        "id": "o3",
+        "text": "Cairo"
+      },
+      {
+        "id": "o4",
+        "text": "Tangier"
+      }
+    ],
+    "explanation": "TDV states that the famous traveller Ibn Battuta was born in Tangier, Morocco, in 1304.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q59-battuta-kadi",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "b52cdf70c576b43f6a32ea4a22aa02c561f8a1ea03099c6914ff14fd612e8712",
+    "question": "According to TDV, which office did Ibn Battuta hold at the end of his life in Tamasna?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Qadi"
+      },
+      {
+        "id": "o1",
+        "text": "Mufti"
+      },
+      {
+        "id": "o3",
+        "text": "Muhtasib"
+      },
+      {
+        "id": "o4",
+        "text": "Na'ib"
+      }
+    ],
+    "explanation": "TDV states that Ibn Battuta served as a qadi in various places and died while qadi of Tamasna. The question concerns that final reference.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q59-battuta-yuz",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "4ea06a89f7248a7bcd090348cad403417d55b14b0fbfd7d2367b5742d5122773",
+    "question": "In which modern country is Tangier, Ibn Battuta's birthplace?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Egypt"
+      },
+      {
+        "id": "o4",
+        "text": "Morocco"
+      },
+      {
+        "id": "o1",
+        "text": "Tunisia"
+      },
+      {
+        "id": "o2",
+        "text": "Algeria"
+      }
+    ],
+    "explanation": "According to TDV, Ibn Battuta was born in Tangier in Morocco. His long journeys took him to different continents.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q59-kuscu-semer",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "eaf9d52b26401092765196083e830f7eda80807706bed844389573da92262099",
+    "question": "In which city did Ali Qushji receive his early scholarly education?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Istanbul"
+      },
+      {
+        "id": "o2",
+        "text": "Samarkand"
+      },
+      {
+        "id": "o3",
+        "text": "Cordoba"
+      },
+      {
+        "id": "o4",
+        "text": "Cairo"
+      }
+    ],
+    "explanation": "Ali Qushji studied astronomy and mathematics in Samarkand with scholars including Ulugh Beg.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q59-kuscu-medrese",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "b0ff0bca26c956319ea662d4c657c1e42977ba88220f21fd35499b5bfc2cbd09",
+    "question": "According to TDV, to which madrasa did Mehmed II appoint Ali Qushji after the 1473 campaign?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Eyüp Madrasa"
+      },
+      {
+        "id": "o4",
+        "text": "Hagia Sophia Madrasa"
+      },
+      {
+        "id": "o1",
+        "text": "The Sahn-i Seman Madrasas"
+      },
+      {
+        "id": "o2",
+        "text": "Zeyrek Madrasa"
+      }
+    ],
+    "explanation": "According to TDV, Mehmed II appointed Ali Qushji to teach at Hagia Sophia Madrasa after he settled in Istanbul.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q59-katib-ilgi",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "a1bce7d5d0347816861ac4f65e7f6a3bba5aa0bc40dfb0deb856394a25a43798",
+    "question": "Which campaign prompted Katib Çelebi's interest in geography books and maps?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "The Khotyn campaign"
+      },
+      {
+        "id": "o2",
+        "text": "The Crete campaign"
+      },
+      {
+        "id": "o1",
+        "text": "The Yerevan campaign"
+      },
+      {
+        "id": "o3",
+        "text": "The Baghdad campaign"
+      }
+    ],
+    "explanation": "The TDV article on Cihannuma states that Katib Çelebi became interested in maps in connection with the Crete campaign of 1645.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q60-erkam-sahip",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "42852afc4eaf695fa81bb3b6027ae9b4dd4115a546eee83f557c8d7fb45b1c1a",
+    "question": "Who owned the house at the foot of Safa where the first Muslims gathered in Makkah?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Bilal al-Habashi"
+      },
+      {
+        "id": "o3",
+        "text": "Mus'ab ibn 'Umayr"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Hurayrah"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Arqam ibn Abi al-Arqam"
+      }
+    ],
+    "explanation": "The house where the first Muslims gathered in Makkah belonged to Al-Arqam ibn Abi al-Arqam, one of the earliest Muslims.",
+    "batchId": "history-014-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]
