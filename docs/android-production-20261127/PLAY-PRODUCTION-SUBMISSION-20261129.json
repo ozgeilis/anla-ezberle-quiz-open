@@ -1,5 +1,5 @@
 {
-  "observedAt": "2026-11-29T07:20:38.947059+00:00",
+  "observedAt": "2026-11-29T07:40:22.287515+00:00",
   "version": "0.1.2",
   "versionCode": 7,
   "releaseName": "0.1.2 (7)",
@@ -12,9 +12,7 @@
   "finalSubmissionConfirmationCompleted": true,
   "submittedChangeCount": 9,
   "visibleSection": "İncelenmekte olan değişiklikler",
-  "fastChecksPending": true,
-  "fastChecksLastProgressPercent": 17,
-  "fastChecksLastMaximumMinutesRemaining": 12,
+  "fastChecksPending": false,
   "humanReviewStartedConfirmed": false,
   "googleApprovalGranted": false,
   "managedPublishingEnabled": true,
@@ -39,5 +37,7 @@
   "playDownloadSizeShownMB": 26.7,
   "playDownloadSizeScope": "Console release overview estimate; device not specified, not universal download size",
   "source": "Observed Google Play Console upload, release preview and publishing overview through native Chrome UI; no browser credential extraction",
-  "lastVisibleMessage": "Kontroller başarıyla tamamlanır tamamlanmaz değişiklikler incelemeye gönderilir."
+  "lastVisibleMessage": "Değişiklikleriniz şu anda inceleniyor. Uygulamanız incelenirken başka sorunlar tespit edilebilir.",
+  "fastChecksNoLongerShown": true,
+  "googleReviewUnderway": true
 }

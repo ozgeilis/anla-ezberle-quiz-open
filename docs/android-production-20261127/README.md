@@ -4,6 +4,10 @@ Base: integration/ios011-native-source-20261126 at b172111ef16071c3d7bead97e3ce2
 
 ## Current checkpoint
 
+**Latest read-only follow-up: Play now explicitly says “Değişiklikleriniz şu anda inceleniyor.” The fast-check progress panel is no longer shown. Production 0.1.2 (7) and the same store/Data Safety/availability changes remain under review. Google approval has not been granted. Managed publishing remains enabled; no public release or other mutation was performed.**
+
+Earlier submission checkpoints below retain their original observed state.
+
 **2026-11-29 submission checkpoint: The owner explicitly approved uploading this exact AAB and submitting the nine saved Production changes. Google Play processed and accepted 7 (0.1.2), target API36, with mapping/native debug symbols attached. The release was saved and the final nine-change submission confirmation was completed. Play now lists them under “İncelenmekte olan değişiklikler”. Fast checks are still running (last observed 17%, at most 12 minutes remaining); the page says they must pass before the changes are forwarded for review. Human review start and Google approval are not confirmed. Managed publishing remains enabled. No public release, Alpha change, iOS change or live backend mutation was performed. Public release still requires separate owner approval. See PLAY-PRODUCTION-SUBMISSION-20261129.json.**
 
 The following build checkpoint predates the owner's final upload/review approval.
