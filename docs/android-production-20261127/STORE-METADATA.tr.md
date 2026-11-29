@@ -12,7 +12,7 @@ Kur’an, siyer ve daha fazlasında bilgini sına; öğren, yarış, rozet kazan
 
 Bilgini sına, öğren, ilerle!
 
-İslami Quiz (Anla & Ezberle); Kur’an ve dualar, siyer ve sahabe, peygamber kıssaları, ibadet ve fıkıh, iman ve ahlak, İslam tarihi ve medeniyeti konularında öğrenmeye eşlik eden bir bilgi oyunudur. Konunu ve zorluğunu seç, kısa turlarda bilgini pekiştir.
+İslami Quiz; Kur’an ve dualar, siyer ve sahabe, peygamber kıssaları, ibadet ve fıkıh, iman ve ahlak, İslam tarihi ve medeniyeti konularında öğrenmeye eşlik eden bir bilgi oyunudur. Konunu ve zorluğunu seç, kısa turlarda bilgini pekiştir.
 
 • 3.000 soruluk genişletilmiş soru bankası
 • Hemen Oyna ile dört kategoriden karışık 10 soruluk turlar
