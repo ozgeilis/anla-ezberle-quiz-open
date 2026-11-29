@@ -58,3 +58,15 @@ A later template plan may use a user-controlled presentation-language value, val
 against tr/en, solely for rendering; it must never determine authorization/RLS. Hosted
 email/hook/template changes and any user metadata write require the relevant separate
 approval under the no-live-mutation boundary.
+
+## Read-only hosted contract inspection (2026-11-29)
+
+The active Frankfurt project `mqyuihiobkomjfipxehj` was verified using the project
+inventory. A metadata-only SELECT of `pg_get_functiondef` confirmed that hosted
+`quiz_private.live_view(uuid,uuid)` matches the checked-in 20261024000200 definition
+after normalizing outer whitespace and the SQL-file terminal semicolon. It reads each stored room dataset,
+but its response exposes no dataset/contentScope/bankVersion identity. No user,
+room, answer or credential data was queried; no hosted statement mutated state.
+The proposed additive response field remains unimplemented and requires isolated
+verification plus separate live approval. The current global dataset is not safe
+proof of an old room’s content identity.

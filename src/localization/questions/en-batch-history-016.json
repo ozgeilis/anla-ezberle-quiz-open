@@ -1,0 +1,703 @@
+[
+  {
+    "id": "q63-bursa-tamir",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "feac3f70a2db0bda44ea730e00ad30cb821c5ee766fde5ff0b16a10af4c0cd90",
+    "question": "In which year did the Great Mosque of Bursa reopen after major repairs following the 1855 earthquake?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "1870"
+      },
+      {
+        "id": "o3",
+        "text": "1862"
+      },
+      {
+        "id": "o1",
+        "text": "1858"
+      },
+      {
+        "id": "o2",
+        "text": "1866"
+      }
+    ],
+    "explanation": "TDV states that the mosque reopened in 1862 after extensive repairs following the earthquake of 1855.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q63-nizamiye-bani",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "87a2fdda621ab2570eda843e055c563d3fb1baff0feb2c6632011c3820db73b9",
+    "question": "Which Great Seljuk vizier commissioned the madrasa that opened in Baghdad in 1067?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Taj al-Mulk"
+      },
+      {
+        "id": "o4",
+        "text": "Mu'ayyid al-Mulk"
+      },
+      {
+        "id": "o1",
+        "text": "Nizam al-Mulk"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Kunduri"
+      }
+    ],
+    "explanation": "TDV states that the Seljuk vizier Nizam al-Mulk established these educational institutions and supported them with endowments.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q63-nizamiye-bagdat",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "858634744d2d248e4c52cbf18e5dec02c29849e929fcc1ead3e6b7380cb910ba",
+    "question": "In which year did the Nizamiyyah Madrasa in Baghdad open for teaching?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "1057"
+      },
+      {
+        "id": "o2",
+        "text": "1077"
+      },
+      {
+        "id": "o3",
+        "text": "1087"
+      },
+      {
+        "id": "o4",
+        "text": "1067"
+      }
+    ],
+    "explanation": "According to TDV, construction began in 1065 and the madrasa opened on 22 September 1067.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q63-kulliye-artuk",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "8d415db4b4d9a68f2ff5027558fbea288ebc9d10ee48a55dba3d70f81bfd05ec",
+    "question": "With which dynasty is the Eminüddin complex in Mardin associated?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "The Mengujekids"
+      },
+      {
+        "id": "o3",
+        "text": "The Artuqids"
+      },
+      {
+        "id": "o1",
+        "text": "The Ayyubids"
+      },
+      {
+        "id": "o2",
+        "text": "The Zengids"
+      }
+    ],
+    "explanation": "TDV dates the Eminüddin complex in Mardin, an early Anatolian example, to the Artuqid period.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q63-kulliye-div",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "83ee5d69aa6123a74b81d945c5ae7ff303affea759a90ceaa74799d709b26088",
+    "question": "Which main building was designed and built together with the Great Mosque of Divriği?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "A caravanserai"
+      },
+      {
+        "id": "o2",
+        "text": "A hospital"
+      },
+      {
+        "id": "o1",
+        "text": "A madrasa"
+      },
+      {
+        "id": "o3",
+        "text": "A public kitchen"
+      }
+    ],
+    "explanation": "TDV states that Divriği's Great Mosque, hospital and tomb were built together as a coordinated complex.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q63-istanbul-sul",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "21c8abf347deaf33d0e45cf3cb700d125e556dc1684339a353738d68f7c4c06a",
+    "question": "Who was the architect of the Süleymaniye complex?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mimar Sinan"
+      },
+      {
+        "id": "o2",
+        "text": "Sedefkar Mehmed Agha"
+      },
+      {
+        "id": "o3",
+        "text": "Davud Agha"
+      },
+      {
+        "id": "o4",
+        "text": "Acem Ali"
+      }
+    ],
+    "explanation": "TDV states that Sultan Suleiman the Magnificent commissioned Mimar Sinan to build the Süleymaniye complex.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q63-istanbul-yil",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "d96a2647826b7321f65de75e679d15193b9a185b55489564c05cdc29694f431c",
+    "question": "Between which years did the main construction of Istanbul's Süleymaniye complex take place?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "1560–1567"
+      },
+      {
+        "id": "o3",
+        "text": "1570–1577"
+      },
+      {
+        "id": "o4",
+        "text": "1550–1557"
+      },
+      {
+        "id": "o1",
+        "text": "1540–1547"
+      }
+    ],
+    "explanation": "TDV records that construction began in 1550 and was completed in 1557.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q63-istanbul-sultan",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b1025072209de2b8b80384ed0ab3ce3af703dfe3a55377a36e3de71776afbc00",
+    "question": "Who was the architect of the Sultan Ahmed Mosque in Istanbul?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Acem Ali"
+      },
+      {
+        "id": "o3",
+        "text": "Sedefkar Mehmed Agha"
+      },
+      {
+        "id": "o1",
+        "text": "Mimar Sinan"
+      },
+      {
+        "id": "o2",
+        "text": "Davud Agha"
+      }
+    ],
+    "explanation": "TDV explicitly states that Sultan Ahmed I commissioned the architect Sedefkar Mehmed Agha to build the mosque.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q63-selimiye-bani",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "effb8029fa6184c1655f66190fbb78d7b0890a81e19bffb09260b37accb0654c",
+    "question": "In TDV's short definition, what origin is proposed for the rumi motif?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Plant leaves and flowers"
+      },
+      {
+        "id": "o4",
+        "text": "Geometric star patterns"
+      },
+      {
+        "id": "o2",
+        "text": "Animal forms"
+      },
+      {
+        "id": "o1",
+        "text": "Cloud and wave images"
+      }
+    ],
+    "explanation": "An animal origin is presented as an explanation of rumi. The motifs themselves are stylised, abstract forms.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "An animal origin for rumi is presented as a proposed explanation, not a definitive literal depiction; abstraction qualification retained."
+    }
+  },
+  {
+    "id": "q63-selimiye-sehir",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "384c0db168e509ce7b31409cbaccb91ad66f0514682a6f663d8ad18a3b1f9dab",
+    "question": "How does sizing paper with ahar facilitate writing in the book arts?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "It limits ink absorption and provides a surface suitable for corrections"
+      },
+      {
+        "id": "o2",
+        "text": "It prepares the surface for gilding after writing"
+      },
+      {
+        "id": "o3",
+        "text": "It colours fibres to create patterns"
+      },
+      {
+        "id": "o4",
+        "text": "It attaches the paper to the binding's spine"
+      }
+    ],
+    "explanation": "Ahar smooths the paper's surface, reducing ink absorption and making corrections easier.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q64-bedir-yerkonum",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "76b2a880127421c2816a33c6c8180962dcdb6e8fa74de9c624634bd54cd0d30a",
+    "question": "Approximately in which direction from Madinah is the town of Badr?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Northwest"
+      },
+      {
+        "id": "o1",
+        "text": "Southwest"
+      },
+      {
+        "id": "o2",
+        "text": "Northeast"
+      },
+      {
+        "id": "o3",
+        "text": "Southeast"
+      }
+    ],
+    "explanation": "TDV describes Badr as a settlement about 160 kilometres southwest of Madinah.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q64-bedir-irmak",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "55c9d30b28933bdcda47be4d7192f4f228ff095d572c2b59241d6e50cb045761",
+    "question": "Approximately how far is Badr from the Red Sea coast?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "200 kilometres"
+      },
+      {
+        "id": "o2",
+        "text": "500 kilometres"
+      },
+      {
+        "id": "o3",
+        "text": "10 kilometres"
+      },
+      {
+        "id": "o4",
+        "text": "30 kilometres"
+      }
+    ],
+    "explanation": "TDV places Badr about thirty kilometres from the Red Sea coast.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q64-bedir-kervan",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "f11f18831fdf0a3014b29a627ccfccf3b6a72f6b31de7dfe02ae5c8108ed6ad9",
+    "question": "According to TDV, how many Muslims were martyred at Badr?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Seventy"
+      },
+      {
+        "id": "o3",
+        "text": "Fourteen"
+      },
+      {
+        "id": "o1",
+        "text": "Ten"
+      },
+      {
+        "id": "o2",
+        "text": "Twenty"
+      }
+    ],
+    "explanation": "TDV records fourteen Muslim martyrs. Seventy refers to those killed on the opposing side and, separately, to prisoners.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q64-bedir-muhbir",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "04481257a122b1b645746926825cbbc2c7c40bc215415d428084ecdd2768c861",
+    "question": "Who was one of the two Companions assigned to monitor the caravan ten days before the Prophet left Madinah?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Sa'd ibn Abi Waqqas"
+      },
+      {
+        "id": "o4",
+        "text": "'Abdullah ibn Jahsh"
+      },
+      {
+        "id": "o2",
+        "text": "Talhah ibn 'Ubaydullah"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Zubayr ibn al-'Awwam"
+      }
+    ],
+    "explanation": "TDV names Talhah ibn 'Ubaydullah and Sa'id ibn Zayd as assigned to gather information about the caravan.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q64-bedir-muhacir",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "61a4b65d090ec6afc2b28c8b642c7d14a9231c8c2cfbf8da20a5f18786ffe98f",
+    "question": "How many Muhajirun does TDV list in the Muslim army at Badr?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Seventy-six"
+      },
+      {
+        "id": "o4",
+        "text": "Seventy-eight"
+      },
+      {
+        "id": "o1",
+        "text": "Seventy-four"
+      },
+      {
+        "id": "o2",
+        "text": "Seventy-two"
+      }
+    ],
+    "explanation": "TDV lists seventy-four Muhajirun in the Muslim army, with the remainder coming from the Ansar.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q64-bedir-at",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "3b01baf2b337cc64dcfc87bf81641f474643e6e3896b265417157f038a9a2753",
+    "question": "According to TDV, how many horses were in the Muslim army on the Badr expedition?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Eight"
+      },
+      {
+        "id": "o4",
+        "text": "Two"
+      },
+      {
+        "id": "o1",
+        "text": "Four"
+      },
+      {
+        "id": "o2",
+        "text": "Six"
+      }
+    ],
+    "explanation": "TDV records two horses alongside seventy camels in the Muslim army.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q64-bedir-sancak",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "1fc84c812f3bb55b076136be6552ff93b75d3775b68d5544fef55310664843ed",
+    "question": "Which Companion is named as a standard-bearer in TDV's article on Badr?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Zayd ibn Harithah"
+      },
+      {
+        "id": "o2",
+        "text": "Bilal al-Habashi"
+      },
+      {
+        "id": "o4",
+        "text": "Sa'd ibn Abi Waqqas"
+      },
+      {
+        "id": "o3",
+        "text": "Mus'ab ibn 'Umayr"
+      }
+    ],
+    "explanation": "TDV names Mus'ab ibn 'Umayr, 'Ali and Sa'd ibn Mu'adh as appointed standard-bearers.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q64-bedir-sefer",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "327ec416c3455648bd790119310cb29edca9e57b664d6d8e272cf59bb2979d9c",
+    "question": "What was collected in the historical soot chamber of the Süleymaniye Mosque?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ash from chimneys"
+      },
+      {
+        "id": "o3",
+        "text": "Lime dust falling from walls"
+      },
+      {
+        "id": "o4",
+        "text": "Oil dripping from chandeliers"
+      },
+      {
+        "id": "o2",
+        "text": "Soot rising from oil lamps"
+      }
+    ],
+    "explanation": "Air currents directed lamp soot into this chamber, and the soot could be used to make ink.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q64-uhud-intikam",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "ac5952f8d46365f038497996aecf82be8f015577be889e6364efe15243fc3188",
+    "question": "What was the Makkan polytheists' main aim in preparing for war before Uhud?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Avenging the defeat at Badr"
+      },
+      {
+        "id": "o2",
+        "text": "Capturing the forts at Khaybar"
+      },
+      {
+        "id": "o3",
+        "text": "Besieging garrisons in Syria"
+      },
+      {
+        "id": "o4",
+        "text": "Taking control of ports in Yemen"
+      }
+    ],
+    "explanation": "TDV explains that the Makkan polytheists prepared for revenge after their defeat at Badr.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q64-uhud-ordu",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "5df22ba795f898ab6f2a5222fcda3f3a27a28c978376341411be5024263c82e2",
+    "question": "According to TDV, approximately how large was the Makkan polytheist army before Uhud?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "3,000"
+      },
+      {
+        "id": "o1",
+        "text": "2,000"
+      },
+      {
+        "id": "o2",
+        "text": "4,000"
+      },
+      {
+        "id": "o3",
+        "text": "5,000"
+      }
+    ],
+    "explanation": "TDV states that a year of preparation resulted in the Quraysh assembling a force of three thousand.",
+    "batchId": "history-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

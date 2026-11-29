@@ -1,0 +1,704 @@
+[
+  {
+    "id": "q62-zekat-sekiz",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "990715e6b0f87ada741d9199904e88b137199b782b25170a0edc3bfb28463dfd",
+    "question": "How many groups eligible for Zakat are listed in At-Tawbah 9:60?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Six"
+      },
+      {
+        "id": "o2",
+        "text": "Twelve"
+      },
+      {
+        "id": "o3",
+        "text": "Eight"
+      },
+      {
+        "id": "o4",
+        "text": "Four"
+      }
+    ],
+    "explanation": "At-Tawbah 9:60 lists eight categories eligible to receive Zakat. Legal schools differ on how distribution among them should be arranged.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q62-zekat-borclu",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "e40c3f7bb7c4d3848367e9b04dfa7b102c27d9e50b68513fc979548d601468a1",
+    "question": "Which is one of the Zakat categories directly listed in At-Tawbah 9:60?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Debtors"
+      },
+      {
+        "id": "o1",
+        "text": "Creditors"
+      },
+      {
+        "id": "o3",
+        "text": "Guarantors"
+      },
+      {
+        "id": "o4",
+        "text": "Partners"
+      }
+    ],
+    "explanation": "At-Tawbah 9:60 includes debtors among eligible recipients. The conditions of application are discussed in detail in jurisprudence.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q62-fitre-zaman",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "bb10824a855ad38dd6ee2d14245150fcd8ffba271b28273fcf465b461329292f",
+    "question": "With which month of worship is Zakat al-Fitr associated?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ramadan"
+      },
+      {
+        "id": "o2",
+        "text": "Muharram"
+      },
+      {
+        "id": "o3",
+        "text": "Safar"
+      },
+      {
+        "id": "o4",
+        "text": "Rajab"
+      }
+    ],
+    "explanation": "Zakat al-Fitr is a financial act of worship given at the end of Ramadan to help those in need share in the joy of Eid.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q62-fitre-gayesi",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "79a6ab190f12fba016cebf7810a26d49df22cf2205b62ba14fc119b278282f3c",
+    "question": "What is the social purpose of Zakat al-Fitr in relation to Eid?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Helping meet the poor's Eid needs"
+      },
+      {
+        "id": "o1",
+        "text": "Compensation for fasts not observed"
+      },
+      {
+        "id": "o2",
+        "text": "A payment to compensate for a broken oath"
+      },
+      {
+        "id": "o3",
+        "text": "A payment to remedy an Ihram violation"
+      }
+    ],
+    "explanation": "TDV emphasises supporting the poor in meeting their needs during Eid as a purpose of Zakat al-Fitr.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q62-fitre-ad",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "aaa68a808f2ff7252645d3f761a1cd096bcfed39889fce7cccaa1e68c5e75eca",
+    "question": "What is the etiquette of saying yarhamuk Allah to a Muslim who sneezes and praises Allah called?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Tahlil"
+      },
+      {
+        "id": "o3",
+        "text": "Tashmit al-'atis"
+      },
+      {
+        "id": "o1",
+        "text": "Tasmiyah"
+      },
+      {
+        "id": "o2",
+        "text": "Talbiyah"
+      }
+    ],
+    "explanation": "Tashmit means responding with a prayer for mercy to someone who sneezes and praises Allah.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q62-sadaka-genis",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "1e1c021e36a3627442931d1d1fe38e95dfb598819e862e1573330833660eac65",
+    "question": "In the Hadith recounted by TDV's Sadaqah article, which action on a road counts as charity?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Lending to a traveller"
+      },
+      {
+        "id": "o3",
+        "text": "Asking permission to travel"
+      },
+      {
+        "id": "o4",
+        "text": "Choosing a gift for a companion"
+      },
+      {
+        "id": "o2",
+        "text": "Removing a harmful object"
+      }
+    ],
+    "explanation": "TDV gives clearing the road and acting for others' benefit as examples of the broader meaning of sadaqah.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q62-sadaka-soyl",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "82877dba784118cedc4b1a4414674114608503f374210aa890f9f421777d07ac",
+    "question": "Which expression describes verbal charity in TDV's Sadaqah article?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Speaking a good word"
+      },
+      {
+        "id": "o2",
+        "text": "Verifying a report"
+      },
+      {
+        "id": "o3",
+        "text": "Expressing an opinion"
+      },
+      {
+        "id": "o4",
+        "text": "Explaining an unfamiliar saying"
+      }
+    ],
+    "explanation": "While sadaqah includes financial aid, Hadith also uses the term broadly for good words and beneficial actions.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q63-karatay-cini",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "46fbb9a5de698d551b00952e512882aea4d6e25efdfec6e043e8cccac6e77822",
+    "question": "Which technique forms the geometric decoration inside Karatay Madrasa's dome?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Painted ornament"
+      },
+      {
+        "id": "o3",
+        "text": "Wood inlay"
+      },
+      {
+        "id": "o4",
+        "text": "Stone relief"
+      },
+      {
+        "id": "o1",
+        "text": "Tile mosaic"
+      }
+    ],
+    "explanation": "The dome's geometric composition uses tile mosaic, combining turquoise and dark-blue tiles with white plaster bands.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q63-karatay-muze",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "7e41cad2281d45b5dd5fbef7b77a0c52ac7c8936b7ab56538f70db6ecf1f0232",
+    "question": "After restoration in 1954, how was Karatay Madrasa used?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "As an ethnography museum"
+      },
+      {
+        "id": "o3",
+        "text": "As a stone artefacts museum"
+      },
+      {
+        "id": "o4",
+        "text": "As a tile arts museum"
+      },
+      {
+        "id": "o1",
+        "text": "As a manuscripts museum"
+      }
+    ],
+    "explanation": "TDV states that after its 1954 restoration the building was used as the tile arts section of Konya Museum.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q63-bursa-vakif",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "472b1f92fb1c5e074751c1e7e89076841ea331bda531b74957204cb7813952fb",
+    "question": "How many domes cover the historical covered market beside the Great Mosque of Bursa?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Sixteen"
+      },
+      {
+        "id": "o4",
+        "text": "Eighteen"
+      },
+      {
+        "id": "o2",
+        "text": "Fourteen"
+      },
+      {
+        "id": "o1",
+        "text": "Twelve"
+      }
+    ],
+    "explanation": "TDV describes the Bayezid I covered market as having fourteen domes supported by six thick piers.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q63-nizamiye-nehir",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "100caf379faef62dc6070c32fd9a9e84d60763249f0dc02ae53253ab31e88312",
+    "question": "On the eastern bank of which river was Baghdad's Nizamiyyah Madrasa built?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "The Nile"
+      },
+      {
+        "id": "o4",
+        "text": "The Oxus"
+      },
+      {
+        "id": "o3",
+        "text": "The Tigris"
+      },
+      {
+        "id": "o1",
+        "text": "The Euphrates"
+      }
+    ],
+    "explanation": "TDV describes a suitable site being chosen on the Tigris's eastern bank. The question asks for this river among the four options.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q63-nizamiye-ilk",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "78cdd1505639ec4bd98bbc466c56219fa2879e545935d2f25a10e17966a1cbce",
+    "question": "Which scholar gave the first lesson at Baghdad's Nizamiyyah Madrasa?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Al-Ghazali"
+      },
+      {
+        "id": "o4",
+        "text": "Imam al-Haramayn al-Juwayni"
+      },
+      {
+        "id": "o2",
+        "text": "Ibn al-Sabbagh"
+      },
+      {
+        "id": "o1",
+        "text": "Abu Ishaq al-Shirazi"
+      }
+    ],
+    "explanation": "According to TDV, Ibn al-Sabbagh gave the first lesson because Abu Ishaq al-Shirazi did not attend the opening.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q63-nizamiye-kut",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "8b94ea1ba7732bff450680b6f108b6965327509114ba6b2ea85e547c49c53f08",
+    "question": "Which main expense was Baghdad's Nizamiyyah Madrasa's endowment income intended to meet?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Caravan partners' capital shares"
+      },
+      {
+        "id": "o3",
+        "text": "The city's military unit's supplies"
+      },
+      {
+        "id": "o4",
+        "text": "Palace officials' travel expenses"
+      },
+      {
+        "id": "o1",
+        "text": "The needs of teachers and students"
+      }
+    ],
+    "explanation": "Nizam al-Mulk allocated income sources such as markets, shops, bathhouses and land to meet teachers' and students' needs.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q63-kulliye-tanim",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "a1bec010866d13c087037dbb3c88b5c9ec31f1026c309ab916c443d688c0ad71",
+    "question": "What is a group of buildings such as a mosque, madrasa and public kitchen called in Islamic architecture?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "A bedesten"
+      },
+      {
+        "id": "o2",
+        "text": "A caravanserai"
+      },
+      {
+        "id": "o3",
+        "text": "An observatory"
+      },
+      {
+        "id": "o4",
+        "text": "A külliye"
+      }
+    ],
+    "explanation": "TDV uses külliye for a complex of buildings with related religious and social functions.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Külliye is retained as the named architectural term; proper-name/non-English character retention is intentional. Review recognition difficulty."
+    }
+  },
+  {
+    "id": "q64-veda-tek",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "77a3ad5f67e036abb0b381edf3bd10605aaf32c8725e96aebbe4db6825377f4a",
+    "question": "In the Farewell Sermon, on what criterion does distinction between people depend?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Knowledge"
+      },
+      {
+        "id": "o2",
+        "text": "Experience"
+      },
+      {
+        "id": "o3",
+        "text": "Courage"
+      },
+      {
+        "id": "o4",
+        "text": "Taqwa"
+      }
+    ],
+    "explanation": "TDV recounts the common ancestry of human beings and connects distinction before Allah with Taqwa.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q64-veda-hak",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b373951d9efc70729061a543564edd82b554cae2a0205d0d45c33db465cb021d",
+    "question": "Which two human rights are particularly emphasised as inviolable in the Farewell Sermon?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Security of life and property"
+      },
+      {
+        "id": "o1",
+        "text": "Travel and housing"
+      },
+      {
+        "id": "o2",
+        "text": "Education and choice of occupation"
+      },
+      {
+        "id": "o4",
+        "text": "Rest and work"
+      }
+    ],
+    "explanation": "The Farewell Sermon emphasises the sanctity and inviolability of people's lives and property.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q64-veda-faiz",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "e3823ff5cb5d9b9d8d4650ea01ae953cb3b360e80b8afb6438a1b1b94f8a85f1",
+    "question": "Whose interest claim is named as the first to be abolished in the Farewell Sermon?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "'Umar ibn al-Khattab"
+      },
+      {
+        "id": "o4",
+        "text": "'Uthman ibn 'Affan"
+      },
+      {
+        "id": "o2",
+        "text": "Al-'Abbas ibn 'Abd al-Muttalib"
+      },
+      {
+        "id": "o1",
+        "text": "Abu Bakr al-Siddiq"
+      }
+    ],
+    "explanation": "In the text compiled by TDV, the first abolished interest claim belongs to Al-'Abbas ibn 'Abd al-Muttalib. The question concerns this specific detail, not a general classification of conduct.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-hadis-tanim",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "61413c7dbaf0305821c631dcc9ef1aa11cd704ee575f40bd6496b007b6e0cd16",
+    "question": "Which term describes the right, under specified conditions, to acquire sold real estate at the price paid by the buyer?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Shuf'ah"
+      },
+      {
+        "id": "o2",
+        "text": "Hibah"
+      },
+      {
+        "id": "o3",
+        "text": "Ijarah"
+      },
+      {
+        "id": "o4",
+        "text": "Rahn"
+      }
+    ],
+    "explanation": "Shuf'ah is a right of pre-emption. Who may exercise it and under what conditions are regulated separately.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Shuf'ah remains a specified-conditions legal concept, not unconditional purchase entitlement or legal advice."
+    }
+  },
+  {
+    "id": "q68-hadis-sozluk",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "9645b9556c487bc270a23bc7368d3139d4272d37bc4b98b5f3a7e483dec55024",
+    "question": "Which is one of the basic dictionary meanings of hadith?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Commentary"
+      },
+      {
+        "id": "o3",
+        "text": "Advice"
+      },
+      {
+        "id": "o4",
+        "text": "Report"
+      },
+      {
+        "id": "o1",
+        "text": "Ruling"
+      }
+    ],
+    "explanation": "TDV notes that hadith also means a report and gained a particular meaning for Prophetic narrations in Islamic literature.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-hadis-kavli",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "f591dbc68ab5beaef25528bf4332d6afaafadcf8e5b9e7b415a1138058e3b674",
+    "question": "What does qawli Hadith refer to in Hadith literature?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "The Prophet's sayings"
+      },
+      {
+        "id": "o1",
+        "text": "The Prophet's actions"
+      },
+      {
+        "id": "o2",
+        "text": "The Prophet's approvals"
+      },
+      {
+        "id": "o4",
+        "text": "The Prophet's physical characteristics"
+      }
+    ],
+    "explanation": "TDV explains qawli for the Messenger's sayings, fi'li for his actions and taqriri for his approvals.",
+    "batchId": "general-016-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

@@ -1,12 +1,12 @@
 {
   "turkishQuestions": 3000,
-  "englishDrafts": 1280,
+  "englishDrafts": 1360,
   "initialSampleDrafts": 80,
-  "sourceFingerprintAndOptionIdentityValidated": 1280,
-  "sourceComparedByAgent": 1280,
+  "sourceFingerprintAndOptionIdentityValidated": 1360,
+  "sourceComparedByAgent": 1360,
   "independentlyExpertApproved": 0,
   "releaseApprovedEnglishQuestions": 0,
-  "remainingToTranslate": 1720,
+  "remainingToTranslate": 1640,
   "translatedUiKeys": 1384,
   "batches": {
     "initial-sample-quran": {
@@ -106,6 +106,106 @@
         "q49-biruni-001",
         "q59-katib-kesf",
         "q68-buhari-vefat"
+      ],
+      "releaseApproved": 0
+    },
+    "general-016-20261129": {
+      "questionIds": [
+        "q62-zekat-sekiz",
+        "q62-zekat-borclu",
+        "q62-fitre-zaman",
+        "q62-fitre-gayesi",
+        "q62-fitre-ad",
+        "q62-sadaka-genis",
+        "q62-sadaka-soyl",
+        "q63-karatay-cini",
+        "q63-karatay-muze",
+        "q63-bursa-vakif",
+        "q63-nizamiye-nehir",
+        "q63-nizamiye-ilk",
+        "q63-nizamiye-kut",
+        "q63-kulliye-tanim",
+        "q64-veda-tek",
+        "q64-veda-hak",
+        "q64-veda-faiz",
+        "q68-hadis-tanim",
+        "q68-hadis-sozluk",
+        "q68-hadis-kavli"
+      ],
+      "releaseApproved": 0
+    },
+    "history-016-20261129": {
+      "questionIds": [
+        "q63-bursa-tamir",
+        "q63-nizamiye-bani",
+        "q63-nizamiye-bagdat",
+        "q63-kulliye-artuk",
+        "q63-kulliye-div",
+        "q63-istanbul-sul",
+        "q63-istanbul-yil",
+        "q63-istanbul-sultan",
+        "q63-selimiye-bani",
+        "q63-selimiye-sehir",
+        "q64-bedir-yerkonum",
+        "q64-bedir-irmak",
+        "q64-bedir-kervan",
+        "q64-bedir-muhbir",
+        "q64-bedir-muhacir",
+        "q64-bedir-at",
+        "q64-bedir-sancak",
+        "q64-bedir-sefer",
+        "q64-uhud-intikam",
+        "q64-uhud-ordu"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-016-20261129": {
+      "questionIds": [
+        "new74-prophets-087",
+        "new74-prophets-088",
+        "new74-prophets-089",
+        "new74-prophets-090",
+        "new74-prophets-091",
+        "new74-prophets-092",
+        "new74-prophets-093",
+        "new74-prophets-094",
+        "new74-prophets-095",
+        "new74-prophets-096",
+        "new74-prophets-097",
+        "new74-prophets-098",
+        "new74-prophets-099",
+        "new74-prophets-100",
+        "new74-prophets-101",
+        "new74-prophets-102",
+        "new74-prophets-103",
+        "new74-prophets-104",
+        "new74-prophets-105",
+        "new74-prophets-106"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-016-20261129": {
+      "questionIds": [
+        "q65-furkan-74",
+        "q65-furkan-75",
+        "q65-furkan-77",
+        "q65-hucurat-1",
+        "q65-hucurat-2",
+        "q65-hucurat-4",
+        "q65-hucurat-5",
+        "q65-hucurat-7",
+        "q65-hucurat-8",
+        "q65-hucurat-9",
+        "q65-hucurat-14",
+        "q65-hucurat-15",
+        "q65-hucurat-18",
+        "q65-hadid-2",
+        "q65-hadid-3",
+        "q65-hadid-7",
+        "q65-hadid-18",
+        "q65-hadid-20",
+        "q65-hadid-21",
+        "q65-hadid-25"
       ],
       "releaseApproved": 0
     },
@@ -1612,6 +1712,34 @@
   },
   "editorialFlags": [
     {
+      "id": "q63-kulliye-tanim",
+      "note": "Külliye is retained as the named architectural term; proper-name/non-English character retention is intentional. Review recognition difficulty."
+    },
+    {
+      "id": "q68-hadis-tanim",
+      "note": "Shuf'ah remains a specified-conditions legal concept, not unconditional purchase entitlement or legal advice."
+    },
+    {
+      "id": "q63-selimiye-bani",
+      "note": "An animal origin for rumi is presented as a proposed explanation, not a definitive literal depiction; abstraction qualification retained."
+    },
+    {
+      "id": "new74-prophets-099",
+      "note": "Half the night, slightly less or more concerns the amount of night worship. The original address/context qualification is preserved; no general legal ruling is inferred."
+    },
+    {
+      "id": "q65-furkan-74",
+      "note": "An example/leader for the mindful retains the prayer's second request; distinction from learning from them is explicit. Review religious terminology before approval."
+    },
+    {
+      "id": "q65-furkan-77",
+      "note": "Supplication and worship preserves the named Kur'an Yolu rendering, not an independently selected English Quran interpretation."
+    },
+    {
+      "id": "q65-hadid-3",
+      "note": "Muhkam and mutashabih remain distinct technical terms; review English recognition difficulty without changing the answer concept."
+    },
+    {
       "id": "q62-hac-hanefi",
       "note": "Uses fard requirements rather than three pillars: Ihram remains a condition and the other two pillars in the cited Hanafi classification."
     },
@@ -1932,24 +2060,24 @@
   },
   "categoryAndDifficultyAllDrafts": {
     "quran": {
-      "easy": 132,
-      "medium": 169,
-      "hard": 19
+      "easy": 133,
+      "medium": 186,
+      "hard": 21
     },
     "prophets": {
-      "easy": 93,
-      "medium": 158,
-      "hard": 69
+      "easy": 99,
+      "medium": 166,
+      "hard": 75
     },
     "history": {
-      "easy": 53,
-      "medium": 160,
-      "hard": 107
+      "easy": 54,
+      "medium": 168,
+      "hard": 118
     },
     "general": {
-      "easy": 125,
-      "medium": 136,
-      "hard": 59
+      "easy": 133,
+      "medium": 144,
+      "hard": 63
     }
   },
   "fullEnglishReady": false,

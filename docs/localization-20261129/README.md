@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-1,280 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
+1,360 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 1,720 questions plus remaining online/live presentation and
+gameplay is not ready: 1,640 questions plus remaining online/live presentation and
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -216,8 +216,8 @@ notification read state, request body or provider subscription was changed.
 
 ## Remaining mandatory work
 
-1. Finish sample semantic/source review, then translate the other 1,720 questions in
-   traceable batches without regenerating the current 1,280. Mark ambiguous items for
+1. Finish sample semantic/source review, then translate the other 1,640 questions in
+   traceable batches without regenerating the current 1,360. Mark ambiguous items for
    review; approve only genuinely reviewed content.
 2. Complete every remaining UI/domain/error/email/notification message and dynamic
    date/number formatting. The candidate inventory still contains untranslated text.
@@ -486,3 +486,26 @@ live/code browser checks await CI; no full English or physical game acceptance.
 
 Preceding head 2aec1d3 passed all 538 automated tests and three-locale Chromium
 (46294259096), plus isolated v74 SQL/HTTP/Turkish Quick Play (46294259093).
+
+## Sixteenth content batch
+
+A further 80 source-compared English drafts bring the count to 1,360 (340 per
+original category), with 1,640 remaining. All original question/option IDs, keys,
+versions and source fingerprints remain unchanged. Named meal wording, muhkam
+terminology, stylised motif origins and defined legal concepts are explicitly
+flagged for review. The 32-test localization suite and structural audit pass;
+this does not create release approval or independent religious approval.
+
+The live/async checkpoint's full CI is tracked separately. Physical, hosted bilingual
+and complete English gameplay acceptance remain false. No live Supabase data,
+metadata, SDK configuration or release package was changed by this content batch.
+
+### Verified 1,280-draft CI checkpoint
+
+Commit `f5b503e360f0075566cf8118f418cbcf675e9c32` passed all 542 automated
+tests, TypeScript, lint, real Chromium in tr-TR/en-US/fr-FR (including the live
+guest invitation-code view), and isolated v74 SQL/HTTP acceptance. Runs:
+[localization 46296469323](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/46296469323)
+and [v74 46296469341](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/46296469341).
+This is not hosted bilingual gameplay or physical-device acceptance. The later
+1,360-draft batch passed its 32 targeted localization tests and TypeScript locally.

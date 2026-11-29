@@ -353,11 +353,31 @@
     "englishDraftsEnabledInRuntime": false,
     "liveDatasetIdentityResolved": false,
     "roundBinding": "mounted component only; React render fixture passed",
-    "liveGuestBrowser": "pending CI",
+    "liveGuestBrowser": "passed real Chromium tr-TR/en-US/fr-FR; no hosted requests",
     "hostedBilingualAccepted": false,
     "physicalDeviceTested": false,
     "remainingToTranslate": 1720,
     "releaseApproved": 0,
     "independentExpertApproval": 0
+  },
+  "sixteenthBatches": {
+    "drafts": 1360,
+    "perOriginalCategory": 340,
+    "sourceComparedByAgent": 1360,
+    "frozenFingerprintOptionIdentityAudit": "passed",
+    "localizationTestsPassed": 32,
+    "remainingToTranslate": 1640,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "physicalDeviceTested": false
+  },
+  "checkpoint1280Ci": {
+    "commit": "f5b503e360f0075566cf8118f418cbcf675e9c32",
+    "localizationRun": 46296469323,
+    "v74Run": 46296469341,
+    "fullTestsPassed": 542,
+    "conclusion": "success",
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
+    "physicalDeviceTested": false
   }
 }
