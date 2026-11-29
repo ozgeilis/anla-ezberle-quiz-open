@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-880 question drafts, 0 release-approved; 1,242 typed UI message keys. Phone-language
+1,040 question drafts, 0 release-approved; 1,266 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 2,120 questions plus remaining online/live presentation and
+gameplay is not ready: 1,960 questions plus remaining online/live presentation and
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -395,3 +395,26 @@ Chromium, including guest player/safety views) and isolated v74 CI 46290281232.
 The current 28-test localization/leaderboard suite, TypeScript and whole-repository
 lint passed. Physical/native language acceptance,
 full English rounds, hosted email templates and async/live projection remain pending.
+
+## Shell and twelfth-batch checkpoint
+
+The global notification banner, notification-link ownership/loading errors,
+not-found page and storage/start notices now use translated view copy. The
+notification title mapping preserves all eight original Turkish titles. Unknown
+technical errors receive a safe English retry message; they are not echoed as
+untranslated payloads. Ownership checks, notification effect dependencies,
+retry timing, local writes and server commands are not changed.
+
+Eleventh and twelfth batches bring the bank to 1,040 drafts, 260 per original
+category. Every draft retains its canonical fingerprint, four original option IDs
+and answer key. Distinct Fard/Wajib labels remain distinct; named meal renderings,
+traditional art tools and ambiguous terminology are explicitly flagged for review.
+Source comparison is agent review, not independent religious approval. English
+release remains blocked: 1,960 untranslated, zero release-approved.
+
+Local TypeScript, whole-repository lint and 33 localization/leaderboard/start-notice
+tests passed. The preceding c5c8017 checkpoint passed 535 full tests and actual
+three-locale Chromium (46291860771), plus isolated v74 acceptance (46291860767).
+Its English personal-record screenshot was visually inspected at 390px. The next
+CI also checks the English guest notification-link gate. No native or signed-in
+bilingual gameplay acceptance has been performed.

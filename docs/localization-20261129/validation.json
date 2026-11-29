@@ -35,11 +35,7 @@
     "localizationRun": 46279898509,
     "v74IsolatedAcceptanceRun": 46279898477,
     "conclusion": "success",
-    "browserLocales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ],
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
     "viewportWidth": 390,
     "fullSuitePassed": 518
   },
@@ -98,11 +94,7 @@
     "commit": "9cd6b64",
     "run": 46283054826,
     "conclusion": "success",
-    "locales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ],
+    "locales": ["tr-TR", "en-US", "fr-FR"],
     "formsSubmitCredentials": false,
     "visualInspection": [
       "en-US-english-verification.png",
@@ -238,11 +230,7 @@
     "v74Run": 46288228291,
     "conclusion": "success",
     "fullTestsPassed": 532,
-    "browserLocales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ]
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"]
   },
   "soloAndPlayerCheckpoint": {
     "drafts": 640,
@@ -263,11 +251,7 @@
     "localizationRun": 46290281259,
     "v74Run": 46290281232,
     "conclusion": "success",
-    "browserLocales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ],
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
     "physicalDeviceTested": false
   },
   "rankingAndTenthBatches": {
@@ -281,6 +265,28 @@
     "releaseApproved": 0,
     "independentlyExpertApproved": 0,
     "browserRanking": "pending CI",
+    "physicalDeviceTested": false
+  },
+  "checkpoint880Ci": {
+    "commit": "c5c8017297d039200bec3283625d6adfe0ef080b",
+    "localizationRun": 46291860771,
+    "v74Run": 46291860767,
+    "conclusion": "success",
+    "fullTestsPassed": 535,
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
+    "visualInspection": "en-US personal records, 390px",
+    "physicalDeviceTested": false
+  },
+  "shellAndTwelfthBatches": {
+    "drafts": 1040,
+    "messageKeys": 1266,
+    "targetedPassed": 33,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "releaseApproved": 0,
+    "independentlyExpertApproved": 0,
+    "remainingToTranslate": 1960,
+    "newBrowserCheck": "guest notification-link gate pending CI",
     "physicalDeviceTested": false
   }
 }

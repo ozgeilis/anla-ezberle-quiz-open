@@ -1,13 +1,13 @@
 {
   "turkishQuestions": 3000,
-  "englishDrafts": 880,
+  "englishDrafts": 1040,
   "initialSampleDrafts": 80,
-  "sourceFingerprintAndOptionIdentityValidated": 880,
-  "sourceComparedByAgent": 880,
+  "sourceFingerprintAndOptionIdentityValidated": 1040,
+  "sourceComparedByAgent": 1040,
   "independentlyExpertApproved": 0,
   "releaseApprovedEnglishQuestions": 0,
-  "remainingToTranslate": 2120,
-  "translatedUiKeys": 1242,
+  "remainingToTranslate": 1960,
+  "translatedUiKeys": 1266,
   "batches": {
     "initial-sample-quran": {
       "questionIds": [
@@ -106,6 +106,206 @@
         "q49-biruni-001",
         "q59-katib-kesf",
         "q68-buhari-vefat"
+      ],
+      "releaseApproved": 0
+    },
+    "general-012-20261129": {
+      "questionIds": [
+        "q52-sadaka-009",
+        "q52-sadaka-010",
+        "q52-zekat-011",
+        "q52-zekat-012",
+        "q52-zekat-013",
+        "q52-zekat-014",
+        "q52-zekat-015",
+        "q52-fitre-016",
+        "q52-fitre-017",
+        "q52-fitre-018",
+        "q52-fitre-019",
+        "q52-fitre-020",
+        "q52-kurban-021",
+        "q52-kurban-022",
+        "q52-kurban-023",
+        "q52-kurban-024",
+        "q52-kurban-025",
+        "q57-vakifgay",
+        "q57-vakfiyeterim",
+        "q57-vakfiyepersonel"
+      ],
+      "releaseApproved": 0
+    },
+    "history-012-20261129": {
+      "questionIds": [
+        "q51-ensar-001",
+        "q51-ensar-002",
+        "q51-ensar-003",
+        "q51-ensar-004",
+        "q51-ensar-005",
+        "q51-ensar-006",
+        "q51-ensar-007",
+        "q51-ensar-008",
+        "q51-muahat-009",
+        "q51-muahat-010",
+        "q51-muahat-011",
+        "q51-muahat-012",
+        "q51-muahat-013",
+        "q51-muahat-014",
+        "q51-muahat-015",
+        "q51-muahat-016",
+        "q56-akabe-yil1",
+        "q56-akabe-egitmen",
+        "q56-akabe-ikinci",
+        "q56-akabe-konum"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-012-20261129": {
+      "questionIds": [
+        "new74-prophets-005",
+        "new74-prophets-006",
+        "new74-prophets-007",
+        "new74-prophets-008",
+        "new74-prophets-009",
+        "new74-prophets-010",
+        "new74-prophets-011",
+        "new74-prophets-012",
+        "new74-prophets-013",
+        "new74-prophets-014",
+        "new74-prophets-015",
+        "new74-prophets-016",
+        "new74-prophets-017",
+        "new74-prophets-018",
+        "new74-prophets-019",
+        "new74-prophets-020",
+        "new74-prophets-021",
+        "new74-prophets-022",
+        "new74-prophets-023",
+        "new74-prophets-024"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-012-20261129": {
+      "questionIds": [
+        "q53-gasiye-034",
+        "q53-gasiye-035",
+        "q53-gasiye-036",
+        "q53-gasiye-037",
+        "q54-buruc-001",
+        "q54-buruc-002",
+        "q54-buruc-003",
+        "q54-buruc-004",
+        "q54-buruc-005",
+        "q54-buruc-006",
+        "q54-buruc-007",
+        "q54-tarik-008",
+        "q54-tarik-009",
+        "q54-tarik-010",
+        "q54-tarik-011",
+        "q54-tarik-012",
+        "q54-tarik-013",
+        "q54-tarik-014",
+        "q54-ala-015",
+        "q54-ala-016"
+      ],
+      "releaseApproved": 0
+    },
+    "general-011-20261129": {
+      "questionIds": [
+        "q49-kutub-028",
+        "q49-kutub-029",
+        "q49-kutub-030",
+        "q49-kutub-031",
+        "q49-kutub-032",
+        "q51-suffe-017",
+        "q51-suffe-018",
+        "q51-suffe-019",
+        "q51-suffe-020",
+        "q51-suffe-021",
+        "q51-suffe-022",
+        "q51-suffe-023",
+        "q51-suffe-024",
+        "q52-vakif-001",
+        "q52-vakif-002",
+        "q52-vakif-003",
+        "q52-vakif-004",
+        "q52-vakif-005",
+        "q52-sadaka-006",
+        "q52-sadaka-007"
+      ],
+      "releaseApproved": 0
+    },
+    "history-011-20261129": {
+      "questionIds": [
+        "q48-hicret-017",
+        "q48-hicret-018",
+        "q48-hicret-019",
+        "q48-hicret-020",
+        "q48-hicret-021",
+        "q48-hatice-036",
+        "q48-hatice-037",
+        "q48-hatice-038",
+        "q48-hatice-039",
+        "q48-hatice-040",
+        "q48-hatice-041",
+        "q48-hatice-042",
+        "q49-taberi-009",
+        "q49-taberi-010",
+        "q49-taberi-011",
+        "q49-taberi-012",
+        "q49-taberi-013",
+        "q49-taberi-014",
+        "q49-taberi-015",
+        "q49-taberi-016"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-011-20261129": {
+      "questionIds": [
+        "q61-meryem-secilme",
+        "q61-isa-incil",
+        "q61-isa-meryem",
+        "q61-isa-besik",
+        "q61-isa-kus",
+        "q61-isa-hekim",
+        "q61-isa-sofra",
+        "q61-isa-ahmed",
+        "q71-ilyas-baal",
+        "q71-ilyas-saffat",
+        "q71-ilyas-ilyasin",
+        "q71-elyesa-elisa",
+        "q71-elyesa-sad",
+        "q71-idris-iki",
+        "q71-idris-siddik",
+        "q71-idris-sabir",
+        "new74-prophets-001",
+        "new74-prophets-002",
+        "new74-prophets-003",
+        "new74-prophets-004"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-011-20261129": {
+      "questionIds": [
+        "q53-beled-014",
+        "q53-beled-015",
+        "q53-beled-016",
+        "q53-beled-017",
+        "q53-beled-018",
+        "q53-sems-019",
+        "q53-sems-020",
+        "q53-sems-021",
+        "q53-sems-022",
+        "q53-sems-023",
+        "q53-sems-024",
+        "q53-sems-025",
+        "q53-sems-026",
+        "q53-sems-027",
+        "q53-gasiye-028",
+        "q53-gasiye-029",
+        "q53-gasiye-030",
+        "q53-gasiye-031",
+        "q53-gasiye-032",
+        "q53-gasiye-033"
       ],
       "releaseApproved": 0
     },
@@ -1112,6 +1312,78 @@
   },
   "editorialFlags": [
     {
+      "id": "q52-fitre-017",
+      "note": "Retain distinct technical labels Wajib/Fard; translating both merely as obligatory would erase the answer distinction. Review school-specific terminology."
+    },
+    {
+      "id": "q52-fitre-018",
+      "note": "Retain distinct legal labels and named schools; no universal ruling or merged Wajib/Fard distractor."
+    },
+    {
+      "id": "q52-kurban-025",
+      "note": "Retains the cited Turkish interpretation of concealing need versus not concealing it. Review against named rendering, not replacement with another English edition."
+    },
+    {
+      "id": "q51-ensar-001",
+      "note": "Specialist Turkish/Ottoman tool names are transliterated. Review recognisability and comparable difficulty for English learners."
+    },
+    {
+      "id": "q51-ensar-002",
+      "note": "Kalemtirash denotes the traditional reed-pen knife, not a modern pencil-sharpener substitution; specialist terminology review pending."
+    },
+    {
+      "id": "new74-prophets-008",
+      "note": "Tawhid-leader wording follows the cited Kur'an Yolu interpretation of Ibrahim's example; review without treating it as the only lexical rendering."
+    },
+    {
+      "id": "q53-gasiye-036",
+      "note": "Tyrant preserves Diyanet's cited zorba wording. Other editions may render musaytir differently; no substitution or claim of universal English wording."
+    },
+    {
+      "id": "q54-buruc-004",
+      "note": "Seizing paraphrases the named Turkish rendering's yakalama; compare contextual nuance rather than another English edition."
+    },
+    {
+      "id": "q54-tarik-013",
+      "note": "Unwell follows the cited Kur'an Yolu wording, not an independently chosen English Quran quotation."
+    },
+    {
+      "id": "q51-suffe-018",
+      "note": "English meaning of an Arabic term replaces Turkish wording; review term-recognition difficulty."
+    },
+    {
+      "id": "q52-vakif-001",
+      "note": "Root meaning and legal definition are distinct; review term-recognition difficulty."
+    },
+    {
+      "id": "q52-vakif-003",
+      "note": "Retains Abu Hanifah's specific view and the distinction from his two students; no blanket attribution to the Hanafi school."
+    },
+    {
+      "id": "q48-hicret-019",
+      "note": "Preserves the source's explicit distinction between attribution of a report and independent authentication; not a new reliability claim."
+    },
+    {
+      "id": "q61-isa-hekim",
+      "note": "Retains the explicit pair in the named Turkish rendering without adding congenital qualifications from another edition."
+    },
+    {
+      "id": "q71-elyesa-elisa",
+      "note": "Uses conventional English biblical names for the named Old Testament association. Review distractor recognition and cross-language difficulty."
+    },
+    {
+      "id": "q53-beled-018",
+      "note": "ashab al-maymanah follows the named Kur'an Yolu interpretation of truth and virtue; do not substitute a different right-hand wording without review."
+    },
+    {
+      "id": "q53-gasiye-028",
+      "note": "Happy paraphrases the named Turkish rendering's mutlu; no claim of quoting an English Quran edition."
+    },
+    {
+      "id": "q53-gasiye-029",
+      "note": "Empty and useless preserves both adjectives in the cited Turkish rendering; review semantic and difficulty equivalence."
+    },
+    {
       "id": "q48-esma-006",
       "note": "Transliterations of Turkish bookbinding terms retained as named distractors; review terminology and English difficulty."
     },
@@ -1252,24 +1524,24 @@
   },
   "categoryAndDifficultyAllDrafts": {
     "quran": {
-      "easy": 111,
-      "medium": 91,
+      "easy": 118,
+      "medium": 124,
       "hard": 18
     },
     "prophets": {
-      "easy": 58,
-      "medium": 130,
-      "hard": 32
+      "easy": 67,
+      "medium": 149,
+      "hard": 44
     },
     "history": {
-      "easy": 40,
-      "medium": 119,
-      "hard": 61
+      "easy": 43,
+      "medium": 135,
+      "hard": 82
     },
     "general": {
-      "easy": 106,
-      "medium": 76,
-      "hard": 38
+      "easy": 113,
+      "medium": 97,
+      "hard": 50
     }
   },
   "fullEnglishReady": false,

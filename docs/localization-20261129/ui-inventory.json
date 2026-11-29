@@ -8,7 +8,7 @@
     "Dynamic templates and backend/email templates need a separate manual audit",
     "Proper names, usernames and source publication titles must not be blindly translated"
   ],
-  "uniqueCandidates": 664,
+  "uniqueCandidates": 654,
   "rows": [
     {
       "key": "ui.0021e57dc36c8b3a",
@@ -329,17 +329,6 @@
       ]
     },
     {
-      "key": "ui.0b8cb7c9f5cd33e0",
-      "source": "Bildirim yükleniyor…",
-      "locations": [
-        {
-          "file": "src/app/online/notification/[id].tsx",
-          "line": 71,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.0ba5302eef5c7763",
       "source": "Yeni düello daveti",
       "locations": [
@@ -478,17 +467,6 @@
         {
           "file": "src/features/online/SocialProfile.tsx",
           "line": 82,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
-      "key": "ui.0e4bacc79b6ad643",
-      "source": "Yeniden Dene",
-      "locations": [
-        {
-          "file": "src/app/online/notification/[id].tsx",
-          "line": 74,
           "kind": "presentation-property"
         }
       ]
@@ -1761,7 +1739,7 @@
       "locations": [
         {
           "file": "src/app/online/notification/[id].tsx",
-          "line": 39,
+          "line": 42,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -3122,17 +3100,6 @@
       ]
     },
     {
-      "key": "ui.6680ffba494d51bd",
-      "source": "Yeni bir keşif için ana sayfaya dön.",
-      "locations": [
-        {
-          "file": "src/app/+not-found.tsx",
-          "line": 9,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.669de988e600a11a",
       "source": "Düellonun sonucu hazır",
       "locations": [
@@ -3580,17 +3547,6 @@
       ]
     },
     {
-      "key": "ui.7662b73a3ba6b772",
-      "source": "Bu ekranı bulamadık",
-      "locations": [
-        {
-          "file": "src/app/+not-found.tsx",
-          "line": 8,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.76af5df374366ab1",
       "source": "Kaç soru?",
       "locations": [
@@ -3662,7 +3618,7 @@
       "locations": [
         {
           "file": "src/app/online/notification/[id].tsx",
-          "line": 35,
+          "line": 38,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -4500,17 +4456,6 @@
       ]
     },
     {
-      "key": "ui.93f4dcc5424fca44",
-      "source": "Giriş Yap",
-      "locations": [
-        {
-          "file": "src/app/online/notification/[id].tsx",
-          "line": 59,
-          "kind": "presentation-property"
-        }
-      ]
-    },
-    {
       "key": "ui.93ff573287d12d9b",
       "source": "Silme doğrulanamadı. Yeniden dene.",
       "locations": [
@@ -5070,17 +5015,6 @@
       ]
     },
     {
-      "key": "ui.a316796b0d4f3c2d",
-      "source": "Bildirim bağlantısı geçerli değil.",
-      "locations": [
-        {
-          "file": "src/app/online/notification/[id].tsx",
-          "line": 70,
-          "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
       "key": "ui.a3e37c1f56543067",
       "source": "Oyuncu A Olarak Başla",
       "locations": [
@@ -5602,17 +5536,6 @@
       ]
     },
     {
-      "key": "ui.b856a1100e5ed76d",
-      "source": "Bağlantı eski veya eksik olabilir. Oyun kayıtların bu işlemden etkilenmez.",
-      "locations": [
-        {
-          "file": "src/app/+not-found.tsx",
-          "line": 13,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.b867e8544d0e6022",
       "source": "Gizlilik",
       "locations": [
@@ -5959,17 +5882,6 @@
           "file": "src/domain/profile/avatars.ts",
           "line": 9,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.c24fbad195071272",
-      "source": "Bu bildirimi görmek için ilgili hesabınla giriş yap.",
-      "locations": [
-        {
-          "file": "src/app/online/notification/[id].tsx",
-          "line": 58,
-          "kind": "jsx-text"
         }
       ]
     },
@@ -6457,22 +6369,6 @@
       ]
     },
     {
-      "key": "ui.d4c396016304d842",
-      "source": "Kaydı yeniden oku",
-      "locations": [
-        {
-          "file": "src/components/ui/index.tsx",
-          "line": 34,
-          "kind": "presentation-property"
-        },
-        {
-          "file": "src/components/ui/index.tsx",
-          "line": 39,
-          "kind": "jsx-text"
-        }
-      ]
-    },
-    {
       "key": "ui.d4c943e429c34183",
       "source": "Demo işlemi yapılamadı.",
       "locations": [
@@ -6623,17 +6519,6 @@
           "file": "src/features/online/OnlineScreen.tsx",
           "line": 70,
           "kind": "turkish-literal-needs-triage"
-        }
-      ]
-    },
-    {
-      "key": "ui.dc1356403d5c2bb3",
-      "source": "Ana sayfaya dön",
-      "locations": [
-        {
-          "file": "src/app/+not-found.tsx",
-          "line": 17,
-          "kind": "presentation-property"
         }
       ]
     },
@@ -7556,11 +7441,6 @@
       "key": "ui.fc2cbca9acbe40bc",
       "source": "Bildirimler",
       "locations": [
-        {
-          "file": "src/app/online/notification/[id].tsx",
-          "line": 55,
-          "kind": "presentation-property"
-        },
         {
           "file": "src/features/settings/SettingsScreen.tsx",
           "line": 47,

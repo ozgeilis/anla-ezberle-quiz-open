@@ -61,3 +61,8 @@ Checkpoint: 880 draft questions; 0 release-approved. Named renderings remain
 paraphrases of their cited Turkish source, not quotations from an English edition.
 Bookbinding and other specialist distractors retain their proper terminology and
 are flagged where recognition difficulty can differ across languages.
+
+At 1,040 drafts, keep Fard and Wajib as distinct technical answer labels when the
+question tests school-specific classification. Generic English "obligatory" must
+not collapse two distractors. Qiblah, waqf terms and Ottoman art-tool names remain
+context-dependent; glossary consistency is not independent doctrinal approval.

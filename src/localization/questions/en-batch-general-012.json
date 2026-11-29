@@ -1,0 +1,705 @@
+[
+  {
+    "id": "q52-sadaka-009",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "9f2a59bb3509649b4054064c5905de7659ff53382404cddf87a3627539bf3594",
+    "question": "In which verse does the word sadaqah appear in its singular form?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Al-Mujadilah 58:13"
+      },
+      {
+        "id": "o2",
+        "text": "An-Nisa 4:114"
+      },
+      {
+        "id": "o1",
+        "text": "At-Tawbah 9:60"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Baqarah 2:271"
+      }
+    ],
+    "explanation": "The TDV article on Sadaqah lists five verses with the singular form of the word. One is An-Nisa 4:114.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-sadaka-010",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "ef9473450eec5c4d015f065d9d90c2084a9ab0028dbc7e793e3b2e10095f790d",
+    "question": "What is the term for voluntarily taking on a religious obligation by pledging charitable expenditure?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Nadhr (a vow)"
+      },
+      {
+        "id": "o1",
+        "text": "Zakat"
+      },
+      {
+        "id": "o3",
+        "text": "Zakat al-Fitr"
+      },
+      {
+        "id": "o4",
+        "text": "Kaffarah"
+      }
+    ],
+    "explanation": "TDV classifies charitable spending made obligatory through a person's voluntary vow, or nadhr, as a distinct type of sadaqah. The question asks for this personal commitment's name.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-zekat-011",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "438c63513c062a48e7e0ed5f36eeb47bd63f0f0939b1e90c47cb740240094fed",
+    "question": "Which is among the dictionary meanings of zakat?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Supplication and pleading"
+      },
+      {
+        "id": "o4",
+        "text": "Intention and turning towards"
+      },
+      {
+        "id": "o2",
+        "text": "Purification and growth"
+      },
+      {
+        "id": "o1",
+        "text": "Closeness and approaching"
+      }
+    ],
+    "explanation": "The dictionary meanings of zakat include growth and purification. As a religious term, it denotes a prescribed share of wealth under particular conditions.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-zekat-012",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "8f89bfb3f6a525f6c72d4bb6175aa0b6c32c1305ab6694b57cd6e94de0c18369",
+    "question": "According to TDV, in how many Qur'anic verses is Zakat mentioned alongside Salah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Three"
+      },
+      {
+        "id": "o2",
+        "text": "Twenty-seven"
+      },
+      {
+        "id": "o3",
+        "text": "Twelve"
+      },
+      {
+        "id": "o4",
+        "text": "Forty-three"
+      }
+    ],
+    "explanation": "TDV gives thirty verses where zakat appears in the definite form; in twenty-seven of them it is mentioned alongside Salah.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-zekat-013",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "aa16dbb79ceb6f755c4910685507511ac4e3e0aa0a349220b354c0cf253a3211",
+    "question": "In TDV's article on Zakat, approximately how many grams equal twenty mithqals of gold?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "125 grams"
+      },
+      {
+        "id": "o2",
+        "text": "85 grams"
+      },
+      {
+        "id": "o1",
+        "text": "65 grams"
+      },
+      {
+        "id": "o3",
+        "text": "105 grams"
+      }
+    ],
+    "explanation": "TDV gives the classical threshold as twenty mithqals of gold, approximately eighty-five grams. Methods differ in contemporary calculations of the threshold.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-zekat-014",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "bd4bfe2e2f30612edcbe58408b4a7b3c387549587f5a12d210c905050a69bf0b",
+    "question": "In classical Islamic jurisprudence, what fraction is the Zakat rate for gold and silver?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "One tenth"
+      },
+      {
+        "id": "o3",
+        "text": "One fifth"
+      },
+      {
+        "id": "o4",
+        "text": "One quarter"
+      },
+      {
+        "id": "o2",
+        "text": "One fortieth"
+      }
+    ],
+    "explanation": "TDV gives the classical Zakat rate for gold and silver as one fortieth, or 2.5 percent.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-zekat-015",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "6842804219adc2e4fa1b6064e01fa34fa08edf05e55d4df31379b5e734dde681",
+    "question": "What is the name for the one-tenth Zakat share taken from agricultural produce?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Zakat al-Fitr"
+      },
+      {
+        "id": "o2",
+        "text": "'Ushr"
+      },
+      {
+        "id": "o1",
+        "text": "Kharaj"
+      },
+      {
+        "id": "o3",
+        "text": "Khums"
+      }
+    ],
+    "explanation": "The TDV article on Zakat calls this one-tenth share from agricultural produce 'ushr, known in Turkish as öşür.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-fitre-016",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "b08e15636703548707f8bb8d2ebe487d7f5d0fa660936f4420d61965d54fd005",
+    "question": "Which action concerning fasting is meant by fitr in the name Zakat al-Fitr?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Making the intention to fast"
+      },
+      {
+        "id": "o4",
+        "text": "Eating before fasting"
+      },
+      {
+        "id": "o2",
+        "text": "Breaking the fast"
+      },
+      {
+        "id": "o1",
+        "text": "Beginning the fast"
+      }
+    ],
+    "explanation": "Fitr means ending or breaking the fast. The name Zakat al-Fitr is connected with this word.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-fitre-017",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "444e7fb002a2345ae2c66e034248819d9b9aa40145c34af6ae79a2c9b3aeb363",
+    "question": "Which legal classification applies to Zakat al-Fitr in the Hanafi school?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Mubah"
+      },
+      {
+        "id": "o2",
+        "text": "Wajib"
+      },
+      {
+        "id": "o1",
+        "text": "Fard"
+      },
+      {
+        "id": "o3",
+        "text": "Sunnah"
+      }
+    ],
+    "explanation": "TDV explains that the Hanafi school classifies Zakat al-Fitr as wajib, while the Shafi'i, Maliki and Hanbali schools classify it as fard.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retain distinct technical labels Wajib/Fard; translating both merely as obligatory would erase the answer distinction. Review school-specific terminology."
+    }
+  },
+  {
+    "id": "q52-fitre-018",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "182b00c0553788452e6b077003c8f8d6d356d7475d48af204a536eb306555da0",
+    "question": "According to the predominant Shafi'i, Maliki and Hanbali view, which legal classification applies to Zakat al-Fitr?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sunnah"
+      },
+      {
+        "id": "o3",
+        "text": "Makruh"
+      },
+      {
+        "id": "o4",
+        "text": "Mubah"
+      },
+      {
+        "id": "o2",
+        "text": "Fard"
+      }
+    ],
+    "explanation": "According to TDV, Shafi'i, Maliki and Hanbali jurists classify Zakat al-Fitr as fard. Hanafi terminology differs.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retain distinct legal labels and named schools; no universal ruling or merged Wajib/Fard distractor."
+    }
+  },
+  {
+    "id": "q52-fitre-019",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3fc1292b2f63cff0f84794402a0ec796fc2ee424b09ae9800e1586d5fc30e6b6",
+    "question": "Which unit of measure appears in Abu Sa'id al-Khudri's narration on Zakat al-Fitr recounted by TDV?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Faraq"
+      },
+      {
+        "id": "o2",
+        "text": "Sa'"
+      },
+      {
+        "id": "o1",
+        "text": "Mudd"
+      },
+      {
+        "id": "o3",
+        "text": "Wasq"
+      }
+    ],
+    "explanation": "The narration quoted by TDV describes food given as Zakat al-Fitr as one sa'. Amounts for different foods and legal schools are discussed separately; this question asks for the named unit.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-fitre-020",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "4dce54b96c6371185fd14a4267dfd2b431e8e95a2dd80bae1819ab8badb65e1e",
+    "question": "Whom does TDV specifically name among those accepting payment of Zakat al-Fitr in cash equivalent to the food's value?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Abu Hanifah"
+      },
+      {
+        "id": "o1",
+        "text": "Imam Malik"
+      },
+      {
+        "id": "o3",
+        "text": "Imam Al-Shafi'i"
+      },
+      {
+        "id": "o4",
+        "text": "Ahmad ibn Hanbal"
+      }
+    ],
+    "explanation": "TDV particularly names Abu Hanifah among those accepting cash payment of the food's value. This does not deny minority views among other jurists; the question follows the specific identification in the article.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-kurban-021",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "1c1e57ca142cb5e5af64afd1b6e8a61d4c6ba4fa25bb7b8f0a40ef0b3beb3e29",
+    "question": "What is the specific term in Islamic jurisprudence for the Eid sacrifice?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hady"
+      },
+      {
+        "id": "o3",
+        "text": "'Aqiqah"
+      },
+      {
+        "id": "o4",
+        "text": "Nadhr"
+      },
+      {
+        "id": "o2",
+        "text": "Udhiyah"
+      }
+    ],
+    "explanation": "TDV states that udhiyah, also called dahiyah, denotes the animal sacrificed as an act of worship at Eid.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-kurban-022",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "8149e500fe6b6cc59bea9c3045c3858b1487a5e5720b54534b30985ee8ef0102",
+    "question": "What is the act of taking on an otherwise non-obligatory sacrifice by making a promise to Allah?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Making a bequest"
+      },
+      {
+        "id": "o4",
+        "text": "Appointing an agent"
+      },
+      {
+        "id": "o2",
+        "text": "Making a vow"
+      },
+      {
+        "id": "o1",
+        "text": "Giving a gift"
+      }
+    ],
+    "explanation": "TDV describes a vowed sacrifice as one that a person makes obligatory upon themselves through a promise to Allah, despite not initially being obliged to perform it.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-kurban-023",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "aba30dfa2bc7c3ec6e8308ced24b4762cb7aaa7dfc702017c2352d42bcf3f9e4",
+    "question": "Which term denotes a sacrifice connected with Hajj or 'Umrah?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Hady"
+      },
+      {
+        "id": "o1",
+        "text": "Udhiyah"
+      },
+      {
+        "id": "o3",
+        "text": "'Aqiqah"
+      },
+      {
+        "id": "o4",
+        "text": "Nadhr"
+      }
+    ],
+    "explanation": "According to TDV, sacrifices offered during Hajj and 'Umrah are generally called hady.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-kurban-024",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "302f7dedbf5cc1ef5e935e15f4b7e22af8e95b9fd3be542e6eee85cdf0cb4195",
+    "question": "In Al-Hajj 22:37, which concept expresses what reaches Allah?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Patience"
+      },
+      {
+        "id": "o4",
+        "text": "Reliance on Allah"
+      },
+      {
+        "id": "o2",
+        "text": "Taqwa"
+      },
+      {
+        "id": "o1",
+        "text": "Gratitude"
+      }
+    ],
+    "explanation": "Al-Hajj 22:37 states that neither the flesh nor blood of sacrificial animals reaches Allah, but a person's Taqwa does, emphasising mindfulness in worship.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-kurban-025",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "5aaacdbf29b8950c9d25670b009c67b30a4c4ccebd87697ca12911bef9ce3190",
+    "question": "Which pair of qualities describes the poor who should benefit from sacrificial meat in Al-Hajj 22:36?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Those travelling and those settled"
+      },
+      {
+        "id": "o3",
+        "text": "Those with families and those living alone"
+      },
+      {
+        "id": "o4",
+        "text": "The young and the elderly"
+      },
+      {
+        "id": "o2",
+        "text": "Those who conceal their need and those who do not"
+      }
+    ],
+    "explanation": "Al-Hajj 22:36 says to let both those who conceal their need and those who do not benefit from sacrificial meat. The question concerns this pair of descriptions in the verse.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retains the cited Turkish interpretation of concealing need versus not concealing it. Review against named rendering, not replacement with another English edition."
+    }
+  },
+  {
+    "id": "q57-vakifgay",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "23d010f29d4152291d1dbf0a6c2ffaee2d406d038e7d837fe341c20d9d504aaa",
+    "question": "In Tajwid, what distinguishes an incidental sukun when stopping and continuing?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "It remains the same when stopping and continuing"
+      },
+      {
+        "id": "o4",
+        "text": "It appears only when beginning recitation"
+      },
+      {
+        "id": "o2",
+        "text": "It appears when stopping and disappears when continuing"
+      },
+      {
+        "id": "o1",
+        "text": "It appears only when joining two words"
+      }
+    ],
+    "explanation": "An incidental sukun appears when stopping at a word and drops away when recitation is joined.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-vakfiyeterim",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "eed68d2fc99b36cc35a75fb98ff8adf863b056fd94b0ae4b5d6a52e0d5b3846b",
+    "question": "In Tajwid, which sound qualities do tafkhim and tarqiq respectively describe?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Heavy and light pronunciation"
+      },
+      {
+        "id": "o2",
+        "text": "Fast and slow recitation"
+      },
+      {
+        "id": "o3",
+        "text": "Long and short pauses"
+      },
+      {
+        "id": "o4",
+        "text": "Loud and quiet recitation"
+      }
+    ],
+    "explanation": "Tafkhim describes heavy pronunciation, while tarqiq describes light pronunciation. Their application depends on the letter and its position.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-vakfiyepersonel",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "d578fedca38b2f0f8dbae22ffcb768350aeec2c9ce5c35d34f698d70d8b2946e",
+    "question": "Which two details about staff are explicitly listed in TDV's definition of a waqf deed?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Their number and wages"
+      },
+      {
+        "id": "o1",
+        "text": "Their ages and education"
+      },
+      {
+        "id": "o2",
+        "text": "Their seniority and occupations"
+      },
+      {
+        "id": "o3",
+        "text": "Their birthplaces and ancestry"
+      }
+    ],
+    "explanation": "The TDV article on Waqfiyyah states that the deed can regulate the number of staff and the salaries to be paid.",
+    "batchId": "general-012-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

@@ -194,6 +194,12 @@ try {
       path: join(output, `${locale}-english-records.png`),
       fullPage: true,
     });
+    await page.goto(`${origin}/online/notification/invalid-id`);
+    await page
+      .getByText("Sign in with the account that received this notification.", {
+        exact: true,
+      })
+      .waitFor();
     await page.goto(`${origin}/results`);
     await page
       .getByText("Play another round for a new result!", { exact: true })
@@ -319,6 +325,7 @@ try {
       englishEmptyResultsCopy: true,
       englishGuestPlayerAndBlockedScreens: true,
       englishEmptyQuizAndReviewCopy: true,
+      englishGuestRankingAndPersonalRecords: true,
       incompleteEnglishGameBlocked: true,
     });
     await ctx.close();

@@ -1,0 +1,705 @@
+[
+  {
+    "id": "q49-kutub-028",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b7ad3b5b82ba38b8eb40bde96fb7fde412ec311a5c78dac88098bb799fd99754",
+    "question": "Which work did Razin ibn Mu'awiyah add as the sixth alongside five major Hadith collections?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Malik's Al-Muwatta'"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Darimi's Al-Sunan"
+      },
+      {
+        "id": "o3",
+        "text": "Ahmad ibn Hanbal's Al-Musnad"
+      },
+      {
+        "id": "o4",
+        "text": "'Abd al-Razzaq's Al-Musannaf"
+      }
+    ],
+    "explanation": "TDV describes Razin ibn Mu'awiyah adding Malik's Al-Muwatta' to the five major collections, an arrangement also adopted by Ibn al-Athir. Other scholars proposed Al-Darimi's Sunan; this question concerns Razin's choice.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-kutub-029",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "a3d766617b4768a502de034c562461f170ac346426fe200c578449fd00b23c4a",
+    "question": "What is another name for the work Al-Nasa'i selected from Al-Sunan al-Kubra?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Adab al-Mufrad"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Mustadrak"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Muwatta'"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Mujtaba"
+      }
+    ],
+    "explanation": "The TDV article on Al-Kutub al-Sittah states that Al-Nasa'i's selection from his larger Sunan is also called Al-Mujtaba.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-kutub-030",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b6855c8c13855f7f7f9703c12bbc917f63b0c95fe3ab5f6f3c09aba67d916527",
+    "question": "To which genre do the works of Abu Dawud and Al-Nasa'i in Al-Kutub al-Sittah belong?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Sunan"
+      },
+      {
+        "id": "o1",
+        "text": "Jami'"
+      },
+      {
+        "id": "o3",
+        "text": "Musnad"
+      },
+      {
+        "id": "o4",
+        "text": "Mu'jam"
+      }
+    ],
+    "explanation": "The collections by Abu Dawud and Al-Nasa'i included in Al-Kutub al-Sittah are Sunan works, arranging Hadith by topics of Islamic jurisprudence.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-kutub-031",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "488c90ff58063395ce65800905e5a6098280112a804927b5928c911b096f8c2e",
+    "question": "Al-Tirmidhi's discussion of narrators' reliability is part of which kind of examination?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Classification by subject"
+      },
+      {
+        "id": "o4",
+        "text": "Comparison of manuscripts"
+      },
+      {
+        "id": "o2",
+        "text": "Chain-of-transmission criticism"
+      },
+      {
+        "id": "o1",
+        "text": "Textual commentary"
+      }
+    ],
+    "explanation": "TDV explains that Al-Tirmidhi gives particular attention to the reliability of narrators of weak Hadith and to criticism of chains of transmission.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-kutub-032",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "9e30405743de836864b07428ef39ca648ca155cdbd5cefcfa8576a4a65fd502d",
+    "question": "Which genre identifies additional narrations in other collections beyond those in Al-Kutub al-Sittah?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Mustadrak"
+      },
+      {
+        "id": "o4",
+        "text": "Mustakhraj"
+      },
+      {
+        "id": "o2",
+        "text": "Zawa'id"
+      },
+      {
+        "id": "o1",
+        "text": "Atraf"
+      }
+    ],
+    "explanation": "Compiling Hadith absent from Al-Kutub al-Sittah from other works contributed to the development of the Zawa'id genre.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q51-suffe-017",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "db1e0766c5e4224048969e27470fcd8236e50ba7d78ec3570b1c7b415ee25dd6",
+    "question": "For what purpose was the Suffah originally established at the Prophet's Mosque?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Sheltering Companions without relatives nearby"
+      },
+      {
+        "id": "o1",
+        "text": "Storing provisions for expeditions"
+      },
+      {
+        "id": "o3",
+        "text": "Handling correspondence with foreign delegations"
+      },
+      {
+        "id": "o4",
+        "text": "Inspecting scales in the city market"
+      }
+    ],
+    "explanation": "The Suffah began as a shaded area beside the Prophet's Mosque for poor Companions who had no home or relatives to stay with.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q51-suffe-018",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "d05d4996f6c4c263367d2e9bf023b1a57c3dc3ad2bff0feae2f51d1386768164",
+    "question": "What is the dictionary meaning of the word suffah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Courtyard"
+      },
+      {
+        "id": "o3",
+        "text": "Arch"
+      },
+      {
+        "id": "o4",
+        "text": "Dome"
+      },
+      {
+        "id": "o2",
+        "text": "Shaded shelter"
+      }
+    ],
+    "explanation": "The TDV article on the Suffah explains that the word means a shaded shelter and became the name of the lodging area near the Prophet's Mosque.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "English meaning of an Arabic term replaces Turkish wording; review term-recognition difficulty."
+    }
+  },
+  {
+    "id": "q51-suffe-019",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b6f54b6d7fb1c034651d61c20923d85d0e987f924410c5546082fbdb3bf2921f",
+    "question": "What title was given to the People of the Suffah because their needs were provided for?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Ashab al-Shajarah"
+      },
+      {
+        "id": "o2",
+        "text": "Adyaf al-Islam"
+      },
+      {
+        "id": "o1",
+        "text": "Awfad"
+      },
+      {
+        "id": "o3",
+        "text": "Ahl Badr"
+      }
+    ],
+    "explanation": "The People of the Suffah were called Adyaf al-Islam, meaning the guests of the Muslims, because Prophet Muhammad and well-off Companions met their needs.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q51-suffe-020",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "329b06e10345988091fca36db68b52e885f4818fccbf04cb97c542777e571837",
+    "question": "To which side of the mosque was the Suffah shelter moved after the Qiblah changed to the Ka'bah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "South"
+      },
+      {
+        "id": "o2",
+        "text": "North"
+      },
+      {
+        "id": "o3",
+        "text": "East"
+      },
+      {
+        "id": "o4",
+        "text": "West"
+      }
+    ],
+    "explanation": "According to TDV, the shelter was originally on the mosque's southern side and was moved north when the Qiblah changed to the Ka'bah.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q51-suffe-021",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "be08e8280600fd123cd45a4e5b899079d67caddfd0cb573f39cccb21b551bba5",
+    "question": "What number does the TDV article report for people staying at the Suffah at the same time?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Five"
+      },
+      {
+        "id": "o2",
+        "text": "Seventy"
+      },
+      {
+        "id": "o3",
+        "text": "Two hundred"
+      },
+      {
+        "id": "o4",
+        "text": "One thousand"
+      }
+    ],
+    "explanation": "Although the number varied, sources include a report of around seventy people staying at the Suffah at the same time.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q51-suffe-022",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "a477d63ffd338fc354ca08dfec747e3189f5a4c73cece6eb993588d1dde02e58",
+    "question": "Which pair of subjects does the TDV article specifically give as examples of education at the Suffah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Jurisprudence and inheritance law"
+      },
+      {
+        "id": "o3",
+        "text": "Prophetic biography and genealogy"
+      },
+      {
+        "id": "o4",
+        "text": "Poetry and oratory"
+      },
+      {
+        "id": "o2",
+        "text": "The Qur'an and Hadith"
+      }
+    ],
+    "explanation": "The People of the Suffah attended the Messenger of Allah's lessons, studied the Qur'an and Hadith, and passed what they learned to other Muslims.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q51-suffe-023",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "e8fd7a0559e6936d03f96aaa5260834f54a8cb963cca82590a055f4ffb2c5690",
+    "question": "Which Companion does the TDV article name as appointed to teach writing and the Qur'an at the Suffah?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "'Ubadah ibn al-Samit"
+      },
+      {
+        "id": "o1",
+        "text": "Zayd ibn Thabit"
+      },
+      {
+        "id": "o3",
+        "text": "'Abdullah ibn Mas'ud"
+      },
+      {
+        "id": "o4",
+        "text": "Mus'ab ibn 'Umayr"
+      }
+    ],
+    "explanation": "The TDV article states that Prophet Muhammad appointed teachers such as 'Ubadah ibn al-Samit to teach writing and the Qur'an to the People of the Suffah.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q51-suffe-024",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "a500e6061b7c819e4edc1ca29ba2870b671f05db36fff82cd4c6b4d3168ab1ff",
+    "question": "How does the TDV article describe Prophet Muhammad's different treatment of charity and gifts?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "He sent gifts to the Suffah and shared charity"
+      },
+      {
+        "id": "o3",
+        "text": "He sent both entirely to the Suffah"
+      },
+      {
+        "id": "o4",
+        "text": "He kept a share of both and shared the rest"
+      },
+      {
+        "id": "o2",
+        "text": "He sent charity to the Suffah and shared gifts"
+      }
+    ],
+    "explanation": "TDV describes Prophet Muhammad sending all charity brought to him to the People of the Suffah while sharing gifts with them.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-vakif-001",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "0dbc22e53c0c64c084eb4b07195bda7ac49f714752de37f5cb0b245de56bc602",
+    "question": "With which action is the dictionary meaning of waqf associated?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Stopping"
+      },
+      {
+        "id": "o1",
+        "text": "Donating"
+      },
+      {
+        "id": "o3",
+        "text": "Distributing"
+      },
+      {
+        "id": "o4",
+        "text": "Uniting"
+      }
+    ],
+    "explanation": "The TDV article explains that waqf derives from meanings such as stopping, holding or retaining. In law, it refers to dedicating property to a charitable purpose.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Root meaning and legal definition are distinct; review term-recognition difficulty."
+    }
+  },
+  {
+    "id": "q52-vakif-002",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "3fb4a7ea02bf1a869ad2cebe11b41c3e65bfcbca6041721bb4435d336364c17b",
+    "question": "Which arrangement is described in the definition of waqf attributed to Abu Hanifah?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Selling property to another person for a price"
+      },
+      {
+        "id": "o4",
+        "text": "Retaining property as security for a debt"
+      },
+      {
+        "id": "o2",
+        "text": "Retaining the asset and dedicating its benefits to charity"
+      },
+      {
+        "id": "o1",
+        "text": "Transferring ownership to a person without payment"
+      }
+    ],
+    "explanation": "According to TDV, Abu Hanifah defines waqf as retaining the asset in its founder's ownership while dedicating its benefits to the poor or a charitable purpose. Other jurists explain ownership differently; this question is tied to his view.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-vakif-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "fb1bc1e565df35caaa033e05b2b8b0910c5a360d14ea55635bbe509a0eb9e968",
+    "question": "In Abu Hanifah's definition of waqf, who retains ownership of the property?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "The person benefiting from the waqf"
+      },
+      {
+        "id": "o4",
+        "text": "The judge registering the waqf"
+      },
+      {
+        "id": "o2",
+        "text": "The person establishing the waqf"
+      },
+      {
+        "id": "o1",
+        "text": "The person administering the waqf"
+      }
+    ],
+    "explanation": "In Abu Hanifah's definition, ownership legally remains with the person establishing the waqf. The differing view of his two leading students is distinct, so a single view is not attributed to all Hanafi jurists.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retains Abu Hanifah's specific view and the distinction from his two students; no blanket attribution to the Hanafi school."
+    }
+  },
+  {
+    "id": "q52-vakif-004",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "7315ff11565ffe0df9f6bd9ebd8586a85ddc4769c2f353f47b7524c007cba431",
+    "question": "In Ottoman practice, what was the office supervising the trustee's waqf transactions called?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Waqif"
+      },
+      {
+        "id": "o4",
+        "text": "Mawquf 'alayh"
+      },
+      {
+        "id": "o2",
+        "text": "Nazir"
+      },
+      {
+        "id": "o1",
+        "text": "Mutawalli"
+      }
+    ],
+    "explanation": "According to TDV, especially in Ottoman practice, nazir names the person or body overseeing the trustee's waqf affairs and potentially advising the trustee.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-vakif-005",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "02ebb8d52945e4e083103d3febf0d3e936ea287ddb254fa1fd575c6ded2e0541",
+    "question": "Which is an Arabic plural form of waqf?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Anfal"
+      },
+      {
+        "id": "o2",
+        "text": "Awqaf"
+      },
+      {
+        "id": "o3",
+        "text": "Amsar"
+      },
+      {
+        "id": "o4",
+        "text": "Asbab"
+      }
+    ],
+    "explanation": "TDV records awqaf and wuquf as plural forms of waqf in the sense of endowed properties.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-sadaka-006",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0a5f7c3e816c6001f08763719e00ea886773b520bddf019cbde24a4d985eb720",
+    "question": "What is the main meaning of the root sidq, from which sadaqah derives?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Compassion"
+      },
+      {
+        "id": "o2",
+        "text": "Truthfulness"
+      },
+      {
+        "id": "o1",
+        "text": "Mutual assistance"
+      },
+      {
+        "id": "o3",
+        "text": "Generosity"
+      }
+    ],
+    "explanation": "The TDV article on Sadaqah explains its derivation from sidq, a root conveying truthfulness and sincerity.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-sadaka-007",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3a76a08b0014b3b32f9d52a0fb3d1ad4447b8c145de7257645cb815c9f103ee2",
+    "question": "Which term derived from sadaqah refers to giving charity?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Tabarru'"
+      },
+      {
+        "id": "o3",
+        "text": "Tawzi'"
+      },
+      {
+        "id": "o4",
+        "text": "Tamlik"
+      },
+      {
+        "id": "o2",
+        "text": "Tasadduq"
+      }
+    ],
+    "explanation": "The article on Sadaqah states that tasadduq is used for the act of giving charity.",
+    "batchId": "general-011-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

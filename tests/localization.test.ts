@@ -970,3 +970,29 @@ test("historical-looking IDs translate their current frozen question rather than
     "By demanding the punishment he warned of",
   );
 });
+
+test("shell notices translate presentation without changing domain errors or exposing unknown technical payloads", async () => {
+  const { presentShellText } =
+    await import("../src/localization/shell-presentation");
+  const { shellMessages } = await import("../src/localization/shell-messages");
+  for (const key of [
+    "shell.storage.read",
+    "shell.storage.write",
+    "shell.storage.start",
+    "shell.inbox.failed",
+    "shell.inbox.missing",
+  ] as const) {
+    const original = shellMessages.tr[key];
+    assert.equal(presentShellText("tr", original), original);
+    assert.equal(presentShellText("en", original), shellMessages.en[key]);
+  }
+  assert.equal(presentShellText("en", ""), "");
+  assert.equal(
+    presentShellText("en", "private technical payload"),
+    shellMessages.en["shell.storage.generic"],
+  );
+  assert.equal(
+    presentShellText("en", translate("en", "language.unavailable")),
+    translate("en", "language.unavailable"),
+  );
+});

@@ -1,3 +1,5 @@
+import { useLanguage } from "../../localization/LanguageProvider";
+import { presentShellText } from "../../localization/shell-presentation";
 import React, { useEffect } from "react";
 import { View } from "react-native";
 import { usePathname } from "expo-router";
@@ -13,6 +15,7 @@ export { Chip, Card, Page } from "./Layout";
 export { Dialog } from "./Dialog";
 export { s } from "./styles";
 export function StorageNotice() {
+  const { t, language } = useLanguage();
   const { storageError, startError, clearStartError, retryRead, saving } =
     useGame();
   const path = usePathname();
@@ -26,17 +29,17 @@ export function StorageNotice() {
       style={{ backgroundColor: c.paleGold, padding: 12, gap: 8 }}
     >
       <Txt size={12} color={c.ink}>
-        {startError ?? storageError}
+        {presentShellText(language, startError ?? storageError ?? "")}
       </Txt>
       {storageError && (
         <Tap
           disabled={saving}
-          label="Kaydı yeniden oku"
+          label={t("shell.storage.retry")}
           onPress={() => void retryRead()}
           style={{ minHeight: 44, justifyContent: "center" }}
         >
           <Txt color={c.teal} weight="bold">
-            Kaydı yeniden oku
+            {t("shell.storage.retry")}
           </Txt>
         </Tap>
       )}
