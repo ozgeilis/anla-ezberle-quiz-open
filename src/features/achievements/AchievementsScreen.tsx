@@ -96,7 +96,7 @@ export function AchievementsScreen() {
                 accessibilityRole="header"
                 style={{ flex: 1 }}
               >
-                Rozetler
+                {tr("nav.badges")}
               </Txt>
               <SettingsButton />
             </View>
@@ -175,7 +175,9 @@ export function AchievementsScreen() {
             </Txt>
           </View>
           <ProgressMeter
-            label={`${badgeCopy(badge, language).title} ilerlemesi`}
+            label={tr("badges.progress.label", {
+              title: badgeCopy(badge, language).title,
+            })}
             value={Math.round(badge.fraction * 100)}
             max={100}
           />

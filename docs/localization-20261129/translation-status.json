@@ -1,13 +1,387 @@
 {
   "turkishQuestions": 3000,
-  "englishDrafts": 240,
+  "englishDrafts": 280,
   "initialSampleDrafts": 80,
-  "sourceFingerprintAndOptionIdentityValidated": 240,
-  "sourceComparedByAgent": 240,
+  "sourceFingerprintAndOptionIdentityValidated": 280,
+  "sourceComparedByAgent": 280,
   "independentlyExpertApproved": 0,
   "releaseApprovedEnglishQuestions": 0,
-  "remainingToTranslate": 2760,
-  "translatedUiKeys": 681,
+  "remainingToTranslate": 2720,
+  "translatedUiKeys": 749,
+  "batches": {
+    "initial-sample-quran": {
+      "questionIds": [
+        "learn-akaid-019",
+        "quran-004",
+        "v11-quran-001",
+        "new74-quran-349",
+        "quran-001",
+        "quran-010",
+        "new74-quran-331",
+        "new74-quran-353",
+        "new74-quran-369",
+        "new74-quran-275",
+        "new74-quran-322",
+        "new74-quran-328",
+        "q43-insan-7",
+        "e150-quran-040",
+        "e150-quran-032",
+        "e150-quran-036",
+        "e150-quran-034",
+        "e150-quran-038",
+        "new74-quran-361",
+        "new74-quran-352"
+      ],
+      "releaseApproved": 0
+    },
+    "initial-sample-prophets": {
+      "questionIds": [
+        "e150-prophets-002",
+        "prophets-002",
+        "e150-prophets-018",
+        "e150-prophets-027",
+        "new74-prophets-075",
+        "e150-prophets-033",
+        "e150-prophets-038",
+        "e150-prophets-009",
+        "e150-prophets-019",
+        "e150-prophets-022",
+        "e150-prophets-029",
+        "e150-prophets-006",
+        "e150-prophets-023",
+        "new74-prophets-372",
+        "new74-prophets-371",
+        "new74-prophets-080",
+        "new74-prophets-356",
+        "q47-harun-032",
+        "q48-yusuf-030",
+        "new74-prophets-115"
+      ],
+      "releaseApproved": 0
+    },
+    "initial-sample-history": {
+      "questionIds": [
+        "e150-history-031",
+        "e150-history-022",
+        "new74-history-081",
+        "new74-history-082",
+        "history-003",
+        "e150-history-030",
+        "new74-history-090",
+        "e150-history-008",
+        "e150-history-027",
+        "new74-history-282",
+        "learn-history-010",
+        "new74-history-093",
+        "new74-history-286",
+        "new74-history-354",
+        "new74-history-359",
+        "new74-history-337",
+        "new74-history-343",
+        "new74-history-371",
+        "new74-history-233",
+        "new74-history-375"
+      ],
+      "releaseApproved": 0
+    },
+    "initial-sample-general": {
+      "questionIds": [
+        "e150-general-026",
+        "e150-general-010",
+        "e150-general-024",
+        "e150-general-003",
+        "e150-general-009",
+        "e150-general-019",
+        "q62-hac-sayi",
+        "q70-safii-risale",
+        "q62-vakfe-anlam",
+        "q52-sadaka-008",
+        "e150-general-006",
+        "v11-general-011",
+        "q71-kurban-niyet",
+        "q57-ezanbilal",
+        "q70-gazzali-kunye",
+        "e150-general-004",
+        "q68-tirmizi-vefat",
+        "q49-biruni-001",
+        "q59-katib-kesf",
+        "q68-buhari-vefat"
+      ],
+      "releaseApproved": 0
+    },
+    "general-003-20261129": {
+      "questionIds": [
+        "e150-general-033",
+        "e150-general-034",
+        "e150-general-035",
+        "v7-general-001",
+        "v7-general-002",
+        "v7-general-003",
+        "v7-general-004",
+        "v7-general-005",
+        "v8-general-001",
+        "v8-general-002",
+        "v8-general-003",
+        "v8-general-004",
+        "v8-general-005",
+        "v9-general-001",
+        "v9-general-002",
+        "v9-general-003",
+        "v9-general-004",
+        "v9-general-005",
+        "v9-general-006",
+        "v9-general-007"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-003-20261129": {
+      "questionIds": [
+        "quran-meaning-v72-035",
+        "quran-meaning-v72-036",
+        "quran-meaning-v72-037",
+        "quran-meaning-v72-038",
+        "e150-quran-031",
+        "e150-quran-033",
+        "e150-quran-035",
+        "e150-quran-037",
+        "e150-quran-039",
+        "v7-quran-001",
+        "v7-quran-002",
+        "v7-quran-003",
+        "v7-quran-004",
+        "v7-quran-005",
+        "v8-quran-001",
+        "v8-quran-002",
+        "v8-quran-003",
+        "v8-quran-004",
+        "v8-quran-005",
+        "v9-quran-001"
+      ],
+      "releaseApproved": 0
+    },
+    "general-002-20261129": {
+      "questionIds": [
+        "e150-general-008",
+        "e150-general-011",
+        "e150-general-012",
+        "e150-general-013",
+        "e150-general-014",
+        "e150-general-015",
+        "e150-general-016",
+        "e150-general-017",
+        "e150-general-018",
+        "e150-general-020",
+        "e150-general-021",
+        "e150-general-022",
+        "e150-general-023",
+        "e150-general-025",
+        "e150-general-027",
+        "e150-general-028",
+        "e150-general-029",
+        "e150-general-030",
+        "e150-general-031",
+        "e150-general-032"
+      ],
+      "releaseApproved": 0
+    },
+    "history-002-20261129": {
+      "questionIds": [
+        "e150-history-006",
+        "e150-history-007",
+        "e150-history-009",
+        "e150-history-010",
+        "e150-history-011",
+        "e150-history-012",
+        "e150-history-013",
+        "e150-history-014",
+        "e150-history-015",
+        "e150-history-016",
+        "e150-history-017",
+        "e150-history-018",
+        "e150-history-019",
+        "e150-history-020",
+        "e150-history-021",
+        "e150-history-023",
+        "e150-history-024",
+        "e150-history-025",
+        "e150-history-026",
+        "e150-history-028"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-001-20261129": {
+      "questionIds": [
+        "quran-002",
+        "quran-003",
+        "quran-005",
+        "quran-006",
+        "quran-007",
+        "quran-008",
+        "quran-009",
+        "quran-011",
+        "quran-012",
+        "quran-013",
+        "pilot-quran-001",
+        "pilot-quran-002",
+        "pilot-quran-003",
+        "pilot-quran-004",
+        "quran-meaning-v72-001",
+        "quran-meaning-v72-002",
+        "quran-meaning-v72-004",
+        "quran-meaning-v72-006",
+        "quran-meaning-v72-007",
+        "quran-meaning-v72-008"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-002-20261129": {
+      "questionIds": [
+        "quran-meaning-v72-009",
+        "quran-meaning-v72-011",
+        "quran-meaning-v72-012",
+        "quran-meaning-v72-014",
+        "quran-meaning-v72-015",
+        "quran-meaning-v72-017",
+        "quran-meaning-v72-019",
+        "quran-meaning-v72-020",
+        "quran-meaning-v72-021",
+        "quran-meaning-v72-022",
+        "quran-meaning-v72-023",
+        "quran-meaning-v72-024",
+        "quran-meaning-v72-025",
+        "quran-meaning-v72-026",
+        "quran-meaning-v72-027",
+        "quran-meaning-v72-028",
+        "quran-meaning-v72-029",
+        "quran-meaning-v72-030",
+        "quran-meaning-v72-032",
+        "quran-meaning-v72-033"
+      ],
+      "releaseApproved": 0
+    },
+    "general-001-20261129": {
+      "questionIds": [
+        "general-001",
+        "general-002",
+        "general-003",
+        "general-004",
+        "general-005",
+        "general-006",
+        "general-007",
+        "general-008",
+        "general-009",
+        "general-010",
+        "general-011",
+        "general-012",
+        "pilot-general-001",
+        "pilot-general-002",
+        "pilot-general-003",
+        "pilot-general-004",
+        "e150-general-001",
+        "e150-general-002",
+        "e150-general-005",
+        "e150-general-007"
+      ],
+      "releaseApproved": 0
+    },
+    "history-001-20261129": {
+      "questionIds": [
+        "history-001",
+        "history-002",
+        "history-004",
+        "history-005",
+        "history-006",
+        "history-007",
+        "history-008",
+        "history-009",
+        "history-010",
+        "history-011",
+        "history-012",
+        "pilot-history-001",
+        "pilot-history-002",
+        "pilot-history-003",
+        "pilot-history-004",
+        "e150-history-001",
+        "e150-history-002",
+        "e150-history-003",
+        "e150-history-004",
+        "e150-history-005"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-001-20261129": {
+      "questionIds": [
+        "prophets-001",
+        "prophets-003",
+        "prophets-004",
+        "prophets-005",
+        "prophets-006",
+        "prophets-007",
+        "prophets-008",
+        "prophets-009",
+        "prophets-010",
+        "prophets-011",
+        "prophets-012",
+        "prophets-013",
+        "pilot-prophets-001",
+        "pilot-prophets-002",
+        "pilot-prophets-003",
+        "pilot-prophets-004",
+        "e150-prophets-001",
+        "e150-prophets-003",
+        "e150-prophets-004",
+        "e150-prophets-005"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-002-20261129": {
+      "questionIds": [
+        "e150-prophets-007",
+        "e150-prophets-008",
+        "e150-prophets-010",
+        "e150-prophets-011",
+        "e150-prophets-012",
+        "e150-prophets-013",
+        "e150-prophets-014",
+        "e150-prophets-015",
+        "e150-prophets-016",
+        "e150-prophets-017",
+        "e150-prophets-020",
+        "e150-prophets-021",
+        "e150-prophets-024",
+        "e150-prophets-025",
+        "e150-prophets-026",
+        "e150-prophets-028",
+        "e150-prophets-030",
+        "e150-prophets-031",
+        "e150-prophets-032",
+        "e150-prophets-034"
+      ],
+      "releaseApproved": 0
+    }
+  },
+  "editorialFlags": [
+    {
+      "id": "v8-quran-001",
+      "note": "Source asks for the Turkish equivalent of Arabic tin; English asks for its meaning without pretending the English options are Turkish words. Same fig concept and option ID; review cross-language difficulty."
+    },
+    {
+      "id": "history-011",
+      "note": "Question explicitly tests the Turkish name Şam. Keep this proper name, and review whether its difficulty remains comparable for English learners."
+    },
+    {
+      "id": "e150-prophets-014",
+      "note": "Container wording is explicitly tied to the named Turkish Quran rendering; do not substitute another English edition."
+    },
+    {
+      "id": "e150-prophets-015",
+      "note": "Idiomatic English renders göğsünü ferahlatmak as putting the heart at ease; review religious terminology before release approval."
+    },
+    {
+      "id": "e150-prophets-016",
+      "note": "Idiomatic English renders göğsünü ferahlatmak as putting the heart at ease; review religious terminology before release approval."
+    }
+  ],
   "categoryAndDifficultySample": {
     "quran": {
       "easy": 6,
@@ -32,9 +406,9 @@
   },
   "categoryAndDifficultyAllDrafts": {
     "quran": {
-      "easy": 30,
-      "medium": 23,
-      "hard": 7
+      "easy": 37,
+      "medium": 30,
+      "hard": 13
     },
     "prophets": {
       "easy": 29,
@@ -47,8 +421,8 @@
       "hard": 10
     },
     "general": {
-      "easy": 39,
-      "medium": 13,
+      "easy": 55,
+      "medium": 17,
       "hard": 8
     }
   },

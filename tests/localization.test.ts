@@ -105,6 +105,18 @@ test("all drafts retain source versions, IDs, reference fingerprints and 4 optio
   const audit = auditTranslations();
   assert.equal(audit.initialSampleDrafts, 80);
   assert(audit.englishDrafts >= 80);
+  assert.equal(
+    Object.values(audit.batches).reduce(
+      (sum, batch) => sum + batch.questionIds.length,
+      0,
+    ),
+    audit.englishDrafts,
+  );
+  assert.equal(
+    new Set(Object.values(audit.batches).flatMap((batch) => batch.questionIds))
+      .size,
+    audit.englishDrafts,
+  );
   for (const distribution of Object.values(audit.categoryAndDifficultySample)) {
     assert.equal(distribution.easy, 6);
     assert.equal(distribution.medium, 7);
@@ -471,5 +483,70 @@ test("every badge has English presentation without altering IDs, goals, eligibil
   assert.equal(
     localizedSubjectTitle("tr", "Kur'an ve Dualar"),
     "Kur'an ve Dualar",
+  );
+});
+
+test("privacy translation retains every original Turkish paragraph and numeric retention limit", async () => {
+  const { createHash } = await import("node:crypto");
+  const { privacyMessages } =
+    await import("../src/localization/privacy-messages");
+  const snapshot = JSON.parse(
+    readFileSync(
+      "docs/localization-20261129/privacy-source-fingerprints.json",
+      "utf8",
+    ),
+  );
+  for (const [key, digest] of Object.entries(snapshot.paragraphSha256)) {
+    const k = key as keyof typeof privacyMessages.tr;
+    assert.equal(
+      createHash("sha256").update(privacyMessages.tr[k]).digest("hex"),
+      digest,
+    );
+    const numbers = (s: string) => s.match(/\d+/g) ?? [];
+    assert.deepEqual(
+      numbers(privacyMessages.tr[k]),
+      numbers(privacyMessages.en[k]),
+      `Retention/version drift ${key}`,
+    );
+  }
+  assert.match(
+    privacyMessages.en["privacy.retention.providers"],
+    /not yet been confirmed/,
+  );
+  assert.match(
+    privacyMessages.en["privacy.ads.iosPolicy"],
+    /does not mean that all local legal obligations are met/,
+  );
+  assert.match(
+    privacyMessages.en["privacy.deletion.apple"],
+    /not asked for an app password/,
+  );
+});
+
+test("notification settings translations preserve preference kind IDs and do not restart push listeners", async () => {
+  const { presentNotificationText } =
+    await import("../src/localization/notification-presentation");
+  for (const id of ["friends", "invites", "results", "rooms"] as const) {
+    assert(translate("en", `notifications.${id}.title`).trim());
+    assert(translate("en", `notifications.${id}.detail`).trim());
+  }
+  assert.equal(
+    presentNotificationText(
+      "en",
+      "Tercihin kaydedilemedi; önceki ayarın korundu.",
+    ),
+    "Your preference could not be saved; the previous setting was preserved.",
+  );
+  assert(
+    !readFileSync(
+      "src/features/notifications/PushProvider.tsx",
+      "utf8",
+    ).includes("useLanguage"),
+  );
+  assert(
+    !readFileSync(
+      "src/features/notifications/usePendingPush.ts",
+      "utf8",
+    ).includes("useLanguage"),
   );
 });

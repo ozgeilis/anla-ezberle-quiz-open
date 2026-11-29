@@ -1,3 +1,5 @@
+import generalBatch003 from "./en-batch-general-003.json";
+import quranBatch003 from "./en-batch-quran-003.json";
 import generalBatch002 from "./en-batch-general-002.json";
 import historyBatch002 from "./en-batch-history-002.json";
 import prophetsBatch002 from "./en-batch-prophets-002.json";
@@ -17,6 +19,7 @@ import type { OnlineQuestion } from "../../features/online/types";
 
 export interface QuestionTranslation {
   id: string;
+  batchId?: string;
   bankVersion: number;
   questionVersion: number;
   sourceSha256: string;
@@ -28,6 +31,7 @@ export interface QuestionTranslation {
     sourceCompared: boolean;
     releaseApproved: boolean;
     independentExpertApproved: boolean;
+    editorialNote?: string;
   };
 }
 export const englishSampleTranslations: readonly QuestionTranslation[] = [
@@ -38,6 +42,8 @@ export const englishSampleTranslations: readonly QuestionTranslation[] = [
 ];
 export const englishTranslations: readonly QuestionTranslation[] = [
   ...englishSampleTranslations,
+  ...generalBatch003,
+  ...quranBatch003,
   ...generalBatch002,
   ...historyBatch002,
   ...quranBatch001,

@@ -109,6 +109,30 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth + 1,
       ),
     );
+    await page.goto(`${origin}/settings/notifications`);
+    await page
+      .getByRole("heading", { name: "Notification Settings", exact: true })
+      .waitFor();
+    await page.getByText("Friend Requests", { exact: true }).waitFor();
+    await page.getByText("Room Notifications", { exact: true }).waitFor();
+    await page.goto(`${origin}/privacy`);
+    await page
+      .getByRole("heading", { name: "Privacy Policy", exact: true })
+      .waitFor();
+    await page
+      .getByText("Data processed for online services", { exact: true })
+      .waitFor();
+    await page
+      .getByText("Retention and technical limits", { exact: true })
+      .waitFor();
+    await page
+      .getByText("Çevrimiçi hizmet için işlenen veriler", { exact: true })
+      .waitFor({ state: "hidden" });
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    );
     await page.goto(`${origin}/settings/sound`);
     await page
       .getByRole("heading", { name: "Sound Effects", exact: true })
@@ -227,6 +251,7 @@ try {
       englishAuthFormsWithoutSendingCredentials: true,
       englishSoundAndThemeControls: true,
       englishGuestProfileBadgesAndDeletionCopy: true,
+      englishPrivacyPolicyAndNotificationSettings: true,
       incompleteEnglishGameBlocked: true,
     });
     await ctx.close();

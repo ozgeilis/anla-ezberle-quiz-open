@@ -1,0 +1,702 @@
+[
+  {
+    "id": "e150-general-033",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "db3cda7bca9136d1ca6674ee6acd30195f1686343dfed2874a372637bd6ef5a5",
+    "question": "What is a scholar who interprets Qur'anic verses called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Calligrapher"
+      },
+      {
+        "id": "o2",
+        "text": "Mufassir"
+      },
+      {
+        "id": "o3",
+        "text": "Muezzin"
+      },
+      {
+        "id": "o4",
+        "text": "Waqf trustee"
+      }
+    ],
+    "explanation": "An interpreter who explains Qur'anic verses is called a mufassir.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-general-034",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "70250effeb2929bd36b3b16dc4c096de428458498893777f78531faad73734ec",
+    "question": "What is an artist who practises the art of calligraphy called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mufassir"
+      },
+      {
+        "id": "o2",
+        "text": "Calligrapher"
+      },
+      {
+        "id": "o3",
+        "text": "Muezzin"
+      },
+      {
+        "id": "o4",
+        "text": "Waqf trustee"
+      }
+    ],
+    "explanation": "An artist who practises beautiful writing is called a calligrapher.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-general-035",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "8a2d573cffc656395795dc8a5008d07ff1f731acab8be18ce1f5ab71710366bc",
+    "question": "In which culture did the mahya tradition of illuminated writing between minarets particularly develop?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Mamluk culture"
+      },
+      {
+        "id": "o2",
+        "text": "Ottoman culture"
+      },
+      {
+        "id": "o1",
+        "text": "Andalusian culture"
+      },
+      {
+        "id": "o3",
+        "text": "Safavid culture"
+      }
+    ],
+    "explanation": "Mahya is a distinctive practice of Ottoman mosque and Ramadan culture.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v7-general-001",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d65a8a3bd768e65a4ebdd7385b95b1ee4d336ee2dbfbb44a2a96e4b1516bd51c",
+    "question": "What is the prayer performed after Isha on Ramadan nights called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Istisqa"
+      },
+      {
+        "id": "o2",
+        "text": "Tarawih"
+      },
+      {
+        "id": "o3",
+        "text": "Funeral prayer"
+      },
+      {
+        "id": "o4",
+        "text": "Kusuf"
+      }
+    ],
+    "explanation": "Tarawih is the prayer particular to Ramadan that is performed after Isha.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v7-general-002",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "00cab719526cc7d51cd256eda3c3b7efa7a1649fe2d4d72b89cad54de9fd624a",
+    "question": "What is the charity that a Muslim with sufficient means is obliged to give at the end of Ramadan called?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Fidyah"
+      },
+      {
+        "id": "o4",
+        "text": "Kaffarah"
+      },
+      {
+        "id": "o2",
+        "text": "Zakat al-Fitr"
+      },
+      {
+        "id": "o1",
+        "text": "Zakat"
+      }
+    ],
+    "explanation": "Zakat al-Fitr is the financial assistance given at the end of Ramadan by those who meet the necessary conditions. Zakat, fidyah and kaffarah arise for different reasons; this question does not calculate an individual's obligation.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v7-general-003",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "ddcb01c322abb3ea6dc03a0a72fee6e7f3e98baab44f6561a45141b5f508b07c",
+    "question": "What is the practice of staying in a mosque with the intention of worship during the last ten days of Ramadan called?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Tahajjud"
+      },
+      {
+        "id": "o4",
+        "text": "Muqabalah"
+      },
+      {
+        "id": "o2",
+        "text": "I'tikaf"
+      },
+      {
+        "id": "o1",
+        "text": "Tarawih"
+      }
+    ],
+    "explanation": "The general Fiqh definition of I'tikaf is staying in a mosque with the intention of worship under specified conditions. The Prophet's practice makes the last ten days of Ramadan particularly significant. Place and duration requirements vary by school; the Hanafi school prefers women to observe I'tikaf in a suitable place at home.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v7-general-004",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "c0d9cb6291b6741e2a35e221fa92f2247d824821c670fb992dde490f4e0e7563",
+    "question": "What is the sacrifice offered in gratitude on the occasion of a newborn child called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hady"
+      },
+      {
+        "id": "o2",
+        "text": "Aqiqah"
+      },
+      {
+        "id": "o3",
+        "text": "Udhiyah"
+      },
+      {
+        "id": "o4",
+        "text": "Votive sacrifice"
+      }
+    ],
+    "explanation": "Aqiqah is the name for the sacrifice offered in gratitude on the occasion of a newborn child.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v7-general-005",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "50905b93259a483ec1e1df53a80ed886be0b723b76c95b579f559259878cd712",
+    "question": "In the Hadith of Jibril, which concept is explained as worshipping Allah as though one sees Him?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Islam"
+      },
+      {
+        "id": "o4",
+        "text": "Tawakkul"
+      },
+      {
+        "id": "o2",
+        "text": "Ihsan"
+      },
+      {
+        "id": "o1",
+        "text": "Iman"
+      }
+    ],
+    "explanation": "In the Hadith of Jibril, Ihsan is explained as worshipping Allah as though one sees Him. The question asks for the concept explained in the hadith, not all ethical uses of the word.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v8-general-001",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "5131fb7f8a0ddc09648973d4db29f0dbb6982534dd4194053714231d4ce27426",
+    "question": "What is the minimum wealth threshold used for Zakat called?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Ushr"
+      },
+      {
+        "id": "o2",
+        "text": "Nisab"
+      },
+      {
+        "id": "o1",
+        "text": "Hawl"
+      },
+      {
+        "id": "o3",
+        "text": "Nama"
+      }
+    ],
+    "explanation": "Nisab is the minimum wealth threshold set for property subject to Zakat. Hawl concerns the passage of a year, Nama concerns growth, and Ushr concerns a share of agricultural produce. Detailed rulings for different assets are outside this definition question.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v8-general-002",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "fef2545c82d1e0a9b63c07443f3c1aae7bb8d867c8518848f6d280db004985fe",
+    "question": "What is the prostration associated with reciting or hearing a verse of prostration in the Qur'an called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prostration of gratitude"
+      },
+      {
+        "id": "o2",
+        "text": "Prostration of recitation"
+      },
+      {
+        "id": "o3",
+        "text": "Prostration for forgetfulness"
+      },
+      {
+        "id": "o4",
+        "text": "The second prostration in Salah"
+      }
+    ],
+    "explanation": "The prostration of recitation is associated with reciting or hearing a verse of prostration in the Qur'an; its ruling is assessed differently by the schools of law.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v8-general-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "77ea8ff8074b5ec6c7121e40c17fd51a50b4f60f1539d8c05cb14532aa856d49",
+    "question": "What is seeking Allah's help and protection against evil called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Consultation"
+      },
+      {
+        "id": "o2",
+        "text": "Isti'adhah"
+      },
+      {
+        "id": "o3",
+        "text": "Istikharah"
+      },
+      {
+        "id": "o4",
+        "text": "Istisqa"
+      }
+    ],
+    "explanation": "Isti'adhah means verbally seeking refuge in Allah and asking for His protection.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v8-general-004",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "f9e841aeb1f7d1dfb9e141db4758aac58b898b547437fe3dff25ad3e4bf086a6",
+    "question": "Which basic Islamic term refers to remembering Allah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Qiyas"
+      },
+      {
+        "id": "o2",
+        "text": "Dhikr"
+      },
+      {
+        "id": "o3",
+        "text": "Qira'ah"
+      },
+      {
+        "id": "o4",
+        "text": "Hijrah"
+      }
+    ],
+    "explanation": "Dhikr means remembering Allah in the heart or with the tongue.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v8-general-005",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "64482cbe76150136b959556e0d5a5ebdfd2e9655c60c1888b75ad6251968ad28",
+    "question": "What is the basic meaning of Tasbih as an Islamic term?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Affirming Allah's oneness through the declaration of Tawhid"
+      },
+      {
+        "id": "o2",
+        "text": "Glorifying Allah and declaring Him free of imperfect attributes"
+      },
+      {
+        "id": "o1",
+        "text": "Asking Allah to forgive sins one has committed"
+      },
+      {
+        "id": "o3",
+        "text": "Expressing gratitude for the blessings Allah has given"
+      }
+    ],
+    "explanation": "Tasbih means declaring Allah free of attributes unbefitting Him and remembering Him through His exalted attributes.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v9-general-001",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "ea400bb15f19e338873bdee289ba5e345337dfd20aa4e5e746c74d436c865479",
+    "question": "What is the answer a mufti gives to a religious and legal question called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Qada"
+      },
+      {
+        "id": "o3",
+        "text": "Ijtihad"
+      },
+      {
+        "id": "o4",
+        "text": "Ijma"
+      },
+      {
+        "id": "o2",
+        "text": "Fatwa"
+      }
+    ],
+    "explanation": "A fatwa is the answer or ruling given by a qualified person on a religious and legal matter.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v9-general-002",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "4fcd54cc980f2e80c51762dd5cf28fb1f8ed46e5376421150f3393e7ed87b2ed",
+    "question": "What is the specific title of a person responsible for issuing fatwas?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Qadi"
+      },
+      {
+        "id": "o3",
+        "text": "Mudarris"
+      },
+      {
+        "id": "o4",
+        "text": "Muhaddith"
+      },
+      {
+        "id": "o2",
+        "text": "Mufti"
+      }
+    ],
+    "explanation": "A mufti is a person who issues fatwas in response to religious and legal questions.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v9-general-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0e6645f31cdfd7e41c2e75257e04e1176d8f6615dd0d76c2162ef5028518316b",
+    "question": "What does Wahy mean as an Islamic term?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "A believer presenting a request to Allah"
+      },
+      {
+        "id": "o4",
+        "text": "A community reaching a shared decision through consultation"
+      },
+      {
+        "id": "o2",
+        "text": "Allah communicating knowledge and commands to His prophet"
+      },
+      {
+        "id": "o1",
+        "text": "A scholar deriving a religious ruling from evidence"
+      }
+    ],
+    "explanation": "Wahy is Allah communicating to His prophet the commands, rulings and knowledge He wills.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v9-general-004",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "f70f394eaae86119591ed049b533e02524c18e6a2bbd6f72bfa742c102f18be9",
+    "question": "Which act of worship involves a servant turning to Allah and asking of Him?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Tasbih"
+      },
+      {
+        "id": "o4",
+        "text": "Tahlil"
+      },
+      {
+        "id": "o2",
+        "text": "Supplication (du'a)"
+      },
+      {
+        "id": "o1",
+        "text": "Dhikr"
+      }
+    ],
+    "explanation": "Supplication means turning respectfully to Allah and asking Him for help and good.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v9-general-005",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "284048487ae64474e70df2746f4b93c0b4120829449f16b39a77073299db6179",
+    "question": "What is the discipline that studies Islam's practical rulings called?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Tafsir"
+      },
+      {
+        "id": "o4",
+        "text": "Hadith"
+      },
+      {
+        "id": "o2",
+        "text": "Fiqh"
+      },
+      {
+        "id": "o1",
+        "text": "Kalam"
+      }
+    ],
+    "explanation": "Fiqh is the discipline that examines practical rulings, such as those concerning worship and social relations, on the basis of Islamic sources.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v9-general-006",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "5da5a8016a0d9b8a9d2133580f26bd5b9039e765a8161a9755921667f9901e75",
+    "question": "What is the conscious care taken to obey Allah's commands and avoid sins called?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Tafakkur"
+      },
+      {
+        "id": "o2",
+        "text": "Taqwa"
+      },
+      {
+        "id": "o1",
+        "text": "Tawakkul"
+      },
+      {
+        "id": "o3",
+        "text": "Humility"
+      }
+    ],
+    "explanation": "Taqwa is conscious care in obeying Allah's commands and staying away from His prohibitions.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v9-general-007",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "f76b764afa334ac836a931b911a50a784d1fa20515ce0d0780139504c4e502a6",
+    "question": "In the principles of Fiqh, which term covers the Prophet's sayings, actions and approvals?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Qiyas"
+      },
+      {
+        "id": "o4",
+        "text": "Istihsan"
+      },
+      {
+        "id": "o2",
+        "text": "Sunnah"
+      },
+      {
+        "id": "o1",
+        "text": "Ijma"
+      }
+    ],
+    "explanation": "From the perspective of the principles of Fiqh, Sunnah covers the Prophet's sayings, actions and approvals.",
+    "batchId": "general-003-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

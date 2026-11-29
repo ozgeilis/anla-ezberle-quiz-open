@@ -1,3 +1,5 @@
+import { notificationMessages } from "./notification-messages";
+import { privacyMessages } from "./privacy-messages";
 import { profileMessages } from "./profile-messages";
 import { adPrivacyMessages } from "./ad-privacy-messages";
 import { deletionMessages } from "./deletion-messages";
@@ -9,6 +11,8 @@ export const messages = {
   tr: {
     ...catalogueMessages.tr,
     ...authMessages.tr,
+    ...notificationMessages.tr,
+    ...privacyMessages.tr,
     ...profileMessages.tr,
     ...adPrivacyMessages.tr,
     ...deletionMessages.tr,
@@ -108,6 +112,8 @@ export const messages = {
   en: {
     ...catalogueMessages.en,
     ...authMessages.en,
+    ...notificationMessages.en,
+    ...privacyMessages.en,
     ...profileMessages.en,
     ...adPrivacyMessages.en,
     ...deletionMessages.en,

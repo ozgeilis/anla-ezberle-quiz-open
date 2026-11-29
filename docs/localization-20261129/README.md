@@ -60,14 +60,14 @@ explanation, source SHA256 and review provenance. Original references are inheri
 unchanged from the canonical question. See GLOSSARY.md and translation-status.json.
 
 Four subsequent batches add 20 distinct drafts per original category; a second set
-of 20 per category brings the total to 240. The batch
+of 20 per category brings the total to 240; a third Quran/general batch pair brings it to 280. The batch
 exporter skips every existing draft and refuses to overwrite prior evidence.
 
-All 240 were compared against the frozen Turkish wording while drafting. Identity,
+All 280 were compared against the frozen Turkish wording while drafting. Identity,
 source fingerprint, source version, distinct option text, correct-option identity
 and interpolation validation passed. These checks are not proof of religious or
 linguistic correctness. Independent expert approval: zero; release-approved English
-questions: zero. The 2,760 remaining questions have **not** been translated. No fake
+questions: zero. The 2,720 remaining questions have **not** been translated. No fake
 English copies, source regeneration, per-language IDs or answer-key changes were made.
 
 The initial sample intentionally includes old corrected option-ID arrangements;
@@ -172,10 +172,28 @@ Deletion checkpoint 44e1f20 passed localization CI 46283641025. Later guest
 profile/badge/deletion browser checks await the next CI; real signed-in social
 flows and actual SDK/system localization remain unaccepted.
 
+## Policy/notification and traceability checkpoint
+
+The existing privacy policy has a complete English translation, while the
+normalized Turkish text of all 28 original paragraphs is fingerprinted against
+the base. Numeric retention limits are checked across languages. Notification
+settings and known safe messages are localized at presentation only; no push
+registration, permission, delivery or provider effect was changed. 32 relevant
+localization/notification tests passed. Hosted email/push message localization
+remains pending a separately reviewed server plan.
+
+The 4c82e59 checkpoint passed all 525 local automated tests and v74 isolated CI
+46284616600. Its extended browser test found the missed Turkish Badges heading
+(run 46284616581); the heading is now translated and the current rerun is pending.
+The test was not weakened to accept Turkish in the English view.
+
+The audit now lists every batch and its IDs, plus explicit editorial flags.
+No translation is promoted merely because it passed a structural test.
+
 ## Remaining mandatory work
 
-1. Finish sample semantic/source review, then translate the other 2,760 questions in
-   traceable batches without regenerating the current 240. Mark ambiguous items for
+1. Finish sample semantic/source review, then translate the other 2,720 questions in
+   traceable batches without regenerating the current 280. Mark ambiguous items for
    review; approve only genuinely reviewed content.
 2. Complete every remaining UI/domain/error/email/notification message and dynamic
    date/number formatting. The candidate inventory still contains untranslated text.
@@ -207,7 +225,7 @@ and 25 targeted tests. The extended browser category/setup checks await their
 new CI run; prior browser evidence does not prove these later UI changes.
 
 Selected primary-source spot-checks cover 3 of the initial sample questions, not
-all 240. See source-spot-checks.json. Agent comparison against the Turkish source
+all 280. See source-spot-checks.json. Agent comparison against the Turkish source
 is distinct from independent religious expert approval.
 
 

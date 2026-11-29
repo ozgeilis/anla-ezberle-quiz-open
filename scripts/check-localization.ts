@@ -38,6 +38,11 @@ export function auditTranslations() {
     sampleCounts[q.categoryId]![q.difficulty] =
       (sampleCounts[q.categoryId]![q.difficulty] ?? 0) + 1;
   }
+  const batches: Record<
+    string,
+    { questionIds: string[]; releaseApproved: number }
+  > = {};
+  const editorialFlags: { id: string; note: string }[] = [];
   let approved = 0;
   for (const row of englishTranslations) {
     const source = bank.get(row.id);
@@ -76,8 +81,18 @@ export function auditTranslations() {
     counts[source.categoryId] ??= {};
     counts[source.categoryId]![source.difficulty] =
       (counts[source.categoryId]![source.difficulty] ?? 0) + 1;
-    if (row.reviewStatus === "approved" && row.review.releaseApproved)
+    const batchId = row.batchId ?? `initial-sample-${source.categoryId}`;
+    const batch = (batches[batchId] ??= {
+      questionIds: [],
+      releaseApproved: 0,
+    });
+    batch.questionIds.push(row.id);
+    if (row.review.editorialNote)
+      editorialFlags.push({ id: row.id, note: row.review.editorialNote });
+    if (row.reviewStatus === "approved" && row.review.releaseApproved) {
       ++approved;
+      ++batch.releaseApproved;
+    }
   }
   assert.deepEqual(
     Object.keys(messages.en).sort(),
@@ -107,6 +122,8 @@ export function auditTranslations() {
     releaseApprovedEnglishQuestions: approved,
     remainingToTranslate: bank.size - englishTranslations.length,
     translatedUiKeys: Object.keys(messages.en).length,
+    batches,
+    editorialFlags,
     categoryAndDifficultySample: sampleCounts,
     categoryAndDifficultyAllDrafts: counts,
     fullEnglishReady:

@@ -52,7 +52,9 @@ export const BadgeCard = React.memo(function BadgeCard({
         </Txt>
         <View style={{ marginTop: "auto", gap: 4 }}>
           <ProgressMeter
-            label={`${badgeCopy(b, language).title} ilerlemesi`}
+            label={tr("badges.progress.label", {
+              title: badgeCopy(b, language).title,
+            })}
             value={Math.round(b.fraction * 100)}
             max={100}
           />
