@@ -1,0 +1,203 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import {
+  deviceLanguage,
+  LANGUAGE_STORAGE_KEY,
+  resolveLanguage,
+} from "../src/localization/language";
+import { translate } from "../src/localization/messages";
+import { createLanguagePreference } from "../src/localization/preference";
+import { createRoundLanguages } from "../src/localization/round-language";
+import { questionsV74 } from "../src/content/questions/questions-v74";
+import {
+  englishTranslations,
+  englishReleaseReady,
+  localizeQuestion,
+  localizeOnlineQuestion,
+  TranslationUnavailable,
+} from "../src/localization/questions/catalog";
+import { auditTranslations } from "../scripts/check-localization";
+
+test("first preferred language selects tr/en independently of country; others default to en", () => {
+  assert.equal(deviceLanguage(["tr-US"]), "tr");
+  assert.equal(deviceLanguage(["en-TR"]), "en");
+  assert.equal(deviceLanguage(["fr-TR", "tr-TR"]), "en");
+  assert.equal(deviceLanguage(["TR_tr"]), "tr");
+  assert.equal(deviceLanguage([]), "en");
+  assert.equal(resolveLanguage("en", ["tr"]), "en");
+  assert.equal(resolveLanguage("tr", ["en"]), "tr");
+  assert.equal(resolveLanguage("invalid", ["tr"]), "tr");
+});
+test("manual preference survives a new controller without changing any progress/auth key", async () => {
+  const records = new Map([
+    ["game-record", "unchanged"],
+    ["auth-session", "unchanged"],
+  ]);
+  const storage = {
+    getItem: async (key: string) => records.get(key) ?? null,
+    setItem: async (key: string, value: string) => {
+      records.set(key, value);
+    },
+  };
+  let language = "en";
+  await createLanguagePreference(LANGUAGE_STORAGE_KEY, storage, (value) => {
+    language = value;
+  }).select("tr");
+  language = "en";
+  await createLanguagePreference(LANGUAGE_STORAGE_KEY, storage, (value) => {
+    language = value;
+  }).load(["en"]);
+  assert.equal(language, "tr");
+  assert.equal(records.get("game-record"), "unchanged");
+  assert.equal(records.get("auth-session"), "unchanged");
+});
+test("late storage reads cannot overwrite a new selection; failed writes retain the current language and allow retry", async () => {
+  let resolveRead!: (value: string | null) => void;
+  let language = "tr",
+    fail = true;
+  const preference = createLanguagePreference(
+    "test",
+    {
+      getItem: () =>
+        new Promise<string | null>((resolve) => {
+          resolveRead = resolve;
+        }),
+      setItem: async () => {
+        if (fail) throw new Error("offline storage");
+      },
+    },
+    (value) => {
+      language = value;
+    },
+  );
+  const loading = preference.load(["tr"]);
+  await assert.rejects(preference.select("en"));
+  resolveRead("en");
+  await loading;
+  assert.equal(language, "tr");
+  fail = false;
+  await preference.select("en");
+  assert.equal(language, "en");
+});
+test("rapid selections persist in order rather than racing", async () => {
+  const calls: string[] = [];
+  const preference = createLanguagePreference(
+    "test",
+    {
+      getItem: async () => null,
+      setItem: async (_key, value) => {
+        calls.push(value);
+      },
+    },
+    () => undefined,
+  );
+  await Promise.all([preference.select("en"), preference.select("tr")]);
+  assert.deepEqual(calls, ["en", "tr"]);
+});
+test("an active round keeps its language after a preference change; next round gets new preference", () => {
+  const rounds = createRoundLanguages();
+  assert.equal(rounds.bind("round-1", "tr"), "tr");
+  assert.equal(rounds.bind("round-1", "en"), "tr");
+  assert.equal(rounds.bind("round-2", "en"), "en");
+});
+test("all 80 drafts retain source versions, IDs, reference fingerprints and 4 option identities", () => {
+  const audit = auditTranslations();
+  assert.equal(audit.englishDrafts, 80);
+  for (const distribution of Object.values(audit.categoryAndDifficultySample)) {
+    assert.equal(distribution.easy, 6);
+    assert.equal(distribution.medium, 7);
+    assert.equal(distribution.hard, 7);
+  }
+  for (const row of englishTranslations) {
+    const source = questionsV74.find((q) => q.id === row.id)!;
+    const value = localizeQuestion(source, "en", 74, true);
+    assert.equal(value.correctOptionId, source.correctOptionId);
+    assert.equal(
+      value.options.findIndex((o) => o.id === value.correctOptionId),
+      source.options.findIndex((o) => o.id === source.correctOptionId),
+    );
+    assert.equal(value.sources, source.sources);
+    assert.equal(value.categoryId, source.categoryId);
+    assert.equal(value.difficulty, source.difficulty);
+    assert.equal(localizeQuestion(source, "tr", 74), source);
+  }
+});
+test("option IDs, not array index, preserve corrected historical answer meanings", () => {
+  const cases = {
+    "learn-akaid-019": "As-Samad",
+    "q43-insan-7": "Allah is pleased with them and they are pleased with Him",
+    "q49-biruni-001": "Kath",
+    "q70-safii-risale":
+      "Clearly and separately from its own point of articulation",
+  };
+  for (const [id, expected] of Object.entries(cases)) {
+    const source = questionsV74.find((q) => q.id === id)!;
+    const view = localizeQuestion(source, "en", 74, true);
+    assert.equal(
+      view.options.find((o) => o.id === source.correctOptionId)?.text,
+      expected,
+    );
+  }
+});
+test("online projection respects shuffled server option IDs and never adds correct-answer/review fields", () => {
+  const source = questionsV74.find((q) => q.id === "quran-001")!;
+  const question = {
+    id: source.id,
+    version: source.version,
+    prompt: source.question,
+    options: [...source.options].reverse(),
+  };
+  const translated = localizeOnlineQuestion(question, source, 74, "en", true);
+  assert.deepEqual(
+    Object.keys(translated).sort(),
+    ["id", "version", "prompt", "options"].sort(),
+  );
+  assert.deepEqual(
+    translated.options.map((o) => o.id),
+    question.options.map((o) => o.id),
+  );
+  assert.equal(question.prompt, source.question);
+  assert.throws(
+    () =>
+      localizeOnlineQuestion(
+        { ...question, prompt: "different historical wording" },
+        source,
+        74,
+        "en",
+        true,
+      ),
+    TranslationUnavailable,
+  );
+});
+test("draft, missing and different-bank translations are never silently replaced with Turkish", () => {
+  const source = questionsV74[0]!;
+  assert.throws(
+    () => localizeQuestion(source, "en", 74),
+    TranslationUnavailable,
+  );
+  assert.throws(
+    () => localizeQuestion(source, "en", 73, true),
+    TranslationUnavailable,
+  );
+  assert.throws(
+    () =>
+      localizeQuestion(
+        { ...source, version: source.version + 1 },
+        "en",
+        74,
+        true,
+      ),
+    TranslationUnavailable,
+  );
+  assert.equal(englishReleaseReady, false);
+});
+test("interpolation retains values and Auth/game providers are not keyed on the language", () => {
+  assert.equal(
+    translate("en", "home.daily.completed", { score: 300 }),
+    "300 points · Completed",
+  );
+  const layout = readFileSync("src/localization/LanguageProvider.tsx", "utf8");
+  assert(!layout.includes("key={language}"));
+  assert(!layout.includes("signOut"));
+});

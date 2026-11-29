@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useId } from "react";
 import { View, useWindowDimensions } from "react-native";
 import Svg, {
@@ -11,13 +12,15 @@ import Svg, {
 } from "react-native-svg";
 import { Txt } from "../ui";
 import { colors as c, fonts, homePalette } from "../../theme/tokens";
-import { brand } from "../../branding/identity";
 
 const arch =
   "M180 5 C169 23 124 25 114 51 C94 40 62 48 58 71 C35 65 17 82 20 104 C6 110 5 126 10 140 L10 285 Q10 309 34 309 H326 Q350 309 350 285 V140 C355 126 354 110 340 104 C343 82 325 65 302 71 C298 48 266 40 246 51 C236 25 191 23 180 5 Z";
 
 /** Native content over a local SVG ornament; the existing city stays visible around it. */
 export function HomeTitlePlaque({ dense = false }: { dense?: boolean }) {
+  const { t, language } = useLanguage();
+  const titleLines =
+    language === "tr" ? ["İslami", "Quiz"] : ["Islamic", "Quiz"];
   const id = `home-arch-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const { width, fontScale } = useWindowDimensions();
   const compact = width < 360;
@@ -127,7 +130,7 @@ export function HomeTitlePlaque({ dense = false }: { dense?: boolean }) {
           textShadowRadius: 1,
         }}
       >
-        {brand.titleLines[0]}
+        {titleLines[0]}
       </Txt>
       {dense || fontScale > 1.2 ? (
         <Txt
@@ -136,13 +139,13 @@ export function HomeTitlePlaque({ dense = false }: { dense?: boolean }) {
           color={palette.goldLight}
           style={{ textAlign: "center" }}
         >
-          {brand.titleLines[1]}
+          {titleLines[1]}
         </Txt>
       ) : (
         <View
           accessible
           accessibilityRole="header"
-          accessibilityLabel={brand.titleLines[1]}
+          accessibilityLabel={titleLines[1]}
           style={{ width: "100%", height: compact ? 54 : 60 }}
         >
           <Svg
@@ -171,7 +174,7 @@ export function HomeTitlePlaque({ dense = false }: { dense?: boolean }) {
               stroke="#AD4B00"
               strokeWidth="2.5"
             >
-              {brand.titleLines[1]}
+              {titleLines[1]}
             </SvgText>
             <SvgText
               x="200"
@@ -185,7 +188,7 @@ export function HomeTitlePlaque({ dense = false }: { dense?: boolean }) {
               stroke="#FFE39B"
               strokeWidth="0.7"
             >
-              {brand.titleLines[1]}
+              {titleLines[1]}
             </SvgText>
           </Svg>
         </View>
@@ -201,7 +204,7 @@ export function HomeTitlePlaque({ dense = false }: { dense?: boolean }) {
           textShadowRadius: 1,
         }}
       >
-        İslami Bilgi Oyunu
+        {t("app.subtitle")}
       </Txt>
       <View
         style={{
@@ -221,7 +224,7 @@ export function HomeTitlePlaque({ dense = false }: { dense?: boolean }) {
           color={c.white}
           style={{ textAlign: "center" }}
         >
-          {brand.slogan}
+          {t("app.slogan")}
         </Txt>
       </View>
     </View>

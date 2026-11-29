@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Isolated headless browser acceptance against localhost + the closed-dev API.
 import assert from "node:assert/strict";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -101,6 +102,7 @@ const pass = (name) => {
 const contexts = [];
 async function context(width, theme, user) {
   const c = await browser.newContext({
+        locale: "tr-TR",
     viewport: { width, height: width > 700 ? 1000 : 844 },
     colorScheme: theme,
     reducedMotion: "reduce",

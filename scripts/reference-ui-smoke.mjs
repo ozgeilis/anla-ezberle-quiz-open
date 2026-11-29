@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Isolated CI sessions only. No real users, credentials or remote service calls.
 import assert from "node:assert/strict";
 import { join } from "node:path";
@@ -28,6 +29,7 @@ export async function referenceUiSmoke(browser, root) {
   ];
   for (const state of states) {
     const context = await browser.newContext({
+        locale: "tr-TR",
       viewport: { width: state.width, height: state.height },
       colorScheme: state.colorScheme,
       reducedMotion: "reduce",

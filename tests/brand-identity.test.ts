@@ -26,7 +26,8 @@ test("launcher and store identity stay separate with the approved Android identi
   assert([...appleListing.subtitle].length <= 30);
   assert(Buffer.byteLength(appleListing.keywords, "utf8") <= 100);
   assert(appleListing.description.includes(brand.legacyTitle));
-  assert(listing.fullDescription.includes(brand.legacyTitle));
+  // Owner chose the current title alone in the saved Play listing.
+  assert(listing.fullDescription.includes(brand.title));
   assert.equal(appleListing.targetVersion, "0.1.2");
   assert.equal(
     appleListing.marketingUrl,
@@ -47,7 +48,8 @@ test("launcher and store identity stay separate with the approved Android identi
   );
   assert([...listing.shortDescription].length <= 80);
   assert.equal(listing.developerName, brand.developer);
-  assert.equal(listing.status, "draft_not_published");
+  // This local listing snapshot was saved before the separately recorded Play submission.
+  assert.equal(listing.status, "saved_ready_for_review_not_submitted");
   assert.equal(tr.title, brand.title);
   assert.equal(tr.subtitle, "İslami Bilgi Yarışması");
   assert.equal(tr.slogan, brand.slogan);

@@ -1,0 +1,33 @@
+{
+  "typeScript": "passed",
+  "eslint": "passed",
+  "bankIntegrity": "passed",
+  "frozenInstall": "passed",
+  "fullAutomatedSuite": {
+    "passed": 518,
+    "failed": 0,
+    "scope": "local run before later browser-locale fixtures and document title/lang effects"
+  },
+  "targetedLocalizationAndBrandSuite": {
+    "passed": 12,
+    "failed": 0
+  },
+  "webExport": "passed",
+  "actualBrowserObserved": [
+    "fresh Turkish browser context",
+    "manual English selection",
+    "English persisted after reload",
+    "English Home/navigation",
+    "incomplete English solo launch blocked without Turkish question",
+    "switch back to Turkish"
+  ],
+  "allEnglishUiComplete": false,
+  "fullEnglishGameAccepted": false,
+  "physicalIosTested": false,
+  "physicalAndroidTested": false,
+  "nativeSimulatorLanguageTested": false,
+  "onlineBilingualEndToEndTested": false,
+  "storePublished": false,
+  "hostedBackendChanged": false,
+  "newIpaOrAab": false
+}

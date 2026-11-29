@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { View } from "react-native";
 import { Icon, Tap, Txt } from "../../components/ui";
@@ -67,8 +68,9 @@ export function HomeActionCard({
 }
 
 export function HomePlayButton({ onPress }: { onPress: () => void }) {
+  const { t } = useLanguage();
   return (
-    <Tap label="Hemen Oyna, kategorilerden karışık 10 soru" onPress={onPress}>
+    <Tap label={t("home.play")} onPress={onPress}>
       <ColorCardSurface
         tone="green"
         style={{
@@ -87,7 +89,7 @@ export function HomePlayButton({ onPress }: { onPress: () => void }) {
           color="#FFFFFF"
           style={{ flex: 1, textAlign: "center" }}
         >
-          Hemen Oyna
+          {t("home.play")}
         </Txt>
         <Icon name="chevron-right" size={18} color="#FFFFFF" />
       </ColorCardSurface>

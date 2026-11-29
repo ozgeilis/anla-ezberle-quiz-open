@@ -1,0 +1,682 @@
+[
+  {
+    "id": "e150-general-026",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "813376f0e34c7e7386865e17a9f88ee7df7602b2254b525d0d40486758d0896e",
+    "question": "How many lengths are completed in Sa'i?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "2"
+      },
+      {
+        "id": "o2",
+        "text": "7"
+      },
+      {
+        "id": "o3",
+        "text": "4"
+      },
+      {
+        "id": "o4",
+        "text": "10"
+      }
+    ],
+    "explanation": "Sa'i consists of seven lengths between Safa and Marwah.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-general-010",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3b1e33de577a465b2f1ff2f5af8e46b88a69e046bd22268d4e60c149a3d29398",
+    "question": "What is standing during Salah called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ruku"
+      },
+      {
+        "id": "o2",
+        "text": "Qiyam"
+      },
+      {
+        "id": "o3",
+        "text": "Sujud"
+      },
+      {
+        "id": "o4",
+        "text": "Qa'dah"
+      }
+    ],
+    "explanation": "Qiyam is the name for standing during Salah.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-general-024",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "2b4b1ab23a34a179e17f6f93a4dcda27f9bfd46d86dce4df9e0e8032d5112376",
+    "question": "How many circuits around the Ka'bah make up one Tawaf?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "3"
+      },
+      {
+        "id": "o2",
+        "text": "7"
+      },
+      {
+        "id": "o3",
+        "text": "5"
+      },
+      {
+        "id": "o4",
+        "text": "10"
+      }
+    ],
+    "explanation": "One Tawaf consists of seven circuits.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-general-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0e093bc26f384a101e0bca2bea1a40b7a5cb75f3eef356fd6c851ca364506e5b",
+    "question": "Which month of the Hijri calendar is Ramadan?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "7"
+      },
+      {
+        "id": "o2",
+        "text": "9"
+      },
+      {
+        "id": "o3",
+        "text": "10"
+      },
+      {
+        "id": "o4",
+        "text": "12"
+      }
+    ],
+    "explanation": "Ramadan is the ninth month of the Hijri lunar calendar.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-general-009",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "71d984fd5e47b7b9cca057cf6333c64cc052cf8c9b45e630e878ca1bdc95d58d",
+    "question": "How many obligatory daily prayers are there in Islam?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "3"
+      },
+      {
+        "id": "o2",
+        "text": "5"
+      },
+      {
+        "id": "o3",
+        "text": "4"
+      },
+      {
+        "id": "o4",
+        "text": "7"
+      }
+    ],
+    "explanation": "The obligatory daily prayers are performed at five times each day.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-general-019",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "d05749e8fe8f7cb58637f548e216cd6351f0489806f414d4db527891562e7a53",
+    "question": "Which of these body parts must be washed during Wudu?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "All of the hair"
+      },
+      {
+        "id": "o2",
+        "text": "The face"
+      },
+      {
+        "id": "o3",
+        "text": "The shoulders"
+      },
+      {
+        "id": "o4",
+        "text": "The back"
+      }
+    ],
+    "explanation": "The face must be washed during Wudu.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q62-hac-sayi",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b5b9a89c321628ad7d1c713d4f79361f00f1a87602e07071af45e395e9799ab5",
+    "question": "What is the distinguishing feature of the sound of Ghunnah in Tajwid?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Friction only between the lips"
+      },
+      {
+        "id": "o2",
+        "text": "The tongue striking the teeth forcefully"
+      },
+      {
+        "id": "o3",
+        "text": "Resonance in the nasal cavity"
+      },
+      {
+        "id": "o4",
+        "text": "A complete interruption of sound"
+      }
+    ],
+    "explanation": "Ghunnah is a nasal sound that resonates in the nasal cavity.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-safii-risale",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "e5e19a202b2d28e5a210178a9543a1ddb5f4e7811c22e4aaf839140405261b72",
+    "question": "How is a letter pronounced when applying Izhar in Tajwid?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Clearly and separately from its own point of articulation"
+      },
+      {
+        "id": "o1",
+        "text": "By merging it completely with the following letter"
+      },
+      {
+        "id": "o2",
+        "text": "By changing it to Mim in every case"
+      },
+      {
+        "id": "o4",
+        "text": "By skipping it without making a sound"
+      }
+    ],
+    "explanation": "Izhar means pronouncing a letter clearly without merging it into the following letter.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q62-vakfe-anlam",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "f9c8c8394fc66704c8c6daaa04f0988b2b17bcd127c3ae9212c424e3b67c371f",
+    "question": "Which term refers to repeatedly praising Allah?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Tahlil"
+      },
+      {
+        "id": "o3",
+        "text": "Takbir"
+      },
+      {
+        "id": "o4",
+        "text": "Salawat"
+      },
+      {
+        "id": "o1",
+        "text": "Tahmid"
+      }
+    ],
+    "explanation": "Tahmid refers to repeatedly praising and giving thanks to Allah.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q52-sadaka-008",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "c969c55d9e9c8eb24af8d2236a989f87cd2d568bdec79aa849ed7d1cf71c5880",
+    "question": "What is remembering Allah by reciting the declaration of His oneness called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Takbir"
+      },
+      {
+        "id": "o3",
+        "text": "Tahmid"
+      },
+      {
+        "id": "o4",
+        "text": "Salawat"
+      },
+      {
+        "id": "o2",
+        "text": "Tahlil"
+      }
+    ],
+    "explanation": "Tahlil means remembering Allah through the declaration of His oneness.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-general-006",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "ad8f272cd9857ee57f26a7235a88376a580c54347e810014024e3a805c43a399",
+    "question": "Which surah contains the verses prescribing fasting in Ramadan?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Yusuf"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Baqarah"
+      },
+      {
+        "id": "o3",
+        "text": "An-Nahl"
+      },
+      {
+        "id": "o4",
+        "text": "An-Naml"
+      }
+    ],
+    "explanation": "Al-Baqarah 2:183-185 describes the worship of fasting.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v11-general-011",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "2c30893a6eff8209a859e643e714b7ae17d8820c08cc31821b7c126f91b5f563",
+    "question": "In the study of Waqf and Ibtida, what does Ibtida mean?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Starting recitation or resuming it after a pause"
+      },
+      {
+        "id": "o1",
+        "text": "Removing all vowel prolongation"
+      },
+      {
+        "id": "o3",
+        "text": "Changing the Nun sound to Mim"
+      },
+      {
+        "id": "o4",
+        "text": "Adding dots to written letters"
+      }
+    ],
+    "explanation": "Ibtida means starting recitation for the first time or resuming after a pause.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q71-kurban-niyet",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "890e4386f7c14ebe8f6666e66620e733ecdb65ca7c8e3a64605b8204903dbd07",
+    "question": "What is a person who requests a fatwa on a question of Islamic law called?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "A mufti"
+      },
+      {
+        "id": "o1",
+        "text": "A mustafti"
+      },
+      {
+        "id": "o2",
+        "text": "A teacher (mudarris)"
+      },
+      {
+        "id": "o3",
+        "text": "A bookbinder"
+      }
+    ],
+    "explanation": "A mustafti asks the question and requests the fatwa; a mufti gives the answer.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q57-ezanbilal",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "17db32a7eb5b9d0511bb1300d5517b08863031329af3ef4140acb1472249b628",
+    "question": "How is Ikhfa of a silent Nun or Tanwin described?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Pronouncing Nun clearly at its own point of articulation"
+      },
+      {
+        "id": "o2",
+        "text": "Reciting with Ghunnah, between Izhar and Idgham"
+      },
+      {
+        "id": "o3",
+        "text": "Merging Nun completely into the following letter"
+      },
+      {
+        "id": "o4",
+        "text": "Changing Nun to a Mim sound"
+      }
+    ],
+    "explanation": "Ghunnah is retained in Ikhfa; the recitation is between Izhar and Idgham.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q70-gazzali-kunye",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3f943ff2ee8eb8db4fe99690688e069ab4dc76f3f6f4dc8fdf1bb9db9820da58",
+    "question": "What is Al-Ghazali's well-known kunyah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Abu al-Fadl"
+      },
+      {
+        "id": "o2",
+        "text": "Abu Hamid"
+      },
+      {
+        "id": "o3",
+        "text": "Abu Hanifah"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Hurayrah"
+      }
+    ],
+    "explanation": "The TDV biography identifies Al-Ghazali by the kunyah Abu Hamid and the title Hujjat al-Islam.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-general-004",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "09b0af66aaa61ed3f74e1f61f3fb1563fdcc165128c2a96993f01ff1a09f2dc9",
+    "question": "How is the pause called Saktah performed during Qur'an recitation?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "By taking a breath and pausing briefly"
+      },
+      {
+        "id": "o2",
+        "text": "By pausing briefly without taking a breath"
+      },
+      {
+        "id": "o1",
+        "text": "By remaining silent for a long time without taking a breath"
+      },
+      {
+        "id": "o3",
+        "text": "By breathing out and restarting from the previous word"
+      }
+    ],
+    "explanation": "Saktah means briefly interrupting the sound and then continuing recitation without taking a breath.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-tirmizi-vefat",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "36f2419f86c12f0bf81e7b91ce148c10449abf7c0cd5abdcfe466341ff38cf9e",
+    "question": "In which CE year did the hadith scholar Al-Tirmidhi die?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "887"
+      },
+      {
+        "id": "o4",
+        "text": "870"
+      },
+      {
+        "id": "o3",
+        "text": "892"
+      },
+      {
+        "id": "o1",
+        "text": "915"
+      }
+    ],
+    "explanation": "The TDV biography of Al-Tirmidhi gives his date of death as 13 Rajab 279 AH, corresponding to 9 October 892 CE.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q49-biruni-001",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "8ee9ea4b3fd6ad2b7b9da0ac282944854f12873311c420e98f95632213e718e1",
+    "question": "In which city was Al-Biruni born?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ghazni"
+      },
+      {
+        "id": "o3",
+        "text": "Jurjan"
+      },
+      {
+        "id": "o4",
+        "text": "Rayy"
+      },
+      {
+        "id": "o2",
+        "text": "Kath"
+      }
+    ],
+    "explanation": "According to the TDV entry on Al-Biruni, he was born on 4 September 973 in Kath, the capital of Khwarazm.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q59-katib-kesf",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "d4dd725101c7e84f3137b435d94cfac87ed8d7a78ebfb656fdee3010cd9b4581",
+    "question": "What does the term Rasm al-Mushaf refer to?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "The illumination pattern on the Qur'an's cover"
+      },
+      {
+        "id": "o1",
+        "text": "The distinctive orthography of the Uthmanic manuscripts"
+      },
+      {
+        "id": "o2",
+        "text": "The melodic mode of each surah"
+      },
+      {
+        "id": "o3",
+        "text": "The type of leather used for binding"
+      }
+    ],
+    "explanation": "Rasm al-Mushaf concerns the spelling conventions of the Qur'anic text; it does not mean cover decoration.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q68-buhari-vefat",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "3cc6f5417a6b30a43189afd08141588b69c034484b32da2da5df797084c6fba2",
+    "question": "In which CE year did Al-Bukhari die?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "870"
+      },
+      {
+        "id": "o2",
+        "text": "860"
+      },
+      {
+        "id": "o3",
+        "text": "880"
+      },
+      {
+        "id": "o4",
+        "text": "890"
+      }
+    ],
+    "explanation": "The TDV biography of Al-Bukhari states that he died in 256 AH and was buried on 1 September 870 CE.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  }
+]

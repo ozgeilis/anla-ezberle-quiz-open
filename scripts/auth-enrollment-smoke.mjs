@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Actual hosted Auth + isolated project-owned browser. Admin-generated signup
 // links send NO email and must never be reported as mailbox delivery evidence.
 import assert from "node:assert/strict";
@@ -35,6 +36,7 @@ let syntheticId;
 let page;
 try {
   page = await browser.newPage({
+        locale: "tr-TR",
     viewport: { width: 390, height: 844 },
     reducedMotion: "reduce",
   });
@@ -255,6 +257,7 @@ try {
   }
   checks.push("forgot-password layout fits 320px, 390px and tablet web");
   const dark = await browser.newContext({
+        locale: "tr-TR",
     viewport: { width: 390, height: 844 },
     colorScheme: "dark",
     reducedMotion: "reduce",

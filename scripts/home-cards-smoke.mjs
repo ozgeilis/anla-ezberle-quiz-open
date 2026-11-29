@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Real rendered application with synthetic engine history. No hosted user data.
 // Browser viewports/text stress are not physical Android/iPhone acceptance.
 import assert from "node:assert/strict";
@@ -61,6 +62,7 @@ try {
         ? ["empty", "daily"]
         : ["empty", "history", "daily"]) {
         const ctx = await browser.newContext({
+        locale: "tr-TR",
           viewport: { width, height: 844 },
           colorScheme: theme,
           reducedMotion: "reduce",
@@ -164,6 +166,7 @@ try {
       }
   if (!baseline) {
     const ctx = await browser.newContext({
+        locale: "tr-TR",
       viewport: { width: 320, height: 844 },
       reducedMotion: "reduce",
     });

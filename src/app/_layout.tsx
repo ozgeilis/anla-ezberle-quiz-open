@@ -1,3 +1,8 @@
+import { LanguagePreviewNotice } from "../localization/LanguageSettings";
+import {
+  LanguageProvider,
+  useLanguage,
+} from "../localization/LanguageProvider";
 import { PushProvider } from "../features/notifications/PushProvider";
 import { SoundProvider } from "../features/audio/SoundProvider";
 import { GameAudioEvents } from "../features/audio/GameAudioEvents";
@@ -41,14 +46,21 @@ function AppShell({
   finishIntro: () => void;
 }) {
   const { ready } = useGameDisplay();
+  const { ready: languageReady } = useLanguage();
   const theme = useTheme();
   useEffect(() => {
-    if (fontsReady && ready && introDone && Platform.OS !== "web")
+    if (
+      fontsReady &&
+      ready &&
+      languageReady &&
+      introDone &&
+      Platform.OS !== "web"
+    )
       void SplashScreen.hideAsync().catch(() => undefined);
-  }, [fontsReady, ready, introDone]);
+  }, [fontsReady, ready, languageReady, introDone]);
   // Load fonts and local progress behind the same Studio view. No second brand
   // interstitial and no blank game shell; failed storage reads expose retry UI.
-  if (!introDone || !fontsReady || !ready)
+  if (!introDone || !fontsReady || !ready || !languageReady)
     return <StudioIntro onDone={finishIntro} />;
   return (
     <AdProvider>
@@ -69,6 +81,7 @@ function AppShell({
           }}
         >
           <StatusBar style={theme.dark ? "light" : "dark"} />
+          <LanguagePreviewNotice />
           <StorageNotice />
           <InboxBanner />
           <RewardBanner />
@@ -97,27 +110,29 @@ export default function RootLayout() {
   });
   return (
     <SafeAreaProvider>
-      <GameProvider>
-        <SoundProvider>
-          <OnlineProvider>
-            <PushProvider>
-              <InboxProvider>
-                <SocialIdentityProvider>
-                  <AchievementProvider>
-                    <DuelProvider>
-                      <AppShell
-                        fontsReady={loaded || !!error}
-                        introDone={introDone}
-                        finishIntro={finishIntro}
-                      />
-                    </DuelProvider>
-                  </AchievementProvider>
-                </SocialIdentityProvider>
-              </InboxProvider>
-            </PushProvider>
-          </OnlineProvider>
-        </SoundProvider>
-      </GameProvider>
+      <LanguageProvider>
+        <GameProvider>
+          <SoundProvider>
+            <OnlineProvider>
+              <PushProvider>
+                <InboxProvider>
+                  <SocialIdentityProvider>
+                    <AchievementProvider>
+                      <DuelProvider>
+                        <AppShell
+                          fontsReady={loaded || !!error}
+                          introDone={introDone}
+                          finishIntro={finishIntro}
+                        />
+                      </DuelProvider>
+                    </AchievementProvider>
+                  </SocialIdentityProvider>
+                </InboxProvider>
+              </PushProvider>
+            </OnlineProvider>
+          </SoundProvider>
+        </GameProvider>
+      </LanguageProvider>
     </SafeAreaProvider>
   );
 }

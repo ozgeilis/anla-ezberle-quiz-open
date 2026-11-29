@@ -1,0 +1,41 @@
+{
+  "turkishQuestions": 3000,
+  "englishDrafts": 80,
+  "sourceFingerprintAndOptionIdentityValidated": 80,
+  "sourceComparedByAgent": 80,
+  "independentlyExpertApproved": 0,
+  "releaseApprovedEnglishQuestions": 0,
+  "remainingToTranslate": 2920,
+  "translatedUiKeys": 76,
+  "categoryAndDifficultySample": {
+    "quran": {
+      "easy": 6,
+      "medium": 7,
+      "hard": 7
+    },
+    "prophets": {
+      "easy": 6,
+      "medium": 7,
+      "hard": 7
+    },
+    "history": {
+      "easy": 6,
+      "medium": 7,
+      "hard": 7
+    },
+    "general": {
+      "easy": 6,
+      "medium": 7,
+      "hard": 7
+    }
+  },
+  "fullEnglishReady": false,
+  "integrationReadiness": {
+    "interfaceComplete": false,
+    "localGamePresentationIntegrated": false,
+    "onlinePresentationIntegrated": false,
+    "emailTemplatesLocalized": false,
+    "crossPlatformAcceptancePassed": false
+  },
+  "note": "Structural checks do not establish semantic or religious correctness. Drafts are rejected by default runtime projections."
+}

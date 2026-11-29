@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useState } from "react";
 import { ScrollView, View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
@@ -16,6 +17,7 @@ import { AdBanner } from "../ads/AdBanner";
 
 export function HomeScreen() {
   const router = useRouter();
+  const { t } = useLanguage();
   const { data, start } = useGameLibrary(),
     theme = useTheme(),
     { fontScale } = useWindowDimensions();
@@ -54,7 +56,7 @@ export function HomeScreen() {
             }}
           />
           <TextAction
-            title="Kategori ve zorluk seç"
+            title={t("home.choose")}
             color={colors.white}
             onPress={() => router.push("/categories")}
           />
@@ -68,19 +70,15 @@ export function HomeScreen() {
           >
             <HomeActionCard
               id="daily"
-              title="Günün Yarışması"
+              title={t("home.daily")}
               icon="calendar"
               tone="gold"
               description={
                 daily
-                  ? `${stats(daily).score} puan · Tamamlandı`
-                  : "Bugünün yarışmasına katıl"
+                  ? t("home.daily.completed", { score: stats(daily).score })
+                  : t("home.daily.start")
               }
-              label={
-                daily
-                  ? "Günün Yarışması tamamlandı, skor geçmişini gör"
-                  : "Günün Yarışması, 10 soru ile başla"
-              }
+              label={daily ? t("home.daily.review") : t("home.daily.label")}
               onPress={() => {
                 if (daily)
                   router.push({
@@ -92,17 +90,17 @@ export function HomeScreen() {
             />
             <HomeActionCard
               id="social"
-              title="Arkadaşlarınla Oyna"
+              title={t("home.social")}
               icon="users"
               tone="blue"
-              description="Oda kur veya katıl"
-              label="Arkadaşlarınla Oyna"
+              description={t("home.social.detail")}
+              label={t("home.social")}
               onPress={() => router.push("/live")}
             />
           </View>
           <View style={{ gap: 8 }}>
             <Txt size={18} weight="bold" accessibilityRole="header">
-              İlerleme Özeti
+              {t("home.progress")}
             </Txt>
             <View
               style={{
@@ -112,11 +110,11 @@ export function HomeScreen() {
             >
               <HomeActionCard
                 id="score"
-                title="Son Skor"
+                title={t("home.score")}
                 icon="target"
                 tone="green"
                 value={last ? String(stats(last).score) : "—"}
-                label="Son skor ve kişisel geçmiş"
+                label={t("home.score.label")}
                 onPress={() =>
                   router.push({
                     pathname: "/ranking",
@@ -126,37 +124,30 @@ export function HomeScreen() {
               />
               <HomeActionCard
                 id="badges"
-                title="Rozetler"
+                title={t("nav.badges")}
                 icon="award"
                 tone="purple"
                 value={`${badges.filter((b) => b.earned).length} / ${badges.length}`}
-                label="Kazanılan rozetler"
+                label={t("home.badges.label")}
                 onPress={() => router.push("/achievements")}
               />
             </View>
           </View>
-          <TextAction title="Nasıl oynanır?" onPress={() => setHelp(true)} />
+          <TextAction title={t("home.help")} onPress={() => setHelp(true)} />
           {!help && <AdBanner />}
         </View>
       </ScrollView>
       <Dialog
         visible={help}
-        title="Bilgiyle ilerle!"
+        title={t("home.help.title")}
         onClose={() => setHelp(false)}
       >
-        <Txt>
-          Her turda 10 soru var. Her soru için 20 saniye; doğru yanıt 100,
-          yanlış veya cevapsız yanıt 0 puan. Açıklama sırasında sayaç durur.
-        </Txt>
-        <Txt>
-          Yeni soru setindeki her doğru cevap 10 yerel XP kazandırır. İlk seviye
-          için 100 XP gerekir; sonraki seviyelerde hedef kademeli artar. Yalnız
-          biten turlar kaydedilir.
-        </Txt>
+        <Txt>{t("home.help.rules")}</Txt>
+        <Txt>{t("home.help.xp")}</Txt>
         <Txt size={12} color={theme.muted}>
-          Yanıtlarını sonuç ekranından açıklamalarıyla inceleyebilirsin.
+          {t("home.help.review")}
         </Txt>
-        <Button title="Anladım" onPress={() => setHelp(false)} />
+        <Button title={t("common.understood")} onPress={() => setHelp(false)} />
       </Dialog>
     </>
   );

@@ -1,0 +1,26 @@
+{
+  "baseCommit": "0853302b025adba832d93a25f21755040c06e64f",
+  "existingDependencySpecifiersPreserved": true,
+  "newDependency": {
+    "expo-localization": "58.0.5"
+  },
+  "frozenPnpmInstallPassed": true,
+  "protectedSourceDiffEmpty": true,
+  "protectedPaths": [
+    "src/content/questions",
+    "src/domain/game/engine.ts",
+    "src/domain/scoring",
+    "src/storage/schema.ts",
+    "src/features/ads",
+    "src/features/online",
+    "src/features/live",
+    "supabase",
+    "config/admob.js",
+    "config/ios.js",
+    "eas.json"
+  ],
+  "v74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+  "liveBackendChanged": false,
+  "storeMetadataChanged": false,
+  "newIpaOrAabBuilt": false
+}

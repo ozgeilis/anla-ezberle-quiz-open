@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { Text, View } from "react-native";
 import { Tabs } from "expo-router";
@@ -14,10 +15,11 @@ import {
 
 function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const theme = useTheme();
+  const { t } = useLanguage();
   return (
     <View
       accessibilityRole="tablist"
-      accessibilityLabel="Ana gezinme"
+      accessibilityLabel={t("nav.main")}
       style={{
         flexDirection: "row",
         backgroundColor: homePalette(theme.dark).nav,
@@ -33,7 +35,18 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
         borderTopRightRadius: 20,
       }}
     >
-      {tr.tabs.map((tab) => {
+      {tr.tabs.map((tab, index) => {
+        const label = t(
+          (
+            [
+              "nav.home",
+              "nav.categories",
+              "nav.ranking",
+              "nav.badges",
+              "nav.profile",
+            ] as const
+          )[index]!,
+        );
         const name = tab.href === "/" ? "index" : tab.href.slice(1);
         const route = state.routes.find((r) => r.name === name);
         if (!route) return null;
@@ -42,7 +55,7 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
           <View key={route.key} style={{ flex: 1, minWidth: 0 }}>
             <Tap
               role="tab"
-              label={tab.label}
+              label={label}
               selected={active}
               sound={false}
               onPress={() => {
@@ -80,7 +93,7 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                   color: active ? theme.accent : theme.muted,
                 }}
               >
-                {tab.label}
+                {label}
               </Text>
               {active && (
                 <View

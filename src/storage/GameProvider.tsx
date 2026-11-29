@@ -1,3 +1,5 @@
+import { useLanguage } from "../localization/LanguageProvider";
+import { englishReleaseReady } from "../localization/questions/catalog";
 import { QuestionClock, questionLimitMs } from "../domain/game/question-clock";
 import { GameStage } from "../domain/game/stages";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -81,6 +83,7 @@ const DisplayContext = createContext<{
   ready: boolean;
 } | null>(null);
 export function GameProvider({ children }: React.PropsWithChildren) {
+  const { language, t: translate } = useLanguage();
   const [data, setData] = useState<StoredData>(emptyData);
   const dataRef = useRef(data);
   const [startError, setStartError] = useState<string | null>(null);
@@ -191,6 +194,10 @@ export function GameProvider({ children }: React.PropsWithChildren) {
       },
     ) => {
       if (!ready || sessionRef.current) return false;
+      if (language === "en" && !englishReleaseReady) {
+        startNotice.show(translate("language.unavailable"));
+        return false;
+      }
       if (
         !writable.current ||
         (resultRef.current &&
@@ -227,7 +234,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
         return false;
       }
     },
-    [ready, setCurrent, startNotice],
+    [ready, setCurrent, startNotice, language, translate],
   );
   const openQuestion = useCallback(
     (id: string, cursor: number) => {

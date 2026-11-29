@@ -1,0 +1,141 @@
+import readiness from "../readiness.json";
+import quran from "./en-sample-quran.json";
+import prophets from "./en-sample-prophets.json";
+import history from "./en-sample-history.json";
+import general from "./en-sample-general.json";
+import type { Language } from "../language";
+import type { Question } from "../../content/questions/model";
+import type { OnlineQuestion } from "../../features/online/types";
+
+export interface QuestionTranslation {
+  id: string;
+  bankVersion: number;
+  questionVersion: number;
+  sourceSha256: string;
+  question: string;
+  options: readonly { id: string; text: string }[];
+  explanation: string;
+  reviewStatus: string;
+  review: {
+    sourceCompared: boolean;
+    releaseApproved: boolean;
+    independentExpertApproved: boolean;
+  };
+}
+export const englishTranslations: readonly QuestionTranslation[] = [
+  ...quran,
+  ...prophets,
+  ...history,
+  ...general,
+];
+const byId = new Map(englishTranslations.map((row) => [row.id, row]));
+/** Translation completeness is separate from frozen Turkish editorial approval. */
+export const englishReleaseReady =
+  Object.values(readiness).every(Boolean) &&
+  englishTranslations.length === 3_000 &&
+  englishTranslations.every(
+    (row) => row.reviewStatus === "approved" && row.review.releaseApproved,
+  );
+
+export class TranslationUnavailable extends Error {
+  constructor(readonly questionId: string) {
+    super("TRANSLATION_UNAVAILABLE");
+  }
+}
+function translation(
+  source: Question,
+  bankVersion: number,
+  allowDraft: boolean,
+) {
+  const value = byId.get(source.id);
+  if (
+    bankVersion !== 74 ||
+    !value ||
+    value.bankVersion !== bankVersion ||
+    value.questionVersion !== source.version ||
+    (!allowDraft &&
+      (value.reviewStatus !== "approved" || !value.review.releaseApproved)) ||
+    !value.question.trim() ||
+    !value.explanation.trim() ||
+    value.options.length !== 4 ||
+    new Set(value.options.map((option) => option.id)).size !== 4 ||
+    new Set(value.options.map((option) => option.text.trim().toLowerCase()))
+      .size !== 4 ||
+    !value.options.every(
+      (option) =>
+        option.text.trim() &&
+        source.options.some((original) => original.id === option.id),
+    )
+  )
+    throw new TranslationUnavailable(source.id);
+  return value;
+}
+/** Presentation-only overlay. Identity, answer key, sources, category and difficulty stay canonical. */
+export function localizeQuestion(
+  source: Question,
+  language: Language,
+  bankVersion: number,
+  allowDraft = false,
+): Question {
+  if (language === "tr") return source;
+  const value = translation(source, bankVersion, allowDraft);
+  return {
+    ...source,
+    question: value.question,
+    explanation: value.explanation,
+    options: [
+      {
+        ...source.options[0],
+        text: value.options.find((entry) => entry.id === source.options[0].id)!
+          .text,
+      },
+      {
+        ...source.options[1],
+        text: value.options.find((entry) => entry.id === source.options[1].id)!
+          .text,
+      },
+      {
+        ...source.options[2],
+        text: value.options.find((entry) => entry.id === source.options[2].id)!
+          .text,
+      },
+      {
+        ...source.options[3],
+        text: value.options.find((entry) => entry.id === source.options[3].id)!
+          .text,
+      },
+    ],
+  };
+}
+/** Only fields already revealed by the server are returned. Never add the answer/explanation to a live prompt. */
+export function localizeOnlineQuestion(
+  question: OnlineQuestion,
+  canonical: Question,
+  bankVersion: number,
+  language: Language,
+  allowDraft = false,
+): OnlineQuestion {
+  if (language === "tr") return question;
+  if (
+    question.id !== canonical.id ||
+    question.version !== canonical.version ||
+    question.prompt !== canonical.question ||
+    question.options.length !== 4 ||
+    new Set(question.options.map((o) => o.id)).size !== 4 ||
+    !question.options.every((option) =>
+      canonical.options.some(
+        (o) => o.id === option.id && o.text === option.text,
+      ),
+    )
+  )
+    throw new TranslationUnavailable(question.id);
+  const value = translation(canonical, bankVersion, allowDraft);
+  return {
+    ...question,
+    prompt: value.question,
+    options: question.options.map((option) => ({
+      ...option,
+      text: value.options.find((entry) => entry.id === option.id)!.text,
+    })),
+  };
+}

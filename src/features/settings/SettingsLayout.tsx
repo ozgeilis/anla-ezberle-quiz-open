@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -61,6 +62,7 @@ export function SettingsFrame({
   children,
 }: React.PropsWithChildren<{ title: string }>) {
   const router = useRouter();
+  const { t: translate } = useLanguage();
   const t = useTheme();
   return (
     <View style={{ flex: 1, backgroundColor: t.background }}>
@@ -76,11 +78,15 @@ export function SettingsFrame({
         }}
       >
         <Tap
-          label="Ayarlardan geri dön"
+          label={translate("nav.back")}
           onPress={() =>
             router.canGoBack()
               ? router.back()
-              : router.replace(title === "Ayarlar" ? "/profile" : "/settings")
+              : router.replace(
+                  title === translate("nav.settings")
+                    ? "/profile"
+                    : "/settings",
+                )
           }
           style={{
             width: 44,

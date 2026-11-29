@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Uses an admin-generated recovery link for one dedicated synthetic account.
 // generateLink sends NO email. This is not an SMTP delivery test.
 import assert from "node:assert/strict";
@@ -41,6 +42,7 @@ try {
   });
   assert(!error && data.properties?.action_link, "Recovery link generation");
   page = await browser.newPage({
+        locale: "tr-TR",
     viewport: { width: 390, height: 844 },
     reducedMotion: "reduce",
   });

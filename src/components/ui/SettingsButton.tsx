@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
@@ -6,9 +7,10 @@ import { colors as c } from "../../theme/tokens";
 import { useInbox } from "../../features/online/InboxProvider";
 export function SettingsButton() {
   const router = useRouter();
+  const { t } = useLanguage();
   return (
     <Tap
-      label="Ayarlar"
+      label={t("nav.settings")}
       onPress={() => router.push("/settings")}
       style={headerButton}
     >
@@ -18,10 +20,13 @@ export function SettingsButton() {
 }
 export function NotificationsButton() {
   const router = useRouter();
+  const { t } = useLanguage();
   const { unreadCount } = useInbox();
   return (
     <Tap
-      label={`Davetler ve Bildirimler${unreadCount ? `, ${unreadCount} okunmamış` : ""}`}
+      label={t(unreadCount ? "nav.unread" : "nav.inbox", {
+        count: unreadCount,
+      })}
       onPress={() => router.push("/online/inbox")}
       style={headerButton}
     >

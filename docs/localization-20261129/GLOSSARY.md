@@ -1,0 +1,41 @@
+# English terminology — editorial baseline
+
+Use the Qur'anic/Islamic forms of names consistently: Allah, Prophet Muhammad,
+Prophet Ibrahim, Musa, Yusuf, Nuh, Harun, Sulayman, Yahya and Zakariyya. Introduce
+an English equivalent only when the source or the question requires it; do not
+make a distractor equivalent to the correct name through inconsistent naming.
+
+| Turkish | Preferred English | Context |
+|---|---|---|
+| Kur'an-ı Kerim | the Qur'an | Qur'an in headings/possessives; no invented verse wording |
+| Hz. Muhammed | Prophet Muhammad | Respectful title; not a new fact |
+| namaz | Salah (prayer) | Salah after a natural introduction; distinguish prayer from supplication |
+| dua | supplication (du'a) | Do not turn supplication into obligatory Salah |
+| oruç | fasting (Sawm) | Fasting in ordinary sentences |
+| zekât | Zakat | Distinguish obligatory Zakat from voluntary charity |
+| sadaka | charity (Sadaqah) | Preserve the source's obligatory/voluntary qualification |
+| hac | Hajj | Do not conflate Hajj with Umrah |
+| sure | surah | Standardised names, e.g. Al-Fatihah, Al-Baqarah, An-Nas |
+| ayet | verse (ayah) | Display references as 2:183; original source locators remain unchanged |
+| peygamber | Prophet | Lower case when generic |
+| abdest | Wudu | Ritual ablution, not merely washing |
+| tecvid | Tajwid | Keep distinctions between articulation rules |
+| gunne | Ghunnah | Nasal sound/resonance |
+| izhar / idgam / ihfâ | Izhar / Idgham / Ikhfa | Do not replace distinct rules by the same general label |
+| kıyam / rükû / secde | Qiyam / Ruku / Sujud | Standing / bowing / prostration where explanation is needed |
+| tavaf / sa'y | Tawaf / Sa'i | Circuits around the Ka'bah vs lengths between Safa and Marwah |
+| hicret | Hijrah | Preserve who migrated and which journey is meant |
+| hicrî / milâdî | AH / CE | Do not convert calendar years without evidence |
+| İslam Tarihi | Islamic History | UI category |
+| müftî / müsteftî | mufti / mustafti | The person answering vs requesting a fatwa |
+
+Sources, source URLs, source locators and original publication titles stay on the
+canonical Turkish question. Proper names in citations are not stray Turkish UI.
+The translation files contain no substituted or invented religious references.
+English paraphrases are not presented as an authorised English Qur'an edition.
+
+Current 80 translations are drafts compared with the frozen Turkish text. This
+is not an assertion of independent religious-expert approval. The audit records
+identity/option/reference fingerprints separately from semantic review and release
+approval. Technical recitation terms, historical formal society names and quoted
+narration terminology must receive a focused review before release approval.

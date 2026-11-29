@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -31,6 +32,7 @@ try {
   for (const width of process.env.UI_EXTRA_ONLY ? [] : [320, 390, 1024]) {
     for (const theme of ["light", "dark"]) {
       const context = await browser.newContext({
+        locale: "tr-TR",
         viewport: { width, height: width > 700 ? 900 : 844 },
         colorScheme: theme,
         reducedMotion: "reduce",
@@ -224,6 +226,7 @@ try {
     }
   }
   const empty = await browser.newContext({
+        locale: "tr-TR",
     viewport: { width: 390, height: 844 },
   });
   const emptyPage = await empty.newPage();

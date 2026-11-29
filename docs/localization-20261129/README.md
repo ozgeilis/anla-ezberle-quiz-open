@@ -1,0 +1,151 @@
+# TR / EN localization — work in progress
+
+This is an **incomplete development change**, not full English support and not a
+release candidate. No store, native release package, live Supabase or production
+release has been changed by this task.
+
+## Source inventory
+
+- Fresh main: `61868e3e7afbb4ff50e9d1157cabdd3614c90ada`.
+- Isolated branch `feat/tr-en-localization-20261129`, base
+  `0853302b025adba832d93a25f21755040c06e64f` on the tested Android Production
+  branch, itself containing iOS integration `b172111`. This avoids starting from
+  the older main. No other worktree was reset or edited.
+- Existing open stacked PRs: #25 → #26 → #28 → #30; #33 is based on its own
+  integration base and contributes v74/Quick Play. They were inspected, not merged.
+- Existing localization was only `src/localization/tr.ts` for branding/tabs.
+  No English bank, localization branch or reusable bilingual engine was found.
+  The old `tr` export remains compatible and its tab labels now use the same central dictionary.
+- Canonical 3,000 questions: `src/content/questions/questions-v74.ts`.
+  `registry.ts` resolves historical banks separately. Option orders and canonical
+  option IDs control grading; array index must never be assumed to mean `o1..o4`.
+- `OnlineMatch.scope` carries bank-v74; live-room types currently omit an explicit
+  dataset identity. Server grading uses stored manifests/option IDs, never translated
+  prose. Backend transition options are in BACKEND-PLAN.md.
+
+## Implemented foundation
+
+- SDK58-compatible official `expo-localization` 58.0.5, with only its rtl-detect
+  dependency added. Existing dependency specifiers and all original lock resolutions
+  stay unchanged. Frozen install succeeded. No SDK upgrade.
+- First preferred **language**, not region: tr → tr; en → en; any other first
+  language → en. No IP lookup or location permission. Manual selection wins over
+  future device-language changes and is stored under a separate language key.
+- Shared React context and serialized durable preference writes, including failed
+  read/write handling and protection against a late read overwriting a new choice.
+  Existing Auth/game providers are not keyed/remounted on language changes.
+- Settings selector; centralized typed TR/EN keys; home, tab navigation, title plaque,
+  player-header labels, settings-menu labels and help/data explanatory copy.
+- English is explicitly labelled a development preview. English new solo rounds are
+  blocked until content and integration readiness pass, rather than silently playing
+  Turkish questions. Remaining screens and online game presentation are not complete.
+- Question presentation adapters validate bank/version and option identity. Drafts,
+  missing and mismatched versions throw a typed unavailable error; no Turkish fallback.
+  An online prompt projection returns only prompt/options, never adds answer/review
+  fields. It retains the server's shuffled option order and does not mutate payloads.
+- Round-language binding utility is tested in isolation, **not yet integrated into
+  all solo/demo/online/live render paths**. No end-to-end mid-round language acceptance
+  is claimed. Existing active Turkish questions have not been rewritten.
+
+## Controlled content batches
+
+80 English **drafts**: four JSON files, 20 per category; each contains 6 easy,
+7 medium and 7 hard questions. Every draft includes prompt, four option texts,
+explanation, source SHA256 and review provenance. Original references are inherited
+unchanged from the canonical question. See GLOSSARY.md and translation-status.json.
+
+All 80 were compared against the frozen Turkish wording while drafting. Identity,
+source fingerprint, source version, distinct option text, correct-option identity
+and interpolation validation passed. These checks are not proof of religious or
+linguistic correctness. Independent expert approval: zero; release-approved English
+questions: zero. The 2,920 remaining questions have **not** been translated. No fake
+English copies, source regeneration, per-language IDs or answer-key changes were made.
+
+The initial sample intentionally includes old corrected option-ID arrangements;
+explicit semantic regression cases include As-Samad, mutual pleasure in 98:8,
+Al-Biruni's birthplace and Izhar. Technical recitation terms, historical formal
+names and narration terminology still need focused editorial review before approval.
+
+## Reproducible checks
+
+- `pnpm localization:check`: validate existing drafts and TR/EN message parity.
+- `pnpm localization:release-check`: intentionally fails while any content/integration
+  requirement is incomplete; it is not a successful release gate.
+- `tsx scripts/localization-inventory.ts`: remaining UI candidate inventory. It is
+  not a certified completeness percentage: dynamic templates, generated labels,
+  backend responses and email templates need additional review.
+- Existing Turkish browser fixtures now request `tr-TR` explicitly rather than
+  depending on the test runner's device language. A separate localization workflow
+  exercises tr-TR / en-US / fr-FR and persistence; its result must be checked, not
+  inferred from the manual browser session. No production language override was added.
+- `protected-source.json`: frozen banks, game engine, scoring, persistence schema,
+  ads, online/live modules, backend and store-build configuration stay byte-identical.
+
+## Browser observations
+
+Actual local Chrome at 127.0.0.1:8159, no browser-generated translation:
+1. First fresh browser context displayed Turkish.
+2. Settings → English changed the preference and kept it after reload.
+3. Home showed Islamic Quiz, Quick Play, Daily Quiz and English tab labels.
+4. Quick Play with incomplete English content displayed the unavailable message;
+   no Turkish question was silently selected.
+5. Turkish could be selected again.
+
+The first preview exposed remaining Turkish settings labels. Those labels were
+subsequently moved to the catalog; that later settings change has TypeScript/lint
+validation, not a second visual pass. Authenticated account persistence, full English
+quiz gameplay, narrow-screen overflow and physical/native acceptance are **not**
+claimed. No new simulator/device app, IPA or AAB was built.
+
+## Remaining mandatory work
+
+1. Finish sample semantic/source review, then translate the other 2,920 questions in
+   traceable batches without regenerating the current 80. Mark ambiguous items for
+   review; approve only genuinely reviewed content.
+2. Complete every remaining UI/domain/error/email/notification message and dynamic
+   date/number formatting. The candidate inventory still contains untranslated text.
+3. Integrate approved translations into local/daily/Quick Play, result review,
+   async and live render paths; freeze question language per active round without
+   changing IDs, order, XP or current answer state. Preserve old bank histories.
+4. Resolve live-room dataset identity, review localization and email localization
+   with the plan below; obtain approval before any hosted change.
+5. Real two-language game/auth/ad/history acceptance in browser, iOS and Android,
+   plus differing-language opponents; no simulation may be called physical success.
+6. Validate localized native display names and permission usage strings; shared JS
+   is ready to expand but native language behavior has not been physically tested.
+7. Final metadata/name validation and genuine English device screenshots. Store copy
+   is only a draft, marked non-publishable until the feature is complete.
+
+The requested full bilingual success criterion has **not** been achieved. Do not
+merge or publish this draft as complete English support.
+
+## Validation checkpoint
+
+Local full automated run: **518/518 passed**. TypeScript, whole-repository ESLint,
+frozen bank integrity, 80-draft source/option checks and web export passed. The
+release-completeness check correctly fails (80 draft / 0 release-approved / 3,000
+required). Initial full runs exposed stale pre-localization brand expectations
+(old Play description branding and draft status); the fixture assertions were
+updated to the already saved listing, without changing live/store metadata.
+
+Subsequent changes only make Turkish browser fixtures explicit about their locale,
+set the web document language/title, and add the separate CI browser matrix. Its
+actual GitHub outcome must be recorded separately. A green foundation test is not
+a green full-English acceptance test.
+
+The installed expo-localization source manifest declares no collected data types,
+no tracking, and UserDefaults reason CA92.1. This is source inspection, not a new
+IPA manifest or SDK packet capture. Neither ATT/UMP settings nor App Privacy were
+changed.
+
+Store drafts: store.en.draft.json is non-publishable until English is complete.
+Name12/subtitle20/keywords80 bytes/Play short69/full1014 characters fit the checked
+limits. Exact Apple name availability is unconfirmed; existing public stores have
+similar or identical names. No reservation or live localized metadata write was made.
+Official field references:
+- https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/
+- https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information
+- https://support.google.com/googleplay/android-developer/answer/9859152?hl=en
+Existing name examples:
+- https://apps.apple.com/us/app/islamic-quiz-game/id1414204297
+- https://play.google.com/store/apps/details?id=com.mifthi.islamic.quiz

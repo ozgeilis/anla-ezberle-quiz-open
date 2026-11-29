@@ -1,3 +1,5 @@
+import { useLanguage } from "../../localization/LanguageProvider";
+import { LanguageSettings } from "../../localization/LanguageSettings";
 import React, { useState } from "react";
 import { Linking, View } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
@@ -82,6 +84,12 @@ function SettingsContent({
   setFeedback: React.Dispatch<React.SetStateAction<Feedback | null>>;
 }) {
   const router = useRouter();
+  const { t: translate } = useLanguage();
+  const sectionText = (value: SettingSection) => ({
+    ...settingSections[value],
+    title: translate(`settings.${value}.title`),
+    subtitle: translate(`settings.${value}.subtitle`),
+  });
   const { data } = useGame(),
     identity = usePlayerIdentity(),
     t = useTheme();
@@ -99,28 +107,29 @@ function SettingsContent({
   if (section === "profile") return <ProfileSettings />;
   if (section === "notifications")
     return (
-      <SettingsFrame title="Bildirim Ayarları">
+      <SettingsFrame title={translate("settings.notifications.heading")}>
         <NotificationSettings />
       </SettingsFrame>
     );
   if (section === "sound")
     return (
-      <SettingsFrame title="Ses Ayarları">
+      <SettingsFrame title={translate("settings.sound.heading")}>
         <SoundSettings />
       </SettingsFrame>
     );
   const heading =
     section && section in settingSections
-      ? settingSections[section as SettingSection].title
-      : "Ayarlar";
+      ? sectionText(section as SettingSection).title
+      : translate("nav.settings");
   const navigate = (s: SettingSection) =>
     router.push({ pathname: "/settings/[section]", params: { section: s } });
   return (
     <SettingsFrame title={heading}>
       {!section && (
         <>
+          <LanguageSettings />
           <Tap
-            label="Profil detaylarını aç"
+            label={translate("settings.profile.open")}
             onPress={() => navigate("profile")}
             style={{
               padding: 16,
@@ -137,7 +146,7 @@ function SettingsContent({
                 {identity.displayName}
               </Txt>
               <Txt size={12} color={t.accent}>
-                Seviye {p.level} · {p.xp} XP
+                {translate("player.level", { level: p.level })} · {p.xp} XP
               </Txt>
               <View
                 style={{
@@ -159,22 +168,22 @@ function SettingsContent({
             <Icon name="chevron-right" color={t.accent} />
           </Tap>
           <Txt size={13} weight="bold" color={t.muted}>
-            Hesap ve Uygulama
+            {translate("settings.accountApp")}
           </Txt>
           {(["profile", "sound", "theme", "account"] as const).map((s) => (
             <SettingRow
               key={s}
-              {...settingSections[s]}
+              {...sectionText(s)}
               onPress={() => navigate(s)}
             />
           ))}
           <Txt size={13} weight="bold" color={t.muted} style={{ marginTop: 8 }}>
-            Diğer
+            {translate("settings.other")}
           </Txt>
           {(["notifications", "privacy", "help"] as const).map((s) => (
             <SettingRow
               key={s}
-              {...settingSections[s]}
+              {...sectionText(s)}
               onPress={() => navigate(s)}
             />
           ))}
@@ -186,19 +195,15 @@ function SettingsContent({
           <AdPrivacySettings />
           <ProfileAchievements editable />
           <Card style={{ gap: 12 }}>
-            <Txt weight="bold">Verilerin ve gizlilik</Txt>
-            <Txt size={13}>
-              Yerel tek oyunculu ilerlemen bu cihazda; çevrimiçi profilin
-              hesabında saklanır. Oyuncu arama görünürlüğünü mevcut profil
-              düzenleyicisinden yönetebilirsin.
-            </Txt>
+            <Txt weight="bold">{translate("settings.data.title")}</Txt>
+            <Txt size={13}>{translate("settings.data.body")}</Txt>
             <Button
-              title="Gizlilik Politikasını Aç"
+              title={translate("settings.privacy.open")}
               variant="outline"
               onPress={() => router.push("/privacy")}
             />
             <Button
-              title="Profil görünürlüğünü yönet"
+              title={translate("settings.visibility")}
               variant="outline"
               onPress={() => navigate("profile")}
             />
@@ -208,15 +213,11 @@ function SettingsContent({
       {section === "help" && (
         <Card style={{ gap: 12 }}>
           <Txt size={19} weight="heavy">
-            {brand.title}
+            {translate("app.title")}
           </Txt>
           <Txt>{brand.developer}</Txt>
-          <Txt size={12}>{brand.legacyTitle} bilgi oyunu</Txt>
-          <Txt size={13}>
-            Kategori ve zorluğu seç, yarışmanı tamamla. Çevrimiçi oyun için
-            doğrulanmış hesabınla giriş yap. Hesap silme ve gizlilik bilgileri
-            uygulama kurulmadan da web sitemizde açılabilir.
-          </Txt>
+          <Txt size={12}>{translate("settings.help.legacy")}</Txt>
+          <Txt size={13}>{translate("settings.help.body")}</Txt>
           <Button
             title="kovynelstudio@gmail.com"
             icon="mail"
@@ -225,9 +226,8 @@ function SettingsContent({
               void Linking.openURL("mailto:kovynelstudio@gmail.com").catch(() =>
                 setFeedback({
                   tone: "information",
-                  title: "Destek",
-                  message:
-                    "kovynelstudio@gmail.com adresine e-posta gönderebilirsin.",
+                  title: translate("settings.support"),
+                  message: translate("settings.support.email"),
                 }),
               )
             }
@@ -236,9 +236,9 @@ function SettingsContent({
       )}
       {section && !(section in settingSections) && (
         <>
-          <Txt>Böyle bir ayar bölümü bulunamadı.</Txt>
+          <Txt>{translate("settings.missing")}</Txt>
           <Button
-            title="Ayarlara Dön"
+            title={translate("settings.return")}
             onPress={() => router.replace("/settings")}
           />
         </>

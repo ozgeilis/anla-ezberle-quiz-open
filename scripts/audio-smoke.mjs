@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Real browser AudioContext/buffer/gain playback, isolated local game records only.
 import assert from "node:assert/strict";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
@@ -79,6 +80,7 @@ try {
   for (const width of [320, 390, 1024])
     for (const theme of ["light", "dark"]) {
       const context = await browser.newContext({
+        locale: "tr-TR",
         viewport: { width, height: width > 700 ? 1000 : 844 },
         colorScheme: theme,
         reducedMotion: "reduce",

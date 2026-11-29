@@ -1,0 +1,102 @@
+// Fresh guest browser contexts only; no hosted API, user accounts or real advertising.
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+const require = createRequire(import.meta.url);
+const { chromium } = require(
+  process.env.PLAYWRIGHT_MODULE ??
+    join(process.env.RUNNER_TEMP, "visual-node/node_modules/playwright"),
+);
+const origin = process.env.SETTINGS_ORIGIN ?? "http://127.0.0.1:8117";
+const output = process.env.LOCALIZATION_ARTIFACTS ?? "artifacts/localization";
+await mkdir(output, { recursive: true });
+const browser = await chromium.launch({ headless: true });
+const checks = [];
+try {
+  for (const locale of ["tr-TR", "en-US", "fr-FR"]) {
+    const language = locale === "tr-TR" ? "tr" : "en";
+    const ctx = await browser.newContext({
+      locale,
+      viewport: { width: 390, height: 844 },
+    });
+    ctx.setDefaultTimeout(15_000);
+    await ctx.route("**/*", (route) =>
+      new URL(route.request().url()).origin === origin
+        ? route.continue()
+        : route.abort(),
+    );
+    const page = await ctx.newPage();
+    await page.goto(origin);
+    await page
+      .getByRole("button", {
+        name: language === "tr" ? "Hemen Oyna" : "Quick Play",
+        exact: true,
+      })
+      .waitFor();
+    assert.equal(await page.locator("html").getAttribute("lang"), language);
+    assert.equal(
+      await page.title(),
+      language === "tr" ? "İslami Quiz" : "Islamic Quiz",
+    );
+    await page
+      .getByRole("button", {
+        name: language === "tr" ? "Ayarlar" : "Settings",
+        exact: true,
+      })
+      .click();
+    await page.getByRole("radio", { name: "🇬🇧 English", exact: true }).click();
+    await page
+      .getByRole("heading", { name: "Settings", exact: true })
+      .waitFor();
+    await page.reload();
+    await page
+      .getByRole("radio", { name: "🇬🇧 English", exact: true })
+      .waitFor();
+    assert.equal(
+      await page
+        .getByRole("radio", { name: "🇬🇧 English", exact: true })
+        .getAttribute("aria-checked"),
+      "true",
+    );
+    await page.goto(origin);
+    await page.getByRole("button", { name: "Quick Play", exact: true }).click();
+    await page
+      .getByText(
+        "An approved English translation is not yet available for this content.",
+        { exact: true },
+      )
+      .waitFor();
+    assert.equal(new URL(page.url()).pathname, "/");
+    assert.equal(
+      await page.evaluate(() =>
+        localStorage.getItem("@anla-ezberle-quiz/progress/v1"),
+      ),
+      null,
+    );
+    await page.screenshot({
+      path: join(output, `${locale}-development-preview.png`),
+      fullPage: true,
+    });
+    checks.push({
+      deviceLocale: locale,
+      automaticLanguage: language,
+      manualChoicePersists: true,
+      incompleteEnglishGameBlocked: true,
+    });
+    await ctx.close();
+  }
+  await writeFile(
+    join(output, "browser-acceptance.json"),
+    JSON.stringify(
+      { checks, fullEnglishReady: false, physicalDeviceTested: false },
+      null,
+      2,
+    ) + "\n",
+  );
+  console.log(
+    `PASS ${checks.length} localization foundation browser cases; full English gameplay remains unaccepted.`,
+  );
+} finally {
+  await browser.close();
+}

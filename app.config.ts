@@ -70,6 +70,10 @@ export default function ({ config }: ConfigContext): ExpoConfig {
       },
     },
     plugins: [
+      [
+        "expo-localization",
+        { supportedLocales: { ios: ["tr", "en"], android: ["tr", "en"] } },
+      ],
       ...(config.plugins ?? []).map((plugin) => {
         if (!Array.isArray(plugin)) return plugin;
         if (plugin[0] === "expo-splash-screen")

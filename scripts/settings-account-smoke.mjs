@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Real Chromium rendering against isolated HTTP fixtures, never a hosted account.
 // All auth tokens/addresses below are synthetic and have no server authority.
 import assert from "node:assert/strict";
@@ -23,7 +24,7 @@ const browser = await chromium.launch({
     : {}),
 });
 async function createContext(options) {
-  const context = await browser.newContext(options);
+  const context = await browser.newContext({ locale: "tr-TR", ...options });
   // Playwright's standalone library otherwise waits forever for missing UI.
   context.setDefaultTimeout(30_000);
   context.setDefaultNavigationTimeout(30_000);

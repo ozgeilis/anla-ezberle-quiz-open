@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
@@ -50,6 +51,7 @@ export function PlayerHeader({
   notifications?: boolean;
 }) {
   const router = useRouter();
+  const { t } = useLanguage();
   const { displayName } = usePlayerIdentity();
   const { data } = useGameLibrary(),
     p = progress(data.games),
@@ -72,7 +74,7 @@ export function PlayerHeader({
       <View style={[s.row, { gap: 5, justifyContent: "center" }]}>
         <Icon name="star" color={c.gold} size={20} />
         <Txt weight="heavy" size={12} color={c.white}>
-          Seviye {p.level}
+          {t("player.level", { level: p.level })}
         </Txt>
       </View>
       <View
@@ -82,7 +84,7 @@ export function PlayerHeader({
         }}
       >
         <ProgressMeter
-          label="Seviye ilerlemesi"
+          label={t("player.levelProgress")}
           value={p.levelPercent}
           max={100}
           tone="gold"
@@ -90,7 +92,9 @@ export function PlayerHeader({
         />
       </View>
       <Txt size={10} color={c.white} style={{ textAlign: "center" }}>
-        {p.level === 100 ? "En üst seviye" : `${p.levelXp} / ${p.requiredXp} XP`}
+        {p.level === 100
+          ? t("player.maxLevel")
+          : `${p.levelXp} / ${p.requiredXp} XP`}
       </Txt>
     </View>
   );
@@ -98,7 +102,7 @@ export function PlayerHeader({
     <View style={{ gap: 8, marginBottom: 10 }}>
       <View style={[s.row, { justifyContent: "space-between", gap: 8 }]}>
         <Tap
-          label="Profilini aç"
+          label={t("player.open")}
           onPress={() => router.push("/profile")}
           style={[s.row, { gap: 8, flexShrink: 1, flexGrow: 1 }]}
         >
@@ -110,7 +114,7 @@ export function PlayerHeader({
             }}
           >
             <Txt size={12} color={c.white}>
-              Merhaba
+              {t("player.hello")}
             </Txt>
             <Txt numberOfLines={1} weight="heavy" size={16} color={c.white}>
               {displayName}

@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Isolated CI browser: anonymous local state only, with all remote requests blocked.
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
@@ -10,6 +11,7 @@ export async function homePolishSmoke(browser, root, baseline = false) {
   for (const colorScheme of ["light", "dark"]) {
     for (const width of widths) {
       const context = await browser.newContext({
+        locale: "tr-TR",
         viewport: { width, height: width >= 1024 ? 900 : 844 },
         colorScheme,
         reducedMotion: "reduce",

@@ -1,0 +1,682 @@
+[
+  {
+    "id": "e150-prophets-002",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "a472e973005c8da1dea4ad00827c4eeee138c5b5151e0ebef387d35ccd9eb8a6",
+    "question": "To whom does Prophet Yusuf first tell his dream?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The king"
+      },
+      {
+        "id": "o2",
+        "text": "His father"
+      },
+      {
+        "id": "o3",
+        "text": "His brothers"
+      },
+      {
+        "id": "o4",
+        "text": "His friend"
+      }
+    ],
+    "explanation": "Yusuf tells his dream to his father.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "prophets-002",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "60500e6b224369125f7e5fa717a3da01c7bd9e0c16589e51aba53d33e335ced7",
+    "question": "What is the name of Prophet Muhammad's mother?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Aminah"
+      },
+      {
+        "id": "o2",
+        "text": "Khadijah"
+      },
+      {
+        "id": "o3",
+        "text": "Halimah"
+      },
+      {
+        "id": "o4",
+        "text": "Fatimah"
+      }
+    ],
+    "explanation": "Prophet Muhammad's mother is Aminah bint Wahb.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-prophets-018",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "39b507c69a02f9d8dee153eeef5221264bf01f9a4c1d0efecc02ab01ced1f58f",
+    "question": "What happens when Prophet Musa strikes the sea with his staff?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The sea dries up"
+      },
+      {
+        "id": "o2",
+        "text": "The sea parts"
+      },
+      {
+        "id": "o3",
+        "text": "The sea freezes"
+      },
+      {
+        "id": "o4",
+        "text": "The sea rises"
+      }
+    ],
+    "explanation": "Ash-Shu'ara 26:63 describes the parting of the sea.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-prophets-027",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "2747c50b8c69ff2ea7696d67fba637d90b964f9088afc7fe48d7bd8b14b43c54",
+    "question": "Which relative of Prophet Nuh refuses to board the ark?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "His brother"
+      },
+      {
+        "id": "o2",
+        "text": "His son"
+      },
+      {
+        "id": "o3",
+        "text": "His father"
+      },
+      {
+        "id": "o4",
+        "text": "His maternal uncle"
+      }
+    ],
+    "explanation": "In Hud 11:42, Nuh calls his son to board the ark.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-prophets-075",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "43a2aff620e594fdda465cef1a4a96d8d1e6278f1612217f4b38fcf00cf54783",
+    "question": "For which quality is Prophet Muhammad praised in Al-Qalam 68:4?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "His great wealth"
+      },
+      {
+        "id": "o2",
+        "text": "The size of his palace"
+      },
+      {
+        "id": "o3",
+        "text": "His excellent character"
+      },
+      {
+        "id": "o4",
+        "text": "Ruling everyone because of his ancestry"
+      }
+    ],
+    "explanation": "The verse explicitly praises the Prophet's character.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-prophets-033",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "add2996d302473311c27b00479f2e3ffd8a80f6d584bf59d829d0cfa32ddb3b9",
+    "question": "Which prophet breaks the idols but leaves the largest idol standing?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Shu'ayb"
+      },
+      {
+        "id": "o2",
+        "text": "Ibrahim"
+      },
+      {
+        "id": "o3",
+        "text": "Salih"
+      },
+      {
+        "id": "o4",
+        "text": "Idris"
+      }
+    ],
+    "explanation": "Al-Anbiya 21:58 describes the breaking of the idols.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-prophets-038",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c0ed275663ab8941fa70f304a845a20e66c42d4e63367b8898c31c410b89d36a",
+    "question": "Which prophet was sent to the people of 'Ad?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Salih"
+      },
+      {
+        "id": "o2",
+        "text": "Hud"
+      },
+      {
+        "id": "o3",
+        "text": "Shu'ayb"
+      },
+      {
+        "id": "o4",
+        "text": "Zakariyya"
+      }
+    ],
+    "explanation": "Al-A'raf 7:65 states that Hud was sent to the people of 'Ad.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-prophets-009",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "82d41120a1df4b8285de0fbdb382bfe27c00d07c446c117bcfaaf79676e12d65",
+    "question": "How many fat cows appear in the ruler's dream?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "3"
+      },
+      {
+        "id": "o2",
+        "text": "7"
+      },
+      {
+        "id": "o3",
+        "text": "5"
+      },
+      {
+        "id": "o4",
+        "text": "12"
+      }
+    ],
+    "explanation": "Seven fat cows appear in the ruler's dream.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-prophets-019",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "1a39ad0afd1f0f6bd72349f6628e6956e11ff47d17fcde10016db1c89866e658",
+    "question": "How many springs gush forth when Prophet Musa strikes the rock?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "7"
+      },
+      {
+        "id": "o2",
+        "text": "12"
+      },
+      {
+        "id": "o3",
+        "text": "10"
+      },
+      {
+        "id": "o4",
+        "text": "40"
+      }
+    ],
+    "explanation": "Al-Baqarah 2:60 states that twelve springs gushed forth from the rock.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-prophets-022",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "33689226a2762ab89b9a2c884d514d76f133ccee2a382c8ed0124878f4bf6e0f",
+    "question": "Which bird does Prophet Sulayman say he cannot see when inspecting the birds?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The crow"
+      },
+      {
+        "id": "o2",
+        "text": "The hoopoe"
+      },
+      {
+        "id": "o3",
+        "text": "The dove"
+      },
+      {
+        "id": "o4",
+        "text": "The crane"
+      }
+    ],
+    "explanation": "An-Naml 27:20 describes the hoopoe's absence being noticed.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-prophets-029",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "73617d29118889dd96faf62925cefcce6a8a93a1dc67bdafbe3c5b07c7283474",
+    "question": "How many birds is Prophet Ibrahim told to take in the example of resurrection?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "2"
+      },
+      {
+        "id": "o2",
+        "text": "4"
+      },
+      {
+        "id": "o3",
+        "text": "3"
+      },
+      {
+        "id": "o4",
+        "text": "7"
+      }
+    ],
+    "explanation": "In Al-Baqarah 2:260, Ibrahim is told to take four birds.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-prophets-006",
+    "bankVersion": 74,
+    "questionVersion": 5,
+    "sourceSha256": "76fc0c497cd0a75058fa1db1fb314856080586ee32e492f3960300603b6fade0",
+    "question": "For what small payment is Prophet Yusuf sold?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "A gold bar"
+      },
+      {
+        "id": "o2",
+        "text": "Silver coins"
+      },
+      {
+        "id": "o3",
+        "text": "Wheat"
+      },
+      {
+        "id": "o4",
+        "text": "A camel"
+      }
+    ],
+    "explanation": "The Qur'an describes Yusuf being sold for a few dirhams.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "e150-prophets-023",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "fa8ab43a6c89ed0985066393873e536874b4d0333dfc4c441adf90863a983024",
+    "question": "From which land does the hoopoe bring news to Prophet Sulayman?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Egypt"
+      },
+      {
+        "id": "o2",
+        "text": "Saba"
+      },
+      {
+        "id": "o3",
+        "text": "Abyssinia"
+      },
+      {
+        "id": "o4",
+        "text": "Byzantium"
+      }
+    ],
+    "explanation": "In An-Naml 27:22, the hoopoe says it has brought news from Saba.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-prophets-372",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "a1455a5d5ed2578ed932d53555fed2e934c0836b855cad92e391f3fe2ee3414f",
+    "question": "How is the Prophet's name Al-Hashir explained in the narration?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The one through whom disbelief is removed"
+      },
+      {
+        "id": "o2",
+        "text": "The one after whom no messenger will come"
+      },
+      {
+        "id": "o3",
+        "text": "The one who brings good news to those who do good"
+      },
+      {
+        "id": "o4",
+        "text": "The one behind whom people will be gathered"
+      }
+    ],
+    "explanation": "The explanation refers to people being gathered behind him.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-prophets-371",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "186009fbd833274a2a9c69c9d26fb64a73d4aec3b353cccea4e8213f95e42f0e",
+    "question": "How is the Prophet's name Al-Mahi explained in the narration?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "By his leadership of a new community"
+      },
+      {
+        "id": "o2",
+        "text": "By his being the last messenger"
+      },
+      {
+        "id": "o3",
+        "text": "By disbelief being removed through him"
+      },
+      {
+        "id": "o4",
+        "text": "By people being gathered behind him"
+      }
+    ],
+    "explanation": "The name is associated with his being a means through which disbelief is removed.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-prophets-080",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "2389b55e9ac75bd1a4d4bb03af0e466b775247472e3e06efb9b2ad21067267e7",
+    "question": "On which three days is peace declared upon Yahya in Maryam 19:15?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The days he departs, enters a city and returns"
+      },
+      {
+        "id": "o2",
+        "text": "The days he begins studying, finishes and teaches"
+      },
+      {
+        "id": "o3",
+        "text": "The days he sleeps, wakes and eats"
+      },
+      {
+        "id": "o4",
+        "text": "The days he was born, will die and will be raised to life again"
+      }
+    ],
+    "explanation": "The verse declares peace upon Yahya on the days of his birth, death and resurrection.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-prophets-356",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "e382562d32fbd7265e8647c54302c3687db74259ac019da5b075b8d07972ec7e",
+    "question": "In the account of the Mi'raj, whom does the Prophet identify as most resembling Ibrahim?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Abu Bakr"
+      },
+      {
+        "id": "o2",
+        "text": "Umar"
+      },
+      {
+        "id": "o3",
+        "text": "Uthman"
+      },
+      {
+        "id": "o4",
+        "text": "Himself"
+      }
+    ],
+    "explanation": "By the expression 'your companion', he means himself.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q47-harun-032",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "94ef3a17306a6c0dd3baf9d60c1f86dbf8855252fdcebcb9b7616eae5eb5e9d7",
+    "question": "How many times is Prophet Harun's name mentioned in the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Five"
+      },
+      {
+        "id": "o2",
+        "text": "Twenty"
+      },
+      {
+        "id": "o3",
+        "text": "Forty-three"
+      },
+      {
+        "id": "o4",
+        "text": "Seventy"
+      }
+    ],
+    "explanation": "The TDV Encyclopaedia of Islam entry on Harun states that his name appears twenty times in the Qur'an.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "q48-yusuf-030",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "c428793e24ca00a60987d0c9106180d31b5e5e2bc7553a6c3426c39f7231bf4e",
+    "question": "How many times is Prophet Yusuf's name mentioned in the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Twelve"
+      },
+      {
+        "id": "o2",
+        "text": "Twenty-seven"
+      },
+      {
+        "id": "o3",
+        "text": "Forty"
+      },
+      {
+        "id": "o4",
+        "text": "Seventy"
+      }
+    ],
+    "explanation": "According to TDV, Yusuf's name appears twenty-seven times in the Qur'an, twenty-five of them in Surah Yusuf.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-prophets-115",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "247c42e747e2ff9d13e0b36bcb8c23c6c4c72216ed28cf1f1668ede9972d826b",
+    "question": "In Ta-Ha 20:97, what does Musa say will be done to the calf that was worshipped?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "It will be kept in a palace"
+      },
+      {
+        "id": "o2",
+        "text": "It will be sold to another people"
+      },
+      {
+        "id": "o3",
+        "text": "It will be burned and its remains scattered in the sea"
+      },
+      {
+        "id": "o4",
+        "text": "It will be placed in a new temple"
+      }
+    ],
+    "explanation": "Musa says the calf will be burned and its remains scattered in the sea.",
+    "reviewStatus": "draft",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": false,
+      "date": "2026-11-29"
+    }
+  }
+]
