@@ -31,6 +31,11 @@ export default function ({ config }: ConfigContext): ExpoConfig {
     ...config,
     name: config.name!,
     slug: config.slug!,
+    locales: {
+      ...config.locales,
+      tr: "./src/localization/native/tr.json",
+      en: "./src/localization/native/en.json",
+    },
     ...((["production", "qa"].includes(
       process.env.ANDROID_BUILD_TARGET ?? "",
     ) ||
@@ -67,6 +72,7 @@ export default function ({ config }: ConfigContext): ExpoConfig {
         CFBundleDisplayName: config.name!,
         ITSAppUsesNonExemptEncryption: false,
         CFBundleDevelopmentRegion: "tr",
+        CFBundleAllowMixedLocalizations: true,
       },
     },
     plugins: [

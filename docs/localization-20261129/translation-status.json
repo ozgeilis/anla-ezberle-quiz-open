@@ -1,12 +1,12 @@
 {
   "turkishQuestions": 3000,
-  "englishDrafts": 1040,
+  "englishDrafts": 1120,
   "initialSampleDrafts": 80,
-  "sourceFingerprintAndOptionIdentityValidated": 1040,
-  "sourceComparedByAgent": 1040,
+  "sourceFingerprintAndOptionIdentityValidated": 1120,
+  "sourceComparedByAgent": 1120,
   "independentlyExpertApproved": 0,
   "releaseApprovedEnglishQuestions": 0,
-  "remainingToTranslate": 1960,
+  "remainingToTranslate": 1880,
   "translatedUiKeys": 1266,
   "batches": {
     "initial-sample-quran": {
@@ -106,6 +106,106 @@
         "q49-biruni-001",
         "q59-katib-kesf",
         "q68-buhari-vefat"
+      ],
+      "releaseApproved": 0
+    },
+    "general-013-20261129": {
+      "questionIds": [
+        "q57-vakifdukk",
+        "q57-ezanruya",
+        "q57-ezansebep",
+        "q57-imsakfecr",
+        "q57-oruclft",
+        "q57-imsakkoken",
+        "q58-tefsir-tanim",
+        "q58-tefsir-sozluk",
+        "q58-tefsir-rivayet",
+        "q58-tefsir-dirayet",
+        "q58-tefsir-ilk",
+        "q58-tecvid-ana",
+        "q58-tecvid-mahrec",
+        "q58-tecvid-vakf",
+        "q58-tecvid-vasl",
+        "q58-tecvid-idgam",
+        "q58-tecvid-med",
+        "q58-tecvid-kasir",
+        "q59-beyt-amac",
+        "q59-beyt-gorev"
+      ],
+      "releaseApproved": 0
+    },
+    "history-013-20261129": {
+      "questionIds": [
+        "q56-hicret-konak",
+        "q56-hicret-mescid",
+        "q56-hicret-donus",
+        "q56-hicret-vesika",
+        "q57-hudyer",
+        "q57-hudumre",
+        "q57-hudtanima",
+        "q57-hendekahzab",
+        "q57-hendeksav",
+        "q57-hendektarih",
+        "q57-tebukusre",
+        "q57-tebukmuh",
+        "q57-hayberdate",
+        "q57-gazvetanim",
+        "q58-esma-kunye",
+        "q58-esma-ogul",
+        "q58-esma-azik",
+        "q58-esma-kardes",
+        "q58-seleme-asli",
+        "q58-seleme-kabile"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-013-20261129": {
+      "questionIds": [
+        "new74-prophets-025",
+        "new74-prophets-026",
+        "new74-prophets-027",
+        "new74-prophets-028",
+        "new74-prophets-029",
+        "new74-prophets-030",
+        "new74-prophets-031",
+        "new74-prophets-032",
+        "new74-prophets-033",
+        "new74-prophets-034",
+        "new74-prophets-035",
+        "new74-prophets-036",
+        "new74-prophets-037",
+        "new74-prophets-038",
+        "new74-prophets-039",
+        "new74-prophets-040",
+        "new74-prophets-041",
+        "new74-prophets-042",
+        "new74-prophets-043",
+        "new74-prophets-044"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-013-20261129": {
+      "questionIds": [
+        "q54-ala-017",
+        "q54-ala-018",
+        "q54-ala-019",
+        "q54-ala-020",
+        "q54-ala-021",
+        "q54-ala-022",
+        "q54-ala-023",
+        "q54-ala-024",
+        "q55-tekvir-001",
+        "q55-tekvir-002",
+        "q55-tekvir-003",
+        "q55-tekvir-004",
+        "q55-tekvir-005",
+        "q55-tekvir-006",
+        "q55-tekvir-007",
+        "q55-tekvir-008",
+        "q55-tekvir-009",
+        "q55-tekvir-010",
+        "q55-infitar-011",
+        "q55-infitar-012"
       ],
       "releaseApproved": 0
     },
@@ -1312,6 +1412,54 @@
   },
   "editorialFlags": [
     {
+      "id": "q57-oruclft",
+      "note": "Definitive/probabilistic evidence preserves the Hanafi methodological distinction; do not collapse Fard and Wajib or generalise to all schools."
+    },
+    {
+      "id": "q58-tefsir-rivayet",
+      "note": "Riwayah and Dirayah are general methods, not mutually exclusive attributes of a whole work; original qualification retained."
+    },
+    {
+      "id": "q58-tefsir-dirayet",
+      "note": "Retains the distinction between a general method and overlapping linguistic/juristic/scientific approaches."
+    },
+    {
+      "id": "q58-tecvid-kasir",
+      "note": "Qasr retains natural madd duration and omits only added prolongation; not the removal of the long sound."
+    },
+    {
+      "id": "q58-esma-kunye",
+      "note": "Traditional bookbinding terms transliterated; review English recognisability and difficulty."
+    },
+    {
+      "id": "q58-esma-azik",
+      "note": "Traditional bookbinding distractors transliterated; review English recognisability and difficulty."
+    },
+    {
+      "id": "q58-esma-kardes",
+      "note": "Jali denotes large bold script, not a distinct alphabet; specialist terminology review remains pending."
+    },
+    {
+      "id": "q54-ala-018",
+      "note": "Follows the sequence of green growth and darkened remains in the named Kur'an Yolu rendering; alternative explanations remain acknowledged."
+    },
+    {
+      "id": "q54-ala-019",
+      "note": "The exception 'as Allah wills' is retained in the explanation; answer shorthand must not erase that qualification."
+    },
+    {
+      "id": "q54-ala-020",
+      "note": "Retains the cited Kur'an Yolu note about the reminder benefiting; not substituted with another English edition's conditional wording."
+    },
+    {
+      "id": "q55-tekvir-005",
+      "note": "Boiling follows the frozen Turkish rendering; other renderings of the seas' transformation are not silently substituted."
+    },
+    {
+      "id": "q55-tekvir-010",
+      "note": "Keeps the specific footnote on 81:23 separate from disputed identification in 81:19–20."
+    },
+    {
       "id": "q52-fitre-017",
       "note": "Retain distinct technical labels Wajib/Fard; translating both merely as obligatory would erase the answer distinction. Review school-specific terminology."
     },
@@ -1524,24 +1672,24 @@
   },
   "categoryAndDifficultyAllDrafts": {
     "quran": {
-      "easy": 118,
-      "medium": 124,
+      "easy": 123,
+      "medium": 139,
       "hard": 18
     },
     "prophets": {
-      "easy": 67,
-      "medium": 149,
-      "hard": 44
+      "easy": 74,
+      "medium": 154,
+      "hard": 52
     },
     "history": {
-      "easy": 43,
-      "medium": 135,
-      "hard": 82
+      "easy": 49,
+      "medium": 142,
+      "hard": 89
     },
     "general": {
-      "easy": 113,
-      "medium": 97,
-      "hard": 50
+      "easy": 118,
+      "medium": 110,
+      "hard": 52
     }
   },
   "fullEnglishReady": false,

@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-1,040 question drafts, 0 release-approved; 1,266 typed UI message keys. Phone-language
+1,120 question drafts, 0 release-approved; 1,266 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 1,960 questions plus remaining online/live presentation and
+gameplay is not ready: 1,880 questions plus remaining online/live presentation and
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -418,3 +418,26 @@ three-locale Chromium (46291860771), plus isolated v74 acceptance (46291860767).
 Its English personal-record screenshot was visually inspected at 390px. The next
 CI also checks the English guest notification-link gate. No native or signed-in
 bilingual gameplay acceptance has been performed.
+
+## Native resources and thirteenth-batch checkpoint
+
+A further 80 controlled drafts bring the bank to 1,120, 280 per original category.
+All retain source fingerprints, original option identities and answer keys. There
+are 1,880 untranslated questions; no release or independent expert approval is
+inferred. Named renderings, specialist script/bookbinding terms and the distinction
+between general commentary methods and overlapping approaches remain flagged.
+
+Native tr/en resources now prepare the OS-selected app name and iOS ATT explanation,
+using Expo's supported platform-specific locales configuration. Turkish default
+copy and region, bundle/package identifiers, ad policy, Auth and SDK initialization
+are unchanged. The actual installed resolver and Android resource writer pass two
+isolated integration tests. This is not an iOS build or system-prompt/device test;
+see NATIVE-LOCALIZATION.md for the exact limits and official references.
+
+The 1,040-draft checkpoint 82fff76 passed localization CI 46292849521 and isolated
+v74 acceptance 46292849500. Newly added native-resource and thirteenth-batch source
+checks are reported separately; previous green CI does not prove new package or
+physical acceptance. Full English gameplay remains blocked.
+
+Corrected TypeScript, whole-repository lint and all 42 targeted localization/native/
+iOS-ad/brand tests passed for this source. No native compilation was performed.
