@@ -30,11 +30,19 @@ try {
     await page.goto(origin);
     await page
       .getByRole("button", {
-        name: language === "tr" ? "Hemen Oyna" : "Quick Play",
+        name:
+          language === "tr"
+            ? "Hemen Oyna, kategorilerden karışık 10 soru"
+            : "Quick Play, 10 mixed questions from the categories",
         exact: true,
       })
       .waitFor();
     assert.equal(await page.locator("html").getAttribute("lang"), language);
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    );
     assert.equal(
       await page.title(),
       language === "tr" ? "İslami Quiz" : "Islamic Quiz",
@@ -60,7 +68,12 @@ try {
       "true",
     );
     await page.goto(origin);
-    await page.getByRole("button", { name: "Quick Play", exact: true }).click();
+    await page
+      .getByRole("button", {
+        name: "Quick Play, 10 mixed questions from the categories",
+        exact: true,
+      })
+      .click();
     await page
       .getByText(
         "An approved English translation is not yet available for this content.",

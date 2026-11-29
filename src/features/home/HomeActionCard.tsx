@@ -70,7 +70,7 @@ export function HomeActionCard({
 export function HomePlayButton({ onPress }: { onPress: () => void }) {
   const { t } = useLanguage();
   return (
-    <Tap label={t("home.play")} onPress={onPress}>
+    <Tap label={t("home.play.label")} onPress={onPress}>
       <ColorCardSurface
         tone="green"
         style={{
