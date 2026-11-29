@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-2,525 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
+3,000 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 475 questions plus remaining presentation and hosted
+gameplay is not ready: editorial release approval, remaining presentation and hosted
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -606,3 +606,20 @@ was changed. TypeScript and repository lint passed at the 2,400 checkpoint.
 Localization CI at commit 3532333 passed 544 tests, locale-browser checks and
 isolated v74/live-contract SQL checks (46302212202 / 46302212152). These results
 do not certify full English gameplay, native prompts or religious accuracy.
+
+### Full 3,000-draft content checkpoint
+
+All 3,000 frozen v74 question IDs now have an English prompt, four options and
+explanation: Quran 825, Prophets 605, History 776, General 794. The exporter
+stops each category at its original total, including five-, fourteen- and
+sixteen-question final batches. No question or Turkish source was regenerated.
+Source fingerprints, canonical keys and original option order are checked for
+the full bank. All remain draft; release-approved and independently expert-approved
+counts are zero. Eleven selected questions have additional primary-source checks.
+
+Do not enable the English release gate merely because draft coverage reached
+100%. Pending work includes editorial approval of flagged content, remaining
+presentation, hosted email templates and signed-in bilingual/native acceptance.
+The 2,525 checkpoint ff41794 passed 545 automated tests and real Chromium
+tr-TR/en-US/fr-FR guest/persistence fixtures (46303873120), plus isolated
+v74/live-contract acceptance (46303873144). New content is audited separately.

@@ -1,0 +1,703 @@
+[
+  {
+    "id": "new74-quran-242",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "38526e3d26eaa0d28d110ff4df0eff02e53a2d2413a337fdbf9bae56ba5a35f9",
+    "question": "Which field studies Qur'anic people and places not named explicitly but referred to by pronouns, titles or similar expressions?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-qira'at al-ashr"
+      },
+      {
+        "id": "o2",
+        "text": "Mubhamat al-Qur'an"
+      },
+      {
+        "id": "o3",
+        "text": "Ahkam al-Qur'an"
+      },
+      {
+        "id": "o4",
+        "text": "Rasm al-mushaf"
+      }
+    ],
+    "explanation": "Mubhamat studies elements whose identity or nature is not explicit in the text; unsupported guesses are not certain knowledge.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-243",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "545806a44b0b8f23ec4a6b032ca4f0e74f5d2e0f259d59dfb9660e96ab609801",
+    "question": "Which discipline examines meaningful connections between verses and surahs?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Gharib al-Qur'an"
+      },
+      {
+        "id": "o2",
+        "text": "Asbab al-nuzul"
+      },
+      {
+        "id": "o3",
+        "text": "Munasabat al-ayat wa al-suwar"
+      },
+      {
+        "id": "o4",
+        "text": "I'rab al-Qur'an"
+      }
+    ],
+    "explanation": "It assesses a passage's relationship with preceding and following passages within the Qur'an's overall unity.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-244",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "8efeb2a5fd426eb801cdcdbdeb9226e242dc56c932026212a8bbeba79c6a68ff",
+    "question": "What literature concerns the merit and reward of learning, reciting and acting upon the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Rasm al-mushaf"
+      },
+      {
+        "id": "o2",
+        "text": "Asbab al-nuzul"
+      },
+      {
+        "id": "o3",
+        "text": "Mubhamat al-Qur'an"
+      },
+      {
+        "id": "o4",
+        "text": "Fada'il al-Qur'an"
+      }
+    ],
+    "explanation": "Fada'il literature concerns the Qur'an's virtues. Its name does not automatically authenticate every report in every work.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-245",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "869414dd117f71fd8e3b6b94ab384340d82a134e6d4b4f34b39d93eb2a27bd62",
+    "question": "In wujuh and naza'ir studies, what term denotes a Qur'anic word's different meanings in different passages?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Wujuh"
+      },
+      {
+        "id": "o2",
+        "text": "Waqf"
+      },
+      {
+        "id": "o3",
+        "text": "Ibdal"
+      },
+      {
+        "id": "o4",
+        "text": "Idgham"
+      }
+    ],
+    "explanation": "Wujuh denotes different meanings; scholars differ in details of how naza'ir is defined.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-246",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "dd2c3a571dab8d9947a6d6a3e1b4976548af372173cd7b67bd8445e88a5d024c",
+    "question": "Besides a reliable transmission chain, what two criteria are used to assess a Qur'anic reading's validity?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The same volume and duration"
+      },
+      {
+        "id": "o2",
+        "text": "Conformity with the Uthmanic mushafs' script and Arabic language"
+      },
+      {
+        "id": "o3",
+        "text": "The same calligraphic style and page layout"
+      },
+      {
+        "id": "o4",
+        "text": "The same melody and reciter age"
+      }
+    ],
+    "explanation": "Classical criteria include a reliable connected chain and conformity with the mushaf's script and Arabic; detailed debates over mass transmission are separate.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-247",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "52df18a8e2fd193b2988ac9acf26dcc7c4c79c7ff566a0ca317ea433edb73aae",
+    "question": "What aspect of taking livestock out in the morning and bringing them home in the evening is also recalled in An-Nahl 16:6?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Providing a measure of distance"
+      },
+      {
+        "id": "o2",
+        "text": "Calculating time"
+      },
+      {
+        "id": "o3",
+        "text": "Offering a sense of beauty"
+      },
+      {
+        "id": "o4",
+        "text": "Identifying directions in the sky"
+      }
+    ],
+    "explanation": "Besides animals' practical benefits, the verse draws attention to the beauty of this scene.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-248",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "168d1d895f0146897fdc9c392e4ba984b97d594d509f76da4c74fc0b239c20e3",
+    "question": "What is the moon's appearance in its final phase compared to in Ya-Sin 36:39?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "A rain-filled cloud"
+      },
+      {
+        "id": "o2",
+        "text": "A flaming pile of wood"
+      },
+      {
+        "id": "o3",
+        "text": "A carpet spread on the ground"
+      },
+      {
+        "id": "o4",
+        "text": "An old date-cluster stalk"
+      }
+    ],
+    "explanation": "After mentioning the moon's phases, the verse uses this comparison for its thinning appearance.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-249",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "cb49b8d706927daa2e31938a4f7f91fd0152b1102d63468cae37686f636af778",
+    "question": "Which two precious things from the seas are mentioned together in Ar-Rahman 55:22?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Pearls and coral"
+      },
+      {
+        "id": "o2",
+        "text": "Gold and silver"
+      },
+      {
+        "id": "o3",
+        "text": "Rubies and emeralds"
+      },
+      {
+        "id": "o4",
+        "text": "Iron and copper"
+      }
+    ],
+    "explanation": "Pearls and coral are included in the description of blessings from the seas.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-250",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "44f47acadc9859289f8a9c291b2dba6aab184ed468d3263766a344dffa5d8504",
+    "question": "In Diyanet's Kur'an Yolu rendering of Ar-Rahman 55:24, what are ships' unfurled sails compared to?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hail falling from clouds"
+      },
+      {
+        "id": "o2",
+        "text": "Flags"
+      },
+      {
+        "id": "o3",
+        "text": "Rivers flowing from mountains"
+      },
+      {
+        "id": "o4",
+        "text": "Seeds falling on soil"
+      }
+    ],
+    "explanation": "This question follows the specified Turkish rendering; other Turkish translations can render the verse differently.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "The flags comparison is explicitly attributed to the named Turkish rendering, not substituted with the mountains wording familiar from other translations. Requires source-focused editorial review."
+    }
+  },
+  {
+    "id": "new74-quran-251",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "0d2a9e27b598328efa0ed03e77494cdd0f6d801758f3df7fdf82bee3153f0f02",
+    "question": "Which two images describe earth and heaven for human life in Al-Baqarah 2:22?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Earth as a cradle, heaven as a lamp"
+      },
+      {
+        "id": "o2",
+        "text": "Earth as a ship, heaven as a sea"
+      },
+      {
+        "id": "o3",
+        "text": "Earth as a resting place, heaven as a structure"
+      },
+      {
+        "id": "o4",
+        "text": "Earth as a mirror, heaven as a pen"
+      }
+    ],
+    "explanation": "The verse recalls the blessings of the Creator who provides sustenance and warns against associating partners with Allah.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-252",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "f48fad0a2a9fd00a7d7ce568633a35867a941e4301b025488266c1cfa9e20dfd",
+    "question": "What answer does Yunus 10:31 say its addressees will give when asked who governs provision and life?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Lat"
+      },
+      {
+        "id": "o2",
+        "text": "Manat"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Uzza"
+      },
+      {
+        "id": "o4",
+        "text": "Allah"
+      }
+    ],
+    "explanation": "The verse invites reflection on the inconsistency between acknowledging Allah as Creator and Governor and associating partners with Him.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-253",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "a9212d2b3f82ed2296f7e51c9c00bee3b9db0c13775e3cfb1aabe9a53fad240b",
+    "question": "What do trade and commerce not distract the people praised in An-Nur 24:37 from?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Remembering Allah, performing Salah and giving Zakat"
+      },
+      {
+        "id": "o2",
+        "text": "Finishing business early"
+      },
+      {
+        "id": "o3",
+        "text": "Leaving an inheritance for family"
+      },
+      {
+        "id": "o4",
+        "text": "Pooling their profits"
+      }
+    ],
+    "explanation": "The praised attitude is maintaining religious responsibilities while engaging in economic activity.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-254",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d0ce86d4c428fdecb94150d803b0c59260d40378303c9813040c9e3f8253ecde",
+    "question": "What mistaken belief about their deeds do those whose efforts are wasted hold in Al-Kahf 18:103–104?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "They know for certain they are doing wrong"
+      },
+      {
+        "id": "o2",
+        "text": "They think they are doing good"
+      },
+      {
+        "id": "o3",
+        "text": "They merely left their work unfinished"
+      },
+      {
+        "id": "o4",
+        "text": "They never consider the results"
+      }
+    ],
+    "explanation": "Thinking an action good does not alone prove it right; the verses describe great loss alongside this error.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-255",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "47a89f832b707a401264dc9ad1378f56142bfd96c8749485b9781322c8e1ee8e",
+    "question": "In which two areas does Fussilat 41:53 say Allah will show people His signs?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "In the heavens and deep seas"
+      },
+      {
+        "id": "o2",
+        "text": "In dreams and history books"
+      },
+      {
+        "id": "o3",
+        "text": "In their surroundings and within themselves"
+      },
+      {
+        "id": "o4",
+        "text": "In ancient cities and written documents"
+      }
+    ],
+    "explanation": "Evidence pointing to the Qur'an's truth is mentioned both in the outside world and within human beings.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-256",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "18065358e996884039d43bb3bbc0cefaf9bb2770b2186b2c775540555ef23067",
+    "question": "For whom is a share in the wealth of those praised in Adh-Dhariyat 51:19?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Heads of families"
+      },
+      {
+        "id": "o2",
+        "text": "Business partners"
+      },
+      {
+        "id": "o3",
+        "text": "Endowment officials"
+      },
+      {
+        "id": "o4",
+        "text": "Those who ask for help and the deprived"
+      }
+    ],
+    "explanation": "The verse includes caring for the poor among believers' good conduct.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-257",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "472725046507147dc8f1633c8da78ac25b88605fe8a71d7505faf0e3f763bb5e",
+    "question": "What consequence is described for those who forget Allah in Al-Hashr 59:19?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Being made to forget themselves"
+      },
+      {
+        "id": "o2",
+        "text": "All their responsibilities automatically ending"
+      },
+      {
+        "id": "o3",
+        "text": "Necessarily becoming wealthy in every undertaking"
+      },
+      {
+        "id": "o4",
+        "text": "Never having to choose anything"
+      }
+    ],
+    "explanation": "The warning draws attention to neglecting one's purpose in creation and one's own good.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-258",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "81d3277372e18c83369ad3dec4182f9f68e2b71f670a873a9d117c41770fd9fe",
+    "question": "What standard is explicit for fulfilling responsibility to Allah in At-Taghabun 64:16?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Imposing the same amount on everyone"
+      },
+      {
+        "id": "o2",
+        "text": "Being mindful of Him as much as one is able"
+      },
+      {
+        "id": "o3",
+        "text": "Being responsible only in public"
+      },
+      {
+        "id": "o4",
+        "text": "Delegating the duty entirely"
+      }
+    ],
+    "explanation": "Alongside ability, the verse advises listening, obedience and spending for others.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-259",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "cefec4d0cdf69525969853809fd6abb721f70a4cbd01c7b9838a5617f2e0072b",
+    "question": "What two ways of moving are contrasted to prompt reflection on guidance in Al-Mulk 67:22?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Walking at night and during the day"
+      },
+      {
+        "id": "o2",
+        "text": "Walking in a desert and on a mountain"
+      },
+      {
+        "id": "o3",
+        "text": "Moving face down and walking upright on a straight path"
+      },
+      {
+        "id": "o4",
+        "text": "Walking alone and in a crowd"
+      }
+    ],
+    "explanation": "The comparison prompts reflection on right direction; it is not used to belittle people with physical disabilities.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-260",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "822428a3cff0c3ab8cc7d64740d3b8f31c82d6c2bd097d7486bd134f914e5b90",
+    "question": "What is every soul compared to in relation to its deeds in Al-Muddaththir 74:38?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Wind"
+      },
+      {
+        "id": "o2",
+        "text": "A mirror"
+      },
+      {
+        "id": "o3",
+        "text": "Stars"
+      },
+      {
+        "id": "o4",
+        "text": "A pledge held as security"
+      }
+    ],
+    "explanation": "The image stresses each person's responsibility for their own deeds.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-quran-261",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "e34fc3505fc9bb1640f4338560afcb69235d1c7b8d7ccd1a7503281a9a16e99c",
+    "question": "What attitude towards the self is praised for someone fearing accountability before the Lord in An-Nazi'at 79:40?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Restraining it from wrongful desires"
+      },
+      {
+        "id": "o2",
+        "text": "Following every desire without limit"
+      },
+      {
+        "id": "o3",
+        "text": "Considering oneself exempt from judgement"
+      },
+      {
+        "id": "o4",
+        "text": "Bearing another person's sin"
+      }
+    ],
+    "explanation": "The following verse names Paradise as the recompense for this attitude.",
+    "batchId": "quran-035-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

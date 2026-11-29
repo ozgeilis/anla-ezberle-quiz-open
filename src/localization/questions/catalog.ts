@@ -1,3 +1,28 @@
+import quranBatch041 from "./en-batch-quran-041.json";
+import quranBatch040 from "./en-batch-quran-040.json";
+import generalBatch039 from "./en-batch-general-039.json";
+import quranBatch039 from "./en-batch-quran-039.json";
+import generalBatch038 from "./en-batch-general-038.json";
+import historyBatch038 from "./en-batch-history-038.json";
+import quranBatch038 from "./en-batch-quran-038.json";
+import generalBatch037 from "./en-batch-general-037.json";
+import historyBatch037 from "./en-batch-history-037.json";
+import quranBatch037 from "./en-batch-quran-037.json";
+import generalBatch036 from "./en-batch-general-036.json";
+import historyBatch036 from "./en-batch-history-036.json";
+import quranBatch036 from "./en-batch-quran-036.json";
+import generalBatch035 from "./en-batch-general-035.json";
+import historyBatch035 from "./en-batch-history-035.json";
+import quranBatch035 from "./en-batch-quran-035.json";
+import generalBatch034 from "./en-batch-general-034.json";
+import historyBatch034 from "./en-batch-history-034.json";
+import quranBatch034 from "./en-batch-quran-034.json";
+import generalBatch033 from "./en-batch-general-033.json";
+import historyBatch033 from "./en-batch-history-033.json";
+import quranBatch033 from "./en-batch-quran-033.json";
+import generalBatch032 from "./en-batch-general-032.json";
+import historyBatch032 from "./en-batch-history-032.json";
+import quranBatch032 from "./en-batch-quran-032.json";
 import generalBatch031 from "./en-batch-general-031.json";
 import historyBatch031 from "./en-batch-history-031.json";
 import quranBatch031 from "./en-batch-quran-031.json";
@@ -155,6 +180,31 @@ export const englishSampleTranslations: readonly QuestionTranslation[] = [
 ];
 export const englishTranslations: readonly QuestionTranslation[] = [
   ...englishSampleTranslations,
+  ...quranBatch041,
+  ...quranBatch040,
+  ...generalBatch039,
+  ...quranBatch039,
+  ...generalBatch038,
+  ...historyBatch038,
+  ...quranBatch038,
+  ...generalBatch037,
+  ...historyBatch037,
+  ...quranBatch037,
+  ...generalBatch036,
+  ...historyBatch036,
+  ...quranBatch036,
+  ...generalBatch035,
+  ...historyBatch035,
+  ...quranBatch035,
+  ...generalBatch034,
+  ...historyBatch034,
+  ...quranBatch034,
+  ...generalBatch033,
+  ...historyBatch033,
+  ...quranBatch033,
+  ...generalBatch032,
+  ...historyBatch032,
+  ...quranBatch032,
   ...generalBatch031,
   ...historyBatch031,
   ...quranBatch031,

@@ -547,5 +547,35 @@
     "wholeRepositoryLintAt2400": "passed",
     "testCorrection": "Earlier 2400 run: 34 passed, one failed due to fixed 20-row assertion; partial and empty remaining categories now compare canonical IDs.",
     "physicalDeviceTested": false
+  },
+  "checkpoint2525Ci": {
+    "commit": "ff4179483331b31f544bfc2503c3bed40d57b551",
+    "localizationRun": 46303873120,
+    "v74AndLiveScopeRun": 46303873144,
+    "conclusion": "success",
+    "fullTestsPassed": 545,
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
+    "physicalDeviceTested": false
+  },
+  "fullDraftCoverage": {
+    "englishDrafts": 3000,
+    "sourceComparedByAgent": 3000,
+    "remainingToTranslate": 0,
+    "originalCategoryCounts": {
+      "quran": 825,
+      "prophets": 605,
+      "history": 776,
+      "general": 794
+    },
+    "primarySourceSpotCheckedQuestions": 11,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "localizationTestsPassed": 35,
+    "physicalDeviceTested": false,
+    "fullEnglishGameplayAccepted": false,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "canonicalProtectionAnd39Callbacks": "passed",
+    "frozenFingerprintOptionIdentityAudit": "passed"
   }
 }
