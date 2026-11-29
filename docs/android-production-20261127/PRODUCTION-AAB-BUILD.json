@@ -7,8 +7,8 @@
   "versionCode": 7,
   "status": "FINISHED",
   "artifactVerified": true,
-  "playUploaded": false,
-  "playReviewSubmitted": false,
+  "playUploaded": true,
+  "playReviewSubmitted": true,
   "managedPublishingEnabled": true,
   "ownerFinalUploadReviewApprovalRequired": true,
   "completedAt": "2026-11-29T07:09:07.681Z",
@@ -16,5 +16,8 @@
   "aabBytes": 87495753,
   "expoDoctorPassedChecks": 19,
   "expoDoctorTotalChecks": 20,
-  "expoDoctorRecommendedVersionsWarning": true
+  "expoDoctorRecommendedVersionsWarning": true,
+  "playFastChecksPending": true,
+  "googleApprovalGranted": false,
+  "publicReleasePerformed": false
 }

@@ -4,6 +4,10 @@ Base: integration/ios011-native-source-20261126 at b172111ef16071c3d7bead97e3ce2
 
 ## Current checkpoint
 
+**2026-11-29 submission checkpoint: The owner explicitly approved uploading this exact AAB and submitting the nine saved Production changes. Google Play processed and accepted 7 (0.1.2), target API36, with mapping/native debug symbols attached. The release was saved and the final nine-change submission confirmation was completed. Play now lists them under “İncelenmekte olan değişiklikler”. Fast checks are still running (last observed 17%, at most 12 minutes remaining); the page says they must pass before the changes are forwarded for review. Human review start and Google approval are not confirmed. Managed publishing remains enabled. No public release, Alpha change, iOS change or live backend mutation was performed. Public release still requires separate owner approval. See PLAY-PRODUCTION-SUBMISSION-20261129.json.**
+
+The following build checkpoint predates the owner's final upload/review approval.
+
 **2026-11-29 latest: The single Production AAB finished and passed artifact verification: 0.1.2 / versionCode 7, source e0fa1469be621117454c2d23d65f58738b54256d. The upload signature, target API36, all 3,000 v74 IDs, actual production public client configuration and real Android AdMob units were verified inside the artifact. All 52 ELF64 libraries have 16 KiB load alignment and the bundle specifies PAGE_ALIGNMENT_16K. The one-build gate is closed again. Play name/icon/feature graphic/four genuine screenshots, Data Safety and private reviewer access are saved. Production targets 178 regions; Alpha remains separately nine. Managed publishing is enabled. No Play upload or review submission has occurred; both require final owner approval.**
 
 Expo Doctor passed 19/20 checks; the remaining check reports 19 packages behind current recommended versions. Package.json and pnpm-lock.yaml are unchanged from the accepted QA source. The actual cloud build succeeded; no SDK was upgraded and no warning was suppressed. This is recorded as a dependency-maintenance risk, not a clean Doctor result.

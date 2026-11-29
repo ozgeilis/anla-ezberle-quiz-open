@@ -17,7 +17,11 @@
   "iOSGoogleModuleAbsentFromDex": true,
   "playDeliveredApkAlignmentTested": false,
   "physicalAndroidTested": false,
-  "playUploaded": false,
-  "playReviewSubmitted": false,
-  "bundleNativePageAlignment": "PAGE_ALIGNMENT_16K"
+  "playUploaded": true,
+  "playReviewSubmitted": true,
+  "bundleNativePageAlignment": "PAGE_ALIGNMENT_16K",
+  "playFastChecksPending": true,
+  "googleApprovalGranted": false,
+  "publicReleasePerformed": false,
+  "managedPublishingEnabled": true
 }
