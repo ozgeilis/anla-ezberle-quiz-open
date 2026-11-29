@@ -47,7 +47,7 @@ Existing room manifests, answers, keys, rewards, history and RPC permissions sta
 The CLI-created migration `20261129190033_live_content_scope_localization.sql`
 now prepares the additive response field, with an exact prior/next function hash
 guard and an inverse rollback in `live-content-scope-rollback.sql`. It is not
-applied to any hosted project. Isolated SQL verification is pending CI; the live
+applied to any hosted project. Isolated SQL verification passed at d60eccc / CI 46299555988; the live
 client projection is wired but rejects missing scope and unapproved drafts. Never
 infer v74 from current flags.
 
@@ -85,7 +85,9 @@ fixture writes are inside a rolled-back transaction on the isolated CI database.
 No translation table, answer-key endpoint, auth/provider/registration change,
 production command or automatic hosted rollout is added. The original Supabase
 files remain protected; only these two new proposed SQL files are excluded from
-the immutable-source comparison. No successful SQL result is claimed yet.
+the immutable-source comparison. CI 46299555988 passed at d60eccc, including exact original-field comparison,
+record/security snapshots, idempotent forward/rollback and unexpected-source
+rejection. This is isolated SQL proof, not hosted or physical bilingual acceptance.
 
 Primary guidance: [Supabase function security](https://supabase.com/docs/guides/database/functions)
 and [local database testing](https://supabase.com/docs/guides/local-development/testing/overview).

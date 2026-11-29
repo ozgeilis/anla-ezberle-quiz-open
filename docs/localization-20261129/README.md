@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-1,680 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
+1,840 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 1,320 questions plus remaining presentation and hosted
+gameplay is not ready: 1,160 questions plus remaining presentation and hosted
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -530,3 +530,21 @@ The hosted contract has not changed; the prepared additive migration and inverse
 are pending isolated CI. A first synthetic test failed because its deliberate
 global-bank switch lacked fixture-only content approval; the fixture was corrected
 inside its rolled-back local transaction. No hosted approval or flag was changed.
+
+### Twenty-first controlled batches
+
+Added 80 further drafts: 1,760 total (440 per original category), with 1,240 still
+untranslated and zero release approvals. An eighth selected primary-source check
+compares the named Mesnevi entry and related succession accounts; the question’s
+identification is supported but the first-successor wording remains explicitly
+flagged for chronology review. The Turkish source is unchanged. Primary spot checks
+cover eight questions, not the full bank.
+
+### Twenty-second batches and verified live-contract proof
+
+There are 1,840 English drafts, 460 per original category, and 1,160 untranslated
+questions. No draft is release-approved. The latest code checkpoint `d60eccc`
+passed full localization CI (46299555976) and isolated v74/live-scope acceptance
+(46299555988), including forward/replay/rollback and source-drift rejection.
+Later content-only batches pass the structural audit and targeted localization
+tests separately. No hosted migration, new native package or physical acceptance.

@@ -1,0 +1,705 @@
+[
+  {
+    "id": "new74-general-022",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "f9093cdb79923cf1254ccf960268c58d99681cbe32f781312d319ff63887f360",
+    "question": "Which term describes a state of ritual impurity, such as lacking wudu, that prevents performing Salah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Nisab"
+      },
+      {
+        "id": "o2",
+        "text": "Hadath"
+      },
+      {
+        "id": "o3",
+        "text": "Travel"
+      },
+      {
+        "id": "o4",
+        "text": "I'tikaf"
+      }
+    ],
+    "explanation": "Hadath is not the same as a physical stain; it describes ritual states such as lacking wudu.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-023",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "13747ea8a2dc16d0e8406cf88effb8c5f3b768eeefbda6478a92aaf90e0ca86c",
+    "question": "Which term in Islamic law describes certain substances being considered religiously impure?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Taharah"
+      },
+      {
+        "id": "o2",
+        "text": "Consultation"
+      },
+      {
+        "id": "o3",
+        "text": "Najasah"
+      },
+      {
+        "id": "o4",
+        "text": "Giving to others"
+      }
+    ],
+    "explanation": "Najasah concerns substances considered impure and differs from hadath, which denotes ritual impurity.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-024",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d2810f9dd7cb0b5348a25f19209ea0509e981edb7800d5a7a23fd5f448430b77",
+    "question": "How are duties that every legally accountable person must perform individually classified?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Fard Al-Kifayah"
+      },
+      {
+        "id": "o2",
+        "text": "Mubah"
+      },
+      {
+        "id": "o3",
+        "text": "Makruh"
+      },
+      {
+        "id": "o4",
+        "text": "Fard Al-Ayn"
+      }
+    ],
+    "explanation": "An individual obligation is directed at each person; another person's performance does not normally remove that responsibility.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-025",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "9b1de318990da1080d4dac645239abddb708634c9574fc9b239d75487547aab7",
+    "question": "Which obligation is lifted from the rest of the community when enough people perform it?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Fard Al-Kifayah"
+      },
+      {
+        "id": "o2",
+        "text": "Fard Al-Ayn"
+      },
+      {
+        "id": "o3",
+        "text": "Mubah"
+      },
+      {
+        "id": "o4",
+        "text": "Makruh"
+      }
+    ],
+    "explanation": "A communal obligation is directed at the community; leaving it entirely unfulfilled differs from fulfilling it sufficiently. The funeral prayer is a familiar example.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-026",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "ec88291f383ca530426d6deaed33e1987f54dc635b70e9c6d64e299df329971e",
+    "question": "What is the ruling on Witr prayer in the Hanafi school?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mubah"
+      },
+      {
+        "id": "o2",
+        "text": "Wajib"
+      },
+      {
+        "id": "o3",
+        "text": "Haram"
+      },
+      {
+        "id": "o4",
+        "text": "Makruh"
+      }
+    ],
+    "explanation": "Hanafis consider Witr wajib, while the prevailing position in the other three schools considers it Sunnah. The question therefore specifies the Hanafi ruling.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-027",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "ba7959beaa39945b586f926088007fd82113f572eafce1478d4ae187375fb8a3",
+    "question": "Which voluntary prayer greets the mosque when one enters?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Istisqa"
+      },
+      {
+        "id": "o2",
+        "text": "Kusuf"
+      },
+      {
+        "id": "o3",
+        "text": "Tahiyyat Al-Masjid"
+      },
+      {
+        "id": "o4",
+        "text": "Witr"
+      }
+    ],
+    "explanation": "Tahiyyat Al-Masjid is the voluntary prayer associated with entering a mosque; details of timing and performance are considered by the legal schools.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-028",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "8c6d339ac13352bc00b1a53cc5e159e57e02300cff0ccaf325386055a89f7774",
+    "question": "What is the supplication asking Allah for rain during drought called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Istikharah"
+      },
+      {
+        "id": "o2",
+        "text": "Isti'adhah"
+      },
+      {
+        "id": "o3",
+        "text": "Istifta"
+      },
+      {
+        "id": "o4",
+        "text": "Istisqa"
+      }
+    ],
+    "explanation": "Istisqa is the request for water and rain, distinct from Istikharah, which seeks what is good in a matter.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-029",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "fc33c50d726be319a289184675022f16dcafd72463ef9925fd24769c3922eb85",
+    "question": "In common usage, which celestial events do kusuf and khusuf respectively describe?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "A solar eclipse and a lunar eclipse"
+      },
+      {
+        "id": "o2",
+        "text": "A lunar eclipse and a solar eclipse"
+      },
+      {
+        "id": "o3",
+        "text": "Sunrise and sunset"
+      },
+      {
+        "id": "o4",
+        "text": "A new moon and a full moon"
+      }
+    ],
+    "explanation": "TDV explains kusuf in relation to a solar eclipse and khusuf in relation to a lunar eclipse. They are distinct celestial events.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-030",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "e7ae498022d19f38c7e9754aac3ecce5ac534ec98de0fa0a19e4e35f94c64f7e",
+    "question": "Which prostrations compensate for specified instances of forgetfulness or error in Salah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prostration of recitation"
+      },
+      {
+        "id": "o2",
+        "text": "Prostrations of forgetfulness"
+      },
+      {
+        "id": "o3",
+        "text": "Prostration of gratitude"
+      },
+      {
+        "id": "o4",
+        "text": "Tawaf Al-Ifadah"
+      }
+    ],
+    "explanation": "Prostrations of forgetfulness concern particular omissions, additions or mistakes. Not every error is remedied in the same way.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-031",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "bbc83a474e5c02c84f57b8cfbf5f3510c620fdb20f3c0e493c24dea6c56ccce1",
+    "question": "Which statement correctly distinguishes the Hanafi ruling on prostration of recitation from the other three Sunni schools?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sunnah for Hanafis, wajib for the other three"
+      },
+      {
+        "id": "o2",
+        "text": "Fard for Hanafis and Malikis, Sunnah for the others"
+      },
+      {
+        "id": "o3",
+        "text": "Wajib for Hanafis, Sunnah for the other three"
+      },
+      {
+        "id": "o4",
+        "text": "Equally fard in all four schools"
+      }
+    ],
+    "explanation": "It is considered wajib for the reciter and listener in the Hanafi school and Sunnah in the Maliki, Shafi'i and Hanbali schools. The ruling is therefore not stated uniformly for every school.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Preserves distinct Hanafi versus Maliki/Shafii/Hanbali rulings; no uniform-school assertion."
+    }
+  },
+  {
+    "id": "new74-general-032",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "b3f0971f4f5ac3d64b232d71494fdd55c2f77da1a29f44a8498c61496cbe34ba",
+    "question": "In TDV's explanation of wiping over khuffs, what preparation precedes putting them on?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Having performed Hajj"
+      },
+      {
+        "id": "o2",
+        "text": "Waiting until night"
+      },
+      {
+        "id": "o3",
+        "text": "Completing a journey first"
+      },
+      {
+        "id": "o4",
+        "text": "Performing wudu"
+      }
+    ],
+    "explanation": "The concession of wiping over khuffs is explained with putting them on after wudu. It does not follow that every ordinary shoe has the same ruling.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Khuffs is a specific technical category, not every ordinary shoe; conditions must not be generalized."
+    }
+  },
+  {
+    "id": "new74-general-033",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "060f5e1fe2e71d72e52f95052b763d1378c76f2e8ac8aa1ddd209e1a852ac069",
+    "question": "In TDV's entry on khuffs, how long are the wiping periods starting from the loss of wudu for a resident and a traveller, respectively?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "One day and three days"
+      },
+      {
+        "id": "o2",
+        "text": "Three days and one day"
+      },
+      {
+        "id": "o3",
+        "text": "One week and one month"
+      },
+      {
+        "id": "o4",
+        "text": "One month and one year"
+      }
+    ],
+    "explanation": "The entry gives one day for a resident and three days for a traveller when khuffs were put on after wudu. The question is not a fatwa covering every school's details.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retains the source-specific start point and resident/traveller periods, with the explicit cross-school fatwa limitation."
+    }
+  },
+  {
+    "id": "new74-general-034",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "52869d7c53f233b59067c096c54ea37a08179e54ff5e3093a6de24408e422e81",
+    "question": "What is performing Salah's pillars properly, calmly and without rushing called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Istisqa"
+      },
+      {
+        "id": "o2",
+        "text": "Ta'dil Al-Arkan"
+      },
+      {
+        "id": "o3",
+        "text": "I'tikaf"
+      },
+      {
+        "id": "o4",
+        "text": "Muqabalah"
+      }
+    ],
+    "explanation": "Ta'dil Al-Arkan is the principle of properly carrying out movements in bowing, prostration and transitions.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-035",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "da97ca76d70e89874cdf298d175d579c72fc97ca8da96e13bbcbd87cab70d6a4",
+    "question": "What is the sitting between two prostrations in Salah called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Qawmah"
+      },
+      {
+        "id": "o2",
+        "text": "Ruku"
+      },
+      {
+        "id": "o3",
+        "text": "Jalsah"
+      },
+      {
+        "id": "o4",
+        "text": "Qiyam"
+      }
+    ],
+    "explanation": "Jalsah is the specific name for sitting between two prostrations; it is not identical with every sitting position in Salah.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-036",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "7b5093fc6e5320dc00ff651253649023c84e1a0078d0f24c4a0aa0bd3db3390f",
+    "question": "Which term describes performing an act of worship within its prescribed time?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Qada"
+      },
+      {
+        "id": "o2",
+        "text": "I'adah"
+      },
+      {
+        "id": "o3",
+        "text": "Kaffarah"
+      },
+      {
+        "id": "o4",
+        "text": "Ada"
+      }
+    ],
+    "explanation": "TDV explains ada as fully performing an act of worship within its prescribed time; performing it after that time is qada.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-037",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "0c174f87c7188131877e9113bde113fd18ce2fa09511a94d284ae87b76ac3014",
+    "question": "What is the general term for someone who follows an imam in congregational Salah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Muqtadi"
+      },
+      {
+        "id": "o2",
+        "text": "Munfarid"
+      },
+      {
+        "id": "o3",
+        "text": "Muwaqqit"
+      },
+      {
+        "id": "o4",
+        "text": "Muhtasib"
+      }
+    ],
+    "explanation": "A muqtadi follows the imam. Terms such as masbuq and mudrik further describe the circumstances of joining the prayer.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-038",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "c8ef1728003a88666073588b54b94db80fd150cd13f1fc20c9d943a0fa482cde",
+    "question": "What term describes someone praying alone without following an imam?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Muqtadi"
+      },
+      {
+        "id": "o2",
+        "text": "Munfarid"
+      },
+      {
+        "id": "o3",
+        "text": "Masbuq"
+      },
+      {
+        "id": "o4",
+        "text": "Mudrik"
+      }
+    ],
+    "explanation": "A munfarid prays individually; someone following an imam is a muqtadi.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-039",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "fb62c054f2e45120c798128442d10a5a07b37f7765824aea1ac0459fea72eae8",
+    "question": "Which term describes cleaning away residue after using the toilet?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Istikharah"
+      },
+      {
+        "id": "o2",
+        "text": "Istisqa"
+      },
+      {
+        "id": "o3",
+        "text": "Istinja"
+      },
+      {
+        "id": "o4",
+        "text": "Istifta"
+      }
+    ],
+    "explanation": "Istinja is physical cleansing after using the toilet, considered separately from ritual purification associated with wudu.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-040",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "95f1860c091d6ce87aab8782180f7465138760f173add4d5577a56178202114a",
+    "question": "Which term describes performing an act of worship after its prescribed time has passed?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ada"
+      },
+      {
+        "id": "o2",
+        "text": "I'adah"
+      },
+      {
+        "id": "o3",
+        "text": "Ihram"
+      },
+      {
+        "id": "o4",
+        "text": "Qada"
+      }
+    ],
+    "explanation": "Qada denotes performing an act of worship after its time has passed. This definition does not make delaying it without an excuse appropriate.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-041",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "51f9fa5d46998e79c6e7a27b535461d9ec589c067470caea21848ce3184764cd",
+    "question": "Which concept in Islamic ethical literature collectively describes human virtues and honorable conduct?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Muruwwah"
+      },
+      {
+        "id": "o2",
+        "text": "Riya"
+      },
+      {
+        "id": "o3",
+        "text": "Namimah"
+      },
+      {
+        "id": "o4",
+        "text": "Ujub"
+      }
+    ],
+    "explanation": "In the Islamic period, muruwwah came to encompass human and moral virtues and is not limited to physical strength.",
+    "batchId": "general-022-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

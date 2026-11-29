@@ -1,0 +1,704 @@
+[
+  {
+    "id": "new74-history-007",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "a32883cc8bf9ee442c3fe58b2b3a34cf45d5eba7416c08dbd8c478a90c709c93",
+    "question": "How does TDV explain the impact of Al-Khwarizmi's algebra book on the history of science?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "It made algebra a subdivision of astronomy"
+      },
+      {
+        "id": "o2",
+        "text": "It introduced all algebraic symbols in their present form"
+      },
+      {
+        "id": "o3",
+        "text": "It helped distinguish algebra from arithmetic as a named field"
+      },
+      {
+        "id": "o4",
+        "text": "It removed geometric proofs from algebra"
+      }
+    ],
+    "explanation": "The work played a foundational role in algebra's development as a distinct discipline. This does not mean that no algebraic knowledge existed before it.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-008",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "17391b6f58a665bd38bff812d2cbce9a6fa834bfcd842b4c47dbea6bb5240878",
+    "question": "What was one reason Ulugh Beg prepared his own astronomical tables?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "To use a single calendar in measurements"
+      },
+      {
+        "id": "o2",
+        "text": "To change the names of different cities"
+      },
+      {
+        "id": "o3",
+        "text": "To arrange stars only by brightness"
+      },
+      {
+        "id": "o4",
+        "text": "To correct measurement errors he found in an earlier set of tables"
+      }
+    ],
+    "explanation": "TDV describes Ulugh Beg preparing his own zij to correct errors and omissions he identified in the Zij-i Ilkhani he had used.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-009",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1a61e62a2a6f360dd323093b8b66062843f47944d30884807b058c07fb8da69f",
+    "question": "What does the first book of Al-Qanun fi Al-Tibb, titled Al-Kulliyyat, primarily address?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The general principles of medicine"
+      },
+      {
+        "id": "o2",
+        "text": "Preparing compound medicines"
+      },
+      {
+        "id": "o3",
+        "text": "Diseases specific to individual organs"
+      },
+      {
+        "id": "o4",
+        "text": "The properties of single medicines"
+      }
+    ],
+    "explanation": "The first book begins with general and theoretical medical principles. Medicines and organ-specific diseases are discussed separately in the other books.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-010",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "dc0044b88254fe1e201d6596ae88c49d8fc618f1742a9a7389ed61e9599646cf",
+    "question": "Whom does TDV identify as the physician who corrected an account of pulmonary circulation in a commentary on Al-Qanun's anatomy section?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ibn Rushd"
+      },
+      {
+        "id": "o2",
+        "text": "Ibn Al-Nafis"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Zahrawi"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Bakr Al-Razi"
+      }
+    ],
+    "explanation": "TDV highlights Ibn Al-Nafis's anatomy commentary for its correction concerning circulation through the lungs.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-011",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "e9fe9fa924c5d099e2b8af079f32dc32d0b4ee9636e0c14cdbdadeaaacd54d98",
+    "question": "Which widespread belief did Al-Biruni test in his experiments involving emeralds?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "That emeralds absorb all poison"
+      },
+      {
+        "id": "o2",
+        "text": "That emeralds never lose their color in fire"
+      },
+      {
+        "id": "o3",
+        "text": "That emeralds blind snakes"
+      },
+      {
+        "id": "o4",
+        "text": "That emeralds attract iron"
+      }
+    ],
+    "explanation": "TDV describes Al-Biruni testing and rejecting the claim that emeralds blind snakes through observation and experiment.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-012",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "261ed772708b784ef68aa3209f09fed6377f477567f3b4b0976eaeab82062b05",
+    "question": "How does TDV express the principal teaching aim of Kutadgu Bilig?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Recording historical events by year"
+      },
+      {
+        "id": "o2",
+        "text": "Tracing rulers' family trees"
+      },
+      {
+        "id": "o3",
+        "text": "Explaining the grammar of religious texts"
+      },
+      {
+        "id": "o4",
+        "text": "Showing the path to happiness in both worlds"
+      }
+    ],
+    "explanation": "The work considers a person's relationships with the self, society and the state within the framework of a virtuous life.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-013",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "b22e5cf686dc02a1635eef702501369cbdd2d920f8fa4195b908ec38bb782ac1",
+    "question": "In which verse form is the main part of Kutadgu Bilig written?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mathnawi"
+      },
+      {
+        "id": "o2",
+        "text": "Ghazal"
+      },
+      {
+        "id": "o3",
+        "text": "Ruba'i"
+      },
+      {
+        "id": "o4",
+        "text": "Qasidah"
+      }
+    ],
+    "explanation": "TDV states that the main text is in mathnawi form, while noting additional passages in different forms at the end.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-014",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "413625c3fffc92ee50aebff2a29a5b56054cce8910022c59748323fea16b1e8a",
+    "question": "Whose works are central to the great philosophical heritage reworked in Ibn Sina's Al-Shifa?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ibn Khaldun's"
+      },
+      {
+        "id": "o2",
+        "text": "Aristotle's"
+      },
+      {
+        "id": "o3",
+        "text": "Katib Celebi's"
+      },
+      {
+        "id": "o4",
+        "text": "Nizam Al-Mulk's"
+      }
+    ],
+    "explanation": "TDV relates Al-Shifa to a critical reworking of Aristotle's corpus, explaining that it is not merely a reproduction.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-015",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "f2c407a85799585ceb6dc8641c9b797f7950bc78e60e24019cd1a9b213e19903",
+    "question": "Who is prominent as Rumi's scribe and first successor in the composition of the Mathnawi?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Suleyman Celebi"
+      },
+      {
+        "id": "o2",
+        "text": "Katib Celebi"
+      },
+      {
+        "id": "o3",
+        "text": "Husam Al-Din Celebi"
+      },
+      {
+        "id": "o4",
+        "text": "Ashik Celebi"
+      }
+    ],
+    "explanation": "TDV's account of the Mathnawi's composition describes Husam Al-Din Celebi's request and his work as a scribe.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Named Mesnevi entry supports the source’s scribe/first-halife wording; the Selahaddin-i Zerkub entry gives succession/deputy chronology. Keep the source question unchanged and seek editorial review of the unqualified first-successor wording."
+    }
+  },
+  {
+    "id": "new74-history-016",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "105ce85c0d3af258895daa3af81431140f56b96da8a528fdc9ef617381f18d80",
+    "question": "What reason is given for writing the second endowment deed for the Bayezid II Complex in Edirne in Turkish?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "To make presenting it to the ruler easier"
+      },
+      {
+        "id": "o2",
+        "text": "To avoid using the Arabic copy in teaching"
+      },
+      {
+        "id": "o3",
+        "text": "To give the endowment a new founding date"
+      },
+      {
+        "id": "o4",
+        "text": "To help the endowment's staff understand the text"
+      }
+    ],
+    "explanation": "TDV connects the Turkish deed with enabling staff to understand the text; the document also lists the officials and their wages.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-017",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "5899137636a42ac421e6334f91e208a0aa95df5f6650bd1279df6743882984b9",
+    "question": "Which architect's name is inscribed on the portal of the Ince Minareli Madrasa?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Koluk ibn Abdullah"
+      },
+      {
+        "id": "o2",
+        "text": "Mimar Sinan"
+      },
+      {
+        "id": "o3",
+        "text": "Sedefkar Mehmed Agha"
+      },
+      {
+        "id": "o4",
+        "text": "Acem Ali"
+      }
+    ],
+    "explanation": "TDV distinguishes the patron Sahib Ata from the architect and identifies Koluk ibn Abdullah as the architect according to the portal inscription.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-018",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "c3ff24600156e1680956a00080df68a6386269a056817ee6c3a877bc40f2094e",
+    "question": "Which decorative feature gives the Sircali Madrasa in Konya its common name?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Wooden lattices on its exterior"
+      },
+      {
+        "id": "o2",
+        "text": "The use of glazed brick and tiles"
+      },
+      {
+        "id": "o3",
+        "text": "Being clad entirely in white marble"
+      },
+      {
+        "id": "o4",
+        "text": "Lead sheets on its roof"
+      }
+    ],
+    "explanation": "The madrasa's name is associated with the glazed bricks and tiles used in its decoration.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-019",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "16b108e1f6dc49ebf20281456f8eadd8d6036a77a2b0cc53dbb19362f5d4f11b",
+    "question": "What is the principal support arrangement beneath the Suleymaniye Mosque's central dome?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "A hexagonal arrangement on six piers"
+      },
+      {
+        "id": "o2",
+        "text": "An octagonal arrangement on eight columns"
+      },
+      {
+        "id": "o3",
+        "text": "Four massive supports and the arches between them"
+      },
+      {
+        "id": "o4",
+        "text": "Transverse arches on two massive piers"
+      }
+    ],
+    "explanation": "TDV describes the main dome's substructure as four massive supports with arches spanning them.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-020",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d22ed91fd48fc147b67e4e39e43699ad66e5ec951ea469e641e3ce300fc1c66b",
+    "question": "For which number of minarets is the Sultan Ahmed Mosque known?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Two"
+      },
+      {
+        "id": "o2",
+        "text": "Four"
+      },
+      {
+        "id": "o3",
+        "text": "Eight"
+      },
+      {
+        "id": "o4",
+        "text": "Six"
+      }
+    ],
+    "explanation": "TDV describes the Sultan Ahmed Mosque's six-minaret arrangement among its notable features.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-021",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1eee907d6e17e3a0f7c1aa89e597413f62391baac5d8d0d8be07ed3450f32192",
+    "question": "Which art transfers paint patterns from the surface of water thickened with gum tragacanth onto paper?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ebru"
+      },
+      {
+        "id": "o2",
+        "text": "Tezhip"
+      },
+      {
+        "id": "o3",
+        "text": "Kundekari"
+      },
+      {
+        "id": "o4",
+        "text": "Calligraphy"
+      }
+    ],
+    "explanation": "In ebru, patterns formed by paint on the water's surface are transferred to paper. This technique distinguishes it from the other decorative arts.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-022",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "12117f5cfc00f9654427ccc29ccf198b536b4faee835ae4a1683bb250908af20",
+    "question": "What is the main purpose of adding gum tragacanth to water in a traditional ebru tray?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Dissolving the paper entirely"
+      },
+      {
+        "id": "o2",
+        "text": "Thickening the water so that the paints do not sink"
+      },
+      {
+        "id": "o3",
+        "text": "Making the paint invisible"
+      },
+      {
+        "id": "o4",
+        "text": "Turning the water permanently black"
+      }
+    ],
+    "explanation": "Gum tragacanth increases the water's viscosity so that the sprinkled paints can form patterns on its surface.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-023",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "9647965bddea3a8e63930f7b93bdb03894242abb6b2d69f26a403a9784355da7",
+    "question": "What is the art of decorating manuscripts and calligraphic panels with gold and colored ornament called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ebru"
+      },
+      {
+        "id": "o2",
+        "text": "Kundekari"
+      },
+      {
+        "id": "o3",
+        "text": "Tezhip"
+      },
+      {
+        "id": "o4",
+        "text": "Bookbinding"
+      }
+    ],
+    "explanation": "Tezhip is the decoration of books and panels with gold and various colors. It is distinct from the art of writing the lettering itself beautifully.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-024",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "fa98881bc9322e0e1686db4cbd05b893d0bc69ccbe7f7becf9252a376bd92723",
+    "question": "What term is used for an artist who practices tezhip?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mujallid"
+      },
+      {
+        "id": "o2",
+        "text": "Khattat"
+      },
+      {
+        "id": "o3",
+        "text": "Musawwir"
+      },
+      {
+        "id": "o4",
+        "text": "Mudhahhib"
+      }
+    ],
+    "explanation": "TDV calls a tezhip artist a mudhahhib. A mujallid works in bookbinding, while a mudarris is a teacher.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Uses the technical Arabic-derived artist labels to avoid revealing the answer through an explanatory English title; preserve review of language difficulty."
+    }
+  },
+  {
+    "id": "new74-history-025",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1c05b65d12c183faccd7b40f0b963ba165d86967e7c523b3369431dd0dbfb094",
+    "question": "What is the basic source of the 'hatayi group' of motifs in tezhip?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Stylized plant forms"
+      },
+      {
+        "id": "o2",
+        "text": "Stylized animal forms"
+      },
+      {
+        "id": "o3",
+        "text": "Letter-based designs"
+      },
+      {
+        "id": "o4",
+        "text": "Geometric interlacing made of straight lines"
+      }
+    ],
+    "explanation": "Motifs such as leaves, pench and hatayi arise from simplifying particular features of plants into an artistic style.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-history-026",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "a903ca9ff27aa36b87f5f436d10ce6d35b1234c53f4cf63d226fc7791c43ce3f",
+    "question": "Which visual feature of classical miniature painting is noted by TDV?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Shrinking distant objects through single-viewpoint perspective"
+      },
+      {
+        "id": "o2",
+        "text": "Not creating depth through light and shade"
+      },
+      {
+        "id": "o3",
+        "text": "Building transparent layers in oil paint"
+      },
+      {
+        "id": "o4",
+        "text": "Giving volume through raised figures"
+      }
+    ],
+    "explanation": "Miniatures may be small and colorful; the classical mode of representation does not use light and shade to create volume and depth.",
+    "batchId": "history-021-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

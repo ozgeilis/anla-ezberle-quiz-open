@@ -90,3 +90,9 @@ no hosted bank/flag changed. The new SQL rerun is pending.
 Real Chromium at commit 13a48e8 passed tr-TR/en-US/fr-FR guest views, device/manual
 language behavior and live invitation-code preservation. This does not exercise
 signed-in English live gameplay. All English release-readiness gates remain false.
+
+The corrected isolated fixture passed in run 46299555988 at d60eccc. The forward
+field, repeated application, exact rollback, unexpected-definition rejection,
+pre-reveal secrecy and original room/profile/reward records all passed. The same
+code passed full localization/browser CI 46299555976. This supersedes the pending
+SQL rerun note above; no hosted migration or release flag was applied.

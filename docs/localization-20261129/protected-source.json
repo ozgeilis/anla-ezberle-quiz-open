@@ -108,7 +108,7 @@
     "migration": "20261129190033_live_content_scope_localization.sql",
     "behavior": "add contentScope from immutable room dataset; exact function hash guard",
     "appliedToHosted": false,
-    "isolatedAcceptance": "pending CI"
+    "isolatedAcceptance": "passed 46299555988 at d60eccc"
   },
   "liveTypeBoundary": "Only optional contentScope response metadata added; all existing type fields preserved. Source byte comparison after removing this addition is recorded in online-result-boundaries.json."
 }
