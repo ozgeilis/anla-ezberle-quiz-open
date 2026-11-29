@@ -1,9 +1,12 @@
+import { presentPreferenceText } from "../../localization/preference-presentation";
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { Platform, Switch, View } from "react-native";
 import { Button, Card, Icon, Tap, Txt } from "../../components/ui";
 import { colors as c, useTheme } from "../../theme/tokens";
 import { useSound } from "./SoundProvider";
 export function SoundSettings() {
+  const { t: tr, language, locale } = useLanguage();
   const {
       preferences: p,
       ready,
@@ -75,12 +78,15 @@ export function SoundSettings() {
             {title}
           </Txt>
           <Txt size={14} weight="heavy" color={t.accent}>
-            %{Math.round(value * 100)}
+            {new Intl.NumberFormat(locale, {
+              style: "percent",
+              maximumFractionDigits: 0,
+            }).format(value)}
           </Txt>
         </View>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <Tap
-            label={`${title} azalt`}
+            label={tr("sound.decrease", { title })}
             onPress={() => adjust(-0.1)}
             disabled={disabled || value <= 0}
             style={{
@@ -104,7 +110,10 @@ export function SoundSettings() {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(value * 100)}
-            aria-valuetext={`%${Math.round(value * 100)}`}
+            aria-valuetext={new Intl.NumberFormat(locale, {
+              style: "percent",
+              maximumFractionDigits: 0,
+            }).format(value)}
             accessibilityActions={[
               { name: "increment" },
               { name: "decrement" },
@@ -131,7 +140,7 @@ export function SoundSettings() {
             />
           </View>
           <Tap
-            label={`${title} artır`}
+            label={tr("sound.increase", { title })}
             onPress={() => adjust(0.1)}
             disabled={disabled || value >= 1}
             style={{
@@ -151,22 +160,22 @@ export function SoundSettings() {
   return (
     <Card style={{ gap: 10 }}>
       <Txt accessibilityRole="header" size={21} weight="heavy">
-        Ses Efektleri
+        {tr("sound.effects")}
       </Txt>
       <Txt size={13} color={t.muted}>
-        Küçük sesler, keyifli keşifler. Tercihlerin yalnız bu cihazda saklanır.
+        {tr("sound.hint")}
       </Txt>
       {toggle(
-        "Ses Efektleri",
+        tr("sound.effects"),
         p.effectsEnabled,
         (v) => {
           void save({ effectsEnabled: v });
         },
         "volume-2",
       )}
-      {volume("Efekt Ses Seviyesi", p.effectsVolume, "effectsVolume")}
+      {volume(tr("sound.volume"), p.effectsVolume, "effectsVolume")}
       <Button
-        title="Efekti dene"
+        title={tr("sound.try")}
         variant="outline"
         icon="volume-2"
         compact
@@ -178,7 +187,7 @@ export function SoundSettings() {
       />
       {saving && (
         <Txt size={12} color={t.muted} accessibilityLiveRegion="polite">
-          Ses tercihin kaydediliyor…
+          {tr("sound.saving")}
         </Txt>
       )}
       {!!error && (
@@ -187,22 +196,20 @@ export function SoundSettings() {
           color={t.dark ? c.softCoral : c.danger}
           accessibilityRole="alert"
         >
-          {error}
+          {presentPreferenceText(language, error)}
         </Txt>
       )}
       {!ready && (
         <Button
-          title="Ses ayarlarını yeniden oku"
+          title={tr("sound.retry")}
           compact
           variant="outline"
           onPress={() => void retry()}
         />
       )}
       <Txt size={12} color={t.muted}>
-        Kısa oyun efektleri ve zamanlayıcı sesi uygulama arka plandayken durur.{" "}
-        {Platform.OS === "web"
-          ? "Web’de ses, tarayıcının izin verdiği kullanıcı etkileşiminden sonra başlar; cihazın sessiz modundaki davranış tarayıcıya bağlıdır."
-          : "Telefonun sessiz modu aşılmaz."}
+        {tr("sound.background")}{" "}
+        {Platform.OS === "web" ? tr("sound.web") : tr("sound.silent")}
       </Txt>
     </Card>
   );

@@ -1,3 +1,5 @@
+import prophetsBatch002 from "./en-batch-prophets-002.json";
+import quranBatch002 from "./en-batch-quran-002.json";
 import generalBatch001 from "./en-batch-general-001.json";
 import historyBatch001 from "./en-batch-history-001.json";
 import prophetsBatch001 from "./en-batch-prophets-001.json";
@@ -35,9 +37,11 @@ export const englishSampleTranslations: readonly QuestionTranslation[] = [
 export const englishTranslations: readonly QuestionTranslation[] = [
   ...englishSampleTranslations,
   ...quranBatch001,
+  ...quranBatch002,
   ...generalBatch001,
   ...historyBatch001,
   ...prophetsBatch001,
+  ...prophetsBatch002,
 ];
 const byId = new Map(englishTranslations.map((row) => [row.id, row]));
 /** Translation completeness is separate from frozen Turkish editorial approval. */

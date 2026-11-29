@@ -1,9 +1,10 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Avatar } from "../../components/game/Artwork";
 import { Icon, Tap, Txt } from "../../components/ui";
-import { avatarCatalog, avatarName } from "../../domain/profile/avatars";
+import { avatarCatalog } from "../../domain/profile/avatars";
 import { colors as c, gradients, shadows, useTheme } from "../../theme/tokens";
 
 export function AvatarChoices({
@@ -17,6 +18,7 @@ export function AvatarChoices({
   busy: boolean;
   onSelect: (avatar: number) => void;
 }) {
+  const { t: tr } = useLanguage();
   const theme = useTheme();
   return (
     <>
@@ -43,19 +45,21 @@ export function AvatarChoices({
         </View>
         <View style={{ flex: 1, gap: 3 }}>
           <Txt size={10} color={c.tealLight} weight="bold">
-            SEÇTİĞİN KARAKTER
+            {tr("avatar.selected")}
           </Txt>
           <Txt size={18} color={c.white} weight="heavy">
-            {avatarName(selectedAvatar)}
+            {tr(
+              `avatar.${avatarCatalog.find((a) => a.id === selectedAvatar)?.id ?? 0}`,
+            )}
           </Txt>
           <Txt size={12} color={c.gold}>
-            Seçim tamamen senin.
+            {tr("avatar.choice")}
           </Txt>
         </View>
       </LinearGradient>
       <View
         accessibilityRole="radiogroup"
-        accessibilityLabel="Avatar seçimi"
+        accessibilityLabel={tr("avatar.selection")}
         style={{
           flexDirection: "row",
           flexWrap: "wrap",
@@ -69,7 +73,7 @@ export function AvatarChoices({
             <Tap
               key={avatar.id}
               role="radio"
-              label={avatar.name}
+              label={tr(`avatar.${avatar.id}`)}
               selected={selected}
               disabled={busy}
               onPress={() => onSelect(avatar.id)}
@@ -106,8 +110,7 @@ export function AvatarChoices({
         })}
       </View>
       <Txt size={12} color={theme.muted}>
-        Çevrimiçi arkadaşların da görsün istersen, kaydettikten sonra
-        Ayarlar’daki “Avatarını çevrimiçi eşitle” ile uygula.
+        {tr("avatar.syncHint")}
       </Txt>
     </>
   );

@@ -343,3 +343,22 @@ test("Auth presentation translates safe errors, password guidance and cooldowns 
     "Language selection must not restart Auth subscription or verification effects",
   );
 });
+
+test("avatar localization preserves append-only IDs and Turkish names; preference errors remain actionable", async () => {
+  const { avatarCatalog } = await import("../src/domain/profile/avatars");
+  const { presentPreferenceText } =
+    await import("../src/localization/preference-presentation");
+  for (const avatar of avatarCatalog) {
+    assert.equal(translate("tr", `avatar.${avatar.id}`), avatar.name);
+    assert.notEqual(translate("en", `avatar.${avatar.id}`), avatar.name);
+  }
+  assert.equal(
+    presentPreferenceText("en", "Bu ad uygun değil. Başka bir ad seç."),
+    "This name is inappropriate. Choose another name.",
+  );
+  assert.equal(presentPreferenceText("en", ""), "");
+  assert.equal(
+    translate("en", "sound.decrease", { title: "Effects Volume" }),
+    "Decrease Effects Volume",
+  );
+});

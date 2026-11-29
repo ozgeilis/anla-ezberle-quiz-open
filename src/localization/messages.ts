@@ -1,3 +1,4 @@
+import { preferenceMessages } from "./preference-messages";
 import { authMessages } from "./auth-messages";
 import { catalogueMessages } from "./catalogue-messages";
 /** Stable presentation keys. Game IDs, backend keys and error codes stay unchanged. */
@@ -5,6 +6,7 @@ export const messages = {
   tr: {
     ...catalogueMessages.tr,
     ...authMessages.tr,
+    ...preferenceMessages.tr,
     "settings.profile.title": "Profil",
     "settings.profile.subtitle": "Profilini ve avatarını düzenle",
     "settings.sound.title": "Ses",
@@ -45,6 +47,8 @@ export const messages = {
     "nav.inbox": "Davetler ve Bildirimler",
     "nav.unread": "Davetler ve Bildirimler, {count} okunmamış",
     "app.title": "İslami Quiz",
+    "app.title.primary": "İslami",
+    "app.title.secondary": "Quiz",
     "app.subtitle": "İslami Bilgi Oyunu",
     "app.slogan": "Bilgini sına, öğren, ilerle!",
     "nav.home": "Ana Sayfa",
@@ -96,6 +100,7 @@ export const messages = {
   en: {
     ...catalogueMessages.en,
     ...authMessages.en,
+    ...preferenceMessages.en,
     "settings.profile.title": "Profile",
     "settings.profile.subtitle": "Edit your profile and avatar",
     "settings.sound.title": "Sound",
@@ -136,6 +141,8 @@ export const messages = {
     "nav.inbox": "Invitations and notifications",
     "nav.unread": "Invitations and notifications, {count} unread",
     "app.title": "Islamic Quiz",
+    "app.title.primary": "Islamic",
+    "app.title.secondary": "Quiz",
     "app.subtitle": "An Islamic Knowledge Game",
     "app.slogan": "Test your knowledge, learn and progress!",
     "nav.home": "Home",

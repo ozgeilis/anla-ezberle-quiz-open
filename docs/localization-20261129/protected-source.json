@@ -33,7 +33,9 @@
     "src/features/online/authLinks.ts",
     "src/features/online/authCallbackUrl.ts",
     "src/features/online/types.ts",
-    "src/features/online/AccountDeletionScreen.tsx"
+    "src/features/online/AccountDeletionScreen.tsx",
+    "src/domain/profile/avatars.ts",
+    "src/features/audio/SoundProvider.tsx"
   ],
   "v74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
   "liveBackendChanged": false,

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useRef, useState } from "react";
 import {
   Modal,
@@ -27,6 +28,7 @@ export function PersonalizationDialog({
   onClose: () => void;
   presentation?: "modal" | "screen";
 }) {
+  const { t: tr } = useLanguage();
   const { data, updateProfile } = useGame();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -51,14 +53,9 @@ export function PersonalizationDialog({
           : { theme: draft.theme, reduceMotion: draft.reduceMotion },
       );
       if (saved) onClose();
-      else
-        setError(
-          "Kaydedilemedi. Önceki tercihin korundu; yeniden deneyebilir veya vazgeçebilirsin.",
-        );
+      else setError(tr("appearance.error.retryCancel"));
     } catch {
-      setError(
-        "Kaydedilemedi. Önceki tercihin korundu; yeniden deneyebilirsin.",
-      );
+      setError(tr("appearance.error.retry"));
     } finally {
       lock.current = false;
       setBusy(false);
@@ -79,7 +76,7 @@ export function PersonalizationDialog({
     >
       {presentation === "modal" && (
         <Pressable
-          accessibilityLabel="Pencereyi kapat"
+          accessibilityLabel={tr("common.close")}
           accessibilityRole="button"
           onPress={close}
           disabled={busy}
@@ -91,7 +88,7 @@ export function PersonalizationDialog({
         role={presentation === "modal" ? "dialog" : undefined}
         aria-modal={presentation === "modal" || undefined}
         accessibilityLabel={
-          kind === "avatar" ? "Avatar seçimi" : "Görünüm ayarları"
+          kind === "avatar" ? tr("avatar.selection") : tr("appearance.settings")
         }
         style={{
           width: "100%",
@@ -117,7 +114,7 @@ export function PersonalizationDialog({
             }}
           >
             <Tap
-              label="Geri dön"
+              label={tr("common.back")}
               disabled={busy}
               onPress={close}
               style={{
@@ -132,7 +129,7 @@ export function PersonalizationDialog({
               <Icon name="chevron-left" color={theme.accent} />
             </Tap>
             <Txt accessibilityRole="header" size={23} weight="heavy">
-              Tema
+              {tr("settings.theme.title")}
             </Txt>
           </View>
         ) : (
@@ -154,7 +151,7 @@ export function PersonalizationDialog({
                   weight="heavy"
                   style={{ letterSpacing: 2 }}
                 >
-                  SANA ÖZEL
+                  {tr("appearance.personal")}
                 </Txt>
                 <Txt
                   accessibilityRole="header"
@@ -162,11 +159,13 @@ export function PersonalizationDialog({
                   weight="heavy"
                   color={c.white}
                 >
-                  {kind === "avatar" ? "Tarzını seç" : "Görünüm"}
+                  {kind === "avatar"
+                    ? tr("appearance.chooseStyle")
+                    : tr("appearance.title")}
                 </Txt>
               </View>
               <Tap
-                label="Geri dön"
+                label={tr("common.back")}
                 onPress={close}
                 disabled={busy}
                 style={{
@@ -183,8 +182,8 @@ export function PersonalizationDialog({
             </View>
             <Txt size={13} color={c.tealLight}>
               {kind === "avatar"
-                ? "Seni yansıtan karakterle keşfe çık."
-                : "Önce keşfet. Beğendiğinde kaydet."}
+                ? tr("appearance.avatar.hint")
+                : tr("appearance.hint")}
             </Txt>
           </LinearGradient>
         )}
@@ -206,7 +205,7 @@ export function PersonalizationDialog({
           >
             <Icon name="eye" size={19} color={theme.accent} />
             <Txt size={12} color={theme.accent} style={{ flex: 1 }}>
-              Bu bir ön izleme. Tercihin yalnızca Kaydet ile uygulanır.
+              {tr("appearance.draft")}
             </Txt>
           </View>
           {kind === "avatar" ? (
@@ -256,14 +255,14 @@ export function PersonalizationDialog({
           }}
         >
           <Button
-            title={busy ? "Kaydediliyor…" : "Kaydet"}
+            title={busy ? tr("common.saving") : tr("common.save")}
             icon="save"
             variant="mustard"
             disabled={busy}
             onPress={() => void save()}
           />
           <Button
-            title="Vazgeç"
+            title={tr("common.cancel")}
             variant="outline"
             disabled={busy}
             onPress={close}

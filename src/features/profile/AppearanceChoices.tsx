@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { Switch, View, useColorScheme } from "react-native";
 import { Icon, Tap, Txt, s } from "../../components/ui";
@@ -22,13 +23,14 @@ export function AppearanceChoices({
   onSelectTheme: (theme: Profile["theme"]) => void;
   onReduceMotionChange: (reduceMotion: boolean) => void;
 }) {
+  const { t: tr } = useLanguage();
   const theme = useTheme();
   const system = useColorScheme();
   return (
     <>
       <View
         accessibilityRole="radiogroup"
-        accessibilityLabel="Tema ön izlemesi"
+        accessibilityLabel={tr("appearance.preview")}
         style={{ gap: 14 }}
       >
         {presentation === "screen" ? (
@@ -36,10 +38,10 @@ export function AppearanceChoices({
             const selected = selectedTheme === value;
             const label =
               value === "light"
-                ? "Açık Tema ön izlemesi"
+                ? tr("appearance.light.preview")
                 : value === "dark"
-                  ? "Koyu Tema ön izlemesi"
-                  : "Sistem temasını izle";
+                  ? tr("appearance.dark.preview")
+                  : tr("appearance.system.preview");
             return (
               <Tap
                 key={value}
@@ -70,17 +72,17 @@ export function AppearanceChoices({
                 <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
                   <Txt weight="bold" size={15}>
                     {value === "light"
-                      ? "Açık"
+                      ? tr("appearance.light")
                       : value === "dark"
-                        ? "Koyu"
-                        : "Sistem"}
+                        ? tr("appearance.dark")
+                        : tr("appearance.system")}
                   </Txt>
                   <Txt size={12} color={theme.muted}>
                     {value === "system"
-                      ? "Telefonun tema ayarını takip et"
+                      ? tr("appearance.system.detail")
                       : value === "light"
-                        ? "Ferah krem ve zümrüt tonları"
-                        : "Derin teal ve sıcak altın detaylar"}
+                        ? tr("appearance.light.detail")
+                        : tr("appearance.dark.detail")}
                   </Txt>
                 </View>
                 <Icon
@@ -108,8 +110,8 @@ export function AppearanceChoices({
                     role="radio"
                     label={
                       value === "light"
-                        ? "Açık Tema ön izlemesi"
-                        : "Koyu Tema ön izlemesi"
+                        ? tr("appearance.light.preview")
+                        : tr("appearance.dark.preview")
                     }
                     selected={selected}
                     disabled={busy}
@@ -145,7 +147,9 @@ export function AppearanceChoices({
                         style={{ flex: 1 }}
                         color={selected ? theme.goldInk : theme.text}
                       >
-                        {value === "light" ? "Açık Tema" : "Koyu Tema"}
+                        {value === "light"
+                          ? tr("appearance.light.title")
+                          : tr("appearance.dark.title")}
                       </Txt>
                       <Icon
                         name={selected ? "check-circle" : "circle"}
@@ -158,7 +162,7 @@ export function AppearanceChoices({
               })}
             </View>
             <Tap
-              label="Sistem temasını izle"
+              label={tr("appearance.system.preview")}
               role="radio"
               selected={selectedTheme === "system"}
               disabled={busy}
@@ -176,7 +180,7 @@ export function AppearanceChoices({
               <View style={[s.row, { gap: 8 }]}>
                 <Icon name="monitor" size={19} color={theme.accent} />
                 <Txt weight="bold" style={{ flex: 1 }}>
-                  Sistem temasını izle
+                  {tr("appearance.system.preview")}
                 </Txt>
                 <Icon
                   name={selectedTheme === "system" ? "check-circle" : "circle"}
@@ -185,8 +189,11 @@ export function AppearanceChoices({
                 />
               </View>
               <Txt size={12} color={theme.muted}>
-                Cihazına göre {system === "dark" ? "koyu" : "açık"} görünüm.
-                Kaydet ile uygulanır.
+                {tr("appearance.system.current", {
+                  theme: tr(
+                    system === "dark" ? "appearance.dark" : "appearance.light",
+                  ),
+                })}
               </Txt>
             </Tap>
           </>
@@ -199,14 +206,14 @@ export function AppearanceChoices({
         ]}
       >
         <View style={{ flex: 1 }}>
-          <Txt weight="bold">Hareketi azalt</Txt>
+          <Txt weight="bold">{tr("appearance.reduceMotion")}</Txt>
           <Txt size={12} color={theme.muted}>
-            Sistem tercihin her zaman gözetilir.
+            {tr("appearance.reduceMotion.detail")}
           </Txt>
         </View>
         <Switch
           disabled={busy}
-          accessibilityLabel="Hareketi azalt"
+          accessibilityLabel={tr("appearance.reduceMotion")}
           value={reduceMotion}
           onValueChange={onReduceMotionChange}
           trackColor={{ true: c.emerald, false: theme.border }}

@@ -72,5 +72,22 @@
     "browserAuthForms": "pending CI",
     "messageKeys": 277,
     "drafts": 160
+  },
+  "authBrowserAttempt": {
+    "run": 46282363561,
+    "conclusion": "failure",
+    "reason": "Test expected inputmode=email, but React Native Web implements keyboardType=email-address with type=email. Assertion corrected; rerun pending.",
+    "applicationTypecheckLintAndFull521Tests": "passed",
+    "v74IsolatedRun": 46282363544,
+    "v74Conclusion": "success"
+  },
+  "preferencePresentation": {
+    "targetedTestsPassed": 19,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "messageKeys": 358,
+    "drafts": 200,
+    "nativeAcceptance": "not performed",
+    "browser": "pending corrected CI"
   }
 }

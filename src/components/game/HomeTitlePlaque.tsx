@@ -18,9 +18,8 @@ const arch =
 
 /** Native content over a local SVG ornament; the existing city stays visible around it. */
 export function HomeTitlePlaque({ dense = false }: { dense?: boolean }) {
-  const { t, language } = useLanguage();
-  const titleLines =
-    language === "tr" ? ["İslami", "Quiz"] : ["Islamic", "Quiz"];
+  const { t } = useLanguage();
+  const titleLines = [t("app.title.primary"), t("app.title.secondary")];
   const id = `home-arch-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const { width, fontScale } = useWindowDimensions();
   const compact = width < 360;

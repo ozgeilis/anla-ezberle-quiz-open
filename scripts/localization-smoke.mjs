@@ -67,11 +67,37 @@ try {
         .getAttribute("aria-checked"),
       "true",
     );
+    await page.goto(`${origin}/settings/sound`);
+    await page
+      .getByRole("heading", { name: "Sound Effects", exact: true })
+      .waitFor();
+    await page
+      .getByRole("button", { name: "Try the sound", exact: true })
+      .waitFor();
+    await page.goto(`${origin}/settings/theme`);
+    await page
+      .getByRole("radio", { name: "Light Theme preview", exact: true })
+      .waitFor();
+    await page
+      .getByRole("radio", { name: "Dark Theme preview", exact: true })
+      .waitFor();
+    await page
+      .getByRole("radio", { name: "Follow system theme", exact: true })
+      .waitFor();
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    );
+    await page.screenshot({
+      path: join(output, `${locale}-english-theme.png`),
+      fullPage: true,
+    });
     await page.goto(`${origin}/online`);
     await page.getByText("Sign in", { exact: true }).first().waitFor();
     const email = page.getByRole("textbox", { name: "Email", exact: true });
     await email.waitFor();
-    assert.equal(await email.getAttribute("inputmode"), "email");
+    assert.equal(await email.getAttribute("type"), "email");
     await page
       .getByRole("button", { name: "Create Account", exact: true })
       .click();
@@ -157,6 +183,7 @@ try {
       manualChoicePersists: true,
       englishCategoryAndDifficultySetup: true,
       englishAuthFormsWithoutSendingCredentials: true,
+      englishSoundAndThemeControls: true,
       incompleteEnglishGameBlocked: true,
     });
     await ctx.close();
