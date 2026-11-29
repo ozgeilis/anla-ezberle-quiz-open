@@ -1,3 +1,5 @@
+import { localizedGameQuestion } from "../../localization/questions/game-presentation";
+import { TranslationUnavailable } from "../../localization/questions/catalog";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { useAds } from "../ads/AdProvider";
 import { oncePerRound, finishBeforeResults } from "../ads/roundCompletion";
@@ -102,19 +104,29 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const [leave, setLeave] = useState(false);
   const disablePrevention = usePreventRemove(!!session, () => setLeave(true));
-  const question = useMemo(
-    () =>
-      session
-        ? gameQuestion(session, session.questionIds[session.cursor] ?? "")
-        : undefined,
-    [session],
-  );
+  // A started solo round retains its question language even if the preference changes.
+  // The local prototype demo remains explicitly Turkish until its own integration gate.
+  const questionLanguage = demo ? "tr" : solo.questionLanguage;
+  const question = useMemo(() => {
+    if (!session) return undefined;
+    try {
+      return localizedGameQuestion(
+        session,
+        session.questionIds[session.cursor] ?? "",
+        questionLanguage,
+      );
+    } catch (error) {
+      if (!(error instanceof TranslationUnavailable)) throw error;
+      return undefined;
+    }
+  }, [session, questionLanguage]);
   const chosen = session?.answers.find((a) => a.questionId === question?.id);
   const openQuestion = solo.openQuestion;
   useEffect(() => {
     if (
       demo ||
       !session ||
+      !question ||
       chosen ||
       session.timingVersion === undefined ||
       session.questionOpenedAt !== undefined
@@ -136,7 +148,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
       if (Platform.OS === "web")
         document.removeEventListener("visibilitychange", open);
     };
-  }, [demo, session, chosen, openQuestion]);
+  }, [demo, session, chosen, openQuestion, question]);
   useAudioObservation(
     session && question
       ? {
@@ -218,17 +230,52 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
     leave || finishing,
     () => void goNext(),
   );
+  const leaveDialog = (
+    <Dialog
+      visible={leave}
+      title={t("quiz.leave.title")}
+      onClose={() => setLeave(false)}
+    >
+      <Txt>{demo ? t("quiz.leave.demo") : t("quiz.leave.solo")}</Txt>
+      <Button title={t("quiz.continue")} onPress={() => setLeave(false)} />
+      <Button
+        title={t("quiz.leave.confirm")}
+        variant="outline"
+        onPress={() => {
+          abandon();
+          disablePrevention();
+          setLeave(false);
+          router.replace(demo ? "/duel" : "/");
+        }}
+      />
+    </Dialog>
+  );
   if (!session || !question)
     return (
       <View style={{ padding: 24, flex: 1, justifyContent: "center", gap: 20 }}>
         <Txt size={26} weight="heavy">
-          {t("quiz.empty.title")}
+          {t(session ? "language.unavailable" : "quiz.empty.title")}
         </Txt>
-        <Txt>{demo ? t("quiz.empty.demo") : t("quiz.empty.solo")}</Txt>
+        <Txt>
+          {session
+            ? t("quiz.translationPaused")
+            : demo
+              ? t("quiz.empty.demo")
+              : t("quiz.empty.solo")}
+        </Txt>
         <Button
-          title={demo ? t("quiz.demo.back") : t("quiz.home")}
-          onPress={() => router.replace(demo ? "/duel" : "/")}
+          title={
+            session
+              ? t("quiz.leave.confirm")
+              : demo
+                ? t("quiz.demo.back")
+                : t("quiz.home")
+          }
+          onPress={() =>
+            session ? setLeave(true) : router.replace(demo ? "/duel" : "/")
+          }
         />
+        {leaveDialog}
       </View>
     );
   const score =
@@ -348,6 +395,13 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
         style={{ flex: 1 }}
         contentContainerStyle={styles.content}
       >
+        {language !== questionLanguage && (
+          <Txt size={12} accessibilityRole="alert">
+            {t("quiz.languageBound", {
+              language: t(`quiz.language.${questionLanguage}`),
+            })}
+          </Txt>
+        )}
         <View style={styles.question}>
           <LinearGradient
             colors={[theme.card, theme.card]}
@@ -540,24 +594,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
           </Txt>
         </View>
       </View>
-      <Dialog
-        visible={leave}
-        title={t("quiz.leave.title")}
-        onClose={() => setLeave(false)}
-      >
-        <Txt>{demo ? t("quiz.leave.demo") : t("quiz.leave.solo")}</Txt>
-        <Button title={t("quiz.continue")} onPress={() => setLeave(false)} />
-        <Button
-          title={t("quiz.leave.confirm")}
-          variant="outline"
-          onPress={() => {
-            abandon();
-            disablePrevention();
-            setLeave(false);
-            router.replace(demo ? "/duel" : "/");
-          }}
-        />
-      </Dialog>
+      {leaveDialog}
     </View>
   );
 }

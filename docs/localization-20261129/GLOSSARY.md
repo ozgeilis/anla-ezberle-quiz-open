@@ -34,7 +34,7 @@ canonical Turkish question. Proper names in citations are not stray Turkish UI.
 The translation files contain no substituted or invented religious references.
 English paraphrases are not presented as an authorised English Qur'an edition.
 
-Current 480 translations are drafts compared with the frozen Turkish text. This
+Current 640 translations are drafts compared with the frozen Turkish text. This
 is not an assertion of independent religious-expert approval. The audit records
 identity/option/reference fingerprints separately from semantic review and release
 approval. Technical recitation terms, historical formal society names and quoted

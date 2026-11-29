@@ -1,3 +1,5 @@
+import type { Language } from "../localization/language";
+import { createRoundLanguages } from "../localization/round-language";
 import { useLanguage } from "../localization/LanguageProvider";
 import { englishReleaseReady } from "../localization/questions/catalog";
 import { QuestionClock, questionLimitMs } from "../domain/game/question-clock";
@@ -45,6 +47,7 @@ interface GameContext {
   getSnapshot(): Pick<GameContext, "data" | "session" | "result">;
   storageError: string | null;
   session: Session | null;
+  questionLanguage: Language;
   result: GameRecord | null;
   saving: boolean;
   start: (
@@ -93,6 +96,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
   const [storageError, setStorageError] = useState<string | null>(null);
   const writable = useRef(false);
   const [session, setSession] = useState<Session | null>(null);
+  const [roundLanguages] = useState(createRoundLanguages);
   const clockRef = useRef<QuestionClock | null>(null);
   const [questionClock, setQuestionClock] = useState<QuestionClock | null>(
     null,
@@ -221,6 +225,8 @@ export function GameProvider({ children }: React.PropsWithChildren) {
           allowReplay: options?.allowReplay,
           quickPlay: options?.quickPlay,
         });
+        if (resultRef.current) roundLanguages.forget(resultRef.current.id);
+        roundLanguages.bind(created.id, language);
         resultRef.current = null;
         setResult(null);
         startNotice.clear();
@@ -234,7 +240,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
         return false;
       }
     },
-    [ready, setCurrent, startNotice, language, translate],
+    [ready, setCurrent, startNotice, language, translate, roundLanguages],
   );
   const openQuestion = useCallback(
     (id: string, cursor: number) => {
@@ -287,7 +293,10 @@ export function GameProvider({ children }: React.PropsWithChildren) {
     if (next.timingVersion !== undefined) delete next.questionOpenedAt;
     setCurrent(next);
   };
-  const abandon = () => setCurrent(null);
+  const abandon = () => {
+    if (sessionRef.current) roundLanguages.forget(sessionRef.current.id);
+    setCurrent(null);
+  };
   const saveResult = async () => {
     const completed = resultRef.current;
     if (!completed) return;
@@ -324,6 +333,8 @@ export function GameProvider({ children }: React.PropsWithChildren) {
             ready,
             storageError,
             session,
+            questionLanguage:
+              roundLanguages.get(session?.id ?? result?.id) ?? language,
             result,
             saving,
             start,

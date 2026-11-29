@@ -223,5 +223,27 @@
     "independentlyExpertApproved": 0,
     "physicalDeviceTested": false,
     "browser": "pending new CI"
+  },
+  "checkpoint480Ci": {
+    "commit": "d3807d92d07c272cc04cc628d1101df8012b72f0",
+    "localizationRun": 46288228336,
+    "v74Run": 46288228291,
+    "conclusion": "success",
+    "fullTestsPassed": 532,
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"]
+  },
+  "soloAndPlayerCheckpoint": {
+    "drafts": 640,
+    "messageKeys": 1181,
+    "targetedPassed": 72,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "preservedCallbackAsts": 34,
+    "soloQuestionProjectionWired": true,
+    "fiveByTenDraftFixture": "passed; unit-only draft opt-in",
+    "completeEnglishGameplayAccepted": false,
+    "prototypeDemoBilingual": false,
+    "browser": "pending new CI",
+    "physicalDeviceTested": false
   }
 }

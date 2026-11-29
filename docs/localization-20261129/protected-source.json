@@ -66,7 +66,11 @@
     "src/features/notifications/device.ts",
     "src/features/notifications/api.ts",
     "src/features/results/presentation.ts",
-    "src/features/results/artwork.ts"
+    "src/features/results/artwork.ts",
+    "src/features/online/safety/rules.ts",
+    "src/features/online/usernames.ts",
+    "src/features/online/safety/useSafetyReady.ts",
+    "src/features/online/SocialIdentityProvider.tsx"
   ],
   "v74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
   "liveBackendChanged": false,
@@ -86,7 +90,11 @@
     "src/features/online/notification-cards/GameInviteCard.tsx",
     "src/features/online/notification-cards/NotificationSectionTabs.tsx",
     "src/features/notifications/NotificationSettings.tsx",
-    "src/app/privacy.tsx"
+    "src/app/privacy.tsx",
+    "src/features/online/PlayersScreen.tsx",
+    "src/features/online/SocialProfile.tsx",
+    "src/features/online/safety/PlayerSafetyActions.tsx",
+    "src/features/online/safety/BlockedPlayersScreen.tsx"
   ],
   "deletionViewBoundaryCheck": "deletion-boundary.json: erase/finishLocal equivalent after normalizing UI confirmation word"
 }

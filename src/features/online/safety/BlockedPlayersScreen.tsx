@@ -1,3 +1,5 @@
+import { useLanguage } from "../../../localization/LanguageProvider";
+import { presentSocialText } from "../../../localization/social-presentation";
 import React, { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
@@ -22,6 +24,7 @@ export function BlockedPlayersScreen() {
   );
 }
 function BlockedPlayers({ actor }: { actor?: string }) {
+  const { language, t: tr } = useLanguage();
   const router = useRouter(),
     ready = useSafetyReady(actor);
   const [players, setPlayers] = useState<BlockedPlayer[]>([]),
@@ -75,27 +78,27 @@ function BlockedPlayers({ actor }: { actor?: string }) {
     }
   };
   return (
-    <Page title="Engellenen Oyuncular">
+    <Page title={tr("players.blocked")}>
       <View style={{ gap: 12 }}>
         <Button
-          title="Oyunculara dön"
+          title={tr("safety.playersBack")}
           variant="outline"
           onPress={() => router.replace("/online/players")}
         />
         {!actor ? (
-          <Txt>Kalıcı hesabınla giriş yap.</Txt>
+          <Txt>{tr("safety.signIn")}</Txt>
         ) : !ready ? (
-          <Txt>Oyuncu güvenliği servisi henüz kullanılamıyor.</Txt>
+          <Txt>{tr("safety.unavailable")}</Txt>
         ) : (
           <>
             <Button
-              title="Listeyi yenile"
+              title={tr("players.refresh")}
               variant="outline"
               disabled={busy}
               onPress={() => setRevision((n) => n + 1)}
             />
-            {!loaded && !message && <Txt>Engellenen oyuncular yükleniyor…</Txt>}
-            {loaded && !players.length && <Txt>Engellediğin oyuncu yok.</Txt>}
+            {!loaded && !message && <Txt>{tr("safety.loading")}</Txt>}
+            {loaded && !players.length && <Txt>{tr("safety.empty")}</Txt>}
             {players.map((p) => (
               <Card key={p.id} style={{ gap: 8 }}>
                 <View
@@ -113,7 +116,7 @@ function BlockedPlayers({ actor }: { actor?: string }) {
                 </View>
                 <Button
                   compact
-                  title="Engeli Kaldır"
+                  title={tr("safety.unblock")}
                   variant="outline"
                   disabled={busy}
                   onPress={() => void unblock(p.id)}
@@ -122,7 +125,11 @@ function BlockedPlayers({ actor }: { actor?: string }) {
             ))}
           </>
         )}
-        {!!message && <Txt accessibilityLiveRegion="polite">{message}</Txt>}
+        {!!message && (
+          <Txt accessibilityLiveRegion="polite">
+            {presentSocialText(language, message)}
+          </Txt>
+        )}
       </View>
     </Page>
   );

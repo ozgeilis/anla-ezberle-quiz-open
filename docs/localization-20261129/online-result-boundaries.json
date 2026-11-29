@@ -96,6 +96,81 @@
       "file": "src/features/quiz/QuestionCountdown.tsx",
       "name": "update",
       "astSha256": "d52e0667c9ff1db13f0378375f425db31038438900a94e65f50f09b95fba38bd"
+    },
+    {
+      "file": "src/storage/GameProvider.tsx",
+      "name": "getSnapshot",
+      "astSha256": "cbfbc120c5b8a753f3f3cdbecc26e7cca9a6eb9716dc08f4de0279a786d363eb"
+    },
+    {
+      "file": "src/storage/GameProvider.tsx",
+      "name": "retryRead",
+      "astSha256": "8007756ab054335222dc5b5d6b044f1da18c7a9bd5e46dc9f56b85c4fa4e3668"
+    },
+    {
+      "file": "src/storage/GameProvider.tsx",
+      "name": "commit",
+      "astSha256": "89bba8f4a3d7e199a02dd8dfefbfcd625746c213ce6bcbcde965138291cbcd2b"
+    },
+    {
+      "file": "src/storage/GameProvider.tsx",
+      "name": "setCurrent",
+      "astSha256": "aa0c65ef09317cc95144362e8e773f9491bacafea9badfdcdcb23291e7278f6b"
+    },
+    {
+      "file": "src/storage/GameProvider.tsx",
+      "name": "openQuestion",
+      "astSha256": "b9ffb090975bc6ed451d04f441b1ad9167e8af3a8097ebbb4448ce85720d4faf"
+    },
+    {
+      "file": "src/storage/GameProvider.tsx",
+      "name": "answer",
+      "astSha256": "82ebae55b1443e7f0af33bc64a436e38f30fc9af68225a7858b00863a733a70f"
+    },
+    {
+      "file": "src/storage/GameProvider.tsx",
+      "name": "expire",
+      "astSha256": "6ab99daa406e1d8295625af071e0c7aa6a8b42ac536acb65b520faa923c4455b"
+    },
+    {
+      "file": "src/storage/GameProvider.tsx",
+      "name": "next",
+      "astSha256": "ab2aa3c6b6c762c63f212966a4bee9a27fb1d1681573b08b5643640e5b1e625f"
+    },
+    {
+      "file": "src/storage/GameProvider.tsx",
+      "name": "saveResult",
+      "astSha256": "ee4f74cbbedfa30f2d7eb7e8ddcc8ec1296a3918e9c5c96555118b0565bf58cc"
+    },
+    {
+      "file": "src/storage/GameProvider.tsx",
+      "name": "finish",
+      "astSha256": "66b6f2b0113a08dba145ce31c89ac8beef0d817c6000fc6b25a804e25e02e612"
+    },
+    {
+      "file": "src/storage/GameProvider.tsx",
+      "name": "updateProfile",
+      "astSha256": "0f5fed9b00adaa740b4a43e46f2c4da4823a526d617cb0d8642dd09a2ee5871d"
+    },
+    {
+      "file": "src/features/online/PlayersScreen.tsx",
+      "name": "action",
+      "astSha256": "6efea9110ff1ca6cc755dae948c31f4451a4805582c9d3222d4fee130d8e331c"
+    },
+    {
+      "file": "src/features/online/SocialProfile.tsx",
+      "name": "save",
+      "astSha256": "ac7f33d169f0f5c3bf0078ed6c3f478a8a4e8e91072aa9e7a3aa5871cb13b36c"
+    },
+    {
+      "file": "src/features/online/safety/PlayerSafetyActions.tsx",
+      "name": "submit",
+      "astSha256": "b9a71bc45be8cdba4a90eb1d32e555695406a1e618fe5519f2f5dcc8eccc7925"
+    },
+    {
+      "file": "src/features/online/safety/BlockedPlayersScreen.tsx",
+      "name": "unblock",
+      "astSha256": "df2542c479a9e36aad2a991bcacabb62ab569d8b559a50c912450a3fabc2ebe3"
     }
   ],
   "note": "Source AST equivalence, not physical or authenticated acceptance."

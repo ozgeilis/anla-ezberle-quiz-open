@@ -1,6 +1,12 @@
 /** Quiz presentation only. Questions, clocks, answer indices and round completion are unchanged. */
 export const quizMessages = {
   tr: {
+    "quiz.translationPaused":
+      "Bu sorunun onaylı çevirisi bulunamadı. Yanıtların korunuyor; görünmeyen soru için sayaç başlatılmadı.",
+    "quiz.languageBound":
+      "Bu turun soruları {language} olarak devam eder. Yeni dil sonraki turda uygulanır.",
+    "quiz.language.tr": "Türkçe",
+    "quiz.language.en": "İngilizce",
     "quiz.subtitle": "İslami Bilgi Yarışması",
     "quiz.demo.player": "Yerel Demo · Oyuncu {slot}",
     "quiz.demo": "Yerel demo",
@@ -47,6 +53,12 @@ export const quizMessages = {
     "quiz.timer.title": "KALAN SÜRE",
   },
   en: {
+    "quiz.translationPaused":
+      "An approved translation for this question is unavailable. Your answers are retained; the timer has not started for the hidden question.",
+    "quiz.languageBound":
+      "This round's questions remain in {language}. Your selected language applies to the next round.",
+    "quiz.language.tr": "Turkish",
+    "quiz.language.en": "English",
     "quiz.subtitle": "Islamic Knowledge Quiz",
     "quiz.demo.player": "Local Demo · Player {slot}",
     "quiz.demo": "Local demo",

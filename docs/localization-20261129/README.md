@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-480 question drafts, 0 release-approved; 1,085 typed UI message keys. Phone-language
+640 question drafts, 0 release-approved; 1,181 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 2,520 questions plus quiz/online/live question presentation and
+gameplay is not ready: 2,360 questions plus remaining online/live presentation and
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -71,11 +71,11 @@ Four subsequent batches add 20 distinct drafts per original category; a second s
 of 20 per category brings the total to 240; a third batch of 20 per category brings it to 320. The batch
 exporter skips every existing draft and refuses to overwrite prior evidence.
 
-All 480 were compared against the frozen Turkish wording while drafting. Identity,
+All 640 were compared against the frozen Turkish wording while drafting. Identity,
 source fingerprint, source version, distinct option text, correct-option identity
 and interpolation validation passed. These checks are not proof of religious or
 linguistic correctness. Independent expert approval: zero; release-approved English
-questions: zero. The 2,520 remaining questions have **not** been translated. No fake
+questions: zero. The 2,360 remaining questions have **not** been translated. No fake
 English copies, source regeneration, per-language IDs or answer-key changes were made.
 
 The initial sample intentionally includes old corrected option-ID arrangements;
@@ -216,8 +216,8 @@ notification read state, request body or provider subscription was changed.
 
 ## Remaining mandatory work
 
-1. Finish sample semantic/source review, then translate the other 2,520 questions in
-   traceable batches without regenerating the current 480. Mark ambiguous items for
+1. Finish sample semantic/source review, then translate the other 2,360 questions in
+   traceable batches without regenerating the current 640. Mark ambiguous items for
    review; approve only genuinely reviewed content.
 2. Complete every remaining UI/domain/error/email/notification message and dynamic
    date/number formatting. The candidate inventory still contains untranslated text.
@@ -337,3 +337,37 @@ result/ad tests passed before the last content-only additions; TypeScript and wh
 repository lint are checked again for the final source. Existing 400-draft commit
 8256621 passed localization CI 46287292256 and isolated v74 CI 46287292243.
 Physical iOS/Android and native-language acceptance have not been performed.
+
+## Solo renderer and player safety checkpoint
+
+The solo quiz renderer now projects approved question content using the language
+bound at round creation. The binding is ephemeral presentation state: it never
+changes a Session/GameRecord, question ID, answer key, persisted schema or Auth key.
+Changing the preference does not rebind the active round. Missing content pauses
+presentation without opening an invisible question's clock or sending a hidden
+answer; leaving still requires the ordinary confirmation. The prototype local demo
+remains explicitly Turkish and is not accepted as bilingual.
+
+A five-round/50-question unit fixture projects draft English content only with the
+explicit unit-only opt-in. Canonical and presented paths finish with identical
+answers, records and XP; normal application calls do not opt into drafts. This is
+not physical or complete English gameplay acceptance. English release stays blocked.
+
+Player search, social profile, block/unblock/report and validation guidance gained
+92 typed key pairs; four round-language labels were also added (1,181 keys total).
+Report identifiers, validation rules, identity checks and transport callbacks remain
+unchanged. Two duplicate error translations were aligned with the original server
+message catalog after the existing parity test caught the ambiguity. The corrected
+72-test localization/game/timer/safety/ad suite, TypeScript and whole-repo lint pass.
+34 online, profile, safety and scoring/persistence callback ASTs match the earlier
+source (online-result-boundaries.json). The start/abandon changes only bind/forget
+presentation language; the question selection, persistence and finish commands stay
+canonical. Signed-in safety/native acceptance remains pending.
+
+Sixth and seventh 20-question batches per category bring the total to 640 drafts,
+160 per original category. Frozen Turkish source, answer IDs, source/version hashes
+and question count remain unchanged. Specific rendering/cultural-name adaptations
+are flagged. Release-approved English questions: zero; 2,360 remain untranslated.
+The preceding d3807d9 source passed localization CI 46288228336 (532 tests and real
+three-locale Chromium) and isolated v74 acceptance 46288228291. New guest
+player/blocked-screen browser checks await this checkpoint's CI.

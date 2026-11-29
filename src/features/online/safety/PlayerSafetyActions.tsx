@@ -1,3 +1,5 @@
+import { useLanguage } from "../../../localization/LanguageProvider";
+import { presentSocialText } from "../../../localization/social-presentation";
 import React, { useEffect, useRef, useState } from "react";
 import { TextInput, View } from "react-native";
 import { Button, Dialog, TextAction, Txt } from "../../../components/ui";
@@ -14,6 +16,7 @@ export function PlayerSafetyActions({
   player: { id: string; name: string };
   onBlocked?: () => void;
 }) {
+  const { language, t: tr } = useLanguage();
   const t = useTheme();
   const ready = useSafetyReady(actor);
   const [dialog, setDialog] = useState<"block" | "report" | null>(null);
@@ -72,7 +75,7 @@ export function PlayerSafetyActions({
         }}
       >
         <TextAction
-          title="Engelle"
+          title={tr("safety.block")}
           disabled={busy || !ready}
           onPress={() => {
             setMessage("");
@@ -80,7 +83,7 @@ export function PlayerSafetyActions({
           }}
         />
         <TextAction
-          title="Şikâyet Et"
+          title={tr("safety.report")}
           disabled={busy || !ready}
           onPress={() => {
             setMessage("");
@@ -90,36 +93,32 @@ export function PlayerSafetyActions({
       </View>
       {!ready && (
         <Txt size={12} color={t.muted}>
-          Oyuncu güvenliği için sunucu güncellemesi bekleniyor.
+          {tr("safety.waiting")}
         </Txt>
       )}
       {!!message && (
         <Txt size={13} accessibilityLiveRegion="polite">
-          {message}
+          {presentSocialText(language, message)}
         </Txt>
       )}
       <Dialog
         visible={dialog !== null}
-        title={dialog === "block" ? "Oyuncuyu engelle" : "Oyuncuyu şikâyet et"}
+        title={tr(
+          dialog === "block" ? "safety.blockTitle" : "safety.reportTitle",
+        )}
         onClose={() => !busy && setDialog(null)}
         scrollable
       >
         <Txt size={14}>{player.name}</Txt>
         {dialog === "block" ? (
-          <Txt size={14}>
-            Bu oyuncuyla yeni arkadaşlık ve davetler engellenir. Mevcut
-            arkadaşlığınız ve bekleyen davetler kaldırılır; tamamlanmış maçlar
-            ve puanlar korunur. Engeli daha sonra kaldırabilirsin.
-          </Txt>
+          <Txt size={14}>{tr("safety.blockDetail")}</Txt>
         ) : (
           <>
-            <Txt size={14}>
-              Bir neden seç. Şikâyetin yalnız yetkili moderatörlerce incelenir.
-            </Txt>
+            <Txt size={14}>{tr("safety.reportDetail")}</Txt>
             {reportReasons.map((item) => (
               <Button
                 key={item.value}
-                title={item.label}
+                title={tr(`safety.reason.${item.value}`)}
                 variant={reason === item.value ? undefined : "outline"}
                 compact
                 disabled={busy}
@@ -127,13 +126,13 @@ export function PlayerSafetyActions({
               />
             ))}
             <TextInput
-              accessibilityLabel="Şikâyet açıklaması, isteğe bağlı"
+              accessibilityLabel={tr("safety.detailsLabel")}
               value={details}
               onChangeText={setDetails}
               maxLength={500}
               multiline
               editable={!busy}
-              placeholder="Kısa açıklama (isteğe bağlı)"
+              placeholder={tr("safety.detailsPlaceholder")}
               placeholderTextColor={t.muted}
               style={{
                 minHeight: 80,
@@ -146,30 +145,32 @@ export function PlayerSafetyActions({
               }}
             />
             {!!reportDetailsError(details) && (
-              <Txt size={12}>{reportDetailsError(details)}</Txt>
+              <Txt size={12}>
+                {presentSocialText(language, reportDetailsError(details)!)}
+              </Txt>
             )}
           </>
         )}
         <Button
           title={
             busy
-              ? "İşlem sürüyor…"
+              ? tr("safety.busy")
               : dialog === "block"
-                ? "Engelle"
-                : "Şikâyeti Gönder"
+                ? tr("safety.block")
+                : tr("safety.send")
           }
           disabled={busy || !!reportDetailsError(details)}
           onPress={() => void submit()}
         />
         <Button
-          title="Vazgeç"
+          title={tr("safety.cancel")}
           variant="outline"
           disabled={busy}
           onPress={() => setDialog(null)}
         />
         {!!message && (
           <Txt accessibilityRole="alert" size={13}>
-            {message}
+            {presentSocialText(language, message)}
           </Txt>
         )}
       </Dialog>

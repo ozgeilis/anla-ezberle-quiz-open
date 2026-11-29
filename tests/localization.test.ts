@@ -827,3 +827,118 @@ test("saved-game translation follows the original option order and rejects old b
     TranslationUnavailable,
   );
 });
+
+test("five ten-question fixture rounds preserve answer indices, records and XP while each round keeps its bound language", async () => {
+  const { createSession, answerQuestion, advanceQuestion, finishSession } =
+    await import("../src/domain/game/engine");
+  const { gameQuestion } = await import("../src/content/questions/registry");
+  const { localizedGameQuestion } =
+    await import("../src/localization/questions/game-presentation");
+  const { progress } = await import("../src/domain/scoring/progress");
+  const bindings = createRoundLanguages();
+  const originalRecords = [],
+    presentedRecords = [];
+  for (let round = 0; round < 5; round++) {
+    const sources = englishTranslations
+      .slice(round * 10, round * 10 + 10)
+      .map((row) => questionsV74.find((q) => q.id === row.id)!);
+    const base = createSession(
+      "mixed",
+      undefined,
+      1795900000000 + round * 100000,
+    );
+    // Explicit unit fixture: existing canonical questions, not a production selection override.
+    let original: import("../src/domain/game/engine").Session = {
+      ...base,
+      questionIds: sources.map((q) => q.id),
+      optionOrders: Object.fromEntries(
+        sources.map((q) => [q.id, q.options.map((o) => o.id).reverse()]),
+      ),
+    };
+    let presented = structuredClone(original);
+    const preferred = round % 2 ? "tr" : "en";
+    bindings.bind(base.id, preferred);
+    for (let index = 0; index < 10; index++) {
+      assert.equal(bindings.bind(base.id, index % 2 ? "en" : "tr"), preferred);
+      assert.equal(bindings.get(base.id), preferred);
+      const before = JSON.stringify(presented);
+      const canonical = gameQuestion(original, original.questionIds[index]!)!;
+      // Draft permission belongs only to this unit fixture; application calls never enable it.
+      const shown = localizedGameQuestion(
+        presented,
+        presented.questionIds[index]!,
+        bindings.get(base.id)!,
+        true,
+      )!;
+      assert.equal(shown.correct, canonical.correct);
+      assert.equal(shown.id, canonical.id);
+      assert.equal(JSON.stringify(presented), before);
+      const option =
+        index % 2 ? (canonical.correct + 1) % 4 : canonical.correct;
+      const at = base.startedAt + index * 1000 + 100;
+      original = answerQuestion(original, option, at);
+      presented = answerQuestion(presented, option, at);
+      if (index < 9) {
+        original = advanceQuestion(original);
+        presented = advanceQuestion(presented);
+      }
+    }
+    originalRecords.push(finishSession(original));
+    presentedRecords.push(finishSession(presented));
+    assert.deepEqual(presentedRecords, originalRecords);
+    bindings.forget(base.id);
+    assert.equal(bindings.get(base.id), undefined);
+  }
+  assert.equal(presentedRecords.flatMap((record) => record.answers).length, 50);
+  assert.deepEqual(progress(presentedRecords), progress(originalRecords));
+  assert.equal(englishReleaseReady, false);
+});
+
+test("player safety and username presentation retain report identifiers and authoritative validation", async () => {
+  const { reportReasons, reportDetailsError, profileContentError } =
+    await import("../src/features/online/safety/rules");
+  const { usernameError, searchUsername } =
+    await import("../src/features/online/usernames");
+  const { presentSocialText } =
+    await import("../src/localization/social-presentation");
+  assert.deepEqual(
+    reportReasons.map((reason) => reason.value),
+    ["inappropriate_name", "harassment", "spam", "other"],
+  );
+  for (const reason of reportReasons) {
+    assert.equal(
+      translate("tr", `safety.reason.${reason.value}`),
+      reason.label,
+    );
+    assert(translate("en", `safety.reason.${reason.value}`).length > 0);
+  }
+  for (const value of ["ab", "UPPERCASE", "official", "a bad name", "nazi99"]) {
+    const error = usernameError(value);
+    assert(error);
+    assert.equal(presentSocialText("tr", error), error);
+    assert.notEqual(
+      presentSocialText("en", error),
+      translate("en", "online.error.generic"),
+    );
+  }
+  assert.equal(usernameError("safe_user_42"), null);
+  assert.equal(searchUsername(" @Player_42 ".trim()), "player_42");
+  assert.equal(reportDetailsError("x".repeat(500)), null);
+  for (const details of ["x".repeat(501), "a\u0000b"]) {
+    const error = reportDetailsError(details)!;
+    assert.equal(presentSocialText("tr", error), error);
+    assert.equal(
+      presentSocialText("en", error),
+      translate("en", "safety.detailsInvalid"),
+    );
+  }
+  const invalid = profileContentError("\u202eevil")!;
+  assert.equal(
+    presentSocialText("en", invalid),
+    translate("en", "socialProfile.nameBlocked"),
+  );
+  assert.equal(
+    presentSocialText("en", "12 oyuncu bulundu."),
+    "12 players found.",
+  );
+});

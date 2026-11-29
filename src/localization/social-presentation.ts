@@ -1,3 +1,4 @@
+import { playerMessages } from "./player-messages";
 import { onlineViewMessages } from "./online-view-messages";
 import type {
   DirectChallenge,
@@ -14,7 +15,12 @@ import type { Language } from "./language";
 import { formatLocale } from "./language";
 import { translate, type MessageKey } from "./messages";
 const known = new Map<string, MessageKey>();
-for (const table of [socialMessages, onlineErrorMessages, onlineViewMessages])
+for (const table of [
+  socialMessages,
+  onlineErrorMessages,
+  onlineViewMessages,
+  playerMessages,
+])
   for (const key of Object.keys(table.tr)) {
     const k = key as keyof typeof table.tr;
     known.set(table.tr[k], key as MessageKey);
@@ -22,6 +28,11 @@ for (const table of [socialMessages, onlineErrorMessages, onlineViewMessages])
   }
 export function presentSocialText(language: Language, text: string) {
   if (!text) return "";
+  const count = text.match(/^(\d+) oyuncu bulundu\.$/);
+  if (count)
+    return translate(language, "players.search.count", {
+      count: Number(count[1]),
+    });
   const key = known.get(text);
   return key
     ? translate(language, key)

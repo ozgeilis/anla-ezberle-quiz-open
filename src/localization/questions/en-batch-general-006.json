@@ -1,0 +1,702 @@
+[
+  {
+    "id": "v13-general-001",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "56b806499f7b574dfab1f9eaaf5d67f50c54211e590a74ce1a22d57de3785598",
+    "question": "With which practice is 'tarwihah', the word behind the name Tarawih, associated?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "The prostration section"
+      },
+      {
+        "id": "o4",
+        "text": "Giving the closing greeting"
+      },
+      {
+        "id": "o2",
+        "text": "A rest break"
+      },
+      {
+        "id": "o1",
+        "text": "The recitation order"
+      }
+    ],
+    "explanation": "The name Tarawih is associated with tarwihah, meaning a short rest between units of prayer.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v13-general-002",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "4e0691d349dd9d648d545d743d8813a0758512f0a2f1bbbba29029b2a2b84e97",
+    "question": "Which term is used in Islamic culture for shaking hands?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mudhakarah"
+      },
+      {
+        "id": "o3",
+        "text": "Muqabalah"
+      },
+      {
+        "id": "o4",
+        "text": "Mushahadah"
+      },
+      {
+        "id": "o2",
+        "text": "Musafahah"
+      }
+    ],
+    "explanation": "The TDV Encyclopaedia directs its Musafahah entry to the article on shaking hands. The term alone does not settle the legal rulings for every possible pair of people.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v13-general-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b8c29d14d8837f3b76c9601820fa4fcc891433914ada7e338a122d528caa8e5c",
+    "question": "What is the original religious ruling established independently of temporary excuses called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Rukhsah"
+      },
+      {
+        "id": "o2",
+        "text": "Azimah"
+      },
+      {
+        "id": "o3",
+        "text": "Istihsan"
+      },
+      {
+        "id": "o4",
+        "text": "Istishab"
+      }
+    ],
+    "explanation": "Azimah is the original ruling under normal conditions, distinct from a rukhsah, a concession tied to an excuse.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v13-general-004",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "a5962055d9110dd361407b5c31232b7fe5331e5c94eedaf12a5a5898238dfb34",
+    "question": "Which general term covers voluntary or religiously required material help for people in need?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mahr"
+      },
+      {
+        "id": "o3",
+        "text": "Diyah"
+      },
+      {
+        "id": "o4",
+        "text": "Wages"
+      },
+      {
+        "id": "o2",
+        "text": "Sadaqah"
+      }
+    ],
+    "explanation": "Sadaqah is a general term for material help given to people in need to seek Allah's pleasure, voluntarily or as a religious obligation. Mahr, diyah and wages describe different financial relationships.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v13-general-005",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "24a638708ae5f3c679fa9b48cece25cd18bb28cbffaa132e73381cd9c659a46e",
+    "question": "Which order lists Tajwid-compliant recitation styles from slowest to fastest?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Tahqiq, tadwir, hadr"
+      },
+      {
+        "id": "o1",
+        "text": "Hadr, tahqiq, tadwir"
+      },
+      {
+        "id": "o3",
+        "text": "Tadwir, hadr, tahqiq"
+      },
+      {
+        "id": "o4",
+        "text": "Tahqiq, hadr, tadwir"
+      }
+    ],
+    "explanation": "Tahqiq is slow recitation, tadwir is moderate and hadr is fast. Tajwid rules remain in force in hadr too.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v13-general-006",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "3eb74dbdaaf3820b1bd06374106a2f415a98d70c3e38f638f13a78a5ea784a8f",
+    "question": "In Hadith studies, what is the part of a report following the chain of transmitters called?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Matn"
+      },
+      {
+        "id": "o1",
+        "text": "Sanad"
+      },
+      {
+        "id": "o3",
+        "text": "Takhrij"
+      },
+      {
+        "id": "o4",
+        "text": "Jarh"
+      }
+    ],
+    "explanation": "In Hadith studies, matn is the content of the report following the sanad, the chain of transmitters.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v13-general-007",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "d589edffe9984292d938c10841018d53cd9b1118fe911b77214d9497f683e270",
+    "question": "The term 'Sahihayn' refers to the authentic Hadith collections of which two scholars?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Malik and Ahmad ibn Hanbal"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Bukhari and Muslim"
+      },
+      {
+        "id": "o1",
+        "text": "Abu Dawud and Al-Tirmidhi"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Nasa'i and Ibn Majah"
+      }
+    ],
+    "explanation": "Sahihayn is the name given to the two famous Hadith collections titled Al-Jami al-Sahih by Al-Bukhari and Muslim.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v13-general-008",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "075b39b81cd26acc745249ba21a36e23f2514ffe6efea93efb9cbe9bf009aa35",
+    "question": "Which concept describes the relationship between believers in Al-Hujurat 49:10?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Neighbourhood"
+      },
+      {
+        "id": "o3",
+        "text": "Kinship"
+      },
+      {
+        "id": "o4",
+        "text": "Travel companionship"
+      },
+      {
+        "id": "o2",
+        "text": "Brotherhood"
+      }
+    ],
+    "explanation": "Al-Hujurat 49:10 describes believers as brothers and advises reconciling them.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v13-general-009",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "23761efa7b301d510d0ce16dbd1a7a8c92f4700263cd26c498049ea0d0c11617",
+    "question": "In An-Nur 24:28, what should visitors do when the householder says they cannot receive them?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Notify a mutual acquaintance"
+      },
+      {
+        "id": "o2",
+        "text": "Go back"
+      },
+      {
+        "id": "o1",
+        "text": "Ask for a suitable time"
+      },
+      {
+        "id": "o3",
+        "text": "Wait at the door for a while"
+      }
+    ],
+    "explanation": "An-Nur 24:28 commands visitors to return when told they cannot be received and asked to go back. This is a separate condition from not entering an empty house until permission is given.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v13-general-010",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "872007d3d62b63bb73afdcdac134ed6561a4c0d6d06d6d4d42fade4b829b3a64",
+    "question": "According to Al-Ma'idah 5:2, in what should people cooperate?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Forgiveness and mercy"
+      },
+      {
+        "id": "o4",
+        "text": "Knowledge and wisdom"
+      },
+      {
+        "id": "o2",
+        "text": "Goodness and Taqwa"
+      },
+      {
+        "id": "o1",
+        "text": "Patience and gratitude"
+      }
+    ],
+    "explanation": "Al-Ma'idah 5:2 commands cooperation in goodness and Taqwa, not in sin and aggression.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v13-general-011",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "f76198d90a9708921e3d713682bf45d268d389b15bccc9e3fc3d679c9550ddc6",
+    "question": "In An-Nisa 4:135, against whom must a person explicitly bear just witness if necessary?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Themselves, their parents and their relatives"
+      },
+      {
+        "id": "o1",
+        "text": "Their neighbours, friends and guests"
+      },
+      {
+        "id": "o3",
+        "text": "Their partners, employees and customers"
+      },
+      {
+        "id": "o4",
+        "text": "Their rulers, witnesses and representatives"
+      }
+    ],
+    "explanation": "An-Nisa 4:135 asks for just testimony even against oneself, one's parents and relatives. It does not imply that justice towards others is unnecessary; the question follows the group explicitly listed together in the verse.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "v13-general-012",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "5b38385c149cb7f19cf7927c5a6ee1085707a478cfc2f061b98fbe00c612dc0f",
+    "question": "Which pair of terms describes what Salah restrains people from in Al-Ankabut 29:45?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Arrogance and showing off"
+      },
+      {
+        "id": "o2",
+        "text": "Indecency and wrongdoing"
+      },
+      {
+        "id": "o1",
+        "text": "Lying and slander"
+      },
+      {
+        "id": "o3",
+        "text": "Wastefulness and miserliness"
+      }
+    ],
+    "explanation": "The rendering of Al-Ankabut 29:45 states that Salah restrains indecency and wrongdoing. The other options may also fall within wrongdoing; the question does not exclude them, but asks for the verse's specific pair of expressions.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "learn-dua-022",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "a8f2cd5226e441d24e2ff430023f7b0586855ac26c9613b31ad29224091c44e1",
+    "question": "What is explicitly requested for parents in the supplication in Al-Isra 17:24?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "A long life for them"
+      },
+      {
+        "id": "o3",
+        "text": "Protection of their health"
+      },
+      {
+        "id": "o4",
+        "text": "Ease in their livelihood"
+      },
+      {
+        "id": "o2",
+        "text": "Mercy for them"
+      }
+    ],
+    "explanation": "The supplication in Al-Isra 17:24 asks for mercy for one's parents.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "learn-dua-025",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "f1c2239d3332fed9273fb1616c5e07bf64a184b8a9099a4f7758140573aec9bd",
+    "question": "In Ta-Ha 20:114, for an increase in which blessing is a supplication made?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Gratitude"
+      },
+      {
+        "id": "o2",
+        "text": "Knowledge"
+      },
+      {
+        "id": "o1",
+        "text": "Wisdom"
+      },
+      {
+        "id": "o3",
+        "text": "Patience"
+      }
+    ],
+    "explanation": "Ta-Ha 20:114 asks Allah for an increase in knowledge.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "learn-dua-001",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "1a0b07ea7ea09afc78bef1712ea8112adb9c51a7d8b42693d8f86484b15ea6c0",
+    "question": "Which requests are explicitly made together in the supplication in Al-Baqarah 2:201?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Knowledge and abundant provision"
+      },
+      {
+        "id": "o3",
+        "text": "Patience and superior strength"
+      },
+      {
+        "id": "o4",
+        "text": "Long life and health"
+      },
+      {
+        "id": "o2",
+        "text": "Good in this world and the Hereafter"
+      }
+    ],
+    "explanation": "Al-Baqarah 2:201 asks for good in this world and the Hereafter, as well as protection from the punishment of the Fire. The question asks about the requests explicitly made together.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "learn-dua-002",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "d8562a7059f4830c3fdcb774811080e80c97bbd51c769f10a93b4392413e1a14",
+    "question": "What is explicitly requested concerning hearts in Ali Imran 3:8?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "That they be open to good advice"
+      },
+      {
+        "id": "o2",
+        "text": "That they not be made to deviate from the right path"
+      },
+      {
+        "id": "o1",
+        "text": "That they attain peace and tranquillity"
+      },
+      {
+        "id": "o3",
+        "text": "That they be cleansed of resentment"
+      }
+    ],
+    "explanation": "In Ali Imran 3:8, believers ask that their hearts not be made to deviate after being guided, and that they be granted mercy.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "learn-dua-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "1508814ba51723ae3658fa8cfc90abaf7911ee067d229f1bd2c800975822f8e1",
+    "question": "Which request stands out in Adam and Hawwa's supplication in Al-A'raf 7:23?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Forgiveness and mercy"
+      },
+      {
+        "id": "o1",
+        "text": "Knowledge and wisdom"
+      },
+      {
+        "id": "o3",
+        "text": "Peace and security"
+      },
+      {
+        "id": "o4",
+        "text": "Abundance and blessings"
+      }
+    ],
+    "explanation": "Adam and Hawwa acknowledge their mistake and ask Allah for forgiveness and mercy.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "learn-dua-007",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "b840a002d76fc751db631c646aa2fa058e2b8ab8aff523015d87a0bfc62a58e1",
+    "question": "In the supplication in Al-Furqan 25:74, what is requested concerning spouses and children?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "That they be a joy to the eyes"
+      },
+      {
+        "id": "o1",
+        "text": "That they find righteous friends"
+      },
+      {
+        "id": "o3",
+        "text": "That they gain beneficial knowledge"
+      },
+      {
+        "id": "o4",
+        "text": "That they live on lawful provision"
+      }
+    ],
+    "explanation": "Al-Furqan 25:74 asks for spouses and children to be a joy to the eyes and for a good family life that provides an example to those mindful of Allah.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "learn-dua-008",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "2f7cb0362608888dcc5fa9a95d8b94b6d3f252bf0e5fad72b48af0e24f16b36a",
+    "question": "In the supplication in Al-Hashr 59:10, how are those towards whom no ill feeling is sought described?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Those seeking help"
+      },
+      {
+        "id": "o2",
+        "text": "Those who believe"
+      },
+      {
+        "id": "o1",
+        "text": "Those travelling"
+      },
+      {
+        "id": "o3",
+        "text": "Those trading"
+      }
+    ],
+    "explanation": "Al-Hashr 59:10 asks that no ill thoughts or feelings towards believers remain in the heart. The prayer also asks forgiveness for earlier believers. The question follows the group explicitly mentioned; it does not endorse ill feeling towards others.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "learn-dua-009",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "b32379a7d819b7b909b35778dfb6a1e7f775247977afa2e28189cbb280c7bee0",
+    "question": "How is the limit of responsibility expressed in the supplication in Al-Baqarah 2:286?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "That it not exceed a person's capacity"
+      },
+      {
+        "id": "o1",
+        "text": "That it not exceed the family's income"
+      },
+      {
+        "id": "o3",
+        "text": "That it not exceed the community average"
+      },
+      {
+        "id": "o4",
+        "text": "That it not exceed earlier people's duties"
+      }
+    ],
+    "explanation": "Al-Baqarah 2:286 asks for protection from burdens beyond one's capacity, as well as forgiveness and mercy.",
+    "batchId": "general-006-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

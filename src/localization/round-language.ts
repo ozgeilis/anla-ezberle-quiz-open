@@ -9,6 +9,9 @@ export function createRoundLanguages() {
       rounds.set(id, preferred);
       return preferred;
     },
+    get(id: string | undefined): Language | undefined {
+      return id ? rounds.get(id) : undefined;
+    },
     forget(id: string) {
       rounds.delete(id);
     },

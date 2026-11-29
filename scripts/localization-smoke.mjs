@@ -159,6 +159,20 @@ try {
       path: join(output, `${locale}-english-theme.png`),
       fullPage: true,
     });
+    await page.goto(`${origin}/online/players`);
+    await page
+      .getByRole("heading", { name: "Find Players", exact: true })
+      .waitFor();
+    await page
+      .getByRole("button", { name: "Sign in to your account", exact: true })
+      .waitFor();
+    await page.goto(`${origin}/online/blocked`);
+    await page
+      .getByRole("heading", { name: "Blocked Players", exact: true })
+      .waitFor();
+    await page
+      .getByText("Sign in with your permanent account.", { exact: true })
+      .waitFor();
     await page.goto(`${origin}/results`);
     await page
       .getByText("Play another round for a new result!", { exact: true })
@@ -282,6 +296,7 @@ try {
       englishGuestProfileBadgesAndDeletionCopy: true,
       englishPrivacyPolicyAndNotificationSettings: true,
       englishEmptyResultsCopy: true,
+      englishGuestPlayerAndBlockedScreens: true,
       englishEmptyQuizAndReviewCopy: true,
       incompleteEnglishGameBlocked: true,
     });

@@ -1,3 +1,5 @@
+import { useLanguage } from "../../localization/LanguageProvider";
+import { presentSocialText } from "../../localization/social-presentation";
 import { getLevelFromXp } from "../../domain/scoring/levels";
 import { useInbox } from "./InboxProvider";
 import React, { useEffect, useRef, useState } from "react";
@@ -16,6 +18,7 @@ export function SocialProfile() {
   return <AccountProfile key={session?.user.id ?? "guest"} />;
 }
 function AccountProfile() {
+  const { language, t: tr } = useLanguage();
   const router = useRouter();
   const theme = useTheme();
   const inbox = useInbox();
@@ -94,21 +97,18 @@ function AccountProfile() {
   return (
     <Card style={{ gap: 14, marginBottom: 18 }}>
       <Txt size={19} weight="heavy">
-        Kullanıcı Adı ve Gizlilik
+        {tr("socialProfile.title")}
       </Txt>
       {!actor ? (
         <>
-          <Txt color={theme.muted}>
-            Yerel profilin korunuyor. Benzersiz kullanıcı adı ve arkadaşlar için
-            doğrulanmış, kalıcı hesabınla giriş yap.
-          </Txt>
+          <Txt color={theme.muted}>{tr("socialProfile.signIn")}</Txt>
           <Button
-            title="Çevrimiçi hesaba git"
+            title={tr("socialProfile.online")}
             icon="log-in"
             onPress={() => router.push("/online")}
           />
           {!onlineConfigured && (
-            <Txt size={12}>Çevrimiçi servis bu derlemede yapılandırılmadı.</Txt>
+            <Txt size={12}>{tr("socialProfile.unconfigured")}</Txt>
           )}
         </>
       ) : (
@@ -120,16 +120,17 @@ function AccountProfile() {
           )}
           {self?.player && (
             <Txt size={12}>
-              Sunucuda doğrulanan çevrimiçi XP: {self.player.xp} · Seviye{" "}
-              {getLevelFromXp(self.player.xp)}
+              {tr("socialProfile.xp", {
+                xp: self.player.xp,
+                level: getLevelFromXp(self.player.xp),
+              })}
             </Txt>
           )}
           <Txt size={12} color={theme.muted}>
-            Benzersiz @kullanıcı_adın arkadaşlarının seni bulmasını sağlar.
-            Görünen adın ayrı kaydedilir; burada değişmez.
+            {tr("socialProfile.usernameDetail")}
           </Txt>
           <TextInput
-            accessibilityLabel="Benzersiz kullanıcı adı"
+            accessibilityLabel={tr("socialProfile.username")}
             autoCapitalize="none"
             autoCorrect={false}
             maxLength={20}
@@ -138,7 +139,7 @@ function AccountProfile() {
               setUsername(value);
               setNotice("");
             }}
-            placeholder="kullanici_adi"
+            placeholder={tr("socialProfile.placeholder")}
             placeholderTextColor={theme.muted}
             style={{
               minHeight: 52,
@@ -161,32 +162,35 @@ function AccountProfile() {
               color={availability === "available" ? theme.accent : theme.muted}
               style={{ flex: 1 }}
             >
-              {validation ??
-                {
-                  idle: "",
-                  checking: "Uygunluk kontrol ediliyor…",
-                  available: "Kullanıcı adı uygun ✓",
-                  taken: "Bu kullanıcı adı alınmış.",
-                  error:
-                    "Uygunluk kontrol edilemedi. Bağlantını kontrol et ve yeniden dene.",
-                }[availability]}
+              {presentSocialText(
+                language,
+                validation ??
+                  {
+                    idle: "",
+                    checking: "Uygunluk kontrol ediliyor…",
+                    available: "Kullanıcı adı uygun ✓",
+                    taken: "Bu kullanıcı adı alınmış.",
+                    error:
+                      "Uygunluk kontrol edilemedi. Bağlantını kontrol et ve yeniden dene.",
+                  }[availability],
+              )}
             </Txt>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
             <View style={{ flex: 1 }}>
-              <Txt weight="bold">Oyuncu aramada bulunabilirim</Txt>
+              <Txt weight="bold">{tr("socialProfile.discoverable")}</Txt>
               <Txt size={12} color={theme.muted}>
-                Yalnız adın, avatarın, kullanıcı adın ve çevrimiçi XP’n görünür.
+                {tr("socialProfile.visible")}
               </Txt>
             </View>
             <Switch
-              accessibilityLabel="Oyuncu aramada bulunabilirim"
+              accessibilityLabel={tr("socialProfile.discoverable")}
               value={discoverable}
               onValueChange={setDiscoverable}
             />
           </View>
           <Button
-            title={busy ? "Kaydediliyor…" : "Çevrimiçi profili kaydet"}
+            title={tr(busy ? "socialProfile.saving" : "socialProfile.save")}
             icon="check"
             disabled={
               !self || busy || availability !== "available" || !!validation
@@ -195,20 +199,20 @@ function AccountProfile() {
           />
           <Button
             variant="outline"
-            title="Yeniden kontrol et"
+            title={tr("socialProfile.refresh")}
             onPress={() => {
               void identity.refresh().catch((e) => setNotice(onlineMessage(e)));
             }}
             disabled={busy}
           />
           <Button
-            title="Engellenen Oyuncular"
+            title={tr("players.blocked")}
             variant="outline"
             onPress={() => router.push("/online/blocked")}
           />
           <Button
             variant="orange"
-            title="Oyuncu Ara ve Arkadaşlarım"
+            title={tr("socialProfile.players")}
             icon="users"
             onPress={() => router.push("/online/players")}
           />
@@ -216,7 +220,7 @@ function AccountProfile() {
       )}
       {!!actor && (
         <Button
-          title="Davetler ve Bildirimler"
+          title={tr("socialProfile.inbox")}
           icon="bell"
           variant="outline"
           onPress={() => router.push("/online/inbox")}
@@ -224,16 +228,32 @@ function AccountProfile() {
       )}
       {!!actor && !inbox.ready && (
         <Txt accessibilityLiveRegion="polite">
-          {inbox.error || "Çevrimiçi hesabın hazırlanıyor…"}
+          {presentSocialText(
+            language,
+            inbox.error || "Çevrimiçi hesabın hazırlanıyor…",
+          )}
         </Txt>
       )}
       {!!identity.error && (
-        <Txt accessibilityRole="alert">{identity.error}</Txt>
+        <Txt accessibilityRole="alert">
+          {presentSocialText(language, identity.error)}
+        </Txt>
       )}
-      <FeedbackDialog feedback={feedback} onClose={() => setFeedback(null)} />
+      <FeedbackDialog
+        feedback={
+          feedback
+            ? {
+                ...feedback,
+                title: presentSocialText(language, feedback.title),
+                message: presentSocialText(language, feedback.message),
+              }
+            : null
+        }
+        onClose={() => setFeedback(null)}
+      />
       {!!notice && (
         <Txt accessibilityLiveRegion="polite" size={13}>
-          {notice}
+          {presentSocialText(language, notice)}
         </Txt>
       )}
     </Card>
