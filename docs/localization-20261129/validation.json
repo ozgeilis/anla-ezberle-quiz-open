@@ -35,11 +35,7 @@
     "localizationRun": 46279898509,
     "v74IsolatedAcceptanceRun": 46279898477,
     "conclusion": "success",
-    "browserLocales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ],
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
     "viewportWidth": 390,
     "fullSuitePassed": 518
   },
@@ -98,11 +94,7 @@
     "commit": "9cd6b64",
     "run": 46283054826,
     "conclusion": "success",
-    "locales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ],
+    "locales": ["tr-TR", "en-US", "fr-FR"],
     "formsSubmitCredentials": false,
     "visualInspection": [
       "en-US-english-verification.png",
@@ -238,11 +230,7 @@
     "v74Run": 46288228291,
     "conclusion": "success",
     "fullTestsPassed": 532,
-    "browserLocales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ]
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"]
   },
   "soloAndPlayerCheckpoint": {
     "drafts": 640,
@@ -263,11 +251,7 @@
     "localizationRun": 46290281259,
     "v74Run": 46290281232,
     "conclusion": "success",
-    "browserLocales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ],
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
     "physicalDeviceTested": false
   },
   "rankingAndTenthBatches": {
@@ -289,11 +273,7 @@
     "v74Run": 46291860767,
     "conclusion": "success",
     "fullTestsPassed": 535,
-    "browserLocales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ],
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
     "visualInspection": "en-US personal records, 390px",
     "physicalDeviceTested": false
   },
@@ -359,11 +339,7 @@
     "v74Run": 46294259093,
     "fullTestsPassed": 538,
     "conclusion": "success",
-    "browserLocales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ],
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
     "physicalDeviceTested": false
   },
   "liveAsyncAndFifteenthBatches": {
@@ -401,11 +377,7 @@
     "v74Run": 46296469341,
     "fullTestsPassed": 542,
     "conclusion": "success",
-    "browserLocales": [
-      "tr-TR",
-      "en-US",
-      "fr-FR"
-    ],
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
     "physicalDeviceTested": false
   },
   "seventeenthThroughNineteenthBatches": {
@@ -479,11 +451,7 @@
     "localizationRun": 46299555976,
     "v74AndLiveScopeRun": 46299555988,
     "conclusion": "success",
-    "fullTestSummary": [
-      "tests 544",
-      "pass 544",
-      "fail 0"
-    ],
+    "fullTestSummary": ["tests 544", "pass 544", "fail 0"],
     "physicalDeviceTested": false
   },
   "localLiveScopeAssertions": [
@@ -517,11 +485,7 @@
     "localizationRun": 46300597146,
     "v74AndLiveScopeRun": 46300597186,
     "conclusion": "success",
-    "fullTestSummary": [
-      "tests 544",
-      "pass 544",
-      "fail 0"
-    ],
+    "fullTestSummary": ["tests 544", "pass 544", "fail 0"],
     "physicalDeviceTested": false
   },
   "twentyFifthBatches": {
@@ -550,11 +514,38 @@
     "localizationRun": 46301380561,
     "v74AndLiveScopeRun": 46301380567,
     "conclusion": "success",
-    "fullTestSummary": [
-      "tests 544",
-      "pass 544",
-      "fail 0"
-    ],
+    "fullTestSummary": ["tests 544", "pass 544", "fail 0"],
+    "physicalDeviceTested": false
+  },
+  "twentySeventhBatches": {
+    "drafts": 2240,
+    "perOriginalCategory": 560,
+    "sourceComparedByAgent": 2240,
+    "remainingToTranslate": 760,
+    "primarySourceSpotCheckedQuestions": 10,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "physicalDeviceTested": false
+  },
+  "checkpoint2160Ci": {
+    "commit": "35323331bd0dda254a4ed1d3316ac396dd6a78ac",
+    "localizationRun": 46302212202,
+    "v74AndLiveScopeRun": 46302212152,
+    "conclusion": "success",
+    "fullTestsPassed": 544,
+    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
+    "physicalDeviceTested": false
+  },
+  "checkpoint2525": {
+    "drafts": 2525,
+    "sourceComparedByAgent": 2525,
+    "remainingToTranslate": 475,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "localizationTestsPassed": 35,
+    "typeScriptAt2400": "passed",
+    "wholeRepositoryLintAt2400": "passed",
+    "testCorrection": "Earlier 2400 run: 34 passed, one failed due to fixed 20-row assertion; partial and empty remaining categories now compare canonical IDs.",
     "physicalDeviceTested": false
   }
 }

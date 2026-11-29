@@ -19,6 +19,36 @@ import {
 } from "../src/localization/questions/catalog";
 import { auditTranslations } from "../scripts/check-localization";
 
+test("safekeeping and below-cost sale retain distinct source terms and original answer identities", () => {
+  const correctText = (id: string) => {
+    const source = questionsV74.find((q) => q.id === id)!;
+    const shown = localizeQuestion(source, "en", 74, true);
+    return shown.options.find((o) => o.id === source.correctOptionId)!.text;
+  };
+  assert.equal(correctText("new74-general-009"), "Wadi'ah");
+  assert.equal(correctText("new74-general-125"), "Waḍi'ah");
+  assert.notEqual(
+    correctText("new74-general-009"),
+    correctText("new74-general-125"),
+  );
+  for (const id of [
+    "new74-general-123",
+    "new74-general-124",
+    "new74-general-125",
+    "new74-general-126",
+  ]) {
+    const source = questionsV74.find((q) => q.id === id)!;
+    const original = source.options.find((o) => o.text === "Vadîa")!;
+    assert(original);
+    assert.equal(
+      localizeQuestion(source, "en", 74, true).options.find(
+        (o) => o.id === original.id,
+      )!.text,
+      "Waḍi'ah",
+    );
+  }
+});
+
 test("first preferred language selects tr/en independently of country; others default to en", () => {
   assert.equal(deviceLanguage(["tr-US"]), "tr");
   assert.equal(deviceLanguage(["en-TR"]), "en");
@@ -220,7 +250,14 @@ test("next editorial batch excludes all existing drafts and exports only unchang
   const existing = new Set(englishTranslations.map((row) => row.id));
   for (const category of ["quran", "prophets", "history", "general"] as const) {
     const batch = nextTranslationBatch(category);
-    assert.equal(batch.length, 20);
+    const remaining = questionsV74.filter(
+      (q) => q.categoryId === category && !existing.has(q.id),
+    );
+    assert.deepEqual(
+      batch.map((row) => row.canonicalSource.id),
+      remaining.slice(0, 20).map((q) => q.id),
+    );
+    assert.equal(batch.length, Math.min(20, remaining.length));
     for (const item of batch) {
       assert(!existing.has(item.canonicalSource.id));
       assert.equal(item.canonicalSource.categoryId, category);

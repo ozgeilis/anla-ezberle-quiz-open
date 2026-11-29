@@ -1,0 +1,705 @@
+[
+  {
+    "id": "new74-general-122",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "3d4aa0f8e41eb6a46748fac53494dd2beb9ff0415da5eba66e66b04c4e183040",
+    "question": "What term describes withholding goods from the market to await scarcity or price rises in a way that harms the public?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Giving to others"
+      },
+      {
+        "id": "o2",
+        "text": "Ihtikar"
+      },
+      {
+        "id": "o3",
+        "text": "Lending for use"
+      },
+      {
+        "id": "o4",
+        "text": "Release from debt"
+      }
+    ],
+    "explanation": "Ihtikar concerns harmful hoarding and black-market practices; not every ordinary keeping of stock falls within it.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-123",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "97daea819d0830fde2a0575163a5175cbe50085c8afcd9c577026bfc63b2ed22",
+    "question": "In classical Islamic law, which sale discloses the purchase price or cost and adds a specified profit?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Tawliyah"
+      },
+      {
+        "id": "o2",
+        "text": "Waḍi'ah"
+      },
+      {
+        "id": "o3",
+        "text": "Murabahah"
+      },
+      {
+        "id": "o4",
+        "text": "Qard"
+      }
+    ],
+    "explanation": "Murabahah is a trust-based sale adding a known profit to the cost.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-124",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "04418e0b5d5efa323c4f600343d9657a2214762f5ee0fff780c2bff98922eaba",
+    "question": "Which sale transfers goods at their unchanged purchase price or cost?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Murabahah"
+      },
+      {
+        "id": "o2",
+        "text": "Waḍi'ah"
+      },
+      {
+        "id": "o3",
+        "text": "Salam"
+      },
+      {
+        "id": "o4",
+        "text": "Tawliyah"
+      }
+    ],
+    "explanation": "In tawliyah, goods are sold at cost, without adding a profit or a discount.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-125",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "b2bc065a74c0be31d3381fdbc8ecbb3368c217ba4a27c231f32f906f0f34da80",
+    "question": "Which trust-based transaction sells goods below their disclosed cost?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Waḍi'ah"
+      },
+      {
+        "id": "o2",
+        "text": "Murabahah"
+      },
+      {
+        "id": "o3",
+        "text": "Tawliyah"
+      },
+      {
+        "id": "o4",
+        "text": "Sarf"
+      }
+    ],
+    "explanation": "Waḍi'ah is selling an item for less than its purchase price or cost.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Waḍi’ah (الوضيعة, below-cost sale) stays distinct from Wadi’ah (الوديعة, safekeeping). Primary source comparison recorded; review font/VoiceOver and terminology before release."
+    }
+  },
+  {
+    "id": "new74-general-126",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "2cc816a60697dec07bbaa0d3692ffa40b453b84718e0eb689f5ac2075178ddb5",
+    "question": "Which sale determines the price through bargaining without relying on the seller's statement of cost?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Tawliyah"
+      },
+      {
+        "id": "o2",
+        "text": "Musawamah"
+      },
+      {
+        "id": "o3",
+        "text": "Murabahah"
+      },
+      {
+        "id": "o4",
+        "text": "Waḍi'ah"
+      }
+    ],
+    "explanation": "In musawamah, the price is determined by negotiation independently of the seller disclosing the cost.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-127",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "0cf0c7bda5f36428e9d0f040fd1804783bc607ae59fa1ccca16c6d32bb053428",
+    "question": "What is the cancellation by mutual consent of a binding contract that can be rescinded called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hawalah"
+      },
+      {
+        "id": "o2",
+        "text": "Kafalah"
+      },
+      {
+        "id": "o3",
+        "text": "Iqalah"
+      },
+      {
+        "id": "o4",
+        "text": "Rahn"
+      }
+    ],
+    "explanation": "Iqalah brings an existing contract to an end through mutual agreement.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-128",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "598d11121575090593263f82781735c0d509a9acd1a29390862243430bbc5cbc",
+    "question": "What term denotes lost property found by someone else whose owner is unknown but has not abandoned it?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Endowment deed"
+      },
+      {
+        "id": "o2",
+        "text": "Mahr"
+      },
+      {
+        "id": "o3",
+        "text": "Estate"
+      },
+      {
+        "id": "o4",
+        "text": "Luqatah"
+      }
+    ],
+    "explanation": "Luqatah is found property of an unknown owner; finding it does not remove the owner's right.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-129",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "22a19f21c02b8b5278efd8fc022bffeea99f0262a31a2b0fce1dc45ee7249b23",
+    "question": "What term in legal literature denotes an abandoned or lost child whose parents are unknown?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Laqit"
+      },
+      {
+        "id": "o2",
+        "text": "Mustafti"
+      },
+      {
+        "id": "o3",
+        "text": "Mukatab"
+      },
+      {
+        "id": "o4",
+        "text": "Muwarrith"
+      }
+    ],
+    "explanation": "The topic of laqit concerns protecting such children safely and finding their families where possible.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retains the child-protection and family-tracing context; the term is not a judgment on the child’s worth."
+    }
+  },
+  {
+    "id": "new74-general-130",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d72558d6ce56875f0fd764388968a3ed3717632af46ea1e2a2c7e1aea0905a59",
+    "question": "Which legal concept denotes promising payment or a reward to whoever performs a specified task?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Shuf'ah"
+      },
+      {
+        "id": "o2",
+        "text": "Ju'alah"
+      },
+      {
+        "id": "o3",
+        "text": "Wadi'ah"
+      },
+      {
+        "id": "o4",
+        "text": "Hawalah"
+      }
+    ],
+    "explanation": "Ju'alah is promising a reward for a task; legal schools have developed differing conditions for its validity.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-131",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "c2b99205d95a0c9c115e434422e9361df0446b7c4c19f0ac1db842e9fe259cc6",
+    "question": "Which contract concerns exchanging money for money in Islamic law?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ijarah"
+      },
+      {
+        "id": "o2",
+        "text": "Ariyah"
+      },
+      {
+        "id": "o3",
+        "text": "Sarf"
+      },
+      {
+        "id": "o4",
+        "text": "Istisna"
+      }
+    ],
+    "explanation": "Sarf is a contract concerning the exchange of kinds of money.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-132",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "95edee8bd832eac33aca391b801200aa1294a3e9f34477baeb8517424fa4975f",
+    "question": "Under the Hanafi definition, what is restricting the legal validity of a person's verbal transactions called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ibra"
+      },
+      {
+        "id": "o2",
+        "text": "Ijazah"
+      },
+      {
+        "id": "o3",
+        "text": "Iqrar"
+      },
+      {
+        "id": "o4",
+        "text": "Hajr"
+      }
+    ],
+    "explanation": "Hajr prevents or restricts specified legal acts from producing effects.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-133",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "b144e0905f9cfd35b7a87df6bbb5fd49186a07ab1c3ce02202bec429dc6fa51b",
+    "question": "What is a person's acknowledgment of someone else's right against themselves called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Iqrar"
+      },
+      {
+        "id": "o2",
+        "text": "Denial"
+      },
+      {
+        "id": "o3",
+        "text": "Hawalah"
+      },
+      {
+        "id": "o4",
+        "text": "Iqalah"
+      }
+    ],
+    "explanation": "Iqrar is declaring a right against oneself.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-134",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "e3b7d9693016ac57c87b594092949497f2123b273dac5b354898b817ad76b508",
+    "question": "What is the parties' selection of a third person to arbitrate a legal dispute called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "A tawliyah sale"
+      },
+      {
+        "id": "o2",
+        "text": "Tahkim"
+      },
+      {
+        "id": "o3",
+        "text": "Ibra"
+      },
+      {
+        "id": "o4",
+        "text": "Voluntary donation"
+      }
+    ],
+    "explanation": "Tahkim means appointing an arbitrator to resolve a dispute.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-135",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "809e8010a467417ac7eeaf47119c0cfd574645fee37c29b323cf74fc8303eb78",
+    "question": "Which term in Ottoman inheritance law denotes the property left by a deceased person?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Nisab"
+      },
+      {
+        "id": "o2",
+        "text": "Mahr"
+      },
+      {
+        "id": "o3",
+        "text": "Estate (tereke)"
+      },
+      {
+        "id": "o4",
+        "text": "Fidyah"
+      }
+    ],
+    "explanation": "Tereke denotes the property a deceased person leaves behind.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-136",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "948bcc7b239ca6466decb7d03ea2416894350da2e04e6ea52617b57dd2b1429a",
+    "question": "Which declaration of intent is an offer that forms a contract together with acceptance?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ibra"
+      },
+      {
+        "id": "o2",
+        "text": "Istibra"
+      },
+      {
+        "id": "o3",
+        "text": "Ihtikar"
+      },
+      {
+        "id": "o4",
+        "text": "Ijab"
+      }
+    ],
+    "explanation": "Ijab and acceptance are matching declarations of intent that establish a contract.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-137",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1c374c36b263e79dec617fe59488a9b18ab1f892bf1f08207a401cae88cb0f77",
+    "question": "What is receiving property acquired through a legal act in a manner that permits exercising control over it called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Qabd"
+      },
+      {
+        "id": "o2",
+        "text": "Iqalah"
+      },
+      {
+        "id": "o3",
+        "text": "Giving to others"
+      },
+      {
+        "id": "o4",
+        "text": "Hajr"
+      }
+    ],
+    "explanation": "Qabd is bringing property under the right-holder's control; its form can vary with the kind of property.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-138",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d0d3e6c130a6a33d5a368f9d19ea933ea2c4de7e6b9471b667e4450d36e491f3",
+    "question": "What is a creditor's relinquishing a claim against the debtor without payment called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hawalah"
+      },
+      {
+        "id": "o2",
+        "text": "Ibra"
+      },
+      {
+        "id": "o3",
+        "text": "Rahn"
+      },
+      {
+        "id": "o4",
+        "text": "Murabahah"
+      }
+    ],
+    "explanation": "In ibra, the claim is extinguished rather than transferred to another person.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-139",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "29679f72f8f88e77fac4732cde691d7062e7fa2fdf9f450c594b3ce4b92c3b91",
+    "question": "Which discipline examines Islamic inheritance law and the heirs' shares?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Gharib Al-Hadith"
+      },
+      {
+        "id": "o2",
+        "text": "Tajwid"
+      },
+      {
+        "id": "o3",
+        "text": "Fara'id"
+      },
+      {
+        "id": "o4",
+        "text": "The science of miqat"
+      }
+    ],
+    "explanation": "Fara'id is used for the discipline studying inheritance distribution.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  },
+  {
+    "id": "new74-general-140",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "5e92c68f3bdc61fadbb6be3a567915e28a621931a7271aafdce93738cff3279b",
+    "question": "Which concept covers family-based maintenance obligations and the spending needed to fulfill them?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Kaffarah"
+      },
+      {
+        "id": "o2",
+        "text": "Shuf'ah"
+      },
+      {
+        "id": "o3",
+        "text": "Luqatah"
+      },
+      {
+        "id": "o4",
+        "text": "Nafaqah"
+      }
+    ],
+    "explanation": "Nafaqah covers maintenance expenditure and is not limited to the period after divorce.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Nafaqah is not restricted to post-divorce maintenance."
+    }
+  },
+  {
+    "id": "new74-general-141",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "505cc6245179a412164a5e6716767ce64bd48faa2734b0e2579ebe916fc759a6",
+    "question": "Which limit does Prophet Muhammad explain to Mu'awiyah ibn Al-Hakam, who speaks during Salah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ordinary conversation with people is not part of Salah"
+      },
+      {
+        "id": "o2",
+        "text": "Every question in Salah must be answered aloud"
+      },
+      {
+        "id": "o3",
+        "text": "Every prayer must end with a group discussion"
+      },
+      {
+        "id": "o4",
+        "text": "Trade may be negotiated during Salah"
+      }
+    ],
+    "explanation": "The report explains that ordinary human conversation is not allowed in Salah, whose acts include glorifying Allah, takbir and Qur'an recitation.",
+    "batchId": "general-027-20261129",
+    "reviewStatus": "draft",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": false,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29"
+    }
+  }
+]

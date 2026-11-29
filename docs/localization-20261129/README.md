@@ -6,9 +6,9 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-2,160 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
+2,525 question drafts, 0 release-approved; 1,384 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: 840 questions plus remaining presentation and hosted
+gameplay is not ready: 475 questions plus remaining presentation and hosted
 email/native acceptance remain. Current details are generated in
 translation-status.json; this is a draft PR, not a release candidate.
 
@@ -579,3 +579,30 @@ untranslated. The original category totals are Quran 825, Prophets 605, History
 776 and General 794; later batches will stop individually at these frozen totals.
 Ritual versus physical purity, hadith acquisition/authorization methods, conditional
 metaphors and circumstance-specific reports retain their source qualifications.
+
+### Twenty-seventh batches and terminology regression
+
+There are 2,240 drafts (560 per original category), with 760 untranslated. Two
+additional TDV spot checks distinguish Wadi’ah (safekeeping) from Waḍi’ah (sale
+below cost); a targeted regression preserves their distinct labels and original
+option IDs. Ten selected questions now have primary-source spot checks. This is
+not full-bank expert approval. Font/VoiceOver acceptance remains pending.
+
+### Twenty-eighth through thirty-first controlled batches
+
+There are 2,525 source-compared English drafts: Quran 640, Prophets 605 (all),
+History 640 and General 640. There are 475 questions still untranslated. All drafts
+remain unapproved for release and no independent expert approval is claimed.
+Verse paraphrases retain their source scope; exceptions about medical guarantees,
+religious schools, attributed reports and protecting victims remain explicit.
+Specialist art terminology is retained where defining only the correct option
+would reveal its answer.
+
+A targeted exporter test initially failed at 2,400 drafts because it assumed
+every category always had 20 untranslated questions. Prophets correctly had
+only five remaining. The assertion now compares exact remaining canonical IDs
+and accepts partial or exhausted categories; no source or exporter behaviour
+was changed. TypeScript and repository lint passed at the 2,400 checkpoint.
+Localization CI at commit 3532333 passed 544 tests, locale-browser checks and
+isolated v74/live-contract SQL checks (46302212202 / 46302212152). These results
+do not certify full English gameplay, native prompts or religious accuracy.

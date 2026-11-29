@@ -1,12 +1,12 @@
 {
   "turkishQuestions": 3000,
-  "englishDrafts": 2160,
+  "englishDrafts": 2525,
   "initialSampleDrafts": 80,
-  "sourceFingerprintAndOptionIdentityValidated": 2160,
-  "sourceComparedByAgent": 2160,
+  "sourceFingerprintAndOptionIdentityValidated": 2525,
+  "sourceComparedByAgent": 2525,
   "independentlyExpertApproved": 0,
   "releaseApprovedEnglishQuestions": 0,
-  "remainingToTranslate": 840,
+  "remainingToTranslate": 475,
   "translatedUiKeys": 1384,
   "batches": {
     "initial-sample-quran": {
@@ -106,6 +106,466 @@
         "q49-biruni-001",
         "q59-katib-kesf",
         "q68-buhari-vefat"
+      ],
+      "releaseApproved": 0
+    },
+    "general-031-20261129": {
+      "questionIds": [
+        "new74-general-202",
+        "new74-general-203",
+        "new74-general-204",
+        "new74-general-205",
+        "new74-general-206",
+        "new74-general-207",
+        "new74-general-208",
+        "new74-general-209",
+        "new74-general-210",
+        "new74-general-211",
+        "new74-general-212",
+        "new74-general-213",
+        "new74-general-214",
+        "new74-general-215",
+        "new74-general-216",
+        "new74-general-217",
+        "new74-general-218",
+        "new74-general-219",
+        "new74-general-220",
+        "new74-general-221"
+      ],
+      "releaseApproved": 0
+    },
+    "history-031-20261129": {
+      "questionIds": [
+        "new74-history-211",
+        "new74-history-212",
+        "new74-history-213",
+        "new74-history-214",
+        "new74-history-215",
+        "new74-history-216",
+        "new74-history-217",
+        "new74-history-218",
+        "new74-history-219",
+        "new74-history-220",
+        "new74-history-221",
+        "new74-history-222",
+        "new74-history-223",
+        "new74-history-224",
+        "new74-history-225",
+        "new74-history-226",
+        "new74-history-227",
+        "new74-history-228",
+        "new74-history-229",
+        "new74-history-230"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-031-20261129": {
+      "questionIds": [
+        "new74-quran-162",
+        "new74-quran-163",
+        "new74-quran-164",
+        "new74-quran-165",
+        "new74-quran-166",
+        "new74-quran-167",
+        "new74-quran-168",
+        "new74-quran-169",
+        "new74-quran-170",
+        "new74-quran-171",
+        "new74-quran-172",
+        "new74-quran-173",
+        "new74-quran-174",
+        "new74-quran-175",
+        "new74-quran-176",
+        "new74-quran-177",
+        "new74-quran-178",
+        "new74-quran-179",
+        "new74-quran-180",
+        "new74-quran-181"
+      ],
+      "releaseApproved": 0
+    },
+    "general-030-20261129": {
+      "questionIds": [
+        "new74-general-182",
+        "new74-general-183",
+        "new74-general-184",
+        "new74-general-185",
+        "new74-general-186",
+        "new74-general-187",
+        "new74-general-188",
+        "new74-general-189",
+        "new74-general-190",
+        "new74-general-191",
+        "new74-general-192",
+        "new74-general-193",
+        "new74-general-194",
+        "new74-general-195",
+        "new74-general-196",
+        "new74-general-197",
+        "new74-general-198",
+        "new74-general-199",
+        "new74-general-200",
+        "new74-general-201"
+      ],
+      "releaseApproved": 0
+    },
+    "history-030-20261129": {
+      "questionIds": [
+        "new74-history-191",
+        "new74-history-192",
+        "new74-history-193",
+        "new74-history-194",
+        "new74-history-195",
+        "new74-history-196",
+        "new74-history-197",
+        "new74-history-198",
+        "new74-history-199",
+        "new74-history-200",
+        "new74-history-201",
+        "new74-history-202",
+        "new74-history-203",
+        "new74-history-204",
+        "new74-history-205",
+        "new74-history-206",
+        "new74-history-207",
+        "new74-history-208",
+        "new74-history-209",
+        "new74-history-210"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-030-20261129": {
+      "questionIds": [
+        "new74-prophets-369",
+        "new74-prophets-370",
+        "new74-prophets-373",
+        "new74-prophets-374",
+        "new74-prophets-375"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-030-20261129": {
+      "questionIds": [
+        "new74-quran-142",
+        "new74-quran-143",
+        "new74-quran-144",
+        "new74-quran-145",
+        "new74-quran-146",
+        "new74-quran-147",
+        "new74-quran-148",
+        "new74-quran-149",
+        "new74-quran-150",
+        "new74-quran-151",
+        "new74-quran-152",
+        "new74-quran-153",
+        "new74-quran-154",
+        "new74-quran-155",
+        "new74-quran-156",
+        "new74-quran-157",
+        "new74-quran-158",
+        "new74-quran-159",
+        "new74-quran-160",
+        "new74-quran-161"
+      ],
+      "releaseApproved": 0
+    },
+    "general-029-20261129": {
+      "questionIds": [
+        "new74-general-162",
+        "new74-general-163",
+        "new74-general-164",
+        "new74-general-165",
+        "new74-general-166",
+        "new74-general-167",
+        "new74-general-168",
+        "new74-general-169",
+        "new74-general-170",
+        "new74-general-171",
+        "new74-general-172",
+        "new74-general-173",
+        "new74-general-174",
+        "new74-general-175",
+        "new74-general-176",
+        "new74-general-177",
+        "new74-general-178",
+        "new74-general-179",
+        "new74-general-180",
+        "new74-general-181"
+      ],
+      "releaseApproved": 0
+    },
+    "history-029-20261129": {
+      "questionIds": [
+        "new74-history-171",
+        "new74-history-172",
+        "new74-history-173",
+        "new74-history-174",
+        "new74-history-175",
+        "new74-history-176",
+        "new74-history-177",
+        "new74-history-178",
+        "new74-history-179",
+        "new74-history-180",
+        "new74-history-181",
+        "new74-history-182",
+        "new74-history-183",
+        "new74-history-184",
+        "new74-history-185",
+        "new74-history-186",
+        "new74-history-187",
+        "new74-history-188",
+        "new74-history-189",
+        "new74-history-190"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-029-20261129": {
+      "questionIds": [
+        "new74-prophets-348",
+        "new74-prophets-349",
+        "new74-prophets-350",
+        "new74-prophets-351",
+        "new74-prophets-352",
+        "new74-prophets-353",
+        "new74-prophets-354",
+        "new74-prophets-355",
+        "new74-prophets-357",
+        "new74-prophets-358",
+        "new74-prophets-359",
+        "new74-prophets-360",
+        "new74-prophets-361",
+        "new74-prophets-362",
+        "new74-prophets-363",
+        "new74-prophets-364",
+        "new74-prophets-365",
+        "new74-prophets-366",
+        "new74-prophets-367",
+        "new74-prophets-368"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-029-20261129": {
+      "questionIds": [
+        "new74-quran-122",
+        "new74-quran-123",
+        "new74-quran-124",
+        "new74-quran-125",
+        "new74-quran-126",
+        "new74-quran-127",
+        "new74-quran-128",
+        "new74-quran-129",
+        "new74-quran-130",
+        "new74-quran-131",
+        "new74-quran-132",
+        "new74-quran-133",
+        "new74-quran-134",
+        "new74-quran-135",
+        "new74-quran-136",
+        "new74-quran-137",
+        "new74-quran-138",
+        "new74-quran-139",
+        "new74-quran-140",
+        "new74-quran-141"
+      ],
+      "releaseApproved": 0
+    },
+    "general-028-20261129": {
+      "questionIds": [
+        "new74-general-142",
+        "new74-general-143",
+        "new74-general-144",
+        "new74-general-145",
+        "new74-general-146",
+        "new74-general-147",
+        "new74-general-148",
+        "new74-general-149",
+        "new74-general-150",
+        "new74-general-151",
+        "new74-general-152",
+        "new74-general-153",
+        "new74-general-154",
+        "new74-general-155",
+        "new74-general-156",
+        "new74-general-157",
+        "new74-general-158",
+        "new74-general-159",
+        "new74-general-160",
+        "new74-general-161"
+      ],
+      "releaseApproved": 0
+    },
+    "history-028-20261129": {
+      "questionIds": [
+        "new74-history-151",
+        "new74-history-152",
+        "new74-history-153",
+        "new74-history-154",
+        "new74-history-155",
+        "new74-history-156",
+        "new74-history-157",
+        "new74-history-158",
+        "new74-history-159",
+        "new74-history-160",
+        "new74-history-161",
+        "new74-history-162",
+        "new74-history-163",
+        "new74-history-164",
+        "new74-history-165",
+        "new74-history-166",
+        "new74-history-167",
+        "new74-history-168",
+        "new74-history-169",
+        "new74-history-170"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-028-20261129": {
+      "questionIds": [
+        "new74-prophets-328",
+        "new74-prophets-329",
+        "new74-prophets-330",
+        "new74-prophets-331",
+        "new74-prophets-332",
+        "new74-prophets-333",
+        "new74-prophets-334",
+        "new74-prophets-335",
+        "new74-prophets-336",
+        "new74-prophets-337",
+        "new74-prophets-338",
+        "new74-prophets-339",
+        "new74-prophets-340",
+        "new74-prophets-341",
+        "new74-prophets-342",
+        "new74-prophets-343",
+        "new74-prophets-344",
+        "new74-prophets-345",
+        "new74-prophets-346",
+        "new74-prophets-347"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-028-20261129": {
+      "questionIds": [
+        "new74-quran-102",
+        "new74-quran-103",
+        "new74-quran-104",
+        "new74-quran-105",
+        "new74-quran-106",
+        "new74-quran-107",
+        "new74-quran-108",
+        "new74-quran-109",
+        "new74-quran-110",
+        "new74-quran-111",
+        "new74-quran-112",
+        "new74-quran-113",
+        "new74-quran-114",
+        "new74-quran-115",
+        "new74-quran-116",
+        "new74-quran-117",
+        "new74-quran-118",
+        "new74-quran-119",
+        "new74-quran-120",
+        "new74-quran-121"
+      ],
+      "releaseApproved": 0
+    },
+    "general-027-20261129": {
+      "questionIds": [
+        "new74-general-122",
+        "new74-general-123",
+        "new74-general-124",
+        "new74-general-125",
+        "new74-general-126",
+        "new74-general-127",
+        "new74-general-128",
+        "new74-general-129",
+        "new74-general-130",
+        "new74-general-131",
+        "new74-general-132",
+        "new74-general-133",
+        "new74-general-134",
+        "new74-general-135",
+        "new74-general-136",
+        "new74-general-137",
+        "new74-general-138",
+        "new74-general-139",
+        "new74-general-140",
+        "new74-general-141"
+      ],
+      "releaseApproved": 0
+    },
+    "history-027-20261129": {
+      "questionIds": [
+        "new74-history-131",
+        "new74-history-132",
+        "new74-history-133",
+        "new74-history-134",
+        "new74-history-135",
+        "new74-history-136",
+        "new74-history-137",
+        "new74-history-138",
+        "new74-history-139",
+        "new74-history-140",
+        "new74-history-141",
+        "new74-history-142",
+        "new74-history-143",
+        "new74-history-144",
+        "new74-history-145",
+        "new74-history-146",
+        "new74-history-147",
+        "new74-history-148",
+        "new74-history-149",
+        "new74-history-150"
+      ],
+      "releaseApproved": 0
+    },
+    "prophets-027-20261129": {
+      "questionIds": [
+        "new74-prophets-308",
+        "new74-prophets-309",
+        "new74-prophets-310",
+        "new74-prophets-311",
+        "new74-prophets-312",
+        "new74-prophets-313",
+        "new74-prophets-314",
+        "new74-prophets-315",
+        "new74-prophets-316",
+        "new74-prophets-317",
+        "new74-prophets-318",
+        "new74-prophets-319",
+        "new74-prophets-320",
+        "new74-prophets-321",
+        "new74-prophets-322",
+        "new74-prophets-323",
+        "new74-prophets-324",
+        "new74-prophets-325",
+        "new74-prophets-326",
+        "new74-prophets-327"
+      ],
+      "releaseApproved": 0
+    },
+    "quran-027-20261129": {
+      "questionIds": [
+        "new74-quran-082",
+        "new74-quran-083",
+        "new74-quran-084",
+        "new74-quran-085",
+        "new74-quran-086",
+        "new74-quran-087",
+        "new74-quran-088",
+        "new74-quran-089",
+        "new74-quran-090",
+        "new74-quran-091",
+        "new74-quran-092",
+        "new74-quran-093",
+        "new74-quran-094",
+        "new74-quran-095",
+        "new74-quran-096",
+        "new74-quran-097",
+        "new74-quran-098",
+        "new74-quran-099",
+        "new74-quran-100",
+        "new74-quran-101"
       ],
       "releaseApproved": 0
     },
@@ -2712,6 +3172,46 @@
   },
   "editorialFlags": [
     {
+      "id": "new74-general-125",
+      "note": "Waḍi’ah (الوضيعة, below-cost sale) stays distinct from Wadi’ah (الوديعة, safekeeping). Primary source comparison recorded; review font/VoiceOver and terminology before release."
+    },
+    {
+      "id": "new74-general-129",
+      "note": "Retains the child-protection and family-tracing context; the term is not a judgment on the child’s worth."
+    },
+    {
+      "id": "new74-general-140",
+      "note": "Nafaqah is not restricted to post-divorce maintenance."
+    },
+    {
+      "id": "new74-history-132",
+      "note": "Literary genre classification does not authenticate every saint narrative."
+    },
+    {
+      "id": "new74-history-147",
+      "note": "Historical tested remedies are not current treatment advice."
+    },
+    {
+      "id": "new74-prophets-309",
+      "note": "Preserves narrator-specific eleven rakahs and excludes a universal obligatory Tarawih count."
+    },
+    {
+      "id": "new74-prophets-318",
+      "note": "Preserves the circumstance-specific meat-storage instruction and later permission when need changed."
+    },
+    {
+      "id": "new74-prophets-319",
+      "note": "Preserves the capable traveller’s choice and the separate caveat about harm."
+    },
+    {
+      "id": "new74-quran-089",
+      "note": "Preserves measured response to gains/losses without treating all human grief or happiness as forbidden."
+    },
+    {
+      "id": "new74-quran-096",
+      "note": "Thirty months is the combined pregnancy/weaning total, not gestation alone."
+    },
+    {
       "id": "new74-general-108",
       "note": "Declaring attribution and granting transmission authority remain distinct; the disputed authority question is retained."
     },
@@ -3440,24 +3940,24 @@
   },
   "categoryAndDifficultyAllDrafts": {
     "quran": {
-      "easy": 176,
-      "medium": 335,
-      "hard": 29
+      "easy": 187,
+      "medium": 393,
+      "hard": 60
     },
     "prophets": {
-      "easy": 193,
-      "medium": 204,
-      "hard": 143
+      "easy": 220,
+      "medium": 232,
+      "hard": 153
     },
     "history": {
-      "easy": 90,
-      "medium": 263,
-      "hard": 187
+      "easy": 112,
+      "medium": 301,
+      "hard": 227
     },
     "general": {
-      "easy": 182,
-      "medium": 235,
-      "hard": 123
+      "easy": 233,
+      "medium": 265,
+      "hard": 142
     }
   },
   "fullEnglishReady": false,
