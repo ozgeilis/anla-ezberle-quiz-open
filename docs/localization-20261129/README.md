@@ -22,7 +22,7 @@ The exact owner-approved five-field hosted email rollout was applied with HTTP
 settings remained unchanged. The owner received the English confirmation email
 on iPhone, opened Profile through its native link, then signed out and signed in
 with the new password. Server confirmation/sign-in checks agree. English and Turkish recovery also succeeded through owner-operated native
-password save/login. Turkish confirmation remains pending. See hosted-mail-application.json
+password save/login. Turkish confirmation also passed: owner reported Turkish mail and a same-iPhone Profile return; the server verified confirmation/sign-in. All four hosted mail paths are accepted. See hosted-mail-application.json
 and IPHONE-ACCEPTANCE-20261130.md.
 
 The single Android cloud QA APK is downloaded and checked: 3,000 question IDs,
@@ -39,7 +39,7 @@ emulator Wi-Fi/mobile settings were restored. No store upload occurred.
 
 3,000 content-reviewed English translations, 0 release-approved; 1,455 typed UI
 keys. Original TR/IDs/keys/references remain intact. Native specialist review,
-Turkish hosted confirmation, bilingual signed-in online/push and final store checks remain.
+Three explicit font/spoken-form cases, bilingual signed-in online acceptance and final store/SDK-language checks remain. General push is OFF and unchanged; physical push delivery is not claimed.
 No main merge, bilingual production package or publication has occurred.
 
 ## Source inventory
@@ -747,3 +747,45 @@ corrected to choose “1 day” at one and the existing plural otherwise (TR rem
 and profile tests, TypeScript, targeted lint and the full translation/boundary
 audit passed. Native device evidence above is for runtime 3a02946 before this
 small text fix; no new native QA or production package was created for it.
+
+## Gap closure — hosted email, local games and focused terminology
+
+Email templates and local game presentation readiness are now true, based on the
+actual hosted TR/EN confirmation/recovery, user-operated password login, native
+iPhone observations, emulator gameplay/offline and browser checks. Whole-interface,
+online and final cross-platform readiness stay false pending remaining evidence.
+
+All 42 specialist records were reread against their frozen Turkish prompt, choices,
+key and explanation. Thirty-nine original concerns were terminology/recognition or
+cross-language difficulty, now assessed with canonical levels retained and no
+empirical equal-difficulty learner study claimed. Three explicit font/pronunciation
+cases remain pending. No question text, original reference or key was changed.
+The bundled Manrope lacks U+1E0D/U+1E6D; macOS CoreText resolves all 42 strings
+through fallback, and all six iOS 27 shipped Helvetica faces contain those glyphs.
+That is font evidence, not physical iPhone/VoiceOver proof. An Android runtime font
+probe was killed (137), not accepted; it did not change app/user data. See
+TERMINOLOGY-FONT-EVIDENCE.json and the detailed editorial ledger.
+
+AnlaTimerAuth34 lost network resolution after its offline exercise. A cold restart
+of the same AVD with explicit DNS restored acknowledged sign-out, without wipe,
+uninstall or Auth code changes. The EN owned test login is prepared for owner
+password input; the TR owned phone test profile is prepared. Online gameplay has
+not yet been accepted. General push remains OFF; no new actors or live settings
+were added.
+
+## Shipping scope and remaining acceptance
+
+General OS push remains OFF exactly as in the current release. Localization does
+not authorize enabling it or adding actors to its allow-list. The isolated
+bilingual push source/SQL checks passed, while genuine OS delivery is explicitly
+NOT accepted. It is a conditional, disabled feature and is not being silently
+activated merely to complete a release checklist. In-app invitations/notifications
+and enabled bilingual online gameplay still need genuine acceptance. Store draft
+copy already states that general push is not available to all players.
+
+The privacy screen now adds only an explicit TR/EN language-preference disclosure
+and dates that addition to 30 November. Existing policy paragraphs/retention rules
+remain byte-identical; the original fingerprint snapshot is retained, with a
+specific date-only test exception. No live policy, store declaration or advertising
+configuration has been changed. Publishing the web policy still requires the
+separate main/Vercel scope approval after its concrete preview is ready.

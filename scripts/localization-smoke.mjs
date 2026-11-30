@@ -134,6 +134,10 @@ try {
     await page
       .getByRole("heading", { name: "Privacy Policy", exact: true })
       .waitFor();
+    await page.getByText("Your language preference", { exact: true }).waitFor();
+    await page
+      .getByText("Last updated: 30 November 2026", { exact: true })
+      .waitFor();
     await page
       .getByText("Data processed for online services", { exact: true })
       .waitFor();
@@ -148,6 +152,10 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth + 1,
       ),
     );
+    await page.screenshot({
+      path: join(output, `${locale}-english-privacy.png`),
+      fullPage: true,
+    });
     await page.goto(`${origin}/settings/sound`);
     await page
       .getByRole("heading", { name: "Sound Effects", exact: true })

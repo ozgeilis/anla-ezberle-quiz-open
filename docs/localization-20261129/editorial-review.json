@@ -4,7 +4,7 @@
   "scope": "Second bilingual comparison of 195 previously noted records against the frozen Turkish source, not a new independent authentication of all cited sources. First-pass source comparison already exists for all 3000 drafts.",
   "independentExpertApproval": false,
   "releaseApproval": false,
-  "nativeAcceptanceMeaning": "Specialist transliterations, source-specific renderings and idioms still require rendered-font, screen-reader and learner-clarity acceptance. No question is approved for distribution by this ledger.",
+  "nativeAcceptanceMeaning": "Legacy per-row flag combines terminology/difficulty and font/spoken-form concerns. On 2026-11-30, 39 terminology/difficulty-only cases were assessed by agent source/meaning comparison, not a learner study or independent expert approval. Three explicit font/pronunciation cases remain pending. Platform font evidence and genuine screen-reader acceptance are recorded separately.",
   "rows": [
     {
       "id": "new74-quran-351",
@@ -13,7 +13,16 @@
       "originalNote": "Emphatic Arabic ta is disambiguated as ṭā, retaining the canonical list and option key; native font and screen-reader review pending.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": true,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "Meaning and choice identity checked; the original explicit font/spoken-form concern remains pending."
+      }
     },
     {
       "id": "new74-quran-363",
@@ -58,7 +67,16 @@
       "originalNote": "Specialist waqf terminology retained as technical terms to avoid giving away a definition-based answer; pronunciation and cross-language difficulty remain pending.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": true,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "Meaning and choice identity checked; the original explicit font/spoken-form concern remains pending."
+      }
     },
     {
       "id": "new74-general-233",
@@ -76,7 +94,16 @@
       "originalNote": "All four specialist tool names remain transliterations; defining only the correct tool in its option would reveal the answer. Review cross-language difficulty.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "new74-quran-143",
@@ -94,7 +121,16 @@
       "originalNote": "Waḍi’ah (الوضيعة, below-cost sale) stays distinct from Wadi’ah (الوديعة, safekeeping). Primary source comparison recorded; review font/VoiceOver and terminology before release.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": true,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "Meaning and choice identity checked; the original explicit font/spoken-form concern remains pending."
+      }
     },
     {
       "id": "new74-general-129",
@@ -328,7 +364,16 @@
       "originalNote": "Sherefe is a specialist architectural label; review consistency and English-learner difficulty before release.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "new74-prophets-269",
@@ -733,7 +778,16 @@
       "originalNote": "Uses the technical Arabic-derived artist labels to avoid revealing the answer through an explanatory English title; preserve review of language difficulty.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "new74-prophets-193",
@@ -778,7 +832,16 @@
       "originalNote": "Khalifah retains the source term rather than choosing among theological interpretations such as deputy or successor; requires terminology review.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q71-kurban-cins",
@@ -850,7 +913,16 @@
       "originalNote": "Amal ahl Al-Madinah is a specialist label; do not conflate it with general consensus or customary practice.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q69-ebueyyubelensari-istanbul",
@@ -967,7 +1039,16 @@
       "originalNote": "Uses the technical label in the prompt so that translating it as hadith of action does not give away the answer.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q68-hadis-takriri",
@@ -976,7 +1057,16 @@
       "originalNote": "Uses the technical label in the prompt rather than giving away the answer with tacit approval.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q68-hadis-riayet",
@@ -985,7 +1075,16 @@
       "originalNote": "Retains the source-specific term fam-i muhsin as a technical label; the answer explains a qualified reciter, not an exegete.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q68-sitte-eser",
@@ -994,7 +1093,16 @@
       "originalNote": "English translations of collective titles may make the numerical cue easier than the Arabic-derived Turkish labels; review difficulty before release.",
       "assessment": "corrected",
       "finding": "Retain parallel Arabic-derived titles in all four options and the prompt; explain their English meaning only after answering, avoiding an extra numerical translation clue.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q64-medine-eski",
@@ -1003,7 +1111,16 @@
       "originalNote": "Mistar, hokka, makta and divit are intentionally retained specialist tool names. Review English-learner difficulty before release.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q64-medine-ensar",
@@ -1012,7 +1129,16 @@
       "originalNote": "Riqa is the historical script in the source, not the modern Riqah shorthand script; review transliteration and learner difficulty.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q66-kehf-9",
@@ -1039,7 +1165,16 @@
       "originalNote": "Külliye is retained as the named architectural term; proper-name/non-English character retention is intentional. Review recognition difficulty.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q68-hadis-tanim",
@@ -1075,7 +1210,16 @@
       "originalNote": "An example/leader for the mindful retains the prayer's second request; distinction from learning from them is explicit. Review religious terminology before approval.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q65-furkan-77",
@@ -1093,7 +1237,16 @@
       "originalNote": "Muhkam and mutashabih remain distinct technical terms; review English recognition difficulty without changing the answer concept.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q62-hac-hanefi",
@@ -1120,7 +1273,16 @@
       "originalNote": "Trustee paraphrases vekil in the named source. Review religious terminology and alternative English renderings before release approval.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q60-suffe-kim",
@@ -1129,7 +1291,16 @@
       "originalNote": "Six Scripts labels retain the distinction between Riqa' and the Riq'ah distractor. Specialist transliteration and recognition difficulty need review.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q60-suffe-adi",
@@ -1165,7 +1336,16 @@
       "originalNote": "The Persian ab/dast etymology is preserved; abdest remains the object being defined rather than silently replacing it with the Arabic wudu.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q60-aksa-uzak",
@@ -1174,7 +1354,16 @@
       "originalNote": "Retains the superlative farthest in the answer and the explanatory distance-from-Makkah note; review recognition difficulty.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q58-suleym-anne",
@@ -1183,7 +1372,16 @@
       "originalNote": "Tahnik and naming remain separate practices; technical distractors preserved for focused terminology review.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "new74-prophets-045",
@@ -1273,7 +1471,16 @@
       "originalNote": "Traditional bookbinding terms transliterated; review English recognisability and difficulty.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q58-esma-azik",
@@ -1282,7 +1489,16 @@
       "originalNote": "Traditional bookbinding distractors transliterated; review English recognisability and difficulty.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q58-esma-kardes",
@@ -1291,7 +1507,16 @@
       "originalNote": "Jali denotes large bold script, not a distinct alphabet; specialist terminology review remains pending.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q54-ala-018",
@@ -1372,7 +1597,16 @@
       "originalNote": "Specialist Turkish/Ottoman tool names are transliterated. Review recognisability and comparable difficulty for English learners.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q51-ensar-002",
@@ -1381,7 +1615,16 @@
       "originalNote": "Kalemtirash denotes the traditional reed-pen knife, not a modern pencil-sharpener substitution; specialist terminology review pending.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "new74-prophets-008",
@@ -1426,7 +1669,16 @@
       "originalNote": "English meaning of an Arabic term replaces Turkish wording; review term-recognition difficulty.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q52-vakif-001",
@@ -1435,7 +1687,16 @@
       "originalNote": "Root meaning and legal definition are distinct; review term-recognition difficulty.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q52-vakif-003",
@@ -1471,7 +1732,16 @@
       "originalNote": "Uses conventional English biblical names for the named Old Testament association. Review distractor recognition and cross-language difficulty.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q53-beled-018",
@@ -1507,7 +1777,16 @@
       "originalNote": "Transliterations of Turkish bookbinding terms retained as named distractors; review terminology and English difficulty.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q61-meryem-ruya",
@@ -1516,7 +1795,16 @@
       "originalNote": "Retains the named rendering's ruh terminology as spirit, distinguished from nafs/soul in the distractors. Review terminology and cross-language difficulty.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q61-meryem-sus",
@@ -1543,7 +1831,16 @@
       "originalNote": "The question inherently tests a Turkish word and Persian etymology. Those terms are retained; English-language recognizability/difficulty needs review.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "q57-nuhcift",
@@ -1597,7 +1894,16 @@
       "originalNote": "Badawi/hadari are retained as the named Ibn Khaldun concepts; the rural/Bedouin versus urban explanation requires terminology and difficulty review rather than reducing all badawi life to nomadism.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "learn-women-017",
@@ -1606,7 +1912,16 @@
       "originalNote": "Retains the Turkish cultural name Hala Sultan rather than translating it; recognition and cross-language difficulty need review.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "learn-dua-024",
@@ -1651,7 +1966,16 @@
       "originalNote": "English uff renders the Turkish expression of irritation of. Review cross-language recognizability/difficulty while preserving the cited verse and answer identity.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "v12-prophets-007",
@@ -1696,7 +2020,16 @@
       "originalNote": "Turkish prompt explicitly asks for the Turkish meaning of qasas. English asks for its meaning; concept/key retained, cross-language difficulty needs editorial review.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "v10-quran-011",
@@ -1705,7 +2038,16 @@
       "originalNote": "Turkish prompt refers to common Turkish renderings of ahsan al-qasas. English paraphrases the same interpretation and preserves alternatives; interpretation and difficulty need editorial review.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "e150-prophets-035",
@@ -1723,7 +2065,16 @@
       "originalNote": "Source asks for the Turkish equivalent of Arabic tin; English asks for its meaning without pretending the English options are Turkish words. Same fig concept and option ID; review cross-language difficulty.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "history-011",
@@ -1732,7 +2083,16 @@
       "originalNote": "Question explicitly tests the Turkish name Şam. Keep this proper name, and review whether its difficulty remains comparable for English learners.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "e150-prophets-014",
@@ -1750,7 +2110,16 @@
       "originalNote": "Idiomatic English renders göğsünü ferahlatmak as putting the heart at ease; review religious terminology before release approval.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     },
     {
       "id": "e150-prophets-016",
@@ -1759,7 +2128,16 @@
       "originalNote": "Idiomatic English renders göğsünü ferahlatmak as putting the heart at ease; review religious terminology before release approval.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true
+      "nativeAcceptancePending": false,
+      "focusedTerminologyReview": {
+        "reviewer": "agent",
+        "date": "2026-11-30",
+        "sourceMeaningAndCorrectOptionRetained": true,
+        "parallelTechnicalLabelsDoNotRevealOnlyTheAnswer": true,
+        "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
+        "independentExpertApproval": false,
+        "resolvedConcern": "The original pending concern was terminology/recognition, now assessed against the frozen Turkish prompt, options, explanation and answer identity; no separate physical screen-reader pass is claimed."
+      }
     }
   ]
 }

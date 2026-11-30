@@ -1,8 +1,11 @@
-/** Translation of the existing policy; no new processing or retention claims. */
+/** Existing policy plus the disclosed language hint used by Auth and optional push. */
 export const privacyMessages = {
   tr: {
     "privacy.control": "Verilerin ve hesabın üzerinde kontrol sende",
-    "privacy.updated": "Son güncelleme: 28 Kasım 2026",
+    "privacy.updated": "Son güncelleme: 30 Kasım 2026",
+    "privacy.language.title": "Dil tercihin",
+    "privacy.language.body":
+      "Dil tercihin cihazında saklanır. Doğrulama ve şifre sıfırlama e-postalarını seçtiğin dilde göndermek için dil bilgisi Supabase Auth isteğine eklenir. Hesabında bildirimler kullanılabiliyor ve cihazında etkinleştiriliyorsa, bildirim metinlerini seçtiğin dilde hazırlamak için dil bilgisi o cihazın Supabase bildirim kaydında saklanır. Bu tercih uygulama tarafından reklam isteklerine eklenmez; reklam SDK’larının işleyebildiği veriler aşağıda açıklanır.",
     "privacy.intro":
       "{app} ({legacy}) hizmetini {developer} sunar. Gizlilik, erişim, düzeltme ve hesap silme talepleri için kovynelstudio@gmail.com adresine ulaşabilirsin. Parola, doğrulama kodu veya oturum anahtarı göndermeni istemeyiz.",
     "privacy.device.title": "Cihazındaki veriler",
@@ -53,7 +56,10 @@ export const privacyMessages = {
   },
   en: {
     "privacy.control": "You control your data and account",
-    "privacy.updated": "Last updated: 28 November 2026",
+    "privacy.updated": "Last updated: 30 November 2026",
+    "privacy.language.title": "Your language preference",
+    "privacy.language.body":
+      "Your language preference is stored on your device. A language hint is included in Supabase Auth requests to send verification and password-reset emails in your chosen language. If notifications are available for your account and enabled on your device, the language is stored in that device's Supabase notification record to prepare notification text in your chosen language. The app does not add this preference to ad requests; data that advertising SDKs may process is described below.",
     "privacy.intro":
       "{developer} provides the {app} ({legacy}) service. Contact kovynelstudio@gmail.com for privacy, access, correction and account deletion requests. We do not ask you to send passwords, verification codes or session keys.",
     "privacy.device.title": "Data on your device",

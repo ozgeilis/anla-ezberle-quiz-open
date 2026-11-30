@@ -72,3 +72,15 @@ Turkish recovery and Turkish confirmation remain separately unaccepted.
 The owner explicitly confirmed Turkish subject/body and successful password save
 and subsequent login for the same account's Turkish recovery flow. Only Turkish
 new-account confirmation remains pending among the four hosted mail paths.
+
+## Hosted Turkish confirmation and mail gate closure
+
+The owner explicitly confirmed Turkish email subject/body and a same-iPhone
+return to Profile for a separately owned new test account. A restricted server
+query confirmed the expected single account, email confirmation and sign-in.
+Together with English confirmation, fresh password login, and TR/EN recovery
+above, the four genuine hosted mail paths are accepted. The isolated SMTP tests
+retain separate consumed/expired/wrong-PKCE proof. No links or credentials are
+committed. Email localization readiness is now true. Local game presentation is
+also marked integrated on the prior browser/iPhone/emulator evidence; this does
+not close online, whole-interface or full cross-platform release acceptance.

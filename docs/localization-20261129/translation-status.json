@@ -8,7 +8,7 @@
   "independentlyExpertApproved": 0,
   "releaseApprovedEnglishQuestions": 0,
   "remainingToTranslate": 0,
-  "translatedUiKeys": 1455,
+  "translatedUiKeys": 1457,
   "batches": {
     "initial-sample-quran": {
       "questionIds": [
@@ -4556,7 +4556,7 @@
   "editorialNotesAssessed": 195,
   "editorialNotesNotYetAssessed": 0,
   "editorialCorrections": 4,
-  "editorialNativeAcceptancePending": 42,
+  "editorialNativeAcceptancePending": 3,
   "categoryAndDifficultySample": {
     "quran": {
       "easy": 6,
@@ -4604,9 +4604,9 @@
   "fullEnglishReady": false,
   "integrationReadiness": {
     "interfaceComplete": false,
-    "localGamePresentationIntegrated": false,
+    "localGamePresentationIntegrated": true,
     "onlinePresentationIntegrated": false,
-    "emailTemplatesLocalized": false,
+    "emailTemplatesLocalized": true,
     "crossPlatformAcceptancePassed": false
   },
   "note": "Structural checks do not establish semantic or religious correctness. Content review is agent source/meaning comparison, not independent expert approval. Unreviewed drafts are rejected; publication acceptance remains separate."

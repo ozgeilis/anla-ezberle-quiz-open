@@ -27,6 +27,8 @@ export default function PrivacyScreen() {
         </Txt>
         <Txt weight="heavy">{t("privacy.device.title")}</Txt>
         <Txt>{t("privacy.device.body")}</Txt>
+        <Txt weight="heavy">{t("privacy.language.title")}</Txt>
+        <Txt>{t("privacy.language.body")}</Txt>
         <Txt weight="heavy">{t("privacy.online.title")}</Txt>
         <Txt>{t("privacy.online.body")}</Txt>
         <Txt>{t("privacy.google")}</Txt>

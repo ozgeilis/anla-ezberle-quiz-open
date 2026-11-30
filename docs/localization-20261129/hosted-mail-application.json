@@ -17,7 +17,7 @@
   "existingRedirectEntriesPreserved": true,
   "redirectEntriesAdded": 8,
   "smtpOrProviderSecretsInPayload": false,
-  "genuineHostedMailAccepted": false,
+  "genuineHostedMailAccepted": true,
   "mainOrStoresChanged": false,
   "physicalAcceptance": {
     "englishConfirmation": {
@@ -27,7 +27,12 @@
       "serverSignedIn": true,
       "ownerReportedFreshPasswordLogin": true
     },
-    "turkishConfirmation": false,
+    "turkishConfirmation": {
+      "ownerReportedSubjectAndBodyTurkish": true,
+      "ownerReportedProfileCallback": true,
+      "serverConfirmed": true,
+      "serverSignedIn": true
+    },
     "englishRecovery": {
       "ownerReportedSuccess": true,
       "flow": "English Forgot Password, same-iPhone callback, owner-operated password save and login",

@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-30",
+  "reviewedRows": 42,
+  "basis": "Frozen English strings with actual bundled Manrope font files",
+  "bundledFonts": [
+    {
+      "allPresentInBundledFont": false,
+      "font": "Manrope_400Regular",
+      "missing": [
+        "U+1E0D",
+        "U+1E6D"
+      ],
+      "uniqueCharacters": 77
+    },
+    {
+      "allPresentInBundledFont": false,
+      "font": "Manrope_500Medium",
+      "missing": [
+        "U+1E0D",
+        "U+1E6D"
+      ],
+      "uniqueCharacters": 77
+    },
+    {
+      "allPresentInBundledFont": false,
+      "font": "Manrope_600SemiBold",
+      "missing": [
+        "U+1E0D",
+        "U+1E6D"
+      ],
+      "uniqueCharacters": 77
+    },
+    {
+      "allPresentInBundledFont": false,
+      "font": "Manrope_700Bold",
+      "missing": [
+        "U+1E0D",
+        "U+1E6D"
+      ],
+      "uniqueCharacters": 77
+    },
+    {
+      "allPresentInBundledFont": false,
+      "font": "Manrope_800ExtraBold",
+      "missing": [
+        "U+1E0D",
+        "U+1E6D"
+      ],
+      "uniqueCharacters": 77
+    }
+  ],
+  "macCoreTextFallback": {
+    "rows": 42,
+    "missingGlyphs": 0,
+    "faces": [
+      "Helvetica",
+      "Manrope-Regular"
+    ]
+  },
+  "ios27ShippedFallbackFontAssets": [
+    {
+      "dotBelowDAndTPresent": true,
+      "font": "Helvetica",
+      "iosShippedFontAsset": true
+    },
+    {
+      "dotBelowDAndTPresent": true,
+      "font": "Helvetica-Bold",
+      "iosShippedFontAsset": true
+    },
+    {
+      "dotBelowDAndTPresent": true,
+      "font": "Helvetica-Oblique",
+      "iosShippedFontAsset": true
+    },
+    {
+      "dotBelowDAndTPresent": true,
+      "font": "Helvetica-BoldOblique",
+      "iosShippedFontAsset": true
+    },
+    {
+      "dotBelowDAndTPresent": true,
+      "font": "Helvetica-Light",
+      "iosShippedFontAsset": true
+    },
+    {
+      "dotBelowDAndTPresent": true,
+      "font": "Helvetica-LightOblique",
+      "iosShippedFontAsset": true
+    }
+  ],
+  "physicalIphoneFontOrVoiceOverTestClaimed": false,
+  "androidRuntimeProbe": {
+    "result": "process-killed",
+    "exitCode": 137,
+    "accepted": false,
+    "appOrUserDataChanged": false
+  },
+  "meaning": "Manrope requires fallback for U+1E0D and U+1E6D. macOS CoreText resolves every tested string; the shipped iOS Helvetica font assets also contain both glyphs. This is font coverage, not a physical app or screen-reader pass."
+}

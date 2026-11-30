@@ -534,7 +534,7 @@ test("every badge has English presentation without altering IDs, goals, eligibil
   );
 });
 
-test("privacy translation retains every original Turkish paragraph and numeric retention limit", async () => {
+test("privacy retains original paragraphs and retention limits with only the dated language disclosure added", async () => {
   const { createHash } = await import("node:crypto");
   const { privacyMessages } =
     await import("../src/localization/privacy-messages");
@@ -546,6 +546,12 @@ test("privacy translation retains every original Turkish paragraph and numeric r
   );
   for (const [key, digest] of Object.entries(snapshot.paragraphSha256)) {
     const k = key as keyof typeof privacyMessages.tr;
+    // Keep the original snapshot intact; only the addendum's date changes.
+    if (k === "privacy.updated") {
+      assert.equal(privacyMessages.tr[k], "Son güncelleme: 30 Kasım 2026");
+      assert.equal(privacyMessages.en[k], "Last updated: 30 November 2026");
+      continue;
+    }
     assert.equal(
       createHash("sha256").update(privacyMessages.tr[k]).digest("hex"),
       digest,
@@ -557,6 +563,11 @@ test("privacy translation retains every original Turkish paragraph and numeric r
       `Retention/version drift ${key}`,
     );
   }
+  assert.match(privacyMessages.en["privacy.language.body"], /Supabase Auth/);
+  assert.match(
+    privacyMessages.en["privacy.language.body"],
+    /If notifications are available for your account and enabled on your device/,
+  );
   assert.match(
     privacyMessages.en["privacy.retention.providers"],
     /not yet been confirmed/,
