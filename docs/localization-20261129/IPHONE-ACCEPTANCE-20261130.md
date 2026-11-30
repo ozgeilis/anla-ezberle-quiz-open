@@ -1,0 +1,55 @@
+# iPhone bilingual QA — observed subset, not release acceptance
+
+Runtime `3a0294631d349bf4a90c98a7ac2de26d109b74bd`; Hermes JS SHA256
+`9b5d5c9e71971a607af516c782cdcef92eee3cd70ded51470d5cb45bfb5c511c`.
+The native module was compiled from this worktree, not a reused old native app.
+The owner explicitly approved the exact local signing/update plan. Development
+signature/profile/Team/Bundle ID were checked, installation succeeded and device
+inventory showed the expected QA 0.1.3 (19). No uninstall/reset command, certificate
+creation, IPA/AAB, upload or store submission occurred. The development guard was
+restored byte-for-byte; store/release gates stay closed.
+
+## Physical observations reported by the owner
+
+| Check                           | Actual evidence                                                                                                             |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Existing progress               | Owner reported old score/progress retained after update.                                                                    |
+| Phone Turkish                   | App opened in Turkish.                                                                                                      |
+| Phone changed to English        | App changed to English.                                                                                                     |
+| Manual Turkish on English phone | Turkish survived complete close/relaunch.                                                                                   |
+| Manual English                  | English selection persisted.                                                                                                |
+| Existing online session         | Play with Friends opened the existing online/profile-completion screen.                                                     |
+| Google and Apple native sign-in | Owner performed the requested existing-account flows and reported no error. No credential entered the report.               |
+| English Quick Play              | Owner reported five rounds, test advertising and no text/layout error. This was not a five-round SDK event/process capture. |
+| Interstitial position           | Owner explicitly confirmed ad before result, result after closing.                                                          |
+| Daily game                      | Owner reported result shown, English explanations, original Turkish citations and no extra ad on Return Home.               |
+
+Selective app-data snapshots were taken privately AFTER installation. Across the
+later snapshot comparison three additional ten-answer v74 rounds were recorded,
+and all records in that earlier snapshot remained unchanged. This is not a
+byte-for-byte comparison with the inaccessible pre-update App Store container,
+nor proof that all five reported rounds shared one process/language. The owner's
+initial score value was a total-score observation, not an independently measured
+XP value. Private progress/callback/account data is not committed.
+
+## Original citations
+
+The solo review screen renders the unchanged canonical source title/URL separately
+from the localized question and explanation. Proper names, original publication
+titles, original source locators and Turkish source links are intentionally kept,
+as required. No English edition or translated primary quotation is invented.
+This distinction was already specified in GLOSSARY.md. Source titles are not proof
+that every English question is independently expert-reviewed.
+
+## Still unaccepted
+
+The requested final-question timeout has not yet been independently observed in
+the new native QA records. Play Again's no-extra-ad behavior has not been explicitly
+reported in this device session. VoiceOver, all flagged specialist typography,
+signed-in cross-language scoring/live rooms, real localized OS notification
+delivery, actual English UMP configuration/forms and hosted bilingual email/callback
+acceptance remain open. Unit/browser/isolated SQL/Auth evidence and earlier Turkish
+acceptance remain separate. Android emulator acceptance is pending a single new
+test-ad QA APK; physical Android hardware is unavailable.
+
+No readiness.json flag or per-question release approval is promoted by this report.

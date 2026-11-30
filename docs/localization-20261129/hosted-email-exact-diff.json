@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-30",
+  "project": "mqyuihiobkomjfipxehj",
+  "readOnlySnapshotTaken": true,
+  "customSmtpConfirmed": true,
+  "siteUrlPreserved": "https://anla-ezberle-quiz.vercel.app",
+  "existingRedirectEntries": 9,
+  "exactRedirectEntriesToAppend": [
+    "anla-ezberle-quiz://online/auth?email_language=tr",
+    "anla-ezberle-quiz://online/auth?purpose=recovery&email_language=tr",
+    "anla-ezberle-quiz://online/auth?email_language=en",
+    "anla-ezberle-quiz://online/auth?purpose=recovery&email_language=en",
+    "https://anla-ezberle-quiz.vercel.app/online/auth?email_language=tr",
+    "https://anla-ezberle-quiz.vercel.app/online/auth?purpose=recovery&email_language=tr",
+    "https://anla-ezberle-quiz.vercel.app/online/auth?email_language=en",
+    "https://anla-ezberle-quiz.vercel.app/online/auth?purpose=recovery&email_language=en"
+  ],
+  "fieldsToUpdate": [
+    "mailer_subjects_confirmation",
+    "mailer_subjects_recovery",
+    "mailer_templates_confirmation_content",
+    "mailer_templates_recovery_content",
+    "uri_allow_list"
+  ],
+  "fieldSha256": {
+    "mailer_subjects_confirmation": {
+      "before": "fadb445ef613f3738b100d7164236658454643bfa9d87ad48c21739aad31b1ad",
+      "after": "cd2656cf85241b0b944cea8b7c56a67074f2fe776512f829b9a7dcc305c8aefb"
+    },
+    "mailer_templates_confirmation_content": {
+      "before": "ac918198c5aae3214990cc23420ac797f0d53ded3a080b18577739b87941f502",
+      "after": "3267f6b584a6bebf3b2807ab7eb05b3f6e69be69115f6d46fa49d96b6d8e589b"
+    },
+    "mailer_subjects_recovery": {
+      "before": "4b3ce99a90e227fb54f551e21bf4753273c14afe47011bb70ff42a0fec06b708",
+      "after": "cfc3b17081be5ba1d3146bf614ff7874084450f4d2e97e9dbb7423ad007dcd3d"
+    },
+    "mailer_templates_recovery_content": {
+      "before": "a6fb8ce59e81e7c279b1004dd3d03b2e91f064081aa2c56307967dbb05709217",
+      "after": "95e515be6f4085b7f1e3b3e71ad8c1ad577c4c41caac5bb9531fef8f096de97b"
+    },
+    "uri_allow_list": {
+      "before": "74d269f2580f6482c630fc68309ae1338a76504596c2e12b8e7f0fc70ff89207",
+      "after": "3a132a22fc22fe660bfd5d44237fed7071886e74387ccb950404dc5e50678b59"
+    }
+  },
+  "canonicalPayloadSha256": "049bd9fa0f854193e5ccb18a4eb1fef0be4618ea234978322c4b6e5932760453",
+  "allOtherSettingsGuardStoredPrivately": true,
+  "hostedApplied": false,
+  "smtpOrProviderSecretsWritten": false,
+  "smtpHostCredentialsSenderUnchanged": true,
+  "nativeRuntimeChanges": false,
+  "newAppPackageRequiredForEmailChange": false,
+  "targetedTestsPassed": 6,
+  "actualIsolatedAuthCasesPassed": 5
+}
