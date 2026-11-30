@@ -85,7 +85,10 @@ export function PlayerStatsGrid({
         />
         <StatCard
           title={tr("profile.stats.streak")}
-          value={tr("profile.stats.days", { count: s.streak })}
+          value={tr(
+            s.streak === 1 ? "profile.stats.day" : "profile.stats.days",
+            { count: s.streak },
+          )}
           tone="coral"
           icon="flame"
         />

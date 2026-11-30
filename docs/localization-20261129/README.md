@@ -37,7 +37,7 @@ five-ad-impression or physical Android claim. See ANDROID-ACCEPTANCE-20261130.js
 An additional genuinely offline English round reached a saved result; prior
 emulator Wi-Fi/mobile settings were restored. No store upload occurred.
 
-3,000 content-reviewed English translations, 0 release-approved; 1,454 typed UI
+3,000 content-reviewed English translations, 0 release-approved; 1,455 typed UI
 keys. Original TR/IDs/keys/references remain intact. Native specialist review,
 Turkish hosted confirmation, bilingual signed-in online/push and final store checks remain.
 No main merge, bilingual production package or publication has occurred.
@@ -738,3 +738,12 @@ those newly added browser checks are pending and are not physical acceptance.
 CI for email/push commit `326db9b` passed: localization/browser run 46364274702 and
 isolated v74/push/Auth run 46364274700. The next content-reviewed gameplay fixture
 is a separate checkpoint and is not covered by those earlier browser results.
+
+## Native observation: singular day copy
+
+The Android English profile showed “1 days”. Only the rendered streak copy was
+corrected to choose “1 day” at one and the existing plural otherwise (TR remains
+“gün”). Streak calculation, XP and persistence are unchanged. Existing localization
+and profile tests, TypeScript, targeted lint and the full translation/boundary
+audit passed. Native device evidence above is for runtime 3a02946 before this
+small text fix; no new native QA or production package was created for it.
