@@ -39,8 +39,22 @@ async function main() {
       maxBuffer: 2 * 1024 * 1024,
     });
     // Never emit Docker env, SMTP content, generated passwords, JWTs or action URLs.
-    if (p.error || p.status !== 0)
+    if (p.error || p.status !== 0) {
+      // This stage has no credentials or message content. Report the otherwise
+      // hidden registry/port failure without ever dumping Auth container env.
+      if (stage === "captured SMTP startup")
+        console.error(
+          JSON.stringify({
+            stage,
+            exitCode: p.status,
+            errorCode: (p.error as NodeJS.ErrnoException | undefined)?.code,
+            dockerError: (p.stderr ?? "")
+              .replace(/https?:\/\/[^\s"']+/g, "[registry URL]")
+              .slice(-1500),
+          }),
+        );
       throw Error(`Isolated email check failed at ${stage}`);
+    }
     return p.stdout.trim();
   };
   const sql = (input: string, target = "postgres") =>

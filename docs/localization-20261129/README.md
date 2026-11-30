@@ -789,3 +789,24 @@ remain byte-identical; the original fingerprint snapshot is retained, with a
 specific date-only test exception. No live policy, store declaration or advertising
 configuration has been changed. Publishing the web policy still requires the
 separate main/Vercel scope approval after its concrete preview is ready.
+
+## Interface inventory closure
+
+The refreshed AST inventory has no direct Turkish JSX text candidates. The 84
+deduplicated Turkish presentation-property candidates are retained domain sources,
+stable-ID descriptors or feedback state rendered through the existing localized
+adapters; the per-file triage and limits are in UI-COMPLETENESS-20261130.json.
+Combined with 1,457 paired keys, adapter coverage, real Chromium and native
+observations, interface wiring is marked complete. This does not claim provider
+consent forms, specialist spoken forms, enabled online gameplay or final shipping
+acceptance passed. Online/cross-platform gates remain false.
+
+## CI infrastructure diagnostic
+
+At 26c854b, isolated SQL/source checks passed but run 46431541224 stopped at
+“captured SMTP startup”, before Auth or any email scenario began. Docker stderr
+was deliberately withheld by the fixture. A narrow diagnostic now prints only
+that credential-free SMTP-container startup error (registry URLs redacted); no
+Auth environment, password, token or action URL is logged. This is not treated
+as a passing email fixture or as evidence that the genuinely accepted hosted
+mail paths failed. Fresh CI must establish the result.

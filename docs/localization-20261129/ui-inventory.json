@@ -8,7 +8,7 @@
     "Dynamic templates and backend/email templates need a separate manual audit",
     "Proper names, usernames and source publication titles must not be blindly translated"
   ],
-  "uniqueCandidates": 494,
+  "uniqueCandidates": 495,
   "rows": [
     {
       "key": "ui.00b5e683f62038e2",
@@ -312,7 +312,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 187,
+          "line": 192,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -518,7 +518,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 104,
+          "line": 107,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -567,6 +567,17 @@
           "file": "src/features/settings/SettingsScreen.tsx",
           "line": 149,
           "kind": "jsx-text"
+        }
+      ]
+    },
+    {
+      "key": "ui.168f900918426f4e",
+      "source": "Bildirim dili güncellenemedi. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/notifications/PushProvider.tsx",
+          "line": 179,
+          "kind": "turkish-literal-needs-triage"
         }
       ]
     },
@@ -724,7 +735,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 255,
+          "line": 262,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -746,7 +757,7 @@
       "locations": [
         {
           "file": "src/features/notifications/device.web.ts",
-          "line": 15,
+          "line": 19,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -1328,7 +1339,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 246,
+          "line": 253,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -1503,7 +1514,7 @@
       "locations": [
         {
           "file": "src/features/notifications/PushProvider.tsx",
-          "line": 159,
+          "line": 213,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -1547,27 +1558,27 @@
       "locations": [
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 139,
+          "line": 142,
           "kind": "turkish-literal-needs-triage"
         },
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 194,
+          "line": 199,
           "kind": "turkish-literal-needs-triage"
         },
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 206,
+          "line": 213,
           "kind": "turkish-literal-needs-triage"
         },
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 216,
+          "line": 223,
           "kind": "turkish-literal-needs-triage"
         },
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 239,
+          "line": 246,
           "kind": "turkish-literal-needs-triage"
         },
         {
@@ -1739,7 +1750,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 250,
+          "line": 257,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -1898,7 +1909,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 153,
+          "line": 156,
           "kind": "turkish-literal-needs-triage"
         },
         {
@@ -2315,7 +2326,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 243,
+          "line": 250,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -2980,7 +2991,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 172,
+          "line": 175,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -3862,7 +3873,7 @@
       "locations": [
         {
           "file": "src/features/notifications/device.ts",
-          "line": 89,
+          "line": 91,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -3873,7 +3884,7 @@
       "locations": [
         {
           "file": "src/features/notifications/PushProvider.tsx",
-          "line": 128,
+          "line": 151,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -4322,7 +4333,7 @@
       "locations": [
         {
           "file": "src/features/notifications/device.web.ts",
-          "line": 8,
+          "line": 12,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -4388,7 +4399,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 118,
+          "line": 121,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -4787,7 +4798,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 95,
+          "line": 98,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -4908,7 +4919,7 @@
       "locations": [
         {
           "file": "src/features/notifications/device.ts",
-          "line": 54,
+          "line": 56,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -5275,7 +5286,7 @@
       "locations": [
         {
           "file": "src/features/notifications/device.ts",
-          "line": 28,
+          "line": 25,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -5440,7 +5451,7 @@
       "locations": [
         {
           "file": "src/features/notifications/PushProvider.tsx",
-          "line": 181,
+          "line": 235,
           "kind": "turkish-literal-needs-triage"
         }
       ]
@@ -5587,7 +5598,7 @@
       "locations": [
         {
           "file": "src/features/online/OnlineProvider.tsx",
-          "line": 230,
+          "line": 237,
           "kind": "turkish-literal-needs-triage"
         }
       ]

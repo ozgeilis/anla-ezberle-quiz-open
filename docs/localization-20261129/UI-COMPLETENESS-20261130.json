@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-30",
+  "uiMessagePairs": 1457,
+  "directTurkishJsxTextCandidates": 0,
+  "legacyPresentationPropertyLocationsByFile": {
+    "src/domain/game/play-categories.ts": 12,
+    "src/branding/identity.ts": 1,
+    "src/features/online/notifications.ts": 8,
+    "src/domain/achievements/catalog.ts": 9,
+    "src/features/online/SocialProfile.tsx": 2,
+    "src/domain/scoring/progress.ts": 7,
+    "src/features/results/presentation.ts": 12,
+    "src/features/notifications/NotificationSettings.tsx": 6,
+    "src/domain/game/stages.ts": 3,
+    "src/features/settings/SettingsScreen.tsx": 7,
+    "src/features/online/OnlineScreen.tsx": 3,
+    "src/features/online/AuthCallbackScreen.tsx": 4,
+    "src/features/online/useAuthCallback.ts": 2,
+    "src/features/categories/category-visuals.ts": 7,
+    "src/features/online/safety/rules.ts": 2,
+    "src/features/achievements/presentation.ts": 2,
+    "src/features/categories/preparation.ts": 3,
+    "src/features/online/AuthEmailScreen.tsx": 1
+  },
+  "triage": "Original domain catalogues, stable ID descriptors and feedback state retain Turkish source values. Visible projections use catalogue/subject/profile/result/notification/safety/auth presentation adapters; existing tests cover every canonical badge, preparation state, known Auth error and server state. Brand/developer/source publication proper names are intentionally retained. No raw Turkish JSX text candidate remains.",
+  "evidence": [
+    "tests/localization.test.ts",
+    "scripts/localization-smoke.mjs",
+    "IPHONE-ACCEPTANCE-20261130.md",
+    "ANDROID-ACCEPTANCE-20261130.json"
+  ],
+  "limits": [
+    "Static candidate scanning cannot certify dynamic or provider-owned text on its own.",
+    "Three specialist font/spoken-form cases, enabled online gameplay and external consent/store configuration remain separate acceptance items."
+  ]
+}
