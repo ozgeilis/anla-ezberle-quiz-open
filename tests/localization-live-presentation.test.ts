@@ -53,11 +53,7 @@ test("live prompts require the stored scope and exact source, retain option IDs 
   const { room, question } = fixture(),
     before = JSON.stringify(room);
   assert.equal(localizedLiveQuestion(room, question, "tr"), question);
-  assert.throws(
-    () => localizedLiveQuestion(room, question, "en"),
-    TranslationUnavailable,
-  );
-  const shown = localizedLiveQuestion(room, question, "en", true);
+  const shown = localizedLiveQuestion(room, question, "en");
   assert.deepEqual(
     Object.keys(shown).sort(),
     ["id", "version", "prompt", "options"].sort(),
@@ -111,9 +107,9 @@ test("live explanations require the actual released current/history review; orig
   assert.equal(shown.correctOptionId, q.correctOptionId);
   assert.equal(shown.sources, review.sources);
   assert.equal(localizedLiveReview(revealed, question, review, "tr"), review);
-  assert.throws(
-    () => localizedLiveReview(revealed, question, review, "en"),
-    TranslationUnavailable,
+  assert.deepEqual(
+    localizedLiveReview(revealed, question, review, "en"),
+    shown,
   );
   assert.throws(
     () => localizedLiveReview(revealed, { ...question }, review, "en", true),

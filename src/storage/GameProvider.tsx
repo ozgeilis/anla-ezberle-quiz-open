@@ -1,7 +1,7 @@
 import type { Language } from "../localization/language";
 import { createRoundLanguages } from "../localization/round-language";
 import { useLanguage } from "../localization/LanguageProvider";
-import { englishReleaseReady } from "../localization/questions/catalog";
+import { englishContentReady } from "../localization/questions/catalog";
 import { QuestionClock, questionLimitMs } from "../domain/game/question-clock";
 import { GameStage } from "../domain/game/stages";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -198,7 +198,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
       },
     ) => {
       if (!ready || sessionRef.current) return false;
-      if (language === "en" && !englishReleaseReady) {
+      if (language === "en" && !englishContentReady) {
         startNotice.show(translate("language.unavailable"));
         return false;
       }

@@ -4,6 +4,7 @@
   "initialSampleDrafts": 80,
   "sourceFingerprintAndOptionIdentityValidated": 3000,
   "sourceComparedByAgent": 3000,
+  "englishContentReviewed": 3000,
   "independentlyExpertApproved": 0,
   "releaseApprovedEnglishQuestions": 0,
   "remainingToTranslate": 0,
@@ -4608,5 +4609,5 @@
     "emailTemplatesLocalized": false,
     "crossPlatformAcceptancePassed": false
   },
-  "note": "Structural checks do not establish semantic or religious correctness. Drafts are rejected by default runtime projections."
+  "note": "Structural checks do not establish semantic or religious correctness. Content review is agent source/meaning comparison, not independent expert approval. Unreviewed drafts are rejected; publication acceptance remains separate."
 }

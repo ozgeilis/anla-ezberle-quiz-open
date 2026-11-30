@@ -9,7 +9,6 @@ import {
 } from "../src/domain/duel/machine";
 import { gameQuestion } from "../src/content/questions/registry";
 import { localizedGameQuestion } from "../src/localization/questions/game-presentation";
-import { TranslationUnavailable } from "../src/localization/questions/catalog";
 
 test("two demo roles retain canonical grading, immutable records and option order with English draft presentation", () => {
   let doc = createDemoDocument(Date.parse("2026-11-29T12:00:00Z"));
@@ -29,12 +28,8 @@ test("two demo roles retain canonical grading, immutable records and option orde
       const before = JSON.stringify(doc);
       const canonical = gameQuestion(session, id)!;
       assert.deepEqual(localizedGameQuestion(session, id, "tr"), canonical);
-      // Runtime must still reject unapproved drafts. Unit fixtures opt in explicitly.
-      assert.throws(
-        () => localizedGameQuestion(session, id, "en"),
-        TranslationUnavailable,
-      );
-      const shown = localizedGameQuestion(session, id, "en", true)!;
+      // Content review permits presentation; full native/store acceptance is separate.
+      const shown = localizedGameQuestion(session, id, "en")!;
       assert.equal(shown.correct, canonical.correct);
       assert.equal(shown.id, canonical.id);
       assert.deepEqual(shown.source, canonical.source);

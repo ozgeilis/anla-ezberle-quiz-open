@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { mkdir, writeFile } from "node:fs/promises";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 const require = createRequire(import.meta.url);
 const { chromium } = require(
@@ -13,6 +14,16 @@ const output = process.env.LOCALIZATION_ARTIFACTS ?? "artifacts/localization";
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const checks = [];
+const reviewedPrompts = new Map(
+  readdirSync("src/localization/questions")
+    .filter((name) => /^en-.*\.json$/.test(name))
+    .flatMap((name) =>
+      JSON.parse(
+        readFileSync(join("src/localization/questions", name), "utf8"),
+      ),
+    )
+    .map((row) => [row.question, row]),
+);
 try {
   for (const locale of ["tr-TR", "en-US", "fr-FR"]) {
     const language = locale === "tr-TR" ? "tr" : "en";
@@ -333,25 +344,94 @@ try {
       path: join(output, `${locale}-english-setup.png`),
       fullPage: true,
     });
-    await page.goto(origin);
-    await page
-      .getByRole("button", {
-        name: "Quick Play, 10 mixed questions from the categories",
-        exact: true,
-      })
-      .click();
-    await page
-      .getByText(
-        "An approved English translation is not yet available for this content.",
-        { exact: true },
-      )
-      .waitFor();
-    assert.equal(new URL(page.url()).pathname, "/");
-    assert.equal(
-      await page.evaluate(() =>
-        localStorage.getItem("@anla-ezberle-quiz/progress/v1"),
+    const rounds = locale === "en-US" ? 5 : 1;
+    for (let round = 0; round < rounds; round++) {
+      await page.goto(origin);
+      await page
+        .getByRole("button", {
+          name: "Quick Play, 10 mixed questions from the categories",
+          exact: true,
+        })
+        .click();
+      for (let index = 1; index <= 10; index++) {
+        await page
+          .getByText(`Question ${index} / 10`, { exact: true })
+          .waitFor();
+        const choices = page.getByRole("button", { name: /^[ABCD]\. / });
+        assert.equal(await choices.count(), 4);
+        await page
+          .getByLabel("Time remaining: 20 seconds", { exact: true })
+          .waitFor();
+        const prompt = (await page.getByRole("heading").allTextContents()).find(
+          (text) => reviewedPrompts.has(text),
+        );
+        assert(
+          prompt,
+          "A rendered English prompt must match the reviewed bank",
+        );
+        const reviewed = reviewedPrompts.get(prompt);
+        assert(
+          reviewed.review.contentApproved && reviewed.review.sourceCompared,
+        );
+        const optionLabels = await choices.allTextContents();
+        for (const option of reviewed.options)
+          assert(optionLabels.some((label) => label.includes(option.text)));
+        assert(
+          !/hangi|kimdir|Soru \d|Doğru cevap/i.test(
+            await page.locator("body").innerText(),
+          ),
+        );
+        if (round === 0 && index === 1) {
+          await page.screenshot({
+            path: join(output, `${locale}-english-question.png`),
+            fullPage: true,
+          });
+          assert(
+            await page.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth + 1,
+            ),
+          );
+        }
+        await choices.nth((round + index) % 4).click();
+      }
+      await page
+        .getByText("Your result is saved on this device. ✓", { exact: true })
+        .waitFor();
+      assert.equal(new URL(page.url()).pathname, "/results");
+      assert(
+        await page
+          .getByRole("button", { name: "Return Home", exact: true })
+          .isVisible(),
+      );
+      if (round === 0)
+        await page.screenshot({
+          path: join(output, `${locale}-english-played-result.png`),
+          fullPage: true,
+        });
+      await page
+        .getByRole("button", { name: "Return Home", exact: true })
+        .click();
+    }
+    const progress = await page.evaluate(() =>
+      JSON.parse(
+        localStorage.getItem("@anla-ezberle-quiz/progress/v1") ?? "null",
       ),
-      null,
+    );
+    assert(progress?.games?.length >= rounds);
+    assert.equal(
+      progress.games.slice(-rounds).flatMap((game) => game.answers).length,
+      rounds * 10,
+    );
+    await page.reload();
+    assert.equal(
+      (
+        await page.evaluate(() =>
+          JSON.parse(
+            localStorage.getItem("@anla-ezberle-quiz/progress/v1") ?? "null",
+          ),
+        )
+      ).games.length,
+      progress.games.length,
     );
     await page.screenshot({
       path: join(output, `${locale}-development-preview.png`),
@@ -372,7 +452,10 @@ try {
       englishGuestRankingAndPersonalRecords: true,
       englishLiveGuestAndCodePreservation: true,
       englishPrototypeDemoEntryCopy: true,
-      incompleteEnglishGameBlocked: true,
+      englishSoloRoundsCompleted: rounds,
+      englishSoloAnswersPersisted: rounds * 10,
+      reloadPreservesGameRecords: true,
+      realAdvertisingTested: false,
     });
     await ctx.close();
   }
@@ -385,7 +468,7 @@ try {
     ) + "\n",
   );
   console.log(
-    `PASS ${checks.length} localization foundation browser cases; full English gameplay remains unaccepted.`,
+    `PASS ${checks.length} locale/browser cases including English solo rounds; native and hosted bilingual acceptance remain pending.`,
   );
 } finally {
   await browser.close();

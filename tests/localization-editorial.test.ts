@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { auditEditorialReview } from "../scripts/editorial-review";
+import {
+  auditEditorialReview,
+  auditFullContentReview,
+} from "../scripts/editorial-review";
 import { englishTranslations } from "../src/localization/questions/catalog";
 import { questionsV74 } from "../src/content/questions/questions-v74";
 
@@ -14,6 +17,11 @@ test("editorial acceptance cannot survive a later unreviewed change to meaning o
       : r,
   );
   assert.throws(() => auditEditorialReview(changed), /review is stale/);
+  auditFullContentReview(englishTranslations);
+  assert.throws(
+    () => auditFullContentReview(changed),
+    /Content review is stale/,
+  );
 });
 
 test("the specialist compiler titles keep four distinct concepts without an added English numerical clue", () => {

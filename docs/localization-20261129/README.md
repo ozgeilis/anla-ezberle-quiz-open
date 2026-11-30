@@ -6,7 +6,7 @@ release has been changed by this task.
 
 ## Current checkpoint
 
-3,000 question drafts, 0 release-approved; 1,452 typed UI message keys. Phone-language
+3,000 content-reviewed English translations, 0 release-approved; 1,454 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual
 gameplay is not ready: editorial release approval, remaining presentation and hosted
 email/native acceptance remain. Current details are generated in
@@ -687,3 +687,24 @@ checkpoint. Real native/device acceptance, hosted template and migration approva
 full English content release approval and store packages remain outstanding.
 The concrete next backend scope is [EMAIL-PUSH-ROLLOUT.md](EMAIL-PUSH-ROLLOUT.md);
 no live mutation is authorized or performed by this preparation.
+
+## Content review versus publication acceptance
+
+The agent source/meaning review now accepts the English presentation of all 3,000
+questions, with a content-hashed per-question ledger in `content-review.json`. This
+is the drafting source comparison plus the second 195-note review, not independent
+expert authentication. `contentApproved` does not mean mobile/store acceptance.
+All per-question `releaseApproved` values and all full integration/device readiness
+flags remain false. The separate full release check must still fail.
+
+The renderer now accepts content-reviewed rows by default, allowing genuine English
+QA rounds without a draft bypass. Missing, unreviewed, wrong-version, wrong-bank or
+identity-drifted content still fails explicitly. English game-entry eligibility uses
+complete reviewed content; the preview banner and publication gate continue to use
+full release readiness. The current Chromium fixture is extended to complete five
+English rounds in one en-US context and one each after tr-TR/fr-FR language selection;
+those newly added browser checks are pending and are not physical acceptance.
+
+CI for email/push commit `326db9b` passed: localization/browser run 46364274702 and
+isolated v74/push/Auth run 46364274700. The next content-reviewed gameplay fixture
+is a separate checkpoint and is not covered by those earlier browser results.

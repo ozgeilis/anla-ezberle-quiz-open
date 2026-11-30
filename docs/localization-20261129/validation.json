@@ -35,7 +35,11 @@
     "localizationRun": 46279898509,
     "v74IsolatedAcceptanceRun": 46279898477,
     "conclusion": "success",
-    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
     "viewportWidth": 390,
     "fullSuitePassed": 518
   },
@@ -94,7 +98,11 @@
     "commit": "9cd6b64",
     "run": 46283054826,
     "conclusion": "success",
-    "locales": ["tr-TR", "en-US", "fr-FR"],
+    "locales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
     "formsSubmitCredentials": false,
     "visualInspection": [
       "en-US-english-verification.png",
@@ -230,7 +238,11 @@
     "v74Run": 46288228291,
     "conclusion": "success",
     "fullTestsPassed": 532,
-    "browserLocales": ["tr-TR", "en-US", "fr-FR"]
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ]
   },
   "soloAndPlayerCheckpoint": {
     "drafts": 640,
@@ -251,7 +263,11 @@
     "localizationRun": 46290281259,
     "v74Run": 46290281232,
     "conclusion": "success",
-    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
     "physicalDeviceTested": false
   },
   "rankingAndTenthBatches": {
@@ -273,7 +289,11 @@
     "v74Run": 46291860767,
     "conclusion": "success",
     "fullTestsPassed": 535,
-    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
     "visualInspection": "en-US personal records, 390px",
     "physicalDeviceTested": false
   },
@@ -339,7 +359,11 @@
     "v74Run": 46294259093,
     "fullTestsPassed": 538,
     "conclusion": "success",
-    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
     "physicalDeviceTested": false
   },
   "liveAsyncAndFifteenthBatches": {
@@ -377,7 +401,11 @@
     "v74Run": 46296469341,
     "fullTestsPassed": 542,
     "conclusion": "success",
-    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
     "physicalDeviceTested": false
   },
   "seventeenthThroughNineteenthBatches": {
@@ -451,7 +479,11 @@
     "localizationRun": 46299555976,
     "v74AndLiveScopeRun": 46299555988,
     "conclusion": "success",
-    "fullTestSummary": ["tests 544", "pass 544", "fail 0"],
+    "fullTestSummary": [
+      "tests 544",
+      "pass 544",
+      "fail 0"
+    ],
     "physicalDeviceTested": false
   },
   "localLiveScopeAssertions": [
@@ -485,7 +517,11 @@
     "localizationRun": 46300597146,
     "v74AndLiveScopeRun": 46300597186,
     "conclusion": "success",
-    "fullTestSummary": ["tests 544", "pass 544", "fail 0"],
+    "fullTestSummary": [
+      "tests 544",
+      "pass 544",
+      "fail 0"
+    ],
     "physicalDeviceTested": false
   },
   "twentyFifthBatches": {
@@ -514,7 +550,11 @@
     "localizationRun": 46301380561,
     "v74AndLiveScopeRun": 46301380567,
     "conclusion": "success",
-    "fullTestSummary": ["tests 544", "pass 544", "fail 0"],
+    "fullTestSummary": [
+      "tests 544",
+      "pass 544",
+      "fail 0"
+    ],
     "physicalDeviceTested": false
   },
   "twentySeventhBatches": {
@@ -533,7 +573,11 @@
     "v74AndLiveScopeRun": 46302212152,
     "conclusion": "success",
     "fullTestsPassed": 544,
-    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
     "physicalDeviceTested": false
   },
   "checkpoint2525": {
@@ -554,7 +598,11 @@
     "v74AndLiveScopeRun": 46303873144,
     "conclusion": "success",
     "fullTestsPassed": 545,
-    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
     "physicalDeviceTested": false
   },
   "fullDraftCoverage": {
@@ -601,8 +649,14 @@
     "physicalDeviceTested": false
   },
   "emailCopyDraft": {
-    "languages": ["tr", "en"],
-    "actions": ["confirmation", "recovery"],
+    "languages": [
+      "tr",
+      "en"
+    ],
+    "actions": [
+      "confirmation",
+      "recovery"
+    ],
     "generatedConfirmationUrlKept": true,
     "languageRoutingImplemented": false,
     "installedInHostedAuth": false,
@@ -621,7 +675,11 @@
     "conclusion": "success",
     "fullTestsPassed": 546,
     "isolatedServerTestsPassed": 40,
-    "browserLocales": ["tr-TR", "en-US", "fr-FR"],
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
     "englishDemoEntryCopy": true,
     "fullEnglishGameplayAccepted": false,
     "physicalDeviceTested": false,
@@ -668,5 +726,22 @@
     "targetedTestsPassed": 52,
     "physicalDeviceTested": false,
     "fullEnglishReleaseReady": false
+  },
+  "checkpointEmailPushCi": {
+    "commit": "326db9be397207f0f5d75a5b1fe11b500a50d469",
+    "localizationRun": 46364274702,
+    "v74PushAuthRun": 46364274700,
+    "conclusion": "success",
+    "fullTestsPassed": 554,
+    "physicalDeviceTested": false
+  },
+  "contentReviewCheckpoint": {
+    "reviewer": "agent",
+    "englishContentReviewed": 3000,
+    "independentExpertApproved": 0,
+    "questionReleaseApproved": 0,
+    "fullNativeAndStoreAcceptancePassed": false,
+    "currentLocalFullTestsPassed": 554,
+    "newEnglishGameplayBrowserChecks": "pending; never inherit success from the previous closed-game fixture"
   }
 }

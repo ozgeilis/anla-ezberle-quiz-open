@@ -1,6 +1,6 @@
 import { useRoundLanguage } from "../../localization/useRoundLanguage";
 import {
-  englishReleaseReady,
+  englishContentReady,
   TranslationUnavailable,
 } from "../../localization/questions/catalog";
 import {
@@ -240,7 +240,7 @@ function LiveController({
     room?.startAt ? room.id : undefined,
     language,
   );
-  const englishUnavailable = language === "en" && !englishReleaseReady;
+  const englishUnavailable = language === "en" && !englishContentReady;
   const presentation = useMemo(() => {
     if (!room?.question) return null;
     try {

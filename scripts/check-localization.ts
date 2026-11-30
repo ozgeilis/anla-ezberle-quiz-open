@@ -7,9 +7,13 @@ import type { Question } from "../src/content/questions/model";
 import {
   englishTranslations,
   englishSampleTranslations,
+  isEnglishContentReviewed,
 } from "../src/localization/questions/catalog";
 import { messages } from "../src/localization/messages";
-import { auditEditorialReview } from "./editorial-review";
+import {
+  auditEditorialReview,
+  auditFullContentReview,
+} from "./editorial-review";
 
 export function sourcePayload(q: Question) {
   return {
@@ -25,6 +29,7 @@ export function sourcePayload(q: Question) {
   };
 }
 export function auditTranslations() {
+  auditFullContentReview(englishTranslations);
   const bank = new Map(questionsV74.map((q) => [q.id, q]));
   assert.equal(bank.size, 3_000);
   assert.equal(
@@ -117,6 +122,8 @@ export function auditTranslations() {
     sourceComparedByAgent: englishTranslations.filter(
       (row) => row.review.sourceCompared,
     ).length,
+    englishContentReviewed: englishTranslations.filter(isEnglishContentReviewed)
+      .length,
     independentlyExpertApproved: englishTranslations.filter(
       (row) => row.review.independentExpertApproved,
     ).length,
@@ -131,7 +138,7 @@ export function auditTranslations() {
     fullEnglishReady:
       approved === bank.size && Object.values(readiness).every(Boolean),
     integrationReadiness: readiness,
-    note: "Structural checks do not establish semantic or religious correctness. Drafts are rejected by default runtime projections.",
+    note: "Structural checks do not establish semantic or religious correctness. Content review is agent source/meaning comparison, not independent expert approval. Unreviewed drafts are rejected; publication acceptance remains separate.",
   };
 }
 if (process.argv[1]?.endsWith("check-localization.ts")) {

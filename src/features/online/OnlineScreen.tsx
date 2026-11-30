@@ -4,7 +4,7 @@ import {
   localizedMatchReview,
 } from "../../localization/questions/async-presentation";
 import {
-  englishReleaseReady,
+  englishContentReady,
   TranslationUnavailable,
 } from "../../localization/questions/catalog";
 import { presentSocialText } from "../../localization/social-presentation";
@@ -422,7 +422,7 @@ function OnlineAccountScreen() {
       throw error;
     }
   }, [match, originalQuestion, questionLanguage]);
-  const englishUnavailable = language === "en" && !englishReleaseReady;
+  const englishUnavailable = language === "en" && !englishContentReady;
   const playing = !!match?.started && !match.finished && !terminal;
   return (
     <Page

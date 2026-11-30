@@ -79,7 +79,8 @@ report, device or opt-out record is deleted by this rollback.
 ## Remaining release conditions
 
 No live change, merge, mobile package or store submission is performed here.
-Full English content approval, real signed-in native acceptance, cross-language
+English content has agent editorial acceptance, but its final release acceptance,
+real signed-in native acceptance, cross-language
 online scoring/history, genuine localized OS notifications and existing SDK/system
 prompt acceptance remain release gates. Browser/unit/isolated Auth success is not
 physical iPhone or Android acceptance.

@@ -13,6 +13,8 @@ import { questionsV74 } from "../src/content/questions/questions-v74";
 import {
   englishTranslations,
   englishReleaseReady,
+  englishContentReady,
+  isEnglishContentReviewed,
   localizeQuestion,
   localizeOnlineQuestion,
   TranslationUnavailable,
@@ -213,12 +215,19 @@ test("online projection respects shuffled server option IDs and never adds corre
     TranslationUnavailable,
   );
 });
-test("draft, missing and different-bank translations are never silently replaced with Turkish", () => {
+test("only content-reviewed translations render; missing and different-bank content never falls back to Turkish", () => {
   const source = questionsV74[0]!;
-  assert.throws(
-    () => localizeQuestion(source, "en", 74),
-    TranslationUnavailable,
+  assert(localizeQuestion(source, "en", 74).question);
+  const reviewed = englishTranslations[0]!;
+  assert(isEnglishContentReviewed(reviewed));
+  assert(!isEnglishContentReviewed({ ...reviewed, reviewStatus: "draft" }));
+  assert(
+    !isEnglishContentReviewed({
+      ...reviewed,
+      review: { ...reviewed.review, contentApproved: false },
+    }),
   );
+  assert(englishContentReady);
   assert.throws(
     () => localizeQuestion(source, "en", 73, true),
     TranslationUnavailable,
@@ -827,11 +836,7 @@ test("saved-game translation follows the original option order and rejects old b
   const before = JSON.stringify(game);
   const turkish = gameQuestion(game, source.id)!;
   assert.deepEqual(localizedGameQuestion(game, source.id, "tr"), turkish);
-  assert.throws(
-    () => localizedGameQuestion(game, source.id, "en"),
-    TranslationUnavailable,
-  );
-  const english = localizedGameQuestion(game, source.id, "en", true)!;
+  const english = localizedGameQuestion(game, source.id, "en")!;
   const translated = localizeQuestion(source, "en", 74, true);
   assert.equal(english.correct, turkish.correct);
   assert.equal(english.id, turkish.id);
@@ -1161,11 +1166,7 @@ test("async question/review projection requires exact v74 identity and a server-
   };
   const before = JSON.stringify(match);
   assert.equal(localizedMatchQuestion(match, question, "tr"), question);
-  assert.throws(
-    () => localizedMatchQuestion(match, question, "en"),
-    TranslationUnavailable,
-  );
-  const presented = localizedMatchQuestion(match, question, "en", true);
+  const presented = localizedMatchQuestion(match, question, "en");
   assert.deepEqual(
     Object.keys(presented).sort(),
     ["id", "version", "prompt", "options"].sort(),

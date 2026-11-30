@@ -169,6 +169,7 @@ export interface QuestionTranslation {
     sourceCompared: boolean;
     releaseApproved: boolean;
     independentExpertApproved: boolean;
+    contentApproved?: boolean;
     editorialNote?: string;
   };
 }
@@ -330,8 +331,20 @@ export const englishTranslations: readonly QuestionTranslation[] = [
   ...prophetsBatch002,
 ];
 const byId = new Map(englishTranslations.map((row) => [row.id, row]));
-/** Translation completeness is separate from frozen Turkish editorial approval. */
+/** Agent source/meaning review is distinct from native and store release acceptance. */
+export function isEnglishContentReviewed(row: QuestionTranslation) {
+  return (
+    ["content-reviewed", "approved"].includes(row.reviewStatus) &&
+    row.review.sourceCompared &&
+    row.review.contentApproved === true
+  );
+}
+export const englishContentReady =
+  englishTranslations.length === 3_000 &&
+  englishTranslations.every(isEnglishContentReviewed);
+/** Publication still requires device, integration and per-question release acceptance. */
 export const englishReleaseReady =
+  englishContentReady &&
   Object.values(readiness).every(Boolean) &&
   englishTranslations.length === 3_000 &&
   englishTranslations.every(
@@ -354,8 +367,7 @@ function translation(
     !value ||
     value.bankVersion !== bankVersion ||
     value.questionVersion !== source.version ||
-    (!allowDraft &&
-      (value.reviewStatus !== "approved" || !value.review.releaseApproved)) ||
+    (!allowDraft && !isEnglishContentReviewed(value)) ||
     !value.question.trim() ||
     !value.explanation.trim() ||
     value.options.length !== 4 ||
