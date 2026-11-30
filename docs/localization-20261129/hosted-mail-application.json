@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-30",
+  "project": "mqyuihiobkomjfipxehj",
+  "ownerExactApproval": true,
+  "payloadSha256": "049bd9fa0f854193e5ccb18a4eb1fef0be4618ea234978322c4b6e5932760453",
+  "httpStatus": 200,
+  "updatedFields": [
+    "mailer_subjects_confirmation",
+    "mailer_subjects_recovery",
+    "mailer_templates_confirmation_content",
+    "mailer_templates_recovery_content",
+    "uri_allow_list"
+  ],
+  "newFieldsMatchExactly": true,
+  "siteUrlUnchanged": true,
+  "allOtherAuthSettingsUnchanged": true,
+  "existingRedirectEntriesPreserved": true,
+  "redirectEntriesAdded": 8,
+  "smtpOrProviderSecretsInPayload": false,
+  "genuineHostedMailAccepted": false,
+  "mainOrStoresChanged": false,
+  "physicalAcceptance": {
+    "englishConfirmation": {
+      "ownerReportedSubjectAndBodyEnglish": true,
+      "ownerReportedProfileCallback": true,
+      "serverConfirmed": true,
+      "serverSignedIn": true,
+      "ownerReportedFreshPasswordLogin": true
+    },
+    "turkishConfirmation": false,
+    "englishRecovery": false,
+    "turkishRecovery": false
+  }
+}

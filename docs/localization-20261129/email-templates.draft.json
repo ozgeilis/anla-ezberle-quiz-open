@@ -22,5 +22,5 @@
       "html": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Reset your password</title>\n  </head>\n  <body\n    style=\"\n      margin: 0;\n      padding: 24px 16px;\n      background: #ffffff;\n      color: #18383b;\n      font-family: Arial, sans-serif;\n      line-height: 1.6;\n    \"\n  >\n    <div style=\"max-width: 520px; margin: 0 auto\">\n      <p style=\"font-weight: bold; color: #006c61\">Islamic Quiz</p>\n      <h1 style=\"font-size: 24px; line-height: 1.3\">Reset your password</h1>\n      <p>\n        We received a request to reset the password for your Islamic Quiz account. Open the link to choose a new password.\n      </p>\n      <p>\n        <a\n          href=\"{{ .ConfirmationURL }}\"\n          style=\"color: #006c61; text-decoration: underline\"\n          >Reset my password</a\n        >\n      </p>\n      <p>\n        This link can be used only once. If it expires, request a new link in the app.\n      </p>\n      <p>If you did not request this, ignore this email. Your password will not change.</p>\n    </div>\n  </body>\n</html>\n"
     }
   },
-  "hostedInstalled": false
+  "hostedInstalled": true
 }

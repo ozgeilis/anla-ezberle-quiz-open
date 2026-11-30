@@ -5,21 +5,36 @@ release candidate. No store, native release package or production release has
 been changed. The separately owner-approved additive backend rollout is recorded
 in EMAIL-PUSH-ROLLOUT.md and backend-live-application.json.
 
-## Current checkpoint
+## Current checkpoint (2026-11-30)
 
-Commit 3a02946 passed both CI runs (46365129851 and 46365129919): 554 automatic
-tests, TypeScript/lint, isolated SQL/Auth and real Chromium checks. Browser contexts
-tr-TR/en-US/fr-FR selected their expected first language and retained manual choice.
-The en-US context completed five English Quick Play rounds / 50 answers in one
-session; game records survived reload. Screenshots of an actual English question
-and result were visually inspected at 390 px without clipping. These are browser
-results, not iPhone, Android, real ad, hosted email or cross-language scoring proof.
+Runtime remains `3a02946`. Both original CI runs passed (554 tests and real
+Chromium language/gameplay checks). The later `4b35495` isolated server run
+46419778580 passed; its localization run 46419778737 passed TypeScript, lint,
+question checks and all tests, but the browser check falsely matched the Turkish
+substring `hangi` inside English `changing`. The test now matches whole words
+and includes positive/negative controls; its fresh full browser run is pending.
+No application runtime change was made for that test correction.
 
-3,000 content-reviewed English translations, 0 release-approved; 1,454 typed UI message keys. Phone-language
-automatic selection and saved manual choice are implemented. Full bilingual
-gameplay is not ready: editorial release approval, remaining presentation and hosted
-email/native acceptance remain. Current details are generated in
-translation-status.json; this is a draft PR, not a release candidate.
+The exact owner-approved five-field hosted email rollout was applied with HTTP
+200 and verified against the approved payload. Site URL and all other Auth
+settings remained unchanged. The owner received the English confirmation email
+on iPhone, opened Profile through its native link, then signed out and signed in
+with the new password. Server confirmation/sign-in checks agree. TR confirmation
+and TR/EN recovery are separate pending cases. See hosted-mail-application.json
+and IPHONE-ACCEPTANCE-20261130.md.
+
+The single Android cloud QA APK is downloaded and checked: 3,000 question IDs,
+real public client configuration, test ad units only and native localization.
+The existing emulator had a different local QA signature; a signature-only
+variant using its existing QA key installed successfully without uninstall/reset.
+The first launch in English preserved the existing two games, score and XP; manual
+TR/EN selections survived relaunch. Full native Android gameplay acceptance is
+still running. No physical Android test or store upload is claimed.
+
+3,000 content-reviewed English translations, 0 release-approved; 1,454 typed UI
+keys. Original TR/IDs/keys/references remain intact. Native specialist review,
+hosted recovery, bilingual signed-in online/push and final store checks remain.
+No main merge, bilingual production package or publication has occurred.
 
 ## Source inventory
 

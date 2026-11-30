@@ -14,6 +14,10 @@ const output = process.env.LOCALIZATION_ARTIFACTS ?? "artifacts/localization";
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const checks = [];
+// Match Turkish words, not the substring "hangi" in English "changing".
+const untranslatedQuizCopy = /\b(?:hangi|kimdir|Soru \d|Doğru cevap)\b/i;
+assert(!untranslatedQuizCopy.test("Changing sides and exchanging money"));
+assert(untranslatedQuizCopy.test("Hangi seçenek?"));
 const reviewedPrompts = new Map(
   readdirSync("src/localization/questions")
     .filter((name) => /^en-.*\.json$/.test(name))
@@ -377,9 +381,8 @@ try {
         for (const option of reviewed.options)
           assert(optionLabels.some((label) => label.includes(option.text)));
         assert(
-          !/hangi|kimdir|Soru \d|Doğru cevap/i.test(
-            await page.locator("body").innerText(),
-          ),
+          !untranslatedQuizCopy.test(await page.locator("body").innerText()),
+          `${locale}, round ${round + 1}, question ${index}: Turkish quiz copy`,
         );
         if (round === 0 && index === 1) {
           await page.screenshot({

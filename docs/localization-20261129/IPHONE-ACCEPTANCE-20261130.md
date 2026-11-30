@@ -53,3 +53,13 @@ acceptance remain separate. Android emulator acceptance is pending a single new
 test-ad QA APK; physical Android hardware is unavailable.
 
 No readiness.json flag or per-question release approval is promoted by this report.
+
+## Hosted English confirmation checkpoint
+
+After the exact owner-approved five-field hosted email rollout, the owner created
+a new owned test account in the English iPhone interface, reported both subject
+and body in English and a native return to Profile. A restricted read-only server
+query confirmed one matching test account, email confirmation and a sign-in. The
+owner then signed out and successfully signed in with the new password, separately
+from the callback session. No password, email link or account record is committed.
+TR confirmation and TR/EN recovery remain separate pending acceptance items.
