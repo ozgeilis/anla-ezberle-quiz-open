@@ -1,6 +1,18 @@
 # Bilingual email and notification rollout
 
-## Hosted application — 2026-11-30
+## Hosted email checkpoint — 2026-11-30
+
+After separate explicit owner approval, only the five Auth fields in
+HOSTED-EMAIL-ENABLEMENT-PLAN.md were updated. The exact payload matched after the
+HTTP 200 update, all nine existing redirects were retained, eight exact redirects
+were appended, and site URL/all other Auth settings were unchanged. The owner
+received English confirmation on iPhone and returned to Profile; the server
+confirmed email verification/sign-in. A fresh password sign-in also succeeded.
+TR confirmation and TR/EN recovery are pending separately. See
+hosted-mail-application.json. The earlier two-migration approval below did not
+authorize or perform this later Auth update.
+
+## Hosted migration/Edge application — 2026-11-30
 
 The owner explicitly approved only the two migrations and localized push Edge
 plan. Hosted function/source hashes were rechecked immediately before applying.

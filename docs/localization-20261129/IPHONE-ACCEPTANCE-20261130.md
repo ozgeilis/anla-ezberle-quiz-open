@@ -63,3 +63,12 @@ query confirmed one matching test account, email confirmation and a sign-in. The
 owner then signed out and successfully signed in with the new password, separately
 from the callback session. No password, email link or account record is committed.
 TR confirmation and TR/EN recovery remain separate pending acceptance items.
+
+The owner subsequently reported successful English password recovery through the
+same iPhone, password save and subsequent login. This is owner-reported physical
+flow acceptance; no raw email body, secret, reset URL or password was captured.
+Turkish recovery and Turkish confirmation remain separately unaccepted.
+
+The owner explicitly confirmed Turkish subject/body and successful password save
+and subsequent login for the same account's Turkish recovery flow. Only Turkish
+new-account confirmation remains pending among the four hosted mail paths.

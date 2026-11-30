@@ -12,15 +12,17 @@ Chromium language/gameplay checks). The later `4b35495` isolated server run
 46419778580 passed; its localization run 46419778737 passed TypeScript, lint,
 question checks and all tests, but the browser check falsely matched the Turkish
 substring `hangi` inside English `changing`. The test now matches whole words
-and includes positive/negative controls; its fresh full browser run is pending.
+and includes positive/negative controls. The corrected checkpoint `0e62116`
+passed full localization/browser CI 46421905447 and isolated server/Auth CI
+46421905441, including 554 tests and actual browser gameplay.
 No application runtime change was made for that test correction.
 
 The exact owner-approved five-field hosted email rollout was applied with HTTP
 200 and verified against the approved payload. Site URL and all other Auth
 settings remained unchanged. The owner received the English confirmation email
 on iPhone, opened Profile through its native link, then signed out and signed in
-with the new password. Server confirmation/sign-in checks agree. TR confirmation
-and TR/EN recovery are separate pending cases. See hosted-mail-application.json
+with the new password. Server confirmation/sign-in checks agree. English and Turkish recovery also succeeded through owner-operated native
+password save/login. Turkish confirmation remains pending. See hosted-mail-application.json
 and IPHONE-ACCEPTANCE-20261130.md.
 
 The single Android cloud QA APK is downloaded and checked: 3,000 question IDs,
@@ -28,12 +30,16 @@ real public client configuration, test ad units only and native localization.
 The existing emulator had a different local QA signature; a signature-only
 variant using its existing QA key installed successfully without uninstall/reset.
 The first launch in English preserved the existing two games, score and XP; manual
-TR/EN selections survived relaunch. Full native Android gameplay acceptance is
-still running. No physical Android test or store upload is claimed.
+TR/EN selections survived relaunch. Five consecutive English rounds / 50 questions reached results without relaunch;
+the final question of round five used a genuine timeout. Progress updated and
+the process identity stayed the same. This is emulator gameplay proof, not a
+five-ad-impression or physical Android claim. See ANDROID-ACCEPTANCE-20261130.json.
+An additional genuinely offline English round reached a saved result; prior
+emulator Wi-Fi/mobile settings were restored. No store upload occurred.
 
 3,000 content-reviewed English translations, 0 release-approved; 1,454 typed UI
 keys. Original TR/IDs/keys/references remain intact. Native specialist review,
-hosted recovery, bilingual signed-in online/push and final store checks remain.
+Turkish hosted confirmation, bilingual signed-in online/push and final store checks remain.
 No main merge, bilingual production package or publication has occurred.
 
 ## Source inventory

@@ -1,7 +1,13 @@
 # Server, identity and migration boundary
 
-No live query that mutates data, migration, provider toggle, flag, Auth session,
-profile/XP update or content upload was performed for localization.
+This document retains the preparation history below. The separately owner-approved
+2026-11-30 deployments are now applied: the additive stored-room contentScope
+migration, device-language migration and push-dispatch v13; then the exact
+five-field hosted email plan. Their actual receipts are backend-live-application.json
+and hosted-mail-application.json. General push, provider/signup policies, RLS,
+profiles/XP, main and stores were not changed. English hosted confirmation and
+subsequent real password login passed on iPhone; remaining genuine acceptance is
+not implied by the deployment.
 
 ## Presentation overlay first
 

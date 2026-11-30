@@ -28,7 +28,14 @@
       "ownerReportedFreshPasswordLogin": true
     },
     "turkishConfirmation": false,
-    "englishRecovery": false,
-    "turkishRecovery": false
+    "englishRecovery": {
+      "ownerReportedSuccess": true,
+      "flow": "English Forgot Password, same-iPhone callback, owner-operated password save and login",
+      "independentEmailBodyCapture": false
+    },
+    "turkishRecovery": {
+      "ownerReportedSubjectAndBodyTurkish": true,
+      "ownerReportedPasswordSaveAndLogin": true
+    }
   }
 }
