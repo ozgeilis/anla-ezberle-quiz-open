@@ -387,10 +387,12 @@ test("Auth presentation translates safe errors, password guidance and cooldowns 
     "src/features/online/OnlineProvider.tsx",
     "utf8",
   );
-  assert(
-    !provider.includes("useLanguage"),
-    "Language selection must not restart Auth subscription or verification effects",
-  );
+  const { auditAuthEmailBoundary } =
+    await import("../scripts/auth-email-boundary");
+  await auditAuthEmailBoundary(
+    provider,
+    readFileSync("src/features/online/authCallbackUrl.ts", "utf8"),
+  ); // Whole-source inverse check includes unchanged subscription/effect dependencies.
 });
 
 test("avatar localization preserves append-only IDs and Turkish names; preference errors remain actionable", async () => {
@@ -575,10 +577,10 @@ test("notification settings translations preserve preference kind IDs and do not
     "Your preference could not be saved; the previous setting was preserved.",
   );
   assert(
-    !readFileSync(
-      "src/features/notifications/PushProvider.tsx",
-      "utf8",
-    ).includes("useLanguage"),
+    !readFileSync("src/features/notifications/PushProvider.tsx", "utf8")
+      .split("const PushController")[0]!
+      .includes("useLanguage()"),
+    "Language belongs to the existing controller, not its actor-bound ownership/remount key",
   );
   assert(
     !readFileSync(

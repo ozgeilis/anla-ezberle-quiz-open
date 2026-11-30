@@ -1,3 +1,5 @@
+import { AUTH_EMAIL_LANGUAGE_PARAM } from "../../localization/auth-email-language";
+
 const keys = [
   "code",
   "token_hash",
@@ -87,6 +89,9 @@ export function hasCallbackPayload(value: string | null) {
 export function authCallbackKey(value: string) {
   try {
     const url = new URL(value);
+    // Copy-only hint can disappear when the native router reconstructs an intent.
+    // It must not cause the same one-time code to be exchanged twice.
+    url.searchParams.delete(AUTH_EMAIL_LANGUAGE_PARAM);
     const fragment = new URLSearchParams(url.hash.slice(1));
     // Router can expose a denial fragment as query params. Only diagnostic
     // errors are equivalent; never normalize credentials or mixed proof.

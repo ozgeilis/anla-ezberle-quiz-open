@@ -21,11 +21,13 @@ export async function permission(): Promise<PushPermission> {
       ? "denied"
       : "undetermined";
 }
-export async function askPermission(): Promise<PushPermission> {
+export async function askPermission(
+  channelName = "Arkadaşlar ve oyunlar",
+): Promise<PushPermission> {
   if (!nativePushSupported) return "unsupported";
   if (Platform.OS === "android")
     await Notifications.setNotificationChannelAsync("game-updates", {
-      name: "Arkadaşlar ve oyunlar",
+      name: channelName,
       importance: AndroidImportance.DEFAULT,
       lockscreenVisibility: AndroidNotificationVisibility.PRIVATE,
     });

@@ -11,6 +11,9 @@ on:
       - pnpm-lock.yaml
       - app.config.ts
       - .github/workflows/localization.yml
+      - docs/localization-20261129/editorial-review.json
+      - docs/localization-20261129/auth-email-boundary.json
+      - docs/localization-20261129/email-templates.draft.json
 permissions:
   contents: read
 concurrency:

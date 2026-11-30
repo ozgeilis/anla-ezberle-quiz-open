@@ -1,0 +1,47 @@
+{
+  "engine": "supabase/gotrue:v2.197.0",
+  "hostedMutation": false,
+  "realEmailSent": false,
+  "outcomes": [
+    {
+      "language": "en",
+      "route": "anla-ezberle-quiz:",
+      "confirmation": true,
+      "recovery": true,
+      "realPasswordLogin": true
+    },
+    {
+      "language": "tr",
+      "route": "anla-ezberle-quiz:",
+      "confirmation": true,
+      "recovery": true,
+      "realPasswordLogin": true
+    },
+    {
+      "language": "en",
+      "route": "http:",
+      "confirmation": true,
+      "recovery": true,
+      "realPasswordLogin": true
+    },
+    {
+      "language": "tr",
+      "route": "http:",
+      "confirmation": true,
+      "recovery": true,
+      "realPasswordLogin": true
+    },
+    {
+      "language": "tr",
+      "route": "legacy-native",
+      "confirmation": true,
+      "recovery": true,
+      "realPasswordLogin": true
+    }
+  ],
+  "resend": true,
+  "consumedLinkRejected": true,
+  "expiredLinkRejected": true,
+  "foreignPkceVerifierRejected": true,
+  "metadataWrittenForLanguage": false
+}

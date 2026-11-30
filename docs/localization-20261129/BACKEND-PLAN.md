@@ -56,7 +56,7 @@ infer v74 from current flags.
 App labels and email body templates are different systems. Existing verified sessions,
 PKCE, nonce, callback validation, recovery and account deletion must stay unchanged.
 English confirmation/recovery copy is prepared in `email-templates.draft.json`;
-template installation and language selection have not been implemented or accepted.
+language selection and exact conditional templates are now implemented locally; hosted installation and acceptance have not occurred.
 Do not claim the confirmation/recovery email is English merely because its app page is.
 A later template plan may use a user-controlled presentation-language value, validated
 against tr/en, solely for rendering; it must never determine authorization/RLS. Hosted
@@ -135,3 +135,17 @@ trusted event kinds and canonical IDs, not accept arbitrary client notification
 text. Preserve opt-outs, blocked-player rules, deduplication, links and quiet
 behaviour. No hosted schema, registration, general-push flag or sender changes
 are made in this PR; any proposal needs isolated acceptance and live approval.
+
+## 2026-11-30 implementation update
+
+The earlier Auth metadata and push planning notes above are superseded by the narrow
+implementation in [EMAIL-PUSH-ROLLOUT.md](EMAIL-PUSH-ROLLOUT.md). Email copy uses exact
+TR/EN redirect hints and conditional Go templates; no user metadata is written. Five
+actual isolated Auth/SMTP cases pass PKCE confirmation, resend, recovery and password
+login; consumed/expired and foreign-verifier cases are rejected.
+
+Per-device push language registration, private claim copy and a hash-guarded migration
+are prepared. Twenty-two isolated SQL checks plus all 23 prior checks before/after pass.
+Hosted function hashes matched read-only; no hosted migration, Edge deployment, SMTP,
+Auth template, allow-list or general-push setting changed. Native delivery remains
+unaccepted. The exact plan and API rollback are in the linked document.

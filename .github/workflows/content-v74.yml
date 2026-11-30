@@ -14,8 +14,18 @@ on:
       - "supabase/tests/canonical_bank_v74.sql"
       - "supabase/migrations/*live_content_scope_localization.sql"
       - "supabase/tests/live_content_scope_localization.sql"
+      - "supabase/migrations/*push_device_language_localization.sql"
+      - "supabase/tests/push_language_localization.sql"
+      - "supabase/functions/push-dispatch/**"
+      - "docs/localization-20261129/push-language-rollback.sql"
       - "docs/localization-20261129/live-content-scope-rollback.sql"
       - "scripts/check-canonical-bank-local.ts"
+      - "scripts/check-auth-email-local.ts"
+      - "scripts/auth-email-templates.ts"
+      - "src/localization/auth-email-language.ts"
+      - "src/features/online/OnlineProvider.tsx"
+      - "src/features/online/authCallbackUrl.ts"
+      - "docs/localization-20261129/email-templates.draft.json"
       - ".github/workflows/content-v74.yml"
 permissions:
   contents: read
@@ -99,6 +109,14 @@ jobs:
         run: supabase start --exclude studio,imgproxy,postgres-meta,logflare,vector,supavisor,edge-runtime
       - name: Validate v74, frozen banks, private keys, ACL and scoring
         run: pnpm exec tsx scripts/check-canonical-bank-local.ts "$RUNNER_TEMP/v74-private"
+      - name: Isolated bilingual Auth email and PKCE acceptance
+        run: pnpm exec tsx scripts/check-auth-email-local.ts "$RUNNER_TEMP/auth-email-private"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: localization-auth-email
+          path: ${{ runner.temp }}/auth-email-private/auth-email-local.json
+          if-no-files-found: ignore
       - name: Stop isolated fixture
         if: always() && (steps.start_fixture.outcome == 'success' || steps.start_fixture.outcome == 'failure')
         run: supabase stop --no-backup

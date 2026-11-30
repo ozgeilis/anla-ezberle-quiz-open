@@ -1,6 +1,9 @@
 /** Notification presentation only; delivery, preference keys and permissions are unchanged. */
 export const notificationMessages = {
   tr: {
+    "notifications.channel": "Arkadaşlar ve oyunlar",
+    "notifications.error.language":
+      "Bildirim dili güncellenemedi. Yeniden dene.",
     "notifications.friends.title": "Arkadaşlık İstekleri",
     "notifications.friends.detail":
       "Yeni arkadaşlık isteği geldiğinde haber al.",
@@ -61,6 +64,9 @@ export const notificationMessages = {
       "Bildirim işlemi tamamlanamadı. Yeniden dene.",
   },
   en: {
+    "notifications.channel": "Friends and games",
+    "notifications.error.language":
+      "The notification language could not be updated. Try again.",
     "notifications.friends.title": "Friend Requests",
     "notifications.friends.detail":
       "Get notified when a new friend request arrives.",

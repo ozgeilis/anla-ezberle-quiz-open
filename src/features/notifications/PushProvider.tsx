@@ -13,6 +13,9 @@ import { useOnlineAuth } from "../online/OnlineProvider";
 import { pushRequest } from "./api";
 import * as device from "./device";
 import { usePendingPush } from "./usePendingPush";
+import { useLanguage } from "../../localization/LanguageProvider";
+import { createPushRegistrationQueue } from "../../localization/push-registration";
+import type { Language } from "../../localization/language";
 import {
   defaultPushPreferences,
   enableOnDevice,
@@ -72,6 +75,7 @@ const PushController = React.memo(function PushController({
     React.SetStateAction<{ actor: string | undefined; value: PushValue }>
   >;
 }) {
+  const { language, ready: languageReady, t } = useLanguage();
   const navigation = useRootNavigationState();
   const { ready: gameReady } = useGame();
   const { session, ready: authReady } = useOnlineAuth(),
@@ -86,13 +90,36 @@ const PushController = React.memo(function PushController({
   const alive = useRef(true),
     lock = useRef(false),
     version = useRef(0);
+  const registeredLanguage = useRef<Language | null>(null);
+  const [registrationQueue] = useState(() =>
+    createPushRegistrationQueue({ language, active: languageReady }),
+  );
+  useEffect(() => {
+    registrationQueue.update({ language, active: languageReady });
+  }, [language, languageReady, registrationQueue]);
+  const registerDevice = useCallback(
+    (operation: "register" | "enable", registration: object) =>
+      registrationQueue.register(async (locale) => {
+        if (!actor) throw Error("A signed-in push owner is required");
+        const value = await pushRequest<PushSettingsSnapshot>(
+          actor,
+          operation,
+          { ...registration, language: locale },
+        );
+        registeredLanguage.current = locale;
+        return value;
+      }),
+    [actor, registrationQueue],
+  );
   useEffect(() => {
     alive.current = true;
     return () => {
       alive.current = false;
+      registrationQueue.deactivate();
     };
-  }, []);
+  }, [registrationQueue]);
   const refresh = useCallback(async () => {
+    if (!languageReady) return;
     const v = ++version.current;
     try {
       const p = await device.permission();
@@ -107,11 +134,7 @@ const PushController = React.memo(function PushController({
       setReady(true);
       if (actor && next.available && device.nativePushSupported) {
         if (effectivePush(next.preferences, p, next.available)) {
-          await pushRequest(
-            actor,
-            "register",
-            await device.deviceRegistration(),
-          );
+          await registerDevice("register", await device.deviceRegistration());
           if (alive.current && v === version.current) setRegistered(true);
         } else {
           if (alive.current && v === version.current) setRegistered(false);
@@ -129,7 +152,7 @@ const PushController = React.memo(function PushController({
         );
       }
     }
-  }, [actor]);
+  }, [actor, languageReady, registerDevice]);
   useEffect(() => {
     void Promise.resolve().then(refresh);
     const sub = AppState.addEventListener("change", (s) => {
@@ -137,6 +160,37 @@ const PushController = React.memo(function PushController({
     });
     return () => sub.remove();
   }, [refresh]);
+  useEffect(() => {
+    if (
+      !actor ||
+      !registered ||
+      !languageReady ||
+      registeredLanguage.current === language ||
+      !device.nativePushSupported ||
+      !effectivePush(preferences, permission, available)
+    )
+      return;
+    let current = true;
+    void device
+      .deviceRegistration()
+      .then((registration) => registerDevice("register", registration))
+      .catch(() => {
+        if (current && alive.current)
+          setError("Bildirim dili güncellenemedi. Yeniden dene.");
+      });
+    return () => {
+      current = false;
+    };
+  }, [
+    actor,
+    registered,
+    languageReady,
+    language,
+    preferences,
+    permission,
+    available,
+    registerDevice,
+  ]);
   const notice = usePendingPush({
     actor,
     authReady,
@@ -159,10 +213,10 @@ const PushController = React.memo(function PushController({
         if (!available) throw Error("Push gönderimi henüz sunucuda açılmadı.");
         next = await enableOnDevice({
           permission: requestPermission
-            ? device.askPermission
+            ? () => device.askPermission(t("notifications.channel"))
             : device.permission,
           registration: device.deviceRegistration,
-          commit: (registration) => pushRequest(actor, "enable", registration),
+          commit: (registration) => registerDevice("enable", registration),
           reportPermission: (p) => {
             if (alive.current) setPermission(p);
           },

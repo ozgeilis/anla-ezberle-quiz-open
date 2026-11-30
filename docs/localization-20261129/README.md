@@ -664,3 +664,26 @@ English prompts and zero within-question option collisions across 3,000 drafts.
 These are structural/presentation checks, not full semantic or physical acceptance.
 There are 195 editorial notes and zero release approvals; the English release
 check correctly exits with ENGLISH_RELEASE_BLOCKED.
+
+## 2026-11-30 editorial, email and notification checkpoint
+
+All 195 previously noted English records received a second bilingual comparison;
+four targeted English corrections retain original source fingerprints and answer
+identities. The content-hashed review ledger rejects stale comparisons. Forty-two
+terminology/font/VoiceOver/learner checks remain in native acceptance; none of the
+3,000 drafts is marked release-approved or independently expert-approved. Sixteen
+selected questions have additional primary-source spot checks.
+
+Email language routing and exact conditional subject/body/redirect artifacts are now
+implemented locally without metadata writes. Five real isolated Supabase Auth/SMTP
+cases pass signup/resend, PKCE confirmation, recovery and password login; foreign
+verifiers and consumed/expired links fail safely. Prepared per-device push language
+uses the existing verified actor/session registration; the old client default and
+preference refresh remain compatible. Twenty-two SQL language/security checks and
+all 23 existing push checks before/after pass. No hosted deployment occurred.
+
+TypeScript, whole-repository lint and 554 automated tests passed at this local
+checkpoint. Real native/device acceptance, hosted template and migration approval,
+full English content release approval and store packages remain outstanding.
+The concrete next backend scope is [EMAIL-PUSH-ROLLOUT.md](EMAIL-PUSH-ROLLOUT.md);
+no live mutation is authorized or performed by this preparation.

@@ -1,7 +1,7 @@
 {
   "scope": "selected primary-source spot checks; not full-bank religious approval",
   "date": "2026-11-29",
-  "questionsChecked": 11,
+  "questionsChecked": 16,
   "independentExpertApproved": false,
   "releaseApproved": false,
   "checks": [
@@ -53,7 +53,7 @@
         "https://islamansiklopedisi.org.tr/selahaddin-i-zerkub"
       ],
       "locator": "Mesnevi electronic paragraph 101; Husameddin biography; Selahaddin succession paragraph",
-      "result": "The named Mesnevi entry supports Husameddin as scribe and uses first-halife wording. The related Selahaddin entry describes an earlier temporary deputy role and later succession. The identification is supported, but the unqualified English first-successor wording is flagged for editorial chronology review. No Turkish source, answer key, reference or release status changed. This is an agent source comparison, not independent expert approval."
+      "result": "The Mathnawi paragraph 101 was rechecked and explicitly uses first-halife wording in its account. English now attributes that wording to the named entry and retains khalifah rather than asserting an unqualified succession chronology. Other biography chronology is not resolved by translation. Agent comparison, not independent expert or release approval."
     },
     {
       "questionIds": ["new74-general-125"],
@@ -72,6 +72,36 @@
       "officialSource": "https://islamansiklopedisi.org.tr/teshil",
       "locator": "Electronic short definition, line 72, Arabic heading التسهيل",
       "result": "The named primary entry describes softened hamzah approaching ha. English retains that source-specific wording and the canonical Tashil option. Agent source comparison only, not a full recitation-method or expert/release approval."
+    },
+    {
+      "questionIds": ["new74-quran-351"],
+      "officialSource": "https://islamansiklopedisi.org.tr/kalkale",
+      "locator": "Short definition, electronic line 72",
+      "result": "The listed consonants include emphatic ta. The disambiguated English transliteration retains the recitation concept and canonical answer. Agent source comparison, not independent expert or release approval."
+    },
+    {
+      "questionIds": ["new74-quran-238"],
+      "officialSource": "https://islamansiklopedisi.org.tr/vakf-ve-ibtida",
+      "locator": "Electronic paragraph 104",
+      "result": "Teaching/testing pauses are distinguished from compulsory breath pauses. All technical option labels stay distinct. Agent source comparison, not independent expert or release approval."
+    },
+    {
+      "questionIds": ["new74-general-117"],
+      "officialSource": "https://islamansiklopedisi.org.tr/lika",
+      "locator": "Electronic paragraph 105",
+      "result": "The named entry supports the non-tadlis qualification and the stated Muslim/Bukhari comparison of contemporaneity versus a known meeting. Agent source comparison, not independent expert or release approval."
+    },
+    {
+      "questionIds": ["new74-general-099"],
+      "officialSource": "https://islamansiklopedisi.org.tr/sahih--hadis",
+      "locator": "Electronic paragraphs 111 and 119-123",
+      "result": "The entry distinguishes integrity, precision, chain continuity, anomalous contradiction and a hidden defect. English retains the last two as the correct pair. Agent source comparison, not independent expert or release approval."
+    },
+    {
+      "questionIds": ["q68-sitte-eser"],
+      "officialSource": "https://islamansiklopedisi.org.tr/kutub-i-sitte",
+      "locator": "Electronic paragraph 97",
+      "result": "The entry names the collective title for the six compilers. The revised English options retain technical titles in parallel rather than adding a numerical English clue only to the answer. Agent source comparison, not independent expert or release approval."
     }
   ]
 }

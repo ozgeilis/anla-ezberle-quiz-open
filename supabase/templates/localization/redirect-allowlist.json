@@ -1,0 +1,13 @@
+{
+  "mode": "append exact entries; preserve existing entries",
+  "urls": [
+    "anla-ezberle-quiz://online/auth?email_language=tr",
+    "anla-ezberle-quiz://online/auth?purpose=recovery&email_language=tr",
+    "anla-ezberle-quiz://online/auth?email_language=en",
+    "anla-ezberle-quiz://online/auth?purpose=recovery&email_language=en",
+    "https://anla-ezberle-quiz.vercel.app/online/auth?email_language=tr",
+    "https://anla-ezberle-quiz.vercel.app/online/auth?purpose=recovery&email_language=tr",
+    "https://anla-ezberle-quiz.vercel.app/online/auth?email_language=en",
+    "https://anla-ezberle-quiz.vercel.app/online/auth?purpose=recovery&email_language=en"
+  ]
+}

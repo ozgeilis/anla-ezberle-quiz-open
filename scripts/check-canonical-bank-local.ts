@@ -192,6 +192,30 @@ DO $$ DECLARE f record; BEGIN FOR f IN SELECT p.oid::regprocedure signature FROM
     .replace("-- LOCAL_APPLY_ROLLBACK", `${scopeRollback}\n${scopeRollback}`)
     .replace("-- LOCAL_DRIFT_FORWARD", scopeForward);
   console.log(sql(scopeFixture));
+  const pushForward = readFileSync(
+    "supabase/migrations/20261129211029_push_device_language_localization.sql",
+    "utf8",
+  );
+  const pushRollback = readFileSync(
+    "docs/localization-20261129/push-language-rollback.sql",
+    "utf8",
+  );
+  const pushLanguageFixture = readFileSync(
+    "supabase/tests/push_language_localization.sql",
+    "utf8",
+  )
+    .replace("-- LOCAL_APPLY_FORWARD", `${pushForward}\n${pushForward}`)
+    .replace("-- LOCAL_APPLY_ROLLBACK", `${pushRollback}\n${pushRollback}`)
+    .replace("-- LOCAL_DRIFT_FORWARD", pushForward);
+  console.log(sql(pushLanguageFixture));
+  console.log(
+    sql(readFileSync("supabase/tests/push_notifications.sql", "utf8")),
+  );
+  sql(pushForward);
+  console.log(
+    sql(readFileSync("supabase/tests/push_notifications.sql", "utf8")),
+  );
+  sql(pushRollback);
   for (const file of [
     "async_recent_questions.sql",
     "live_recent_questions.sql",

@@ -462,23 +462,23 @@
     "bankVersion": 74,
     "questionVersion": 2,
     "sourceSha256": "c392149dfd2e9b61f225abb263dd11409b6b9adb7b119863c7db65cb91828731",
-    "question": "What collective title is used for the compilers of the Six Books of Hadith?",
+    "question": "Which collective title is used for the compilers of the Kutub Al-Sittah?",
     "options": [
       {
         "id": "o3",
-        "text": "Compilers of the Four Books"
+        "text": "Ashab Al-Kutub Al-Arba’ah"
       },
       {
         "id": "o4",
-        "text": "The Four Imams"
+        "text": "Al-A’immah Al-Arba’ah"
       },
       {
         "id": "o1",
-        "text": "The Six Imams"
+        "text": "Al-A’immah Al-Sittah"
       },
       {
         "id": "o2",
-        "text": "The Seven Jurists"
+        "text": "Al-Fuqaha Al-Sab’ah"
       }
     ],
     "explanation": "The TDV entry on the Six Books states that the scholars who compiled these six hadith collections are called the Six Imams.",

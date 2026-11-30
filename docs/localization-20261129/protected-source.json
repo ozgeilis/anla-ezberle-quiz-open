@@ -15,7 +15,6 @@
     "config/admob.js",
     "config/ios.js",
     "eas.json",
-    "src/features/online/OnlineProvider.tsx",
     "src/features/online/account.ts",
     "src/features/online/client.ts",
     "src/features/online/secureStorage.ts",
@@ -29,7 +28,6 @@
     "src/features/online/verifyLink.ts",
     "src/features/online/useAuthCallback.ts",
     "src/features/online/authLinks.ts",
-    "src/features/online/authCallbackUrl.ts",
     "src/features/online/types.ts",
     "src/domain/profile/avatars.ts",
     "src/features/audio/SoundProvider.tsx",
@@ -59,9 +57,7 @@
     "src/features/online/InboxProvider.tsx",
     "src/features/online/friendRequests.ts",
     "src/features/online/notification-cards/useInboxFriends.ts",
-    "src/features/notifications/PushProvider.tsx",
     "src/features/notifications/usePendingPush.ts",
-    "src/features/notifications/device.ts",
     "src/features/notifications/api.ts",
     "src/features/results/presentation.ts",
     "src/features/results/artwork.ts",
@@ -74,7 +70,12 @@
     "src/storage/startNotice.ts",
     "src/domain/live",
     ":(exclude)supabase/migrations/20261129190033_live_content_scope_localization.sql",
-    ":(exclude)supabase/tests/live_content_scope_localization.sql"
+    ":(exclude)supabase/tests/live_content_scope_localization.sql",
+    ":(exclude)supabase/migrations/20261129211029_push_device_language_localization.sql",
+    ":(exclude)supabase/tests/push_language_localization.sql",
+    ":(exclude)supabase/functions/push-dispatch/handler.ts",
+    ":(exclude)supabase/functions/push-dispatch/copy.ts",
+    ":(exclude)supabase/templates/localization"
   ],
   "v74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
   "liveBackendChanged": false,
@@ -118,5 +119,22 @@
     "file": "src/features/ads/AdBanner.tsx",
     "scope": "Only live/test caption uses shared dictionary; mode, SDK Banner identity, dimensions, loaded/failed state and callbacks remain identical.",
     "requiresSeparateSourceEquivalenceCheck": true
+  },
+  "authEmailNarrowExceptions": {
+    "paths": [
+      "src/features/online/OnlineProvider.tsx",
+      "src/features/online/authCallbackUrl.ts"
+    ],
+    "scope": "Three email-language redirect hints; remove this non-credential hint from callback deduplication only. Exact inverse comparison in tests/localization-auth-email.test.ts and auth-email-boundary.json protects all prior Auth logic. No account metadata, hosted setting, token or RLS change."
+  },
+  "pushLanguageNarrowExceptions": {
+    "paths": [
+      "src/features/notifications/PushProvider.tsx",
+      "src/features/notifications/device.ts",
+      "src/features/notifications/device.web.ts",
+      "supabase/functions/push-dispatch/handler.ts",
+      "supabase/functions/push-dispatch/copy.ts"
+    ],
+    "scope": "Per-device tr/en registration and channel copy; serialized registrations read the latest preference. Worker changes only copy selection from an added language field; legacy jobs remain Turkish. Hash-guarded proposed SQL retains all original ownership/session, forced RLS, grants, blocks, rate and event checks. No hosted deployment or general push flag change."
   }
 }

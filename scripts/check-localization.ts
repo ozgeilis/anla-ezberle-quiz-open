@@ -9,6 +9,7 @@ import {
   englishSampleTranslations,
 } from "../src/localization/questions/catalog";
 import { messages } from "../src/localization/messages";
+import { auditEditorialReview } from "./editorial-review";
 
 export function sourcePayload(q: Question) {
   return {
@@ -124,6 +125,7 @@ export function auditTranslations() {
     translatedUiKeys: Object.keys(messages.en).length,
     batches,
     editorialFlags,
+    ...auditEditorialReview(englishTranslations),
     categoryAndDifficultySample: sampleCounts,
     categoryAndDifficultyAllDrafts: counts,
     fullEnglishReady:

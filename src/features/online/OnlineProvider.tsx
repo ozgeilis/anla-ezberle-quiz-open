@@ -27,6 +27,8 @@ import React, {
 import { AppState, Platform } from "react-native";
 import { Session } from "@supabase/supabase-js";
 import { onlineClient, onlineConfigured } from "./client";
+import { useLanguage } from "../../localization/LanguageProvider";
+import { authEmailLanguageUrl } from "../../localization/auth-email-language";
 
 interface AuthValue {
   session: Session | null;
@@ -48,6 +50,7 @@ interface AuthValue {
 }
 const Context = createContext<AuthValue | null>(null);
 export function OnlineProvider({ children }: React.PropsWithChildren) {
+  const { language } = useLanguage();
   const [session, setSession] = useState<Session | null>(null);
   const [needsVerification, setNeedsVerification] = useState(false);
   const [ready, setReady] = useState(!onlineConfigured);
@@ -177,7 +180,9 @@ export function OnlineProvider({ children }: React.PropsWithChildren) {
       const { data, error } = await client.auth.signUp({
         email: email.trim(),
         password,
-        options: { emailRedirectTo: authRedirectUrl() },
+        options: {
+          emailRedirectTo: authEmailLanguageUrl(authRedirectUrl(), language),
+        },
       });
       if (error) throw new Error(authFailureMessage(error, true));
       // Fail closed if the remote confirmation policy is accidentally disabled.
@@ -196,7 +201,9 @@ export function OnlineProvider({ children }: React.PropsWithChildren) {
       const { error } = await client.auth.resend({
         type: "signup",
         email: email.trim(),
-        options: { emailRedirectTo: authRedirectUrl() },
+        options: {
+          emailRedirectTo: authEmailLanguageUrl(authRedirectUrl(), language),
+        },
       });
       if (error) throw new Error(authFailureMessage(error, true));
     });
@@ -206,7 +213,7 @@ export function OnlineProvider({ children }: React.PropsWithChildren) {
     if (!client) throw new Error("Servis yapılandırılmadı.");
     await sendEmail(email, async () => {
       const { error } = await client.auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: authRedirectUrl("recovery"),
+        redirectTo: authEmailLanguageUrl(authRedirectUrl("recovery"), language),
       });
       if (error) throw new Error(authFailureMessage(error, true));
     });

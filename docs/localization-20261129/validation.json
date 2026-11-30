@@ -626,5 +626,47 @@
     "fullEnglishGameplayAccepted": false,
     "physicalDeviceTested": false,
     "visualInspection": "en-US-english-demo.png at 390px: English labels, wrapped text and no visible clipping"
+  },
+  "editorialFollowup20261130": {
+    "notedRowsCompared": 195,
+    "targetedEnglishCorrections": 4,
+    "specialistNativeLearnerChecksPending": 42,
+    "primarySourceSpotChecks": 16,
+    "independentExpertApproval": false,
+    "releaseApprovedQuestions": 0,
+    "originalBankAndAnswerIdsChanged": false
+  },
+  "emailLanguageLocal20261130": {
+    "languageRoutingImplemented": true,
+    "usesPresentationOnlyRedirectHint": true,
+    "writesUserMetadata": false,
+    "supabaseAuthEngine": "v2.197.0",
+    "syntheticTrEnLegacyCasesPassed": 5,
+    "signupAndResend": true,
+    "pkceAndRecoveryAndPasswordLogin": true,
+    "expiredAndConsumedLinksRejected": true,
+    "foreignPkceVerifierRejected": true,
+    "hostedInstalled": false,
+    "physicalAccepted": false
+  },
+  "pushLanguageLocal20261130": {
+    "perDeviceTrEnRegistration": true,
+    "legacyTurkishDefault": true,
+    "oldClientRefreshPreservesExistingLocale": true,
+    "sqlChecksPassed": 22,
+    "existingPushSqlChecksBefore": 23,
+    "existingPushSqlChecksAfter": 23,
+    "liveSourceHashesMatchedReadOnly": true,
+    "hostedApplied": false,
+    "generalPushEnabled": false,
+    "nativeDeliveryAccepted": false
+  },
+  "currentLocalTests20261130": {
+    "fullTestsPassed": 554,
+    "typecheck": true,
+    "lint": true,
+    "targetedTestsPassed": 52,
+    "physicalDeviceTested": false,
+    "fullEnglishReleaseReady": false
   }
 }
