@@ -2,6 +2,15 @@
 
 This is incomplete development work. It is not signed-in bilingual or physical-device acceptance.
 
+Current checkpoint (2026-11-30): all 3,000 translations have agent content review,
+so new English games are available for acceptance. The separate release gate is
+still false. The owner-approved stored-room contentScope migration and device
+push-language migration are now applied; push-dispatch version 13 is active.
+Exact source/postcheck evidence is in backend-live-application.json. General push
+is still OFF. Neither hosted bilingual gameplay nor OS delivery has passed simply
+because the schema/source checks passed. Older checkpoint notes below describe
+the development history and are superseded by this paragraph where applicable.
+
 ## Async duels
 
 OnlineScreen now uses an exact v74 question projection. It requires the stored match
@@ -18,8 +27,8 @@ copy. Historical server records are never replaced or rewritten.
 
 No application call opts into drafts. Unit fixtures use an explicit allowDraft
 argument to exercise projection; they do not promote a translation. English create,
-join/start and rematch controls remain unavailable while the global English release
-gate is incomplete. Existing/restored server matches can still be read; unavailable
+join/start and rematch controls now require the complete content-reviewed bank;
+publication still requires the separate release gate. Existing/restored server matches can still be read; unavailable
 English questions do not render an invisible answer timer or silently use Turkish.
 Server time and expiry remain authoritative and are not paused by this client view.
 
@@ -43,8 +52,8 @@ canonical answer key and original explanation. Prompt projection adds no answer
 key. Normal application calls reject drafts. Missing scope, old banks and mismatched
 or unapproved text show unavailable copy; no Turkish fallback is introduced.
 
-English new-room/join/start/replay controls stay guarded while English readiness is
-incomplete. Incoming/restored room handling remains unchanged; this is not a hosted
+English new-room/join/start/replay controls require the complete content-reviewed
+bank. Incoming/restored room handling remains unchanged; this is not a hosted
 membership restriction. The original transport/domain code and command bodies are
 preserved. LiveRoom's only type addition is optional contentScope; a source comparison
 removes that exact addition and verifies that all previous type bytes remain equal.

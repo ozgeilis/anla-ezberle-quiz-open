@@ -1,4 +1,21 @@
-# Bilingual email and notification rollout — prepared, not authorized live
+# Bilingual email and notification rollout
+
+## Hosted application — 2026-11-30
+
+The owner explicitly approved only the two migrations and localized push Edge
+plan. Hosted function/source hashes were rechecked immediately before applying.
+push-dispatch version 13 is ACTIVE; its three source files match the approved
+files exactly, with the existing verify_jwt=false and secret authorization intact.
+The connector recorded the stored-room migration as `20261130062428` and the device
+language migration as `20261130062433`; these map to the exact checked local files,
+not newly authored SQL. The three final function hashes match their guarded target
+hashes. Owners, ACLs, empty search paths, forced push-device RLS and its one existing
+device record are retained. The new language column is non-null text, defaults to
+Turkish and enforces tr/en. See backend-live-application.json.
+
+No email template, redirect, SMTP, Auth, general push, main or store setting was
+changed. Genuine bilingual device delivery and signed-in live gameplay acceptance
+are still pending; the SQL/source postcheck is not a physical delivery test.
 
 ## Verified locally
 
@@ -88,3 +105,35 @@ physical iPhone or Android acceptance.
 Primary references: [Supabase email templates](https://supabase.com/docs/guides/auth/auth-email-templates),
 [redirect allow-lists](https://supabase.com/docs/guides/auth/redirect-urls),
 [free-tier template eligibility](https://supabase.com/changelog/46599-changes-to-email-template-customisation-on-free-tier).
+
+## Exact live-only approval scope (prepared 2026-11-30)
+
+The current hosted push-dispatch version 12 was read using the Supabase connector.
+Both deployed source files match the frozen release base byte-for-byte. The index
+entrypoint, secret-based worker authorization and existing verify_jwt setting are
+preserved. No secret was retrieved, created, transmitted or written. The live_view
+and two push function hashes above also match their expected prior definitions.
+
+The requested next scope is ONLY: (1) backward-compatible localized push Edge
+source; (2) the stored-room contentScope migration; (3) the per-device push language
+migration. No email template, redirect allow-list, SMTP, Auth provider, registration,
+RLS policy, general push enablement, Android binary/channel, main or store changes.
+The shared backend returns additive fields to compatible clients on either OS.
+
+Exact file hashes:
+
+- `supabase/migrations/20261129190033_live_content_scope_localization.sql`: `5cad581e17f074afcafdc48063e6358d257d04ca01696d39238bb6c9a9c63471`
+- `supabase/migrations/20261129211029_push_device_language_localization.sql`: `b81a22eecc4ea2d2c25db739e7fc23aec6948de98b403aeaa02812e641eebe0f`
+- `docs/localization-20261129/live-content-scope-rollback.sql`: `ddb3ceb61b892abb46d759c543bccc3e6b6ca26c48af1c0745600abf40e16ddd`
+- `docs/localization-20261129/push-language-rollback.sql`: `6cd6a00df1622a086c12b7e73c05a96f0c1880e0aff619b618c7a8efe0fbac08`
+- `supabase/functions/push-dispatch/index.ts`: `21a463c7661c211e6c9c553c62076d0cc70086a787f03992004c8311b2c30b5d`
+- `supabase/functions/push-dispatch/handler.ts`: `9ccfdf6e735efcf47485600241cdcd478f15bf156a09e1344f758b4c1b5f3489`
+- `supabase/functions/push-dispatch/copy.ts`: `7beff61041791c1fe3359c83f11af65b95f9b565cad4c85c9f8033b43334ea11`
+
+Apply only after separate explicit approval. Recheck hosted function and Edge source
+hashes immediately before mutation; stop on drift. Validate the existing actor and
+RLS guards and additive fields with read-only metadata after application. Genuine
+bilingual live/push delivery still needs controlled acceptance. On failure restore
+the exact previous function/Edge sources; preserve the private locale column,
+users, sessions, device preferences, XP, scores, rooms and opt-outs. No automatic
+rollback deletes a record.

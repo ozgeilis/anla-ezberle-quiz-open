@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-30",
+  "project": "mqyuihiobkomjfipxehj",
+  "sourceCommit": "3a0294631d349bf4a90c98a7ac2de26d109b74bd",
+  "ownerApproved": true,
+  "migrations": [
+    {
+      "source": "20261129190033_live_content_scope_localization.sql",
+      "hostedVersion": "20261130062428",
+      "sha256": "5cad581e17f074afcafdc48063e6358d257d04ca01696d39238bb6c9a9c63471"
+    },
+    {
+      "source": "20261129211029_push_device_language_localization.sql",
+      "hostedVersion": "20261130062433",
+      "sha256": "b81a22eecc4ea2d2c25db739e7fc23aec6948de98b403aeaa02812e641eebe0f"
+    }
+  ],
+  "edge": {
+    "name": "push-dispatch",
+    "version": 13,
+    "active": true,
+    "verifyJwt": false,
+    "verifyJwtSettingUnchanged": true,
+    "files": [
+      {
+        "name": "supabase/functions/push-dispatch/index.ts",
+        "sha256": "21a463c7661c211e6c9c553c62076d0cc70086a787f03992004c8311b2c30b5d",
+        "hostedSourceExact": true
+      },
+      {
+        "name": "supabase/functions/push-dispatch/handler.ts",
+        "sha256": "9ccfdf6e735efcf47485600241cdcd478f15bf156a09e1344f758b4c1b5f3489",
+        "hostedSourceExact": true
+      },
+      {
+        "name": "supabase/functions/push-dispatch/copy.ts",
+        "sha256": "7beff61041791c1fe3359c83f11af65b95f9b565cad4c85c9f8033b43334ea11",
+        "hostedSourceExact": true
+      }
+    ]
+  },
+  "postcheck": {
+    "functionSourceHashesMatch": true,
+    "ownerAclSearchPathUnchanged": true,
+    "deviceRlsForced": true,
+    "deviceAclUnchanged": true,
+    "deviceCountBefore": 1,
+    "deviceCountAfter": 1,
+    "invalidLanguageCount": 0,
+    "anonymousSettingsCallRejected": true,
+    "anonymousCanExecuteSettings": false,
+    "authenticatedCanExecuteWorker": false,
+    "anonymousCanReadDeviceTable": false,
+    "authenticatedCanReadDeviceTable": false,
+    "generalPushEnabled": false
+  },
+  "genuineDevicePushDeliveryTested": false,
+  "signedInLiveGameAccepted": false,
+  "emailTemplatesChanged": false,
+  "generalPushChanged": false,
+  "authChanged": false,
+  "mainChanged": false,
+  "storesChanged": false
+}

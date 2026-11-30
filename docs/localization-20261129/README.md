@@ -1,10 +1,19 @@
 # TR / EN localization — work in progress
 
 This is an **incomplete development change**, not full English support and not a
-release candidate. No store, native release package, live Supabase or production
-release has been changed by this task.
+release candidate. No store, native release package or production release has
+been changed. The separately owner-approved additive backend rollout is recorded
+in EMAIL-PUSH-ROLLOUT.md and backend-live-application.json.
 
 ## Current checkpoint
+
+Commit 3a02946 passed both CI runs (46365129851 and 46365129919): 554 automatic
+tests, TypeScript/lint, isolated SQL/Auth and real Chromium checks. Browser contexts
+tr-TR/en-US/fr-FR selected their expected first language and retained manual choice.
+The en-US context completed five English Quick Play rounds / 50 answers in one
+session; game records survived reload. Screenshots of an actual English question
+and result were visually inspected at 390 px without clipping. These are browser
+results, not iPhone, Android, real ad, hosted email or cross-language scoring proof.
 
 3,000 content-reviewed English translations, 0 release-approved; 1,454 typed UI message keys. Phone-language
 automatic selection and saved manual choice are implemented. Full bilingual

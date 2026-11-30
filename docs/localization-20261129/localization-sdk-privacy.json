@@ -1,0 +1,14 @@
+{
+  "module": "expo-localization",
+  "manifestSha256": "2b2d8edb71d51c5b1f1ace4cdb28a94baf22fdde9bbf2e2bfc17d187ff7b5f47",
+  "declaredCollectedData": [],
+  "declaredTracking": false,
+  "trackingDomains": [],
+  "requiredReasonApis": [
+    {
+      "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+      "NSPrivacyAccessedAPITypeReasons": ["CA92.1"]
+    }
+  ],
+  "limit": "Manifest declaration, not measurement or proof of all app-level data flows. Language hints/device preferences are sent to existing Supabase Auth/push services for functionality, not to AdMob."
+}

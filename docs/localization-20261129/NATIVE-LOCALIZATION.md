@@ -48,3 +48,25 @@ Official references, checked 2026-11-29:
 Do not mark cross-platform acceptance or complete English support true based on
 these resource tests. Full content, online/live, email and physical/native checks
 remain open in readiness.json.
+
+## Google-owned consent message localization (2026-11-30)
+
+The app keeps its existing UMP request/form sequence and never translates Google
+or Apple-owned controls itself. Google documents that message language is chosen
+from the device setting and the message's configured additional languages; a
+non-matching language uses the configured default. Before native acceptance, inspect
+only this app's existing iOS and Android AdMob messages. To support the requested
+TR/EN/unsupported-language fallback, prepare English as the default and Turkish as
+an additional language, preserving every existing consent choice, partner and
+app association. Do not create a new message or change another app.
+
+The hosted message-language configuration has not yet been read or changed in this
+localization task because local browser access is blocked. A successful in-app
+English render does not establish that the actual UMP form is English. Confirm on
+a test-ad QA build with legitimate SDK debug geography if needed; do not reset
+real privacy decisions or generate real advertising traffic. Manual in-app language
+selection does not override the OS language of Apple/Google-owned dialogs.
+
+Primary sources: [AdMob Privacy & messaging](https://support.google.com/admob/answer/10107561?hl=en),
+[message languages](https://support.google.com/admob/answer/10113207?hl=en),
+[UMP iOS setup](https://developers.google.com/admob/ios/privacy).
