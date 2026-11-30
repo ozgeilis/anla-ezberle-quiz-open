@@ -5,6 +5,14 @@ existing isolated localization branch. Both CI runs passed: 46365129851 and
 46365129919, including 554 tests and five English browser rounds / 50 answers.
 English content has agent editorial acceptance; release approval is still closed.
 
+Unsigned Release/iphoneos/arm64 compilation PASSED in 360 seconds. The generated
+provider compiled both LocalizationModule.swift and GoogleNativeSignInModule.swift.
+The staged candidate contains TR/EN native locale resources, 25 SDK privacy
+manifests and all 3,000 unchanged question IDs (verified using Hermes string
+representations). Its test-only ad configuration and public client endpoint/key
+presence were checked. This does not prove actual Auth/network/device operation.
+See unsigned-iphone-qa-candidate.json. No signing, installation or IPA occurred.
+
 Prepared Hermes JS SHA256:
 `9b5d5c9e71971a607af516c782cdcef92eee3cd70ded51470d5cb45bfb5c511c`.
 The native project was generated from this worktree's tracked CNG configuration
