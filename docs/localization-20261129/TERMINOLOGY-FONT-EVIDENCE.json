@@ -94,7 +94,23 @@
     "result": "process-killed",
     "exitCode": 137,
     "accepted": false,
-    "appOrUserDataChanged": false
+    "appOrUserDataChanged": false,
+    "subsequentBoundedJvmAttempt": {
+      "result": "native-graphics-library-not-loaded",
+      "accepted": false,
+      "furtherRetriesStopped": true
+    }
   },
-  "meaning": "Manrope requires fallback for U+1E0D and U+1E6D. macOS CoreText resolves every tested string; the shipped iOS Helvetica font assets also contain both glyphs. This is font coverage, not a physical app or screen-reader pass."
+  "meaning": "Manrope requires fallback for U+1E0D and U+1E6D. macOS CoreText resolves every tested string; the shipped iOS Helvetica font assets also contain both glyphs. This is font coverage, not a physical app or screen-reader pass.",
+  "macRenderedSamples": {
+    "ids": [
+      "new74-quran-351",
+      "new74-general-125",
+      "new74-quran-238"
+    ],
+    "widthPoints": 390,
+    "font": "Actual bundled Manrope Regular with system fallback",
+    "observed": "All three saved PNGs visually inspected. The dot-below letters and all specialist options are visible, with no missing-glyph boxes or clipped text.",
+    "physicalDeviceOrVoiceOverProof": false
+  }
 }

@@ -810,3 +810,20 @@ that credential-free SMTP-container startup error (registry URLs redacted); no
 Auth environment, password, token or action URL is logged. This is not treated
 as a passing email fixture or as evidence that the genuinely accepted hosted
 mail paths failed. Fresh CI must establish the result.
+
+## Two-account native acceptance preparation
+
+The owned TR iPhone test profile now has its expected username and can enter the
+room lobby (owner-reported; server profile/access checks agree). The Android EN
+password login is not yet accepted. During repeated field preparation the email
+was inadvertently appended to existing text; inspecting only accessibility labels
+had hidden that malformed value. The field was then selected/cleared, checked for
+exact equality before submission, and a normal reset request for the single owned
+EN account was acknowledged both by the app and a restricted server timestamp
+check. The owner operates the latest email link and new password on that emulator;
+no password or action link is read or retained. Earlier bad-form attempts are not
+proof that the user's password was wrong. No Auth/RLS/provider change is needed.
+
+Three 390-point CoreText PNGs of the pending specialist strings were inspected:
+all text and dot-below forms render without missing-glyph boxes. This remains
+macOS rendering/font coverage, not iPhone VoiceOver acceptance.
