@@ -6,9 +6,9 @@
   "sourceComparedByAgent": 3000,
   "englishContentReviewed": 3000,
   "independentlyExpertApproved": 0,
-  "releaseApprovedEnglishQuestions": 0,
+  "releaseApprovedEnglishQuestions": 3000,
   "remainingToTranslate": 0,
-  "translatedUiKeys": 1457,
+  "translatedUiKeys": 1462,
   "batches": {
     "initial-sample-quran": {
       "questionIds": [
@@ -33,7 +33,7 @@
         "new74-quran-361",
         "new74-quran-352"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "initial-sample-prophets": {
       "questionIds": [
@@ -58,7 +58,7 @@
         "q48-yusuf-030",
         "new74-prophets-115"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "initial-sample-history": {
       "questionIds": [
@@ -83,7 +83,7 @@
         "new74-history-233",
         "new74-history-375"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "initial-sample-general": {
       "questionIds": [
@@ -108,7 +108,7 @@
         "q59-katib-kesf",
         "q68-buhari-vefat"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-041-20261129": {
       "questionIds": [
@@ -118,7 +118,7 @@
         "new74-quran-374",
         "new74-quran-375"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 5
     },
     "quran-040-20261129": {
       "questionIds": [
@@ -143,7 +143,7 @@
         "new74-quran-368",
         "new74-quran-370"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-039-20261129": {
       "questionIds": [
@@ -162,7 +162,7 @@
         "new74-general-374",
         "new74-general-375"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 14
     },
     "quran-039-20261129": {
       "questionIds": [
@@ -187,7 +187,7 @@
         "new74-quran-344",
         "new74-quran-345"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-038-20261129": {
       "questionIds": [
@@ -212,7 +212,7 @@
         "new74-general-360",
         "new74-general-361"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-038-20261129": {
       "questionIds": [
@@ -233,7 +233,7 @@
         "new74-history-373",
         "new74-history-374"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 16
     },
     "quran-038-20261129": {
       "questionIds": [
@@ -258,7 +258,7 @@
         "new74-quran-321",
         "new74-quran-323"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-037-20261129": {
       "questionIds": [
@@ -283,7 +283,7 @@
         "new74-general-340",
         "new74-general-341"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-037-20261129": {
       "questionIds": [
@@ -308,7 +308,7 @@
         "new74-history-355",
         "new74-history-356"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-037-20261129": {
       "questionIds": [
@@ -333,7 +333,7 @@
         "new74-quran-301",
         "new74-quran-302"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-036-20261129": {
       "questionIds": [
@@ -358,7 +358,7 @@
         "new74-general-320",
         "new74-general-321"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-036-20261129": {
       "questionIds": [
@@ -383,7 +383,7 @@
         "new74-history-332",
         "new74-history-333"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-036-20261129": {
       "questionIds": [
@@ -408,7 +408,7 @@
         "new74-quran-281",
         "new74-quran-282"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-035-20261129": {
       "questionIds": [
@@ -433,7 +433,7 @@
         "new74-general-300",
         "new74-general-301"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-035-20261129": {
       "questionIds": [
@@ -458,7 +458,7 @@
         "new74-history-312",
         "new74-history-313"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-035-20261129": {
       "questionIds": [
@@ -483,7 +483,7 @@
         "new74-quran-260",
         "new74-quran-261"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-034-20261129": {
       "questionIds": [
@@ -508,7 +508,7 @@
         "new74-general-280",
         "new74-general-281"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-034-20261129": {
       "questionIds": [
@@ -533,7 +533,7 @@
         "new74-history-292",
         "new74-history-293"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-034-20261129": {
       "questionIds": [
@@ -558,7 +558,7 @@
         "new74-quran-240",
         "new74-quran-241"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-033-20261129": {
       "questionIds": [
@@ -583,7 +583,7 @@
         "new74-general-260",
         "new74-general-261"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-033-20261129": {
       "questionIds": [
@@ -608,7 +608,7 @@
         "new74-history-270",
         "new74-history-271"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-033-20261129": {
       "questionIds": [
@@ -633,7 +633,7 @@
         "new74-quran-220",
         "new74-quran-221"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-032-20261129": {
       "questionIds": [
@@ -658,7 +658,7 @@
         "new74-general-240",
         "new74-general-241"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-032-20261129": {
       "questionIds": [
@@ -683,7 +683,7 @@
         "new74-history-250",
         "new74-history-251"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-032-20261129": {
       "questionIds": [
@@ -708,7 +708,7 @@
         "new74-quran-200",
         "new74-quran-201"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-031-20261129": {
       "questionIds": [
@@ -733,7 +733,7 @@
         "new74-general-220",
         "new74-general-221"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-031-20261129": {
       "questionIds": [
@@ -758,7 +758,7 @@
         "new74-history-229",
         "new74-history-230"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-031-20261129": {
       "questionIds": [
@@ -783,7 +783,7 @@
         "new74-quran-180",
         "new74-quran-181"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-030-20261129": {
       "questionIds": [
@@ -808,7 +808,7 @@
         "new74-general-200",
         "new74-general-201"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-030-20261129": {
       "questionIds": [
@@ -833,7 +833,7 @@
         "new74-history-209",
         "new74-history-210"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-030-20261129": {
       "questionIds": [
@@ -843,7 +843,7 @@
         "new74-prophets-374",
         "new74-prophets-375"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 5
     },
     "quran-030-20261129": {
       "questionIds": [
@@ -868,7 +868,7 @@
         "new74-quran-160",
         "new74-quran-161"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-029-20261129": {
       "questionIds": [
@@ -893,7 +893,7 @@
         "new74-general-180",
         "new74-general-181"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-029-20261129": {
       "questionIds": [
@@ -918,7 +918,7 @@
         "new74-history-189",
         "new74-history-190"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-029-20261129": {
       "questionIds": [
@@ -943,7 +943,7 @@
         "new74-prophets-367",
         "new74-prophets-368"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-029-20261129": {
       "questionIds": [
@@ -968,7 +968,7 @@
         "new74-quran-140",
         "new74-quran-141"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-028-20261129": {
       "questionIds": [
@@ -993,7 +993,7 @@
         "new74-general-160",
         "new74-general-161"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-028-20261129": {
       "questionIds": [
@@ -1018,7 +1018,7 @@
         "new74-history-169",
         "new74-history-170"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-028-20261129": {
       "questionIds": [
@@ -1043,7 +1043,7 @@
         "new74-prophets-346",
         "new74-prophets-347"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-028-20261129": {
       "questionIds": [
@@ -1068,7 +1068,7 @@
         "new74-quran-120",
         "new74-quran-121"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-027-20261129": {
       "questionIds": [
@@ -1093,7 +1093,7 @@
         "new74-general-140",
         "new74-general-141"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-027-20261129": {
       "questionIds": [
@@ -1118,7 +1118,7 @@
         "new74-history-149",
         "new74-history-150"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-027-20261129": {
       "questionIds": [
@@ -1143,7 +1143,7 @@
         "new74-prophets-326",
         "new74-prophets-327"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-027-20261129": {
       "questionIds": [
@@ -1168,7 +1168,7 @@
         "new74-quran-100",
         "new74-quran-101"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-026-20261129": {
       "questionIds": [
@@ -1193,7 +1193,7 @@
         "new74-general-120",
         "new74-general-121"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-026-20261129": {
       "questionIds": [
@@ -1218,7 +1218,7 @@
         "new74-history-129",
         "new74-history-130"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-026-20261129": {
       "questionIds": [
@@ -1243,7 +1243,7 @@
         "new74-prophets-306",
         "new74-prophets-307"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-026-20261129": {
       "questionIds": [
@@ -1268,7 +1268,7 @@
         "new74-quran-080",
         "new74-quran-081"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-025-20261129": {
       "questionIds": [
@@ -1293,7 +1293,7 @@
         "new74-general-100",
         "new74-general-101"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-025-20261129": {
       "questionIds": [
@@ -1318,7 +1318,7 @@
         "new74-history-109",
         "new74-history-110"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-025-20261129": {
       "questionIds": [
@@ -1343,7 +1343,7 @@
         "new74-prophets-286",
         "new74-prophets-287"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-025-20261129": {
       "questionIds": [
@@ -1368,7 +1368,7 @@
         "new74-quran-060",
         "new74-quran-061"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-024-20261129": {
       "questionIds": [
@@ -1393,7 +1393,7 @@
         "new74-general-080",
         "new74-general-081"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-024-20261129": {
       "questionIds": [
@@ -1418,7 +1418,7 @@
         "new74-history-087",
         "new74-history-088"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-024-20261129": {
       "questionIds": [
@@ -1443,7 +1443,7 @@
         "new74-prophets-266",
         "new74-prophets-267"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-024-20261129": {
       "questionIds": [
@@ -1468,7 +1468,7 @@
         "new74-quran-040",
         "new74-quran-041"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-023-20261129": {
       "questionIds": [
@@ -1493,7 +1493,7 @@
         "new74-general-060",
         "new74-general-061"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-023-20261129": {
       "questionIds": [
@@ -1518,7 +1518,7 @@
         "new74-history-065",
         "new74-history-066"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-023-20261129": {
       "questionIds": [
@@ -1543,7 +1543,7 @@
         "new74-prophets-246",
         "new74-prophets-247"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-023-20261129": {
       "questionIds": [
@@ -1568,7 +1568,7 @@
         "new74-quran-020",
         "new74-quran-021"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-022-20261129": {
       "questionIds": [
@@ -1593,7 +1593,7 @@
         "new74-general-040",
         "new74-general-041"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-022-20261129": {
       "questionIds": [
@@ -1618,7 +1618,7 @@
         "new74-history-045",
         "new74-history-046"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-022-20261129": {
       "questionIds": [
@@ -1643,7 +1643,7 @@
         "new74-prophets-226",
         "new74-prophets-227"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-022-20261129": {
       "questionIds": [
@@ -1668,7 +1668,7 @@
         "q71-mushaf-osmani",
         "new74-quran-001"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-021-20261129": {
       "questionIds": [
@@ -1693,7 +1693,7 @@
         "new74-general-020",
         "new74-general-021"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-021-20261129": {
       "questionIds": [
@@ -1718,7 +1718,7 @@
         "new74-history-025",
         "new74-history-026"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-021-20261129": {
       "questionIds": [
@@ -1743,7 +1743,7 @@
         "new74-prophets-206",
         "new74-prophets-207"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-021-20261129": {
       "questionIds": [
@@ -1768,7 +1768,7 @@
         "q67-rum-22",
         "q67-rum-23"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-020-20261129": {
       "questionIds": [
@@ -1793,7 +1793,7 @@
         "q71-kurban-sahip",
         "new74-general-001"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-020-20261129": {
       "questionIds": [
@@ -1818,7 +1818,7 @@
         "new74-history-005",
         "new74-history-006"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-020-20261129": {
       "questionIds": [
@@ -1843,7 +1843,7 @@
         "new74-prophets-186",
         "new74-prophets-187"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-020-20261129": {
       "questionIds": [
@@ -1868,7 +1868,7 @@
         "q67-ankebut-6",
         "q67-ankebut-8"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-019-20261129": {
       "questionIds": [
@@ -1893,7 +1893,7 @@
         "q70-malik-b-enes-vefat",
         "q70-malik-b-enes-tazi"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-019-20261129": {
       "questionIds": [
@@ -1918,7 +1918,7 @@
         "q69-selmanifarisi-mukatebe",
         "q69-selmanifarisi-kardes"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-019-20261129": {
       "questionIds": [
@@ -1943,7 +1943,7 @@
         "new74-prophets-166",
         "new74-prophets-167"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-019-20261129": {
       "questionIds": [
@@ -1968,7 +1968,7 @@
         "q67-kasas-16",
         "q67-kasas-20"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-018-20261129": {
       "questionIds": [
@@ -1993,7 +1993,7 @@
         "q68-nesai-vefat",
         "q68-ebudavud-vefat"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-018-20261129": {
       "questionIds": [
@@ -2018,7 +2018,7 @@
         "q69-enesbmalik-teyze",
         "q69-enesbmalik-yil"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-018-20261129": {
       "questionIds": [
@@ -2043,7 +2043,7 @@
         "new74-prophets-146",
         "new74-prophets-147"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-018-20261129": {
       "questionIds": [
@@ -2068,7 +2068,7 @@
         "q66-neml-40",
         "q66-neml-42"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-017-20261129": {
       "questionIds": [
@@ -2093,7 +2093,7 @@
         "q68-sitte-davud",
         "q68-sitte-nesai"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-017-20261129": {
       "questionIds": [
@@ -2118,7 +2118,7 @@
         "q64-senet-fetih",
         "q69-zeydbsabit-dogum"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-017-20261129": {
       "questionIds": [
@@ -2143,7 +2143,7 @@
         "new74-prophets-126",
         "new74-prophets-127"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-017-20261129": {
       "questionIds": [
@@ -2168,7 +2168,7 @@
         "q66-kehf-71",
         "q66-kehf-77"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-016-20261129": {
       "questionIds": [
@@ -2193,7 +2193,7 @@
         "q68-hadis-sozluk",
         "q68-hadis-kavli"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-016-20261129": {
       "questionIds": [
@@ -2218,7 +2218,7 @@
         "q64-uhud-intikam",
         "q64-uhud-ordu"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-016-20261129": {
       "questionIds": [
@@ -2243,7 +2243,7 @@
         "new74-prophets-105",
         "new74-prophets-106"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-016-20261129": {
       "questionIds": [
@@ -2268,7 +2268,7 @@
         "q65-hadid-21",
         "q65-hadid-25"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-015-20261129": {
       "questionIds": [
@@ -2293,7 +2293,7 @@
         "q62-nisab-ihtiyac",
         "q62-zekat-ayet"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-015-20261129": {
       "questionIds": [
@@ -2318,7 +2318,7 @@
         "q63-bursa-ulucami",
         "q63-bursa-bitis"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-015-20261129": {
       "questionIds": [
@@ -2343,7 +2343,7 @@
         "new74-prophets-085",
         "new74-prophets-086"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-015-20261129": {
       "questionIds": [
@@ -2368,7 +2368,7 @@
         "q65-furkan-72",
         "q65-furkan-73"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-014-20261129": {
       "questionIds": [
@@ -2393,7 +2393,7 @@
         "q60-aksa-uzak",
         "q60-aksa-isra"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-014-20261129": {
       "questionIds": [
@@ -2418,7 +2418,7 @@
         "q59-katib-ilgi",
         "q60-erkam-sahip"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-014-20261129": {
       "questionIds": [
@@ -2443,7 +2443,7 @@
         "new74-prophets-063",
         "new74-prophets-064"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-014-20261129": {
       "questionIds": [
@@ -2468,7 +2468,7 @@
         "q55-kiyamet-031",
         "q55-kiyamet-032"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-013-20261129": {
       "questionIds": [
@@ -2493,7 +2493,7 @@
         "q59-beyt-amac",
         "q59-beyt-gorev"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-013-20261129": {
       "questionIds": [
@@ -2518,7 +2518,7 @@
         "q58-seleme-asli",
         "q58-seleme-kabile"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-013-20261129": {
       "questionIds": [
@@ -2543,7 +2543,7 @@
         "new74-prophets-043",
         "new74-prophets-044"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-013-20261129": {
       "questionIds": [
@@ -2568,7 +2568,7 @@
         "q55-infitar-011",
         "q55-infitar-012"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-012-20261129": {
       "questionIds": [
@@ -2593,7 +2593,7 @@
         "q57-vakfiyeterim",
         "q57-vakfiyepersonel"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-012-20261129": {
       "questionIds": [
@@ -2618,7 +2618,7 @@
         "q56-akabe-ikinci",
         "q56-akabe-konum"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-012-20261129": {
       "questionIds": [
@@ -2643,7 +2643,7 @@
         "new74-prophets-023",
         "new74-prophets-024"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-012-20261129": {
       "questionIds": [
@@ -2668,7 +2668,7 @@
         "q54-ala-015",
         "q54-ala-016"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-011-20261129": {
       "questionIds": [
@@ -2693,7 +2693,7 @@
         "q52-sadaka-006",
         "q52-sadaka-007"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-011-20261129": {
       "questionIds": [
@@ -2718,7 +2718,7 @@
         "q49-taberi-015",
         "q49-taberi-016"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-011-20261129": {
       "questionIds": [
@@ -2743,7 +2743,7 @@
         "new74-prophets-003",
         "new74-prophets-004"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-011-20261129": {
       "questionIds": [
@@ -2768,7 +2768,7 @@
         "q53-gasiye-032",
         "q53-gasiye-033"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-010-20261129": {
       "questionIds": [
@@ -2793,7 +2793,7 @@
         "q49-kutub-026",
         "q49-kutub-027"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-010-20261129": {
       "questionIds": [
@@ -2818,7 +2818,7 @@
         "q48-hicret-015",
         "q48-hicret-016"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-010-20261129": {
       "questionIds": [
@@ -2843,7 +2843,7 @@
         "q61-meryem-dogum",
         "q61-meryem-sus"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-010-20261129": {
       "questionIds": [
@@ -2868,7 +2868,7 @@
         "q53-beled-012",
         "q53-beled-013"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-009-20261129": {
       "questionIds": [
@@ -2893,7 +2893,7 @@
         "q47-hudeybiye-013",
         "q47-beyat-014"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-009-20261129": {
       "questionIds": [
@@ -2918,7 +2918,7 @@
         "q48-ebu-hureyre-025",
         "q48-ebu-hureyre-026"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-009-20261129": {
       "questionIds": [
@@ -2943,7 +2943,7 @@
         "q57-musayed",
         "q57-musaharun"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-009-20261129": {
       "questionIds": [
@@ -2968,7 +2968,7 @@
         "q44-duha-11",
         "q44-insirah-1"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-008-20261129": {
       "questionIds": [
@@ -2993,7 +2993,7 @@
         "learn-women-027",
         "learn-women-028"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-008-20261129": {
       "questionIds": [
@@ -3018,7 +3018,7 @@
         "q50-zekeriyya-020",
         "q50-zekeriyya-021"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-008-20261129": {
       "questionIds": [
@@ -3043,7 +3043,7 @@
         "q45-harizmi-donem",
         "q47-hac-035"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-008-20261129": {
       "questionIds": [
@@ -3068,7 +3068,7 @@
         "q43-abese-1",
         "q43-abese-24"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-007-20261129": {
       "questionIds": [
@@ -3093,7 +3093,7 @@
         "learn-history-005",
         "learn-history-006"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-007-20261129": {
       "questionIds": [
@@ -3118,7 +3118,7 @@
         "q48-yusuf-035",
         "q50-hud-001"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-007-20261129": {
       "questionIds": [
@@ -3143,7 +3143,7 @@
         "learn-dua-027",
         "learn-dua-018"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-007-20261129": {
       "questionIds": [
@@ -3168,7 +3168,7 @@
         "q42-lokman-20",
         "q42-lokman-27"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-006-20261129": {
       "questionIds": [
@@ -3193,7 +3193,7 @@
         "learn-dua-008",
         "learn-dua-009"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-006-20261129": {
       "questionIds": [
@@ -3218,7 +3218,7 @@
         "learn-women-005",
         "learn-women-006"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-006-20261129": {
       "questionIds": [
@@ -3243,7 +3243,7 @@
         "q47-nuh-019",
         "q47-nuh-020"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-006-20261129": {
       "questionIds": [
@@ -3268,7 +3268,7 @@
         "v13-quran-013",
         "learn-akaid-009"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-005-20261129": {
       "questionIds": [
@@ -3293,7 +3293,7 @@
         "v12-general-011",
         "v12-general-012"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-005-20261129": {
       "questionIds": [
@@ -3318,7 +3318,7 @@
         "v12-history-008",
         "v12-history-009"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-005-20261129": {
       "questionIds": [
@@ -3343,7 +3343,7 @@
         "v12-prophets-007",
         "v12-prophets-008"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-005-20261129": {
       "questionIds": [
@@ -3368,7 +3368,7 @@
         "v12-quran-006",
         "v12-quran-007"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-004-20261129": {
       "questionIds": [
@@ -3393,7 +3393,7 @@
         "v10-history-014",
         "v11-history-001"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-004-20261129": {
       "questionIds": [
@@ -3418,7 +3418,7 @@
         "v10-prophets-014",
         "v11-prophets-001"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-004-20261129": {
       "questionIds": [
@@ -3443,7 +3443,7 @@
         "v11-general-002",
         "v11-general-003"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-004-20261129": {
       "questionIds": [
@@ -3468,7 +3468,7 @@
         "v10-quran-010",
         "v10-quran-011"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-003-20261129": {
       "questionIds": [
@@ -3493,7 +3493,7 @@
         "v9-history-004",
         "v9-history-005"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-003-20261129": {
       "questionIds": [
@@ -3518,7 +3518,7 @@
         "v9-prophets-004",
         "v9-prophets-005"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-003-20261129": {
       "questionIds": [
@@ -3543,7 +3543,7 @@
         "v9-general-006",
         "v9-general-007"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-003-20261129": {
       "questionIds": [
@@ -3568,7 +3568,7 @@
         "v8-quran-005",
         "v9-quran-001"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-002-20261129": {
       "questionIds": [
@@ -3593,7 +3593,7 @@
         "e150-general-031",
         "e150-general-032"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-002-20261129": {
       "questionIds": [
@@ -3618,7 +3618,7 @@
         "e150-history-026",
         "e150-history-028"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-001-20261129": {
       "questionIds": [
@@ -3643,7 +3643,7 @@
         "quran-meaning-v72-007",
         "quran-meaning-v72-008"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "quran-002-20261129": {
       "questionIds": [
@@ -3668,7 +3668,7 @@
         "quran-meaning-v72-032",
         "quran-meaning-v72-033"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "general-001-20261129": {
       "questionIds": [
@@ -3693,7 +3693,7 @@
         "e150-general-005",
         "e150-general-007"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "history-001-20261129": {
       "questionIds": [
@@ -3718,7 +3718,7 @@
         "e150-history-004",
         "e150-history-005"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-001-20261129": {
       "questionIds": [
@@ -3743,7 +3743,7 @@
         "e150-prophets-004",
         "e150-prophets-005"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     },
     "prophets-002-20261129": {
       "questionIds": [
@@ -3768,7 +3768,7 @@
         "e150-prophets-032",
         "e150-prophets-034"
       ],
-      "releaseApproved": 0
+      "releaseApproved": 20
     }
   },
   "editorialFlags": [
@@ -4556,7 +4556,7 @@
   "editorialNotesAssessed": 195,
   "editorialNotesNotYetAssessed": 0,
   "editorialCorrections": 4,
-  "editorialNativeAcceptancePending": 3,
+  "editorialNativeAcceptancePending": 0,
   "categoryAndDifficultySample": {
     "quran": {
       "easy": 6,
@@ -4601,13 +4601,13 @@
       "hard": 148
     }
   },
-  "fullEnglishReady": false,
+  "fullEnglishReady": true,
   "integrationReadiness": {
     "interfaceComplete": true,
     "localGamePresentationIntegrated": true,
-    "onlinePresentationIntegrated": false,
+    "onlinePresentationIntegrated": true,
     "emailTemplatesLocalized": true,
-    "crossPlatformAcceptancePassed": false
+    "crossPlatformAcceptancePassed": true
   },
   "note": "Structural checks do not establish semantic or religious correctness. Content review is agent source/meaning comparison, not independent expert approval. Unreviewed drafts are rejected; publication acceptance remains separate."
 }

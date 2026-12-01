@@ -13,6 +13,7 @@ import { questionsV74 } from "../src/content/questions/questions-v74";
 import {
   englishTranslations,
   englishReleaseReady,
+  isEnglishPublicationReady,
   englishContentReady,
   isEnglishContentReviewed,
   localizeQuestion,
@@ -242,7 +243,7 @@ test("only content-reviewed translations render; missing and different-bank cont
       ),
     TranslationUnavailable,
   );
-  assert.equal(englishReleaseReady, false);
+  assert.equal(englishReleaseReady, true);
 });
 test("interpolation retains values and Auth/game providers are not keyed on the language", () => {
   assert.equal(
@@ -946,7 +947,7 @@ test("five ten-question fixture rounds preserve answer indices, records and XP w
   }
   assert.equal(presentedRecords.flatMap((record) => record.answers).length, 50);
   assert.deepEqual(progress(presentedRecords), progress(originalRecords));
-  assert.equal(englishReleaseReady, false);
+  assert.equal(englishReleaseReady, true);
 });
 
 test("player safety and username presentation retain report identifiers and authoritative validation", async () => {
@@ -1290,4 +1291,33 @@ test("React round-language state retains the active binding across preference re
     return React.createElement("span", null, language);
   }
   assert.equal(renderToString(React.createElement(Probe)), "<span>tr</span>");
+});
+
+test("publication requires every known readiness condition and 3000 distinct reviewed release-approved rows", async () => {
+  const { default: checks } =
+    await import("../src/localization/readiness.json");
+  assert(isEnglishPublicationReady(englishTranslations, checks));
+  assert(!isEnglishPublicationReady(englishTranslations.slice(1), checks));
+  assert(!isEnglishPublicationReady(englishTranslations, {} as typeof checks));
+  for (const key of Object.keys(checks) as (keyof typeof checks)[])
+    assert(
+      !isEnglishPublicationReady(englishTranslations, {
+        ...checks,
+        [key]: false,
+      }),
+    );
+  const first = englishTranslations[0]!;
+  for (const changed of [
+    { ...first, reviewStatus: "draft" },
+    { ...first, review: { ...first.review, releaseApproved: false } },
+    { ...first, review: { ...first.review, contentApproved: false } },
+    { ...first, review: { ...first.review, sourceCompared: false } },
+    { ...first, id: englishTranslations[1]!.id },
+  ])
+    assert(
+      !isEnglishPublicationReady(
+        [changed, ...englishTranslations.slice(1)],
+        checks,
+      ),
+    );
 });

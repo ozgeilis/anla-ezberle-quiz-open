@@ -1,9 +1,35 @@
-# TR / EN localization — work in progress
+# TR / EN localization — application acceptance recorded
 
-This is an **incomplete development change**, not full English support and not a
-release candidate. No store, native release package or production release has
-been changed. The separately owner-approved additive backend rollout is recorded
-in EMAIL-PUSH-ROLLOUT.md and backend-live-application.json.
+## Current status — 1 December 2026
+
+All 3,000 English question/option/explanation payloads have been compared with the
+frozen Turkish bank; publication metadata now accepts those exact reviewed
+payloads. Question texts, IDs, answer keys and Turkish originals were not changed
+by that metadata transition. `PUBLICATION-CONTENT-ACCEPTANCE-20261201.json` binds
+this decision to the payload hash and the existing native/hosted acceptance.
+Independent religious-expert approval and VoiceOver coverage are not claimed.
+
+The application-source release check passes. This does **not** mean that store
+forms, UMP publication, a production binary or public release are complete. The
+owner has now requested integration of premium UI branch
+`feat/premium-ui-20261201` (inspected head `2a96a9b`) with the bilingual and
+independent-room work. Prior device observations remain evidence for that tested
+baseline, not proof of the forthcoming combined UI. Only affected integration
+checks will be repeated; no further operator-account game is authorized.
+
+Main and both production stores remain unchanged. Source below records historical
+checkpoints and their contemporary limits; this dated status supersedes their
+old incomplete-content counts. The owner's latest iOS/Android combined-release
+request authorizes review submission only after combined checks pass; manual
+public release still needs separate approval.
+
+The owner confirmed the currently published iOS UMP message has Turkish as its
+default and English as its other language. A change of the iOS default to English
+has been requested to align unsupported-device-language fallback; publication of
+that change has not been verified. Current private store forms/build ceilings
+remain unread because local browser access is unavailable.
+
+## Historical checkpoints
 
 ## Current checkpoint (2026-11-30)
 

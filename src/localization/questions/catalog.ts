@@ -342,14 +342,34 @@ export function isEnglishContentReviewed(row: QuestionTranslation) {
 export const englishContentReady =
   englishTranslations.length === 3_000 &&
   englishTranslations.every(isEnglishContentReviewed);
-/** Publication still requires device, integration and per-question release acceptance. */
-export const englishReleaseReady =
-  englishContentReady &&
-  Object.values(readiness).every(Boolean) &&
-  englishTranslations.length === 3_000 &&
-  englishTranslations.every(
-    (row) => row.reviewStatus === "approved" && row.review.releaseApproved,
+/** Application acceptance is separate from store forms, legal approval and upload. */
+export function isEnglishPublicationReady(
+  rows: readonly QuestionTranslation[],
+  checks: typeof readiness,
+) {
+  const required = [
+    "interfaceComplete",
+    "localGamePresentationIntegrated",
+    "onlinePresentationIntegrated",
+    "emailTemplatesLocalized",
+    "crossPlatformAcceptancePassed",
+  ] as const;
+  return (
+    required.every((key) => checks[key] === true) &&
+    rows.length === 3_000 &&
+    new Set(rows.map((row) => row.id)).size === 3_000 &&
+    rows.every(
+      (row) =>
+        isEnglishContentReviewed(row) &&
+        row.reviewStatus === "approved" &&
+        row.review.releaseApproved === true,
+    )
   );
+}
+export const englishReleaseReady = isEnglishPublicationReady(
+  englishTranslations,
+  readiness,
+);
 
 export class TranslationUnavailable extends Error {
   constructor(readonly questionId: string) {

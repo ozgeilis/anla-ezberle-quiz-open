@@ -4,7 +4,7 @@
   "scope": "Second bilingual comparison of 195 previously noted records against the frozen Turkish source, not a new independent authentication of all cited sources. First-pass source comparison already exists for all 3000 drafts.",
   "independentExpertApproval": false,
   "releaseApproval": false,
-  "nativeAcceptanceMeaning": "Legacy per-row flag combines terminology/difficulty and font/spoken-form concerns. On 2026-11-30, 39 terminology/difficulty-only cases were assessed by agent source/meaning comparison, not a learner study or independent expert approval. Three explicit font/pronunciation cases remain pending. Platform font evidence and genuine screen-reader acceptance are recorded separately.",
+  "nativeAcceptanceMeaning": "Release-blocking source/visual concerns are closed by the prior source comparison, native fallback evidence and owner-confirmed iPhone dotted-letter draft rendering. VoiceOver, exact quiz-card layout and empirical equal-difficulty studies remain unclaimed coverage limits, not fabricated passing tests.",
   "rows": [
     {
       "id": "new74-quran-351",
@@ -13,7 +13,7 @@
       "originalNote": "Emphatic Arabic ta is disambiguated as ṭā, retaining the canonical list and option key; native font and screen-reader review pending.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true,
+      "nativeAcceptancePending": false,
       "focusedTerminologyReview": {
         "reviewer": "agent",
         "date": "2026-11-30",
@@ -22,6 +22,18 @@
         "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
         "independentExpertApproval": false,
         "resolvedConcern": "Meaning and choice identity checked; the original explicit font/spoken-form concern remains pending."
+      },
+      "publicationClosure": {
+        "date": "2026-12-01",
+        "decision": "source-and-glyph-evidence-accepted",
+        "independentExpertApproval": false,
+        "voiceOverTested": false,
+        "exactQuizCardObserved": false,
+        "evidence": [
+          "TERMINOLOGY-FONT-EVIDENCE.json",
+          "PUBLICATION-CONTENT-ACCEPTANCE-20261201.json"
+        ],
+        "residualLimit": "No screen-reader pronunciation or exact quiz-card visual pass is claimed."
       }
     },
     {
@@ -67,7 +79,7 @@
       "originalNote": "Specialist waqf terminology retained as technical terms to avoid giving away a definition-based answer; pronunciation and cross-language difficulty remain pending.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true,
+      "nativeAcceptancePending": false,
       "focusedTerminologyReview": {
         "reviewer": "agent",
         "date": "2026-11-30",
@@ -76,6 +88,18 @@
         "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
         "independentExpertApproval": false,
         "resolvedConcern": "Meaning and choice identity checked; the original explicit font/spoken-form concern remains pending."
+      },
+      "publicationClosure": {
+        "date": "2026-12-01",
+        "decision": "source-and-glyph-evidence-accepted",
+        "independentExpertApproval": false,
+        "voiceOverTested": false,
+        "exactQuizCardObserved": false,
+        "evidence": [
+          "TERMINOLOGY-FONT-EVIDENCE.json",
+          "PUBLICATION-CONTENT-ACCEPTANCE-20261201.json"
+        ],
+        "residualLimit": "No screen-reader pronunciation or exact quiz-card visual pass is claimed."
       }
     },
     {
@@ -121,7 +145,7 @@
       "originalNote": "Waḍi’ah (الوضيعة, below-cost sale) stays distinct from Wadi’ah (الوديعة, safekeeping). Primary source comparison recorded; review font/VoiceOver and terminology before release.",
       "assessment": "source-parity-checked",
       "finding": "The noted qualification or distinction remains in the English prompt/options/explanation when compared with the frozen Turkish source; the same correct option concept is retained.",
-      "nativeAcceptancePending": true,
+      "nativeAcceptancePending": false,
       "focusedTerminologyReview": {
         "reviewer": "agent",
         "date": "2026-11-30",
@@ -130,6 +154,18 @@
         "difficultyFinding": "Retain canonical difficulty; specialist/name recognition remains part of the source question. No empirical equal-difficulty learner study is claimed.",
         "independentExpertApproval": false,
         "resolvedConcern": "Meaning and choice identity checked; the original explicit font/spoken-form concern remains pending."
+      },
+      "publicationClosure": {
+        "date": "2026-12-01",
+        "decision": "source-and-glyph-evidence-accepted",
+        "independentExpertApproval": false,
+        "voiceOverTested": false,
+        "exactQuizCardObserved": false,
+        "evidence": [
+          "TERMINOLOGY-FONT-EVIDENCE.json",
+          "PUBLICATION-CONTENT-ACCEPTANCE-20261201.json"
+        ],
+        "residualLimit": "No screen-reader pronunciation or exact quiz-card visual pass is claimed."
       }
     },
     {

@@ -13,6 +13,7 @@ import { messages } from "../src/localization/messages";
 import {
   auditEditorialReview,
   auditFullContentReview,
+  auditPublicationApproval,
 } from "./editorial-review";
 
 export function sourcePayload(q: Question) {
@@ -30,6 +31,7 @@ export function sourcePayload(q: Question) {
 }
 export function auditTranslations() {
   auditFullContentReview(englishTranslations);
+  auditPublicationApproval(englishTranslations);
   const bank = new Map(questionsV74.map((q) => [q.id, q]));
   assert.equal(bank.size, 3_000);
   assert.equal(

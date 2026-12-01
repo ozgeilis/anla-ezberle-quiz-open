@@ -18,16 +18,26 @@ const checks = [];
 const untranslatedQuizCopy = /\b(?:hangi|kimdir|Soru \d|Doğru cevap)\b/i;
 assert(!untranslatedQuizCopy.test("Changing sides and exchanging money"));
 assert(untranslatedQuizCopy.test("Hangi seçenek?"));
+const allEnglishRows = readdirSync("src/localization/questions")
+  .filter((name) => /^en-.*\.json$/.test(name))
+  .flatMap((name) =>
+    JSON.parse(readFileSync(join("src/localization/questions", name), "utf8")),
+  );
 const reviewedPrompts = new Map(
-  readdirSync("src/localization/questions")
-    .filter((name) => /^en-.*\.json$/.test(name))
-    .flatMap((name) =>
-      JSON.parse(
-        readFileSync(join("src/localization/questions", name), "utf8"),
-      ),
-    )
-    .map((row) => [row.question, row]),
+  allEnglishRows.map((row) => [row.question, row]),
 );
+const sourceEnglishReady =
+  allEnglishRows.length === 3000 &&
+  allEnglishRows.every(
+    (row) =>
+      row.reviewStatus === "approved" &&
+      row.review.releaseApproved &&
+      row.review.contentApproved &&
+      row.review.sourceCompared,
+  ) &&
+  Object.values(
+    JSON.parse(readFileSync("src/localization/readiness.json", "utf8")),
+  ).every((value) => value === true);
 try {
   for (const locale of ["tr-TR", "en-US", "fr-FR"]) {
     const language = locale === "tr-TR" ? "tr" : "en";
@@ -473,7 +483,12 @@ try {
   await writeFile(
     join(output, "browser-acceptance.json"),
     JSON.stringify(
-      { checks, fullEnglishReady: false, physicalDeviceTested: false },
+      {
+        checks,
+        fullEnglishReady: sourceEnglishReady,
+        storeSubmissionVerified: false,
+        physicalDeviceTested: false,
+      },
       null,
       2,
     ) + "\n",
