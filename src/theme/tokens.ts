@@ -15,7 +15,9 @@ export const fonts = {
   medium: "Manrope_500Medium",
   semibold: "Manrope_600SemiBold",
   bold: "Manrope_700Bold",
-  heavy: "Manrope_800ExtraBold",
+  /** Legacy "heavy" maps to 700: the premium scale tops out at bold, and
+   * the 800 file is no longer bundled. */
+  heavy: "Manrope_700Bold",
 } as const;
 export const radius = {
   sm: 10,
