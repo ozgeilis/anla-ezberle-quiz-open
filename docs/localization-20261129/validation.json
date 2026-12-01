@@ -778,7 +778,7 @@
     "requested": "2026-12-01",
     "implementedLocally": true,
     "hostedApplied": true,
-    "newPhysicalIosAcceptance": false,
+    "newPhysicalIosAcceptance": true,
     "newPhysicalAndroidAcceptance": false,
     "targetedTestsPassed": 53,
     "fullSuitePassed": 555,
@@ -793,6 +793,9 @@
       "localizationBrowser": 46598544797,
       "isolatedServerAndAuth": 46598544948,
       "both": "success"
-    }
+    },
+    "nativeReceipt": "INDEPENDENT-NATIVE-ACCEPTANCE-20261201.json",
+    "crossLanguageLiveResultAccepted": true,
+    "allOnlineModesPhysicallyAccepted": false
   }
 }

@@ -872,3 +872,26 @@ entries/resources are retained exactly. Candidates are staged, not signed or
 installed. No IPA/AAB was made. The next exact-source local signing/update scope
 and the distinct one-additional-operator-game scope are reviewable in
 INDEPENDENT-LIVE-NATIVE-QA-PLAN.md; neither is covered by the backend approval.
+
+
+### Independent native acceptance completed for one controlled live game
+
+After the owner's exact package/update and one-additional-operator-game approvals,
+iPhone QA 0.1.3 (20) and the test-only emulator QA were signed with their existing
+identities and installed in place, without native recompilation or data reset.
+The owner confirmed retained progress/session and early-answer progression. A
+server snapshot caught the TR phone finished/waiting while the EN emulator was
+still answering, with both histories empty and rewards/keys withheld. After both
+finished, the owner and emulator independently showed 200–0; TR and EN reviews
+opened in their respective languages. Canonical grading, prior ledger/reward
+hashes, XP delta and idempotent same-room resume were verified. No new game remains
+in the operator's narrow acceptance budget.
+
+Limits remain explicit: the phone answered all ten questions, so its requested
+last-question timeout was not observed. Android UI-dump failures limited recorded
+screens to questions 1, 2, 4, 5 and 7; four answers were submitted, six naturally
+expired/unanswered, including the last. The emulator reached the native result,
+but ten captured screens/answers or a physically observed final timeout are not
+claimed. This closes the changed live-flow evidence, not every other online mode,
+VoiceOver/term case or store-publication requirement. See
+INDEPENDENT-NATIVE-ACCEPTANCE-20261201.json.
