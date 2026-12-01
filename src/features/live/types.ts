@@ -14,6 +14,7 @@ export interface LivePlayer {
   left: boolean;
   seenAt: string;
   answered: boolean;
+  finished?: boolean;
   score: number | null;
   correct: number | null;
   wrong: number | null;
@@ -30,6 +31,7 @@ export interface LiveSettings {
 export interface LiveRoom {
   /** Optional for older servers/rooms; never infer this from current global flags. */
   contentScope?: string;
+  pacingVersion?: 0 | 1;
   id: string;
   code: string;
   hostId: string | null;
@@ -39,6 +41,7 @@ export interface LiveRoom {
     | "lobby"
     | "countdown"
     | "answer"
+    | "waiting"
     | "reveal"
     | "completed"
     | "cancelled"

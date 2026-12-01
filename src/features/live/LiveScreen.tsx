@@ -228,6 +228,7 @@ function LiveController({
       code,
       initialRoom,
       tr("live.announce.locked"),
+      tr("live.answer.accepted"),
     ),
     { room } = live;
   const [join, setJoin] = useState(code ?? ""),
@@ -382,7 +383,11 @@ function LiveController({
         if (router.canGoBack()) router.back();
         else router.replace("/");
       }}
-      subtitle={tr("live.subtitle")}
+      subtitle={tr(
+        room && room.pacingVersion !== 1
+          ? "live.subtitle.synchronized"
+          : "live.subtitle",
+      )}
       scrollResetKey={`${room?.id ?? "entry"}:${room?.state}:${room?.position}`}
     >
       <View style={{ gap: 18, paddingBottom: 24 }}>
@@ -865,6 +870,21 @@ function LiveController({
                   {tr("live.countdown.detail")}
                 </Txt>
               </Jewel>
+            ) : room.state === "playing" && room.phase === "waiting" ? (
+              <Card style={{ gap: 12 }}>
+                <Txt size={20} weight="heavy" accessibilityRole="header">
+                  {tr("live.finished.title")}
+                </Txt>
+                <Txt accessibilityLiveRegion="polite">
+                  {tr("live.finished.wait")}
+                </Txt>
+                <Txt color={theme.muted}>
+                  {tr("live.finished.count", {
+                    count: room.players.filter((p) => p.finished).length,
+                    total: room.players.length,
+                  })}
+                </Txt>
+              </Card>
             ) : room.state === "playing" && room.question ? (
               !presentation ? (
                 <Card>
@@ -919,10 +939,17 @@ function LiveController({
                     </View>
                     <Txt color={c.tealLight} size={12}>
                       {presentLiveText(language, live.connection)} ·{" "}
-                      {tr("live.answered", {
-                        count: room.players.filter((p) => p.answered).length,
-                        total: room.players.length,
-                      })}
+                      {room.pacingVersion === 1
+                        ? tr("live.finished.count", {
+                            count: room.players.filter((p) => p.finished)
+                              .length,
+                            total: room.players.length,
+                          })
+                        : tr("live.answered", {
+                            count: room.players.filter((p) => p.answered)
+                              .length,
+                            total: room.players.length,
+                          })}
                     </Txt>
                   </Jewel>
                   <Card

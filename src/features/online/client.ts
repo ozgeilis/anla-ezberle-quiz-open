@@ -126,16 +126,18 @@ export async function onlineRequest<T>(
         },
         body: JSON.stringify({
           operation,
-          body: [
-            "create",
-            "get",
-            "start",
-            "answer",
-            "expire",
-            "challenge_reply",
-          ].includes(operation)
-            ? { ...body, timingVersion: 2 }
-            : body,
+          body: operation.startsWith("room_")
+            ? { ...body, timingVersion: 3 }
+            : [
+                  "create",
+                  "get",
+                  "start",
+                  "answer",
+                  "expire",
+                  "challenge_reply",
+                ].includes(operation)
+              ? { ...body, timingVersion: 2 }
+              : body,
         }),
         signal: controller.signal,
       },

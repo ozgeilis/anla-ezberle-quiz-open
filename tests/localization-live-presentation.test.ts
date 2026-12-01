@@ -172,3 +172,69 @@ test("live explanations require the actual released current/history review; orig
   );
   assert.equal(JSON.stringify(revealed), before);
 });
+
+test("independent live players can have different questions; neither language releases a review before both finish", () => {
+  const { room, question, review } = fixture();
+  const waiting: LiveRoom = {
+    ...room,
+    pacingVersion: 1,
+    phase: "waiting",
+    question: null,
+  };
+  for (const language of ["tr", "en"] as const) {
+    assert.throws(
+      () => localizedLiveReview(waiting, question, review, language),
+      TranslationUnavailable,
+    );
+    assert.throws(
+      () =>
+        localizedLiveReview(
+          { ...room, pacingVersion: 1, phase: "reveal", review },
+          question,
+          review,
+          language,
+        ),
+      TranslationUnavailable,
+    );
+  }
+  const second = questionsV74.find((q) => q.id !== question.id)!;
+  const nextQuestion = {
+    id: second.id,
+    version: second.version,
+    prompt: second.question,
+    options: [...second.options].reverse(),
+  };
+  const own = localizedLiveQuestion(
+    { ...room, pacingVersion: 1, position: 2, question: nextQuestion },
+    nextQuestion,
+    "en",
+  );
+  const opponent = localizedLiveQuestion(
+    { ...room, pacingVersion: 1 },
+    question,
+    "tr",
+  );
+  assert.equal(own.id, second.id);
+  assert.deepEqual(
+    own.options.map((o) => o.id),
+    nextQuestion.options.map((o) => o.id),
+  );
+  assert.equal(opponent.id, question.id);
+  const item = {
+    ...review,
+    question,
+    position: 1,
+    optionId: question.options[0]!.id,
+  };
+  const completed: LiveRoom = {
+    ...waiting,
+    state: "completed",
+    phase: "completed",
+    history: [item],
+  };
+  for (const language of ["tr", "en"] as const)
+    assert.equal(
+      localizedLiveReview(completed, question, item, language).correctOptionId,
+      review.correctOptionId,
+    );
+});

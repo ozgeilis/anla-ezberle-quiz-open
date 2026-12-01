@@ -827,3 +827,26 @@ proof that the user's password was wrong. No Auth/RLS/provider change is needed.
 Three 390-point CoreText PNGs of the pending specialist strings were inspected:
 all text and dot-below forms render without missing-glyph boxes. This remains
 macOS rendering/font coverage, not iPhone VoiceOver acceptance.
+
+The SMTP startup failure did not recur in run 46433998972 at 9030681: all
+isolated SQL/security and bilingual real Auth/captured-SMTP/PKCE scenarios
+passed. The first failure's exact infrastructure cause remains unknown because
+its stderr was withheld. No live Auth/app fix or security relaxation was used.
+
+## Independent live pace requested on 1 December
+
+The synchronized two-device game is not marked accepted: the owner requested
+immediate per-player progression after observing the shared wait. New rooms in
+the opt-in protocol now advance only the answering player, retain a 20-second
+upper bound per question and withhold scores/keys/reviews until all players finish.
+The legacy room/Alpha contract is preserved. See INDEPENDENT-LIVE-ROLLOUT.md for
+exact staged migration/Edge hashes, disabled-by-default activation, passing SQL
+and rollback evidence, and the separate hosted approval boundary. 555 automated
+tests, TypeScript and lint pass. No current phone package or hosted room protocol
+has been updated; fresh physical acceptance remains pending.
+
+For the earlier shared-clock attempt, the Android participant was the operator
+account under the owner's one-game-only permission, not the EN alias. The owner
+kept the TR test account on iPhone. No completed bilingual result/score comparison
+is claimed from that interrupted attempt, and no extra operator game is authorized
+by its earlier narrow permission.

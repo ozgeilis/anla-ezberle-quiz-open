@@ -112,5 +112,22 @@
     "font": "Actual bundled Manrope Regular with system fallback",
     "observed": "All three saved PNGs visually inspected. The dot-below letters and all specialist options are visible, with no missing-glyph boxes or clipped text.",
     "physicalDeviceOrVoiceOverProof": false
-  }
+  },
+  "primarySourceRecheck": [
+    {
+      "id": "new74-quran-351",
+      "url": "https://islamansiklopedisi.org.tr/kalkale",
+      "finding": "Canonical list specifies the emphatic Arabic \u0637. English \u1e6d\u0101 preserves that distinction; the original correct option identity is retained."
+    },
+    {
+      "id": "new74-general-125",
+      "url": "https://islamansiklopedisi.org.tr/vadia",
+      "finding": "Definition concerns a sale below disclosed cost, distinct from safekeeping. English Wa\u1e0di\u2019ah retains the emphatic letter; no answer key or source changed."
+    },
+    {
+      "id": "new74-quran-238",
+      "url": "https://islamansiklopedisi.org.tr/vakf-ve-ibtida",
+      "finding": "Instruction/testing pause remains separate from a compelled pause for breath; the technical option labels do not define only the correct answer."
+    }
+  ]
 }

@@ -56,6 +56,11 @@ const fields: Record<string, string[]> = {
   expire: ["matchId", "position", "requestId", "timingVersion"],
 };
 
+for (const [operation, keys] of Object.entries(fields)) {
+  if (operation.startsWith("room_") && !keys.includes("timingVersion"))
+    keys.push("timingVersion");
+}
+
 // Current platform keys are named JSON maps. Legacy automatic server envs
 // remain supported for CLI/runtime compatibility; none enter the app bundle.
 function serverKey(mapName: string, singleName: string, legacyName: string) {

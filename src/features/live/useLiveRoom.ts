@@ -42,12 +42,19 @@ export function useLiveRoom(
   code?: string,
   initialRoom?: string,
   answerLockedAnnouncement = "Yanıtın kilitlendi. Doğru cevap süre bitince gösterilecek.",
+  answerAcceptedAnnouncement = answerLockedAnnouncement,
 ) {
   // Presentation is supplied by the view; requests and stored server messages stay canonical.
-  const announcement = useRef(answerLockedAnnouncement);
+  const announcement = useRef({
+    locked: answerLockedAnnouncement,
+    accepted: answerAcceptedAnnouncement,
+  });
   useEffect(() => {
-    announcement.current = answerLockedAnnouncement;
-  }, [answerLockedAnnouncement]);
+    announcement.current = {
+      locked: answerLockedAnnouncement,
+      accepted: answerAcceptedAnnouncement,
+    };
+  }, [answerLockedAnnouncement, answerAcceptedAnnouncement]);
   const [room, setRoom] = useState<LiveRoom | null>(null),
     [combinations, setCombinations] = useState<LiveCombination[]>([]),
     [rooms, setRooms] = useState<LiveListItem[]>([]),
@@ -66,7 +73,8 @@ export function useLiveRoom(
     refreshLock = useRef(false),
     clock = useRef({ server: 0, received: 0 }),
     latestGet = useRef(0),
-    createLock = useRef(false);
+    createLock = useRef(false),
+    independentReady = useRef(false);
   const accept = useCallback(
     async (next: LiveRoom, expected?: string) => {
       if (
@@ -183,14 +191,14 @@ export function useLiveRoom(
     void (async () => {
       try {
         const [catalog, list] = await Promise.all([
-          onlineRequest<{ combinations: LiveCombination[] }>(
-            "room_options",
-            {},
-            actor,
-          ),
+          onlineRequest<{
+            combinations: LiveCombination[];
+            pacingVersion?: number;
+          }>("room_options", {}, actor),
           onlineRequest<{ rooms: LiveListItem[] }>("room_list", {}, actor),
         ]);
         if (cancelled) return;
+        independentReady.current = catalog.pacingVersion === 1;
         setCombinations(catalog.combinations);
         setNeedsProfile(false);
         setError("");
@@ -343,10 +351,19 @@ export function useLiveRoom(
     }
     const next = await run("room_answer", value);
     if (!next) await refresh();
-    else AccessibilityInfo.announceForAccessibility(announcement.current);
+    else
+      AccessibilityInfo.announceForAccessibility(
+        r.pacingVersion === 1
+          ? announcement.current.accepted
+          : announcement.current.locked,
+      );
   };
   const create = async () => {
     if (!actor || createLock.current) return;
+    if (!independentReady.current) {
+      setError(onlineMessage(new OnlineError("UPDATE_REQUIRED", 409)));
+      return;
+    }
     createLock.current = true;
     // Persist creation request before sending: retrying after a lost response does not create another room.
     const key = `anla-live-v1:${actor}:create`;

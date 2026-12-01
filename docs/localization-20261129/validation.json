@@ -4,9 +4,9 @@
   "bankIntegrity": "passed",
   "frozenInstall": "passed",
   "fullAutomatedSuite": {
-    "passed": 554,
+    "passed": 555,
     "failed": 0,
-    "scope": "Latest completed CI at 8232bca; subsequent closure/privacy diff has 39 targeted passes, typecheck and lint, with its new CI pending."
+    "scope": "Local current independent-live candidate; full suite, separate isolated SQL and rollback passed. Fresh remote CI pending."
   },
   "targetedLocalizationAndBrandSuite": {
     "passed": 12,
@@ -767,5 +767,26 @@
     "status": "Email and local-game integration gates closed; three font/spoken-form cases and enabled online/store/SDK acceptance remain."
   },
   "uiCompletenessScope": "Central message coverage and source/presentation wiring, backed by unit/browser and native observations; remaining spoken/layout and external SDK/store acceptance are separately tracked.",
-  "uiCompletenessEvidence": "UI-COMPLETENESS-20261130.json"
+  "uiCompletenessEvidence": "UI-COMPLETENESS-20261130.json",
+  "currentServerAcceptance": {
+    "commit": "9030681cf14379c256f4800cbc3522e6a6fd9e78",
+    "run": 46433998972,
+    "conclusion": "success",
+    "scope": "Isolated v74/security SQL and real TR/EN/Auth captured SMTP/PKCE flows. No hosted policy change."
+  },
+  "independentLivePace": {
+    "requested": "2026-12-01",
+    "implementedLocally": true,
+    "hostedApplied": false,
+    "newPhysicalIosAcceptance": false,
+    "newPhysicalAndroidAcceptance": false,
+    "targetedTestsPassed": 53,
+    "fullSuitePassed": 555,
+    "isolatedSqlPassed": true,
+    "legacyTimingAfterMigrationPassed": true,
+    "erasureGuardAfterMigrationPassed": true,
+    "rollbackAndHistoricalSnapshotPassed": true,
+    "enabledByDefault": false,
+    "plan": "INDEPENDENT-LIVE-ROLLOUT.md"
+  }
 }

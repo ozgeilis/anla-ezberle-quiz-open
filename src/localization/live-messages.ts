@@ -9,7 +9,13 @@ export const liveMessages = {
     "live.title.play": "Canlı Yarışma",
     "live.title.result": "Yarışma Sonucu",
     "live.title.social": "Arkadaşlarınla Oyna",
-    "live.subtitle": "Aynı anda, aynı sorular. Birlikte keşfet!",
+    "live.subtitle.synchronized": "Aynı anda, aynı sorular. Birlikte keşfet!",
+    "live.subtitle": "Aynı sorular, kendi hızında. Sonuçlar herkes bitirince!",
+    "live.answer.accepted": "Yanıtın kaydedildi. Sonraki soruya geçiliyor.",
+    "live.finished.title": "Turunu tamamladın!",
+    "live.finished.wait":
+      "Diğer oyuncular bekleniyor. Sonuçlar ve doğru cevaplar herkes bitirince açılacak.",
+    "live.finished.count": "{count} / {total} oyuncu tamamladı",
     "live.profile.complete": "Profilimi Tamamla",
     "live.refresh": "Sunucudan Yenile",
     "live.hero": "Bilgiyi paylaş, heyecanı yaşa!",
@@ -146,7 +152,15 @@ export const liveMessages = {
     "live.title.play": "Live Quiz",
     "live.title.result": "Quiz Result",
     "live.title.social": "Play with Friends",
-    "live.subtitle": "The same questions at the same time. Discover together!",
+    "live.subtitle.synchronized":
+      "The same questions at the same time. Discover together!",
+    "live.subtitle":
+      "The same questions at your own pace. Results when everyone finishes!",
+    "live.answer.accepted": "Answer saved. Moving to the next question.",
+    "live.finished.title": "You finished your round!",
+    "live.finished.wait":
+      "Waiting for the other players. Results and correct answers unlock when everyone finishes.",
+    "live.finished.count": "{count} / {total} players finished",
     "live.profile.complete": "Complete My Profile",
     "live.refresh": "Refresh from Server",
     "live.hero": "Share knowledge and enjoy the challenge!",

@@ -32,6 +32,8 @@ export function localizedLiveReview(
   language: Language,
   allowDraft = false,
 ) {
+  if (room.pacingVersion === 1 && room.state !== "completed")
+    throw new TranslationUnavailable(question.id);
   if (language === "tr") return review;
   const currentReveal =
     room.state === "playing" &&

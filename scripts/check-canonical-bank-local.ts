@@ -322,6 +322,58 @@ ALTER FUNCTION quiz_private.erase_authorized_player() OWNER TO postgres;`);
   console.log(
     sql(readFileSync("supabase/tests/moderation_erasure_privacy.sql", "utf8")),
   );
+  // Opt-in independent live pace, after all legacy/scoring/erasure regressions.
+  sql(scopeForward);
+  const pacingSnapshot = readFileSync(
+    "supabase/tests/live_independent_snapshot.sql",
+    "utf8",
+  );
+  const beforePacing = sql(pacingSnapshot);
+  sql(
+    readFileSync(
+      "supabase/migrations/20261201071350_live_independent_progress.sql",
+      "utf8",
+    ),
+  );
+  if (sql(pacingSnapshot) !== beforePacing)
+    throw Error(
+      "Independent pacing staging changed historical records/views/ACL/RLS",
+    );
+  console.log(
+    sql(readFileSync("supabase/tests/live_independent_progress.sql", "utf8")),
+  );
+  console.log(
+    sql(readFileSync("supabase/tests/twenty_second_questions.sql", "utf8")),
+  );
+  console.log(
+    sql(readFileSync("supabase/tests/live_erasure_guard.sql", "utf8")),
+  );
+  const pacingRollback = readFileSync(
+    "docs/localization-20261129/independent-live-rollback.sql",
+    "utf8",
+  );
+  let refusedActive = false;
+  try {
+    sql(`BEGIN;
+INSERT INTO quiz_private.live_rooms(code,host_id,request_id,dataset,pacing_version)
+SELECT 'PACEYY',(value->>0)::uuid,gen_random_uuid(),'bank-v74',1 FROM quiz_private.v72_test_state WHERE key='actors';
+${pacingRollback}`);
+  } catch (error) {
+    if (
+      !(error instanceof Error) ||
+      !error.message.includes("Independent rooms must drain")
+    )
+      throw error;
+    refusedActive = true;
+  }
+  if (!refusedActive || sql(pacingSnapshot) !== beforePacing)
+    throw Error("Active-room rollback refusal changed records");
+  sql(pacingRollback);
+  if (sql(pacingSnapshot) !== beforePacing)
+    throw Error("Independent pacing rollback changed records/views/ACL/RLS");
+  console.log(
+    "PASS independent staging/rollback preserve historical records, views and security; active rooms must drain",
+  );
   writeFileSync(
     resolve(output, "acceptance.json"),
     JSON.stringify(
@@ -335,6 +387,7 @@ ALTER FUNCTION quiz_private.erase_authorized_player() OWNER TO postgres;`);
           "v72/v73",
           "20-second timing",
           "progressive XP",
+          "opt-in independent live pace, private reveal, legacy timing and rollback",
           "Apple deletion and closed hook",
           "safety RLS/contact guards/moderation",
           "account erasure regression",
