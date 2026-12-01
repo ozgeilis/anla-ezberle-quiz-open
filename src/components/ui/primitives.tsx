@@ -27,12 +27,19 @@ export function Icon({
 }
 export function Txt({
   children,
-  size = 14,
+  size = 15,
   weight = "regular",
   color,
+  tabular = false,
   style,
   ...props
-}: TextProps & { size?: number; weight?: keyof typeof fonts; color?: string }) {
+}: TextProps & {
+  size?: number;
+  weight?: keyof typeof fonts;
+  color?: string;
+  /** Equal-width digits for scores, counters and statistics. */
+  tabular?: boolean;
+}) {
   const theme = useTheme();
   return (
     <Text
@@ -46,6 +53,7 @@ export function Txt({
             Object.values(typography).find(([value]) => value === size)?.[1] ??
             Math.ceil(size * 1.4),
         },
+        tabular && { fontVariant: ["tabular-nums"] as const },
         style,
       ]}
     >

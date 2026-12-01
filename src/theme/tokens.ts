@@ -1,12 +1,15 @@
 import { useColorScheme } from "react-native";
 import { useGameDisplay } from "../storage/GameProvider";
-import { colors, themePalette } from "./palette";
+import { brandColors, colors, themePalette } from "./palette";
 export {
+  brandColors,
   colors,
   themePalette,
   homePalette,
   difficultyPalette,
 } from "./palette";
+export type { ThemePalette } from "./palette";
+/** Manrope ships real 400–800 weight files with full Turkish (Latin Ext-A) glyphs. */
 export const fonts = {
   regular: "Manrope_400Regular",
   medium: "Manrope_500Medium",
@@ -15,61 +18,84 @@ export const fonts = {
   heavy: "Manrope_800ExtraBold",
 } as const;
 export const radius = {
-  sm: 12,
-  md: 16,
-  card: 18,
-  lg: 20,
-  modal: 24,
+  sm: 10,
+  md: 14,
+  card: 16,
+  lg: 18,
+  modal: 22,
   pill: 999,
 };
-export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24 };
+/** 4-pt spacing scale. */
+export const space = {
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 20,
+  xxl: 24,
+  xxxl: 32,
+};
+/** [fontSize, lineHeight] pairs; Txt picks the line height for these sizes. */
 export const typography = {
+  display: [34, 40],
   hero: [28, 34],
-  page: [22, 28],
+  page: [26, 32],
+  question: [21, 29],
   section: [18, 24],
   card: [16, 22],
-  body: [14, 20],
-  description: [12, 17],
-  label: [11, 15],
-  navigation: [10, 14],
+  body: [15, 22],
+  small: [14, 20],
+  description: [13, 18],
+  label: [12, 16],
+  navigation: [11, 14],
+} as const;
+/** Semantic type roles (size, weight) for the premium scale. */
+export const type = {
+  pageTitle: { size: 28, weight: "semibold" },
+  sectionTitle: { size: 18, weight: "semibold" },
+  question: { size: 21, weight: "medium" },
+  body: { size: 15, weight: "regular" },
+  bodyStrong: { size: 15, weight: "semibold" },
+  secondary: { size: 13, weight: "regular" },
+  label: { size: 12, weight: "medium" },
+  stat: { size: 24, weight: "semibold" },
 } as const;
 export const typeScale = {
-  caption: 11,
-  body: 14,
-  option: 15,
+  caption: 12,
+  body: 15,
+  option: 16,
   action: 16,
   section: 18,
-  question: 20,
+  question: 21,
   score: 36,
 };
 export const shadows = {
-  card: "0px 4px 14px rgba(72, 45, 10, 0.08)",
-  answer: "0px 3px 0px rgba(72, 45, 10, 0.07)",
-  button: "0px 3px 8px rgba(0, 40, 45, 0.12)",
-  goldButton: "0px 3px 10px rgba(138, 76, 0, 0.18)",
-  reward: "0px 7px 24px rgba(138, 76, 0, 0.14)",
-  selected:
-    "0px 0px 0px 2px rgba(255,189,56,0.20), 0px 6px 18px rgba(164,107,0,0.17)",
-  categorySelected:
-    "0px 0px 0px 2px rgba(229,165,29,0.50), 0px 6px 22px rgba(229,165,29,0.28)",
-  dock: "0px -4px 16px rgba(0, 40, 45, 0.06)",
+  card: "0px 1px 2px rgba(7, 61, 53, 0.06)",
+  answer: "0px 1px 2px rgba(7, 61, 53, 0.06)",
+  button: "0px 2px 6px rgba(5, 44, 39, 0.14)",
+  goldButton: "0px 2px 6px rgba(5, 44, 39, 0.14)",
+  reward: "0px 4px 16px rgba(5, 44, 39, 0.10)",
+  selected: `0px 0px 0px 2px ${brandColors.gold}`,
+  categorySelected: `0px 0px 0px 2px ${brandColors.gold}`,
+  dock: "0px -1px 0px rgba(7, 61, 53, 0.06)",
 } as const;
+/** Gradients are reserved for the brand header and primary CTA only. */
 export const gradients = {
-  hero: [colors.deepTeal, colors.teal, colors.emerald],
-  action: ["#FFE072", "#FFB52F", "#FF861C"],
-  mustard: ["#FFE18A", colors.mustard, "#DFA21D"],
-  green: [colors.emerald, colors.teal],
-  reward: [colors.deepTeal, colors.teal, colors.emerald],
+  hero: [brandColors.green, brandColors.deepGreen, brandColors.dark],
+  action: [brandColors.softGold, brandColors.gold, brandColors.gold],
+  mustard: [brandColors.softGold, brandColors.gold, brandColors.gold],
+  green: [brandColors.green, brandColors.deepGreen],
+  reward: [brandColors.green, brandColors.deepGreen, brandColors.dark],
   warm: [colors.cream, colors.paleGold],
-  daily: [colors.dailyRed, colors.deepCoral, colors.dailyOrange],
+  daily: [brandColors.green, brandColors.deepGreen, brandColors.dark],
 } as const;
-/** Shared game-card colors, originally approved for the profile statistics. */
+/** Legacy game-card fills now resolve to one quiet brand family. */
 export const colorCardPalettes = {
-  green: ["#008069", "#007D6C", "#075D59"],
-  blue: ["#0874B8", "#086BAA", "#105B9B"],
-  gold: ["#FFE08A", "#F4BC4B", "#D59124"],
-  purple: ["#8055CD", "#7650D0", "#51349A"],
-  coral: ["#FFB281", "#FF9A70", "#F1815F"],
+  green: [brandColors.green, brandColors.deepGreen, brandColors.deepGreen],
+  blue: [brandColors.deepGreen, brandColors.dark, brandColors.dark],
+  gold: [brandColors.softGold, brandColors.gold, brandColors.gold],
+  purple: [brandColors.green, brandColors.deepGreen, brandColors.dark],
+  coral: [brandColors.softGold, brandColors.gold, brandColors.gold],
 } as const;
 export function useTheme() {
   const { profile } = useGameDisplay();
@@ -80,8 +106,8 @@ export function useTheme() {
   return themePalette(dark);
 }
 export const categoryGradients = {
-  quran: [colors.turquoise, colors.emerald, colors.teal],
-  prophets: [colors.blue, colors.blue, colors.deepBlue],
-  history: [colors.gold, colors.orange, colors.bronze],
-  general: [colors.softCoral, colors.coral, colors.deepCoral],
+  quran: [brandColors.green, brandColors.deepGreen, brandColors.deepGreen],
+  prophets: [brandColors.green, brandColors.deepGreen, brandColors.deepGreen],
+  history: [brandColors.green, brandColors.deepGreen, brandColors.deepGreen],
+  general: [brandColors.green, brandColors.deepGreen, brandColors.deepGreen],
 } as const;

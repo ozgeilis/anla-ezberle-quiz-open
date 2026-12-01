@@ -27,7 +27,6 @@ import { GameProvider, useGameDisplay } from "../storage/GameProvider";
 import { DuelProvider } from "../storage/DuelProvider";
 import { colors as c, useTheme } from "../theme/tokens";
 import { StorageNotice } from "../components/ui";
-import { Pattern } from "../components/game/Artwork";
 
 import * as SplashScreen from "expo-splash-screen";
 import { StudioIntro } from "../branding/StudioIntro";
@@ -67,9 +66,6 @@ function AppShell({
       <View
         style={{ flex: 1, backgroundColor: theme.dark ? c.navy : c.canvas }}
       >
-        <View pointerEvents="none" style={{ position: "absolute", inset: 0 }}>
-          <Pattern color={c.teal} opacity={0.07} />
-        </View>
         <SafeAreaView
           style={{
             flex: 1,
@@ -77,7 +73,7 @@ function AppShell({
             maxWidth: 960,
             alignSelf: "center",
             backgroundColor: theme.background,
-            boxShadow: "0px 0px 70px rgba(0,45,50,0.12)",
+            boxShadow: "0px 0px 40px rgba(5,44,39,0.08)",
           }}
         >
           <StatusBar style={theme.dark ? "light" : "dark"} />

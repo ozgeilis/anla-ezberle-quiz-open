@@ -1,9 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, StyleProp, View, ViewStyle } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
 import {
+  brandColors,
   colors as c,
-  gradients,
   shadows,
   typeScale,
   useTheme,
@@ -69,23 +68,23 @@ export function Button({
     }
   };
   const goldAction = variant === "orange" || variant === "mustard";
-  const gradient = disabled
-    ? ([theme.panel, theme.goldSurface] as const)
-    : variant === "mustard"
-      ? gradients.mustard
-      : variant === "orange"
-        ? gradients.action
-        : variant === "danger"
-          ? (["#CC3344", "#B42332"] as const)
-          : variant === "blue"
-            ? ([c.blue, c.deepBlue] as const)
-            : gradients.green;
+  // Solid brand fills: gold for the primary game action, deep green for
+  // standard actions, red only for destructive ones.
+  const fill_ = disabled
+    ? theme.panel
+    : goldAction
+      ? brandColors.gold
+      : variant === "danger"
+        ? brandColors.danger
+        : theme.dark
+          ? brandColors.green
+          : brandColors.deepGreen;
   const textColor = disabled
     ? theme.muted
     : variant === "outline"
       ? theme.text
       : goldAction
-        ? c.ink
+        ? brandColors.dark
         : c.white;
   const content = (
     <View
@@ -109,15 +108,15 @@ export function Button({
               width: 24,
               height: 24,
               borderRadius: 18,
-              backgroundColor: disabled ? theme.border : c.darkGold,
+              backgroundColor: disabled ? theme.border : brandColors.dark,
               justifyContent: "center",
               alignItems: "center",
             }}
           >
             <Icon
               name={icon}
-              color={disabled ? theme.muted : c.white}
-              size={20}
+              color={disabled ? theme.muted : brandColors.gold}
+              size={14}
             />
           </View>
         ) : (
@@ -151,10 +150,8 @@ export function Button({
                 ? theme.success
                 : variant === "outline"
                   ? theme.border
-                  : goldAction
-                    ? c.paleGold
-                    : c.tealLight,
-          backgroundColor: theme.card,
+                  : "transparent",
+          backgroundColor: variant === "outline" ? theme.card : fill_,
           opacity: 1,
           boxShadow: disabled
             ? "none"
@@ -168,28 +165,7 @@ export function Button({
         compact && { minHeight: 44, borderRadius: 16 },
       ]}
     >
-      {variant === "outline" ? (
-        content
-      ) : (
-        <LinearGradient
-          colors={gradient}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 0.7, y: 1 }}
-        >
-          <View
-            pointerEvents="none"
-            style={{
-              position: "absolute",
-              top: 2,
-              left: 10,
-              right: 10,
-              height: 1,
-              backgroundColor: "rgba(255,255,255,0.45)",
-            }}
-          />
-          {content}
-        </LinearGradient>
-      )}
+      {content}
     </Tap>
   );
 }
@@ -212,7 +188,7 @@ export function IconButton({
       style={[
         s.iconButton,
         {
-          backgroundColor: light ? "rgba(255,255,255,0.1)" : theme.mintSurface,
+          backgroundColor: light ? "rgba(255,255,255,0.1)" : theme.card,
           borderColor: light ? "rgba(255,255,255,0.18)" : theme.border,
           borderWidth: 1,
         },
