@@ -10,58 +10,66 @@ import {
 import { basename, join } from "node:path";
 import { spawnSync } from "node:child_process";
 
-const names = [
-  "EXPO_PUBLIC_SUPABASE_URL",
-  "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
-];
-const publicValues = Object.fromEntries(names.map((n) => [n, process.env[n]]));
-for (const path of [".env.local", ".env"]) {
-  let text;
-  try {
-    text = readFileSync(path, "utf8");
-  } catch (error) {
-    if (error.code === "ENOENT") continue;
-    throw error;
+// CI already exported a credential-free fixture; it must exercise the same
+// hosting asset checks without loading production public configuration.
+const assetsOnly = process.argv.includes("--assets-only");
+let result = { status: 0 };
+if (!assetsOnly) {
+  const names = [
+    "EXPO_PUBLIC_SUPABASE_URL",
+    "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+  ];
+  const publicValues = Object.fromEntries(
+    names.map((n) => [n, process.env[n]]),
+  );
+  for (const path of [".env.local", ".env"]) {
+    let text;
+    try {
+      text = readFileSync(path, "utf8");
+    } catch (error) {
+      if (error.code === "ENOENT") continue;
+      throw error;
+    }
+    for (const line of text.split(/\r?\n/)) {
+      const match = line.match(/^\s*(EXPO_PUBLIC_[A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+      if (!match) continue;
+      const [, name, raw] = match;
+      if (![...names, "EXPO_PUBLIC_CONTENT_CHANNEL"].includes(name))
+        throw new Error("Unexpected Expo public variable; value withheld");
+      if (names.includes(name) && !publicValues[name])
+        publicValues[name] = raw.replace(/^(["'])(.*)\1$/, "$2");
+    }
   }
-  for (const line of text.split(/\r?\n/)) {
-    const match = line.match(/^\s*(EXPO_PUBLIC_[A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
-    if (!match) continue;
-    const [, name, raw] = match;
-    if (![...names, "EXPO_PUBLIC_CONTENT_CHANNEL"].includes(name))
+  for (const name of Object.keys(process.env))
+    if (
+      name.startsWith("EXPO_PUBLIC_") &&
+      ![...names, "EXPO_PUBLIC_CONTENT_CHANNEL"].includes(name)
+    )
       throw new Error("Unexpected Expo public variable; value withheld");
-    if (names.includes(name) && !publicValues[name])
-      publicValues[name] = raw.replace(/^(["'])(.*)\1$/, "$2");
-  }
-}
-for (const name of Object.keys(process.env))
   if (
-    name.startsWith("EXPO_PUBLIC_") &&
-    ![...names, "EXPO_PUBLIC_CONTENT_CHANNEL"].includes(name)
+    publicValues.EXPO_PUBLIC_SUPABASE_URL !==
+      "https://mqyuihiobkomjfipxehj.supabase.co" ||
+    !publicValues.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.startsWith(
+      "sb_publishable_",
+    )
   )
-    throw new Error("Unexpected Expo public variable; value withheld");
-if (
-  publicValues.EXPO_PUBLIC_SUPABASE_URL !==
-    "https://mqyuihiobkomjfipxehj.supabase.co" ||
-  !publicValues.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.startsWith(
-    "sb_publishable_",
-  )
-)
-  throw new Error("Frankfurt URL and publishable client key required");
+    throw new Error("Frankfurt URL and publishable client key required");
 
-const result = spawnSync(
-  "pnpm",
-  ["exec", "expo", "export", "--platform", "web", "--max-workers", "2"],
-  {
-    stdio: "inherit",
-    env: {
-      ...process.env,
-      ...publicValues,
-      EXPO_NO_DOTENV: "1",
-      EXPO_PUBLIC_CONTENT_CHANNEL: "production",
+  result = spawnSync(
+    "pnpm",
+    ["exec", "expo", "export", "--platform", "web", "--max-workers", "2"],
+    {
+      stdio: "inherit",
+      env: {
+        ...process.env,
+        ...publicValues,
+        EXPO_NO_DOTENV: "1",
+        EXPO_PUBLIC_CONTENT_CHANNEL: "production",
+      },
     },
-  },
-);
-if (result.error) throw new Error("Web export could not start");
+  );
+  if (result.error) throw new Error("Web export could not start");
+}
 process.exitCode = result.status ?? 1;
 if (result.status === 0) {
   const topicManifest = spawnSync(
@@ -99,8 +107,21 @@ if (result.status === 0) {
     }
   };
   visit("dist/assets/node_modules");
-  if (manifest.filter((a) => a.path.endsWith(".ttf")).length !== 6)
-    throw new Error("Expected five Manrope fonts and Feather icons");
+  const expectedFonts = [
+    "Manrope_400Regular",
+    "Manrope_500Medium",
+    "Manrope_600SemiBold",
+    "Manrope_700Bold",
+    "Feather",
+  ];
+  const exportedFonts = manifest
+    .filter((asset) => asset.path.endsWith(".ttf"))
+    .map((asset) => basename(asset.path).split(".")[0]);
+  if (
+    exportedFonts.length !== expectedFonts.length ||
+    expectedFonts.some((font) => !exportedFonts.includes(font))
+  )
+    throw new Error("Expected all four loaded Manrope fonts and Feather icons");
   writeFileSync("dist/web-assets.json", JSON.stringify(manifest));
   mkdirSync("dist/licenses", { recursive: true });
   for (const file of readdirSync("docs/licenses"))

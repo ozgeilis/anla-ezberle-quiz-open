@@ -122,6 +122,25 @@
       ],
       "doNotConsentEnabled": true,
       "changedByAgent": false
+    },
+    "ios013Draft": {
+      "created": true,
+      "state": "Prepare for Submission",
+      "turkishWhatsNewSaved": true,
+      "englishUsDescriptionKeywordsWhatsNewSaved": true,
+      "englishName": "İslami Quiz",
+      "englishSubtitle": "Learn, play and grow",
+      "manualReleaseSelected": true,
+      "buildSelected": false,
+      "newNativeScreenshotsUploaded": false,
+      "reviewSubmitted": false
+    },
+    "playEnglishUsListing": {
+      "textSavedAsDraft": true,
+      "name": "İslami Quiz",
+      "existingTurkishTextAndAssetsPreserved": true,
+      "reviewSubmitted": false,
+      "newNativeScreenshotsUploaded": false
     }
   },
   "productionPreparation": {
@@ -151,5 +170,25 @@
     "Fresh physical Google/Apple/deletion test on the combined premium interface",
     "VoiceOver or independent religious expert approval",
     "Production upload or review submission"
-  ]
+  ],
+  "ci": {
+    "sourceCommit": "85da1e0622e1c57311c0972608b096b51f63514f",
+    "localizationRun": 46622402423,
+    "isolatedServerRun": 46622403442,
+    "bothConclusions": "success"
+  },
+  "hosting": {
+    "observedPreviewFailure": {
+      "deployment": "8sehNG2tXF155RkFCwUjVBJxVSSn",
+      "sourceCommit": "85da1e0622e1c57311c0972608b096b51f63514f",
+      "message": "Error: Expected five Manrope fonts and Feather icons",
+      "command": "pnpm export:web:test"
+    },
+    "cause": "Premium source intentionally loads four Manrope weights; old hosting helper expected five plus Feather",
+    "fix": "Check all four exact loaded Manrope names plus Feather; CI invokes the same asset preparation on its offline web export",
+    "localProductionHostingExport": "passed",
+    "credentialFreeAssetsOnlyMode": "passed",
+    "newVercelPreview": "pending deployment of helper fix",
+    "runtimeOrNativeSourceChangedByHostingFix": false
+  }
 }

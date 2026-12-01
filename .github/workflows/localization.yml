@@ -49,6 +49,8 @@ jobs:
           EXPO_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
           EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_localization_fixture_only
         run: pnpm exec expo export --platform web --max-workers 2
+      - name: Verify hosted web assets from the same offline export
+        run: node scripts/export-web-test.mjs --assets-only
       - name: Real Chromium automatic-language and preference checks
         run: |
           npm install --prefix "$RUNNER_TEMP/visual-node" --no-save playwright@1.59.0

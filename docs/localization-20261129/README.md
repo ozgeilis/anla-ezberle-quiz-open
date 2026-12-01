@@ -979,3 +979,25 @@ approval gates are still closed; no IPA/AAB, upload or review has occurred.
 Proposed unused numbers are Apple 21 and Android 8, not store reservations.
 See COMBINED-RELEASE-READINESS-20261201.json for source hashes, coverage limits
 and remaining package/metadata/publication work.
+
+
+### Store draft preparation and hosting contract correction
+
+Both GitHub workflows for 85da1e0 passed: localization 46622402423 and isolated
+server/Auth 46622403442. The Vercel Preview nevertheless failed at its additional
+hosting step, with `Expected five Manrope fonts and Feather icons`: premium
+intentionally removed the fifth (800) loaded font. The helper now verifies the
+exact four loaded Manrope weights plus Feather, and the existing offline CI
+export exercises the same hosting asset preparation. Production hosting export
+and credential-free assets-only preparation passed locally; actual new Vercel
+deployment remains pending. No app/native/Auth/ad behavior changed for this fix.
+
+App Store 0.1.3 was created as Prepare for Submission. Turkish release notes use
+the owner's exact new text; the old description's Turkish-only/old-name wording
+was minimally corrected. English (U.S.) description, keywords, release notes and
+subtitle were saved, retaining the store name İslami Quiz. Manual release is
+selected; no build is attached or submitted. Play's English (U.S.) text is saved
+as a draft, with Turkish text/current assets retained and no submission. Genuine
+combined native screenshots still need preparation; the current computer-use
+allow-list does not expose Simulator, and only a narrow explicit alternative
+control request is pending. Prior physical functional acceptance is not repeated.
