@@ -3,7 +3,7 @@ import React from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { Icon, Tap, Txt } from ".";
-import { colors as c, useTheme } from "../../theme/tokens";
+import { useTheme } from "../../theme/tokens";
 import { useInbox } from "../../features/online/InboxProvider";
 export function SettingsButton() {
   const router = useRouter();
@@ -25,6 +25,7 @@ export function SettingsButton() {
 export function NotificationsButton() {
   const router = useRouter();
   const { t } = useLanguage();
+  const theme = useTheme();
   const { unreadCount } = useInbox();
   return (
     <Tap
@@ -32,9 +33,12 @@ export function NotificationsButton() {
         count: unreadCount,
       })}
       onPress={() => router.push("/online/inbox")}
-      style={headerButton}
+      style={[
+        headerButton,
+        { backgroundColor: theme.card, borderColor: theme.border },
+      ]}
     >
-      <Icon name="bell" color={c.paleGold} size={20} />
+      <Icon name="bell" color={theme.accent} size={20} />
       {unreadCount > 0 && (
         <View
           pointerEvents="none"
@@ -45,15 +49,15 @@ export function NotificationsButton() {
             minWidth: 20,
             height: 20,
             borderRadius: 10,
-            backgroundColor: c.deepCoral,
+            backgroundColor: theme.danger,
             borderWidth: 1,
-            borderColor: c.white,
+            borderColor: theme.card,
             alignItems: "center",
             justifyContent: "center",
             paddingHorizontal: 3,
           }}
         >
-          <Txt size={10} weight="heavy" color={c.white}>
+          <Txt size={11} weight="bold" color={theme.onPrimary} tabular>
             {unreadCount > 99 ? "99+" : unreadCount}
           </Txt>
         </View>
