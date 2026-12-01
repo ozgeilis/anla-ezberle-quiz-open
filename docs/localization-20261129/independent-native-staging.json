@@ -1,0 +1,36 @@
+{
+  "ios": {
+    "runtimeCommit": "57248077056983d9c72f129c3ce4a639a82be3f4",
+    "nativeBaseCommit": "3a0294631d349bf4a90c98a7ac2de26d109b74bd",
+    "nativeRecompiled": false,
+    "nativeConfigurationEqual": true,
+    "nativeBinaryUnchanged": true,
+    "assetsByteEqual": true,
+    "jsSha256": "508f997e0845d7a1763dd47dfa65ef1165ac593d6f72d9c1e7ab808f020622ea",
+    "localVersion": "0.1.3",
+    "localBuild": "20",
+    "adMode": "test",
+    "realIosAdUnitsEmbedded": false,
+    "signed": false,
+    "installed": false,
+    "ipaCreated": false
+  },
+  "android": {
+    "runtimeCommit": "57248077056983d9c72f129c3ce4a639a82be3f4",
+    "nativeRecompiled": false,
+    "nativeAndResourceEntriesUnchanged": true,
+    "nativeResourceNamesVerified": true,
+    "onlyJsAndObsoleteSignatureEntriesChanged": true,
+    "jsSha256": "7537a1f37388a0c67188d61f06df7ace2daf816e88799b05c26ebbaef159a57b",
+    "unsignedApkSha256": "3e80ac843e82b2e333a22fdbc4b3f7caa0a4f1f244ade30df46e25bc1b388a1d",
+    "baseLocalVersion": "0.1.2",
+    "baseLocalVersionCode": 7,
+    "nativeConfigurationEqual": true,
+    "zip16kAligned": true,
+    "adMode": "test",
+    "signed": false,
+    "installed": false,
+    "aabCreated": false,
+    "productionSigningUsed": false
+  }
+}

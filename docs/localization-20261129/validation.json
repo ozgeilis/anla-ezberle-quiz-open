@@ -6,7 +6,7 @@
   "fullAutomatedSuite": {
     "passed": 555,
     "failed": 0,
-    "scope": "Local current independent-live candidate; full suite, separate isolated SQL and rollback passed. Fresh remote CI pending."
+    "scope": "Approved runtime 5724807: both remote CI workflows passed; local and remote automated suite 555. New independent native acceptance remains pending."
   },
   "targetedLocalizationAndBrandSuite": {
     "passed": 12,
@@ -777,7 +777,7 @@
   "independentLivePace": {
     "requested": "2026-12-01",
     "implementedLocally": true,
-    "hostedApplied": false,
+    "hostedApplied": true,
     "newPhysicalIosAcceptance": false,
     "newPhysicalAndroidAcceptance": false,
     "targetedTestsPassed": 53,
@@ -787,6 +787,12 @@
     "erasureGuardAfterMigrationPassed": true,
     "rollbackAndHistoricalSnapshotPassed": true,
     "enabledByDefault": false,
-    "plan": "INDEPENDENT-LIVE-ROLLOUT.md"
+    "plan": "INDEPENDENT-LIVE-ROLLOUT.md",
+    "hostedReceipt": "independent-live-application.json",
+    "ci": {
+      "localizationBrowser": 46598544797,
+      "isolatedServerAndAuth": 46598544948,
+      "both": "success"
+    }
   }
 }

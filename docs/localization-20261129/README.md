@@ -850,3 +850,25 @@ account under the owner's one-game-only permission, not the EN alias. The owner
 kept the TR test account on iPhone. No completed bilingual result/score comparison
 is claimed from that interrupted attempt, and no extra operator game is authorized
 by its earlier narrow permission.
+
+### Approved independent-room rollout applied
+
+After both 5724807 CI workflows passed, the owner's separate exact-plan approval
+was applied to Frankfurt: migration 20261201073553, online-duel version 26 ACTIVE
+and independent_enabled=true. The three expected function hashes match; table
+RLS, original owner/ACL/search_path, historical live records and existing config/
+async state match the read-only preflight. Anonymous POST remains denied with
+401 SIGN_IN_REQUIRED. Security advisor names/count remain the same as before
+(five pre-existing notices); no claim that unrelated notices were remediated.
+No opt-in room, account write, extra operator game or phone installation was
+performed. See independent-live-application.json. Fresh exact-source native
+acceptance is still required before shipping.
+
+### Independent native candidates prepared without recompilation
+
+The runtime 5724807 JS was bundled separately for iOS/Android test-ad QA. Native
+configuration is unchanged; iPhone's 231 compared files and Android's compiled
+entries/resources are retained exactly. Candidates are staged, not signed or
+installed. No IPA/AAB was made. The next exact-source local signing/update scope
+and the distinct one-additional-operator-game scope are reviewable in
+INDEPENDENT-LIVE-NATIVE-QA-PLAN.md; neither is covered by the backend approval.
