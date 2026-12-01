@@ -3,18 +3,22 @@ import React from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { Icon, Tap, Txt } from ".";
-import { colors as c } from "../../theme/tokens";
+import { colors as c, useTheme } from "../../theme/tokens";
 import { useInbox } from "../../features/online/InboxProvider";
 export function SettingsButton() {
   const router = useRouter();
   const { t } = useLanguage();
+  const theme = useTheme();
   return (
     <Tap
       label={t("nav.settings")}
       onPress={() => router.push("/settings")}
-      style={headerButton}
+      style={[
+        headerButton,
+        { backgroundColor: theme.card, borderColor: theme.border },
+      ]}
     >
-      <Icon name="settings" color={c.white} size={20} />
+      <Icon name="settings" color={theme.accent} size={20} />
     </Tap>
   );
 }
