@@ -1,6 +1,6 @@
 import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
-import { View } from "react-native";
+import { View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
 import { Avatar } from "../../components/game/Artwork";
 import { Icon, Tap, Txt } from "../../components/ui";
@@ -25,6 +25,8 @@ export function PlayerIdentityCard({
   const { t: tr, locale } = useLanguage();
   const router = useRouter();
   const theme = useTheme();
+  const { fontScale } = useWindowDimensions();
+  const stacked = fontScale > 1.35;
   const shownName = visibleDisplayName(name, tr("social.player"));
   const secondary =
     visibleHandle(username) ?? (signedIn ? null : tr("profile.guest"));
@@ -45,7 +47,13 @@ export function PlayerIdentityCard({
         gap: 14,
       }}
     >
-      <View style={{ flexDirection: "row", gap: 14, alignItems: "center" }}>
+      <View
+        style={{
+          flexDirection: stacked ? "column" : "row",
+          gap: 14,
+          alignItems: stacked ? "flex-start" : "center",
+        }}
+      >
         <Tap
           label={tr("profile.editAvatar")}
           onPress={() => router.push("/settings/profile")}
@@ -80,7 +88,14 @@ export function PlayerIdentityCard({
             <Icon name="edit-2" size={11} color={theme.accent} />
           </View>
         </Tap>
-        <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+        <View
+          style={{
+            flex: stacked ? undefined : 1,
+            minWidth: 0,
+            gap: 2,
+            alignSelf: "stretch",
+          }}
+        >
           <Txt
             size={20}
             weight="semibold"
@@ -159,9 +174,9 @@ export function PlayerIdentityCard({
         </View>
         <View
           style={{
-            flexDirection: "row",
+            flexDirection: stacked ? "column" : "row",
             justifyContent: "space-between",
-            gap: 8,
+            gap: stacked ? 2 : 8,
           }}
         >
           <Txt size={12} color={theme.muted} style={{ flexShrink: 1 }}>

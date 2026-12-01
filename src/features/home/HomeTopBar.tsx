@@ -1,6 +1,6 @@
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useMemo } from "react";
-import { View } from "react-native";
+import { View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
 import { Avatar } from "../../components/game/Artwork";
 import { Icon, Tap, Txt } from "../../components/ui";
@@ -19,6 +19,8 @@ export function HomeTopBar() {
   const router = useRouter();
   const { t, locale } = useLanguage();
   const theme = useTheme();
+  const { fontScale } = useWindowDimensions();
+  const stacked = fontScale > 1.35;
   const { displayName } = usePlayerIdentity();
   const { data } = useGameLibrary();
   const p = useMemo(() => progress(data.games), [data.games]);
@@ -60,6 +62,7 @@ export function HomeTopBar() {
         onPress={() => router.push("/profile")}
         style={{
           flexDirection: "row",
+          flexWrap: stacked ? "wrap" : "nowrap",
           alignItems: "center",
           gap: 10,
           paddingHorizontal: 12,
@@ -76,7 +79,8 @@ export function HomeTopBar() {
         </Txt>
         <View
           style={{
-            flex: 1,
+            flex: stacked ? undefined : 1,
+            width: stacked ? "100%" : undefined,
             height: 6,
             borderRadius: 3,
             backgroundColor: theme.track,

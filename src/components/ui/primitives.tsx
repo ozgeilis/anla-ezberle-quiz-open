@@ -31,6 +31,7 @@ export function Txt({
   weight = "regular",
   color,
   tabular = false,
+  maxFontSizeMultiplier,
   style,
   ...props
 }: TextProps & {
@@ -44,6 +45,9 @@ export function Txt({
   return (
     <Text
       {...props}
+      // Dynamic Type stays on, but large display text is capped so titles
+      // and names wrap by word instead of breaking mid-word at AX sizes.
+      maxFontSizeMultiplier={maxFontSizeMultiplier ?? (size >= 22 ? 1.4 : 2)}
       style={[
         {
           fontFamily: fonts[weight],

@@ -1,6 +1,6 @@
 import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView, View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
 import { Icon, type IconName, Tap, Txt } from "../../components/ui";
 import { useTheme } from "../../theme/tokens";
@@ -71,6 +71,9 @@ export function SettingRow({
   accessibilityLabel?: string;
 }) {
   const t = useTheme();
+  const { fontScale } = useWindowDimensions();
+  // Large text: the value moves under the title so neither is squeezed.
+  const stacked = fontScale > 1.35;
   const ink = tone === "danger" ? t.danger : t.text;
   const content = (
     <>
@@ -99,8 +102,13 @@ export function SettingRow({
             {subtitle}
           </Txt>
         )}
+        {value && stacked && (
+          <Txt size={14} color={t.muted}>
+            {value}
+          </Txt>
+        )}
       </View>
-      {value && (
+      {value && !stacked && (
         <Txt
           size={14}
           color={t.muted}
