@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Real Chromium + synthetic HTTP only. This is NOT a real Google OAuth test.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -24,6 +25,7 @@ try {
   for (const width of [320, 360, 390])
     for (const mode of ["light", "dark"]) {
       const context = await browser.newContext({
+        locale: "tr-TR",
         viewport: { width, height: 844 },
         colorScheme: mode,
         reducedMotion: "reduce",
@@ -63,6 +65,7 @@ try {
     }
   {
     const context = await browser.newContext({
+        locale: "tr-TR",
       viewport: { width: 320, height: 844 },
       reducedMotion: "reduce",
     });
@@ -99,6 +102,7 @@ try {
     "cancel",
   ]) {
     const context = await browser.newContext({
+        locale: "tr-TR",
       viewport: { width: 390, height: 844 },
       reducedMotion: "reduce",
     });
@@ -293,6 +297,7 @@ try {
   }
   {
     const context = await browser.newContext({
+        locale: "tr-TR",
       viewport: { width: 320, height: 844 },
       reducedMotion: "reduce",
     });

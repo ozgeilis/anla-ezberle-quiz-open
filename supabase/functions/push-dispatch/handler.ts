@@ -1,3 +1,5 @@
+import { pushCopy } from "./copy.ts";
+
 export interface PushJob {
   id: string;
   token: string;
@@ -5,6 +7,7 @@ export interface PushJob {
   notificationId: string;
   source: "inbox" | "room";
   recipientId: string;
+  language?: string;
 }
 export interface ReceiptJob {
   id: string;
@@ -16,33 +19,6 @@ export interface PushWorkerDeps {
   rpc: (operation: string, body?: object) => Promise<unknown>;
   fetch: typeof fetch;
 }
-const copy: Record<string, [string, string]> = {
-  friend_request: [
-    "Yeni arkadaşlık isteğin var!",
-    "Gelen isteği incele ve yanıtla.",
-  ],
-  friend_accepted: [
-    "Arkadaşlık isteğin kabul edildi!",
-    "Arkadaşınla oyunları keşfet.",
-  ],
-  challenge_received: [
-    "Bir arkadaşın seni yarışmaya davet etti!",
-    "Davetin ayrıntılarını gör.",
-  ],
-  challenge_accepted: [
-    "Oyun davetin kabul edildi!",
-    "Yarışmanın durumunu gör.",
-  ],
-  match_completed: [
-    "Yarışmanız tamamlandı. Sonucu gör!",
-    "Maç sonucunu uygulamada incele.",
-  ],
-  turn_ready: ["Yarışmada sıra sende!", "Maçının güncel durumunu gör."],
-  room_started: [
-    "Katıldığın odada oyun başladı!",
-    "Odanı aç ve yarışmaya katıl.",
-  ],
-};
 function equal(a: string, b: string) {
   if (a.length !== b.length) return false;
   let diff = 0;
@@ -72,7 +48,7 @@ export function pushDispatchHandler(deps: PushWorkerDeps) {
       if (!Array.isArray(jobs) || jobs.length > 30) throw Error();
       const submit = async (job: PushJob) => {
         if ((await deps.rpc("authorize", { id: job.id })) !== true) return;
-        const text = copy[job.kind];
+        const text = pushCopy(job.kind, job.language);
         if (!text) {
           await deps.rpc("finish", { id: job.id, error: "MessageTooBig" });
           return;

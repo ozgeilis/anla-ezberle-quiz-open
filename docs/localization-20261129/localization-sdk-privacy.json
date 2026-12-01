@@ -1,0 +1,30 @@
+{
+  "module": "expo-localization",
+  "manifestSha256": "2b2d8edb71d51c5b1f1ace4cdb28a94baf22fdde9bbf2e2bfc17d187ff7b5f47",
+  "declaredCollectedData": [],
+  "declaredTracking": false,
+  "trackingDomains": [],
+  "requiredReasonApis": [
+    {
+      "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+      "NSPrivacyAccessedAPITypeReasons": [
+        "CA92.1"
+      ]
+    }
+  ],
+  "limit": "Manifest declaration, not measurement or proof of all app-level data flows. Language hints/device preferences are sent to existing Supabase Auth/push services for functionality, not to AdMob.",
+  "actualQa20ManifestRechecked": {
+    "date": "2026-12-01",
+    "collectedDataTypes": [],
+    "tracking": false,
+    "sdkVersionChangedDuringRoomFix": false
+  },
+  "appLevelLanguagePurposeReview": {
+    "authHintPurpose": "Choose the language of confirmation/recovery email; existing tr/en redirect selection, not authorization metadata",
+    "devicePushLanguagePurpose": "Localized notification text only when that device/account is eligible and registers; general push remains off",
+    "addedByAppToAdRequests": false,
+    "currentStoreFormsRead": false,
+    "currentStoreFormsNote": "Local browser still disabled. Existing SDK advertising/tracking declarations must not be removed based only on this localization manifest. Check existing data-purpose coverage before the new store package."
+  },
+  "officialDefinitionSource": "https://developer.apple.com/app-store/app-privacy-details/"
+}

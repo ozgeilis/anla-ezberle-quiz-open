@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../localization/LanguageProvider";
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
 import { Tap, Txt } from "../../../components/ui";
@@ -10,19 +11,20 @@ export function NotificationSectionTabs({
   value: NotificationSection;
   onChange: (value: NotificationSection) => void;
 }) {
+  const { t: tr } = useLanguage();
   const theme = useTheme();
   const { fontScale } = useWindowDimensions();
   return (
     <View
       accessibilityRole="tablist"
-      accessibilityLabel="Bildirim türleri"
+      accessibilityLabel={tr("inbox.tabs.label")}
       style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}
     >
       {(
         [
-          ["all", "Tümü"],
-          ["requests", "İstekler"],
-          ["invites", "Davetler"],
+          ["all", tr("inbox.tabs.all")],
+          ["requests", tr("inbox.tabs.requests")],
+          ["invites", tr("inbox.tabs.invites")],
         ] as const
       ).map(([id, label]) => (
         <View

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../localization/LanguageProvider";
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
 import { Button } from "../../../components/ui";
@@ -20,21 +21,22 @@ export function FriendRequestCard({
   onReply: (accept: boolean) => Promise<void>;
   onOpen: () => void;
 }) {
+  const { t: tr } = useLanguage();
   const { fontScale } = useWindowDimensions();
   const actionable =
     !accepted && friend?.state === "pending" && friend.incoming;
   const name = friend?.player?.name;
   return (
     <NotificationCard
-      title={accepted ? "Arkadaşlık kabul edildi" : "Arkadaşlık isteği"}
+      title={accepted ? tr("inbox.friend.accepted") : tr("inbox.friend.title")}
       summary={
         accepted
           ? name
-            ? `${name} ile artık arkadaşsınız.`
-            : "Arkadaşlık isteği kabul edildi."
+            ? tr("inbox.friend.connected", { name })
+            : tr("inbox.friend.acceptedDetail")
           : name
-            ? `${name} seni arkadaş olarak eklemek istiyor.`
-            : "İsteğin güncel durumunu görüntüle."
+            ? tr("inbox.friend.request", { name })
+            : tr("inbox.friend.status")
       }
       player={friend?.player}
       time={time}
@@ -53,8 +55,10 @@ export function FriendRequestCard({
           <Button
             compact
             fill
-            title="Kabul Et"
-            accessibilityLabel={`${name ?? "Oyuncu"}: arkadaşlık isteğini kabul et`}
+            title={tr("social.accept")}
+            accessibilityLabel={tr("inbox.friend.acceptLabel", {
+              name: name ?? tr("social.player"),
+            })}
             icon="check"
             disabled={busy}
             onPress={() => onReply(true)}
@@ -62,8 +66,10 @@ export function FriendRequestCard({
           <Button
             compact
             fill
-            title="Reddet"
-            accessibilityLabel={`${name ?? "Oyuncu"}: arkadaşlık isteğini reddet`}
+            title={tr("social.decline")}
+            accessibilityLabel={tr("inbox.friend.declineLabel", {
+              name: name ?? tr("social.player"),
+            })}
             variant="outline"
             disabled={busy}
             onPress={() => onReply(false)}

@@ -1,0 +1,4 @@
+{
+  "confirmation": "{{ if or (eq .RedirectTo \"anla-ezberle-quiz://online/auth?email_language=en\") (eq .RedirectTo \"anla-ezberle-quiz://online/auth?purpose=recovery&email_language=en\") (eq .RedirectTo \"https://anla-ezberle-quiz.vercel.app/online/auth?email_language=en\") (eq .RedirectTo \"https://anla-ezberle-quiz.vercel.app/online/auth?purpose=recovery&email_language=en\") }}Islamic Quiz — Verify your email address{{ else }}İslami Quiz — E-posta adresini doğrula{{ end }}",
+  "recovery": "{{ if or (eq .RedirectTo \"anla-ezberle-quiz://online/auth?email_language=en\") (eq .RedirectTo \"anla-ezberle-quiz://online/auth?purpose=recovery&email_language=en\") (eq .RedirectTo \"https://anla-ezberle-quiz.vercel.app/online/auth?email_language=en\") (eq .RedirectTo \"https://anla-ezberle-quiz.vercel.app/online/auth?purpose=recovery&email_language=en\") }}Islamic Quiz — Reset your password{{ else }}İslami Quiz — Şifreni yenile{{ end }}"
+}

@@ -1,3 +1,5 @@
+import { badgeCopy } from "../../localization/badge-presentation";
+import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useState } from "react";
 import { Animated, Platform, View } from "react-native";
 import { Tap, Txt, useReducedMotion } from "../../components/ui";
@@ -5,6 +7,7 @@ import { useTheme } from "../../theme/tokens";
 import { useAchievements } from "./AchievementProvider";
 import { BadgeArt } from "./BadgeArt";
 export function RewardBanner() {
+  const { t: tr, language } = useLanguage();
   const { reward, dismiss } = useAchievements(),
     theme = useTheme(),
     reduced = useReducedMotion(),
@@ -36,7 +39,7 @@ export function RewardBanner() {
       }}
     >
       <Tap
-        label="Rozet ödül bildirimini kapat"
+        label={tr("badges.reward.close")}
         onPress={dismiss}
         style={{
           flexDirection: "row",
@@ -52,11 +55,14 @@ export function RewardBanner() {
             weight="heavy"
             color={theme.goldInk}
           >
-            Yeni rozet! {reward[0].title}
+            {tr("badges.reward.new", {
+              title: badgeCopy(reward[0], language).title,
+            })}
             {reward.length > 1 ? ` +${reward.length - 1}` : ""}
           </Txt>
           <Txt size={12} color={theme.text}>
-            {reward[0].description} Albümüne eklendi.
+            {badgeCopy(reward[0], language).description}{" "}
+            {tr("badges.reward.added")}
           </Txt>
         </View>
       </Tap>

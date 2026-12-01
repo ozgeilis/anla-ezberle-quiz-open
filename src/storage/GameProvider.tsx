@@ -1,7 +1,12 @@
+import type { Language } from "../localization/language";
+import { createRoundLanguages } from "../localization/round-language";
+import { useLanguage } from "../localization/LanguageProvider";
+import { englishContentReady } from "../localization/questions/catalog";
 import { QuestionClock, questionLimitMs } from "../domain/game/question-clock";
 import { GameStage } from "../domain/game/stages";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { persistChange } from "./persist";
+import { createStartNotice } from "./startNotice";
 import React, {
   createContext,
   useCallback,
@@ -39,8 +44,10 @@ import {
 interface GameContext {
   data: StoredData;
   ready: boolean;
+  getSnapshot(): Pick<GameContext, "data" | "session" | "result">;
   storageError: string | null;
   session: Session | null;
+  questionLanguage: Language;
   result: GameRecord | null;
   saving: boolean;
   start: (
@@ -49,9 +56,14 @@ interface GameContext {
     difficulty?: Difficulty,
     learningTopic?: LearningTopicId,
     stage?: GameStage,
-    options?: { playCategory?: PlayCategoryId; allowReplay?: boolean },
+    options?: {
+      playCategory?: PlayCategoryId;
+      allowReplay?: boolean;
+      quickPlay?: boolean;
+    },
   ) => boolean;
   startError: string | null;
+  clearStartError(): void;
   questionClock: QuestionClock | null;
   openQuestion: (id: string, cursor: number) => void;
   expire: () => void;
@@ -74,13 +86,17 @@ const DisplayContext = createContext<{
   ready: boolean;
 } | null>(null);
 export function GameProvider({ children }: React.PropsWithChildren) {
+  const { language, t: translate } = useLanguage();
   const [data, setData] = useState<StoredData>(emptyData);
   const dataRef = useRef(data);
   const [startError, setStartError] = useState<string | null>(null);
+  const [startNotice] = useState(() => createStartNotice(setStartError));
+  useEffect(() => startNotice.dispose, [startNotice]);
   const [ready, setReady] = useState(false);
   const [storageError, setStorageError] = useState<string | null>(null);
   const writable = useRef(false);
   const [session, setSession] = useState<Session | null>(null);
+  const [roundLanguages] = useState(createRoundLanguages);
   const clockRef = useRef<QuestionClock | null>(null);
   const [questionClock, setQuestionClock] = useState<QuestionClock | null>(
     null,
@@ -89,6 +105,14 @@ export function GameProvider({ children }: React.PropsWithChildren) {
   const [result, setResult] = useState<GameRecord | null>(null);
   const resultRef = useRef<GameRecord | null>(null);
   const [saving, setSaving] = useState(false);
+  const getSnapshot = useCallback(
+    () => ({
+      data: dataRef.current,
+      session: sessionRef.current,
+      result: resultRef.current,
+    }),
+    [],
+  );
   const queue = useRef(Promise.resolve());
   const retryRead = useCallback(async () => {
     try {
@@ -167,15 +191,23 @@ export function GameProvider({ children }: React.PropsWithChildren) {
       difficulty?: Difficulty,
       learningTopic?: LearningTopicId,
       stage?: GameStage,
-      options?: { playCategory?: PlayCategoryId; allowReplay?: boolean },
+      options?: {
+        playCategory?: PlayCategoryId;
+        allowReplay?: boolean;
+        quickPlay?: boolean;
+      },
     ) => {
       if (!ready || sessionRef.current) return false;
+      if (language === "en" && !englishContentReady) {
+        startNotice.show(translate("language.unavailable"));
+        return false;
+      }
       if (
         !writable.current ||
         (resultRef.current &&
           !dataRef.current.games.some((g) => g.id === resultRef.current!.id))
       ) {
-        setStartError(
+        startNotice.show(
           "Önce kayıtlarını yükle veya son yarışmanı yeniden kaydet. Soru geçmişin güvenle okunmadan yeni tur başlatılamaz.",
         );
         return false;
@@ -191,21 +223,24 @@ export function GameProvider({ children }: React.PropsWithChildren) {
           stage,
           history: dataRef.current.games,
           allowReplay: options?.allowReplay,
+          quickPlay: options?.quickPlay,
         });
+        if (resultRef.current) roundLanguages.forget(resultRef.current.id);
+        roundLanguages.bind(created.id, language);
         resultRef.current = null;
         setResult(null);
-        setStartError(null);
+        startNotice.clear();
         delete created.questionOpenedAt;
         setCurrent(created);
         return true;
       } catch (error) {
-        setStartError(
+        startNotice.show(
           error instanceof Error ? error.message : "Yarışma başlatılamadı.",
         );
         return false;
       }
     },
-    [ready, setCurrent],
+    [ready, setCurrent, startNotice, language, translate, roundLanguages],
   );
   const openQuestion = useCallback(
     (id: string, cursor: number) => {
@@ -258,7 +293,10 @@ export function GameProvider({ children }: React.PropsWithChildren) {
     if (next.timingVersion !== undefined) delete next.questionOpenedAt;
     setCurrent(next);
   };
-  const abandon = () => setCurrent(null);
+  const abandon = () => {
+    if (sessionRef.current) roundLanguages.forget(sessionRef.current.id);
+    setCurrent(null);
+  };
   const saveResult = async () => {
     const completed = resultRef.current;
     if (!completed) return;
@@ -295,10 +333,13 @@ export function GameProvider({ children }: React.PropsWithChildren) {
             ready,
             storageError,
             session,
+            questionLanguage:
+              roundLanguages.get(session?.id ?? result?.id) ?? language,
             result,
             saving,
             start,
             startError,
+            clearStartError: startNotice.clear,
             questionClock,
             openQuestion,
             expire,
@@ -307,6 +348,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
             abandon,
             finish,
             saveResult,
+            getSnapshot,
             updateProfile,
             updateShowcase: (showcase) =>
               commit((current) => ({ ...current, showcase })),

@@ -1,0 +1,5804 @@
+{
+  "status": "candidate inventory, not certified completeness or automatically translated strings",
+  "excludes": [
+    "frozen question banks (separately audited)",
+    "localization dictionaries"
+  ],
+  "limitations": [
+    "Dynamic templates and backend/email templates need a separate manual audit",
+    "Proper names, usernames and source publication titles must not be blindly translated"
+  ],
+  "uniqueCandidates": 495,
+  "rows": [
+    {
+      "key": "ui.00b5e683f62038e2",
+      "source": "Odaklı tur için kategori seçilmelidir.",
+      "locations": [
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 114,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 516,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.01dc751aeb5eabc0",
+      "source": "Rakip başladığı için maç iptal edilemiyor. Sonra geri dönüp devam edebilirsin.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 241,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.028232ee5744adf0",
+      "source": "Bilgili kâşif",
+      "locations": [
+        {
+          "file": "src/domain/scoring/progress.ts",
+          "line": 79,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.02cfc5d2beea56d0",
+      "source": "Önce mevcut hesabından güvenli çıkış yap.",
+      "locations": [
+        {
+          "file": "src/features/online/appleAuth.ts",
+          "line": 56,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 144,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.02f4527defe45454",
+      "source": "Oda kodu kopyalandı.",
+      "locations": [
+        {
+          "file": "src/features/live/LiveScreen.tsx",
+          "line": 335,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.039a8cdc4b34eb01",
+      "source": "Peygamber Kıssaları",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 27,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.0401c70bdb1b7eed",
+      "source": "Daha güçlü bir şifre seç.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 67,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.046ddd3b814b3925",
+      "source": "İslami Bilgi Yarışması",
+      "locations": [
+        {
+          "file": "src/branding/identity.ts",
+          "line": 8,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.04900d89f5d820ec",
+      "source": "Bu oyuncu demo maça katılamaz.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 208,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.04d571b10a1161c8",
+      "source": "Apple girişine ulaşılamadı. Bağlantını kontrol edip yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/appleAuth.ts",
+          "line": 137,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.05251715c807015f",
+      "source": "Google girişi doğrulanamadı. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 97,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.05b8e1853c11b9ff",
+      "source": "Demo işlem zamanı geçersiz.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 150,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.066e6d621395bb71",
+      "source": "Demo maç sağlayıcısı bulunamadı.",
+      "locations": [
+        {
+          "file": "src/storage/DuelProvider.tsx",
+          "line": 192,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.06ab6438491ffed3",
+      "source": "Şimdi bir kategori seç.",
+      "locations": [
+        {
+          "file": "src/features/categories/preparation.ts",
+          "line": 155,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.074d0c6c8440ed49",
+      "source": "İnanç, güzel davranış ve sorumluluk",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 42,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.076e5874f968ff5f",
+      "source": "Arkadaşlık isteği artık bulunamıyor. Listeyi yenile.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 213,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.07776693e49300b3",
+      "source": "Silme tamamlandığı doğrulanamadı. Aynı işlemi yeniden dene; giriş yapamıyorsan destek adresine ulaş.",
+      "locations": [
+        {
+          "file": "src/features/online/appleDeletion.ts",
+          "line": 56,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.07ec94a64a125fa3",
+      "source": "Google bu cihaz için yeniden açılabilir bir izin formu sunmuyor. Bu işlem izin tercihlerini değiştirmedi.",
+      "locations": [
+        {
+          "file": "src/features/ads/AdProvider.tsx",
+          "line": 180,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.080b1db58915f719",
+      "source": "İz Sürücü",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 78,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.098f8437b0c1fb2d",
+      "source": "Uygulama arka plana geçtiği için izin kontrolü tamamlanmadı. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/ads/AdProvider.tsx",
+          "line": 136,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.0ab938fa4aa80a45",
+      "source": "Kıssaları tanı, yeni bilgiler keşfet",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 28,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.0ba5302eef5c7763",
+      "source": "Yeni düello daveti",
+      "locations": [
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 31,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.0c082e5d21a14bdb",
+      "source": "Apple hesap silme servisi henüz hazır değil. Hesabında işlem yapılmadı.",
+      "locations": [
+        {
+          "file": "src/features/online/appleDeletion.ts",
+          "line": 52,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.0c28f12f58c3d80f",
+      "source": "Bu ortamda sesler yüklenemedi. Oyununu sessiz olarak sürdürebilirsin.",
+      "locations": [
+        {
+          "file": "src/features/audio/SoundProvider.tsx",
+          "line": 102,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.0cc711f818f3bc53",
+      "source": "Temel kavramlar ve ibadet bilgisi",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 35,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.0ce2762ad7d1ed15",
+      "source": "Kapanmış maç değiştirilemez.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 160,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.0ced84c35cd81684",
+      "source": "E-posta doğrulama güvenlik ayarı etkin değil. Lütfen daha sonra yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 192,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.0cfe1e36a6806e74",
+      "source": "Üç farklı arkadaşınla ödüle uygun canlı yarışmalar tamamla.",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 420,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.0db00e887e2a6ae6",
+      "source": "E-posta gönderilemedi. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/AuthEmailScreen.tsx",
+          "line": 107,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.0db1613bbf13c9c7",
+      "source": "Günlük yarışma kaydı yinelenmiş.",
+      "locations": [
+        {
+          "file": "src/storage/schema.ts",
+          "line": 311,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.0ddb7d44204447f2",
+      "source": "Demo soru sürümü desteklenmiyor.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 104,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.0df948c9c8e4b8e9",
+      "source": "Benzersiz kullanıcı adın güncellendi. Görünen adın ve diğer profil bilgilerin korundu.",
+      "locations": [
+        {
+          "file": "src/features/online/SocialProfile.tsx",
+          "line": 82,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.0e7fc794a3c402af",
+      "source": "3–20 küçük harf, rakam ve alt çizgi kullan.",
+      "locations": [
+        {
+          "file": "src/features/online/usernames.ts",
+          "line": 5,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.0eef56220248b3ca",
+      "source": "Aktif hesap değişti. Google girişini yeniden başlat.",
+      "locations": [
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 92,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 109,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 260,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.0efa3f10ff82a24e",
+      "source": "Arkadaşlık isteği kabul edildi.",
+      "locations": [
+        {
+          "file": "src/features/online/PlayersScreen.tsx",
+          "line": 106,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/notification-cards/useInboxFriends.ts",
+          "line": 65,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.10293b5f7316edac",
+      "source": "Ramazan",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 106,
+          "kind": "presentation-property"
+        },
+        {
+          "file": "src/features/categories/category-visuals.ts",
+          "line": 32,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.1166c140de6efecd",
+      "source": "Meraklı kâşif",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 248,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/domain/scoring/progress.ts",
+          "line": 49,
+          "kind": "presentation-property"
+        },
+        {
+          "file": "src/domain/scoring/progress.ts",
+          "line": 81,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.1180ec620e3177ea",
+      "source": "Tüm soruları doğru cevapladın. Muhteşem bir başarı!",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 7,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.11c874ca9d6fe5d9",
+      "source": "Canlı Yarışmada Tam İsabet",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 405,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.11e8192f9b6a17ee",
+      "source": "Yanıtın kilitlendi. Doğru cevap süre bitince gösterilecek.",
+      "locations": [
+        {
+          "file": "src/features/live/useLiveRoom.ts",
+          "line": 44,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.122c3a289ae8f8e6",
+      "source": "Derin Keşif",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 87,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.12d6876f387386e2",
+      "source": "Silme doğrulanamadı.",
+      "locations": [
+        {
+          "file": "src/features/online/AccountDeletionScreen.tsx",
+          "line": 167,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.13f5b66885e05ff0",
+      "source": "Güvenli oturum okunamadı. Yeniden giriş gerekli.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 107,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.14359f0bbd19cf86",
+      "source": "Günlük şikâyet sınırına ulaştın. Acil bir durum için destek adresimize yaz.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 176,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.168aad3e9812dfb6",
+      "source": "XP",
+      "locations": [
+        {
+          "file": "src/features/live/LiveScreen.tsx",
+          "line": 1130,
+          "kind": "jsx-text"
+        },
+        {
+          "file": "src/features/profile/ThemePreview.tsx",
+          "line": 193,
+          "kind": "jsx-text"
+        },
+        {
+          "file": "src/features/ranking/RankingScreen.tsx",
+          "line": 496,
+          "kind": "jsx-text"
+        },
+        {
+          "file": "src/features/ranking/RankingScreen.tsx",
+          "line": 557,
+          "kind": "jsx-text"
+        },
+        {
+          "file": "src/features/results/ResultExperience.tsx",
+          "line": 294,
+          "kind": "jsx-text"
+        },
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 149,
+          "kind": "jsx-text"
+        }
+      ]
+    },
+    {
+      "key": "ui.168f900918426f4e",
+      "source": "Bildirim dili güncellenemedi. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/notifications/PushProvider.tsx",
+          "line": 179,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.16b3b86e083186fe",
+      "source": "Oda kodu geçersiz veya odanın süresi dolmuş. Arkadaşından yeni kod iste.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 182,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.17558cf7cb573d9e",
+      "source": "Öğrenme turu için geçerli bir konu ve zorluk seçilmelidir.",
+      "locations": [
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 525,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.17dcf176ea10e67e",
+      "source": "Demo kayıt biçimi desteklenmiyor.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 288,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.1836214b674d65b1",
+      "source": "Kendine arkadaşlık isteği gönderemezsin.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 209,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.18a6a71fcbc5ec5b",
+      "source": "Gayet iyi!",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 25,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.18c66a28b4e7e22e",
+      "source": "Davetin ayrıntılarını görüntüle.",
+      "locations": [
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 44,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.18cf69bb2ad55cb8",
+      "source": "Google girişi tamamlanamadı. Bağlantını kontrol edip yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 202,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 234,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.1b1e90a04c3d794d",
+      "source": "İlk Canlı Zafer",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 381,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.1bda86e40927f971",
+      "source": "Apple girişini doğrulayamadık. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/appleFlow.ts",
+          "line": 10,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.1bfd5bef57ddbc47",
+      "source": "Bu oda kapanmış veya yarışma başlamış. Güncel durumu yenile.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 187,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.1c3292caf82cfa87",
+      "source": "Bu bağlantının oturumu sona erdi. Güvenli giriş için giriş ekranına dön.",
+      "locations": [
+        {
+          "file": "src/features/online/verifyLink.ts",
+          "line": 59,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.1c56ac8f2dc6dc84",
+      "source": "Hesap",
+      "locations": [
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 42,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.1cb29b68f1dc5e1e",
+      "source": "Çevrimiçi servis hazır değil veya geçici olarak kullanılamıyor. Yerel oyun çalışmaya devam eder.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 243,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.1dcfde3c4d48b8b9",
+      "source": "Hesabın ve çevrimiçi kişisel verilerin sunucudan silindi. Yerel tek oyunculu geçmişin korunuyor.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 262,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.1dd91b920ec6f5f0",
+      "source": "Oda isteği güvenle saklanamadı. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/live/useLiveRoom.ts",
+          "line": 363,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.1f25866a4220c89c",
+      "source": "Telefon push bildirimi yalnız native uygulamada desteklenir.",
+      "locations": [
+        {
+          "file": "src/features/notifications/device.web.ts",
+          "line": 19,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.1fa41bb3038bc035",
+      "source": "İbadet ve Fıkıh",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 34,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.1fedb8f53b69649a",
+      "source": "Skor bilgisi panoya kopyalandı.",
+      "locations": [
+        {
+          "file": "src/features/quiz/ResultsScreen.tsx",
+          "line": 122,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.1ff4dfff093011c6",
+      "source": "Bir hayat, unutulmaz yol arkadaşları",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 21,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.200fcf207c04957b",
+      "source": "farklı günlük yarışma",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 137,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.2023522e9675a0c2",
+      "source": "Bildirim bağlantısı kurulamadı. Ayarlardan yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/notifications/usePendingPush.ts",
+          "line": 62,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.2068af07eb003f48",
+      "source": "Oyuncu engellendi. Arkadaşlık ve bekleyen davetler kaldırıldı.",
+      "locations": [
+        {
+          "file": "src/features/online/safety/PlayerSafetyActions.tsx",
+          "line": 56,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.20e465cdcb566e4c",
+      "source": "Bu seviyede dört kategoriden yeterli bağımsız yeni soru yok. Kategori ve zorluk seçerek devam edebilirsin.",
+      "locations": [
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 359,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.20f17a49e79c4bd5",
+      "source": "Oda Bildirimleri",
+      "locations": [
+        {
+          "file": "src/features/notifications/NotificationSettings.tsx",
+          "line": 38,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.210899afe33cc6b7",
+      "source": "Yarışmaya hazırsın!",
+      "locations": [
+        {
+          "file": "src/features/categories/preparation.ts",
+          "line": 191,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.2163d021dfeee59a",
+      "source": "Maçının güncel durumunu görüntüle.",
+      "locations": [
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 56,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.233a449279a91e4a",
+      "source": "Bu maça erişimin yok veya maç bulunamadı.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 228,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.236916ee0594ef12",
+      "source": "Paylaşım tamamlanamadı. Aşağıdaki metni seçip kopyalayabilirsin.",
+      "locations": [
+        {
+          "file": "src/features/quiz/ResultsScreen.tsx",
+          "line": 129,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.23bc446fbf25a91d",
+      "source": "Hesap servisine ulaşılamadı. Bağlantını kontrol edip yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 80,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.2420936ab016510d",
+      "source": "Kusursuz tur",
+      "locations": [
+        {
+          "file": "src/domain/scoring/progress.ts",
+          "line": 42,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.256ff15c119dba65",
+      "source": "Çok fazla deneme yapıldı. Bir süre sonra yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 61,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.25a34d550ed3ad09",
+      "source": "Arkadaşlık İstekleri",
+      "locations": [
+        {
+          "file": "src/features/notifications/NotificationSettings.tsx",
+          "line": 20,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.2671b16d30f49332",
+      "source": "Yanıt bekleniyor",
+      "locations": [
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 100,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.269ea8c4e59673e2",
+      "source": "Bağlantı kurulamadı. Sunucudan yenile; bekleyen yanıt varsa aynı istek kimliğiyle yeniden gönderilebilir.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 217,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.270c8400ea940188",
+      "source": "Çocuklar İçin",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 64,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.275f4451dc3d54cf",
+      "source": "Bu daveti yalnız ilgili oyuncu yanıtlayabilir.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 201,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.27dbbe5fee3841ba",
+      "source": "Gümüş",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 77,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/theme/collection.ts",
+          "line": 31,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.28653dc1545f5d88",
+      "source": "Sunucu hesabın silindi; cihazındaki profil adı temizlenemedi. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/AccountDeletionScreen.tsx",
+          "line": 56,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.28a0e66e6ff598bf",
+      "source": "Önce profilinden bir kullanıcı adı oluştur.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 208,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.28ae8fb92ce85fc4",
+      "source": "Apple hesabı sunucuda doğrulanamadı.",
+      "locations": [
+        {
+          "file": "src/features/online/appleAuth.ts",
+          "line": 95,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.295b7a91811e63e0",
+      "source": "Yeşil Yolcu",
+      "locations": [
+        {
+          "file": "src/domain/profile/avatars.ts",
+          "line": 6,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.296ccc7ac21e386c",
+      "source": "Başlangıç",
+      "locations": [
+        {
+          "file": "src/domain/game/stages.ts",
+          "line": 5,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.296e71a396fdd4cf",
+      "source": "Karma",
+      "locations": [
+        {
+          "file": "src/features/live/LiveScreen.tsx",
+          "line": 719,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.2a8ab77a97e3193b",
+      "source": "Keşif Çemberi",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 330,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.2ada4a36b3311c76",
+      "source": "İslami",
+      "locations": [
+        {
+          "file": "src/branding/identity.ts",
+          "line": 2,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.2bcb3db5ff0f0df2",
+      "source": "Google ile giriş henüz kapalı teste açılmadı.",
+      "locations": [
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 139,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.2c35af36db0035bd",
+      "source": "Giriş, hesap güvenliği ve hesap silme",
+      "locations": [
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 43,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.2c7897a2e6a0aff7",
+      "source": "Hedef tahtası ve isabet eden altın ok",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 28,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.2e4b3f20c4d71c79",
+      "source": "Silme doğrulanamadı. Aynı işlemi yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/appleDeletion.ts",
+          "line": 115,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.2e543945e10f70f9",
+      "source": "Bu kategorideki yeni soruları tamamladın. Başka seçim yapabilir veya isteğe bağlı yeniden oynayabilirsin.",
+      "locations": [
+        {
+          "file": "src/features/categories/preparation.ts",
+          "line": 193,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.2e990f364a025bc4",
+      "source": "Reklam tercihleri okunamadı; reklamlar kapalı.",
+      "locations": [
+        {
+          "file": "src/features/ads/useAdPreferences.ts",
+          "line": 32,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.2f658f892fa7cf38",
+      "source": "WhatsApp açılamadı. Telefonun paylaşım menüsünü kullan.",
+      "locations": [
+        {
+          "file": "src/features/live/LiveScreen.tsx",
+          "line": 328,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.2f798c3f7abe5c9c",
+      "source": "Davet hazır",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 80,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.2f7fda0d635fa25e",
+      "source": "Bugünün yarışması zaten kaydedildi.",
+      "locations": [
+        {
+          "file": "src/storage/schema.ts",
+          "line": 321,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3075addcf89556f1",
+      "source": "İlk Galibiyet",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 354,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.30a827bb035d8754",
+      "source": "Google hesabı sunucuda doğrulanamadı.",
+      "locations": [
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 105,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.30b7456b999dd7e6",
+      "source": "Apple girişi sunucuda tamamlanamadı. Kapalı test yetkini kontrol et.",
+      "locations": [
+        {
+          "file": "src/features/online/appleAuth.ts",
+          "line": 87,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3108c9cd64b94671",
+      "source": "Sonuç doğrulanamadı.",
+      "locations": [
+        {
+          "file": "src/storage/schema.ts",
+          "line": 316,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.312d28bdcd6cab0b",
+      "source": "Yüz Doğru",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 274,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3179722d8d78d490",
+      "source": "Yerel kayıt okunamadı. Mevcut veri korunuyor; puan ve profil kaydı kapalı.",
+      "locations": [
+        {
+          "file": "src/storage/GameProvider.tsx",
+          "line": 127,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.322a251262fb3999",
+      "source": "Aktif hesap değişti. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/appleAuth.ts",
+          "line": 99,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/appleAuth.ts",
+          "line": 109,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3299d2a174109a1c",
+      "source": "Sunucunun seçili test soru havuzu henüz hazır değil.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 244,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3364ce6ded465271",
+      "source": "Engel kaldırıldı. Önceki arkadaşlık ve davetler geri yüklenmez.",
+      "locations": [
+        {
+          "file": "src/features/online/safety/BlockedPlayersScreen.tsx",
+          "line": 70,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.33d9468a7770ec2d",
+      "source": "Doğrulama Bekleniyor",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 570,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.33e24d109cf2ed4d",
+      "source": "Şifren kaydedildi.",
+      "locations": [
+        {
+          "file": "src/features/online/AuthCallbackScreen.tsx",
+          "line": 25,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.33ee6e409762bf20",
+      "source": "Google girişi sunucuda tamamlanamadı. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 247,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.34343b0d0113a7fc",
+      "source": "Gül Işığı",
+      "locations": [
+        {
+          "file": "src/domain/profile/avatars.ts",
+          "line": 8,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3559842f999f8b4b",
+      "source": "Aktif hesap değişti. Yeni hesabında işlem yapılmadı.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 253,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.363b8948afa26344",
+      "source": "Şifren Kaydedildi",
+      "locations": [
+        {
+          "file": "src/features/online/AuthCallbackScreen.tsx",
+          "line": 128,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.36ec0c4136adf504",
+      "source": "Davet kullanılmış, kapatılmış veya süresi dolmuş.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 230,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3738f69a40468bd1",
+      "source": "Altın şampiyonluk kupası",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 9,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.3746c1e72ba964b5",
+      "source": "Bildirim alınamadı. Bağlantını kontrol edip yeniden dene.",
+      "locations": [
+        {
+          "file": "src/app/online/notification/[id].tsx",
+          "line": 42,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.37d235dc2170c872",
+      "source": "Reklam izin hizmeti hazırlanamadı. Oyun reklamsız çalışmaya devam ediyor.",
+      "locations": [
+        {
+          "file": "src/features/ads/AdProvider.tsx",
+          "line": 186,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.37fca903e26209e4",
+      "source": "Bu adresle bir hesap bulunuyor. Giriş yapabilir veya şifreni sıfırlayabilirsin.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 65,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.380c4e58a6ddc9b7",
+      "source": "Bu kullanıcı adı alınmış. Başka bir ad dene.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 206,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.38b4d62243eb99de",
+      "source": "Apple girişi iptal edildi.",
+      "locations": [
+        {
+          "file": "src/features/online/appleAuth.ts",
+          "line": 135,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/appleFlow.ts",
+          "line": 65,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.38c5ea9109c4b596",
+      "source": "E-posta doğrulaması tamamlanmadan çevrimiçi maç açılamaz.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 225,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.38e943341bc67534",
+      "source": "Bu oyuncuyla bekleyen bir düello davetin var. Davetler bölümünü kontrol et.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 199,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.39a5668f259d89b2",
+      "source": "Bilgini sına, öğren, ilerle!",
+      "locations": [
+        {
+          "file": "src/branding/identity.ts",
+          "line": 9,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.39f6162d826300f5",
+      "source": "Oturumun sona erdi. Yeniden giriş yap.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 42,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3a7013ba561c65b5",
+      "source": "Kadir Gecesi",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 107,
+          "kind": "presentation-property"
+        },
+        {
+          "file": "src/features/categories/category-visuals.ts",
+          "line": 38,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.3a81816deb68d48b",
+      "source": "Ses tercihleri okunamadı. Önceki kayıt korunuyor; sesler kapalı. Yeniden deneyebilirsin.",
+      "locations": [
+        {
+          "file": "src/features/audio/SoundProvider.tsx",
+          "line": 80,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3aceb12f3b85858b",
+      "source": "Push gönderimi henüz sunucuda açılmadı.",
+      "locations": [
+        {
+          "file": "src/features/notifications/PushProvider.tsx",
+          "line": 213,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3b052925e76e2e22",
+      "source": "Maçın süresi henüz dolmadı.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 163,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3b2a01c8637530cd",
+      "source": "Gizlilik politikası ve veri tercihleri",
+      "locations": [
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 53,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.3bb258c8d793a647",
+      "source": "Usta",
+      "locations": [
+        {
+          "file": "src/domain/game/stages.ts",
+          "line": 37,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.3bf844ad636666e0",
+      "source": "Servis yapılandırılmadı.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 142,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 199,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 213,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 223,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 246,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 89,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 94,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 141,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 163,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 220,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/useAuthCallback.ts",
+          "line": 134,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3c8bf15de043eb08",
+      "source": "Hemen Oyna yalnız kategori seçilmemiş karma turda kullanılabilir.",
+      "locations": [
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 497,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3d7e55d32e9ffeaa",
+      "source": "Bilgi ışığı",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 226,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/domain/scoring/progress.ts",
+          "line": 35,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.3d8e3e4f85a4298a",
+      "source": "Bu sürümde reklam izin hizmeti kullanılamıyor.",
+      "locations": [
+        {
+          "file": "src/features/ads/consentFlow.ts",
+          "line": 16,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3dabe70ba3a4320c",
+      "source": "İşlem sınırına ulaştın. Bir süre bekleyip yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 237,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3e50e82e2f607d10",
+      "source": "Oyuncu bulunamadı veya bulunabilirliğini kapattı.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 212,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3f0a3653ae48122c",
+      "source": "Kilitli",
+      "locations": [
+        {
+          "file": "src/features/achievements/presentation.ts",
+          "line": 9,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.3f177cdca85d94cf",
+      "source": "E-posta işlemi tamamlanamadı. Gönderim servisinde geçici bir sorun olabilir. Biraz sonra yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 38,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.3f57b32d10a14e3c",
+      "source": "Doğrulama bağlantısı kontrol ediliyor…",
+      "locations": [
+        {
+          "file": "src/features/online/useAuthCallback.ts",
+          "line": 34,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.404806736215136f",
+      "source": "İman ve Ahlak",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 41,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.4053a652543bb039",
+      "source": "Sunucu kaydı doğrulamadı. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/SocialIdentityProvider.tsx",
+          "line": 136,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/SocialIdentityProvider.tsx",
+          "line": 166,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.40ece486c357502c",
+      "source": "Tam İsabet",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 192,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.42c691afac42e44c",
+      "source": "Sunucu hesabın silindi; cihaz oturumu temizlenemedi. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 257,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.431ea0ac13f561e6",
+      "source": "Hazırlanıyor",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 68,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/categories/learning-options.ts",
+          "line": 92,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.434ebddf63eba612",
+      "source": "Her yeni soru öğrenmek için bir fırsat. Güzel ilerliyorsun!",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 35,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.43ae2f2ef15ab810",
+      "source": "Rozet vitrini okunamadı.",
+      "locations": [
+        {
+          "file": "src/storage/schema.ts",
+          "line": 290,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.452c59cd4327f4f1",
+      "source": "Önce doğrulanmış hesabınla giriş yap.",
+      "locations": [
+        {
+          "file": "src/features/achievements/AchievementProvider.tsx",
+          "line": 148,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.45bdb76025c4735d",
+      "source": "Süresi doldu",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 84,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.45ec7742df9d2e7e",
+      "source": "Doğrulama Bağlantısı İstendi",
+      "locations": [
+        {
+          "file": "src/features/online/AuthEmailScreen.tsx",
+          "line": 99,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.45fb094be44ba132",
+      "source": "Bu istek daha önce başka bir yanıtla kaydedilmiş. Sunucudan yenile.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 236,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.45fe42515d1c2134",
+      "source": "Altın Gün",
+      "locations": [
+        {
+          "file": "src/domain/profile/avatars.ts",
+          "line": 10,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.46aaad080ec46add",
+      "source": "E-posta gönderim sınırına ulaşıldı. Bir süre sonra yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 59,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.4744b9d29ae2164b",
+      "source": "Bu cihazın bildirim kaydı kapatılamadı. Yeniden çıkış yapmayı dene.",
+      "locations": [
+        {
+          "file": "src/features/notifications/api.ts",
+          "line": 56,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.4752e5c8726cb29e",
+      "source": "Profil henüz yüklenmedi. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/SocialIdentityProvider.tsx",
+          "line": 113,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.480f682ef31cfa6d",
+      "source": "Davet isteği bu cihazda saklanamadı. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/InboxProvider.tsx",
+          "line": 213,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.487518f072c013ed",
+      "source": "Koleksiyon Ustası",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 97,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.4a6cbab3aabdc6db",
+      "source": "Geçerli bir e-posta adresi yaz.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 156,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/account.ts",
+          "line": 33,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.4a8f8899b06310ca",
+      "source": "Bu adresle doğrulama bekleyen bir hesap varsa yeni bağlantı gönderildi. E-postanı kontrol et. Yeniden istemek için en az 60 saniye bekle.",
+      "locations": [
+        {
+          "file": "src/features/online/AuthEmailScreen.tsx",
+          "line": 93,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.4b6d19bdd017f281",
+      "source": "Ustalar Arenası",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 397,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.4c1918d4b56bdcf0",
+      "source": "İki oyuncu da turunu bitirmeli.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 187,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.4cafe7c9184fbf62",
+      "source": "Kıymetli bir gece",
+      "locations": [
+        {
+          "file": "src/features/categories/category-visuals.ts",
+          "line": 39,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.4d44ddfe58f93c00",
+      "source": "Paylaşım açılamadı. Oda kodunu kopyalayabilirsin.",
+      "locations": [
+        {
+          "file": "src/features/live/LiveScreen.tsx",
+          "line": 319,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.4dc738559bc41692",
+      "source": "E-postan doğrulandı. Profilin açılıyor…",
+      "locations": [
+        {
+          "file": "src/features/online/useAuthCallback.ts",
+          "line": 150,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.5067253ca42e2397",
+      "source": "Kod gönderilemedi.",
+      "locations": [
+        {
+          "file": "src/features/online/AccountDeletionScreen.tsx",
+          "line": 357,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.50815084ad007e4f",
+      "source": "Düello daveti bulunamadı veya sana ait değil.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 200,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.50c9732de0293be6",
+      "source": "Bildirim izni verilmedi. Telefonun uygulama bildirim ayarlarından izin verebilirsin.",
+      "locations": [
+        {
+          "file": "src/features/notifications/model.ts",
+          "line": 131,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.5117af946b50766d",
+      "source": "Önce Oyuncu A turunu tamamlamalı. Daha sonra sunucudan yenile.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 227,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.5185e5f7b8dbb53c",
+      "source": "Şifre Sıfırlama İsteği Alındı",
+      "locations": [
+        {
+          "file": "src/features/online/AuthEmailScreen.tsx",
+          "line": 98,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.520f57afaae73853",
+      "source": "Bu işlemi yalnızca oda sahibi yapabilir.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 185,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.522f299269ac1ba7",
+      "source": "Tamamlanan maçın sonuçlarını incele.",
+      "locations": [
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 62,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.525d93814b7554a7",
+      "source": "Bütün Konular",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 314,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.52da12521dfe8c9f",
+      "source": "Google girişi sunucuda tamamlanamadı. Yeni hesap kaydı kapalı test iznine bağlıdır. Mevcut hesabınla giriş yapabilir veya destek isteyebilirsin.",
+      "locations": [
+        {
+          "file": "src/features/online/googleFlow.ts",
+          "line": 62,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.536ad41792be65a9",
+      "source": "Kur'an ve Dualar",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 13,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.538d8449b07f953b",
+      "source": "Yeni şifren önceki şifrenle aynı olamaz.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 66,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.53c46f2f9319525a",
+      "source": "Beş Yüz Keşif",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 282,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.5417d3453a42dc62",
+      "source": "Bilgi araştırmacısı",
+      "locations": [
+        {
+          "file": "src/domain/scoring/progress.ts",
+          "line": 73,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.54eba101dfbdebe9",
+      "source": "Günün yarışmasında zorluk filtresi kullanılamaz.",
+      "locations": [
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 514,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.55064c293424bf25",
+      "source": "Düello daveti reddedildi",
+      "locations": [
+        {
+          "file": "src/features/online/InboxProvider.tsx",
+          "line": 287,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 43,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.56217a289e53f4d4",
+      "source": "Maç Sonuçları",
+      "locations": [
+        {
+          "file": "src/features/notifications/NotificationSettings.tsx",
+          "line": 32,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.568ec87324daec51",
+      "source": "Tur oynanıyor",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 81,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.570d202cb222cb1c",
+      "source": "Demo maçın süresi doldu.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 171,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.5742b26c836b1326",
+      "source": "Keşif rehberi",
+      "locations": [
+        {
+          "file": "src/domain/scoring/progress.ts",
+          "line": 69,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.58e9ccda9b02aabc",
+      "source": "Açıklamalara göz at; öğrendiğin her bilgi seninle kalır.",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 46,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.59d1b34f89a4eeb2",
+      "source": "Geçersiz bildirim tercihi",
+      "locations": [
+        {
+          "file": "src/features/notifications/model.ts",
+          "line": 71,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.5c2009ca4f69cd7a",
+      "source": "Bir kategori ve zorluk seç. Sırası sana kalmış.",
+      "locations": [
+        {
+          "file": "src/features/categories/preparation.ts",
+          "line": 153,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.5cb2ce7ff67d8f97",
+      "source": "Soruları başarıyla tamamladın. Bilgilerini güçlendirmeye devam et!",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 17,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.5cf6625916d98ddc",
+      "source": "Oturum kaydı okunamadı.",
+      "locations": [
+        {
+          "file": "src/features/online/secureStorage.ts",
+          "line": 24,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.5d721cb815a47f42",
+      "source": "Önce soruyu yanıtlamalısın.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 271,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.5d91cfdebff9e2db",
+      "source": "Apple doğrulaması tamamlanmadı veya iptal edildi. Hesabın silinmedi.",
+      "locations": [
+        {
+          "file": "src/features/online/appleDeletion.ts",
+          "line": 96,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.5e0f5dd6e4950970",
+      "source": "8–12 yaş için planlanan kolay sorular",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 65,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.5e2bcdd20ef4ae20",
+      "source": "Bu bildirim başka bir hesabına ait. İlgili hesabınla giriş yap.",
+      "locations": [
+        {
+          "file": "src/features/notifications/usePendingPush.ts",
+          "line": 120,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.5edc450e695a1ea2",
+      "source": "İslam Tarihi ve Medeniyeti",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 48,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.5f6364d8242c0107",
+      "source": "Profil adı 3–24 karakter olmalı; bağlantı veya kontrol karakteri içermemeli.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 239,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.60d856574acd6b3f",
+      "source": "Cihaz oturumu okunamadı. Oturum temizliğini yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 250,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.6159b638f24d82f3",
+      "source": "bölge",
+      "locations": [
+        {
+          "file": "src/domain/game/concepts.ts",
+          "line": 43,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.61f5f001a6a5135c",
+      "source": "farklı arkadaşla canlı yarışma",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 145,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.629810f5b77688b8",
+      "source": "Oruç, ibadet ve paylaşma",
+      "locations": [
+        {
+          "file": "src/features/categories/category-visuals.ts",
+          "line": 33,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.629d868bc7038767",
+      "source": "Google dönüş bağlantısı alınamadı. Giriş ekranından yeniden başlat.",
+      "locations": [
+        {
+          "file": "src/features/online/useAuthCallback.ts",
+          "line": 93,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.62e93a4750b2595d",
+      "source": "Apple doğrulaması başlatılamadı.",
+      "locations": [
+        {
+          "file": "src/features/online/appleDeletion.ts",
+          "line": 75,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.643f2c5b4ff3e9d7",
+      "source": "İşlem tamamlanamadı.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 170,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.65749e0b2a177617",
+      "source": "Apple ile açılmış hesabını Apple girişini destekleyen iPhone uygulamasından silebilirsin. Destek adresimizden de yardım isteyebilirsin.",
+      "locations": [
+        {
+          "file": "src/features/online/appleDeletion.ts",
+          "line": 71,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.6594364f897c558e",
+      "source": "Kıvırcık Neşe",
+      "locations": [
+        {
+          "file": "src/domain/profile/avatars.ts",
+          "line": 12,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.65ad14b7111d54aa",
+      "source": "Gece Yıldızı",
+      "locations": [
+        {
+          "file": "src/domain/profile/avatars.ts",
+          "line": 14,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.65cf62b63950685a",
+      "source": "Şifre en az 8 karakter olmalı; büyük harf, küçük harf, rakam ve özel karakter içermeli.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 17,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.669de988e600a11a",
+      "source": "Düellonun sonucu hazır",
+      "locations": [
+        {
+          "file": "src/features/online/InboxProvider.tsx",
+          "line": 290,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 61,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.679399931492b9be",
+      "source": "Google girişi için güncel uygulama derlemesi gerekli.",
+      "locations": [
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 138,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.6adff6ce71951441",
+      "source": "Sunucuda doğrulanan yarışma",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 60,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 61,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 62,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 63,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.6bea707e4ae642ec",
+      "source": "Deneyimli araştırmacı",
+      "locations": [
+        {
+          "file": "src/domain/scoring/progress.ts",
+          "line": 71,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.6c00745d1a9da300",
+      "source": "Silme tamamlandığı doğrulanamadı. Şifreni ve bağlantını kontrol et. Dosya temizliği başlamış olabilir; giriş yapamıyorsan destek adresine ulaş. Sunucu onayı olmadan tamamlandı denmez.",
+      "locations": [
+        {
+          "file": "src/features/online/AccountDeletionScreen.tsx",
+          "line": 154,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.6c09e4f94d8ecc47",
+      "source": "Uygunsuz kullanıcı adı",
+      "locations": [
+        {
+          "file": "src/features/online/safety/rules.ts",
+          "line": 2,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.6caae2f41ded80a1",
+      "source": "farklı öğrenme konusu",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 138,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.6cab238dbbd0eb99",
+      "source": "Uygulama ön plana döndüğünde gizlilik seçeneklerini yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/ads/consentFlow.ts",
+          "line": 24,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.6cceb67979626064",
+      "source": "Diğer",
+      "locations": [
+        {
+          "file": "src/features/online/safety/rules.ts",
+          "line": 5,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.6d758fdaa662813f",
+      "source": "Bir yarışmada 10 soruyu da doğru yanıtla.",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 243,
+          "kind": "presentation-property"
+        },
+        {
+          "file": "src/domain/scoring/progress.ts",
+          "line": 43,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.6d7d1c50e47d4eeb",
+      "source": "Yanıt sunucuya kaydedildi ve kilitlendi.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 368,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.6e19f139ad652add",
+      "source": "Yeni arkadaşlık isteği geldiğinde haber al.",
+      "locations": [
+        {
+          "file": "src/features/notifications/NotificationSettings.tsx",
+          "line": 21,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.6ee0381c2464bdb6",
+      "source": "Altın",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 86,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/theme/collection.ts",
+          "line": 40,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.704872cab5f38cf6",
+      "source": "Hesap servisi yapılandırılmadı.",
+      "locations": [
+        {
+          "file": "src/features/online/appleAuth.ts",
+          "line": 52,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.70b1f9afe956ce89",
+      "source": "farklı rakiple tamamlanmış düello",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 140,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.70c82e58c985e458",
+      "source": "Bu arkadaşlık işlemi için yetkin yok.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 214,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.7125a7284b8f7af7",
+      "source": "Cihaz oturumu okunamadı. Yerel temizliği yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/AccountDeletionScreen.tsx",
+          "line": 49,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.7132b328344acb48",
+      "source": "Bu kategorideki yeni soruları tamamladın. Kalan yeni sorular bu seçimde 10 bağımsız soruluk tur oluşturmuyor. İstersen başka bir seçim yap veya yeniden oynamayı seç.",
+      "locations": [
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 465,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.7252cb47355f3cdd",
+      "source": "Google bağlantısı başlatılamadı. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 174,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.727f97b01ccea8ba",
+      "source": "Bu zorluk seviyesinde yeterli bağımsız soru yok.",
+      "locations": [
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 395,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.72aa2c526ff52020",
+      "source": "Kurban Bayramı",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 116,
+          "kind": "presentation-property"
+        },
+        {
+          "file": "src/features/categories/category-visuals.ts",
+          "line": 50,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.72ed0a55f01ffc9a",
+      "source": "Arkadaşlık isteği gönderildi.",
+      "locations": [
+        {
+          "file": "src/features/online/PlayersScreen.tsx",
+          "line": 104,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.72f3361a6cdae4d5",
+      "source": "Aranıyor…",
+      "locations": [
+        {
+          "file": "src/features/online/PlayersScreen.tsx",
+          "line": 66,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/PlayersScreen.tsx",
+          "line": 174,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.746affd44724060f",
+      "source": "Yeni arkadaşlık isteği",
+      "locations": [
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 19,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.75ad7f6b3cbea5ab",
+      "source": "Yanlışlarını incele, bir sonraki turda hedefe biraz daha yaklaş.",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 27,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.771c0aa14ce9e363",
+      "source": "İlk Arkadaş",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 322,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.7790d7c63c184025",
+      "source": "Bu adresle uygun bir hesap varsa şifre sıfırlama bağlantısı gönderildi. E-postanı kontrol et. Yeniden istemek için en az 60 saniye bekle.",
+      "locations": [
+        {
+          "file": "src/features/online/AuthEmailScreen.tsx",
+          "line": 92,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.7803e389eae0f70d",
+      "source": "Bu oyuncunun turu henüz başlayamaz.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 227,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.78f447ebfbcfcc32",
+      "source": "Oyun aşaması yalnız karma veya öğrenme turunda, ayrı zorluk filtresi olmadan seçilebilir.",
+      "locations": [
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 507,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.794a3aec49016ff8",
+      "source": "Bildirim bulunamadı veya bu hesaba ait değil.",
+      "locations": [
+        {
+          "file": "src/app/online/notification/[id].tsx",
+          "line": 38,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.79aec3d08bd414b7",
+      "source": "Google girişi iptal edildi.",
+      "locations": [
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 86,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 186,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 196,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 216,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 232,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.7a29498c0504974c",
+      "source": "E-posta veya şifre eşleşmedi. Bilgilerini kontrol et.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 32,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.7b535f647d8cf285",
+      "source": "Oturum güvenli depolama sınırını aştı.",
+      "locations": [
+        {
+          "file": "src/features/online/secureStorage.ts",
+          "line": 67,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.7c6f3f5f37bcb676",
+      "source": "Tamamlandı",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 83,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.7c825b3784e105d9",
+      "source": "Demo kaydı okunamadı. Mevcut demo verisi korunuyor; yeni demo başlatma kapalı. Tek oyunculu kayıtların ayrı tutuluyor.",
+      "locations": [
+        {
+          "file": "src/storage/DuelProvider.tsx",
+          "line": 109,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.7cdbbdde8373beb7",
+      "source": "E-postan başka tarayıcıda veya cihazda doğrulanmış olabilir; burada güvenli oturum bilgisi bulunamadı. Giriş ekranından devam et veya bu cihazdan yeni bağlantı iste.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 46,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.7cefbea476898d96",
+      "source": "Apple doğrulama kodu alınamadı. Tekrar dene.",
+      "locations": [
+        {
+          "file": "src/features/online/appleDeletion.ts",
+          "line": 103,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.7d512e1550615497",
+      "source": "4 farklı öğrenme konusunda tur tamamla.",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 254,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.7d5717361b78dd51",
+      "source": "Yüzüncü seviye kâşifi",
+      "locations": [
+        {
+          "file": "src/domain/scoring/progress.ts",
+          "line": 67,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.7e8d477573c06a8c",
+      "source": "Bilgili",
+      "locations": [
+        {
+          "file": "src/domain/game/stages.ts",
+          "line": 21,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.7ec2171dbeb68d41",
+      "source": "Kutsal yolculuk",
+      "locations": [
+        {
+          "file": "src/features/categories/category-visuals.ts",
+          "line": 57,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.7ece98a4623dda77",
+      "source": "Bağlanıyor",
+      "locations": [
+        {
+          "file": "src/features/live/useLiveRoom.ts",
+          "line": 57,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.7f23962bc3176e1e",
+      "source": "Pes etme!",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 43,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.7fcbd775869b004b",
+      "source": "Doğrulama e-postası gönderilemiyor. E-posta servisi henüz genel kullanıma açılmadı.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 55,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.7fff8e6e1288a8ca",
+      "source": "Yeni hesap kaydı için e-posta servisi henüz hazır değil.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 175,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.802a324680a199fb",
+      "source": "Apple ile giriş henüz bu sürümde kullanılamıyor.",
+      "locations": [
+        {
+          "file": "src/features/online/appleAuth.ts",
+          "line": 42,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.8095feb21f8bc09e",
+      "source": "Önce kayıtlarını yükle veya son yarışmanı yeniden kaydet. Soru geçmişin güvenle okunmadan yeni tur başlatılamaz.",
+      "locations": [
+        {
+          "file": "src/storage/GameProvider.tsx",
+          "line": 211,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.80d47127dab205a4",
+      "source": "Kullanıcı Adın Kaydedildi",
+      "locations": [
+        {
+          "file": "src/features/online/SocialProfile.tsx",
+          "line": 80,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.8111339a545d75a6",
+      "source": "Oyun kayıtları doğrulanamadı.",
+      "locations": [
+        {
+          "file": "src/storage/schema.ts",
+          "line": 306,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.812243267f7d8e0a",
+      "source": "Küçük adımlar büyük bir öğrenme yolculuğuna dönüşür.",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 36,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.818f5e416960ab25",
+      "source": "Beş Kapı",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 306,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.81a2f1f60aa2e84e",
+      "source": "Bu kategori ve seviyede yeterli bağımsız soru yok. Başka bir birleşim seç.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 193,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.81f22adb3f3ae05f",
+      "source": "Rakibin turunu tamamladı",
+      "locations": [
+        {
+          "file": "src/features/online/InboxProvider.tsx",
+          "line": 289,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 55,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.8351ea8f088137da",
+      "source": "Paylaşım penceresi açıldı.",
+      "locations": [
+        {
+          "file": "src/features/quiz/ResultsScreen.tsx",
+          "line": 125,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.8408bb5f515fa6d9",
+      "source": "Google girişi tamamlanmadı.",
+      "locations": [
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 198,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.84a1c0bf4ff43743",
+      "source": "Kayıt isteğin alındı. Uygun bir hesap için gelen doğrulama e-postasındaki bağlantıyı aç. E-posta doğrulanmadan çevrimiçi hesabın etkinleşmez.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 572,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.859b6bf32d7ea936",
+      "source": "Yerel temizlik tamamlanamadı.",
+      "locations": [
+        {
+          "file": "src/features/online/AccountDeletionScreen.tsx",
+          "line": 207,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.85c41d2fcdd683eb",
+      "source": "Bugünün Keşfi",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 290,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.861ac82d6553a199",
+      "source": "Doğrulama tamamlanamadı.",
+      "locations": [
+        {
+          "file": "src/features/online/useAuthCallback.ts",
+          "line": 163,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.86b94fd5c8b1c2c7",
+      "source": "farklı rakibe karşı galibiyet",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 141,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.87df191beaaac666",
+      "source": "Bağlantını kontrol edip yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/AuthCallbackScreen.tsx",
+          "line": 136,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.887e35536c7b0f7e",
+      "source": "Demo seçenek sırası geçersiz.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 101,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.89a772372a7effd7",
+      "source": "Tarihten bilime, sanattan şehirlere",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 49,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.89bb49c68236b9b1",
+      "source": "Tercihlerine göre reklamlar kapalı; oyuna reklamsız devam edebilirsin.",
+      "locations": [
+        {
+          "file": "src/features/ads/AdProvider.tsx",
+          "line": 143,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.8a2e03e1eb67ebc4",
+      "source": "Mükemmel!",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 6,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.8b03bcbfe02fb082",
+      "source": "İleri",
+      "locations": [
+        {
+          "file": "src/domain/game/stages.ts",
+          "line": 29,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.8b83a58008ca732b",
+      "source": "Bu oyuncuyla yeni bağlantı kurulamıyor.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 169,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.8bdac0ef4a2d2eb2",
+      "source": "Servis durumuna ulaşılamadı. Yeniden açıp tekrar dene.",
+      "locations": [
+        {
+          "file": "src/features/online/AccountDeletionScreen.tsx",
+          "line": 94,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.8c404235efd39968",
+      "source": "Profil Kaydedilemedi",
+      "locations": [
+        {
+          "file": "src/features/online/SocialProfile.tsx",
+          "line": 87,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.8c640c4e71f90160",
+      "source": "ABC234",
+      "locations": [
+        {
+          "file": "src/features/live/LiveScreen.tsx",
+          "line": 490,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.8cf369f994dd7e18",
+      "source": "Bu sorunun süresi doldu. Cevap kabul edilmedi; güncel soruyu yenile.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 191,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.8db1a2e199a24646",
+      "source": "VS",
+      "locations": [
+        {
+          "file": "src/features/duel/DuelScreen.tsx",
+          "line": 130,
+          "kind": "jsx-text"
+        },
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 469,
+          "kind": "jsx-text"
+        }
+      ]
+    },
+    {
+      "key": "ui.8dd6a904c179d81a",
+      "source": "Kayıt biçimi desteklenmiyor.",
+      "locations": [
+        {
+          "file": "src/storage/schema.ts",
+          "line": 280,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.8e2cbcf8bcf8ce91",
+      "source": "Yeni Apple kimlik doğrulaması gerekiyor. Tekrar dene.",
+      "locations": [
+        {
+          "file": "src/features/online/appleDeletion.ts",
+          "line": 47,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.8e7f883fbe86ef1f",
+      "source": "Aramak için en az 3 küçük harf, rakam veya alt çizgi yaz.",
+      "locations": [
+        {
+          "file": "src/features/online/PlayersScreen.tsx",
+          "line": 34,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/PlayersScreen.tsx",
+          "line": 175,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/client.ts",
+          "line": 207,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.8f24615744c850e5",
+      "source": "Bu odaya erişimin yok. Davet koduyla yeniden katıl.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 183,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.8fcb0111dddea91b",
+      "source": "Davet bu cihazda saklanamadı. Kodu not alıp yeniden aç.",
+      "locations": [
+        {
+          "file": "src/features/live/useLiveRoom.ts",
+          "line": 177,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9180a487657efa4c",
+      "source": "Arkadaşının izin verilen profilini görüntüle.",
+      "locations": [
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 26,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9197c430a2c3fc5d",
+      "source": "kabul edilmiş arkadaş",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 139,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.91bf59f33b5fbc6d",
+      "source": "Kod gönderilemedi. Google hesap silme henüz açılmamış olabilir; biraz sonra yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/AccountDeletionScreen.tsx",
+          "line": 348,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9243c7aaee220aa0",
+      "source": "Bu seviyede dört kategoriden yeterli bağımsız yeni soru kalmadı. Kategori ve zorluk seçerek devam edebilirsin.",
+      "locations": [
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 571,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9291c25cb8096da1",
+      "source": "Canlı odalar şu anda kullanılamıyor. Bireysel yarışmalarına devam edebilirsin.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 180,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9320f2ae00936f63",
+      "source": "Demo maçın soru manifesti okunamadı.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 93,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.93ff573287d12d9b",
+      "source": "Silme doğrulanamadı. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/appleDeletion.ts",
+          "line": 125,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.94a9eac404c8c6ff",
+      "source": "Spam",
+      "locations": [
+        {
+          "file": "src/features/online/safety/rules.ts",
+          "line": 4,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.94bb9c8ba15c5e41",
+      "source": "Reklam tercihleri henüz okunamadı. Lütfen yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/ads/consentFlow.ts",
+          "line": 18,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9563499b6b6f3cb7",
+      "source": "Ses ayarları kaydedilemedi. Önceki ayarların korundu; yeniden deneyebilirsin.",
+      "locations": [
+        {
+          "file": "src/features/audio/SoundProvider.tsx",
+          "line": 171,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.95eda8347125ecbe",
+      "source": "Düello daveti kabul edildi",
+      "locations": [
+        {
+          "file": "src/features/online/InboxProvider.tsx",
+          "line": 286,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 37,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.9620522a6f5b1f70",
+      "source": "Bu maç tamamlanmış, iptal edilmiş veya süresi dolmuş. Durumu yenile.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 233,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.96e12cfd666d6869",
+      "source": "Canlı bağlantı",
+      "locations": [
+        {
+          "file": "src/features/live/useLiveRoom.ts",
+          "line": 264,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/live/useLiveRoom.ts",
+          "line": 269,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.970dbbd01996fa2e",
+      "source": "Hazır",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 79,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.977caf4ec9846543",
+      "source": "Oturum kaydı eksik; yeniden giriş gerekli.",
+      "locations": [
+        {
+          "file": "src/features/online/secureStorage.ts",
+          "line": 54,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.97ae172729132305",
+      "source": "Google girişinin süresi doldu. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/googleFlow.ts",
+          "line": 19,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.97cc126075ad2806",
+      "source": "Dayanışma ve paylaşma",
+      "locations": [
+        {
+          "file": "src/features/categories/category-visuals.ts",
+          "line": 51,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.9831f9e2e4bc24a6",
+      "source": "Aktif hesap değişti; yeni hesabının verileri temizlenmedi.",
+      "locations": [
+        {
+          "file": "src/features/online/AccountDeletionScreen.tsx",
+          "line": 51,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9853b8a0545e2cbf",
+      "source": "Hesap servisi geçici olarak kullanılamıyor. Biraz sonra yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 87,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.98701ec6e3a66d83",
+      "source": "Açıklama en fazla 500 karakter olmalı; kontrol karakteri içermemeli.",
+      "locations": [
+        {
+          "file": "src/features/online/safety/rules.ts",
+          "line": 38,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9962a0c2f7cb13ae",
+      "source": "Demo kaydı yazılamadı. Bu açılışta devam edebilirsin; yeniden açılışta son adımlar eksik olabilir.",
+      "locations": [
+        {
+          "file": "src/storage/DuelProvider.tsx",
+          "line": 58,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9ab936ba64af46c8",
+      "source": "Ses",
+      "locations": [
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 32,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.9b5432314d4dea37",
+      "source": "Davet geçersiz. Davet sahibinden yeni bağlantı iste.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 229,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9c625ec0bf50fd1d",
+      "source": "Google doğrulama kodu bulunamadı.",
+      "locations": [
+        {
+          "file": "src/features/online/googleFlow.ts",
+          "line": 66,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9c65eea875fef960",
+      "source": "Bronz madalya ve yükselen yıldız",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 37,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.9d7500ef20f5f1e6",
+      "source": "Yakında",
+      "locations": [
+        {
+          "file": "src/features/achievements/presentation.ts",
+          "line": 8,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.9d932e7132abb061",
+      "source": "Gelen isteği incele ve yanıtla.",
+      "locations": [
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 20,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9db4976b499c3e32",
+      "source": "Bu kullanıcı adı alınmış.",
+      "locations": [
+        {
+          "file": "src/features/online/SocialProfile.tsx",
+          "line": 172,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9e67f58e72991748",
+      "source": "Beş Rakip",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 346,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9ea52b0f04da11c6",
+      "source": "Davet bu durumda oluşturulamaz.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 181,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9ef0d19708a47680",
+      "source": "Kullanıcı adı uygun ✓",
+      "locations": [
+        {
+          "file": "src/features/online/SocialProfile.tsx",
+          "line": 171,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9f628406f60c7d79",
+      "source": "Uygunluk kontrol edilemedi. Bağlantını kontrol et ve yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/SocialProfile.tsx",
+          "line": 174,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.9faf56f20adabda7",
+      "source": "Şifre uygun.",
+      "locations": [
+        {
+          "file": "src/features/online/AuthCallbackScreen.tsx",
+          "line": 103,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 551,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.a0273ea35d78c590",
+      "source": "Görünen ad 3–24 karakter olmalı; bağlantı veya kontrol karakteri içermemeli.",
+      "locations": [
+        {
+          "file": "src/features/online/identity.ts",
+          "line": 13,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.a0e6109012ac5a10",
+      "source": "Bildirim artık bulunamıyor.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 203,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.a113aae28987f5a9",
+      "source": "Güvenlik için yeni bir şifre sıfırlama bağlantısı iste.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 52,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.a119546b11cf5401",
+      "source": "Sunucu işlemi kabul etmedi. Durumu yenileyip yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 248,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.a19c31dd2ef3c23e",
+      "source": "Destek ve uygulama hakkında",
+      "locations": [
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 58,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.a22e2a6ec0aab712",
+      "source": "İki tarafı tamamlanmış gerçek düelloda 10/10 doğru yap.",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 369,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.a4ad25e5ed6a2b91",
+      "source": "Kopyalanamadı. Oda kodunu elle paylaşabilirsin.",
+      "locations": [
+        {
+          "file": "src/features/live/LiveScreen.tsx",
+          "line": 337,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.a50967397da70774",
+      "source": "Bakır Esinti",
+      "locations": [
+        {
+          "file": "src/domain/profile/avatars.ts",
+          "line": 13,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.a52123b61b26547a",
+      "source": "Yardım",
+      "locations": [
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 57,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.a5793d351d0555de",
+      "source": "Yalnızca kazandığın en fazla üç rozeti vitrine ekleyebilirsin.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 195,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.a5afde0e9fba4c58",
+      "source": "E-posta adresini doğruladıktan sonra giriş yapabilirsin.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 57,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.a618ee1d154f26b7",
+      "source": "Bildirim yanıtı okunamadı.",
+      "locations": [
+        {
+          "file": "src/features/notifications/device.ts",
+          "line": 91,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.a65af73381159ca9",
+      "source": "Bildirim ayarları şu anda alınamıyor. Kayıtlı tercihlerin korunuyor; yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/notifications/PushProvider.tsx",
+          "line": 151,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.a7f2eba4b054353c",
+      "source": "Bu kullanıcı adına izin verilmiyor. Başka bir ad seç.",
+      "locations": [
+        {
+          "file": "src/features/online/usernames.ts",
+          "line": 12,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.a8bc1a5ccedbc0d7",
+      "source": "Bilgi ustası",
+      "locations": [
+        {
+          "file": "src/domain/scoring/progress.ts",
+          "line": 75,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.a9859591243a710d",
+      "source": "Kendine meydan okuyamazsın.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 197,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.a9f140f05d073469",
+      "source": "Çevrimiçi servis henüz yapılandırılmadı. Antrenman ve yerel demo kullanılabilir.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 221,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.aa1a4cf4c6971fea",
+      "source": "Bu set açıldığında başlayacak.",
+      "locations": [
+        {
+          "file": "src/features/achievements/presentation.ts",
+          "line": 15,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.aa3f20cf4a5db2cd",
+      "source": "Tarih ve gelenekler",
+      "locations": [
+        {
+          "file": "src/features/categories/category-visuals.ts",
+          "line": 63,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.aa49e18d719e5356",
+      "source": "Tek bir kategori seç.",
+      "locations": [
+        {
+          "file": "src/features/categories/preparation.ts",
+          "line": 106,
+          "kind": "presentation-property"
+        },
+        {
+          "file": "src/features/categories/preparation.ts",
+          "line": 124,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.aa9cd9aa17e5adec",
+      "source": "Bu oda dolu. En fazla 8 oyuncu katılabilir.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 184,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.ac4fb826f500af9a",
+      "source": "Gelişen",
+      "locations": [
+        {
+          "file": "src/domain/game/stages.ts",
+          "line": 13,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.accd032b0fa3de51",
+      "source": "Arkadaşların seni yarışmaya davet ettiğinde haber al.",
+      "locations": [
+        {
+          "file": "src/features/notifications/NotificationSettings.tsx",
+          "line": 27,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.acf79549ed6b3725",
+      "source": "Yeni hesap kaydı henüz açılmadı.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 53,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.ad92a417c6c629c1",
+      "source": "Çevrimiçi yarışmanın sonucu hazır olduğunda haber al.",
+      "locations": [
+        {
+          "file": "src/features/notifications/NotificationSettings.tsx",
+          "line": 33,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.af1a4102db6d14c9",
+      "source": "Bu kategori ve zorluk seviyesinde yeterli bağımsız soru yok.",
+      "locations": [
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 394,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.b01fcf00eb0cf3a6",
+      "source": "İlk adım",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 215,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/domain/scoring/progress.ts",
+          "line": 28,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.b0f87661b3c2ecd4",
+      "source": "Harika!",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 15,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.b2575c2dd0988ce8",
+      "source": "Arkadaşlık kaydı kaldırıldı.",
+      "locations": [
+        {
+          "file": "src/features/online/PlayersScreen.tsx",
+          "line": 107,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.b32a6cd0dabaa1af",
+      "source": "tamamlanmış canlı yarışma",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 142,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.b420b03f447c1abd",
+      "source": "Bildirim tercihlerini yönet",
+      "locations": [
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 48,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.b459f4a4b906ad09",
+      "source": "Bu doğrulama bağlantısı desteklenmiyor. Yeni bir bağlantı iste.",
+      "locations": [
+        {
+          "file": "src/features/online/verifyLink.ts",
+          "line": 109,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.b45f8b7ba4cd5846",
+      "source": "Bu ad uygun değil. Başka bir ad seç.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 172,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/safety/rules.ts",
+          "line": 33,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.b512036d6585e056",
+      "source": "Geliştirme soru havuzu",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 59,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.b59d676e2c2a1cc3",
+      "source": "Bildirim hedefi bu cihazda kaydedilemedi. Yeniden girişte bildirimi tekrar açman gerekebilir.",
+      "locations": [
+        {
+          "file": "src/features/notifications/usePendingPush.ts",
+          "line": 49,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.b61d1c546fe637cd",
+      "source": "Katıldığın odada oyun başladığında haber al.",
+      "locations": [
+        {
+          "file": "src/features/notifications/NotificationSettings.tsx",
+          "line": 39,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.b67f78040fd146bf",
+      "source": "Google oturumu doğrulanamadı. Yeniden giriş yap.",
+      "locations": [
+        {
+          "file": "src/features/online/useAuthCallback.ts",
+          "line": 140,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.b7db607d7cd0d47b",
+      "source": "Yarışma başlatılamadı.",
+      "locations": [
+        {
+          "file": "src/storage/GameProvider.tsx",
+          "line": 238,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.b8403413ba139b9b",
+      "source": "Arkadaşlık isteği reddedildi.",
+      "locations": [
+        {
+          "file": "src/features/online/notification-cards/useInboxFriends.ts",
+          "line": 66,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.b8403eeab02417b0",
+      "source": "Bilgi Şampiyonu",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 389,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.b867e8544d0e6022",
+      "source": "Gizlilik",
+      "locations": [
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 52,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.b8d51a35082e393c",
+      "source": "Silme tamamlandığı doğrulanamadı. Yeni bir kod isteyip tekrar dene. Giriş yapamıyorsan destek adresine ulaş.",
+      "locations": [
+        {
+          "file": "src/features/online/AccountDeletionScreen.tsx",
+          "line": 153,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.b986bd165ef06cf6",
+      "source": "En az iki oyuncu katılmalı ve herkes hazır olmalı.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 186,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.b9ed38d383f57961",
+      "source": "Taciz",
+      "locations": [
+        {
+          "file": "src/features/online/safety/rules.ts",
+          "line": 3,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.ba1eaaef9b1af1b9",
+      "source": "Demo işlem türü geçersiz.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 204,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 279,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.ba6de0abd054bbcf",
+      "source": "Açık, koyu veya sistem temasını seç",
+      "locations": [
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 38,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.ba80ecc4d214e58f",
+      "source": "Oyun Davetleri",
+      "locations": [
+        {
+          "file": "src/features/notifications/NotificationSettings.tsx",
+          "line": 26,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.ba9a53e6555ddc55",
+      "source": "Bu güzel sonucu yeni konular keşfederek pekiştir.",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 8,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.bb12c0ba12145d10",
+      "source": "Hatalar öğrenmenin bir parçası. Tekrar denediğinde daha iyi yapabilirsin!",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 45,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.bbdecd3a1adcb580",
+      "source": "Bu oyuncuyla zaten arkadaşsınız veya bekleyen bir isteğiniz var.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 211,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.bc61a6a935bea568",
+      "source": "E-posta Gönderilemedi",
+      "locations": [
+        {
+          "file": "src/features/online/AuthEmailScreen.tsx",
+          "line": 111,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.bcc27cbf01f8a801",
+      "source": "Web cihaz tokenı desteklenmiyor.",
+      "locations": [
+        {
+          "file": "src/features/notifications/device.web.ts",
+          "line": 12,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.bd9368a6db0db8fc",
+      "source": "Çevrimiçi sosyal işlemlerin kısıtlandı. Destek adresimizden inceleme isteyebilirsin.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 171,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.bfa8fc6f0a1cb62a",
+      "source": "Aktif hesap değişti; yeni hesabına dokunulmadı.",
+      "locations": [
+        {
+          "file": "src/features/online/appleDeletion.ts",
+          "line": 63,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.bfbfe38004100e96",
+      "source": "Yeni hesapların çevrimiçi erişimi henüz açılmadı.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 196,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.bfd60f7feec3057f",
+      "source": "Düelloda Tam İsabet",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 363,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.bffd5f1873ae17c8",
+      "source": "Öğrenme kitabı ve gelişim filizi",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 47,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.c079ee0f0bf79808",
+      "source": "Oturum depolamasına erişilemiyor. Yerel oyun kullanılabilir.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 121,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c080bc179708c4f2",
+      "source": "İlk yarışmanı tamamla.",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 221,
+          "kind": "presentation-property"
+        },
+        {
+          "file": "src/domain/scoring/progress.ts",
+          "line": 29,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.c080cfb9840ab9fb",
+      "source": "Çevrimiçi oturumun sona erdi. Yeniden giriş yap; yerel oyun kayıtların korunuyor.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 219,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c0cca05c1f4edbb0",
+      "source": "Yanıt güvenle saklanamadı. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/live/useLiveRoom.ts",
+          "line": 338,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c12189ffe877a8f0",
+      "source": "Google girişi sunucuda",
+      "locations": [
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 197,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c1229e469ac0b4e6",
+      "source": "Oyun sağlayıcısı bulunamadı.",
+      "locations": [
+        {
+          "file": "src/storage/GameProvider.tsx",
+          "line": 366,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/storage/GameProvider.tsx",
+          "line": 372,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/storage/GameProvider.tsx",
+          "line": 378,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c16e72bbca478950",
+      "source": "Bu giriş bağlantısı kullanılmış veya artık geçerli değil. E-postanı doğruladıysan giriş ekranından devam et; doğrulamadıysan yeni bir bağlantı iste.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 50,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c1ae97d506338d2b",
+      "source": "kovynelstudio@gmail.com",
+      "locations": [
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 222,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.c1bb782dc4f0a800",
+      "source": "Safir Gülümseme",
+      "locations": [
+        {
+          "file": "src/domain/profile/avatars.ts",
+          "line": 9,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c480f6e7ba622925",
+      "source": "doğru cevap",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 135,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c5382a68d204a31e",
+      "source": "Bulunabilir oyuncu bulunamadı.",
+      "locations": [
+        {
+          "file": "src/features/online/PlayersScreen.tsx",
+          "line": 78,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c5958de5bb39087a",
+      "source": "Çevrimiçi sıralama şu anda kullanılamıyor. Kişisel rekorların cihazında duruyor.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 178,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c5a06823c7fffadc",
+      "source": "Ramazan Bayramı",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 110,
+          "kind": "presentation-property"
+        },
+        {
+          "file": "src/features/categories/category-visuals.ts",
+          "line": 44,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.c5ebcf990d48411a",
+      "source": "Kalıcı, doğrulanmış bir çevrimiçi hesapla giriş yap.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 215,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c5fb5c5afec74e6d",
+      "source": "Yeni arkadaşlık isteğin var",
+      "locations": [
+        {
+          "file": "src/features/online/InboxProvider.tsx",
+          "line": 283,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c638ad4e86e76cc3",
+      "source": "Kazanıldı",
+      "locations": [
+        {
+          "file": "src/features/achievements/presentation.ts",
+          "line": 6,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.c71d831831f87eae",
+      "source": "İşlem zaman aşımına uğradı. Bağlantını kontrol edip yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 36,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/useAuthCallback.ts",
+          "line": 126,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.c78b6ae97800295e",
+      "source": "Profilini ve avatarını düzenle",
+      "locations": [
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 28,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.c7efb1801eea211f",
+      "source": "Google girişi tamamlanmadı. İzin ekranını kapattıysan yeniden deneyebilirsin. Yeni Google hesabının kapalı teste ayrıca yetkilendirilmesi gerekir.",
+      "locations": [
+        {
+          "file": "src/features/online/googleFlow.ts",
+          "line": 61,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c7f620c00074ac2a",
+      "source": "3–20 küçük harf, rakam veya alt çizgi kullan. Bu kullanıcı adına izin verilmiyor.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 205,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c83befe63a9dbaa7",
+      "source": "Kestane Işıltı",
+      "locations": [
+        {
+          "file": "src/domain/profile/avatars.ts",
+          "line": 11,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c9009d79e1250729",
+      "source": "Bu davet yanıtlanmış, iptal edilmiş veya süresi dolmuş.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 202,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c979e5ff10798b4f",
+      "source": "İlk Keşif",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 72,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.c9c9a6e52977a07e",
+      "source": "Kaynak ve yaş uygunluğu incelenmiş en az 100 bağımsız kolay soru henüz hazır değil. İnceleme tamamlanınca açılacak.",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 70,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.cb6ee317821e1f10",
+      "source": "Biraz daha pratikle çok daha iyi sonuçlar elde edebilirsin.",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 26,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.cb90c8e022bc2e8d",
+      "source": "Bayramın güzellikleri",
+      "locations": [
+        {
+          "file": "src/features/categories/category-visuals.ts",
+          "line": 45,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.cbdfea379f71c0df",
+      "source": "4 farklı kategoride odaklı tur tamamla.",
+      "locations": [
+        {
+          "file": "src/domain/scoring/progress.ts",
+          "line": 50,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.cd53667917771257",
+      "source": "Zorluk veya oyun aşamasından birini seç.",
+      "locations": [
+        {
+          "file": "src/features/categories/preparation.ts",
+          "line": 134,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.ce2af3f24236ca31",
+      "source": "kusursuz canlı tur",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 144,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.ce7e726ba927c399",
+      "source": "Kendi maçına rakip olarak katılamazsın.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 231,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.cef6fa9b8b393ee3",
+      "source": "Devam eden turu bitir veya turdan çık; ardından gizlilik seçeneklerini yeniden aç.",
+      "locations": [
+        {
+          "file": "src/features/ads/consentFlow.ts",
+          "line": 22,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.cf2e006254e9e1ca",
+      "source": "Düelloya Merhaba",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 338,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.cf5c064eddfc6f16",
+      "source": "Bu bildirim farklı bir hesaba ait. İlgili hesabınla giriş yapıp bildirimi yeniden açabilirsin.",
+      "locations": [
+        {
+          "file": "src/features/notifications/usePendingPush.ts",
+          "line": 92,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.d05cd3b50eb0429e",
+      "source": "Geçersiz hesap kimliği.",
+      "locations": [
+        {
+          "file": "src/features/online/deletionLocal.ts",
+          "line": 4,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.d09d63491f8264ab",
+      "source": "Çevrimiçi oturum kapandı. Yerel kayıtların korunuyor.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 98,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.d1491313d3bb25d3",
+      "source": "Doğrulama bağlantısı geçersiz veya süresi dolmuş. Yeni bağlantı iste.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 63,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.d1b4900d889a20e8",
+      "source": "Bu bağlantıda oturum bilgisi yok. E-postandaki bağlantıyı bu cihazda yeniden aç. Bağlantıyı başka cihazda tamamladıysan güvenli giriş için giriş ekranına dön.",
+      "locations": [
+        {
+          "file": "src/features/online/verifyLink.ts",
+          "line": 33,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.d25734134ba3bd93",
+      "source": "Meydan okumayı incele ve yanıtla.",
+      "locations": [
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 32,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.d2607d256aadb0ef",
+      "source": "Bu yanıt kilitli. Güncel durumu sunucudan yenile.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 234,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.d3cf6fea8cf21756",
+      "source": "Aktif hesabın değişti. Yeniden giriş yap.",
+      "locations": [
+        {
+          "file": "src/features/notifications/api.ts",
+          "line": 23,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.d428beaadb27a0a1",
+      "source": "Ses efektlerini ayarla",
+      "locations": [
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 33,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.d464d1dbb58e46fd",
+      "source": "farklı soru setli tur",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 134,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.d4c943e429c34183",
+      "source": "Demo işlemi yapılamadı.",
+      "locations": [
+        {
+          "file": "src/storage/DuelProvider.tsx",
+          "line": 131,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.d5df3708bc688543",
+      "source": "Tema",
+      "locations": [
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 37,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.d66b54f1f044460b",
+      "source": "Bir reklam izin işlemi devam ediyor. Bitmesini bekleyip yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/ads/consentFlow.ts",
+          "line": 20,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.d6863c4fe0801fa5",
+      "source": "EAS bildirim yapılandırması eksik.",
+      "locations": [
+        {
+          "file": "src/features/notifications/device.ts",
+          "line": 56,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.d6e732bade69d603",
+      "source": "Yedi Günlük Albüm",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 298,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.d71c13b70e8352b9",
+      "source": "Hesap İşlemi Tamamlanamadı",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 175,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.d88d8f0edd831c3e",
+      "source": "Bu set için içerik incelemesi henüz tamamlanmadı.",
+      "locations": [
+        {
+          "file": "src/features/categories/learning-options.ts",
+          "line": 93,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.d8b2e68f634c43d4",
+      "source": "canlı yarışma zaferi",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 143,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.d9d78696d2cec9f0",
+      "source": "Güvenli giriş bağlantısının süresi doldu. E-posta doğrulaman tamamlandıysa giriş ekranından devam et. Tamamlanmadıysa yeni bir doğrulama bağlantısı iste.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 48,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.da2015f744e9fe3d",
+      "source": "Yeni şifrenle giriş yapabilirsin.",
+      "locations": [
+        {
+          "file": "src/features/online/AuthCallbackScreen.tsx",
+          "line": 129,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.db8d19668c7cb6ee",
+      "source": "Oyuncu güvenliği servisi için sunucu güncellemesi bekleniyor.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 174,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.dbd417da03e1f50c",
+      "source": "İptal edildi",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 85,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.dcc6d05f2fdae791",
+      "source": "İlk Sayfa",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 183,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.dd6629974df704a5",
+      "source": "Bu davet için artık yanıt verilemez.",
+      "locations": [
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 50,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.ddf4e0485e4d986b",
+      "source": "Aynı oyuncu ikinci kez katılamaz.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 220,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.def74b564242aef1",
+      "source": "Doğrulama bağlantısı geçersiz. Yeni bir bağlantı iste.",
+      "locations": [
+        {
+          "file": "src/features/online/verifyLink.ts",
+          "line": 93,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/verifyLink.ts",
+          "line": 105,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.dfa4b83ea1a77065",
+      "source": "Cevap seçeneği geçersiz.",
+      "locations": [
+        {
+          "file": "src/domain/duel/machine.ts",
+          "line": 264,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e05168b86b45d56e",
+      "source": "Kayıt tamamlanamadı. Önceki verin korundu; yeniden kaydetmeyi deneyebilirsin.",
+      "locations": [
+        {
+          "file": "src/storage/GameProvider.tsx",
+          "line": 153,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e0a7fac386484a51",
+      "source": "Önce mevcut demo maçı tamamla veya iptal et.",
+      "locations": [
+        {
+          "file": "src/storage/DuelProvider.tsx",
+          "line": 164,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e0bfb909c51c6a7f",
+      "source": "Google dönüş bağlantısı geçersiz.",
+      "locations": [
+        {
+          "file": "src/features/online/googleFlow.ts",
+          "line": 25,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e137a2dcd6d93918",
+      "source": "medine şehri",
+      "locations": [
+        {
+          "file": "src/domain/game/concepts.ts",
+          "line": 41,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e1a9a7d6b8409562",
+      "source": "Bağlantını kontrol edip güncel soruyu yenile.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 320,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e203f78b1b4ac2f6",
+      "source": "Bu seçim şu anda oynanamıyor. Benzer soruları tekrarlamamak için başka kategori veya zorluk seç.",
+      "locations": [
+        {
+          "file": "src/features/categories/preparation.ts",
+          "line": 194,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e25174a281001f93",
+      "source": "Zümrüt Yolcu",
+      "locations": [
+        {
+          "file": "src/domain/profile/avatars.ts",
+          "line": 3,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e267d343821f264e",
+      "source": "Profil",
+      "locations": [
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 27,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.e3402c67b16c0519",
+      "source": "Peygamberimizin Hayatı ve Sahabe",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 20,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.e44acc22ab034bb5",
+      "source": "Servis durumuna ulaşılamadı.",
+      "locations": [
+        {
+          "file": "src/features/online/AccountDeletionScreen.tsx",
+          "line": 100,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e5103f9f34e7e631",
+      "source": "Şifre Kaydedilemedi",
+      "locations": [
+        {
+          "file": "src/features/online/AuthCallbackScreen.tsx",
+          "line": 135,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.e5349b41955a8970",
+      "source": "E-posta doğrulaması tamamlanamadı. Yeni bir doğrulama bağlantısı iste.",
+      "locations": [
+        {
+          "file": "src/features/online/verifyLink.ts",
+          "line": 139,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e54e99c657d80412",
+      "source": "E-posta uygulaması açılamadı. kovynelstudio@gmail.com adresine yazabilirsin; parola veya kod gönderme.",
+      "locations": [
+        {
+          "file": "src/features/online/AccountDeletionScreen.tsx",
+          "line": 250,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e58bf7bd0fcb4ac5",
+      "source": "Davetin süresi doldu",
+      "locations": [
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 101,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 106,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e61ad8b594b5f88b",
+      "source": "Reklam sağlayıcısı bulunamadı",
+      "locations": [
+        {
+          "file": "src/features/ads/AdProvider.tsx",
+          "line": 343,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e61bb17533a0d220",
+      "source": "Oturum değişti. Yeniden giriş yap.",
+      "locations": [
+        {
+          "file": "src/features/online/AccountDeletionScreen.tsx",
+          "line": 130,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e74d0195ee355ed5",
+      "source": "Arkadaşlık isteğin kabul edildi",
+      "locations": [
+        {
+          "file": "src/features/online/InboxProvider.tsx",
+          "line": 284,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 25,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.e79da27815a82e1f",
+      "source": "Bağlantı bu cihazın oturumuyla eşleşmiyor. E-posta başka cihazda doğrulanmış olabilir. Güvenli giriş için giriş ekranına dön veya bu cihazdan yeni bağlantı iste.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 44,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e7cd8ce32ba8703e",
+      "source": "Arkadaşlar ve oyunlar",
+      "locations": [
+        {
+          "file": "src/features/notifications/device.ts",
+          "line": 25,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e93619f3c942eacf",
+      "source": "Hemen Oyna için 10 soruluk geçerli zorluk dağılımı gerekir.",
+      "locations": [
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 301,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e93abddc79a59341",
+      "source": "Bağlantı geçersiz. E-postandaki bağlantıyı yeniden aç.",
+      "locations": [
+        {
+          "file": "src/features/online/verifyLink.ts",
+          "line": 78,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e954b15237c398ee",
+      "source": "Bu yarışma için uygulamanı güncellemen gerekiyor. Eski oyun kayıtların korunuyor.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 189,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.e9f400fbf91f7b5c",
+      "source": "Yarışma henüz tamamlanmadı.",
+      "locations": [
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 749,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.eac2714ad34fd818",
+      "source": "Âyetlerden dualara bir keşif",
+      "locations": [
+        {
+          "file": "src/domain/game/play-categories.ts",
+          "line": 14,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.eb6b8edc0b79f0a2",
+      "source": "Şikâyetin alındı. Kimliğin karşı oyuncuya gösterilmez.",
+      "locations": [
+        {
+          "file": "src/features/online/safety/PlayerSafetyActions.tsx",
+          "line": 57,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.ec1c597afad24cd1",
+      "source": "Demo başlatılamadı.",
+      "locations": [
+        {
+          "file": "src/storage/DuelProvider.tsx",
+          "line": 170,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.ec3f106d56618e69",
+      "source": "Az önce",
+      "locations": [
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 71,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.ecb2bd32c74b4024",
+      "source": "Bu aşama için hedef dağılımda 10 bağımsız soru yok. Başka konu veya aşama seç.",
+      "locations": [
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 432,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.ed87a023c1fd74c9",
+      "source": "Çevrimiçi hesabın hazırlanıyor…",
+      "locations": [
+        {
+          "file": "src/features/online/SocialProfile.tsx",
+          "line": 233,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.edd04957a4b9f02e",
+      "source": "Bu hesabın çevrimiçi erişimi kapalı. Hesap desteğiyle iletişime geç.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 223,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.eea0135f3b4ccb44",
+      "source": "Apple oturumu güvenle kaydedilemedi. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/appleAuth.ts",
+          "line": 124,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.ef582c96c8a2f5a5",
+      "source": "Çevrimiçi servis yapılandırılmadı.",
+      "locations": [
+        {
+          "file": "src/features/notifications/api.ts",
+          "line": 18,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.ef705fd710441d45",
+      "source": "İlk Canlı Yarışma",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 373,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.ef7c0260168aebd3",
+      "source": "Tercihin kaydedilemedi; önceki ayarın korundu.",
+      "locations": [
+        {
+          "file": "src/features/notifications/PushProvider.tsx",
+          "line": 235,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.efb9512c296a2b7b",
+      "source": "Altın yıldızlı başarı madalyası",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 19,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.efd65ba695652abd",
+      "source": "Google girişi sunucuda doğrulanamadı. Yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/googleAuth.ts",
+          "line": 256,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.effa203c011f7746",
+      "source": "Oturumun sona erdi. Yeni bir bağlantı iste veya yeniden giriş yap.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 41,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.f06edd4a17c199ec",
+      "source": "İşlem tamamlanamadı. Bağlantını kontrol edip yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/client.ts",
+          "line": 167,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.f0b974497250a8c0",
+      "source": "Düzenli pratik bilgilerini daha da kalıcı kılar.",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 18,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.f1035f6dd8956835",
+      "source": "Şifre en fazla 128 karakter olmalı.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 20,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.f16f2b14ff4a6a2e",
+      "source": "Düello daveti iptal edildi",
+      "locations": [
+        {
+          "file": "src/features/online/InboxProvider.tsx",
+          "line": 288,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 49,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.f20d5f02876bc477",
+      "source": "Çocuklar İçin hazırlanıyor: kaynak ve yaş uygunluğu incelemesi tamamlanmadı.",
+      "locations": [
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 538,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.f3526296cc3e0706",
+      "source": "Aktif hesap değişti. Yeniden giriş yap.",
+      "locations": [
+        {
+          "file": "src/features/online/appleDeletion.ts",
+          "line": 23,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.f384be52a6543d3d",
+      "source": "Hac Mevsimi",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 122,
+          "kind": "presentation-property"
+        },
+        {
+          "file": "src/features/categories/category-visuals.ts",
+          "line": 56,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.f3ccd634b3116450",
+      "source": "Muharrem ve Aşure",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 128,
+          "kind": "presentation-property"
+        },
+        {
+          "file": "src/features/categories/category-visuals.ts",
+          "line": 62,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.f4d682d80e04adda",
+      "source": "Çıkış tamamlanamadı. Bağlantını kontrol et.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineProvider.tsx",
+          "line": 237,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.f54b71184157ad80",
+      "source": "Bekleyen çevrimiçi yanıt kaydı bozuk. Sunucu kayıtları değiştirilmedi.",
+      "locations": [
+        {
+          "file": "src/features/online/OnlineScreen.tsx",
+          "line": 223,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.f5a8dfee927be39e",
+      "source": "Apple girişi zaten sürüyor.",
+      "locations": [
+        {
+          "file": "src/features/online/appleAuth.ts",
+          "line": 44,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.f772dc279d2dac7d",
+      "source": "Yarışma için tek bir geçerli kategori ve zorluk seç.",
+      "locations": [
+        {
+          "file": "src/domain/game/engine.ts",
+          "line": 539,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.f8b55ac7a6b6b51a",
+      "source": "Davetin durumunu ve maçını görüntüle.",
+      "locations": [
+        {
+          "file": "src/features/online/notifications.ts",
+          "line": 38,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.f8e6edaa18de7329",
+      "source": "Profil kaydı okunamadı.",
+      "locations": [
+        {
+          "file": "src/storage/schema.ts",
+          "line": 301,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.f962668bd3e28846",
+      "source": "Kovynel Studio",
+      "locations": [
+        {
+          "file": "src/branding/StudioIntro.tsx",
+          "line": 62,
+          "kind": "jsx-text"
+        }
+      ]
+    },
+    {
+      "key": "ui.f9f90de8766894f3",
+      "source": "Reklam izinlerini Ana Sayfa veya Ayarlar → Gizlilik ekranından açabilirsin.",
+      "locations": [
+        {
+          "file": "src/features/ads/consentFlow.ts",
+          "line": 30,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.fb64eb7756b0eff5",
+      "source": "Google girişini doğrulayamadık. Giriş ekranından yeniden dene.",
+      "locations": [
+        {
+          "file": "src/features/online/googleFlow.ts",
+          "line": 37,
+          "kind": "turkish-literal-needs-triage"
+        },
+        {
+          "file": "src/features/online/googleFlow.ts",
+          "line": 56,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.fc2cbca9acbe40bc",
+      "source": "Bildirimler",
+      "locations": [
+        {
+          "file": "src/features/settings/SettingsScreen.tsx",
+          "line": 47,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.fc2f35b195394ca0",
+      "source": "Yeni şifreni belirleyebilirsin.",
+      "locations": [
+        {
+          "file": "src/features/online/useAuthCallback.ts",
+          "line": 149,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.fca308cf9925c327",
+      "source": "İyi bir başlangıç!",
+      "locations": [
+        {
+          "file": "src/features/results/presentation.ts",
+          "line": 34,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.fd3bf96a0c769f3f",
+      "source": "Hesap işlemi tamamlanamadı. Bilgilerini ve bağlantını kontrol et.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 71,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.fe2fd2b7388efb7f",
+      "source": "Toplam 5 doğru cevaba ulaş.",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 232,
+          "kind": "presentation-property"
+        },
+        {
+          "file": "src/domain/scoring/progress.ts",
+          "line": 36,
+          "kind": "presentation-property"
+        }
+      ]
+    },
+    {
+      "key": "ui.fef43e2f04a5f8f1",
+      "source": "Bildirim ayarları sunucusuna ulaşılamıyor. Tercihlerin değiştirilmedi.",
+      "locations": [
+        {
+          "file": "src/features/notifications/api.ts",
+          "line": 8,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.ff0ac5c003b40445",
+      "source": "Şimdi zorluğunu seç. İlk tur için Kolay ile başlayabilirsin.",
+      "locations": [
+        {
+          "file": "src/features/categories/preparation.ts",
+          "line": 156,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.ff249e8e6cb0ad43",
+      "source": "E-posta ile giriş geçici olarak kullanılamıyor.",
+      "locations": [
+        {
+          "file": "src/features/online/account.ts",
+          "line": 39,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    },
+    {
+      "key": "ui.ff3fe6d8bf5ca8f0",
+      "source": "Keşif Hatırası",
+      "locations": [
+        {
+          "file": "src/domain/achievements/catalog.ts",
+          "line": 185,
+          "kind": "turkish-literal-needs-triage"
+        }
+      ]
+    }
+  ]
+}

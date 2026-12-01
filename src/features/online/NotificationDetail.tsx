@@ -1,3 +1,10 @@
+import { useLanguage } from "../../localization/LanguageProvider";
+import {
+  notificationCopyFor,
+  localizedChallengeStatus,
+  presentSocialText,
+} from "../../localization/social-presentation";
+import { PlayerSafetyActions } from "./safety/PlayerSafetyActions";
 import { replyFriendRequest } from "./friendRequests";
 import { getLevelFromXp } from "../../domain/scoring/levels";
 import React, { useCallback, useEffect, useRef, useState } from "react";
@@ -10,11 +17,7 @@ import { PublicAchievements } from "../achievements/PublicAchievements";
 import { useOnlineAuth } from "./OnlineProvider";
 import { useInbox } from "./InboxProvider";
 import { onlineMessage, onlineRequest } from "./client";
-import {
-  challengeStatus,
-  notificationCopy,
-  InboxSelection,
-} from "./notifications";
+import { challengeStatus, InboxSelection } from "./notifications";
 import type { Friendship, OnlineMatch } from "./types";
 export function NotificationDetail({
   selection,
@@ -23,6 +26,7 @@ export function NotificationDetail({
   selection: InboxSelection;
   onClose: () => void;
 }) {
+  const { t: tr, language } = useLanguage();
   const router = useRouter();
   const { fontScale } = useWindowDimensions();
   const { session } = useOnlineAuth(),
@@ -113,9 +117,13 @@ export function NotificationDetail({
       active = false;
     };
   }, [n, read]);
-  const status = challenge ? challengeStatus(challenge, now) : null;
+  const status = challenge
+    ? localizedChallengeStatus(challenge, language, now)
+    : null;
   const player = friendKind ? friend?.player : challenge?.player;
-  const title = n ? notificationCopy[n.kind].title : "Düello daveti";
+  const title = n
+    ? notificationCopyFor(n.kind, language).title
+    : tr("inbox.detail.duelInvite");
   const action = async (fn: () => Promise<void>) => {
     if (lock.current) return;
     lock.current = true;
@@ -140,8 +148,8 @@ export function NotificationDetail({
       setFriend(next);
       setNotice(
         accept
-          ? "Arkadaşlık isteği kabul edildi."
-          : "Arkadaşlık isteği reddedildi.",
+          ? tr("inbox.friend.acceptedDetail")
+          : tr("inbox.notice.friendDeclined"),
       );
       await inbox.refresh();
     });
@@ -152,19 +160,16 @@ export function NotificationDetail({
       if (reply === "cancel" ? !state.canCancel : !state.canReply) return;
       const next = await inbox.replyChallenge(challenge.id, reply);
       if (!next) {
-        if (alive.current)
-          setError(
-            "Davet güncellenemedi. Güncel durumu yenileyip yeniden dene.",
-          );
+        if (alive.current) setError(tr("inbox.notice.inviteFailed"));
         return;
       }
       if (alive.current)
         setNotice(
           reply === "accept"
-            ? "Davet kabul edildi. Maçını aşağıdan açabilirsin."
+            ? tr("inbox.notice.inviteAccepted")
             : reply === "decline"
-              ? "Davet reddedildi."
-              : "Davet iptal edildi.",
+              ? tr("inbox.notice.inviteDeclined")
+              : tr("inbox.notice.inviteCancelled"),
         );
       await inbox.refresh();
     });
@@ -176,7 +181,7 @@ export function NotificationDetail({
     <Dialog
       back
       visible
-      title={showProfile ? "Oyuncu Profili" : title}
+      title={showProfile ? tr("inbox.detail.playerProfile") : title}
       onClose={onClose}
       scrollable
     >
@@ -190,11 +195,23 @@ export function NotificationDetail({
             @{player.username}
           </Txt>
           <Txt size={14}>
-            Seviye {getLevelFromXp(player.xp)} · {player.xp} çevrimiçi XP
+            {tr("inbox.detail.onlineProgress", {
+              level: getLevelFromXp(player.xp),
+              xp: player.xp,
+            })}
           </Txt>
           <PublicAchievements player={player} />
+          <PlayerSafetyActions
+            key={`${actor}:${player.id}`}
+            actor={actor}
+            player={player}
+            onBlocked={() => {
+              void inbox.refresh();
+              onClose();
+            }}
+          />
           <TextAction
-            title="Bildirime Dön"
+            title={tr("inbox.detail.back")}
             onPress={() => setShowProfile(false)}
           />
         </View>
@@ -202,7 +219,7 @@ export function NotificationDetail({
         <View style={{ gap: 12 }}>
           {loading && (
             <Txt size={14} color={theme.muted}>
-              Ayrıntılar yükleniyor…
+              {tr("inbox.detail.loading")}
             </Txt>
           )}
           {!!player && (
@@ -218,17 +235,16 @@ export function NotificationDetail({
           )}
           {friendKind && !loading && !friend && !notice && !error && (
             <Txt size={14} color={theme.muted}>
-              Arkadaşlık kaydı artık bulunamıyor veya bu hesaba açık değil. Bu
-              bildirimden işlem yapılamaz.
+              {tr("inbox.detail.friendMissing")}
             </Txt>
           )}
           {friend && (
             <Txt size={14} style={{ textAlign: "center" }}>
               {friend.state === "accepted"
-                ? "Arkadaşlık isteği kabul edilmiş."
+                ? tr("inbox.detail.friendAccepted")
                 : friend.incoming
-                  ? "Sana arkadaşlık isteği gönderdi."
-                  : "Gönderdiğin istek yanıt bekliyor."}
+                  ? tr("inbox.detail.friendIncoming")
+                  : tr("inbox.detail.friendWaiting")}
             </Txt>
           )}
           {friend?.state === "pending" && friend.incoming && (
@@ -236,7 +252,7 @@ export function NotificationDetail({
               <Button
                 fill
                 compact
-                title="Reddet"
+                title={tr("social.decline")}
                 variant="outline"
                 disabled={busy || loading}
                 onPress={() => void friendReply(false)}
@@ -244,7 +260,7 @@ export function NotificationDetail({
               <Button
                 fill
                 compact
-                title="Kabul Et"
+                title={tr("social.accept")}
                 disabled={busy || loading}
                 loading={busy}
                 onPress={() => void friendReply(true)}
@@ -253,8 +269,7 @@ export function NotificationDetail({
           )}
           {!!challengeId && !challenge && (
             <Txt size={14} color={theme.muted}>
-              Davet artık listede bulunamıyor veya bu hesaba açık değil.
-              Yenileyip tekrar kontrol edebilirsin.
+              {tr("inbox.detail.inviteMissing")}
             </Txt>
           )}
           {!!status && (
@@ -267,8 +282,8 @@ export function NotificationDetail({
               <Button
                 fill
                 compact
-                title="Reddet"
-                accessibilityLabel="Düelloyu Reddet"
+                title={tr("social.decline")}
+                accessibilityLabel={tr("inbox.detail.declineDuel")}
                 variant="outline"
                 disabled={busy || inbox.busy}
                 onPress={() => void challengeReply("decline")}
@@ -276,8 +291,8 @@ export function NotificationDetail({
               <Button
                 fill
                 compact
-                title="Kabul Et"
-                accessibilityLabel="Düelloyu Kabul Et"
+                title={tr("social.accept")}
+                accessibilityLabel={tr("inbox.detail.acceptDuel")}
                 disabled={busy || inbox.busy}
                 loading={busy || inbox.busy}
                 onPress={() => void challengeReply("accept")}
@@ -286,7 +301,7 @@ export function NotificationDetail({
           )}
           {status?.canCancel && (
             <TextAction
-              title="Düello Davetini İptal Et"
+              title={tr("inbox.detail.cancelDuel")}
               disabled={busy || inbox.busy}
               onPress={() => void challengeReply("cancel")}
             />
@@ -295,8 +310,8 @@ export function NotificationDetail({
             <Button
               title={
                 challenge.matchState === "completed"
-                  ? "Sonuçları Gör"
-                  : "Maçı Gör"
+                  ? tr("inbox.detail.results")
+                  : tr("inbox.detail.match")
               }
               disabled={busy}
               onPress={() => {
@@ -312,24 +327,26 @@ export function NotificationDetail({
             <View style={{ gap: 12 }}>
               <Txt size={14} weight="semibold">
                 {match.state === "completed"
-                  ? "Yarışma tamamlandı."
+                  ? tr("inbox.detail.completed")
                   : match.state === "expired"
-                    ? "Maçın süresi doldu."
+                    ? tr("inbox.detail.expired")
                     : match.state === "cancelled"
-                      ? "Maç iptal edildi."
-                      : "Maç henüz tamamlanmadı."}
+                      ? tr("inbox.detail.cancelled")
+                      : tr("inbox.detail.incomplete")}
               </Txt>
               {match.players.map((p) => (
                 <Txt size={14} key={p.slot}>
                   {p.name}
                   {match.state === "completed" && p.score !== null
-                    ? ` · ${p.score} puan`
+                    ? ` · ${tr("inbox.detail.score", { score: p.score })}`
                     : ""}
                 </Txt>
               ))}
               <Button
                 title={
-                  match.state === "completed" ? "Sonuçları Gör" : "Maçı Gör"
+                  match.state === "completed"
+                    ? tr("inbox.detail.results")
+                    : tr("inbox.detail.match")
                 }
                 disabled={busy}
                 onPress={() => {
@@ -344,7 +361,7 @@ export function NotificationDetail({
           )}
           {!!player && (
             <TextAction
-              title="Profili Gör"
+              title={tr("inbox.detail.profile")}
               disabled={busy}
               onPress={() => setShowProfile(true)}
             />
@@ -355,16 +372,16 @@ export function NotificationDetail({
               accessibilityLiveRegion="polite"
               color={theme.success}
             >
-              {notice}
+              {presentSocialText(language, notice)}
             </Txt>
           )}
           {!!error && (
             <View style={{ gap: 4 }}>
               <Txt size={13} accessibilityRole="alert" color={theme.danger}>
-                {error}
+                {presentSocialText(language, error)}
               </Txt>
               <TextAction
-                title="Durumu yenile"
+                title={tr("inbox.detail.refresh")}
                 disabled={busy || loading}
                 onPress={() =>
                   void action(async () => {
@@ -378,11 +395,10 @@ export function NotificationDetail({
           {readState === "failed" && (
             <View style={{ gap: 4 }}>
               <Txt size={12} accessibilityRole="alert" color={theme.danger}>
-                Okundu bilgisi güncellenemedi. Bildirim sayısı henüz
-                doğrulanmadı.
+                {tr("inbox.detail.readFailed")}
               </Txt>
               <TextAction
-                title="Okundu bilgisini yeniden dene"
+                title={tr("inbox.detail.retryRead")}
                 onPress={() => {
                   if (!n) return;
                   setRead("pending");

@@ -29,6 +29,18 @@ export function createGooglePkceClient(
     },
   });
 }
+// A non-persistent transport verifies native identity proof before the shared session changes.
+export function createIdentityTokenClient() {
+  if (!onlineConfigured) return null;
+  return createClient(url, key, {
+    global: { fetch: authFetch },
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+  });
+}
 // Bound Auth network waits too; callback UI must not depend on an endless fetch.
 async function authFetch(input: RequestInfo | URL, init?: RequestInit) {
   const controller = new AbortController();
@@ -114,16 +126,18 @@ export async function onlineRequest<T>(
         },
         body: JSON.stringify({
           operation,
-          body: [
-            "create",
-            "get",
-            "start",
-            "answer",
-            "expire",
-            "challenge_reply",
-          ].includes(operation)
-            ? { ...body, timingVersion: 2 }
-            : body,
+          body: operation.startsWith("room_")
+            ? { ...body, timingVersion: 3 }
+            : [
+                  "create",
+                  "get",
+                  "start",
+                  "answer",
+                  "expire",
+                  "challenge_reply",
+                ].includes(operation)
+              ? { ...body, timingVersion: 2 }
+              : body,
         }),
         signal: controller.signal,
       },
@@ -154,6 +168,14 @@ export function onlineMessage(error: unknown) {
   if (!(error instanceof OnlineError))
     return "İşlem tamamlanamadı. Bağlantını kontrol edip yeniden dene.";
   const messages: Record<string, string> = {
+    PLAYER_UNAVAILABLE: "Bu oyuncuyla yeni bağlantı kurulamıyor.",
+    SOCIAL_RESTRICTED:
+      "Çevrimiçi sosyal işlemlerin kısıtlandı. Destek adresimizden inceleme isteyebilirsin.",
+    PROFILE_CONTENT_REJECTED: "Bu ad uygun değil. Başka bir ad seç.",
+    SAFETY_NOT_READY:
+      "Oyuncu güvenliği servisi için sunucu güncellemesi bekleniyor.",
+    REPORT_RATE_LIMIT:
+      "Günlük şikâyet sınırına ulaştın. Acil bir durum için destek adresimize yaz.",
     LEADERBOARD_NOT_READY:
       "Çevrimiçi sıralama şu anda kullanılamıyor. Kişisel rekorların cihazında duruyor.",
     LIVE_NOT_READY:

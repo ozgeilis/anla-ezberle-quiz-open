@@ -1,0 +1,725 @@
+[
+  {
+    "id": "new74-quran-002",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "94e066513091302cb0b5fc45b1497b35ca098e25ea3f13a11c0df4fe938c6773",
+    "question": "Which two qualities are specified together for food in Al-Baqarah 2:168?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Expensive and rare"
+      },
+      {
+        "id": "o2",
+        "text": "Lawful and wholesome"
+      },
+      {
+        "id": "o3",
+        "text": "Only local and seasonal"
+      },
+      {
+        "id": "o4",
+        "text": "Sweet and filling"
+      }
+    ],
+    "explanation": "The passage emphasizes lawfulness and wholesomeness in food, not availability alone.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-003",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "18459b196a6cb2b1ccdee598c5d2835863a979aa60a8596992a5d1865eb7795b",
+    "question": "Which means of unjustly obtaining another person's property is particularly forbidden in Al-Baqarah 2:188?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Setting a repayment date for a loan"
+      },
+      {
+        "id": "o2",
+        "text": "Seeking both parties' consent in a sale"
+      },
+      {
+        "id": "o3",
+        "text": "Passing wealth to officials to secure an advantage"
+      },
+      {
+        "id": "o4",
+        "text": "Sharing the profit of a partnership"
+      }
+    ],
+    "explanation": "The verse treats giving benefits to officials to secure unjust gain as a violation of the protection of property.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retains the officials/illicit-benefit mechanism in the frozen source; do not widen the statement to every legitimate payment.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-004",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "5a8ac93a99f6538bba586553dfc231bd42e606289168a3652d23729eb61f9b76",
+    "question": "What function do the lunar crescents serve for people and Hajj in Al-Baqarah 2:189?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Showing the exact direction of travel"
+      },
+      {
+        "id": "o2",
+        "text": "Determining the number of acts of worship"
+      },
+      {
+        "id": "o3",
+        "text": "Starting only the night prayer"
+      },
+      {
+        "id": "o4",
+        "text": "Marking times"
+      }
+    ],
+    "explanation": "The moon's phases serve as a measure of time for people and for determining the time of Hajj.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-005",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "bf9745c17046633732f679eb534d7baa9a0725c532aa75441a0a9a4aaa355f3c",
+    "question": "According to Al-Baqarah 2:216, which conclusion cannot be drawn from liking or disliking something?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Everything one likes must be good"
+      },
+      {
+        "id": "o2",
+        "text": "People may not want certain things"
+      },
+      {
+        "id": "o3",
+        "text": "Human knowledge is limited"
+      },
+      {
+        "id": "o4",
+        "text": "Allah knows what people do not know"
+      }
+    ],
+    "explanation": "A person may like something without seeing its harm or dislike something without seeing its benefit.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-006",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "aa1868ac75da3494a474d6ac34d275811d05f1f2879d0a654517eecbd1ee53e5",
+    "question": "What does Al-Baqarah 2:280 require towards someone who currently lacks the means to repay a debt?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Immediately transfer the debt to someone else"
+      },
+      {
+        "id": "o2",
+        "text": "Allow time until their financial situation improves"
+      },
+      {
+        "id": "o3",
+        "text": "Increase the debt in every case"
+      },
+      {
+        "id": "o4",
+        "text": "Publicize their repayment difficulties"
+      }
+    ],
+    "explanation": "A debtor facing financial difficulty is granted time; forgiving the debt is also encouraged separately.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-007",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "ceca05771e7b95c8f9ba6136721dadacf4d28fdfa4efe4154b935ff6ca44be2b",
+    "question": "In Aal Imran 3:92, attaining goodness is linked with giving from which things?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Things one does not need"
+      },
+      {
+        "id": "o2",
+        "text": "Items that have been lent out"
+      },
+      {
+        "id": "o3",
+        "text": "Things one loves"
+      },
+      {
+        "id": "o4",
+        "text": "Things whose value is not yet known"
+      }
+    ],
+    "explanation": "The ability to share what one personally values illustrates the worth of giving.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-008",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1dfd7a54485f29c03dd022f4b46004581c31f64038073f47d23ef18e0354f8b9",
+    "question": "What kind of group does Aal Imran 3:104 call for within society?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "One that puts past events in order"
+      },
+      {
+        "id": "o2",
+        "text": "One that gathers society's property in one place"
+      },
+      {
+        "id": "o3",
+        "text": "One that records journeys and draws maps"
+      },
+      {
+        "id": "o4",
+        "text": "One that calls to good, enjoins right and discourages wrong"
+      }
+    ],
+    "explanation": "The verse also expresses supporting good and discouraging wrong as a social responsibility.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-009",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "ea137ef987745719a6cd4c7020b2fdae52997050152a30277383d26fa888c5bb",
+    "question": "What is presented together as signs for people of understanding in Aal Imran 3:190?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The creation of the heavens and earth and the alternation of night and day"
+      },
+      {
+        "id": "o2",
+        "text": "Wind-driven clouds and falling rain"
+      },
+      {
+        "id": "o3",
+        "text": "Ships at sea and creatures on land"
+      },
+      {
+        "id": "o4",
+        "text": "The variety of plants and colors of produce"
+      }
+    ],
+    "explanation": "The verse directs people to reflect on creation and the order of time.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-010",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "28a82f92dff4b15586a1cf157a2c145a01bdbba6037eafcb3a1eeb5bcdf3b12c",
+    "question": "According to An-Nisa 4:86, how should a greeting be answered?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Only if the person greeting is the same age"
+      },
+      {
+        "id": "o2",
+        "text": "With an equal or better greeting"
+      },
+      {
+        "id": "o3",
+        "text": "Only if one already knows the other person"
+      },
+      {
+        "id": "o4",
+        "text": "With a shorter and less attentive response"
+      }
+    ],
+    "explanation": "Rather than leaving a greeting unanswered, an equal or better response is recommended.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-011",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "3eca2cb124f151e5d2e8e858f12338967b14739a6216429c87e4a31b5b59f3b4",
+    "question": "Whose situation is excepted in An-Nisa 4:148's statement about speaking evil openly?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Someone holding high public office"
+      },
+      {
+        "id": "o2",
+        "text": "Someone with a large audience"
+      },
+      {
+        "id": "o3",
+        "text": "Someone who has been wronged"
+      },
+      {
+        "id": "o4",
+        "text": "Someone wealthier than the other person"
+      }
+    ],
+    "explanation": "The verse excepts the situation of a wronged person; the exception is not a privilege based on office or wealth.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-012",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "883084ed7d883a472d97645cf938d6e538e0a91a8c782f6eea2c0e43cf194f3f",
+    "question": "To what is saving one person's life compared in Al-Ma'idah 5:32?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Helping only a close relative"
+      },
+      {
+        "id": "o2",
+        "text": "Repaying a debt on time"
+      },
+      {
+        "id": "o3",
+        "text": "Completing a journey safely"
+      },
+      {
+        "id": "o4",
+        "text": "Saving the lives of all people"
+      }
+    ],
+    "explanation": "The part of the verse concerning saving life places immense value on protecting a single human life.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Preserves the life-saving comparison without inventing or omitting an alleged new textual quotation.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-013",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "cba9edc5aae64022acaaad9db41bfc2d47748750bb2469679b100458dfdc4326",
+    "question": "Which pair is identified as a social harm caused by intoxicants and gambling in Al-Ma'idah 5:91?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Enmity and hatred"
+      },
+      {
+        "id": "o2",
+        "text": "Poverty and illness"
+      },
+      {
+        "id": "o3",
+        "text": "Fear and despair"
+      },
+      {
+        "id": "o4",
+        "text": "Showing off and miserliness"
+      }
+    ],
+    "explanation": "The verse describes intoxicants and gambling creating enmity and hatred between people and distracting them from remembering Allah and from Salah.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-014",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "4a233adc4442660049044440393fc31189a9de3b02216391234b6bf97aea7c16",
+    "question": "Why does Al-An'am 6:108 warn against insulting what others worship?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "So that people learn about no beliefs"
+      },
+      {
+        "id": "o2",
+        "text": "To avoid prompting them to insult Allah in hostility"
+      },
+      {
+        "id": "o3",
+        "text": "So that every belief is considered identical"
+      },
+      {
+        "id": "o4",
+        "text": "So that nothing is said about belief"
+      }
+    ],
+    "explanation": "The warning draws attention to the reciprocal hostility that an insulting approach can provoke.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-015",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "eb952513b577d6d5213deeacafdd2def7fa80df33d90ad828a50668196cfc61d",
+    "question": "Which two feelings should accompany supplication to Allah in Al-A'raf 7:56?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Pride and rivalry"
+      },
+      {
+        "id": "o2",
+        "text": "Anger and jealousy"
+      },
+      {
+        "id": "o3",
+        "text": "Fear and hope"
+      },
+      {
+        "id": "o4",
+        "text": "Indifference and ease"
+      }
+    ],
+    "explanation": "Supplication combines a responsible sense of fear with hope in Allah's mercy.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-016",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "9e5c6686c6ca42089d27dcb5d611c5f5ede1cee48238f7a11377e594d330a21c",
+    "question": "Against which consequence of discord does Al-Anfal 8:46 warn?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Changes in trade routes"
+      },
+      {
+        "id": "o2",
+        "text": "Increased spending"
+      },
+      {
+        "id": "o3",
+        "text": "Longer journeys"
+      },
+      {
+        "id": "o4",
+        "text": "Loss of strength and success"
+      }
+    ],
+    "explanation": "Quarreling weakens those who should act together; the verse also counsels patience.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-017",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "2ab25ab065dbea283ba9a9d58dc1a3388ddeff7309bd818005add6a828101794",
+    "question": "After hearing Allah's words, where must a polytheist who seeks protection be taken in At-Tawbah 9:6?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "To a place where they will be safe"
+      },
+      {
+        "id": "o2",
+        "text": "Always to the army's location"
+      },
+      {
+        "id": "o3",
+        "text": "To any desert outside Makkah"
+      },
+      {
+        "id": "o4",
+        "text": "To wherever protection was requested"
+      }
+    ],
+    "explanation": "After granting protection, the verse also requires ensuring that the person reaches a safe place.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-018",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d731cab67ef415bd112ce5304dd2a26b9d4ab52097fb4089d3ae08bb8e3a1c22",
+    "question": "In Ar-Ra'd 13:11, a change in a people's condition is associated with what change by that people?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Changing the region where they live"
+      },
+      {
+        "id": "o2",
+        "text": "Changing what is within themselves"
+      },
+      {
+        "id": "o3",
+        "text": "Changing the names of former rulers"
+      },
+      {
+        "id": "o4",
+        "text": "Changing the starting point of the calendar"
+      }
+    ],
+    "explanation": "The verse emphasizes people's own condition in relation to social change; it is not merely a promise of material wealth.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-019",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "e25354e6ab6dcd189c30398286f11cbb851031fd43f2417d139f8536966d6690",
+    "question": "To what kind of tree is a good word compared in Ibrahim 14:24?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "One with a crooked trunk and bitter fruit"
+      },
+      {
+        "id": "o2",
+        "text": "One with dry branches and fallen leaves"
+      },
+      {
+        "id": "o3",
+        "text": "One with firm roots and branches reaching towards the sky"
+      },
+      {
+        "id": "o4",
+        "text": "One uprooted and without roots"
+      }
+    ],
+    "explanation": "The tree's firm roots and rising branches convey stability and growth in the comparison with a good word.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-020",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "10ecc970a3440ced6f3ac35efa3f13c950442f8121e9c70b1bf2e3e6692d3ce4",
+    "question": "Whom does An-Nahl 16:43 advise asking about something one does not know?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Older people"
+      },
+      {
+        "id": "o2",
+        "text": "Well-connected people"
+      },
+      {
+        "id": "o3",
+        "text": "Powerful people"
+      },
+      {
+        "id": "o4",
+        "text": "People with knowledge"
+      }
+    ],
+    "explanation": "The verse directs someone seeking to learn what they do not know to people with knowledge. The question concerns this explicit advice.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "The question isolates the stated advice to ask people of knowledge; full verse context requires separate review.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-021",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "82528743ea167bd23a9ac1d0aeba9ea114ac3872d97a9a5cc0ae8212ad55d57d",
+    "question": "According to Al-Baqarah 2:177, righteousness is not merely which action?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Turning one's face east or west"
+      },
+      {
+        "id": "o2",
+        "text": "Believing and helping those in need"
+      },
+      {
+        "id": "o3",
+        "text": "Keeping one's word after making a promise"
+      },
+      {
+        "id": "o4",
+        "text": "Being patient in hardship"
+      }
+    ],
+    "explanation": "The verse does not reduce righteousness to a change of direction; it lists faith, sharing, worship, faithfulness to promises and patience together.",
+    "batchId": "quran-023-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

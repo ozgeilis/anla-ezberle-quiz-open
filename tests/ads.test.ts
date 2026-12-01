@@ -6,7 +6,6 @@ import { resolveAdBuild, googleSampleApps } from "../config/admob.js";
 import {
   AD_INTERVAL_MS,
   canOfferInterstitial,
-  mayPrepareAdConsent,
   defaultAdPreferences,
   parseAdPreferences,
 } from "../src/features/ads/adPolicy";
@@ -157,7 +156,7 @@ test("UMP geography override requires an explicit test development configuration
   );
   assert.match(
     readFileSync(absolute("src/features/ads/adConfig.ts"), "utf8"),
-    /consentDebugEea: __DEV__ &&/,
+    /resolveRuntimeAds\(Platform.OS, build, __DEV__\)/,
   );
 });
 const eligible = () => ({
@@ -171,7 +170,6 @@ const eligible = () => ({
   busy: false,
   preferences: {
     ...defaultAdPreferences,
-    adultConfirmed: true,
     testAdsAllowed: true,
   },
   now: 1_000_000,
@@ -231,13 +229,55 @@ test("no advertising during gameplay, review, auth, rooms, deletion, intro or ba
     { saved: false },
   ])
     assert.equal(canOfferInterstitial({ ...input, ...change }), false);
-  for (const p of [
-    defaultAdPreferences,
-    { ...input.preferences, adultConfirmed: false },
-    { ...input.preferences, testAdsAllowed: false },
-    { ...input.preferences, consumedResults: [input.resultId] },
-  ])
+  for (const p of [{ ...input.preferences, consumedResults: [input.resultId] }])
     assert.equal(canOfferInterstitial({ ...input, preferences: p }), false);
+});
+
+test("iOS tries every second saved round before results; Android cadence is unchanged", () => {
+  const input = {
+    ...eligible(),
+    platform: "ios",
+    trigger: "round-complete" as const,
+    path: "/quiz",
+    completedRounds: 2,
+    monotonicElapsedMs: 0,
+    preferences: { ...eligible().preferences, lastPresentedAt: 1_000_000 },
+  };
+  assert.equal(canOfferInterstitial(input), true);
+  assert.equal(
+    canOfferInterstitial({
+      ...input,
+      trigger: "results-exit",
+      path: "/results",
+    }),
+    false,
+  );
+  assert.equal(canOfferInterstitial({ ...input, playing: true }), false);
+  assert.equal(canOfferInterstitial({ ...input, completedRounds: 0 }), false);
+  for (const completedRounds of [1, 3, 5])
+    assert.equal(canOfferInterstitial({ ...input, completedRounds }), false);
+  assert.equal(canOfferInterstitial({ ...input, platform: "android" }), false);
+  assert.equal(
+    canOfferInterstitial({
+      ...input,
+      completedRounds: 4,
+      resultId: "next-round",
+    }),
+    true,
+  );
+  for (const change of [
+    { ready: false },
+    { saved: false },
+    { playing: true },
+    { busy: true },
+    { foreground: false },
+    { path: "/results" },
+    {
+      preferences: { ...input.preferences, consumedResults: [input.resultId] },
+    },
+  ]) {
+    assert.equal(canOfferInterstitial({ ...input, ...change }), false);
+  }
 });
 
 function port() {
@@ -366,17 +406,28 @@ test("web runtime has no native SDK import and no reward API exists", () => {
   assert.equal(runtime.includes("sdk.TestIds.INTERSTITIAL"), true);
 });
 
-test("unknown/minor age cannot even start UMP; adults can reopen privacy after local opt-out", () => {
-  const p = { ...defaultAdPreferences, testAdsAllowed: true };
-  assert.equal(mayPrepareAdConsent(p, false), false);
-  assert.equal(mayPrepareAdConsent(p, true), false);
-  assert.equal(
-    mayPrepareAdConsent(
-      { ...p, adultConfirmed: true, testAdsAllowed: false },
-      true,
-    ),
-    true,
-  );
+test("no age or opt-in gate: unknown-age users reach ads only through SDK readiness", () => {
+  for (const raw of [
+    null,
+    JSON.stringify({ testAdsAllowed: false }),
+    JSON.stringify({ adultConfirmed: false }),
+    JSON.stringify({ adultConfirmed: true }),
+  ]) {
+    const preferences = parseAdPreferences(raw);
+    assert.equal("adultConfirmed" in preferences, false);
+    assert.equal(canOfferInterstitial({ ...eligible(), preferences }), true);
+    // Local preferences never override an unresolved or denied UMP/ATT decision.
+    assert.equal(
+      canOfferInterstitial({ ...eligible(), preferences, ready: false }),
+      false,
+    );
+  }
+  const provider = readFileSync("src/features/ads/AdProvider.tsx", "utf8");
+  assert.equal(provider.includes("adultConfirmed"), false);
+  assert.equal(provider.includes("AdTransitionDialog"), false);
+  const runtime = readFileSync("src/features/ads/runtime.native.tsx", "utf8");
+  assert.match(runtime, /requestNonPersonalizedAdsOnly: true/);
+  assert.match(runtime, /MaxAdContentRating\.G/);
 });
 test("actual Metro resolver selects native GMA on Android/iOS and safe web code on web", () => {
   const require = createRequire(import.meta.url);

@@ -1,8 +1,21 @@
 import type { ConfigContext, ExpoConfig } from "expo/config";
 import { existsSync, readFileSync } from "node:fs";
 import { resolveAdBuild } from "./config/admob.js";
+import { resolveIosBuild } from "./config/ios.js";
+import brandAssets from "./config/brand-assets.json";
+import iosSkAdNetworkItems from "./config/ios-skadnetwork.json";
 export default function ({ config }: ConfigContext): ExpoConfig {
   const ads = resolveAdBuild(process.env);
+  const ios = resolveIosBuild(process.env, config.ios?.bundleIdentifier);
+  const releaseVersion = process.env.RELEASE_APP_VERSION;
+  if (
+    releaseVersion &&
+    (!/^\d+\.\d+\.\d+$/.test(releaseVersion) ||
+      !(ios.storeDistribution || ads.androidRelease))
+  )
+    throw Error(
+      "Release version requires an explicit iOS/Android release configuration",
+    );
   const file = process.env.GOOGLE_SERVICES_JSON;
   if (file) {
     if (!existsSync(file))
@@ -27,10 +40,83 @@ export default function ({ config }: ConfigContext): ExpoConfig {
     ...config,
     name: config.name!,
     slug: config.slug!,
-    extra: { ...config.extra, ads },
+    locales: {
+      ...config.locales,
+      tr: "./src/localization/native/tr.json",
+      en: "./src/localization/native/en.json",
+    },
+    ...((["production", "qa"].includes(
+      process.env.ANDROID_BUILD_TARGET ?? "",
+    ) ||
+      ["android-production", "android-production-qa"].includes(
+        process.env.EAS_BUILD_PROFILE ?? "",
+      )) &&
+    process.env.EAS_BUILD_PLATFORM !== "ios"
+      ? { version: "0.1.2" }
+      : {}),
+    ...(releaseVersion ? { version: releaseVersion } : {}),
+    icon: `./${brandAssets.outputs.icon}`,
+    web: {
+      ...config.web,
+      name: config.name!,
+      favicon: `./${brandAssets.outputs.favicon}`,
+    },
+    extra: {
+      ...config.extra,
+      ads,
+      appleAuthentication: ios.appleAuthentication,
+      ...(ios.googleIosClientId
+        ? { googleIosClientId: ios.googleIosClientId }
+        : {}),
+    },
+    ios: {
+      ...config.ios,
+      icon: `./${brandAssets.outputs.icon}`,
+      bundleIdentifier: ios.bundleIdentifier,
+      ...(ios.appleTeamId ? { appleTeamId: ios.appleTeamId } : {}),
+      ...(ios.appleAuthentication ? { usesAppleSignIn: true } : {}),
+      // GoogleSignIn requires its reversed client ID as a registered URL scheme.
+      ...(ios.googleIosUrlScheme ? { scheme: [ios.googleIosUrlScheme] } : {}),
+      infoPlist: {
+        ...config.ios?.infoPlist,
+        CFBundleDisplayName: config.name!,
+        ITSAppUsesNonExemptEncryption: false,
+        // Native fallback when none of the OS-preferred languages is supported.
+        CFBundleDevelopmentRegion: "en",
+        CFBundleAllowMixedLocalizations: true,
+      },
+    },
     plugins: [
-      ...(config.plugins ?? []),
+      [
+        "expo-localization",
+        { supportedLocales: { ios: ["tr", "en"], android: ["tr", "en"] } },
+      ],
+      ...(config.plugins ?? []).map((plugin) => {
+        if (!Array.isArray(plugin)) return plugin;
+        if (plugin[0] === "expo-splash-screen")
+          return [
+            plugin[0],
+            {
+              ...plugin[1],
+              image: `./${brandAssets.outputs.splash}`,
+              dark: {
+                ...plugin[1]?.dark,
+                image: `./${brandAssets.outputs.splash}`,
+              },
+            },
+          ] as [string, Record<string, unknown>];
+        if (ios.storeDistribution && plugin[0] === "expo-notifications")
+          return [plugin[0], { ...plugin[1], mode: "production" }] as [
+            string,
+            Record<string, unknown>,
+          ];
+        return plugin;
+      }),
+      ...(ios.appleAuthentication ? ["expo-apple-authentication"] : []),
       "./plugins/with-admob-workmanager.js",
+      ...(ios.googleIosClientId
+        ? ["./plugins/with-google-signin-modular-headers.js"]
+        : []),
       [
         "react-native-google-mobile-ads",
         {
@@ -40,12 +126,24 @@ export default function ({ config }: ConfigContext): ExpoConfig {
           delayAppMeasurementInit: true,
           optimizeInitialization: true,
           optimizeAdLoading: true,
+          ...(ads.platform === "ios" && ads.mode !== "off"
+            ? {
+                userTrackingUsageDescription:
+                  "İzninizle cihaz tanımlayıcıları reklamların sunulması ve ölçülmesi için Google ile paylaşılır. İzin vermeden oyuna devam edebilirsiniz.",
+                skAdNetworkItems: iosSkAdNetworkItems,
+              }
+            : {}),
         },
       ],
     ],
     android: {
       ...config.android,
-      // This test-only integration never requests the advertising ID.
+      adaptiveIcon: {
+        ...config.android?.adaptiveIcon,
+        foregroundImage: `./${brandAssets.outputs.adaptiveForeground}`,
+        backgroundColor: brandAssets.backgroundColor,
+      },
+      // Keep advertising ID / AdServices permissions absent, including revenue.
       blockedPermissions: [
         ...(config.android?.blockedPermissions ?? []),
         "com.google.android.gms.permission.AD_ID",

@@ -1,3 +1,5 @@
+import { presentPreferenceText } from "../../localization/preference-presentation";
+import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useState } from "react";
 import { TextInput, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
@@ -17,6 +19,7 @@ import { PersonalizationDialog } from "../profile/Personalization";
 import { SettingsFrame } from "./SettingsLayout";
 
 export function ProfileSettings() {
+  const { t: tr, language } = useLanguage();
   const { data, updateProfile } = useGame(),
     auth = useOnlineAuth(),
     identity = usePlayerIdentity(),
@@ -30,10 +33,10 @@ export function ProfileSettings() {
   const validation = auth.session
     ? displayNameError(name)
     : !name.trim() || /[\u0000-\u001f]/.test(name)
-      ? "Geçerli bir oyuncu adı yaz."
+      ? tr("profile.invalid")
       : null;
   return (
-    <SettingsFrame title="Profil Detayları">
+    <SettingsFrame title={tr("profile.details")}>
       <Card style={{ gap: 12 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <Avatar variant={data.profile.avatar} size={64} />
@@ -44,19 +47,21 @@ export function ProfileSettings() {
             <Txt size={12} color={t.muted}>
               {identity.self?.profile.username
                 ? `@${identity.self.profile.username}`
-                : "Misafir Oyuncu"}
+                : tr("profile.guest")}
             </Txt>
           </View>
         </View>
         <Button
-          title="Avatarını değiştir"
+          title={tr("profile.avatar.change")}
           icon="user"
           variant="outline"
           onPress={() => setAvatar(true)}
         />
-        <Txt weight="bold">İsim / Görünen Ad</Txt>
+        <Txt weight="bold">{tr("profile.name")}</Txt>
         <TextInput
-          accessibilityLabel={auth.session ? "Görünen ad" : "Yerel oyuncu adı"}
+          accessibilityLabel={
+            auth.session ? tr("profile.displayName") : tr("profile.localName")
+          }
           maxLength={24}
           value={name}
           onChangeText={setName}
@@ -74,16 +79,16 @@ export function ProfileSettings() {
         />
         {!!validation && (
           <Txt size={12} color={t.muted}>
-            {validation}
+            {presentPreferenceText(language, validation)}
           </Txt>
         )}
         <Button
           title={
             busy
-              ? "Kaydediliyor…"
+              ? tr("common.saving")
               : auth.session
-                ? "Görünen Adı Kaydet"
-                : "Oyuncu Adını Kaydet"
+                ? tr("profile.name.save")
+                : tr("profile.localName.save")
           }
           disabled={busy || !!validation || (!!auth.session && !identity.self)}
           onPress={() => {
@@ -96,16 +101,15 @@ export function ProfileSettings() {
                 setFeedback({
                   tone: "success",
                   title: auth.session
-                    ? "Görünen Adın Kaydedildi"
-                    : "Oyuncu Adın Kaydedildi",
-                  message:
-                    "Profilin ve ana sayfadaki ismin güncellendi. Diğer bilgilerin korundu.",
+                    ? tr("profile.name.saved")
+                    : tr("profile.localName.saved"),
+                  message: tr("profile.name.updated"),
                 });
               } catch {
                 setFeedback({
                   tone: "error",
-                  title: "İsim Kaydedilemedi",
-                  message: "Önceki bilgilerin korundu. Yeniden dene.",
+                  title: tr("profile.name.failed"),
+                  message: tr("profile.previous"),
                 });
               } finally {
                 setBusy(false);
@@ -116,7 +120,7 @@ export function ProfileSettings() {
         {auth.session &&
           identity.self?.profile.avatar !== data.profile.avatar && (
             <Button
-              title="Avatarını çevrimiçi eşitle"
+              title={tr("profile.avatar.sync")}
               variant="outline"
               disabled={busy}
               onPress={() => {
@@ -126,8 +130,8 @@ export function ProfileSettings() {
                   .catch(() =>
                     setFeedback({
                       tone: "error",
-                      title: "Eşitlenemedi",
-                      message: "Önceki avatarın korundu. Yeniden dene.",
+                      title: tr("profile.avatar.syncFailed"),
+                      message: tr("profile.avatar.preserved"),
                     }),
                   )
                   .finally(() => setBusy(false));

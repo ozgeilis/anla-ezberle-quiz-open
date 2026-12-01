@@ -1,0 +1,722 @@
+[
+  {
+    "id": "prophets-001",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "d0bae597404c3dcadf3d193b94034c77b2fdf439603a591069dcefa3dc86158e",
+    "question": "In which city was Prophet Muhammad born?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Damascus"
+      },
+      {
+        "id": "o3",
+        "text": "Makkah"
+      },
+      {
+        "id": "o1",
+        "text": "Madinah"
+      },
+      {
+        "id": "o2",
+        "text": "Jerusalem"
+      }
+    ],
+    "explanation": "Prophet Muhammad was born in Makkah. He spent part of his childhood with his wet nurse Halimah; his birthplace is distinct from the places where he later lived.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "prophets-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c3d200970916df51b1b5d5bcfdce04f519ec88cdbd3b1208378bab7bb9cfd52f",
+    "question": "Which prophet does the Qur'an describe as building the ark in the story of the flood?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Yusuf"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Dawud"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Sulayman"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Nuh"
+      }
+    ],
+    "explanation": "Prophet Nuh is the prophet whose story in the Qur'an includes the flood and the ark.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "prophets-004",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "687ef5db99fcffee5218fdce50b4917ceb3465c2a691d1051de018c294700f47",
+    "question": "What is the field that studies the life of Prophet Muhammad called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Tafsir"
+      },
+      {
+        "id": "o2",
+        "text": "Sirah"
+      },
+      {
+        "id": "o3",
+        "text": "Fiqh"
+      },
+      {
+        "id": "o4",
+        "text": "Kalam"
+      }
+    ],
+    "explanation": "Sirah studies Prophet Muhammad's life and his work of conveying the message. Tafsir, by contrast, explains the verses of the Qur'an.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "prophets-005",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b54fdcfe9a285eb76e9db583c95777c4a23be746fae0d4916c48b5f2b97b01c4",
+    "question": "Where did Prophet Muhammad receive the first revelation?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The Cave of Thawr"
+      },
+      {
+        "id": "o2",
+        "text": "Quba"
+      },
+      {
+        "id": "o3",
+        "text": "The Cave of Hira"
+      },
+      {
+        "id": "o4",
+        "text": "Aqabah"
+      }
+    ],
+    "explanation": "Prophet Muhammad received the first revelation in the Cave of Hira. The source describes the revelation of the first five verses of Surah Al-Alaq at this location.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "prophets-006",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "bc24176d918bcdf1c557ce51532eea3dc7f1d58a88d9cf44947945d2537ade87",
+    "question": "Which prophet was the father of Prophet Yusuf?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Ibrahim"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Ishaq"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Yaqub"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Harun"
+      }
+    ],
+    "explanation": "Prophet Yusuf's father was Prophet Yaqub. The relationship between father and son plays an important part in Yusuf's story.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "prophets-007",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "b976193c3a15300c3202475c07bca346e535761908df1eb3ac6309fa16d93977",
+    "question": "Which brother did Prophet Musa ask to assist him in his mission?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Harun"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Ilyas"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Yunus"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Dawud"
+      }
+    ],
+    "explanation": "Prophet Musa asked for his brother Harun to assist him in his mission. This relationship is described in Surah Ta-Ha.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "prophets-008",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "70899d816e5a6f1480a9228e435ab783e13ee07c81f95497a529eb24f7189a1d",
+    "question": "Who is named in the Qur'an as the mother of Prophet Isa?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Aminah"
+      },
+      {
+        "id": "o2",
+        "text": "Hajar"
+      },
+      {
+        "id": "o3",
+        "text": "Maryam"
+      },
+      {
+        "id": "o4",
+        "text": "Hawwa"
+      }
+    ],
+    "explanation": "Maryam is the mother of Prophet Isa. Surah Maryam includes the account of the mother and her son.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "prophets-009",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "a279c557407ee81050987a873800c7f148a61ee967d75e35f27309beefcf8463",
+    "question": "Which prophet was the father of Prophet Sulayman?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Yusuf"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Dawud"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Musa"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Ishaq"
+      }
+    ],
+    "explanation": "Prophet Sulayman was the son of Prophet Dawud. The Qur'an speaks of both as possessing knowledge and wisdom.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "prophets-010",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c7506c76228c6879904613c964be8b853e4daccb950fd3c8670604a825f37dff",
+    "question": "In the account in Surah Al-Baqarah, with whom does Prophet Ibrahim raise the foundations of the Ka'bah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Ishaq"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Yaqub"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Yusuf"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Ismail"
+      }
+    ],
+    "explanation": "Al-Baqarah 2:127 describes Ibrahim and Ismail raising the foundations. This question does not address the differing accounts about who first built the Ka'bah.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "prophets-011",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "38a4ededa93b46dbcec349d78d953b23dbdc2bde616de53f0dc6c24e7fcc1675",
+    "question": "Which prophet does the Qur'an describe as being swallowed by a fish?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Nuh"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Yunus"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Hud"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Salih"
+      }
+    ],
+    "explanation": "The story involving the fish concerns Prophet Yunus. Surah As-Saffat describes the event; this question does not ask about the kind of fish or how long he remained inside it.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "prophets-012",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "60c05eb7ddb438674e78ec28bc7e2b3bd213787880948d6e16232c1eb59dcb91",
+    "question": "Which prophet was the son of Prophet Zakariyya?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Yahya"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Isa"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Yusuf"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Sulayman"
+      }
+    ],
+    "explanation": "Prophet Yahya was the son of Prophet Zakariyya. Both appear in the Qur'an's accounts of the prophets.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "prophets-013",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "26f8dddab218a3d3f4b2adfdfc914e5557a664376f810601bcb968bf11a156d3",
+    "question": "What was the name of Prophet Muhammad's first wife?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Aishah"
+      },
+      {
+        "id": "o2",
+        "text": "Hafsah"
+      },
+      {
+        "id": "o3",
+        "text": "Sawdah"
+      },
+      {
+        "id": "o4",
+        "text": "Khadijah"
+      }
+    ],
+    "explanation": "Prophet Muhammad's first wife was Khadijah. The source also describes the support she gave after the first revelation.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "pilot-prophets-001",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "904dde531a7c0eadf962c59588f60ee37675ad8c51eb236f7f368700c214ba59",
+    "question": "Which prophet does the Qur'an say was sent to the people of Madyan?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Lut"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Shuayb"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Salih"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Hud"
+      }
+    ],
+    "explanation": "The Qur'an describes Prophet Shuayb as being sent to the people of Madyan.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "pilot-prophets-002",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "945c48a410599e7b007c4a52ca32024bac51c8b1507d883a1f8ee0ea9c7115d4",
+    "question": "What is the name of the scripture that the Qur'an says was given to Prophet Dawud?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The Tawrah"
+      },
+      {
+        "id": "o2",
+        "text": "The Injil"
+      },
+      {
+        "id": "o3",
+        "text": "The Zabur"
+      },
+      {
+        "id": "o4",
+        "text": "The Scrolls of Ibrahim"
+      }
+    ],
+    "explanation": "The Qur'an states that Prophet Dawud was given the Zabur.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "pilot-prophets-003",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "933ae00903287665e47b5b23a5a8dd234370eab9d553de92019928738e7ffd36",
+    "question": "What is the divine scripture given to Prophet Isa called in the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The Zabur"
+      },
+      {
+        "id": "o2",
+        "text": "The Tawrah"
+      },
+      {
+        "id": "o3",
+        "text": "The Injil"
+      },
+      {
+        "id": "o4",
+        "text": "The Mushaf"
+      }
+    ],
+    "explanation": "The divine scripture given to Prophet Isa is called the Injil in the Qur'an.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "pilot-prophets-004",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "7931b7ad30ded7a2b9424f96d83e7a9c16d9851f2d18d075cd2984a8c46bde9f",
+    "question": "Which prophet is especially remembered in Islamic culture as an example of patience and endurance?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Idris"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Ayyub"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Sulayman"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Ilyas"
+      }
+    ],
+    "explanation": "Prophet Ayyub is known in Islamic accounts and literature as an example of patience.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-prophets-001",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "4287b0fea0c8dc3c664fb8be562860cac9fb0fa9f40630e3d82f33506df248a6",
+    "question": "In Yusuf 12:50, what does Yusuf ask to have investigated before responding to the king's summons?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "The amount of provisions given to his brothers"
+      },
+      {
+        "id": "o2",
+        "text": "The matter of the women who cut their hands"
+      },
+      {
+        "id": "o1",
+        "text": "The duties of the young men who described their dreams"
+      },
+      {
+        "id": "o3",
+        "text": "Where the merchants in the caravan came from"
+      }
+    ],
+    "explanation": "In Yusuf 12:50, Yusuf sends the king's messenger back and asks for an inquiry into the women who cut their hands. The accompanying source note explains how this relates to his wish to leave prison with his name cleared.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-prophets-003",
+    "bankVersion": 74,
+    "questionVersion": 5,
+    "sourceSha256": "dd7e976db6a6b09109325f30ce177181fcbb78ce8d4032b9179386d7144cc0b5",
+    "question": "In Yusuf 12:10, where does one of the brothers suggest leaving Yusuf?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Inside a cave"
+      },
+      {
+        "id": "o3",
+        "text": "At the edge of a valley"
+      },
+      {
+        "id": "o4",
+        "text": "At the foot of a mountain"
+      },
+      {
+        "id": "o2",
+        "text": "At the bottom of a well"
+      }
+    ],
+    "explanation": "One of the brothers suggests leaving Yusuf in a well.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-prophets-004",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "3021001489595901c59b4300b9519048ecbe9490c4927400b535b2dbed01543d",
+    "question": "Which of Prophet Yusuf's garments do his brothers bring to their father stained with blood?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "His turban"
+      },
+      {
+        "id": "o2",
+        "text": "His shirt"
+      },
+      {
+        "id": "o3",
+        "text": "His robe"
+      },
+      {
+        "id": "o4",
+        "text": "His cloak"
+      }
+    ],
+    "explanation": "Yusuf's shirt is stained with false blood and brought to his father.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-prophets-005",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "8154abb2b53a2f5a3ce4c555c03d666aaf1c77949a53dcf97ecadbe2a7a03476",
+    "question": "Which group of travellers takes Prophet Yusuf out of the well?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "An army"
+      },
+      {
+        "id": "o2",
+        "text": "A caravan"
+      },
+      {
+        "id": "o3",
+        "text": "A group of hunters"
+      },
+      {
+        "id": "o4",
+        "text": "Fishermen"
+      }
+    ],
+    "explanation": "A travelling caravan finds Yusuf through the person it sends to draw water.",
+    "batchId": "prophets-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

@@ -1,0 +1,723 @@
+[
+  {
+    "id": "new74-quran-222",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1a16fe36fd9f82ebf90729a4a695a9adfbc2e44d9eec814279aef0b861b32989",
+    "question": "While asbab al-nuzul concerns why a verse was revealed, what term concerns the occasion of a hadith or prophetic action?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Rasm al-mushaf"
+      },
+      {
+        "id": "o2",
+        "text": "Asbab wurud al-hadith"
+      },
+      {
+        "id": "o3",
+        "text": "Fawasil al-ayat"
+      },
+      {
+        "id": "o4",
+        "text": "Al-qira'at al-ashr"
+      }
+    ],
+    "explanation": "Nuzul occasions concern verses; wurud occasions concern the context in which hadiths were spoken or actions occurred.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-223",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "cfb6c36f74eede9b256198a350c28f17b3cbdbe0ce2bdcf7f8f8fab429c610c0",
+    "question": "What field studies events, circumstances and questions occasioning the revelation of a verse or surah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Rasm al-mushaf"
+      },
+      {
+        "id": "o2",
+        "text": "Waqf and ibtida"
+      },
+      {
+        "id": "o3",
+        "text": "Asbab al-nuzul"
+      },
+      {
+        "id": "o4",
+        "text": "Al-qira'at al-sab'"
+      }
+    ],
+    "explanation": "Asbab al-nuzul studies reports about occasions of revelation during the Prophet's mission.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-224",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "00860b6e35e7a2e8a305864c6cc8716e0e54114205c0db4aaa64712d2d248b1d",
+    "question": "Is it correct that every Qur'anic verse has a revelation occasion tied to a specific external event?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Yes; all verses concern the same event"
+      },
+      {
+        "id": "o2",
+        "text": "Yes; a verse is invalid if its occasion is unknown"
+      },
+      {
+        "id": "o3",
+        "text": "No; no verse has an occasion of revelation"
+      },
+      {
+        "id": "o4",
+        "text": "No; many verses were revealed for general instruction and guidance"
+      }
+    ],
+    "explanation": "Verses without a specific occasion still have purpose, such as instruction and warning.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-225",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "6d2ac9c89b13dce54bdaf289be5ce42836ef3ded8c5c97f64adf5e1a1d933687",
+    "question": "What should be the basis for identifying a verse's occasion of revelation?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "A report examined for authenticity and connection to the event"
+      },
+      {
+        "id": "o2",
+        "text": "Guesswork based on similar words"
+      },
+      {
+        "id": "o3",
+        "text": "The surah's page in the mushaf"
+      },
+      {
+        "id": "o4",
+        "text": "Customs of the commentator's surroundings"
+      }
+    ],
+    "explanation": "An occasion cannot be established by speculation alone; the report's reliability and connection to events of the prophetic mission must be considered.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-226",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "12edc64eda678d247111b22090bc359f0d67ad61b7fc3df02643c352682844de",
+    "question": "How are disconnected letters such as alif lam mim recited?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Combined as a single word"
+      },
+      {
+        "id": "o2",
+        "text": "By pronouncing the letter names separately"
+      },
+      {
+        "id": "o3",
+        "text": "By reciting their numerical values"
+      },
+      {
+        "id": "o4",
+        "text": "By skipping them each time"
+      }
+    ],
+    "explanation": "These are pronounced by their names rather than their sounds within a word.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-227",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "88eea5ec193b91b876127ce7510d8c6dab26f22fd6cf97fc3f398e66f6b7f0c3",
+    "question": "How many surahs begin with disconnected letters?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Fourteen"
+      },
+      {
+        "id": "o2",
+        "text": "Thirty"
+      },
+      {
+        "id": "o3",
+        "text": "Twenty-nine"
+      },
+      {
+        "id": "o4",
+        "text": "Forty"
+      }
+    ],
+    "explanation": "TDV states that these letters occur at the beginning of twenty-nine surahs.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-228",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "219bec2982bbf1f8e9f4c48fb0c2c0f6496cd9f5ecda6d60d1422d26d7be4ab4",
+    "question": "How many distinct Arabic letters occur among the disconnected letters?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Seven"
+      },
+      {
+        "id": "o2",
+        "text": "Twenty-nine"
+      },
+      {
+        "id": "o3",
+        "text": "Thirty-three"
+      },
+      {
+        "id": "o4",
+        "text": "Fourteen"
+      }
+    ],
+    "explanation": "Excluding repetitions, fourteen different letters are used.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-229",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "065b4c895b1ac13d9929974a2fb3d88c63e38d8b2f8c000be76349ef784bf207",
+    "question": "The collective name Hawamim refers to surahs beginning with which letters?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ha mim"
+      },
+      {
+        "id": "o2",
+        "text": "Alif lam ra"
+      },
+      {
+        "id": "o3",
+        "text": "Ta sin mim"
+      },
+      {
+        "id": "o4",
+        "text": "Kaf ha ya ayn sad"
+      }
+    ],
+    "explanation": "Surahs beginning with ha mim are collectively called the Hawamim.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-230",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "43f0b6fd72129a637ca06b7592aa12c4835ab628d7de2c52b96f8311b5a23cc9",
+    "question": "What recitation does TDV recommend so listeners can follow a collective Qur'an reading?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "So fast that words cannot be understood"
+      },
+      {
+        "id": "o2",
+        "text": "At a moderate pace, with measured recitation"
+      },
+      {
+        "id": "o3",
+        "text": "Completely changing the voice in every sentence"
+      },
+      {
+        "id": "o4",
+        "text": "Without concern for listeners keeping up"
+      }
+    ],
+    "explanation": "The entry recommends a moderate pace to preserve correct recitation and make following easy.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-231",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "ec6e6bfdbf349c204f74d9a5a728a0a121afe285fe7c2a1198478f1f259aa0a3",
+    "question": "What does the science of qira'at principally study about Qur'anic words?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Cover designs and ornamentation of mushafs"
+      },
+      {
+        "id": "o2",
+        "text": "Thematic ordering of surahs"
+      },
+      {
+        "id": "o3",
+        "text": "Ways of reciting and readings attributed to their transmitters"
+      },
+      {
+        "id": "o4",
+        "text": "Languages of Qur'an translations"
+      }
+    ],
+    "explanation": "Ibn Al-Jazari's definition includes both how recitation is performed and its attribution to transmitters.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-232",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "dae9ea452593e74e39161b591cff660e2eba08afff623be584289f2c583274bb",
+    "question": "What is the sequence of terms for a recitation imam, his transmitter and someone transmitting from that transmitter?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Tariq, qira'ah, riwayah"
+      },
+      {
+        "id": "o2",
+        "text": "Riwayah, tariq, qira'ah"
+      },
+      {
+        "id": "o3",
+        "text": "Qira'ah, tariq, riwayah"
+      },
+      {
+        "id": "o4",
+        "text": "Qira'ah, riwayah, tariq"
+      }
+    ],
+    "explanation": "Qira'ah is attributed to the imam, riwayah to his transmitter and tariq to the person transmitting from that transmitter.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-233",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "aeaa0d85683fc38bf25025d2fb1c90867109e1508c5b67273725312757fea24f",
+    "question": "To which recitation imam is the widely used Hafs transmission attributed?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Asim"
+      },
+      {
+        "id": "o2",
+        "text": "Nafi"
+      },
+      {
+        "id": "o3",
+        "text": "Ibn Amir"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Kisa'i"
+      }
+    ],
+    "explanation": "Hafs is a well-known transmitter of Asim's reading; different transmissions do not mean different Qur'ans.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-234",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "c744c3f531f3f2870a22699d5e672de6c511e805d8324b166f4caed39dff60f0",
+    "question": "To which recitation imam does the Warsh transmission, common in North Africa, belong?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Asim"
+      },
+      {
+        "id": "o2",
+        "text": "Nafi"
+      },
+      {
+        "id": "o3",
+        "text": "Hamzah"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Amr"
+      }
+    ],
+    "explanation": "TDV identifies Warsh's transmission of Nafi's reading as widespread in North Africa.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-235",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "13f9c8f362541ec017d587d45ba2949a5f5ea053fdafa95b30c9b32799aff993",
+    "question": "Which scholar was decisive in popularising the seven-readings classification through Kitab Al-Sab'ah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ibn Sina"
+      },
+      {
+        "id": "o2",
+        "text": "Ibn Khaldun"
+      },
+      {
+        "id": "o3",
+        "text": "Ibn Mujahid"
+      },
+      {
+        "id": "o4",
+        "text": "Ibn Battutah"
+      }
+    ],
+    "explanation": "Ibn Mujahid brought together the readings of seven particular imams, establishing an accepted classification.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-236",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "7f98bd719d212a460abd99c3cc9802bde1acd80e64d8817fa7cd2dcc7bbf45e6",
+    "question": "What is one reason for differing verse counts?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Some schools read another book"
+      },
+      {
+        "id": "o2",
+        "text": "New verses are continually added"
+      },
+      {
+        "id": "o3",
+        "text": "Some communities remove parts of the Qur'an"
+      },
+      {
+        "id": "o4",
+        "text": "Differences in counting verse endings and basmalahs"
+      }
+    ],
+    "explanation": "TDV explains differences such as counting verse endings, basmalahs and disconnected letters as independent verses.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-237",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "463d85ccdaafd66289f38c150c560ee84a7e12b287aeabf92a5c01afa6f44636",
+    "question": "What context underlies the classification of verses as hadari or safari?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Whether the Prophet was resident or travelling"
+      },
+      {
+        "id": "o2",
+        "text": "Whether the surah is long or short"
+      },
+      {
+        "id": "o3",
+        "text": "Whether the writing is large or small"
+      },
+      {
+        "id": "o4",
+        "text": "Whether the letters have dots"
+      }
+    ],
+    "explanation": "This classification concerns residence or travel at the time of revelation.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-238",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "44408ce33092d7e5cbb215eacdf442013e14c9925e14604ff23c3e33bc8f6c58",
+    "question": "What is a pause made to instruct or test a student during Qur'an teaching called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Waqf idtirari"
+      },
+      {
+        "id": "o2",
+        "text": "Waqf ikhtibari"
+      },
+      {
+        "id": "o3",
+        "text": "Waqf intizari"
+      },
+      {
+        "id": "o4",
+        "text": "Waqf izdiwaj"
+      }
+    ],
+    "explanation": "An ikhtibari pause serves instruction or testing, unlike a necessary pause for breath.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Specialist waqf terminology retained as technical terms to avoid giving away a definition-based answer; pronunciation and cross-language difficulty remain pending.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-239",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "2dff6e57e7e50fe1ae3dfa01d60899dc427ee563c83e7bb2bc14e1abb96eba55",
+    "question": "What is a pause necessitated by lack of breath or coughing called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Waqf ikhtibari"
+      },
+      {
+        "id": "o2",
+        "text": "Waqf intizari"
+      },
+      {
+        "id": "o3",
+        "text": "Waqf idtirari"
+      },
+      {
+        "id": "o4",
+        "text": "Waqf ikhtiyari"
+      }
+    ],
+    "explanation": "A necessary pause is idtirari; a chosen pause where meaning is complete is ikhtiyari.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-240",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "982b244b9db76796bf5e195b759b70a17a46e1fe7776dec2c85ab50bc8d2ca03",
+    "question": "How many reciprocal Qur'an recitations took place in the final review during Prophet Muhammad's last Ramadan?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "One"
+      },
+      {
+        "id": "o2",
+        "text": "Three"
+      },
+      {
+        "id": "o3",
+        "text": "Seven"
+      },
+      {
+        "id": "o4",
+        "text": "Two"
+      }
+    ],
+    "explanation": "According to the reports from Al-Bukhari and Muslim presented by TDV, this occurred twice in the final Ramadan.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-241",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "87585d01c3a996417da1531fa93519ba695278c773d0f723cb4c1b8b1cecf6dc",
+    "question": "Which field explains Qur'anic words difficult to understand because they are rarely used?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Gharib al-Qur'an"
+      },
+      {
+        "id": "o2",
+        "text": "Rasm al-mushaf"
+      },
+      {
+        "id": "o3",
+        "text": "Asbab al-nuzul"
+      },
+      {
+        "id": "o4",
+        "text": "Fada'il al-Qur'an"
+      }
+    ],
+    "explanation": "This field uses linguistic knowledge and usage to clarify the meanings of words.",
+    "batchId": "quran-034-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

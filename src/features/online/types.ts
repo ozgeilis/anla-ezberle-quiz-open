@@ -19,7 +19,7 @@ export interface OnlineMatch {
   expiresAt: string;
   manifestHash: string;
   ruleVersion: number;
-  scope: "synthetic_test" | "owner_approved_v13" | "bank-v72" | "bank-v73";
+  scope: "synthetic_test" | "owner_approved_v13" | "bank-v72" | "bank-v73" | "bank-v74";
   slot: "a" | "b";
   serverNow?: string;
   answerSeconds?: 20 | null;
@@ -95,7 +95,10 @@ export interface PendingAnswer {
   requestId: string;
 }
 
+export type SafetyOperation =
+  "player_block" | "player_unblock" | "player_report" | "blocked_players";
 export type SocialOperation =
+  | SafetyOperation
   | "social_self"
   | "username_check"
   | "social_profile"

@@ -1,0 +1,723 @@
+[
+  {
+    "id": "e150-prophets-035",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "e2bb5ea14b7f1db9d17a65d771efd9381320c3067a5a0fbf2eff4655bef2e203",
+    "question": "In Diyanet's Kur'an Yolu rendering of Maryam 19:7, what is said about the name Yahya?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "It was the name of one of his ancestors"
+      },
+      {
+        "id": "o2",
+        "text": "It had not been given to anyone before"
+      },
+      {
+        "id": "o1",
+        "text": "It was his father's name"
+      },
+      {
+        "id": "o3",
+        "text": "It combined the names of two prophets"
+      }
+    ],
+    "explanation": "Diyanet's Kur'an Yolu rendering of Maryam 19:7 states that the name Yahya had not previously been given to anyone. The question is tied to the explicit wording of this rendering; differing interpretations are not generalized into a single ruling.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retain dependence on the named Diyanet rendering for Maryam 19:7; do not turn one interpretation into an unqualified universal statement.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-prophets-036",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "fdabaa3049ae836d7b8601ad5956429de148a59277bfce0e7a3d099f9ca3c369",
+    "question": "According to the Qur'an, which prophet spoke while in the cradle?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Musa"
+      },
+      {
+        "id": "o2",
+        "text": "Isa"
+      },
+      {
+        "id": "o3",
+        "text": "Nuh"
+      },
+      {
+        "id": "o4",
+        "text": "Ismail"
+      }
+    ],
+    "explanation": "Maryam 19:29–30 describes Isa speaking from the cradle.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-prophets-037",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c0339165e4871f8bc4907d328e66c1a104668840a44db1cb0254f10b337ba734",
+    "question": "Which prophet was sent to Thamud and presented a she-camel as a sign?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hud"
+      },
+      {
+        "id": "o2",
+        "text": "Salih"
+      },
+      {
+        "id": "o3",
+        "text": "Yunus"
+      },
+      {
+        "id": "o4",
+        "text": "Lut"
+      }
+    ],
+    "explanation": "Al-A'raf 7:73 describes Salih and the she-camel.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-prophets-039",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "430661226fab33b2545d9e9f60bf1cb8120a2086f6de30df02894842856aa52d",
+    "question": "In verse 83 of which surah does Prophet Ayyub present his suffering to Allah and seek mercy?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Yunus"
+      },
+      {
+        "id": "o4",
+        "text": "Al-A'raf"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Anbiya"
+      },
+      {
+        "id": "o1",
+        "text": "Hud"
+      }
+    ],
+    "explanation": "In Al-Anbiya 21:83, Ayyub presents his suffering to Allah and recalls His mercy. Surah Sad contains a separate account of Ayyub's supplication; the verse numbered 83 in this question belongs to Al-Anbiya.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-prophets-040",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "8c8eb6da9ab5b7958121063a3979c8e20d6d61b70bea9e69fe54fc8fcf1c1a1f",
+    "question": "In Surah Maryam, which prophet is said to have been raised by Allah to a high station?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Harun"
+      },
+      {
+        "id": "o2",
+        "text": "Idris"
+      },
+      {
+        "id": "o3",
+        "text": "Yunus"
+      },
+      {
+        "id": "o4",
+        "text": "Lut"
+      }
+    ],
+    "explanation": "Maryam 19:57 states that Idris was raised to a high station.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v7-prophets-001",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "7ae882bec922344cfd7dd289ed8069577e45930e2c3736a587f29439dfc50fe4",
+    "question": "What does the vow of Imran's wife concern in Ali Imran 3:35?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Dedicating her unborn child to Allah"
+      },
+      {
+        "id": "o1",
+        "text": "Giving part of her harvest to the poor"
+      },
+      {
+        "id": "o3",
+        "text": "Setting aside her house to accommodate travellers"
+      },
+      {
+        "id": "o4",
+        "text": "Opening a water source for public use"
+      }
+    ],
+    "explanation": "In Ali Imran 3:35, Imran's wife dedicates her unborn child unconditionally to Allah and asks for acceptance. The interpretation concerning service at the sanctuary is not presented here with the same certainty as the verse's explicit wording.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v7-prophets-002",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "854943e0d8d89f48efcdd532e2dadd1a2695a522814a111e24472e0e09a9aea5",
+    "question": "Which prophet is associated with the people of Nineveh in Islamic sources?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Hud"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Yunus"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Salih"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Idris"
+      }
+    ],
+    "explanation": "Islamic sources describe Prophet Yunus as conveying the message to the people of Nineveh.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v7-prophets-003",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "394582233defc0cd60ae98449c0d4c857781e89b4f96c56760a48b5b3c00ebc7",
+    "question": "In Al-Anbiya 21:69, for which prophet is the fire made cool and safe?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Ismail"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Ibrahim"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Musa"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Shuayb"
+      }
+    ],
+    "explanation": "Verse 69 of Surah Al-Anbiya commands the fire to be cool and safe for Prophet Ibrahim.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v7-prophets-004",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "68def8f0b253ca756a460b0ee54771e2a8eb41e4e4ac4e69f65d25416722d01b",
+    "question": "According to Saba 34:10, which prophet was given ease in working iron?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Sulayman"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Dawud"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Yusuf"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Nuh"
+      }
+    ],
+    "explanation": "Surah Saba states that Allah softened iron for Prophet Dawud.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v7-prophets-005",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "05860e81c66a9082e6e18fb2a08bee59115c50a32366c537c79795ed02d42a42",
+    "question": "Who is known in Islamic accounts as the mother of Prophet Ismail?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sarah"
+      },
+      {
+        "id": "o2",
+        "text": "Hajar"
+      },
+      {
+        "id": "o3",
+        "text": "Asiyah"
+      },
+      {
+        "id": "o4",
+        "text": "Bilqis"
+      }
+    ],
+    "explanation": "In Islamic accounts of the Zamzam story, Prophet Ismail's mother is Hajar.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v8-prophets-001",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "4d1f4c6de43fbe0ef834f706097fe1df3c0db46f634b96220e012b669a5196d5",
+    "question": "Which prophet does the Qur'an describe as opposing the worship of Baal?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Hud"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Ilyas"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Salih"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Lut"
+      }
+    ],
+    "explanation": "Surah As-Saffat describes Prophet Ilyas opposing his people's worship of Baal.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v8-prophets-002",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "2cddc4895404646697249a1a35b834053e059b4d4eb77def44ce67bb4f4af504",
+    "question": "Who was the mother of Ishaq, the son of Prophet Ibrahim?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hajar"
+      },
+      {
+        "id": "o2",
+        "text": "Sarah"
+      },
+      {
+        "id": "o3",
+        "text": "Maryam"
+      },
+      {
+        "id": "o4",
+        "text": "Aminah"
+      }
+    ],
+    "explanation": "Islamic sources identify Prophet Ishaq as the son of Prophet Ibrahim and Sarah.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v8-prophets-003",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "869d1bc135808e50217ea2bca2de0aac8b698a06984c2668f03e00b2389ab1a2",
+    "question": "According to the Qur'an, on which mountain did Prophet Nuh's ark come to rest after the flood?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sinai"
+      },
+      {
+        "id": "o2",
+        "text": "Judi"
+      },
+      {
+        "id": "o3",
+        "text": "Uhud"
+      },
+      {
+        "id": "o4",
+        "text": "Arafat"
+      }
+    ],
+    "explanation": "Verse 44 of Surah Hud states that the ark came to rest on Judi.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v8-prophets-004",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "9e42e556558b36efac10e51d68857f75e52448725f3fabd92685c5176f6f3527",
+    "question": "Which prophet is praised for keeping his word in Maryam 19:54?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Yunus"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Ismail"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Ishaq"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Ayyub"
+      }
+    ],
+    "explanation": "Verse 54 of Surah Maryam describes Prophet Ismail as true to his word.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v8-prophets-005",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "2ca9cadfe425e98771c044f98be7dbd295830fe0a475a7246c920e8d8032f02a",
+    "question": "In Al-Anbiya 21:85, who is named alongside Ismail and Idris among the patient?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Yahya"
+      },
+      {
+        "id": "o2",
+        "text": "Dhul-Kifl"
+      },
+      {
+        "id": "o3",
+        "text": "Harun"
+      },
+      {
+        "id": "o4",
+        "text": "Shuayb"
+      }
+    ],
+    "explanation": "Surah Al-Anbiya mentions Ismail, Idris and Dhul-Kifl together among those who are patient.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v9-prophets-001",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "ce00da95b0225c225761943f9cbdc5edccb6e6220ad13e483640bf14268c2dd1",
+    "question": "Which prophet is also called Israil in Islamic sources?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Harun"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Yaqub"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Sulayman"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Ayyub"
+      }
+    ],
+    "explanation": "The name Israil is also used for Prophet Yaqub; the Children of Israel refers to his descendants.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v9-prophets-002",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b3bcfb746ce18baf1d4578501dfd452bbba1ef0909ddaa66d15622ca7a9ab5be",
+    "question": "What is the name of Prophet Yusuf's youngest brother, known as his full brother?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Harun"
+      },
+      {
+        "id": "o2",
+        "text": "Binyamin"
+      },
+      {
+        "id": "o3",
+        "text": "Yahya"
+      },
+      {
+        "id": "o4",
+        "text": "Ishaq"
+      }
+    ],
+    "explanation": "Binyamin is Prophet Yaqub's youngest son and Prophet Yusuf's full brother.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v9-prophets-003",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "a93ad0a9bf9daed66fdd07b4e4fc6a5783185c768bb061f219d6dbfe2e441dd5",
+    "question": "Which prophet is said in Maryam 19:55 to have commanded his people to observe Salah and Zakat?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Prophet Ilyas"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Ismail"
+      },
+      {
+        "id": "o1",
+        "text": "Prophet Hud"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Yunus"
+      }
+    ],
+    "explanation": "Maryam 19:54–55 describes Ismail as a messenger true to his word who commanded his people to observe Salah and Zakat. Kur'an Yolu uses the wording 'his people' in this context.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v9-prophets-004",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "3a6dc11802f4d039331ade474f249b00de06497deb3f285f84b3e9eaf3242fd9",
+    "question": "In Al-A'raf 7:85, which pair does Prophet Shuayb say must not be short?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Measure and weight"
+      },
+      {
+        "id": "o1",
+        "text": "Price and payment term"
+      },
+      {
+        "id": "o3",
+        "text": "Tax and customs duty"
+      },
+      {
+        "id": "o4",
+        "text": "Profit and capital"
+      }
+    ],
+    "explanation": "Prophet Shuayb called the people of Madyan to give correct measure and weight and not to deprive people of their due.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v9-prophets-005",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1c1782653bcc0d51f5a1df72d746114c976b290c3b7cd09c66f6a744fa33bdaf",
+    "question": "According to the Qur'an, with which prophet did the mountains and birds glorify Allah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prophet Lut"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Dawud"
+      },
+      {
+        "id": "o3",
+        "text": "Prophet Shuayb"
+      },
+      {
+        "id": "o4",
+        "text": "Prophet Zakariyya"
+      }
+    ],
+    "explanation": "The Qur'an states that the mountains and birds glorified Allah together with Prophet Dawud.",
+    "batchId": "prophets-003-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

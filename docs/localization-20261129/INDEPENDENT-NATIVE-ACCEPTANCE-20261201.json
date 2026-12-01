@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-01",
+  "runtimeCommit": "57248077056983d9c72f129c3ce4a639a82be3f4",
+  "ownerApprovedExactLocalUpdates": true,
+  "nativeRecompiled": false,
+  "ipaOrAabCreated": false,
+  "devices": {
+    "iphone": {
+      "physical": true,
+      "version": "0.1.3",
+      "build": "20",
+      "signed": true,
+      "installed": true,
+      "sameIdentityAndProfile": true,
+      "approvalGuardRestored": true,
+      "jsSha256": "508f997e0845d7a1763dd47dfa65ef1165ac593d6f72d9c1e7ab808f020622ea",
+      "ownerReportedProgressAndSessionPreserved": true,
+      "previouslyCapturedGamesRetained": true,
+      "freshPreUpdateBackupClaimed": false
+    },
+    "android": {
+      "physical": false,
+      "emulator": "AnlaTimerAuth34/API34",
+      "versionCode": 7,
+      "signed": true,
+      "installed": true,
+      "sameExistingDebugKey": true,
+      "signedApkSha256": "e5ea3ba05d3f391efa806b29d104eb04145d884666955d2e8ee514b434e8356d",
+      "jsSha256": "7537a1f37388a0c67188d61f06df7ace2daf816e88799b05c26ebbaef159a57b",
+      "profileStatsAndSessionPreserved": true
+    }
+  },
+  "game": {
+    "oneAdditionalOperatorGameApproved": true,
+    "additionalGameBudgetConsumed": true,
+    "newOptInRoom": true,
+    "pacingVersion": 1,
+    "dataset": "bank-v74",
+    "roster": 2,
+    "questions": 10,
+    "phoneLanguage": "tr",
+    "emulatorLanguage": "en",
+    "phoneOwnerReportedEarlyAnswerAdvance": true,
+    "serverObservedPhoneFinishedWhileOpponentStillPlaying": true,
+    "preFinishHistoryCountBoth": 0,
+    "preFinishRewardHiddenBoth": true,
+    "bothFinishedResultOpened": true,
+    "phoneOwnerReportedScores": [
+      200,
+      0
+    ],
+    "emulatorObservedScores": [
+      200,
+      0
+    ],
+    "phoneOwnerReportedReviewLanguage": "tr",
+    "emulatorObservedReviewLanguage": "en",
+    "canonicalServerGradesVerified": true,
+    "priorLiveRewardsAndAsyncScoresPreserved": true,
+    "xpDeltaEqualsOnlyThisGameReward": true,
+    "rewardRows": 2,
+    "sameCompletedRoomResumedWithoutDuplicateAnswersOrRewards": true
+  },
+  "limits": {
+    "phoneFinalQuestionTimeout": false,
+    "phoneTimeoutNote": "The server recorded answers for all ten phone questions; a physical final-question timeout is not claimed.",
+    "androidQuestionScreensObserved": [
+      1,
+      2,
+      4,
+      5,
+      7
+    ],
+    "androidSubmittedAnswers": 4,
+    "androidUnanswered": 6,
+    "androidFinalQuestionUnansweredOnServer": true,
+    "androidFinalTimeoutScreenObserved": false,
+    "automationReadFailuresObserved": 7,
+    "tenEmulatorAnswersOrTenScreensClaimed": false,
+    "physicalAndroidClaimed": false,
+    "independentExpertReviewClaimed": false
+  },
+  "sourceOrBackendChangedDuringAcceptance": false,
+  "mainMerged": false,
+  "storeUploaded": false
+}

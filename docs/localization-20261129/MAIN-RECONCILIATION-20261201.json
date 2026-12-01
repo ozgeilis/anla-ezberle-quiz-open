@@ -1,0 +1,21 @@
+{
+  "mainCommit": "61868e3e7afbb4ff50e9d1157cabdd3614c90ada",
+  "publishedParagraphs": 28,
+  "unchangedLegalAndDataParagraphs": 26,
+  "intentionalDifferences": [
+    "current approved branding with legacy name retained",
+    "date for added language-preference disclosure"
+  ],
+  "allOtherPublishedPolicyParagraphsRetained": true,
+  "mainMerged": false,
+  "mainIntegratedIntoFeatureBranch": true,
+  "featureMergeCommit": "17f9862",
+  "runtimeChangesByReconciliation": false,
+  "restoredApprovedCiPins": [
+    "canonical-bank.yml",
+    "game-audio.yml",
+    "settings-account-ui.yml"
+  ],
+  "mergePreflightAfterReconciliation": "clean",
+  "appAdsTxtPreserved": true
+}

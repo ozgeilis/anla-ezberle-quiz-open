@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Render the real application; all online DTOs are isolated, synthetic fixtures.
 // Browser viewport/text-stress evidence is not a physical Android/iOS acceptance.
 import assert from "node:assert/strict";
@@ -50,6 +51,7 @@ try {
   for (const width of [320, 360, 390, 768])
     for (const mode of ["light", "dark"]) {
       const ctx = await browser.newContext({
+        locale: "tr-TR",
         viewport: { width, height: 844 },
         colorScheme: mode,
         reducedMotion: "reduce",
@@ -222,6 +224,7 @@ try {
   // branded loading page or show a blank/unreadable shell.
   {
     const ctx = await browser.newContext({
+        locale: "tr-TR",
       viewport: { width: 320, height: 844 },
       reducedMotion: "reduce",
     });
@@ -240,7 +243,10 @@ try {
     await p.getByTestId("studio-intro").waitFor();
     await p.waitForTimeout(1800);
     assert(await p.getByTestId("studio-intro").isVisible());
-    assert.equal(await button(p, "Oyuna Başla").count(), 0);
+    assert.equal(
+      await button(p, "Hemen Oyna, kategorilerden karışık 10 soru").count(),
+      0,
+    );
     assert.equal(
       await p
         .getByTestId("studio-intro")
@@ -248,7 +254,7 @@ try {
       "rgb(0, 0, 0)",
     );
     releaseFonts();
-    await button(p, "Oyuna Başla").waitFor();
+    await button(p, "Hemen Oyna, kategorilerden karışık 10 soru").waitFor();
     assert.equal(await p.getByTestId("studio-intro").count(), 0);
     await ctx.close();
   }

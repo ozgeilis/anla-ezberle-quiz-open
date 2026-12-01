@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-01",
+  "acceptedForApplicationPublication": true,
+  "authority": "Agent finalization under owner instruction to complete the bilingual update then publish; owner-reported functional/device acceptance retained. Main merge, legal forms and live changes retain their separate boundaries.",
+  "contentReview": "content-review.json",
+  "contentRows": 3000,
+  "sourceAndMeaningReviewedRows": 3000,
+  "frozenTurkishSha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+  "reviewedPayloadsSha256": "0d50d0aa965311c8a83a4e90f4c3d579d99474a2786a705880524d40c4216df1",
+  "payloadHashFormat": "JSON UTF-8, ensure_ascii=false, compact separators; payload keys id,bankVersion,questionVersion,sourceSha256,question,options,explanation; rows sorted by id",
+  "questionOrOptionOrExplanationTextChanged": false,
+  "questionIdsOrAnswerKeysChanged": false,
+  "nativeRuntimeEvidence": "INDEPENDENT-NATIVE-ACCEPTANCE-20261201.json",
+  "priorLocalGameEvidence": [
+    "IPHONE-ACCEPTANCE-20261130.md",
+    "ANDROID-ACCEPTANCE-20261130.json"
+  ],
+  "hostedEmailEvidence": "hosted-mail-application.json",
+  "sourceReadiness": {
+    "interfaceComplete": true,
+    "localGamePresentationIntegrated": true,
+    "onlinePresentationIntegrated": true,
+    "emailTemplatesLocalized": true,
+    "crossPlatformAcceptancePassed": true
+  },
+  "crossPlatformMeaning": "Owner-operated physical iPhone and Android emulator functional acceptance plus existing source/SQL/browser checks, not every online mode physically exercised.",
+  "specialistClosure": "Source/meaning comparison plus verified iOS fallback coverage and owner-observed dotted-letter rendering in the existing native profile draft. Original difficulty and terminology preserved.",
+  "unclaimedCoverage": {
+    "independentExpertApproval": false,
+    "physicalAndroid": false,
+    "voiceOver": false,
+    "exactSpecialistQuizCardVisual": false,
+    "phoneFinalQuestionTimeoutInLatestRoom": false,
+    "everyOnlineModePhysicallyExercised": false
+  },
+  "unclaimedCoverageDisposition": "Retain as explicit coverage limits; these do not establish a known translation error and are not claimed as passes or made additional mandatory test cycles.",
+  "externalPublication": {
+    "storeFormsVerified": false,
+    "umpEnglishDefaultPublicationVerified": false,
+    "liveLanguagePrivacyDisclosurePublished": false,
+    "mainMergeApprovedByThisRecord": false,
+    "appPrivacyLegalAcceptanceByAgent": false,
+    "storeSubmittedOrReleased": false
+  }
+}

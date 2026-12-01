@@ -1,0 +1,726 @@
+[
+  {
+    "id": "q57-vakifdukk",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "8dd8d83d1086a061be740adcafd6c5dc39d9df7b2605135361bbc38812757dbc",
+    "question": "In TDV's description of a charitable complex, what do businesses such as shops and inns finance?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Service institutions"
+      },
+      {
+        "id": "o1",
+        "text": "Rental housing"
+      },
+      {
+        "id": "o2",
+        "text": "Commercial warehouses"
+      },
+      {
+        "id": "o4",
+        "text": "Defensive structures"
+      }
+    ],
+    "explanation": "TDV describes buildings such as inns, bathhouses and shops as sources of income financing a waqf's social services.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q57-ezanruya",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "284da8d57b421adbac1086d892cb191c45758d1b0a3c10a60e24f0edf283a702",
+    "question": "Which Companion told Prophet Muhammad that he had experienced the words of the Adhan in a dream?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "'Abdullah ibn Zayd"
+      },
+      {
+        "id": "o2",
+        "text": "Salman al-Farisi"
+      },
+      {
+        "id": "o3",
+        "text": "Sa'd ibn Abi Waqqas"
+      },
+      {
+        "id": "o4",
+        "text": "Zayd ibn Harithah"
+      }
+    ],
+    "explanation": "TDV's article on the Adhan recounts 'Abdullah ibn Zayd ibn Tha'labah hearing its words in a dream and telling Prophet Muhammad.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q57-ezansebep",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "fcc1efaf8a3613850d95f93b49b04fa3f2805d2c7e76b2a215472820f160f5e1",
+    "question": "Which need led to the introduction of the Adhan in Madinah?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Announcing Eid days"
+      },
+      {
+        "id": "o3",
+        "text": "Scheduling funeral arrangements"
+      },
+      {
+        "id": "o4",
+        "text": "Calling people to Salah and announcing its time"
+      },
+      {
+        "id": "o1",
+        "text": "Determining the start of fasting by a calendar"
+      }
+    ],
+    "explanation": "A shared call was needed so that Muslims could gather for Salah at the correct time, leading to the Adhan.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q57-imsakfecr",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "a763a0f6f214aa29e6e4bc880adf15db932dad4e48288b8d57c11d26246d09b7",
+    "question": "Which event marks the beginning of abstention for fasting?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The appearance of false dawn"
+      },
+      {
+        "id": "o2",
+        "text": "The sun rising above the horizon"
+      },
+      {
+        "id": "o4",
+        "text": "The sun setting on the horizon"
+      },
+      {
+        "id": "o3",
+        "text": "The appearance of true dawn"
+      }
+    ],
+    "explanation": "Abstention begins at true dawn, also called the second dawn. Sunrise and sunset are not this beginning; detailed differences in time calculations are outside the question's scope.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q57-oruclft",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "df2672fbe5f7ab7bd43fd5e4d2b12b0c2ee3d42dad28ed96490932db740c7042",
+    "question": "In Hanafi legal methodology, what primarily distinguishes a binding act called fard from one called wajib?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Whether its evidence occurs in the Qur'an or Hadith"
+      },
+      {
+        "id": "o2",
+        "text": "Whether its evidence is definitive or probabilistic"
+      },
+      {
+        "id": "o3",
+        "text": "Whether its benefit is individual or communal"
+      },
+      {
+        "id": "o4",
+        "text": "Whether the act is performed once or repeatedly"
+      }
+    ],
+    "explanation": "Hanafi scholars distinguish fard, based on definitive evidence, from wajib, based on probabilistic evidence. The majority use the two terms synonymously.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Definitive/probabilistic evidence preserves the Hanafi methodological distinction; do not collapse Fard and Wajib or generalise to all schools.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q57-imsakkoken",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "8fe58b47aafe8d8baab592b2484878d306fbdc3823b3ecdd135b15214a35d949",
+    "question": "What is the dictionary meaning of imsak?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Sharing and distributing something"
+      },
+      {
+        "id": "o3",
+        "text": "Coming together and gathering"
+      },
+      {
+        "id": "o4",
+        "text": "Setting out and going away"
+      },
+      {
+        "id": "o1",
+        "text": "Restraining oneself and holding back"
+      }
+    ],
+    "explanation": "Imsak carries the meanings of restraining oneself and abstaining from something, which relates to its use in fasting.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-tefsir-tanim",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "78388bc8c2b53ae223d0f5adcd2a5f8c3783c5a1f24301a8b863e14de4c44200",
+    "question": "In Islamic legal methodology, what is an act requested without the request being definitive and binding called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mandub"
+      },
+      {
+        "id": "o2",
+        "text": "Fard"
+      },
+      {
+        "id": "o3",
+        "text": "Haram"
+      },
+      {
+        "id": "o4",
+        "text": "Mubah"
+      }
+    ],
+    "explanation": "Mandub is recommended conduct. Merely omitting it does not carry the punishment associated with omitting a fard obligation.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-tefsir-sozluk",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "7e565bd6562c4b7ce7e2d17d92b6ca61412651098b056684ff6ed35a3f714f8d",
+    "question": "What is the dictionary meaning of tafsir?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Writing and reproducing"
+      },
+      {
+        "id": "o4",
+        "text": "Explaining and removing obscurity"
+      },
+      {
+        "id": "o1",
+        "text": "Reading and conveying aloud"
+      },
+      {
+        "id": "o2",
+        "text": "Memorising and retaining"
+      }
+    ],
+    "explanation": "Tafsir means explaining, revealing and removing obscurity in speech. This gives its name to the discipline explaining Qur'anic verses.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-tefsir-rivayet",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "601c8e57d34aeb9c7f896dde04367c0d9fda6c40eeaa9e2d7c94882008199ca4",
+    "question": "Which general method of Qur'anic commentary is based on explanations transmitted from the Prophet, Companions and Successors?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Dirayah commentary"
+      },
+      {
+        "id": "o2",
+        "text": "Ishari commentary"
+      },
+      {
+        "id": "o4",
+        "text": "Scientific commentary"
+      },
+      {
+        "id": "o3",
+        "text": "Riwayah commentary"
+      }
+    ],
+    "explanation": "TDV describes Riwayah commentary as using the Qur'an and explanations transmitted from the Prophet, Companions and Successors. A single work can combine Riwayah and Dirayah features.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Riwayah and Dirayah are general methods, not mutually exclusive attributes of a whole work; original qualification retained.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-tefsir-dirayet",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3ee1dc3bbff9df032ad2153d8d22d2a5770a0c51c8440f192a87d4f1c7611131",
+    "question": "What is the general commentary method based on reasoned judgement and Ijtihad, contrasted with transmitted commentary?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Linguistic commentary"
+      },
+      {
+        "id": "o3",
+        "text": "Juristic commentary"
+      },
+      {
+        "id": "o4",
+        "text": "Scientific commentary"
+      },
+      {
+        "id": "o2",
+        "text": "Dirayah commentary"
+      }
+    ],
+    "explanation": "Dirayah, also called rational commentary, evaluates through reasoning and Ijtihad alongside transmitted sources. Linguistic, juristic and scientific approaches can coexist with this method; the question asks for its general name.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retains the distinction between a general method and overlapping linguistic/juristic/scientific approaches.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-tefsir-ilk",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c8273a44639d5fc49125ab223315b3c3cf9fcb3b7b77bb20edc7568647f2b7a9",
+    "question": "In the Islamic commentary tradition, who is considered the first to explain the Qur'an?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Ubayy ibn Ka'b"
+      },
+      {
+        "id": "o1",
+        "text": "Prophet Muhammad"
+      },
+      {
+        "id": "o2",
+        "text": "'Abdullah ibn 'Abbas"
+      },
+      {
+        "id": "o3",
+        "text": "'Abdullah ibn Mas'ud"
+      }
+    ],
+    "explanation": "According to TDV, Prophet Muhammad was the first to explain the Qur'an. Later generations transmitted and developed these explanations.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-tecvid-ana",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "2dee045782db957ad89591e48ceca08660b9db1b843f9b5f9f954ac2d4ee3999",
+    "question": "Which term refers to invoking blessings and peace upon Prophet Muhammad?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Tahlil"
+      },
+      {
+        "id": "o4",
+        "text": "Salwalah"
+      },
+      {
+        "id": "o1",
+        "text": "Tahmid"
+      },
+      {
+        "id": "o2",
+        "text": "Isti'adhah"
+      }
+    ],
+    "explanation": "Salwalah relates to remembering Prophet Muhammad with invocations of blessings and peace.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-tecvid-mahrec",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "38f4acdaacc2925ad233756df1ed27a7cc7659eca467faa779661e732b2714d9",
+    "question": "In Al-Ahzab 33:72, who bears the trust that the heavens, earth and mountains declined to bear?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Angels"
+      },
+      {
+        "id": "o4",
+        "text": "Animals"
+      },
+      {
+        "id": "o3",
+        "text": "Human beings"
+      },
+      {
+        "id": "o1",
+        "text": "Plants"
+      }
+    ],
+    "explanation": "The verse states that human beings bore the trust despite the reluctance of the other beings to which it was offered.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-tecvid-vakf",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "e5a79aa3bf203ff3e15f9938f01fed2c830ab8f7bf71b17a2e726d88385984cf",
+    "question": "What does waqf mean in Qur'anic recitation?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Merging letters"
+      },
+      {
+        "id": "o4",
+        "text": "Continuing by joining the recitation"
+      },
+      {
+        "id": "o2",
+        "text": "Stopping at an appropriate point"
+      },
+      {
+        "id": "o1",
+        "text": "Lengthening a sound to a set measure"
+      }
+    ],
+    "explanation": "TDV includes waqf and wasl among the rules of correct recitation. Waqf refers to stopping.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-tecvid-vasl",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "35f8956c9af0afc33f8e95f061429842af8c19834ec1ff1d400e637891003478",
+    "question": "What does wasl mean in Qur'anic recitation?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Reciting with pauses at appropriate points"
+      },
+      {
+        "id": "o3",
+        "text": "Reciting by lengthening a sound to its measure"
+      },
+      {
+        "id": "o4",
+        "text": "Reciting by merging letters"
+      },
+      {
+        "id": "o1",
+        "text": "Continuing by joining the recitation"
+      }
+    ],
+    "explanation": "In Tajwid, waqf and wasl concern stopping and joining. Wasl means continuing the recitation.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-tecvid-idgam",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "5160064c0af2802403c08ece2a3fca5de5be28ca9c2776956d5f6ef02512171f",
+    "question": "What is the basic meaning of idgham in Tajwid?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Giving a letter a nasal sound"
+      },
+      {
+        "id": "o4",
+        "text": "Merging one letter into another"
+      },
+      {
+        "id": "o1",
+        "text": "Lengthening a letter's sound"
+      },
+      {
+        "id": "o2",
+        "text": "Stopping the recitation at a point"
+      }
+    ],
+    "explanation": "TDV lists idgham among pronunciation rules. It means reciting two letters by merging them under the appropriate conditions.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-tecvid-med",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "f2ae16b62c617df302edf855710512db50eff7ecf19ec9a6e6698a1d8843c404",
+    "question": "Which practice does madd concern in Qur'anic recitation?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Merging two sounds"
+      },
+      {
+        "id": "o4",
+        "text": "Taking a breath at a stopping point"
+      },
+      {
+        "id": "o3",
+        "text": "Lengthening a sound"
+      },
+      {
+        "id": "o1",
+        "text": "Keeping a sound short"
+      }
+    ],
+    "explanation": "Madd and qasr are among the subjects of Tajwid. Madd means lengthening the sound of specified letters to a set measure.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-tecvid-kasir",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "51b74e0df8ca35d45dd44039ea03fa8da5e1e428942bbb8c56d30aa0895e1d5c",
+    "question": "In relation to natural madd, what kind of recitation does qasr describe?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Reciting without adding to natural madd"
+      },
+      {
+        "id": "o1",
+        "text": "Pronouncing letters with nasal resonance"
+      },
+      {
+        "id": "o3",
+        "text": "Merging two letters"
+      },
+      {
+        "id": "o4",
+        "text": "Taking a breath and stopping at a word's end"
+      }
+    ],
+    "explanation": "TDV also calls recitation with natural madd qasr when there is no reason for added lengthening. Here qasr means no extension beyond natural madd, not removing the long sound altogether.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Qasr retains natural madd duration and omits only added prolongation; not the removal of the long sound.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q59-beyt-amac",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "692395cba1cbe252151ee7f0d9d1a91dff5ea6e2fdca9d1374ce9ce31e82d451",
+    "question": "Which two activities are prominent in TDV's definition of Bayt al-Hikmah?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Hadith transmission and legal opinions"
+      },
+      {
+        "id": "o3",
+        "text": "Teaching poetry and oratory"
+      },
+      {
+        "id": "o4",
+        "text": "Teaching jurisprudence and judging"
+      },
+      {
+        "id": "o1",
+        "text": "Translation and research"
+      }
+    ],
+    "explanation": "TDV describes Bayt al-Hikmah as a centre where works in different languages were translated and advanced research was conducted.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q59-beyt-gorev",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "fe34bd6f29a11f523dd00f13dd193b6c9dfd64229ab3377496ec13824b7cb51c",
+    "question": "What were the staff who reproduced texts by hand at Bayt al-Hikmah called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Copyists"
+      },
+      {
+        "id": "o2",
+        "text": "Translators"
+      },
+      {
+        "id": "o3",
+        "text": "Bookbinders"
+      },
+      {
+        "id": "o4",
+        "text": "Authors"
+      }
+    ],
+    "explanation": "TDV lists copyists, who reproduced written texts, among the centre's staff alongside translators and bookbinders.",
+    "batchId": "general-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

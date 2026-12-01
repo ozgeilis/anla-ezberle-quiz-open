@@ -1,3 +1,5 @@
+import { badgeCopy } from "../../localization/badge-presentation";
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { View } from "react-native";
 import { Txt } from "../../components/ui";
@@ -5,6 +7,7 @@ import { badgeCatalog } from "../../domain/achievements/catalog";
 import { SocialPlayer } from "../online/types";
 import { BadgeArt } from "./BadgeArt";
 export function PublicAchievements({ player }: { player: SocialPlayer }) {
+  const { t: tr, language } = useLanguage();
   const earned = badgeCatalog.filter(
     (b) => b.group === "social" && player.badgeIds?.includes(b.id),
   );
@@ -15,7 +18,9 @@ export function PublicAchievements({ player }: { player: SocialPlayer }) {
     <View style={{ gap: 8 }}>
       {player.achievementsShared ? (
         <>
-          <Txt size={12}>Herkese açık başarılar · {earned.length} / 6</Txt>
+          <Txt size={12}>
+            {tr("badges.public.count", { count: earned.length })}
+          </Txt>
           {(showcase.length ? showcase : earned).map((b) => (
             <View
               key={b.id}
@@ -24,27 +29,25 @@ export function PublicAchievements({ player }: { player: SocialPlayer }) {
               <BadgeArt badge={b} earned size={37} />
               <View style={{ flex: 1 }}>
                 <Txt size={12} weight="bold">
-                  {b.title}
+                  {badgeCopy(b, language).title}
                 </Txt>
-                <Txt size={11}>{b.description}</Txt>
+                <Txt size={11}>{badgeCopy(b, language).description}</Txt>
               </View>
             </View>
           ))}
           {showcase.length > 0 && earned.length > showcase.length && (
             <Txt size={11}>
-              Diğer rozetler:{" "}
+              {tr("badges.public.other")}{" "}
               {earned
                 .filter((b) => !showcase.some((s) => s.id === b.id))
-                .map((b) => b.title)
+                .map((b) => badgeCopy(b, language).title)
                 .join(", ")}
             </Txt>
           )}
-          {!earned.length && (
-            <Txt size={12}>Henüz çevrimiçi rozet kazanılmadı.</Txt>
-          )}
+          {!earned.length && <Txt size={12}>{tr("badges.public.empty")}</Txt>}
         </>
       ) : (
-        <Txt size={12}>Rozet koleksiyonu gizli</Txt>
+        <Txt size={12}>{tr("badges.public.private")}</Txt>
       )}
     </View>
   );

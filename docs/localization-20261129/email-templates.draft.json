@@ -1,0 +1,26 @@
+{
+  "status": "Prepared against actual hosted TR bodies; existing layout and single-use/expiry advice retained. Hosted application requires separate approval.",
+  "confirmationUrlVariable": "{{ .ConfirmationURL }}",
+  "languageSelectionImplemented": true,
+  "tr": {
+    "confirmation": {
+      "subject": "İslami Quiz — E-posta adresini doğrula",
+      "html": "<!doctype html>\n<html lang=\"tr\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>E-posta adresini doğrula</title>\n  </head>\n  <body\n    style=\"\n      margin: 0;\n      padding: 24px 16px;\n      background: #ffffff;\n      color: #18383b;\n      font-family: Arial, sans-serif;\n      line-height: 1.6;\n    \"\n  >\n    <div style=\"max-width: 520px; margin: 0 auto\">\n      <p style=\"font-weight: bold; color: #006c61\">İslami Quiz</p>\n      <h1 style=\"font-size: 24px; line-height: 1.3\">\n        E-posta adresini doğrula\n      </h1>\n      <p>\n        İslami Quiz hesabını etkinleştirmek için e-posta adresini\n        doğrula.\n      </p>\n      <p>\n        <a\n          href=\"{{ .ConfirmationURL }}\"\n          style=\"color: #006c61; text-decoration: underline\"\n          >E-posta adresimi doğrula</a\n        >\n      </p>\n      <p>\n        Bağlantı tek kullanımlıktır. Süresi dolarsa uygulamadan yenisini iste.\n      </p>\n      <p>Bu hesabı sen oluşturmadıysan bu e-postayı yok sayabilirsin.</p>\n    </div>\n  </body>\n</html>\n"
+    },
+    "recovery": {
+      "subject": "İslami Quiz — Şifreni yenile",
+      "html": "<!doctype html>\n<html lang=\"tr\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Şifreni sıfırla</title>\n  </head>\n  <body\n    style=\"\n      margin: 0;\n      padding: 24px 16px;\n      background: #ffffff;\n      color: #18383b;\n      font-family: Arial, sans-serif;\n      line-height: 1.6;\n    \"\n  >\n    <div style=\"max-width: 520px; margin: 0 auto\">\n      <p style=\"font-weight: bold; color: #006c61\">İslami Quiz</p>\n      <h1 style=\"font-size: 24px; line-height: 1.3\">Şifreni sıfırla</h1>\n      <p>\n        İslami Quiz hesabın için şifre sıfırlama isteği aldık. Yeni\n        şifreni oluşturmak için bağlantıyı aç.\n      </p>\n      <p>\n        <a\n          href=\"{{ .ConfirmationURL }}\"\n          style=\"color: #006c61; text-decoration: underline\"\n          >Şifremi yenile</a\n        >\n      </p>\n      <p>\n        Bağlantı tek kullanımlıktır. Süresi dolarsa uygulamadan yenisini iste.\n      </p>\n      <p>Bu isteği sen göndermediysen bu e-postayı yok say. Şifren değişmez.</p>\n    </div>\n  </body>\n</html>\n"
+    }
+  },
+  "en": {
+    "confirmation": {
+      "subject": "Islamic Quiz — Verify your email address",
+      "html": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Verify your email address</title>\n  </head>\n  <body\n    style=\"\n      margin: 0;\n      padding: 24px 16px;\n      background: #ffffff;\n      color: #18383b;\n      font-family: Arial, sans-serif;\n      line-height: 1.6;\n    \"\n  >\n    <div style=\"max-width: 520px; margin: 0 auto\">\n      <p style=\"font-weight: bold; color: #006c61\">Islamic Quiz</p>\n      <h1 style=\"font-size: 24px; line-height: 1.3\">\n        Verify your email address\n      </h1>\n      <p>\n        Verify your email address to activate your Islamic Quiz account.\n      </p>\n      <p>\n        <a\n          href=\"{{ .ConfirmationURL }}\"\n          style=\"color: #006c61; text-decoration: underline\"\n          >Verify my email address</a\n        >\n      </p>\n      <p>\n        This link can be used only once. If it expires, request a new link in the app.\n      </p>\n      <p>If you did not create this account, you can ignore this email.</p>\n    </div>\n  </body>\n</html>\n"
+    },
+    "recovery": {
+      "subject": "Islamic Quiz — Reset your password",
+      "html": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Reset your password</title>\n  </head>\n  <body\n    style=\"\n      margin: 0;\n      padding: 24px 16px;\n      background: #ffffff;\n      color: #18383b;\n      font-family: Arial, sans-serif;\n      line-height: 1.6;\n    \"\n  >\n    <div style=\"max-width: 520px; margin: 0 auto\">\n      <p style=\"font-weight: bold; color: #006c61\">Islamic Quiz</p>\n      <h1 style=\"font-size: 24px; line-height: 1.3\">Reset your password</h1>\n      <p>\n        We received a request to reset the password for your Islamic Quiz account. Open the link to choose a new password.\n      </p>\n      <p>\n        <a\n          href=\"{{ .ConfirmationURL }}\"\n          style=\"color: #006c61; text-decoration: underline\"\n          >Reset my password</a\n        >\n      </p>\n      <p>\n        This link can be used only once. If it expires, request a new link in the app.\n      </p>\n      <p>If you did not request this, ignore this email. Your password will not change.</p>\n    </div>\n  </body>\n</html>\n"
+    }
+  },
+  "hostedInstalled": true
+}

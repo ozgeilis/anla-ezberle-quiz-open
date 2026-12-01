@@ -1,9 +1,11 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useMemo, useState, useCallback } from "react";
 import { ScrollView, View } from "react-native";
 import { SettingsButton } from "../../components/ui/SettingsButton";
 import { BackButton } from "../../components/ui/BackButton";
 import { Txt } from "../../components/ui";
 import { usePlayerIdentity } from "../online/SocialIdentityProvider";
+import { useOnlineAuth } from "../online/OnlineProvider";
 import { useFocusEffect } from "expo-router";
 import { dateKey } from "../../domain/game/engine";
 import { progress } from "../../domain/scoring/progress";
@@ -15,8 +17,10 @@ import { PlayerStatsGrid } from "./PlayerStatsGrid";
 import { BadgeShowcase } from "./BadgeShowcase";
 import { FriendsPreview } from "./FriendsPreview";
 export function ProfileScreen() {
+  const { t: tr } = useLanguage();
   const { data } = useGameLibrary(),
     { displayName, self } = usePlayerIdentity(),
+    { session } = useOnlineAuth(),
     t = useTheme();
   const p = useMemo(() => progress(data.games), [data.games]);
   // Recalculate calendar-dependent streak on a new day, without rescanning on
@@ -42,24 +46,26 @@ export function ProfileScreen() {
         alignSelf: "center",
         padding: 16,
         paddingBottom: 24,
-        gap: 20,
+        gap: 24,
       }}
     >
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <BackButton />
         <Txt
-          size={23}
-          weight="bold"
+          size={26}
+          weight="semibold"
           accessibilityRole="header"
+          numberOfLines={1}
           style={{ flex: 1 }}
         >
-          Profilim
+          {tr("profile.title")}
         </Txt>
         <SettingsButton />
       </View>
       <PlayerIdentityCard
         name={displayName}
         username={self?.profile.username}
+        signedIn={!!session}
         avatar={data.profile.avatar}
         progress={p}
       />

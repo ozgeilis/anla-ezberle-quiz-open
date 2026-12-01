@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { Text, View } from "react-native";
 import { Tabs } from "expo-router";
@@ -14,10 +15,11 @@ import {
 
 function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const theme = useTheme();
+  const { t } = useLanguage();
   return (
     <View
       accessibilityRole="tablist"
-      accessibilityLabel="Ana gezinme"
+      accessibilityLabel={t("nav.main")}
       style={{
         flexDirection: "row",
         backgroundColor: homePalette(theme.dark).nav,
@@ -29,11 +31,20 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
         paddingVertical: 4,
         paddingHorizontal: 4,
         boxShadow: shadows.dock,
-        borderTopLeftRadius: 20,
-        borderTopRightRadius: 20,
       }}
     >
-      {tr.tabs.map((tab) => {
+      {tr.tabs.map((tab, index) => {
+        const label = t(
+          (
+            [
+              "nav.home",
+              "nav.categories",
+              "nav.ranking",
+              "nav.badges",
+              "nav.profile",
+            ] as const
+          )[index]!,
+        );
         const name = tab.href === "/" ? "index" : tab.href.slice(1);
         const route = state.routes.find((r) => r.name === name);
         if (!route) return null;
@@ -42,7 +53,7 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
           <View key={route.key} style={{ flex: 1, minWidth: 0 }}>
             <Tap
               role="tab"
-              label={tab.label}
+              label={label}
               selected={active}
               sound={false}
               onPress={() => {
@@ -61,7 +72,7 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                 gap: 2,
                 borderRadius: 15,
                 paddingHorizontal: 1,
-                backgroundColor: active ? theme.mintSurface : "transparent",
+                backgroundColor: "transparent",
               }}
             >
               <Icon
@@ -70,17 +81,17 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                 color={active ? theme.accent : theme.muted}
               />
               <Text
-                allowFontScaling={false}
+                maxFontSizeMultiplier={1.15}
                 numberOfLines={1}
                 style={{
-                  fontFamily: fonts[active ? "heavy" : "medium"],
-                  fontSize: 10,
+                  fontFamily: fonts[active ? "semibold" : "medium"],
+                  fontSize: 11,
                   lineHeight: 14,
                   textAlign: "center",
                   color: active ? theme.accent : theme.muted,
                 }}
               >
-                {tab.label}
+                {label}
               </Text>
               {active && (
                 <View
@@ -88,8 +99,8 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                   style={{
                     position: "absolute",
                     bottom: 0,
-                    width: 15,
-                    height: 2,
+                    width: 18,
+                    height: 3,
                     borderRadius: 2,
                     backgroundColor: c.gold,
                   }}

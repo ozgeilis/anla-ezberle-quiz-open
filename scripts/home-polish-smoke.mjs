@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Isolated CI browser: anonymous local state only, with all remote requests blocked.
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
@@ -10,6 +11,7 @@ export async function homePolishSmoke(browser, root, baseline = false) {
   for (const colorScheme of ["light", "dark"]) {
     for (const width of widths) {
       const context = await browser.newContext({
+        locale: "tr-TR",
         viewport: { width, height: width >= 1024 ? 900 : 844 },
         colorScheme,
         reducedMotion: "reduce",
@@ -20,7 +22,7 @@ export async function homePolishSmoke(browser, root, baseline = false) {
       page.on("pageerror", (e) => errors.push(e.message));
       await page.goto("http://127.0.0.1:8117/", { waitUntil: "networkidle" });
       const play = page.getByRole("button", {
-        name: "Oyuna Başla",
+        name: "Hemen Oyna, kategorilerden karışık 10 soru",
         exact: true,
       });
       await play.waitFor();

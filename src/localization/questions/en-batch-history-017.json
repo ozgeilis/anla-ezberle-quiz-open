@@ -1,0 +1,724 @@
+[
+  {
+    "id": "q64-uhud-kervan",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "38db91ec34d111cc3b99aedef4ef4c87f21914ba06c228eefb346621af59ed54",
+    "question": "The profits of which caravan were designated for preparations for the Uhud campaign?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "A trading caravan returning from Abyssinia"
+      },
+      {
+        "id": "o3",
+        "text": "A trading caravan returning from Syria"
+      },
+      {
+        "id": "o1",
+        "text": "A trading caravan returning from Yemen"
+      },
+      {
+        "id": "o2",
+        "text": "A trading caravan returning from Bahrain"
+      }
+    ],
+    "explanation": "The TDV entry on the Battle of Uhud states that the profits of Abu Sufyan's caravan, which had escaped at Badr, were set aside for war preparations.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-uhud-yil",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "6421d087ddff49c8e1cbea32b092b90371d9554e6b092e474b09a0fb4be9914f",
+    "question": "What is the main use of Naskh script?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Headings bearing imperial monograms on official patents"
+      },
+      {
+        "id": "o2",
+        "text": "Writing books and long texts"
+      },
+      {
+        "id": "o3",
+        "text": "Special accounting scripts for financial records"
+      },
+      {
+        "id": "o4",
+        "text": "Large inscriptions on monumental buildings"
+      }
+    ],
+    "explanation": "Naskh is a script widely used in copying books and in printed works.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-uhud-mekan",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "dd0224683fa0e6a97b026df6bd7f66ba7e1719e431fda0f2da29d2932bb6b867",
+    "question": "Which basic visual feature has Kufic script retained throughout its history?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "A geometric structure based on vertical and horizontal lines"
+      },
+      {
+        "id": "o2",
+        "text": "Rounded forms made of continuous curves"
+      },
+      {
+        "id": "o3",
+        "text": "Highly slanted lines and hanging letters"
+      },
+      {
+        "id": "o4",
+        "text": "Wavy lines packed on top of one another"
+      }
+    ],
+    "explanation": "Kufic's distinctive features include geometric structure and vertical and horizontal lines.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-huneyn-hevazin",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "8ae5e15142cf03ff66dfc2a08246f84d735a05df554add0da229d774cbe1938c",
+    "question": "The Battle of Hunayn was fought between the Muslims and primarily which tribal group?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Banu Qaynuqa"
+      },
+      {
+        "id": "o2",
+        "text": "Banu Nadir"
+      },
+      {
+        "id": "o3",
+        "text": "Quraysh"
+      },
+      {
+        "id": "o4",
+        "text": "Hawazin"
+      }
+    ],
+    "explanation": "The TDV entry on the Battle of Hunayn identifies the opponents as Prophet Muhammad's forces and the Hawazin tribal group.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-huneyn-kuman",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "d8198099945d9dd5b3d4208ffb4a6f08cdd26e3dadd2cd41f66143efed3b2f27",
+    "question": "Who commanded the opposing forces at Hunayn?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Ghaylan ibn Salama"
+      },
+      {
+        "id": "o3",
+        "text": "Malik ibn Awf"
+      },
+      {
+        "id": "o1",
+        "text": "Durayd ibn Al-Simma"
+      },
+      {
+        "id": "o2",
+        "text": "Urwa ibn Mas'ud"
+      }
+    ],
+    "explanation": "The TDV entry on the Battle of Hunayn identifies Malik ibn Awf Al-Nasri as commander of the Hawazin army.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-huneyn-ordu",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "d7a78ccdc18dcf102598ae6535fd7cc399e121348c782e726b5d88fc207521c2",
+    "question": "According to TDV, approximately how many people were in the Muslim army on the Hunayn campaign?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "16,000"
+      },
+      {
+        "id": "o2",
+        "text": "12,000"
+      },
+      {
+        "id": "o1",
+        "text": "10,000"
+      },
+      {
+        "id": "o3",
+        "text": "14,000"
+      }
+    ],
+    "explanation": "The TDV entry on the Battle of Hunayn records that the army set out with twelve thousand people, including two thousand from Makkah.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-huneyn-pusu",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3ab5cf1528e0b26be5e98b4340b98bb1e5e7f609e1c934f420afdfa29875b839",
+    "question": "What caused the Muslim army's initial retreat at the Battle of Hunayn?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "An ambush by archers in a narrow valley"
+      },
+      {
+        "id": "o2",
+        "text": "The enemy cutting off the supply route"
+      },
+      {
+        "id": "o3",
+        "text": "Tents being burned in a night attack"
+      },
+      {
+        "id": "o4",
+        "text": "A cavalry attack on the rear lines"
+      }
+    ],
+    "explanation": "Hawazin forces set an ambush in a narrow part of the Hunayn valley and showered the advancing Muslims with arrows, causing an initial retreat.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-huneyn-kadin",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "89cd925d6612e76f5965eb3cecd4551b81b116bc773924a6f270fec00d122e0e",
+    "question": "Which woman is named as being with the army in TDV's entry on the Battle of Hunayn?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Asma bint Abi Bakr"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Shifa bint Abdullah"
+      },
+      {
+        "id": "o4",
+        "text": "Umm Sulaym"
+      },
+      {
+        "id": "o1",
+        "text": "Hafsa bint Umar"
+      }
+    ],
+    "explanation": "The TDV entry on the Battle of Hunayn names Umm Umara, Umm Al-Harith and Umm Sulaym as being with the army.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-huneyn-sonrasi",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "98f6f5b999d9dfaf52fff31dd5e0abb59b3f01a2e877a7662cca201a8668da61",
+    "question": "After Hunayn, in which city did a large part of the defeated enemy take refuge?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Ta'if"
+      },
+      {
+        "id": "o1",
+        "text": "Makkah"
+      },
+      {
+        "id": "o2",
+        "text": "Madinah"
+      },
+      {
+        "id": "o4",
+        "text": "Khaybar"
+      }
+    ],
+    "explanation": "The TDV entry on the Battle of Hunayn says that much of the defeated Hawazin force took refuge in Ta'if, which was subsequently besieged.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-huneyn-esir",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "c087246c5d073c1eb4c372e9edb4f62352c36ab4deeb59ad791ae6ae5e4a03e5",
+    "question": "Who was appointed as the official responsible for Hawazin after Hunayn?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Khalid ibn Al-Walid"
+      },
+      {
+        "id": "o2",
+        "text": "Malik ibn Awf"
+      },
+      {
+        "id": "o1",
+        "text": "Zuhayr ibn Surad"
+      },
+      {
+        "id": "o3",
+        "text": "Durayd ibn Al-Simma"
+      }
+    ],
+    "explanation": "After Hawazin announced its acceptance of Islam, Prophet Muhammad appointed Malik ibn Awf as its official (amil). This appointment appears in the same paragraph as the choice concerning captives and property.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-taif-lat",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "2a8d57ab15bb7c84274df54f6c19af17cec3440294002e039f630b4240351a4e",
+    "question": "What was the name of the idol associated with the Thaqif tribe around Ta'if?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Lat"
+      },
+      {
+        "id": "o2",
+        "text": "Manat"
+      },
+      {
+        "id": "o3",
+        "text": "Hubal"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Uzza"
+      }
+    ],
+    "explanation": "The TDV entry on Ta'if describes the importance the Thaqif tribe attached to Al-Lat there and the later discussions about destroying the idol.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-taif-heyet",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "f40dc8dc33ac0203827a94c61410ad7be20deb94d19796f1a61b357eef90dce3",
+    "question": "According to TDV, in which Hijri year did the delegation from Ta'if arrive in Madinah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The second"
+      },
+      {
+        "id": "o2",
+        "text": "The fifth"
+      },
+      {
+        "id": "o3",
+        "text": "The eleventh"
+      },
+      {
+        "id": "o4",
+        "text": "The ninth"
+      }
+    ],
+    "explanation": "The TDV entry on Ta'if states that representatives of Thaqif came to Madinah in 9 AH and met Prophet Muhammad.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-taif-dua",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "bf3b1070c81793cf368d72f6fc7113e20e415ff821e61b268a5ee221398bc9a2",
+    "question": "What did Prophet Muhammad pray for the people of Ta'if after the siege?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "That they receive guidance"
+      },
+      {
+        "id": "o1",
+        "text": "That their livelihoods improve"
+      },
+      {
+        "id": "o2",
+        "text": "That their sick recover"
+      },
+      {
+        "id": "o4",
+        "text": "That their families grow"
+      }
+    ],
+    "explanation": "The TDV entry on Ta'if reports that, when asked to curse its people, Prophet Muhammad instead prayed for their guidance.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-medine-eski",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "209ba2cb16c3938e7844ecd8e10770eb8df6a9a5d8cdd1dcb7c24bea6ecd9639",
+    "question": "What is the ruling tool used to align lines of long texts, such as those written in Naskh?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hokka"
+      },
+      {
+        "id": "o2",
+        "text": "Mistar"
+      },
+      {
+        "id": "o3",
+        "text": "Makta"
+      },
+      {
+        "id": "o4",
+        "text": "Divit"
+      }
+    ],
+    "explanation": "A mistar is used to transfer the boundaries and arrangement of lines onto paper.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Mistar, hokka, makta and divit are intentionally retained specialist tool names. Review English-learner difficulty before release.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-medine-hicret",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "034436384d84621cd399e4361fbeed5a309756a86b8ea2ee56067f1591689a6d",
+    "question": "Which city became the Islamic community's first political center after the Hijrah?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Ta'if"
+      },
+      {
+        "id": "o4",
+        "text": "Khaybar"
+      },
+      {
+        "id": "o1",
+        "text": "Madinah"
+      },
+      {
+        "id": "o2",
+        "text": "Makkah"
+      }
+    ],
+    "explanation": "The TDV entry on Madinah describes how, after the Hijrah, the city became the political and religious center where the Islamic community developed its institutions.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-medine-ensar",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "755fc71070546190812305695e34d445029404b27ae631f6bb91aa7e1a09e4fb",
+    "question": "From which two scripts did early Ta'liq develop in Iran?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Kufic and Siyaqat"
+      },
+      {
+        "id": "o4",
+        "text": "Tawqi and Riqa"
+      },
+      {
+        "id": "o1",
+        "text": "Naskh and Diwani"
+      },
+      {
+        "id": "o2",
+        "text": "Thuluth and Jali Diwani"
+      }
+    ],
+    "explanation": "Ta'liq developed through changes to Tawqi and Riqa scripts.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Riqa is the historical script in the source, not the modern Riqah shorthand script; review transliteration and learner difficulty.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-senet-vufud",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0cb297d14d069389650969b9cb40e67a2504f12a8180f6eef3137c12cd242bc1",
+    "question": "Why is the ninth year after the Hijrah called the 'Year of Delegations'?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Many emigrants settled in Madinah"
+      },
+      {
+        "id": "o4",
+        "text": "Many caravans prepared for Hajj"
+      },
+      {
+        "id": "o3",
+        "text": "Many delegations arrived in Madinah"
+      },
+      {
+        "id": "o1",
+        "text": "Many envoys were sent to tribes"
+      }
+    ],
+    "explanation": "The TDV entry on the Year of Delegations explains that 9 AH received this name because many delegations came to see Prophet Muhammad.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-senet-emr",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b19230442d487b9e2cec2832722332ca923dce4bdf72d3b253baabb6c6b45551",
+    "question": "According to TDV, why was the second year after the Hijrah called the 'Year of Permission'?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "The Prophet's Mosque was opened"
+      },
+      {
+        "id": "o2",
+        "text": "Permission to fight was granted"
+      },
+      {
+        "id": "o1",
+        "text": "Fasting was made obligatory"
+      },
+      {
+        "id": "o3",
+        "text": "The first adhan was called"
+      }
+    ],
+    "explanation": "The TDV entry on the Year of Delegations says that the second year after the Hijrah was called sanat al-amr because permission to fight was granted.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q64-senet-fetih",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "05e24b95d3253cce3a06a6d420230257b73352dda85bb6a1a6e23e7b9a4e0824",
+    "question": "Which event explains the name 'Year of Conquest' for the eighth year after the Hijrah?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "The conquest of Damascus"
+      },
+      {
+        "id": "o1",
+        "text": "The conquest of Makkah"
+      },
+      {
+        "id": "o2",
+        "text": "The conquest of Khaybar"
+      },
+      {
+        "id": "o3",
+        "text": "The conquest of Jerusalem"
+      }
+    ],
+    "explanation": "The TDV entry on the Year of Delegations explains that 8 AH was called the Year of Conquest because of the conquest of Makkah.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q69-zeydbsabit-dogum",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "1f6f7b139c45cc2a9c477a6209483791bd44cbc68222ef8b2e83fd82763cb512",
+    "question": "In which city was Zayd ibn Thabit born?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Makkah"
+      },
+      {
+        "id": "o3",
+        "text": "Ta'if"
+      },
+      {
+        "id": "o4",
+        "text": "Khaybar"
+      },
+      {
+        "id": "o1",
+        "text": "Madinah"
+      }
+    ],
+    "explanation": "According to his TDV biography, Zayd ibn Thabit was born in Madinah about eleven years before the Hijrah and belonged to the Khazraj tribe.",
+    "batchId": "history-017-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

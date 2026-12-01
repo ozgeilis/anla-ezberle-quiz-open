@@ -1,0 +1,722 @@
+[
+  {
+    "id": "quran-002",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "de3992ebb3da7ac1626d4a108e37f541ecb0f6559e846a9643be67cb55fbb15a",
+    "batchId": "quran-001-20261129",
+    "question": "Which surah comes first in the written order of the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "An-Nas"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Ikhlas"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Fatihah"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Kawthar"
+      }
+    ],
+    "explanation": "The written Qur'an begins with Surah Al-Fatihah. This question concerns the order in the book, not the order in which revelation came.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-003",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "0ea42d4ad3075e7b13002a6e7d5761072db19fd5a97c03129ad153ef2caa84a3",
+    "batchId": "quran-001-20261129",
+    "question": "Into how many juz is the Qur'an divided?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "20"
+      },
+      {
+        "id": "o2",
+        "text": "60"
+      },
+      {
+        "id": "o3",
+        "text": "114"
+      },
+      {
+        "id": "o4",
+        "text": "30"
+      }
+    ],
+    "explanation": "The Qur'an is divided into 30 juz. A juz is a division that helps organise its reading.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-005",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "e28f2082c2d6f9fbad827a6d4d0b25eeada48ec4113b332106b26ec6dfbb159a",
+    "batchId": "quran-001-20261129",
+    "question": "What is each self-contained, named section of the Qur'an made up of verses called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Juz"
+      },
+      {
+        "id": "o2",
+        "text": "Surah"
+      },
+      {
+        "id": "o3",
+        "text": "Verse"
+      },
+      {
+        "id": "o4",
+        "text": "Hizb"
+      }
+    ],
+    "explanation": "A surah is a self-contained section made up of verses. A juz is a different division intended to help organise reading.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-006",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "ccb232b7345a744d63b7b01e65768a521f1a19566548460baecff8a36076234a",
+    "batchId": "quran-001-20261129",
+    "question": "Which field of study explains and interprets the verses of the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Tafsir"
+      },
+      {
+        "id": "o2",
+        "text": "Sirah"
+      },
+      {
+        "id": "o3",
+        "text": "Fiqh"
+      },
+      {
+        "id": "o4",
+        "text": "Kalam"
+      }
+    ],
+    "explanation": "Tafsir is the study of explaining and interpreting the meanings of verses. Works written in this field are also called tafsir.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-007",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "75cbea3b8e8cf976bad7aab0901b1b2b2fcce6bf6ae1e2a55ba36bbd45d2f745",
+    "batchId": "quran-001-20261129",
+    "question": "Which Turkish term is commonly used for a translation of the meanings of the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Meal"
+      },
+      {
+        "id": "o2",
+        "text": "Mushaf"
+      },
+      {
+        "id": "o3",
+        "text": "Juz"
+      },
+      {
+        "id": "o4",
+        "text": "Tajwid"
+      }
+    ],
+    "explanation": "In Turkish, translations of the meanings of the Qur'an are called meal. A meal is not the same as the Qur'an's Arabic text itself.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-008",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "4b89c02de9db48fd31a24d06547947777ca99a48005d2de29fb9e9a90048cbde",
+    "batchId": "quran-001-20261129",
+    "question": "Which field teaches the articulation points of letters and the rules of Qur'an recitation?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Calligraphy"
+      },
+      {
+        "id": "o2",
+        "text": "Tafsir"
+      },
+      {
+        "id": "o3",
+        "text": "Tajwid"
+      },
+      {
+        "id": "o4",
+        "text": "Sirah"
+      }
+    ],
+    "explanation": "Tajwid concerns correct letter articulation and the rules of recitation. Putting the rules into practice is as important as knowing them.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-009",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "bb5521fe899c0450e191f31cec7b6ab24fdabbb0327b4404b23cb8f761fc46e5",
+    "batchId": "quran-001-20261129",
+    "question": "What is the Qur'an's text collected in book form between two covers called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Meal"
+      },
+      {
+        "id": "o2",
+        "text": "Mushaf"
+      },
+      {
+        "id": "o3",
+        "text": "Tafsir"
+      },
+      {
+        "id": "o4",
+        "text": "Index"
+      }
+    ],
+    "explanation": "A mushaf is the text of the Qur'an collected in book form. Meal is a term used for a translation of its meanings.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-011",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "40b25d1caac294e0671211964d5d7a014a98a3e16c2768a9ed00464f9e483fd9",
+    "batchId": "quran-001-20261129",
+    "question": "How many verses are in Surah Al-Kawthar?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "3"
+      },
+      {
+        "id": "o2",
+        "text": "5"
+      },
+      {
+        "id": "o3",
+        "text": "7"
+      },
+      {
+        "id": "o4",
+        "text": "10"
+      }
+    ],
+    "explanation": "Surah Al-Kawthar has three verses. This short surah takes its name from a word in its first verse.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-012",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "e01eda6bfb2c1d1c2f6196c0cf0462b75f5a5d754387fb2375b2ff45cc9a5512",
+    "batchId": "quran-001-20261129",
+    "question": "What is a person who has memorised the entire Qur'an called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mu'adhdhin"
+      },
+      {
+        "id": "o2",
+        "text": "Calligrapher"
+      },
+      {
+        "id": "o3",
+        "text": "Hafiz"
+      },
+      {
+        "id": "o4",
+        "text": "Mufassir"
+      }
+    ],
+    "explanation": "A person who has memorised the entire Qur'an is called a hafiz. The term describes memorisation, regardless of the person's occupation.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-013",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "678d48a439e1fbeeab8aaa91a6b51b2773f4a7d87ffb13ae98803cd042b6d5b5",
+    "batchId": "quran-001-20261129",
+    "question": "What is the tradition of completing a full reading of the Qur'an by following another person's recitation called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mawlid"
+      },
+      {
+        "id": "o2",
+        "text": "Muqabalah"
+      },
+      {
+        "id": "o3",
+        "text": "Khutbah"
+      },
+      {
+        "id": "o4",
+        "text": "Sermon"
+      }
+    ],
+    "explanation": "In Muqabalah, listeners follow the reciter's reading. The tradition continues in mosques and homes, especially during Ramadan.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "pilot-quran-001",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "540479b8f8d8d4f417d4536b8406905c21db3a79efc00b6bb43b5926360fa42a",
+    "batchId": "quran-001-20261129",
+    "question": "Ayat al-Kursi is verse 255 of which surah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Imran"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Baqarah"
+      },
+      {
+        "id": "o3",
+        "text": "Ya-Sin"
+      },
+      {
+        "id": "o4",
+        "text": "An-Nisa"
+      }
+    ],
+    "explanation": "Ayat al-Kursi is the common name for verse 255 of Surah Al-Baqarah.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "pilot-quran-002",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "109702535fc6ad62c1813838c06416990c561eff48533b609044e1a277782924",
+    "batchId": "quran-001-20261129",
+    "question": "How many verses are in Surah Al-Ikhlas?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "3"
+      },
+      {
+        "id": "o2",
+        "text": "4"
+      },
+      {
+        "id": "o3",
+        "text": "5"
+      },
+      {
+        "id": "o4",
+        "text": "6"
+      }
+    ],
+    "explanation": "Surah Al-Ikhlas has four verses and addresses Allah's oneness concisely.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "pilot-quran-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0248cf042937d0f37c77b4ac84a43c4809bd94d28027b501d617801b49b8da47",
+    "batchId": "quran-001-20261129",
+    "question": "Which surah describes an army advancing toward the Ka'bah being defeated by stones dropped by birds?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Al-Kafirun"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Asr"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Fil"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Qadr"
+      }
+    ],
+    "explanation": "Surah Al-Fil describes how the army's plan against the Ka'bah was thwarted and how it was defeated by stones dropped by birds.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "pilot-quran-004",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "fd46ea8a94c491b5453d03f8c7036af063986145560392b2ac6fc1f8678c4372",
+    "batchId": "quran-001-20261129",
+    "question": "What name is used for Surahs Al-Falaq and An-Nas together?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Al-Mu'awwidhatayn"
+      },
+      {
+        "id": "o1",
+        "text": "Az-Zahrawayn"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Hawamim"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Musabbihat"
+      }
+    ],
+    "explanation": "Al-Falaq and An-Nas are together called Al-Mu'awwidhatayn. Az-Zahrawayn refers to Al-Baqarah and Al-Imran; Al-Hawamim to the surahs beginning with Ha-Mim; and Al-Musabbihat to those beginning with glorification of Allah.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-meaning-v72-001",
+    "bankVersion": 74,
+    "questionVersion": 72,
+    "sourceSha256": "183a8cd8b903923e204048f2e3165b6feb7388622d5d57e9435dc6edea0e2018",
+    "batchId": "quran-001-20261129",
+    "question": "When reminding a friend of a mistake, which principle of speech is specifically emphasised in Al-Baqarah 2:83?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Keeping your words brief and clear before speaking"
+      },
+      {
+        "id": "o2",
+        "text": "Speaking kindly to people"
+      },
+      {
+        "id": "o3",
+        "text": "Raising the subject at a suitable time"
+      },
+      {
+        "id": "o4",
+        "text": "Listening to the other person's view to the end"
+      }
+    ],
+    "explanation": "Alongside kindness to parents, relatives, orphans and those in need, the verse mentions speaking kindly to people. Good communication is part of moral responsibility.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-meaning-v72-002",
+    "bankVersion": 74,
+    "questionVersion": 72,
+    "sourceSha256": "44156325b77f816648c1f1ea8965c32e97e47fa8cb94c461a0ab25148ab53a6b",
+    "batchId": "quran-001-20261129",
+    "question": "Which two practices are mentioned together when seeking Allah's help in Al-Baqarah 2:153?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Patience and Salah"
+      },
+      {
+        "id": "o2",
+        "text": "Gratitude and charity"
+      },
+      {
+        "id": "o3",
+        "text": "Repentance and remembrance"
+      },
+      {
+        "id": "o4",
+        "text": "Reflection and giving"
+      }
+    ],
+    "explanation": "The verse advises seeking Allah's help through patience and Salah. Patience involves maintaining the right response in the face of difficulty.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-meaning-v72-004",
+    "bankVersion": 74,
+    "questionVersion": 72,
+    "sourceSha256": "2b2b572e43a1200b94e2ddbccc7ed8149430dda2155071435ebb6bbddbc1e34b",
+    "batchId": "quran-001-20261129",
+    "question": "In Al-Baqarah 2:263, what is considered better than giving help in a hurtful way?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "First listening to the person in need"
+      },
+      {
+        "id": "o2",
+        "text": "Continuing to help at regular intervals"
+      },
+      {
+        "id": "o3",
+        "text": "Encouraging other people to help"
+      },
+      {
+        "id": "o4",
+        "text": "Offering kind words and forgiveness"
+      }
+    ],
+    "explanation": "The verse values kind words and forgiveness above help accompanied by reminders of one's generosity and hurtful conduct. How help is given also matters.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-meaning-v72-006",
+    "bankVersion": 74,
+    "questionVersion": 72,
+    "sourceSha256": "41e28fa9fcd576446fb02cc49a93280746d93770e901c7787153327c44ce0c23",
+    "batchId": "quran-001-20261129",
+    "question": "In Al-Imran 3:134, which response to anger is praised?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Controlling one's anger and forgiving people"
+      },
+      {
+        "id": "o2",
+        "text": "Trying to resolve the problem through a mediator"
+      },
+      {
+        "id": "o3",
+        "text": "Taking a break to calm down before speaking"
+      },
+      {
+        "id": "o4",
+        "text": "Explaining one's feelings openly at a suitable time"
+      }
+    ],
+    "explanation": "The verse lists giving in both prosperity and hardship, controlling anger and forgiving people among the qualities of the mindful of Allah.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-meaning-v72-007",
+    "bankVersion": 74,
+    "questionVersion": 72,
+    "sourceSha256": "1ec661461e22c1ac3912381e32468bf92e261f4aa238f3d9cebf667fc3969e8d",
+    "batchId": "quran-001-20261129",
+    "question": "In Al-Imran 3:159, what sequence of actions is Prophet Muhammad advised to take toward those around him?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "First gathering detailed information, then deciding"
+      },
+      {
+        "id": "o2",
+        "text": "Assigning tasks and monitoring the results"
+      },
+      {
+        "id": "o3",
+        "text": "Forgiving them, seeking forgiveness for them and consulting them"
+      },
+      {
+        "id": "o4",
+        "text": "Setting a shared goal, then planning tasks"
+      }
+    ],
+    "explanation": "The verse states that a harsh and hard-hearted approach would drive people away. Forgiveness, consultation and trust in Allah after reaching a decision are also advised.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-meaning-v72-008",
+    "bankVersion": 74,
+    "questionVersion": 72,
+    "sourceSha256": "3de9df7d7c6ab9bdfe0780241ceb7d7c36ee14f475680b7fb7837874b314b287",
+    "batchId": "quran-001-20261129",
+    "question": "A seller pressures a customer to sign a contract they do not want. Which condition for trade emphasised in An-Nisa 4:29 is missing?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Recording the contract's terms in writing"
+      },
+      {
+        "id": "o2",
+        "text": "Mutual consent of the parties"
+      },
+      {
+        "id": "o3",
+        "text": "Agreeing a delivery date for the product"
+      },
+      {
+        "id": "o4",
+        "text": "A price matching the market average"
+      }
+    ],
+    "explanation": "The verse warns against consuming wealth unjustly and singles out trade based on mutual consent. Consent does not legitimise unjust gain.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

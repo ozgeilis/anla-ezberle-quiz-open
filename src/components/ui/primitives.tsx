@@ -27,16 +27,27 @@ export function Icon({
 }
 export function Txt({
   children,
-  size = 14,
+  size = 15,
   weight = "regular",
   color,
+  tabular = false,
+  maxFontSizeMultiplier,
   style,
   ...props
-}: TextProps & { size?: number; weight?: keyof typeof fonts; color?: string }) {
+}: TextProps & {
+  size?: number;
+  weight?: keyof typeof fonts;
+  color?: string;
+  /** Equal-width digits for scores, counters and statistics. */
+  tabular?: boolean;
+}) {
   const theme = useTheme();
   return (
     <Text
       {...props}
+      // Dynamic Type stays on, but large display text is capped so titles
+      // and names wrap by word instead of breaking mid-word at AX sizes.
+      maxFontSizeMultiplier={maxFontSizeMultiplier ?? (size >= 22 ? 1.4 : 2)}
       style={[
         {
           fontFamily: fonts[weight],
@@ -46,6 +57,7 @@ export function Txt({
             Object.values(typography).find(([value]) => value === size)?.[1] ??
             Math.ceil(size * 1.4),
         },
+        tabular && { fontVariant: ["tabular-nums"] as const },
         style,
       ]}
     >

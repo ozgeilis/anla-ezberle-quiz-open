@@ -1,0 +1,723 @@
+[
+  {
+    "id": "v11-general-004",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b4359369a336fd887766b13ec43975fddef30caecf8f0c41214ab214d49aec0e",
+    "question": "What is the voluntary prayer performed after sleeping for a time between Isha and true dawn called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Duha"
+      },
+      {
+        "id": "o2",
+        "text": "Tahajjud"
+      },
+      {
+        "id": "o3",
+        "text": "Istisqa"
+      },
+      {
+        "id": "o4",
+        "text": "Tahiyyat al-Masjid"
+      }
+    ],
+    "explanation": "The TDV Encyclopaedia describes tahajjud as night prayer performed after some sleep, and also discusses its relationship to night prayers more generally.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v11-general-005",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "f28d9544d4a7db5ae158e95810e9c119bc11f99081f0054db7f3a4854982f9f8",
+    "question": "In Tajwid, what is a letter's point of articulation in the mouth or throat called?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Makhraj"
+      },
+      {
+        "id": "o1",
+        "text": "Sifah"
+      },
+      {
+        "id": "o3",
+        "text": "Madd"
+      },
+      {
+        "id": "o4",
+        "text": "Waqf"
+      }
+    ],
+    "explanation": "In Tajwid, makhraj is the place where a letter's sound is produced; it is important for correct pronunciation.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v11-general-006",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "652067540b82311173eeb8ec5612797b178973b19bdc90474b21f0ccf8e686cc",
+    "question": "Which legal term refers to supplicating and seeking refuge in Allah within Salah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Iqamah"
+      },
+      {
+        "id": "o2",
+        "text": "Qunut"
+      },
+      {
+        "id": "o3",
+        "text": "Talbiyah"
+      },
+      {
+        "id": "o4",
+        "text": "Khutbah"
+      }
+    ],
+    "explanation": "Qunut refers to supplication and turning to Allah within Salah. Its placement and the prayers in which it is performed differ between schools, so no single practice is attributed to all schools.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v11-general-007",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "56325c9b8014006b6b60dd19f0c88824707b0544f1c433626ba546fcb6282505",
+    "question": "In the reports underlying the muqabalah tradition, which angel recited the Qur'an with Prophet Muhammad?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mika'il"
+      },
+      {
+        "id": "o2",
+        "text": "Jibril"
+      },
+      {
+        "id": "o3",
+        "text": "Israfil"
+      },
+      {
+        "id": "o4",
+        "text": "Azra'il"
+      }
+    ],
+    "explanation": "The muqabalah tradition is based on Jibril and Prophet Muhammad reciting to one another during Ramadan the revelation received up to that time.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v11-general-008",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "7e4378339175ec04cc874cab648c780584e92e6f8b4dd054b4f29709ce441ca9",
+    "question": "What is the area where Sa'i is performed between Safa and Marwah called?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Mas'a"
+      },
+      {
+        "id": "o1",
+        "text": "Mataf"
+      },
+      {
+        "id": "o3",
+        "text": "Multazam"
+      },
+      {
+        "id": "o4",
+        "text": "Maqam Ibrahim"
+      }
+    ],
+    "explanation": "The TDV Encyclopaedia calls the place of Sa'i the mas'a; it is distinct from the mataf, the area for Tawaf around the Ka'bah.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v11-general-009",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "4312d79ccd1d9df0eac295f9dcdad5640e9f0387aa2fe21c84424be769063413",
+    "question": "Which ruling applies to an act a person is religiously free to perform or omit?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Haram"
+      },
+      {
+        "id": "o4",
+        "text": "Fard"
+      },
+      {
+        "id": "o2",
+        "text": "Mubah"
+      },
+      {
+        "id": "o1",
+        "text": "Makruh"
+      }
+    ],
+    "explanation": "Mubah describes an act for which there is no binding demand either to perform it or to refrain from it.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v11-general-010",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "ca4a0142e3a3afa66b04e216201bbd9d8289a9c3a430de020ec1ee6e61e575ff",
+    "question": "What is the water facility built in mosque courtyards for performing ablution called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Minbar"
+      },
+      {
+        "id": "o2",
+        "text": "Shadirvan"
+      },
+      {
+        "id": "o3",
+        "text": "Mihrab"
+      },
+      {
+        "id": "o4",
+        "text": "Mahfil"
+      }
+    ],
+    "explanation": "A shadirvan is an architectural water feature in a mosque courtyard, with taps and a basin for performing ablution.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v11-general-012",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "553c1524762ac1a4bbe3dd86ec536576808becef08c51ddb92c09877a621631a",
+    "question": "What is completing a reading of the Qur'an from beginning to end called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Muqabalah"
+      },
+      {
+        "id": "o3",
+        "text": "Tilawah"
+      },
+      {
+        "id": "o4",
+        "text": "Tajwid"
+      },
+      {
+        "id": "o2",
+        "text": "Khatm"
+      }
+    ],
+    "explanation": "Reading the Qur'an from beginning to end is called khatm; the muqabalah tradition also includes completing a khatm.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v12-general-001",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "fcd7cb1f26b564e6c988bb0ea0227edabb572809ad63f8082fce31778d522a65",
+    "question": "In Al-Isra 17:23, which expression is a person advised not even to say to their parents?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Go away"
+      },
+      {
+        "id": "o2",
+        "text": "Uff!"
+      },
+      {
+        "id": "o1",
+        "text": "Enough"
+      },
+      {
+        "id": "o3",
+        "text": "Be quiet"
+      }
+    ],
+    "explanation": "Surah Al-Isra advises treating parents well and not even saying 'uff' to them when they grow old.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "English uff renders the Turkish expression of irritation of. Review cross-language recognizability/difficulty while preserving the cited verse and answer identity.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v12-general-002",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3f6938e4736ebe9add1ed79f839875cc3892aa3ace55cf6d7fc6145afefd904a",
+    "question": "What is specifically commanded to be returned to its owners in An-Nisa 4:58?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Inheritance shares"
+      },
+      {
+        "id": "o3",
+        "text": "Debt documents"
+      },
+      {
+        "id": "o4",
+        "text": "Zakat property"
+      },
+      {
+        "id": "o2",
+        "text": "Trusts"
+      }
+    ],
+    "explanation": "An-Nisa 4:58 commands returning trusts to their owners and judging justly between people.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v12-general-003",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "4ce6b654c4bd02c501da981baf608a3b18ad6e1c98686d344551a1e48e8d4741",
+    "question": "In Al-Mu'min 40:28, the man who hides his faith and opposes killing Musa is described as coming from which group?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Pharaoh's family"
+      },
+      {
+        "id": "o1",
+        "text": "The shepherds of Madyan"
+      },
+      {
+        "id": "o3",
+        "text": "The merchants of Sheba"
+      },
+      {
+        "id": "o4",
+        "text": "The leading people of Makkah"
+      }
+    ],
+    "explanation": "The verse introduces the speaker as a believing man from Pharaoh's family who conceals his faith.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v12-general-004",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "683c69c197523e740dbf7eba1d22c5853c9b5cb2e8287923600866cca25e6c72",
+    "question": "Which principle for conducting believers' shared affairs appears in Ash-Shura 42:38?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Observing justice in testimony"
+      },
+      {
+        "id": "o4",
+        "text": "Keeping promises"
+      },
+      {
+        "id": "o2",
+        "text": "Making decisions through consultation"
+      },
+      {
+        "id": "o1",
+        "text": "Returning trusts to their owners"
+      }
+    ],
+    "explanation": "Ash-Shura 42:38 praises conducting the community's affairs through mutual consultation.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v12-general-005",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "26481a479963c44a0d8a01c568421414eb89b072c6944a93ca92424b81a7d0f1",
+    "question": "Which term describes a financial payment connected with certain acts of worship that cannot be performed for a valid excuse?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Zakat"
+      },
+      {
+        "id": "o2",
+        "text": "Fidyah"
+      },
+      {
+        "id": "o1",
+        "text": "Mahr"
+      },
+      {
+        "id": "o3",
+        "text": "Gift (Hibah)"
+      }
+    ],
+    "explanation": "Fidyah is a financial obligation connected with inability to perform certain acts of worship or with making up for particular shortcomings. It does not give everyone the option of paying instead of fasting.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v12-general-006",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "9161ffe7c4f058dd60d7b5cbf2e669dc662118637f592884f9d967612dc5b286",
+    "question": "Which group is mentioned after parents among those to be helped in Al-Baqarah 2:215?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Stranded pilgrims"
+      },
+      {
+        "id": "o4",
+        "text": "Enslaved people seeking freedom"
+      },
+      {
+        "id": "o2",
+        "text": "Close relatives"
+      },
+      {
+        "id": "o1",
+        "text": "People in debt"
+      }
+    ],
+    "explanation": "Al-Baqarah 2:215 mentions helping parents, relatives, orphans, the poor and stranded travellers.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v12-general-007",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "af106bb59588509a5141bd66750fbee3c756ab7fb64f84ab1f34affdbe985825",
+    "question": "In Al-Baqarah 2:43, which financial act of worship is commanded alongside Salah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Voluntary charity (Sadaqah)"
+      },
+      {
+        "id": "o3",
+        "text": "Fidyah"
+      },
+      {
+        "id": "o4",
+        "text": "Expiation (Kaffarah)"
+      },
+      {
+        "id": "o2",
+        "text": "Zakat"
+      }
+    ],
+    "explanation": "Al-Baqarah 2:43 commands establishing Salah and giving Zakat together.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v12-general-008",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "733ba7399902396cffc47933f427cfeb6c520c72e8ab738cbcb62cacebe53473",
+    "question": "Which ruling describes an act that religion definitively and bindingly requires a person to avoid?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Mubah"
+      },
+      {
+        "id": "o2",
+        "text": "Haram"
+      },
+      {
+        "id": "o1",
+        "text": "Mandub"
+      },
+      {
+        "id": "o3",
+        "text": "Fard"
+      }
+    ],
+    "explanation": "A binding prohibition is expressed by the term haram; it is not a ruling of recommendation or permission.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v12-general-009",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "8d8986d022d6fa2c7289cd995ab61b68ee6135a1c39539122a7d27816868d320",
+    "question": "What is waiting appropriately after using the toilet to make sure discharge has stopped called?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Istibra"
+      },
+      {
+        "id": "o1",
+        "text": "Istinja"
+      },
+      {
+        "id": "o3",
+        "text": "Istikharah"
+      },
+      {
+        "id": "o4",
+        "text": "Istisqa"
+      }
+    ],
+    "explanation": "Istibra concerns making sure discharge has fully stopped; it differs from istinja, which means cleaning away residue. The TDV Encyclopaedia also emphasizes avoiding excessive doubt and misgivings.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v12-general-010",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "a16a52e9a2f392103f6a3973f9bd64ed79ab8377fe2173bded26678d7f27cd9a",
+    "question": "In Ali Imran 3:145, to which divine limit is death subject?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "People's collective decision"
+      },
+      {
+        "id": "o3",
+        "text": "A judgement made by public vote"
+      },
+      {
+        "id": "o4",
+        "text": "Only the person's own wish"
+      },
+      {
+        "id": "o2",
+        "text": "Allah's permission tied to an appointed term"
+      }
+    ],
+    "explanation": "The verse states that no one dies without Allah's permission, which has been decreed for an appointed term.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v12-general-011",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "7a40250a12e2366da381f0cb044789ee9ec1e8719e466c7a6a717081a6f0d309",
+    "question": "Which limit concerning eating and drinking is recalled in Al-A'raf 7:31?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Not cheating in trade"
+      },
+      {
+        "id": "o4",
+        "text": "Not betraying a trust"
+      },
+      {
+        "id": "o2",
+        "text": "Not being wasteful"
+      },
+      {
+        "id": "o1",
+        "text": "Not showing off"
+      }
+    ],
+    "explanation": "Al-A'raf 7:31 teaches moderation by commanding people not to be wasteful in eating and drinking.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v12-general-012",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "e441883016808d40c231b928ba7b7bebabb53ee375620a86c5a3a172b269ea93",
+    "question": "Which behaviour towards others is prohibited in Al-Hujurat 49:11?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Speaking ill of people behind their backs"
+      },
+      {
+        "id": "o2",
+        "text": "Mocking people and using offensive nicknames"
+      },
+      {
+        "id": "o1",
+        "text": "Spreading news without checking it"
+      },
+      {
+        "id": "o3",
+        "text": "Investigating people's private affairs"
+      }
+    ],
+    "explanation": "Al-Hujurat 49:11 prohibits people from mocking one another and calling one another offensive names.",
+    "batchId": "general-005-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

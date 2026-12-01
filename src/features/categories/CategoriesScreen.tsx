@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
@@ -38,6 +39,7 @@ export function CategoriesScreen() {
 }
 // Consume historical links once; returning to the tab must show the catalogue.
 function LegacyPreparationLink({ initial }: { initial: PreparationSelection }) {
+  const { t } = useLanguage();
   const router = useRouter();
   const opened = useRef(false);
   useEffect(() => {
@@ -53,8 +55,8 @@ function LegacyPreparationLink({ initial }: { initial: PreparationSelection }) {
     router.push({ pathname: "/prepare", params: { ...initial } });
   }, [initial, router]);
   return (
-    <Page title="Oyun Hazırlığı">
-      <Txt>Seçimin açılıyor…</Txt>
+    <Page title={t("prepare.title")}>
+      <Txt>{t("prepare.opening")}</Txt>
     </Page>
   );
 }
@@ -63,6 +65,7 @@ function CategoryCatalogue({
 }: {
   initialDifficulty?: Difficulty;
 }) {
+  const { t } = useLanguage();
   const router = useRouter();
   const { data } = useGameLibrary();
   const [difficulty, setDifficulty] = useState(initialDifficulty),
@@ -79,17 +82,17 @@ function CategoryCatalogue({
       params: { ...params, ...(difficulty ? { difficulty } : {}) },
     });
   return (
-    <Page title="Kategoriler" right={<SettingsButton />}>
+    <Page title={t("nav.categories")} right={<SettingsButton />}>
       <View testID="category-scroll" style={{ gap: 20 }}>
         <TextAction
-          title={filters ? "Zorluk filtresini gizle" : "Zorluğa göre filtrele"}
+          title={t(filters ? "category.filter.hide" : "category.filter.show")}
           onPress={() => setFilters(!filters)}
         />
         {filters && (
           <View style={{ gap: 8 }}>
             <View
               accessibilityRole="radiogroup"
-              accessibilityLabel="Zorluk filtresi"
+              accessibilityLabel={t("category.filter.label")}
               style={{ flexDirection: "row", gap: 8 }}
             >
               {(["easy", "medium", "hard"] as const).map((level) => (
@@ -104,7 +107,7 @@ function CategoryCatalogue({
             </View>
             {difficulty && (
               <TextAction
-                title="Tüm zorlukları göster"
+                title={t("category.filter.all")}
                 onPress={() => setDifficulty(undefined)}
               />
             )}

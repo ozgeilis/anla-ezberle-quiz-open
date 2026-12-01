@@ -1,3 +1,15 @@
+import {
+  deletionConfirmationWord,
+  presentDeletionText,
+} from "../../localization/deletion-presentation";
+import { useLanguage } from "../../localization/LanguageProvider";
+import { brand } from "../../branding/identity";
+import {
+  beginAppleDeletion,
+  proveAppleDeletion,
+  retryAppleDeletion,
+  AppleDeletionFailure,
+} from "./appleDeletion";
 import React, { useEffect, useRef, useState } from "react";
 import { Linking, TextInput } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -23,6 +35,8 @@ function AccountDeletionForm({
 }: {
   onServerDeleted: (actor: string) => void;
 }) {
+  const { language, t: translate } = useLanguage();
+  const confirmationWord = deletionConfirmationWord(language);
   const router = useRouter();
   const auth = useOnlineAuth(),
     theme = useTheme();
@@ -58,7 +72,10 @@ function AccountDeletionForm({
     auth.session?.user.identities?.some((i) => i.provider === "google") ===
     true;
   const [usePassword, setUsePassword] = useState(false);
-  const useGoogleCode = hasGoogleIdentity && !usePassword;
+  const hasAppleIdentity =
+    auth.session?.user.identities?.some((i) => i.provider === "apple") === true;
+  const [appleRetry, setAppleRetry] = useState<string | null>(null);
+  const useGoogleCode = !hasAppleIdentity && hasGoogleIdentity && !usePassword;
   const [challenge, setChallenge] = useState("");
   const actor = auth.session?.user.id,
     currentActor = useRef(actor),
@@ -97,8 +114,8 @@ function AccountDeletionForm({
       lock.current ||
       !actor ||
       !available ||
-      confirmation !== "SİL" ||
-      !password
+      confirmation !== confirmationWord ||
+      (!hasAppleIdentity && !password)
     )
       return;
     const client = onlineClient();
@@ -111,11 +128,25 @@ function AccountDeletionForm({
       const { data: sessionData } = await client.auth.getSession();
       if (sessionData.session?.user.id !== deletingActor)
         throw Error("Oturum değişti. Yeniden giriş yap.");
-      const { data, error } = await client.functions.invoke("account-delete", {
-        body: useGoogleCode
-          ? { confirmation: "DELETE", googleCode: password, challenge }
-          : { confirmation: "DELETE", password },
-      });
+      let data: { deleted?: boolean } | null = null;
+      let error: unknown = null;
+      if (hasAppleIdentity) {
+        if (appleRetry) await retryAppleDeletion(deletingActor, appleRetry);
+        else {
+          const attempt = await beginAppleDeletion(deletingActor);
+          setAppleRetry(attempt.challenge);
+          await proveAppleDeletion(deletingActor, attempt);
+        }
+        data = { deleted: true };
+      } else {
+        const result = await client.functions.invoke("account-delete", {
+          body: useGoogleCode
+            ? { confirmation: "DELETE", googleCode: password, challenge }
+            : { confirmation: "DELETE", password },
+        });
+        data = result.data;
+        error = result.error;
+      }
       if (error || data?.deleted !== true)
         throw Error(
           useGoogleCode
@@ -130,6 +161,8 @@ function AccountDeletionForm({
       setServerDeleted(deletingActor);
       await finishLocal(deletingActor);
     } catch (e) {
+      if (e instanceof AppleDeletionFailure && !e.retryable)
+        setAppleRetry(null);
       if (currentActor.current === deletingActor)
         setMessage(e instanceof Error ? e.message : "Silme doğrulanamadı.");
     } finally {
@@ -140,43 +173,29 @@ function AccountDeletionForm({
     }
   };
   return (
-    <Page title="Hesabımı Sil" subtitle="Anla & Ezberle · Kovynel Studio">
+    <Page
+      title={translate("delete.title")}
+      subtitle={`${translate("app.title")} · ${brand.developer}`}
+    >
       <Card style={{ gap: 14 }}>
         <Txt size={20} weight="heavy">
-          Hesabın üzerindeki kontrol sende
+          {translate("delete.control")}
         </Txt>
-        <Txt>
-          Bu işlem hesaptan çıkıştan farklıdır ve geri alınamaz. E-posta/giriş
-          hesabın, çevrimiçi profilin, arkadaşlıkların, bildirimlerin, kendi
-          yanıtların ve çevrimiçi puanların silinir.
-        </Txt>
-        <Txt>
-          Diğer oyuncuların kazanılmış puanları korunur; ortak geçmişte sana ait
-          kimlik bağlantıları kaldırılır. Devam eden ilişkili maçlar iptal
-          edilir.
-        </Txt>
-        <Txt>
-          Bu cihazdaki tek oyunculu geçmiş, XP, rozetler, avatar ve ayarlar
-          korunur. Profil adı Oyuncu olarak sıfırlanır; hesabına ait çevrimiçi
-          bekleyen yanıt/davet kayıtları ve oturum temizlenir. Başka
-          cihazlardaki yerel kayıtları bu işlem silemez.
-        </Txt>
+        <Txt>{translate("delete.effects")}</Txt>
+        <Txt>{translate("delete.others")}</Txt>
+        <Txt>{translate("delete.local")}</Txt>
         {available === null ? (
-          <Txt>Servis durumu kontrol ediliyor…</Txt>
+          <Txt>{translate("delete.checking")}</Txt>
         ) : !available ? (
-          <Txt accessibilityRole="alert">
-            Hesap silme servisi henüz etkin değil. Sunucu güncellemesi
-            bekleniyor; hesabında işlem yapılmadı.
-          </Txt>
+          <Txt accessibilityRole="alert">{translate("delete.disabled")}</Txt>
         ) : null}
         {serverDeleted ? (
           <>
             <Txt accessibilityRole="alert">
-              Sunucu hesabın silindi. Bu cihazdaki oturum temizliği
-              tamamlanmadan çıkış başarılı sayılmayacak.
+              {translate("delete.serverDone")}
             </Txt>
             <Button
-              title="Cihaz oturumunu temizlemeyi yeniden dene"
+              title={translate("delete.cleanup.retry")}
               disabled={busy}
               onPress={() => {
                 setPendingAction("cleanup");
@@ -194,7 +213,7 @@ function AccountDeletionForm({
           </>
         ) : !actor ? (
           <Button
-            title="Hesabımla giriş yap"
+            title={translate("delete.signIn")}
             onPress={() =>
               router.push({
                 pathname: "/online",
@@ -204,7 +223,7 @@ function AccountDeletionForm({
           />
         ) : (
           <Button
-            title="Hesabımı silme adımlarını aç"
+            title={translate("delete.steps")}
             icon="trash-2"
             disabled={!available || busy}
             onPress={() => {
@@ -216,16 +235,16 @@ function AccountDeletionForm({
           />
         )}
         <Txt size={12}>
-          Anla & Ezberle hesabını bu web sayfasından, uygulamayı kurmadan
-          silebilirsin. Silme talebinin durumu işlem sırasında ve sunucu
-          yanıtından sonra gösterilir.
+          {hasAppleIdentity
+            ? translate("delete.appleHelp")
+            : translate("delete.emailHelp")}
         </Txt>
         <Button
-          title="Destek üzerinden silme talebi"
+          title={translate("delete.support")}
           variant="outline"
           onPress={() =>
             void Linking.openURL(
-              "mailto:kovynelstudio@gmail.com?subject=Anla%20%26%20Ezberle%20hesap%20silme%20talebi",
+              `mailto:kovynelstudio@gmail.com?subject=${encodeURIComponent(translate("delete.mailSubject", { app: translate("app.title") }))}`,
             ).catch(() =>
               setMessage(
                 "E-posta uygulaması açılamadı. kovynelstudio@gmail.com adresine yazabilirsin; parola veya kod gönderme.",
@@ -234,29 +253,34 @@ function AccountDeletionForm({
           }
         />
         <Button
-          title="Gizlilik bilgisini oku"
+          title={translate("delete.privacy")}
           variant="outline"
           onPress={() => router.push("/privacy")}
         />
-        {!!message && <Txt accessibilityRole="alert">{message}</Txt>}
+        {!!message && (
+          <Txt accessibilityRole="alert">
+            {presentDeletionText(language, message)}
+          </Txt>
+        )}
       </Card>
       <Dialog
         scrollable
         visible={stage === 1}
-        title="Kalıcı hesap silme"
+        title={translate("delete.permanent")}
         onClose={() => !busy && setStage(0)}
       >
-        <Txt>
-          Çevrimiçi hesabın ve sana ait sunucu verileri kalıcı silinir. Yerel
-          tek oyunculu kayıtların korunur. Bu işlemi geri alamazsın.
-        </Txt>
-        <Button title="Vazgeç" variant="outline" onPress={() => setStage(0)} />
-        <Button title="Anladım, ikinci onaya geç" onPress={() => setStage(2)} />
+        <Txt>{translate("delete.warning")}</Txt>
+        <Button
+          title={translate("common.cancel")}
+          variant="outline"
+          onPress={() => setStage(0)}
+        />
+        <Button title={translate("delete.next")} onPress={() => setStage(2)} />
       </Dialog>
       <Dialog
         scrollable
         visible={stage === 2}
-        title="Son onay ve kimlik doğrulama"
+        title={translate("delete.final")}
         onClose={() => {
           if (!busy) {
             setStage(0);
@@ -266,16 +290,22 @@ function AccountDeletionForm({
         }}
       >
         <Txt>
-          {useGoogleCode
-            ? "E-postana gönderilen tek kullanımlık kodu gir ve SİL yaz. Kod bu hesaba bağlıdır; beş dakika geçerlidir."
-            : "Yalnız giriş yaptığın hesap silinebilir. Devam etmek için güncel parolanı gir ve SİL yaz. Dosyalar önce temizlenir; bir hata oluşursa hesabın açık kalırken bazı dosyalar silinmiş olabilir."}
+          {hasAppleIdentity
+            ? translate("delete.appleInstruction", { word: confirmationWord })
+            : useGoogleCode
+              ? translate("delete.googleInstruction", {
+                  word: confirmationWord,
+                })
+              : translate("delete.passwordInstruction", {
+                  word: confirmationWord,
+                })}
         </Txt>
-        {hasGoogleIdentity && (
+        {!hasAppleIdentity && hasGoogleIdentity && (
           <Tap
             label={
               useGoogleCode
-                ? "Şifrem varsa şifreyle doğrula"
-                : "E-posta koduyla doğrula"
+                ? translate("delete.usePassword")
+                : translate("delete.useCode")
             }
             disabled={busy}
             onPress={() => {
@@ -288,8 +318,8 @@ function AccountDeletionForm({
           >
             <Txt size={14} color={theme.accent}>
               {useGoogleCode
-                ? "Şifrem varsa şifreyle doğrula"
-                : "E-posta koduyla doğrula"}
+                ? translate("delete.usePassword")
+                : translate("delete.useCode")}
             </Txt>
           </Tap>
         )}
@@ -297,8 +327,8 @@ function AccountDeletionForm({
           <Button
             title={
               pendingAction === "code"
-                ? "Doğrulama kodu gönderiliyor…"
-                : "Doğrulama kodu gönder"
+                ? translate("delete.code.sending")
+                : translate("delete.code.send")
             }
             disabled={busy}
             onPress={() => {
@@ -319,9 +349,7 @@ function AccountDeletionForm({
                     );
                   setChallenge(data.challenge);
                   setPassword("");
-                  setMessage(
-                    "Kod e-postana gönderildi. Beş dakika içinde kullan.",
-                  );
+                  setMessage(translate("delete.code.sent"));
                 })
                 .catch((e) => {
                   if (currentActor.current === requestedActor)
@@ -336,35 +364,39 @@ function AccountDeletionForm({
             }}
           />
         )}
+        {!hasAppleIdentity && (
+          <TextInput
+            accessibilityLabel={
+              useGoogleCode
+                ? translate("delete.code.label")
+                : translate("delete.password.label")
+            }
+            secureTextEntry={!useGoogleCode}
+            keyboardType={useGoogleCode ? "number-pad" : "default"}
+            autoComplete={useGoogleCode ? "one-time-code" : "current-password"}
+            value={password}
+            onChangeText={setPassword}
+            editable={!busy}
+            maxLength={useGoogleCode ? 8 : 256}
+            style={{
+              minHeight: 48,
+              borderWidth: 1,
+              borderColor: theme.border,
+              color: theme.text,
+              padding: 12,
+              borderRadius: 12,
+            }}
+          />
+        )}
         <TextInput
-          accessibilityLabel={
-            useGoogleCode
-              ? "Hesap silme doğrulama kodu"
-              : "Hesap silme için güncel parola"
-          }
-          secureTextEntry={!useGoogleCode}
-          keyboardType={useGoogleCode ? "number-pad" : "default"}
-          autoComplete={useGoogleCode ? "one-time-code" : "current-password"}
-          value={password}
-          onChangeText={setPassword}
-          editable={!busy}
-          maxLength={useGoogleCode ? 8 : 256}
-          style={{
-            minHeight: 48,
-            borderWidth: 1,
-            borderColor: theme.border,
-            color: theme.text,
-            padding: 12,
-            borderRadius: 12,
-          }}
-        />
-        <TextInput
-          accessibilityLabel="Silme onayı, SİL yaz"
+          accessibilityLabel={translate("delete.confirmation.label", {
+            word: confirmationWord,
+          })}
           autoCapitalize="characters"
           value={confirmation}
           onChangeText={setConfirmation}
           editable={!busy}
-          maxLength={3}
+          maxLength={confirmationWord.length}
           style={{
             minHeight: 48,
             borderWidth: 1,
@@ -375,7 +407,7 @@ function AccountDeletionForm({
           }}
         />
         <Button
-          title="Vazgeç"
+          title={translate("common.cancel")}
           variant="outline"
           disabled={busy}
           onPress={() => {
@@ -387,18 +419,24 @@ function AccountDeletionForm({
         <Button
           title={
             pendingAction === "delete"
-              ? "Sunucudan silme onayı bekleniyor…"
-              : "Hesabımı kalıcı olarak sil"
+              ? translate("delete.waiting")
+              : hasAppleIdentity && appleRetry
+                ? translate("delete.retry")
+                : translate("delete.button")
           }
           disabled={
             busy ||
-            confirmation !== "SİL" ||
-            !password ||
+            confirmation !== confirmationWord ||
+            (!hasAppleIdentity && !password) ||
             (useGoogleCode && (!challenge || !/^\d{8}$/.test(password)))
           }
           onPress={() => void erase()}
         />
-        {!!message && <Txt accessibilityRole="alert">{message}</Txt>}
+        {!!message && (
+          <Txt accessibilityRole="alert">
+            {presentDeletionText(language, message)}
+          </Txt>
+        )}
       </Dialog>
     </Page>
   );

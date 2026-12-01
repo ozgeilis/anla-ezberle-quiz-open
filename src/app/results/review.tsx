@@ -1,3 +1,6 @@
+import { useLanguage } from "../../localization/LanguageProvider";
+import { localizedGameQuestion } from "../../localization/questions/game-presentation";
+import { TranslationUnavailable } from "../../localization/questions/catalog";
 import React, { useState } from "react";
 import { Linking, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -6,6 +9,7 @@ import { gameQuestion } from "../../content/questions/registry";
 import { useGame } from "../../storage/GameProvider";
 import { colors as c, useTheme } from "../../theme/tokens";
 export default function Review() {
+  const { language, t } = useLanguage();
   const router = useRouter();
   const { result } = useGame();
   const theme = useTheme();
@@ -16,17 +20,17 @@ export default function Review() {
     ) ?? [];
   return (
     <Page
-      title="Birlikte öğrenelim"
+      title={t("result.review.title")}
       subtitle={
         result
-          ? `${wrong.length} yanlış veya cevapsız soru · Her yanıt yeni bir fırsat`
-          : "Bu oturumda incelenecek sonuç yok."
+          ? t("result.review.subtitle", { count: wrong.length })
+          : t("result.review.empty")
       }
     >
-      <Chip icon="edit-3">Kaynaklı açıklamalar</Chip>
+      <Chip icon="edit-3">{t("result.review.sources")}</Chip>
       {result && (
         <Button
-          title={all ? "Yanlış ve cevapsızları göster" : "Tüm cevapları göster"}
+          title={all ? t("result.review.wrong") : t("result.review.all")}
           variant="outline"
           onPress={() => setAll(!all)}
         />
@@ -34,17 +38,25 @@ export default function Review() {
       {result && wrong.length === 0 && !all && (
         <Card style={{ marginVertical: 16, gap: 10 }}>
           <Txt size={22} weight="heavy">
-            Kusursuz tur! ★
+            {t("result.review.perfect")}
           </Txt>
-          <Txt>
-            Bu turda yanlış cevabın yok. Yeni bir turda farklı bilgileri
-            keşfedebilirsin.
-          </Txt>
+          <Txt>{t("result.review.perfectDetail")}</Txt>
         </Card>
       )}
       <View style={{ gap: 16, marginVertical: 16 }}>
         {(all ? (result?.answers ?? []) : wrong).map((answer) => {
-          const q = gameQuestion(result!, answer.questionId)!;
+          let q;
+          try {
+            q = localizedGameQuestion(result!, answer.questionId, language);
+          } catch (error) {
+            if (!(error instanceof TranslationUnavailable)) throw error;
+          }
+          if (!q)
+            return (
+              <Card key={answer.questionId}>
+                <Txt>{t("language.unavailable")}</Txt>
+              </Card>
+            );
           return (
             <Card key={q.id} style={{ gap: 12 }}>
               <Txt size={18} weight="heavy">
@@ -52,18 +64,22 @@ export default function Review() {
               </Txt>
               <Txt color={c.danger}>
                 {answer.timedOut
-                  ? "Süre doldu · Cevapsız"
-                  : `Yanıtın: ${q.options[answer.option]}`}
+                  ? t("quiz.feedback.timeout")
+                  : t("result.review.answer", {
+                      answer: q.options[answer.option] ?? "",
+                    })}
               </Txt>
               <Txt
                 color={theme.dark ? c.tealLight : c.successInk}
                 weight="bold"
               >
-                Doğru yanıt: {q.options[q.correct]}
+                {t("result.review.correct", {
+                  answer: q.options[q.correct] ?? "",
+                })}
               </Txt>
               <Txt>{q.explanation}</Txt>
               <Tap
-                label={`Kaynağı aç, ${q.source.title}`}
+                label={t("result.review.source", { title: q.source.title })}
                 onPress={() => {
                   void Linking.openURL(q.source.url).catch(() => {});
                 }}
@@ -82,7 +98,7 @@ export default function Review() {
         })}
       </View>
       <Button
-        title={result ? "Sonuca dön" : "Ana sayfaya dön"}
+        title={result ? t("result.review.back") : t("result.home.empty")}
         variant="outline"
         icon="arrow-left"
         onPress={() => {

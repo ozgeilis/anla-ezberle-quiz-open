@@ -1,3 +1,9 @@
+import {
+  badgeCopy,
+  localizedBadgeState,
+  localizedBadgeProgress,
+} from "../../localization/badge-presentation";
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { View } from "react-native";
 import { Tap, Txt } from "../../components/ui";
@@ -5,7 +11,6 @@ import { ProgressMeter } from "../../components/ui/visuals";
 import type { BadgeState } from "../../domain/achievements/evaluate";
 import { useTheme } from "../../theme/tokens";
 import { BadgeArt } from "./BadgeArt";
-import { badgePresentation, badgeProgressCaption } from "./presentation";
 export const BadgeCard = React.memo(function BadgeCard({
   badge: b,
   onPress,
@@ -13,12 +18,17 @@ export const BadgeCard = React.memo(function BadgeCard({
   badge: BadgeState;
   onPress: () => void;
 }) {
+  const { t: tr, language } = useLanguage();
   const t = useTheme(),
-    state = badgePresentation(b);
+    state = localizedBadgeState(b, language);
   return (
     <Tap
       fill
-      label={`${b.title}. ${state.label}. ${badgeProgressCaption(b)}. Ayrıntıları aç`}
+      label={tr("badges.details", {
+        title: badgeCopy(b, language).title,
+        state: state.label,
+        progress: localizedBadgeProgress(b, language),
+      })}
       onPress={onPress}
       style={{
         flex: 1,
@@ -35,19 +45,21 @@ export const BadgeCard = React.memo(function BadgeCard({
           <BadgeArt badge={b} earned={b.earned} size={72} />
         </View>
         <Txt size={14} weight="semibold">
-          {b.title}
+          {badgeCopy(b, language).title}
         </Txt>
         <Txt size={11} color={t.muted}>
-          {b.description}
+          {badgeCopy(b, language).description}
         </Txt>
         <View style={{ marginTop: "auto", gap: 4 }}>
           <ProgressMeter
-            label={`${b.title} ilerlemesi`}
+            label={tr("badges.progress.label", {
+              title: badgeCopy(b, language).title,
+            })}
             value={Math.round(b.fraction * 100)}
             max={100}
           />
           <Txt size={11} color={t.muted}>
-            {badgeProgressCaption(b)} · {state.label}
+            {localizedBadgeProgress(b, language)} · {state.label}
           </Txt>
         </View>
       </View>

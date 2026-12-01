@@ -1,3 +1,6 @@
+import { useLanguage } from "../../localization/LanguageProvider";
+import { presentSocialText } from "../../localization/social-presentation";
+import { PlayerSafetyActions } from "./safety/PlayerSafetyActions";
 import { getLevelFromXp } from "../../domain/scoring/levels";
 import { PublicAchievements } from "../achievements/PublicAchievements";
 import { useInbox } from "./InboxProvider";
@@ -17,6 +20,7 @@ export function PlayersScreen() {
   return <Players key={session?.user.id ?? "guest"} />;
 }
 function Players() {
+  const { language, t: tr } = useLanguage();
   const router = useRouter();
   const theme = useTheme();
   const inbox = useInbox();
@@ -111,41 +115,56 @@ function Players() {
     }
   };
   const playerInfo = (player: SocialPlayer) => (
-    <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
-      <Avatar variant={player.avatar} size={48} />
-      <View style={{ flex: 1, gap: 4 }}>
-        <Txt weight="heavy">{player.name}</Txt>
-        <Txt color={theme.accent}>@{player.username}</Txt>
-        <Txt size={12} color={theme.muted}>
-          Seviye {getLevelFromXp(player.xp)} · {player.xp} çevrimiçi XP
-        </Txt>
-        <PublicAchievements player={player} />
+    <View style={{ gap: 8 }}>
+      <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
+        <Avatar variant={player.avatar} size={48} />
+        <View style={{ flex: 1, gap: 4 }}>
+          <Txt weight="heavy">{player.name}</Txt>
+          <Txt color={theme.accent}>@{player.username}</Txt>
+          <Txt size={12} color={theme.muted}>
+            {tr("players.xp", {
+              level: getLevelFromXp(player.xp),
+              xp: player.xp,
+            })}
+          </Txt>
+          <PublicAchievements player={player} />
+        </View>
       </View>
+      <PlayerSafetyActions
+        key={`${actor}:${player.id}`}
+        actor={actor}
+        player={player}
+        onBlocked={() => {
+          setPlayers((items) => items.filter((p) => p.id !== player.id));
+          setFriends((items) =>
+            items.filter((f) => f.player?.id !== player.id),
+          );
+          setRevision((n) => n + 1);
+          void inbox.refresh();
+        }}
+      />
     </View>
   );
   return (
-    <Page title="Oyuncu Ara" subtitle="Birlikte keşfet, yeni arkadaşlar edin.">
+    <Page title={tr("players.title")} subtitle={tr("players.subtitle")}>
       <Button
-        title="Profilime dön"
+        title={tr("players.profile")}
         variant="outline"
         icon="arrow-left"
         onPress={() => router.replace("/profile")}
       />
       {!actor ? (
         <Card style={{ marginTop: 18, gap: 12 }}>
-          <Txt>
-            Oyuncu arama ve arkadaşlar için kalıcı, doğrulanmış hesabınla giriş
-            yap. Çevrimdışı oyunların devam eder.
-          </Txt>
+          <Txt>{tr("players.signIn")}</Txt>
           <Button
-            title="Hesaba giriş yap"
+            title={tr("players.signInButton")}
             onPress={() => router.push("/online")}
           />
         </Card>
       ) : (
         <View style={{ gap: 18, marginTop: 18 }}>
           <TextInput
-            accessibilityLabel="Kullanıcı adıyla oyuncu ara"
+            accessibilityLabel={tr("players.search.label")}
             value={query}
             onChangeText={(value) => {
               setQuery(value);
@@ -159,7 +178,7 @@ function Players() {
             autoCapitalize="none"
             autoCorrect={false}
             maxLength={21}
-            placeholder="@kullaniciadi"
+            placeholder={tr("players.search.placeholder")}
             placeholderTextColor={theme.muted}
             style={{
               fontSize: 16,
@@ -173,7 +192,7 @@ function Players() {
             }}
           />
           <Txt accessibilityLiveRegion="polite" size={13} color={theme.muted}>
-            {searchNotice}
+            {presentSocialText(language, searchNotice)}
           </Txt>
           {players.map((player) => {
             const existing = friends.find((f) => f.player?.id === player.id);
@@ -184,7 +203,7 @@ function Players() {
               >
                 {playerInfo(player)}
                 <Button
-                  title="Meydan Oku"
+                  title={tr("players.challenge")}
                   icon="zap"
                   variant="orange"
                   disabled={inbox.busy}
@@ -197,14 +216,14 @@ function Players() {
                 {existing ? (
                   <Txt size={13}>
                     {existing.state === "accepted"
-                      ? "Arkadaşın ✓"
+                      ? tr("players.friend.confirmed")
                       : existing.incoming
-                        ? "Gelen isteğin var; aşağıdan yanıtlayabilirsin."
-                        : "İstek gönderildi"}
+                        ? tr("players.friend.incomingNotice")
+                        : tr("players.friend.sent")}
                   </Txt>
                 ) : (
                   <Button
-                    title="Arkadaş Ekle"
+                    title={tr("players.friend.add")}
                     icon="user-plus"
                     disabled={busy || !loaded}
                     onPress={() =>
@@ -215,24 +234,34 @@ function Players() {
               </Card>
             );
           })}
+          <Button
+            title={tr("players.blocked")}
+            variant="outline"
+            onPress={() => router.push("/online/blocked")}
+          />
           <Txt accessibilityRole="header" size={22} weight="heavy">
-            Arkadaşlarım
+            {tr("players.friends")}
           </Txt>
           <Button
-            title="Listeyi yenile"
+            title={tr("players.refresh")}
             icon="refresh-cw"
             variant="outline"
             disabled={busy}
             onPress={() => setRevision((n) => n + 1)}
           />
-          {!!error && <Txt accessibilityRole="alert">{error}</Txt>}
-          {!!notice && <Txt accessibilityLiveRegion="polite">{notice}</Txt>}
-          {!loaded && !error && <Txt>Arkadaş listesi yükleniyor…</Txt>}
-          {loaded && !friends.length && (
-            <Txt color={theme.muted}>
-              Henüz arkadaşlık kaydın yok. Kullanıcı adıyla arayarak
-              başlayabilirsin.
+          {!!error && (
+            <Txt accessibilityRole="alert">
+              {presentSocialText(language, error)}
             </Txt>
+          )}
+          {!!notice && (
+            <Txt accessibilityLiveRegion="polite">
+              {presentSocialText(language, notice)}
+            </Txt>
+          )}
+          {!loaded && !error && <Txt>{tr("players.friends.loading")}</Txt>}
+          {loaded && !friends.length && (
+            <Txt color={theme.muted}>{tr("players.friends.empty")}</Txt>
           )}
           {friends.map((f) => (
             <Card
@@ -248,18 +277,18 @@ function Players() {
               {f.player ? (
                 playerInfo(f.player)
               ) : (
-                <Txt>Kullanılamayan oyuncu</Txt>
+                <Txt>{tr("players.unavailable")}</Txt>
               )}
               <Txt size={13}>
                 {f.state === "accepted"
-                  ? "Arkadaşın"
+                  ? tr("players.friend")
                   : f.incoming
-                    ? "Gelen arkadaşlık isteği"
-                    : "Gönderdiğin istek bekliyor"}
+                    ? tr("players.friend.incoming")
+                    : tr("players.friend.waiting")}
               </Txt>
               {f.state === "accepted" && f.player && (
                 <Button
-                  title="Meydan Oku"
+                  title={tr("players.challenge")}
                   icon="zap"
                   variant="orange"
                   disabled={inbox.busy}
@@ -272,7 +301,7 @@ function Players() {
               )}
               {f.state === "pending" && f.incoming && (
                 <Button
-                  title="Kabul Et"
+                  title={tr("players.accept")}
                   disabled={busy}
                   onPress={() =>
                     void action("friend_accept", { friendshipId: f.id })
@@ -282,10 +311,10 @@ function Players() {
               <Button
                 title={
                   f.state === "accepted"
-                    ? "Arkadaşlıktan Çıkar"
+                    ? tr("players.remove")
                     : f.incoming
-                      ? "Reddet"
-                      : "İsteği İptal Et"
+                      ? tr("players.decline")
+                      : tr("players.cancel")
                 }
                 variant="outline"
                 disabled={busy}
@@ -297,27 +326,26 @@ function Players() {
           ))}
           <Card style={{ gap: 12 }}>
             <Txt size={13} color={theme.muted}>
-              Oyuncuyu bul, meydan oku ve daveti kabul ettiğinde aynı sorularla
-              düelloya başla.
+              {tr("players.inviteDetail")}
             </Txt>
             <Button
-              title={`Davetler ve Bildirimler · ${inbox.unreadCount}`}
+              title={tr("players.inbox", { count: inbox.unreadCount })}
               icon="bell"
               onPress={() => router.push("/online/inbox")}
             />
             {!!inbox.error && (
-              <Txt accessibilityRole="alert">{inbox.error}</Txt>
+              <Txt accessibilityRole="alert">
+                {presentSocialText(language, inbox.error)}
+              </Txt>
             )}
             <Button
-              title="Çevrimiçi Düelloya Git"
+              title={tr("players.online")}
               icon="users"
               onPress={() => router.push("/online")}
             />
           </Card>
           <Txt size={12} color={theme.muted}>
-            XP yalnız sunucuda tamamlanan çevrimiçi maçlardan gelir. Bu
-            cihazdaki XP ve rozetlerin profilinde kalır. Sonuçlar en çok 20
-            oyuncu içerir; daha fazla harfle aramanı daralt.
+            {tr("players.xpDetail")}
           </Txt>
         </View>
       )}

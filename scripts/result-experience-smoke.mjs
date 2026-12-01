@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Real browser games in isolated CI state. No result override or test route in the app.
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -31,6 +32,7 @@ const browser = await chromium.launch({
 });
 try {
   const ctx = await browser.newContext({
+        locale: "tr-TR",
     viewport: { width: 390, height: 844 },
     colorScheme: "light",
     reducedMotion: "reduce",

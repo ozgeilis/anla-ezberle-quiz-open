@@ -1,0 +1,725 @@
+[
+  {
+    "id": "q62-hac-konu",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "8fbf364153cbe726732dbfb04064a5eb82ae94badb3793b0d82ba58e938f50b8",
+    "question": "Which sacred structure is the principal destination of Hajj?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The Ka'bah"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Masjid al-Aqsa"
+      },
+      {
+        "id": "o3",
+        "text": "The Prophet's Mosque"
+      },
+      {
+        "id": "o4",
+        "text": "Quba Mosque"
+      }
+    ],
+    "explanation": "Hajj involves visiting the Ka'bah and particular sacred places around it according to the prescribed rites.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-hac-arafat",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "5f874181ee230ab4a9629abc2ec52181c8edcc2326541f0a2af3ba14dce08cd2",
+    "question": "Where does the essential standing take place, missing which prevents completion of Hajj that year?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Muzdalifah"
+      },
+      {
+        "id": "o2",
+        "text": "Mina"
+      },
+      {
+        "id": "o3",
+        "text": "Safa"
+      },
+      {
+        "id": "o4",
+        "text": "'Arafat"
+      }
+    ],
+    "explanation": "Standing at 'Arafat is considered one of Hajj's most important pillars. Missing its appointed time affects the Hajj.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-hac-ihram",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "4eed504a5caf2d671ca01b0f464b8881c9360c6c4cbd735e1138fa31c9ed8204",
+    "question": "Which economic situation is the distribution of wealth intended to prevent in Al-Hashr 59:7?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Different prices emerging in trade"
+      },
+      {
+        "id": "o3",
+        "text": "People working in different occupations"
+      },
+      {
+        "id": "o4",
+        "text": "Crops growing in different seasons"
+      },
+      {
+        "id": "o2",
+        "text": "Wealth circulating only among the rich"
+      }
+    ],
+    "explanation": "The distribution of fay' is intended to prevent wealth from circulating only among the rich.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-hac-hanefi",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "6997153e9b8c1e779f095e02855d40c606eff54cc974c59255736bfb3919b6d8",
+    "question": "According to the Hanafi school, which group contains Hajj's three essential fard requirements?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Sa'i, shaving and the visitation Tawaf"
+      },
+      {
+        "id": "o1",
+        "text": "Ihram, standing at 'Arafat and the visitation Tawaf"
+      },
+      {
+        "id": "o2",
+        "text": "Ihram, Sa'i and the visitation Tawaf"
+      },
+      {
+        "id": "o3",
+        "text": "Ihram, standing at 'Arafat and Sa'i"
+      }
+    ],
+    "explanation": "The Hanafi school's three fard requirements are Ihram, standing at 'Arafat and the visitation Tawaf. TDV specifically distinguishes Ihram as a condition and the other two as pillars; other schools classify the pillars differently.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Uses fard requirements rather than three pillars: Ihram remains a condition and the other two pillars in the cited Hanafi classification.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-tavaf-anlam",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "bb22be72837fe233303c3ba920a7e30484f5342798961825efb9e9e7e1a7354c",
+    "question": "What is recalled as the true favour in Al-Hujurat 49:17?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "People bringing gifts to the Messenger"
+      },
+      {
+        "id": "o2",
+        "text": "One tribe hosting another"
+      },
+      {
+        "id": "o3",
+        "text": "Travellers finding a new homeland"
+      },
+      {
+        "id": "o4",
+        "text": "Allah guiding people to faith"
+      }
+    ],
+    "explanation": "Those who regard their acceptance of faith as a favour to the Messenger are reminded that the true favour is Allah guiding them to faith.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-tavaf-sayisi",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c80d44dc7ab22008471a10434108295fce47183f6905cf9764402b5a9e07c826",
+    "question": "Which day in the Hajj calendar is called the Day of Tarwiyah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The ninth of Dhul-Hijjah"
+      },
+      {
+        "id": "o2",
+        "text": "The tenth of Dhul-Hijjah"
+      },
+      {
+        "id": "o3",
+        "text": "The eighth of Dhul-Hijjah"
+      },
+      {
+        "id": "o4",
+        "text": "The thirteenth of Dhul-Hijjah"
+      }
+    ],
+    "explanation": "TDV calls the eighth of Dhul-Hijjah the Day of Tarwiyah when discussing renewed entry into Ihram for Hajj.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-tavaf-baslangic",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "4f86cb5a49301b4f214d80bf6749084eca8e2241fa5a2e8d3065472f5d78a6dc",
+    "question": "In Kur'an Yolu's rendering of Yusuf 12:48, what is the small amount kept uneaten during the famine reserved for?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Lending as produce"
+      },
+      {
+        "id": "o3",
+        "text": "Paying taxes"
+      },
+      {
+        "id": "o4",
+        "text": "Selling in the market"
+      },
+      {
+        "id": "o2",
+        "text": "Seed"
+      }
+    ],
+    "explanation": "The rendering states that the stored produce will be consumed during the famine, apart from a small quantity reserved as seed.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Seed follows the named Kur'an Yolu explanation; does not replace the specific interpretation with another translation.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-tavaf-metaf",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "ad67b8676d5db77d989bb11a2035268031988b65f625aabe755ce639168ea817",
+    "question": "What is the area around the Ka'bah where Tawaf is performed called?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Mawqif"
+      },
+      {
+        "id": "o1",
+        "text": "Mataf"
+      },
+      {
+        "id": "o2",
+        "text": "Mas'a"
+      },
+      {
+        "id": "o3",
+        "text": "Miqat"
+      }
+    ],
+    "explanation": "The TDV article on Tawaf identifies the area around the Ka'bah used for circumambulation as the mataf.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-tavaf-ziyaret",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b1645a9a12757540995802355d65835dbbe93a354720bc5f76030b38bbe1e4c5",
+    "question": "In At-Tawbah 9:38, which preference is questioned in those reluctant to answer the call to mobilise?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Preferring the sea route to the land route"
+      },
+      {
+        "id": "o2",
+        "text": "Preferring the old homeland to a new one"
+      },
+      {
+        "id": "o3",
+        "text": "Preferring agriculture to trade"
+      },
+      {
+        "id": "o4",
+        "text": "Being content with worldly life instead of the Hereafter"
+      }
+    ],
+    "explanation": "The warning concerns giving up the Hereafter for the limited benefits of worldly life.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-tavaf-veda",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "59f03c3ac36e7c382f0a82f106e68519b8508d683fc9c36a69ea0a570b47b35c",
+    "question": "Which Tawaf is associated with departure after Hajj?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Vowed Tawaf"
+      },
+      {
+        "id": "o2",
+        "text": "Voluntary Tawaf"
+      },
+      {
+        "id": "o3",
+        "text": "Farewell Tawaf"
+      },
+      {
+        "id": "o4",
+        "text": "Arrival Tawaf"
+      }
+    ],
+    "explanation": "Farewell Tawaf is connected with leaving Makkah and is one of the types of Tawaf performed during Hajj.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-tavaf-kudum",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "06166e64960cc80ef4f96c6f8e565bc4d92f6e955459046f0f3aa37d934b53ba",
+    "question": "What is the Tawaf performed on arrival in Makkah called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Vowed Tawaf"
+      },
+      {
+        "id": "o2",
+        "text": "Arrival Tawaf"
+      },
+      {
+        "id": "o3",
+        "text": "Farewell Tawaf"
+      },
+      {
+        "id": "o4",
+        "text": "Tawaf al-Ifadah"
+      }
+    ],
+    "explanation": "TDV calls the Tawaf performed on first arriving in Makkah Tawaf al-Qudum, the Arrival Tawaf.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-vakfe-iki",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "5c4ca7a8ec7f06e36a32ca2443154624fb135fecc4b736b72a2bdf8c42154655",
+    "question": "In Al-A'raf 7:94, what purpose is given for distress and hardship affecting peoples to whom prophets were sent?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "For them to learn another language"
+      },
+      {
+        "id": "o2",
+        "text": "For them to migrate to a new country"
+      },
+      {
+        "id": "o3",
+        "text": "For them to trade more"
+      },
+      {
+        "id": "o4",
+        "text": "For them to turn to Allah and supplicate"
+      }
+    ],
+    "explanation": "Distress and hardship are described as a means for people to turn to Allah and plead with Him.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-arafat-konum",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "5a55fd1b825d920f130a963fa33f9795b833d088b3f065e5c6cc43740edb6b0f",
+    "question": "In which direction from Makkah is 'Arafat?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "West"
+      },
+      {
+        "id": "o2",
+        "text": "North"
+      },
+      {
+        "id": "o4",
+        "text": "South"
+      },
+      {
+        "id": "o3",
+        "text": "East"
+      }
+    ],
+    "explanation": "TDV locates 'Arafat, an important site of Hajj, east of Makkah.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-arafat-arefe",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "c40237512b93d58c9ae3340165ab38fe83c570e176dc9113ca546b76f94cab26",
+    "question": "On which day of Dhul-Hijjah does the period for standing at 'Arafat begin?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "The tenth"
+      },
+      {
+        "id": "o2",
+        "text": "The ninth"
+      },
+      {
+        "id": "o1",
+        "text": "The seventh"
+      },
+      {
+        "id": "o3",
+        "text": "The eighth"
+      }
+    ],
+    "explanation": "The period begins on the Day of 'Arafah, the ninth of Dhul-Hijjah. The majority place its start after the sun passes the zenith; the Hanbali view starts at dawn. It continues until dawn on Eid's first day.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-arafat-hadis",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "69d1f0ee5f5a884333df42989ea51c0ab5bfdfe163e22eecc74923b0490bd3c8",
+    "question": "In Al-Jinn 72:18, to whom alone do mosques belong?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Allah"
+      },
+      {
+        "id": "o2",
+        "text": "Rulers"
+      },
+      {
+        "id": "o3",
+        "text": "The founders' descendants"
+      },
+      {
+        "id": "o4",
+        "text": "The city's merchants"
+      }
+    ],
+    "explanation": "Mosques are stated to belong to Allah, and people are instructed not to worship anyone alongside Him.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-say-mekan",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "f35ed660617f052dad82f6e1e5e5da2ddf86ac2af938b4b9dfb1400eb0dc6dd1",
+    "question": "At which hill does the seven-length Sa'i beginning at Safa end?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Marwah"
+      },
+      {
+        "id": "o1",
+        "text": "Safa"
+      },
+      {
+        "id": "o2",
+        "text": "'Arafat"
+      },
+      {
+        "id": "o3",
+        "text": "Mina"
+      }
+    ],
+    "explanation": "TDV explains that Sa'i begins at Safa and consists of four outward lengths and three returns. The seventh length therefore ends at Marwah.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-say-sayi",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "9f64600e6eb2bf4d383a7ed1a05b21b885867a06afa3477b47f0706559265da7",
+    "question": "Which three letters act as madd letters under the appropriate vowel and sukun conditions in Tajwid?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ba, ta and tha"
+      },
+      {
+        "id": "o2",
+        "text": "Jim, ha and kha"
+      },
+      {
+        "id": "o3",
+        "text": "Alif, waw and ya"
+      },
+      {
+        "id": "o4",
+        "text": "Dal, dhal and ra"
+      }
+    ],
+    "explanation": "The basic conditions include a fathah before alif, a dammah before an unvowelled waw and a kasrah before an unvowelled ya.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-nisab-anlam",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "fccc92fa0adbd87defddb17b1cb4f383deaff02517307d6b1e5c94018ee9ac1e",
+    "question": "Which statement expresses the believers' trust after hearing a threat in Al 'Imran 3:173?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Our Lord, increase our knowledge"
+      },
+      {
+        "id": "o2",
+        "text": "Allah is sufficient for us; what an excellent trustee He is"
+      },
+      {
+        "id": "o1",
+        "text": "Our Lord, expand our chests"
+      },
+      {
+        "id": "o3",
+        "text": "Our Lord, forgive our sins"
+      }
+    ],
+    "explanation": "The threatening report increases their faith, and they declare that Allah is sufficient for them.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Trustee paraphrases vekil in the named source. Review religious terminology and alternative English renderings before release approval.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-nisab-ihtiyac",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "50c878d403be871ff14ff699bf5be643c03d0c7f8ed862f463b7fa4348860499",
+    "question": "Which possessions needed for living are excluded in calculating the nisab?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Trading capital"
+      },
+      {
+        "id": "o3",
+        "text": "Accumulated money"
+      },
+      {
+        "id": "o4",
+        "text": "Gold subject to Zakat"
+      },
+      {
+        "id": "o1",
+        "text": "Basic necessities"
+      }
+    ],
+    "explanation": "TDV explains that Zakat liability depends on wealth subject to Zakat reaching a threshold beyond a person's basic needs.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q62-zekat-ayet",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "a76f2bc813ab46a37f565fb6f7ea95e29063a539ac9b2c9496ae834240c03b7e",
+    "question": "Which Qur'anic verse particularly lists the recipients of Zakat?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "At-Tawbah 9:103"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Baqarah 2:43"
+      },
+      {
+        "id": "o4",
+        "text": "At-Tawbah 9:60"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Baqarah 2:267"
+      }
+    ],
+    "explanation": "TDV states that At-Tawbah 9:60 lists the groups eligible for Zakat individually and provides a fundamental basis in jurisprudence.",
+    "batchId": "general-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

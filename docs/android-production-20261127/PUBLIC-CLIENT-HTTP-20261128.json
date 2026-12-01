@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-28",
+  "test": "Published client configuration anonymous capabilities HTTP check",
+  "runtimeLoginVerified": false,
+  "serverWritesPerformed": false,
+  "results": {
+    "online_service_capabilities": {
+      "status": 200,
+      "capabilities": {
+        "registrationEnabled": true,
+        "accountDeletionEnabled": true
+      }
+    },
+    "google_auth_capabilities": {
+      "status": 200,
+      "capabilities": {
+        "googleOAuthEnabled": true,
+        "googleSignupEnabled": true,
+        "googleDeletionEnabled": true
+      }
+    }
+  }
+}

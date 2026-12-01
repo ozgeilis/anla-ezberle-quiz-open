@@ -1,0 +1,801 @@
+{
+  "typeScript": "passed",
+  "eslint": "passed",
+  "bankIntegrity": "passed",
+  "frozenInstall": "passed",
+  "fullAutomatedSuite": {
+    "passed": 555,
+    "failed": 0,
+    "scope": "Approved runtime 5724807: both remote CI workflows passed; local and remote automated suite 555. New independent native acceptance remains pending."
+  },
+  "targetedLocalizationAndBrandSuite": {
+    "passed": 12,
+    "failed": 0
+  },
+  "webExport": "passed",
+  "actualBrowserObserved": [
+    "fresh Turkish browser context",
+    "manual English selection",
+    "English persisted after reload",
+    "English Home/navigation",
+    "incomplete English solo launch blocked without Turkish question",
+    "switch back to Turkish"
+  ],
+  "allEnglishUiComplete": true,
+  "fullEnglishGameAccepted": false,
+  "physicalIosTested": true,
+  "physicalAndroidTested": false,
+  "nativeSimulatorLanguageTested": false,
+  "onlineBilingualEndToEndTested": false,
+  "storePublished": false,
+  "hostedBackendChanged": true,
+  "newIpaOrAab": false,
+  "ciCheckpoint": {
+    "commit": "8232bcaa5de3bf62e7812cfb8cce45c4896cbd1b",
+    "localizationRun": 46424327633,
+    "v74IsolatedAcceptanceRun": 46424327947,
+    "conclusion": "success",
+    "fullSuitePassed": 554
+  },
+  "subsequentBatchTargetedTests": {
+    "passed": 11,
+    "failed": 0,
+    "drafts": 100,
+    "scope": "source-export helper and 100 draft integrity, not full English gameplay"
+  },
+  "laterCategoryPresentation": {
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "targetedTestsPassed": 25,
+    "browserCategorySetup": "pending next CI",
+    "drafts": 160,
+    "messageKeys": 147
+  },
+  "categoryCiCheckpoint": {
+    "commit": "c770b91",
+    "localizationRun": 46281716655,
+    "v74Run": 46281716698,
+    "conclusion": "success",
+    "englishCategorySetupBrowserTested": true
+  },
+  "authPresentationCheckpoint": {
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "fullAutomatedSuite": {
+      "passed": 521,
+      "failed": 0
+    },
+    "safeAuthMessageTests": true,
+    "actualHostedSignIn": "not tested for localization",
+    "browserAuthForms": "pending CI",
+    "messageKeys": 277,
+    "drafts": 160
+  },
+  "authBrowserAttempt": {
+    "run": 46282363561,
+    "conclusion": "failure",
+    "reason": "Test expected inputmode=email, but React Native Web implements keyboardType=email-address with type=email. Assertion corrected; rerun pending.",
+    "applicationTypecheckLintAndFull521Tests": "passed",
+    "v74IsolatedRun": 46282363544,
+    "v74Conclusion": "success"
+  },
+  "preferencePresentation": {
+    "targetedTestsPassed": 19,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "messageKeys": 358,
+    "drafts": 200,
+    "nativeAcceptance": "not performed",
+    "browser": "pending corrected CI"
+  },
+  "correctedAuthPreferencesBrowser": {
+    "commit": "9cd6b64",
+    "run": 46283054826,
+    "conclusion": "success",
+    "locales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
+    "formsSubmitCredentials": false,
+    "visualInspection": [
+      "en-US-english-verification.png",
+      "en-US-english-theme.png"
+    ],
+    "physical": false
+  },
+  "deletionPresentation": {
+    "targetedPassed": 57,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "serverOperationsChanged": false,
+    "hostedAccountDeleted": false,
+    "physicalDeviceTested": false
+  },
+  "profileAdPresentation": {
+    "targetedProfileTestsPassed": 30,
+    "targetedAdTestsPassed": 21,
+    "fullAutomatedTestsPassed": 525,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "messageKeys": 681,
+    "drafts": 240,
+    "newBrowserChecks": "pending CI",
+    "nativeTests": "not performed"
+  },
+  "policyNotifications": {
+    "targetedTestsPassed": 32,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "normalizedTurkishPolicyParagraphsUnchanged": 28,
+    "messageKeys": 749,
+    "drafts": 280,
+    "physicalAcceptance": false
+  },
+  "profileBrowserAttempt": {
+    "commit": "4c82e59",
+    "run": 46284616581,
+    "conclusion": "failure",
+    "reason": "Badges heading remained Turkish; application heading corrected to nav.badges, rerun pending.",
+    "v74IsolatedRun": 46284616600,
+    "v74Conclusion": "success",
+    "localFullSuitePassed": 525
+  },
+  "correctedProfilePolicyBrowser": {
+    "commit": "47fc739",
+    "run": 46285311823,
+    "conclusion": "success",
+    "v74Run": 46285311790,
+    "v74Conclusion": "success",
+    "physicalDeviceTested": false
+  },
+  "inboxPresentation": {
+    "targetedPassed": 23,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "serverErrorCodesTranslated": 52,
+    "messageKeys": 898,
+    "drafts": 280,
+    "signedInInboxAccepted": false,
+    "nativeAccepted": false
+  },
+  "thirdBatches": {
+    "questionDrafts": 320,
+    "perOriginalCategory": 80,
+    "targetedLocalizationTestsPassed": 21,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0
+  },
+  "onlineAndResultPresentation": {
+    "questionDrafts": 400,
+    "messageKeys": 1035,
+    "localizationTestsPassed": 23,
+    "protectedCallbacksUnchanged": 13,
+    "actualEnglishGameplayAccepted": false,
+    "browserResultCopy": "pending next CI",
+    "physicalDeviceAccepted": false,
+    "targetedLocalizationResultsAndAdTestsPassed": 40,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "originalTurkishBankSha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c"
+  },
+  "question320Ci": {
+    "commit": "b8f91a512c0c5b817b9964d8f894d6dec446dbd9",
+    "runs": [
+      {
+        "id": 46286171457,
+        "name": "TR EN localization foundation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46286171483,
+        "name": "v74 content and isolated server acceptance",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "quizPresentation": {
+    "messageKeys": 1073,
+    "drafts": 400,
+    "targetedTestsPassed": 37,
+    "typeScript": "passed",
+    "targetedLint": "passed",
+    "clockEffectChanged": false,
+    "quizCompletionCallbacksPreserved": 5,
+    "englishQuestionRendererIntegrated": false,
+    "physicalDeviceTested": false
+  },
+  "question400Ci": {
+    "commit": "8256621d1d363149f979f44ea1816ede1e6df450",
+    "localizationRun": 46287292256,
+    "v74Run": 46287292243,
+    "conclusion": "success"
+  },
+  "reviewAndFifthBatches": {
+    "drafts": 480,
+    "perOriginalCategory": 120,
+    "messageKeys": 1085,
+    "localizationTestsPassed": 24,
+    "beforeContentOnlyAdditionTargetedTestsPassed": 40,
+    "originalGameOptionOrderAndAnswerIndexTested": true,
+    "historicalBankAndUnapprovedTranslationRejected": true,
+    "releaseApproved": 0,
+    "independentlyExpertApproved": 0,
+    "physicalDeviceTested": false,
+    "browser": "pending new CI"
+  },
+  "checkpoint480Ci": {
+    "commit": "d3807d92d07c272cc04cc628d1101df8012b72f0",
+    "localizationRun": 46288228336,
+    "v74Run": 46288228291,
+    "conclusion": "success",
+    "fullTestsPassed": 532,
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ]
+  },
+  "soloAndPlayerCheckpoint": {
+    "drafts": 640,
+    "messageKeys": 1181,
+    "targetedPassed": 72,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "preservedCallbackAsts": 34,
+    "soloQuestionProjectionWired": true,
+    "fiveByTenDraftFixture": "passed; unit-only draft opt-in",
+    "completeEnglishGameplayAccepted": false,
+    "prototypeDemoBilingual": false,
+    "browser": "pending new CI",
+    "physicalDeviceTested": false
+  },
+  "checkpoint640Ci": {
+    "commit": "d62f732c2db65089fdc1e2ae887461130a9db1b4",
+    "localizationRun": 46290281259,
+    "v74Run": 46290281232,
+    "conclusion": "success",
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
+    "physicalDeviceTested": false
+  },
+  "rankingAndTenthBatches": {
+    "drafts": 880,
+    "messageKeys": 1242,
+    "targetedLocalizationLeaderboardTestsPassed": 28,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "sourceComparedByAgent": 880,
+    "selectedPrimarySourceQuestions": 7,
+    "releaseApproved": 0,
+    "independentlyExpertApproved": 0,
+    "browserRanking": "pending CI",
+    "physicalDeviceTested": false
+  },
+  "checkpoint880Ci": {
+    "commit": "c5c8017297d039200bec3283625d6adfe0ef080b",
+    "localizationRun": 46291860771,
+    "v74Run": 46291860767,
+    "conclusion": "success",
+    "fullTestsPassed": 535,
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
+    "visualInspection": "en-US personal records, 390px",
+    "physicalDeviceTested": false
+  },
+  "shellAndTwelfthBatches": {
+    "drafts": 1040,
+    "messageKeys": 1266,
+    "targetedPassed": 33,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "releaseApproved": 0,
+    "independentlyExpertApproved": 0,
+    "remainingToTranslate": 1960,
+    "newBrowserCheck": "guest notification-link gate pending CI",
+    "physicalDeviceTested": false
+  },
+  "checkpoint1040Ci": {
+    "commit": "82fff76178b7447942a3d1759da92f203ea2e051",
+    "localizationRun": 46292849521,
+    "v74Run": 46292849500,
+    "conclusion": "success",
+    "physicalDeviceTested": false,
+    "fullTestsPassed": 536
+  },
+  "thirteenthBatches": {
+    "drafts": 1120,
+    "sourceComparedByAgent": 1120,
+    "localizationTestsPassed": 28,
+    "remainingToTranslate": 1880,
+    "releaseApproved": 0,
+    "independentlyExpertApproved": 0
+  },
+  "nativeResources": {
+    "installedExpoLocaleResolver": "passed",
+    "isolatedAndroidResourceWriter": "passed",
+    "nativeBuildGenerated": false,
+    "physicalSystemPromptAccepted": false,
+    "trackingPolicyChanged": false,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "targetedSuite": {
+      "passed": 42,
+      "failed": 0,
+      "scope": "localization, native resource integration, iOS ads and brand identity"
+    }
+  },
+  "fourteenthBatches": {
+    "drafts": 1200,
+    "sourceComparedByAgent": 1200,
+    "frozenSourceAndOptionIdentityChecks": "passed",
+    "targetedLocalizationTestsPassed": 28,
+    "nativeAdsBrandLocalizationTestsPassed": 42,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "remainingToTranslate": 1800,
+    "releaseApproved": 0,
+    "independentlyExpertApproved": 0,
+    "physicalDeviceTested": false,
+    "nativeFallback": "iOS development region en; system chooses preferred supported language before fallback"
+  },
+  "checkpoint1200Ci": {
+    "commit": "2aec1d36a68c15551f54b06ac793e78e367dc7b8",
+    "localizationRun": 46294259096,
+    "v74Run": 46294259093,
+    "fullTestsPassed": 538,
+    "conclusion": "success",
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
+    "physicalDeviceTested": false
+  },
+  "liveAsyncAndFifteenthBatches": {
+    "drafts": 1280,
+    "messageKeys": 1384,
+    "targetedPassed": 51,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "operationCallbackAstsPreserved": 39,
+    "asyncQuestionAndReleasedReviewProjectionWired": true,
+    "englishDraftsEnabledInRuntime": false,
+    "liveDatasetIdentityResolved": false,
+    "roundBinding": "mounted component only; React render fixture passed",
+    "liveGuestBrowser": "passed real Chromium tr-TR/en-US/fr-FR; no hosted requests",
+    "hostedBilingualAccepted": false,
+    "physicalDeviceTested": false,
+    "remainingToTranslate": 1720,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0
+  },
+  "sixteenthBatches": {
+    "drafts": 1360,
+    "perOriginalCategory": 340,
+    "sourceComparedByAgent": 1360,
+    "frozenFingerprintOptionIdentityAudit": "passed",
+    "localizationTestsPassed": 32,
+    "remainingToTranslate": 1640,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "physicalDeviceTested": false
+  },
+  "checkpoint1280Ci": {
+    "commit": "f5b503e360f0075566cf8118f418cbcf675e9c32",
+    "localizationRun": 46296469323,
+    "v74Run": 46296469341,
+    "fullTestsPassed": 542,
+    "conclusion": "success",
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
+    "physicalDeviceTested": false
+  },
+  "seventeenthThroughNineteenthBatches": {
+    "drafts": 1600,
+    "perOriginalCategory": 400,
+    "sourceComparedByAgent": 1600,
+    "frozenFingerprintOptionIdentityAudit": "passed",
+    "localizationTestsPassed": 32,
+    "remainingToTranslate": 1400,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "physicalDeviceTested": false,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed"
+  },
+  "liveContentScopeProposal": {
+    "metadataOnlyHostedDefinitionRead": true,
+    "hostedDataMutated": false,
+    "forwardPrepared": true,
+    "rollbackPrepared": true,
+    "isolatedSqlAcceptance": "passed 46299555988 at d60eccc",
+    "clientEnglishLiveProjection": "wired; no draft runtime opt-in; absent scope rejected",
+    "originalSupabaseFilesPreserved": true,
+    "originalDefinitionSha256": "81f54e92fe90043c641fcb83c35d4101c79368f4de742d82a80c416d424d3db6",
+    "forwardDefinitionSha256": "dde2e653dcef5b2f5a4aaebf695c4b8bf04f9237035cc79686d31f2a15082dda",
+    "firstSqlRun": {
+      "run": 46298764940,
+      "conclusion": "failure",
+      "reason": "synthetic fixture bank activation lacked content approval",
+      "correction": "approval inside rolled-back isolated transaction only; rerun pending"
+    },
+    "hostedMigrationApplied": false
+  },
+  "checkpoint1360Ci": {
+    "commit": "a5a588176a8d23cfd0649b3fd267ba35e65a13fc",
+    "localizationRun": 46297373021,
+    "v74Run": 46297372903,
+    "conclusion": "success",
+    "physicalDeviceTested": false
+  },
+  "liveProjectionAndTwentiethBatches": {
+    "drafts": 1680,
+    "perOriginalCategory": 420,
+    "sourceComparedByAgent": 1680,
+    "remainingToTranslate": 1320,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "targetedTestsPassed": 41,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "hostedMigrationApplied": false,
+    "physicalDeviceTested": false
+  },
+  "twentyFirstAndSecondBatches": {
+    "drafts": 1840,
+    "perOriginalCategory": 460,
+    "sourceComparedByAgent": 1840,
+    "remainingToTranslate": 1160,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "primarySourceSpotCheckedQuestions": 8,
+    "physicalDeviceTested": false,
+    "frozenFingerprintOptionIdentityAudit": "passed",
+    "localizationTestsPassed": 34,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "englishRecordsScreenshot": "visually inspected at 390px from CI 46299555976; no physical acceptance"
+  },
+  "checkpoint1680Ci": {
+    "commit": "d60eccc04e2ebc5ff7fd716ad0cd8961bfeebac1",
+    "localizationRun": 46299555976,
+    "v74AndLiveScopeRun": 46299555988,
+    "conclusion": "success",
+    "fullTestSummary": [
+      "tests 544",
+      "pass 544",
+      "fail 0"
+    ],
+    "physicalDeviceTested": false
+  },
+  "localLiveScopeAssertions": [
+    "NOTICE:  PASS live stored v73/v74 scope, original prompt/order/clock/review/history, pre-reveal secrecy, ACL/RLS and records preserved",
+    "NOTICE:  PASS exact live response rollback without deleting rooms, answers, rewards or profiles",
+    "NOTICE:  PASS unexpected function drift rejected without partial change"
+  ],
+  "twentyThirdBatches": {
+    "drafts": 1920,
+    "perOriginalCategory": 480,
+    "sourceComparedByAgent": 1920,
+    "remainingToTranslate": 1080,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "physicalDeviceTested": false,
+    "localizationTestsPassed": 34
+  },
+  "twentyFourthBatches": {
+    "drafts": 2000,
+    "perOriginalCategory": 500,
+    "sourceComparedByAgent": 2000,
+    "remainingToTranslate": 1000,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "physicalDeviceTested": false,
+    "localizationTestsPassed": 34,
+    "frozenFingerprintOptionIdentityAudit": "passed"
+  },
+  "checkpoint1840Ci": {
+    "commit": "8307ab46c03a2fa86c557b892123672152b1030b",
+    "localizationRun": 46300597146,
+    "v74AndLiveScopeRun": 46300597186,
+    "conclusion": "success",
+    "fullTestSummary": [
+      "tests 544",
+      "pass 544",
+      "fail 0"
+    ],
+    "physicalDeviceTested": false
+  },
+  "twentyFifthBatches": {
+    "drafts": 2080,
+    "perOriginalCategory": 520,
+    "sourceComparedByAgent": 2080,
+    "remainingToTranslate": 920,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "physicalDeviceTested": false,
+    "localizationTestsPassed": 34
+  },
+  "twentySixthBatches": {
+    "drafts": 2160,
+    "perOriginalCategory": 540,
+    "sourceComparedByAgent": 2160,
+    "remainingToTranslate": 840,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "physicalDeviceTested": false,
+    "localizationTestsPassed": 34,
+    "frozenFingerprintOptionIdentityAudit": "passed"
+  },
+  "checkpoint2000Ci": {
+    "commit": "8d3b5fdf558a3281303619eba33bab64a6c5f03b",
+    "localizationRun": 46301380561,
+    "v74AndLiveScopeRun": 46301380567,
+    "conclusion": "success",
+    "fullTestSummary": [
+      "tests 544",
+      "pass 544",
+      "fail 0"
+    ],
+    "physicalDeviceTested": false
+  },
+  "twentySeventhBatches": {
+    "drafts": 2240,
+    "perOriginalCategory": 560,
+    "sourceComparedByAgent": 2240,
+    "remainingToTranslate": 760,
+    "primarySourceSpotCheckedQuestions": 10,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "physicalDeviceTested": false
+  },
+  "checkpoint2160Ci": {
+    "commit": "35323331bd0dda254a4ed1d3316ac396dd6a78ac",
+    "localizationRun": 46302212202,
+    "v74AndLiveScopeRun": 46302212152,
+    "conclusion": "success",
+    "fullTestsPassed": 544,
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
+    "physicalDeviceTested": false
+  },
+  "checkpoint2525": {
+    "drafts": 2525,
+    "sourceComparedByAgent": 2525,
+    "remainingToTranslate": 475,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "localizationTestsPassed": 35,
+    "typeScriptAt2400": "passed",
+    "wholeRepositoryLintAt2400": "passed",
+    "testCorrection": "Earlier 2400 run: 34 passed, one failed due to fixed 20-row assertion; partial and empty remaining categories now compare canonical IDs.",
+    "physicalDeviceTested": false
+  },
+  "checkpoint2525Ci": {
+    "commit": "ff4179483331b31f544bfc2503c3bed40d57b551",
+    "localizationRun": 46303873120,
+    "v74AndLiveScopeRun": 46303873144,
+    "conclusion": "success",
+    "fullTestsPassed": 545,
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
+    "physicalDeviceTested": false
+  },
+  "fullDraftCoverage": {
+    "englishDrafts": 3000,
+    "sourceComparedByAgent": 3000,
+    "remainingToTranslate": 0,
+    "originalCategoryCounts": {
+      "quran": 825,
+      "prophets": 605,
+      "history": 776,
+      "general": 794
+    },
+    "primarySourceSpotCheckedQuestions": 11,
+    "releaseApproved": 0,
+    "independentExpertApproval": 0,
+    "localizationTestsPassed": 35,
+    "physicalDeviceTested": false,
+    "fullEnglishGameplayAccepted": false,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "canonicalProtectionAnd39Callbacks": "passed",
+    "frozenFingerprintOptionIdentityAudit": "passed"
+  },
+  "demoPresentation": {
+    "typedUiKeys": 1452,
+    "targetedLocalizationDemoAndAdsPassed": 58,
+    "typeScript": "passed",
+    "wholeRepositoryLint": "passed",
+    "demoInteractionCallbacksUnchanged": 16,
+    "existingOperationCallbacksUnchanged": 39,
+    "liveTransportDifference": "only optional spoken acknowledgement",
+    "bannerDifference": "only live/test caption",
+    "runtimeDraftOptIn": false,
+    "fullEnglishGameplayAccepted": false,
+    "nativePhysicalAccepted": false,
+    "browser": "passed real Chromium tr-TR/en-US/fr-FR guest demo entry copy and horizontal overflow checks",
+    "fixtureCorrection": "Object identity assertion replaced with deep content equality for independent registry projections; no application correction required."
+  },
+  "checkpoint3000Ci": {
+    "commit": "b04b780",
+    "localizationRun": 46305562727,
+    "v74AndLiveScopeRun": 46305562724,
+    "conclusion": "success",
+    "physicalDeviceTested": false
+  },
+  "emailCopyDraft": {
+    "languages": [
+      "tr",
+      "en"
+    ],
+    "actions": [
+      "confirmation",
+      "recovery"
+    ],
+    "generatedConfirmationUrlKept": true,
+    "languageRoutingImplemented": false,
+    "installedInHostedAuth": false,
+    "realEmailAcceptance": false
+  },
+  "englishCollisionAudit": {
+    "drafts": 3000,
+    "normalizedPromptCollisions": 0,
+    "withinQuestionNormalizedOptionCollisions": 0,
+    "semanticEquivalenceCertified": false
+  },
+  "checkpointDemoCi": {
+    "commit": "3a5ffcf3e521906c78f68fe51b2af505d3b88b30",
+    "localizationRun": 46306355821,
+    "v74AndLiveScopeRun": 46306355834,
+    "conclusion": "success",
+    "fullTestsPassed": 546,
+    "isolatedServerTestsPassed": 40,
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
+    "englishDemoEntryCopy": true,
+    "fullEnglishGameplayAccepted": false,
+    "physicalDeviceTested": false,
+    "visualInspection": "en-US-english-demo.png at 390px: English labels, wrapped text and no visible clipping"
+  },
+  "editorialFollowup20261130": {
+    "notedRowsCompared": 195,
+    "targetedEnglishCorrections": 4,
+    "specialistNativeLearnerChecksPending": 42,
+    "primarySourceSpotChecks": 16,
+    "independentExpertApproval": false,
+    "releaseApprovedQuestions": 0,
+    "originalBankAndAnswerIdsChanged": false
+  },
+  "emailLanguageLocal20261130": {
+    "languageRoutingImplemented": true,
+    "usesPresentationOnlyRedirectHint": true,
+    "writesUserMetadata": false,
+    "supabaseAuthEngine": "v2.197.0",
+    "syntheticTrEnLegacyCasesPassed": 5,
+    "signupAndResend": true,
+    "pkceAndRecoveryAndPasswordLogin": true,
+    "expiredAndConsumedLinksRejected": true,
+    "foreignPkceVerifierRejected": true,
+    "hostedInstalled": false,
+    "physicalAccepted": false
+  },
+  "pushLanguageLocal20261130": {
+    "perDeviceTrEnRegistration": true,
+    "legacyTurkishDefault": true,
+    "oldClientRefreshPreservesExistingLocale": true,
+    "sqlChecksPassed": 22,
+    "existingPushSqlChecksBefore": 23,
+    "existingPushSqlChecksAfter": 23,
+    "liveSourceHashesMatchedReadOnly": true,
+    "hostedApplied": false,
+    "generalPushEnabled": false,
+    "nativeDeliveryAccepted": false
+  },
+  "currentLocalTests20261130": {
+    "fullTestsPassed": 554,
+    "typecheck": true,
+    "lint": true,
+    "targetedTestsPassed": 52,
+    "physicalDeviceTested": false,
+    "fullEnglishReleaseReady": false
+  },
+  "checkpointEmailPushCi": {
+    "commit": "326db9be397207f0f5d75a5b1fe11b500a50d469",
+    "localizationRun": 46364274702,
+    "v74PushAuthRun": 46364274700,
+    "conclusion": "success",
+    "fullTestsPassed": 554,
+    "physicalDeviceTested": false
+  },
+  "contentReviewCheckpoint": {
+    "reviewer": "agent",
+    "englishContentReviewed": 3000,
+    "independentExpertApproved": 0,
+    "questionReleaseApproved": 0,
+    "fullNativeAndStoreAcceptancePassed": false,
+    "currentLocalFullTestsPassed": 554,
+    "newEnglishGameplayBrowserChecks": "pending; never inherit success from the previous closed-game fixture"
+  },
+  "previousRootCiCheckpoint": {
+    "commit": "d13d28d6c6dfe71ab54ae9f9767eb030463ff6e8",
+    "localizationRun": 46279898509,
+    "v74IsolatedAcceptanceRun": 46279898477,
+    "conclusion": "success",
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
+    "viewportWidth": 390,
+    "fullSuitePassed": 518
+  },
+  "physicalIosScope": "Owner-operated QA runtime 3a02946; detailed subset and limits in IPHONE-ACCEPTANCE-20261130.md",
+  "androidEmulatorTested": true,
+  "androidEmulatorEvidence": "ANDROID-ACCEPTANCE-20261130.json",
+  "hostedScope": "Separately owner-approved two migrations/push Edge and exact five-field email configuration only; receipts preserved",
+  "genuineHostedBilingualEmailAccepted": true,
+  "enabledLocalGamePresentationAccepted": true,
+  "genuineOsPushDeliveryAccepted": false,
+  "generalPushRemainsOff": true,
+  "currentClosureTargetedTests": {
+    "passed": 39,
+    "failed": 0,
+    "typeScript": "passed",
+    "eslint": "passed",
+    "status": "Email and local-game integration gates closed; three font/spoken-form cases and enabled online/store/SDK acceptance remain."
+  },
+  "uiCompletenessScope": "Central message coverage and source/presentation wiring, backed by unit/browser and native observations; remaining spoken/layout and external SDK/store acceptance are separately tracked.",
+  "uiCompletenessEvidence": "UI-COMPLETENESS-20261130.json",
+  "currentServerAcceptance": {
+    "commit": "9030681cf14379c256f4800cbc3522e6a6fd9e78",
+    "run": 46433998972,
+    "conclusion": "success",
+    "scope": "Isolated v74/security SQL and real TR/EN/Auth captured SMTP/PKCE flows. No hosted policy change."
+  },
+  "independentLivePace": {
+    "requested": "2026-12-01",
+    "implementedLocally": true,
+    "hostedApplied": true,
+    "newPhysicalIosAcceptance": true,
+    "newPhysicalAndroidAcceptance": false,
+    "targetedTestsPassed": 53,
+    "fullSuitePassed": 555,
+    "isolatedSqlPassed": true,
+    "legacyTimingAfterMigrationPassed": true,
+    "erasureGuardAfterMigrationPassed": true,
+    "rollbackAndHistoricalSnapshotPassed": true,
+    "enabledByDefault": false,
+    "plan": "INDEPENDENT-LIVE-ROLLOUT.md",
+    "hostedReceipt": "independent-live-application.json",
+    "ci": {
+      "localizationBrowser": 46598544797,
+      "isolatedServerAndAuth": 46598544948,
+      "both": "success"
+    },
+    "nativeReceipt": "INDEPENDENT-NATIVE-ACCEPTANCE-20261201.json",
+    "crossLanguageLiveResultAccepted": true,
+    "allOnlineModesPhysicallyAccepted": false
+  }
+}

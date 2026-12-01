@@ -1,9 +1,11 @@
+import { useLanguage } from "../../localization/LanguageProvider";
+import { presentSocialText } from "../../localization/social-presentation";
 import { getLevelFromXp } from "../../domain/scoring/levels";
 import React, { useState } from "react";
 import { View, Switch, useWindowDimensions } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
-import { Avatar, Scene, Pattern, Medal } from "../../components/game/Artwork";
+import { Avatar, Medal } from "../../components/game/Artwork";
 import {
   Button,
   Card,
@@ -22,11 +24,12 @@ import type { LeaderboardEntry, SocialPlayer } from "../online/types";
 import { PersonalRecords } from "./PersonalRecords";
 import { useLeaderboard } from "./useLeaderboard";
 const sections = [
-  ["global", "Genel"],
-  ["friends", "Arkadaşlarım"],
-  ["personal", "Kişisel Rekorlarım"],
+  ["global", "ranking.section.global"],
+  ["friends", "ranking.section.friends"],
+  ["personal", "ranking.section.personal"],
 ] as const;
 export function RankingScreen() {
+  const { t: tr } = useLanguage();
   const router = useRouter();
   const params = useLocalSearchParams<{ section?: string }>(),
     theme = useTheme();
@@ -39,41 +42,30 @@ export function RankingScreen() {
   const auth = useOnlineAuth();
   return (
     <Page
-      title="Sıralama"
+      title={tr("ranking.title")}
       right={<SettingsButton />}
-      subtitle="Bilginle yüksel, arkadaşlarınla yarış!"
+      subtitle={tr("ranking.subtitle")}
     >
       <LinearGradient
         colors={gradients.hero}
         style={{
-          borderRadius: 18,
-          padding: 12,
+          borderRadius: 16,
+          padding: 16,
           overflow: "hidden",
           minHeight: 96,
-          borderWidth: 1,
-          borderColor: c.gold,
           marginBottom: 18,
         }}
       >
-        <View
-          pointerEvents="none"
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={{ position: "absolute", inset: 0, opacity: 0.35 }}
-        >
-          <Scene />
-          <Pattern opacity={0.15} />
-        </View>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <View style={{ flex: 1, gap: 8 }}>
-            <Txt color={c.gold} size={12} weight="heavy">
-              BİLGİNİN YILDIZLARI
+            <Txt color={c.paleGold} size={12} weight="semibold">
+              {tr("ranking.hero.eyebrow")}
             </Txt>
-            <Txt color={c.white} size={18} weight="heavy">
-              Her turda biraz daha ileri.
+            <Txt color={c.white} size={18} weight="semibold">
+              {tr("ranking.hero.title")}
             </Txt>
-            <Txt color={c.white} size={12}>
-              Gerçek sonuçlar · İsteğe bağlı katılım
+            <Txt color={c.paleGold} size={13}>
+              {tr("ranking.hero.detail")}
             </Txt>
           </View>
           <Medal size={48} />
@@ -87,7 +79,7 @@ export function RankingScreen() {
           <Tap
             key={key}
             role="tab"
-            label={title}
+            label={tr(title)}
             selected={section === key}
             onPress={() => router.setParams({ section: key })}
             style={{
@@ -95,21 +87,21 @@ export function RankingScreen() {
               minHeight: 48,
               paddingHorizontal: 5,
               paddingVertical: 9,
-              borderRadius: 17,
-              borderWidth: section === key ? 2 : 1,
-              borderColor: section === key ? c.gold : theme.border,
+              borderRadius: 12,
+              borderWidth: 1,
+              borderColor: section === key ? theme.accent : theme.border,
               backgroundColor: section === key ? theme.mintSurface : theme.card,
               alignItems: "center",
               justifyContent: "center",
             }}
           >
             <Txt
-              size={12}
-              weight="heavy"
+              size={13}
+              weight={section === key ? "semibold" : "medium"}
               color={section === key ? theme.accent : theme.text}
               style={{ textAlign: "center" }}
             >
-              {title}
+              {tr(title)}
             </Txt>
           </Tap>
         ))}
@@ -117,30 +109,31 @@ export function RankingScreen() {
       {section === "personal" ? (
         <>
           <Txt size={13} color={theme.muted}>
-            Bu cihazdaki ilerlemen. İnternet olmadan da burada; çevrimiçi
-            sıralamaya aktarılmaz.
+            {tr("ranking.personal.detail")}
           </Txt>
           <PersonalRecords />
         </>
       ) : !onlineConfigured ? (
         <Gate
-          title="Çevrimiçi servis yapılandırılmamış"
-          text="Kişisel rekorların internet olmadan da kullanılabilir."
+          title={tr("ranking.gate.unconfigured")}
+          text={tr("ranking.gate.local")}
         />
       ) : !auth.ready ? (
         <Gate
-          title="Hesabın kontrol ediliyor"
-          text="Güvenli oturumun okunuyor…"
+          title={tr("ranking.gate.checking")}
+          text={tr("ranking.gate.session")}
         />
       ) : !auth.session ? (
         <Gate
           title={
-            auth.needsVerification ? "E-postanı doğrula" : "Hesabına giriş yap"
+            auth.needsVerification
+              ? tr("ranking.gate.verify")
+              : tr("ranking.gate.signIn")
           }
           text={
             auth.needsVerification
-              ? "Sıralamayı görmek için e-posta doğrulamanı tamamla."
-              : "Çevrimiçi sıralamayı görmek için hesabına giriş yap."
+              ? tr("ranking.gate.verifyDetail")
+              : tr("ranking.gate.signInDetail")
           }
           action
         />
@@ -163,6 +156,7 @@ function Gate({
   text: string;
   action?: boolean;
 }) {
+  const { t: tr } = useLanguage();
   const router = useRouter();
   const t = useTheme();
   return (
@@ -177,12 +171,12 @@ function Gate({
       {action && (
         <>
           <Button
-            title="Giriş Yap"
+            title={tr("ranking.gate.signInButton")}
             icon="log-in"
             onPress={() => router.push("/online")}
           />
           <Button
-            title="E-postamı Doğrula"
+            title={tr("ranking.gate.verifyButton")}
             variant="outline"
             onPress={() => router.push("/online/verify-email")}
           />
@@ -198,6 +192,7 @@ function OnlineRanking({
   actor: string;
   scope: "global" | "friends";
 }) {
+  const { t: tr, language, locale } = useLanguage();
   const router = useRouter();
   const { value, status, error, load, preference, busy } = useLeaderboard(
       actor,
@@ -208,9 +203,7 @@ function OnlineRanking({
   return (
     <View style={{ gap: 14 }}>
       <Txt size={12} color={t.muted}>
-        Doğrulanmış düello XP’si ve canlı oda XP’si sayılır. Yerel antrenmanlar
-        dahil değildir. Eşitlikte tamamlanan maç sayısı, sonra sabit oyuncu
-        kimliği kullanılır.
+        {tr("ranking.rules")}
       </Txt>
       {value && (
         <Podium
@@ -222,28 +215,26 @@ function OnlineRanking({
         <Card style={{ gap: 10 }}>
           <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
             <View style={{ flex: 1 }}>
-              <Txt weight="heavy">Sıralamaya katılımım</Txt>
+              <Txt weight="heavy">{tr("ranking.participation")}</Txt>
               <Txt size={12} color={t.muted}>
                 {value.self.optIn
-                  ? "Katılım açık"
-                  : "Katılım kapalı · Kişisel rekorların korunur"}
+                  ? tr("ranking.participation.on")
+                  : tr("ranking.participation.off")}
               </Txt>
             </View>
             <Switch
-              accessibilityLabel="Sıralamaya katıl"
+              accessibilityLabel={tr("ranking.participation.label")}
               disabled={busy}
               value={value.self.optIn}
               onValueChange={(v) => void preference(v)}
             />
           </View>
           <Txt size={12} color={t.muted}>
-            İzin verdiğinde kabul edilmiş arkadaşların seni sıralamada
-            görebilir. Genel listede görünmek için oyuncu aramasında bulunma da
-            açık olmalı.
+            {tr("ranking.participation.detail")}
           </Txt>
           {(!value.self.username || !value.self.discoverable) && (
             <Button
-              title="Kullanıcı Adı ve Gizlilik"
+              title={tr("ranking.usernamePrivacy")}
               variant="outline"
               onPress={() => router.push("/settings")}
             />
@@ -253,27 +244,26 @@ function OnlineRanking({
       {busy && (
         <Txt accessibilityLiveRegion="polite" color={t.muted}>
           {status === "saving"
-            ? "Katılım tercihin kaydediliyor…"
+            ? tr("ranking.loading.preference")
             : status === "more"
-              ? "Sonraki oyuncular yükleniyor…"
+              ? tr("ranking.loading.more")
               : value
-                ? "Sıralama yenileniyor…"
-                : "Sıralama yükleniyor…"}
+                ? tr("ranking.loading.refresh")
+                : tr("ranking.loading.first")}
         </Txt>
       )}
       {!!error && (
         <Card style={{ gap: 12, borderColor: t.danger }}>
           <Txt accessibilityRole="alert" color={t.danger}>
-            {error}
+            {presentSocialText(language, error)}
           </Txt>
           {value && (
             <Txt size={12} color={t.muted}>
-              Aşağıdaki sonuçlar son doğrulanmış listedir. Güncel sıralama için
-              yeniden dene.
+              {tr("ranking.error.stale")}
             </Txt>
           )}
           <Button
-            title="Yeniden Dene"
+            title={tr("ranking.retry")}
             icon="refresh-cw"
             disabled={busy}
             onPress={() => void load()}
@@ -291,14 +281,14 @@ function OnlineRanking({
             }}
           >
             <Txt size={12} color={t.muted} style={{ flex: 1 }}>
-              Güncelleme:{" "}
-              {new Date(value.asOf).toLocaleTimeString("tr-TR", {
+              {tr("ranking.updated")}{" "}
+              {new Date(value.asOf).toLocaleTimeString(locale, {
                 hour: "2-digit",
                 minute: "2-digit",
               })}
             </Txt>
             <Tap
-              label="Sıralamayı yenile"
+              label={tr("ranking.refresh.label")}
               disabled={busy}
               onPress={() => void load()}
               style={{
@@ -311,7 +301,7 @@ function OnlineRanking({
             >
               <Icon name="refresh-cw" size={16} color={t.accent} />
               <Txt color={t.accent} size={12} weight="bold">
-                Yenile
+                {tr("ranking.refresh")}
               </Txt>
             </Tap>
           </View>
@@ -320,17 +310,19 @@ function OnlineRanking({
             !value.entries.some((e) => e.player.id === actor) && (
               <Card style={{ backgroundColor: t.mintSurface, gap: 5 }}>
                 <Txt weight="heavy" color={t.accent}>
-                  Senin Sıran · {value.self.entry.rank}
+                  {tr("ranking.ownRank", { rank: value.self.entry.rank })}
                 </Txt>
                 <Txt>
-                  {value.self.xp} doğrulanmış XP · {value.self.games} maç
+                  {tr("ranking.ownSummary", {
+                    xp: value.self.xp,
+                    games: value.self.games,
+                  })}
                 </Txt>
               </Card>
             )}
           {!value.self.optIn && (
             <Txt size={12} color={t.muted}>
-              Katılımın kapalı. Listeleri inceleyebilir, kişisel rekorlarını
-              görmeye devam edebilirsin.
+              {tr("ranking.optedOut")}
             </Txt>
           )}
           {value.entries.length === 0 && !busy && !error && (
@@ -342,17 +334,17 @@ function OnlineRanking({
               />
               <Txt weight="heavy" size={16} style={{ textAlign: "center" }}>
                 {scope === "friends"
-                  ? "Henüz sıralamada arkadaşın yok."
-                  : "İlk sıralama sonuçları bekleniyor."}
+                  ? tr("ranking.empty.friends")
+                  : tr("ranking.empty.global")}
               </Txt>
               <Txt color={t.muted} style={{ textAlign: "center" }}>
                 {scope === "friends"
-                  ? "Arkadaş ekleyerek birlikte yarışabilirsin. Yalnız katılım izni veren ve doğrulanmış sonuçları olan kabul edilmiş arkadaşların listelenir."
-                  : "Katılım izni veren oyuncular çevrimiçi yarışma tamamladığında gerçek sonuçları burada görünür."}
+                  ? tr("ranking.empty.friendsDetail")
+                  : tr("ranking.empty.globalDetail")}
               </Txt>
               {scope === "friends" && (
                 <Button
-                  title="Arkadaş Bul"
+                  title={tr("ranking.findFriends")}
                   icon="user-plus"
                   onPress={() => router.push("/online/players")}
                 />
@@ -371,7 +363,9 @@ function OnlineRanking({
             ))}
           {!!value.nextCursor && (
             <Button
-              title={status === "more" ? "Yükleniyor…" : "Daha Fazla"}
+              title={
+                status === "more" ? tr("ranking.loading") : tr("ranking.more")
+              }
               icon="chevron-down"
               variant="outline"
               disabled={busy}
@@ -381,7 +375,11 @@ function OnlineRanking({
         </>
       )}
       {!!player && (
-        <Dialog visible title="Oyuncu Profili" onClose={() => setPlayer(null)}>
+        <Dialog
+          visible
+          title={tr("ranking.player.title")}
+          onClose={() => setPlayer(null)}
+        >
           <View style={{ alignItems: "center", gap: 12 }}>
             <Avatar variant={player.avatar} size={64} />
             <Txt size={23} weight="heavy">
@@ -389,7 +387,10 @@ function OnlineRanking({
             </Txt>
             <Txt color={t.accent}>@{player.username}</Txt>
             <Txt>
-              Seviye {getLevelFromXp(player.xp)} · {player.xp} doğrulanmış XP
+              {tr("ranking.player.xp", {
+                level: getLevelFromXp(player.xp),
+                xp: player.xp,
+              })}
             </Txt>
             <PublicAchievements player={player} />
           </View>
@@ -405,6 +406,7 @@ function Podium({
   entries: LeaderboardEntry[];
   onPlayer: (p: SocialPlayer) => void;
 }) {
+  const { t: tr } = useLanguage();
   const t = useTheme(),
     { width } = useWindowDimensions();
   if (!entries.length) return null;
@@ -434,7 +436,12 @@ function Podium({
             <Tap
               fill
               key={e.player.id}
-              label={`${e.rank}. ${e.player.name}, @${e.player.username}, ${e.player.xp} XP, profilini aç`}
+              label={tr("ranking.player.label", {
+                rank: e.rank,
+                name: e.player.name,
+                username: e.player.username,
+                xp: e.player.xp,
+              })}
               onPress={() => onPlayer(e.player)}
               style={{
                 flex: 1,
@@ -478,7 +485,10 @@ function Podium({
                   {e.player.xp} XP
                 </Txt>
                 <Txt size={10} color={t.muted}>
-                  Seviye {getLevelFromXp(e.player.xp)} · {e.games} maç
+                  {tr("ranking.player.summary", {
+                    level: getLevelFromXp(e.player.xp),
+                    games: e.games,
+                  })}
                 </Txt>
               </View>
             </Tap>
@@ -496,10 +506,16 @@ function RankRow({
   own: boolean;
   onPress: () => void;
 }) {
+  const { t: tr } = useLanguage();
   const t = useTheme();
   return (
     <Tap
-      label={`${e.rank}. ${e.player.name}, @${e.player.username}, ${e.player.xp} XP, profilini aç`}
+      label={tr("ranking.player.label", {
+        rank: e.rank,
+        name: e.player.name,
+        username: e.player.username,
+        xp: e.player.xp,
+      })}
       onPress={onPress}
       style={{
         flexDirection: "row",
@@ -522,7 +538,8 @@ function RankRow({
           {e.player.name}
         </Txt>
         <Txt size={11} color={t.muted} numberOfLines={1}>
-          @{e.player.username} · Seviye {getLevelFromXp(e.player.xp)}
+          @{e.player.username} ·{" "}
+          {tr("player.level", { level: getLevelFromXp(e.player.xp) })}
         </Txt>
       </View>
       <Txt size={14} weight="heavy" color={t.accent}>

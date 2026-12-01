@@ -1,0 +1,17 @@
+{
+  "base": "0853302b025adba832d93a25f21755040c06e64f",
+  "checks": [
+    {
+      "name": "erase",
+      "equivalentExceptUiConfirmationWord": true,
+      "normalizedSha256": "8cf803540f10467094163cc4307679d1e18a5eedfb8c8a456d95528ee0369493"
+    },
+    {
+      "name": "finishLocal",
+      "equivalentExceptUiConfirmationWord": true,
+      "normalizedSha256": "a172f1be9ae95bb5f3b0ccb22e1f595716ee49a3723acbc903adde7553998e73"
+    }
+  ],
+  "serverCommand": "DELETE unchanged in every language",
+  "hostedDeletionPerformed": false
+}

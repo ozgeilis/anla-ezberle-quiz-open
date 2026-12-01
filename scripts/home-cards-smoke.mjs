@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Real rendered application with synthetic engine history. No hosted user data.
 // Browser viewports/text stress are not physical Android/iPhone acceptance.
 import assert from "node:assert/strict";
@@ -61,6 +62,7 @@ try {
         ? ["empty", "daily"]
         : ["empty", "history", "daily"]) {
         const ctx = await browser.newContext({
+        locale: "tr-TR",
           viewport: { width, height: 844 },
           colorScheme: theme,
           reducedMotion: "reduce",
@@ -79,7 +81,12 @@ try {
         const errors = [];
         p.on("pageerror", (e) => errors.push(e.message));
         await p.goto(origin, { waitUntil: "networkidle" });
-        await btn(p, "Oyuna Başla").waitFor();
+        await btn(
+          p,
+          baseline
+            ? "Oyuna Başla"
+            : "Hemen Oyna, kategorilerden karışık 10 soru",
+        ).waitFor();
         await ready(p);
         const id = `${baseline ? "before" : "after"}-${width}-${theme}-${state}`;
         await shot(p, id + "-top");
@@ -136,7 +143,16 @@ try {
           );
           assert(paints.every((p) => p.includes("linear-gradient")));
           assert.equal(new Set(paints).size, 4);
-          assert((await btn(p, "Oyuna Başla").boundingBox()).height <= 54);
+          assert(
+            (
+              await btn(
+                p,
+                baseline
+                  ? "Oyuna Başla"
+                  : "Hemen Oyna, kategorilerden karışık 10 soru",
+              ).boundingBox()
+            ).height <= 54,
+          );
         }
         if (width === 390 && theme === "light" && state === "daily") {
           await p.goto(origin + "/profile", { waitUntil: "networkidle" });
@@ -150,6 +166,7 @@ try {
       }
   if (!baseline) {
     const ctx = await browser.newContext({
+        locale: "tr-TR",
       viewport: { width: 320, height: 844 },
       reducedMotion: "reduce",
     });
@@ -157,7 +174,8 @@ try {
     const p = await ctx.newPage();
     current = p;
     for (const [name, target] of [
-      ["Oyuna Başla", "/categories"],
+      ["Kategori ve zorluk seç", "/categories"],
+      ["Hemen Oyna, kategorilerden karışık 10 soru", "/quiz"],
       ["Arkadaşlarınla Oyna", "/live"],
       ["Son skor ve kişisel geçmiş", "/ranking?section=personal"],
       ["Kazanılan rozetler", "/achievements"],

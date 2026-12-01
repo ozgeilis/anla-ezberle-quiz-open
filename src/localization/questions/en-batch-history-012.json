@@ -1,0 +1,724 @@
+[
+  {
+    "id": "q51-ensar-001",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "b3415d9f1ef238edd4425728589f204b06adf800e8a4fea35a5e3afbd7bf1146",
+    "question": "Which support tool holds a reed pen while its nib is cut and shaped?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Hokka"
+      },
+      {
+        "id": "o4",
+        "text": "Mistar"
+      },
+      {
+        "id": "o2",
+        "text": "Makta'"
+      },
+      {
+        "id": "o1",
+        "text": "Rihdan"
+      }
+    ],
+    "explanation": "The pen tip is placed in the groove of the makta' for cutting.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Specialist Turkish/Ottoman tool names are transliterated. Review recognisability and comparable difficulty for English learners.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q51-ensar-002",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "f71cab9679c87fe5d788ebe28eddfef9c55205edaf11853c834206be432facc9",
+    "question": "Which knife is used to trim and shape a traditional reed pen?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Makta'"
+      },
+      {
+        "id": "o2",
+        "text": "Kalemtirash"
+      },
+      {
+        "id": "o1",
+        "text": "Mistar"
+      },
+      {
+        "id": "o3",
+        "text": "Hokka"
+      }
+    ],
+    "explanation": "The kalemtirash is used to whittle and shape the tip of the pen.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Kalemtirash denotes the traditional reed-pen knife, not a modern pencil-sharpener substitution; specialist terminology review pending.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q51-ensar-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "ffeb39da2ed63117616073f6cc2e6e0a4ec649a26b1b35d4d6225502527b7fc8",
+    "question": "In which two verses of Surah At-Tawbah are the Ansar mentioned by name?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "9:20 and 9:40"
+      },
+      {
+        "id": "o3",
+        "text": "9:60 and 9:80"
+      },
+      {
+        "id": "o4",
+        "text": "9:88 and 9:120"
+      },
+      {
+        "id": "o2",
+        "text": "9:100 and 9:117"
+      }
+    ],
+    "explanation": "The TDV article on the Ansar states that their name appears alongside the Muhajirun in At-Tawbah 9:100 and 9:117.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q51-ensar-004",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "689e7a6d07d49e00fcca9ab9c88eb4d3bdd18a4e9f8b1080bcca64db832a31a8",
+    "question": "What was the last major pre-Islamic battle between the Aws and Khazraj called?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Al-Basus"
+      },
+      {
+        "id": "o4",
+        "text": "Dahis"
+      },
+      {
+        "id": "o2",
+        "text": "Bu'ath"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Fijar"
+      }
+    ],
+    "explanation": "The TDV article on the Ansar records the Battle of Bu'ath as the last major battle between the two tribes before Islam.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q51-ensar-005",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "b5432dd3fd5fdb4af0b80f24cf549ccc572afad05018678977a04076cce0a323",
+    "question": "In TDV's account, how many people from Madinah took part in the Second Pledge of 'Aqabah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Twelve"
+      },
+      {
+        "id": "o2",
+        "text": "Seventy-five"
+      },
+      {
+        "id": "o3",
+        "text": "Forty"
+      },
+      {
+        "id": "o4",
+        "text": "One hundred and fifty"
+      }
+    ],
+    "explanation": "According to TDV, seventy-five people from Madinah took part in the Second Pledge of 'Aqabah, promising to protect Prophet Muhammad.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q51-ensar-006",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "cb8b935d951401734b5a94730993d9003f95a0456d911beb2127adc058e609b9",
+    "question": "How many people were in the Madinan delegation at the First Pledge of 'Aqabah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Six"
+      },
+      {
+        "id": "o2",
+        "text": "Twelve"
+      },
+      {
+        "id": "o3",
+        "text": "Seventy-five"
+      },
+      {
+        "id": "o4",
+        "text": "One hundred"
+      }
+    ],
+    "explanation": "TDV describes twelve people attending the First Pledge of 'Aqabah: ten from the Khazraj and two from the Aws.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q51-ensar-007",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "f58b0d2c8808e6159c392e20c65e6be92add1d9fd771e2fdd92c8192a7610d85",
+    "question": "According to TDV's article on the Ansar, which verse ended the temporary inheritance rule of the brotherhood pact?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "An-Nisa 4:176"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Anfal 8:75"
+      },
+      {
+        "id": "o1",
+        "text": "An-Nisa 4:11"
+      },
+      {
+        "id": "o3",
+        "text": "An-Nisa 4:12"
+      }
+    ],
+    "explanation": "TDV explains that the temporary inheritance practice arising from the brotherhood pact ended with Al-Anfal 8:75, revealed after Badr.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q51-ensar-008",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "683ab0a63e8bc66425bc5c26328776d1ad0fc52daed0b93e0285a43241ae47ff",
+    "question": "According to TDV, which main orchard crop did the Ansar and Muhajirun share?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Figs"
+      },
+      {
+        "id": "o2",
+        "text": "Dates"
+      },
+      {
+        "id": "o1",
+        "text": "Grapes"
+      },
+      {
+        "id": "o3",
+        "text": "Pomegranates"
+      }
+    ],
+    "explanation": "The Muhajirun worked in the Ansar's date gardens for a share of the produce, while ownership remained with the Ansar.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q51-muahat-009",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "24b07dfa3c54a6353236a954268d84d6967b660776d6cf4772401fd4f48d1cc8",
+    "question": "In the report recounted by TDV, to whose house were the Muhajirun and Ansar invited for the Madinan brotherhood pact?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Sa'd ibn Khaythamah"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Bakr"
+      },
+      {
+        "id": "o2",
+        "text": "Anas ibn Malik"
+      },
+      {
+        "id": "o1",
+        "text": "Abu Ayyub al-Ansari"
+      }
+    ],
+    "explanation": "In the report recounted by TDV, they were invited to Anas ibn Malik's house. As reports differ on the number involved, the question asks about the house in this account rather than the number.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q51-muahat-010",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "7c8e2c34c24c3f3681b8545078461b772f1c90c2d2b144bc83d5171f194a350a",
+    "question": "Which social need did the brotherhood pact particularly address?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Helping the Muhajirun adapt to their new home"
+      },
+      {
+        "id": "o1",
+        "text": "Returning prisoners of war to their families"
+      },
+      {
+        "id": "o3",
+        "text": "Arranging accommodation for Hajj travellers"
+      },
+      {
+        "id": "o4",
+        "text": "Organising meetings with visiting delegations"
+      }
+    ],
+    "explanation": "The brotherhood arrangement aimed to meet the material and spiritual needs of migrants who had left their homes and property in Makkah.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q51-muahat-011",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3627b2c92cc59865c45d4737d17ca16db1af71fcb66d1e3294426a23a3390672",
+    "question": "According to the common report recounted by TDV, approximately how many people were paired in the Madinan brotherhood pact?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Ninety to one hundred"
+      },
+      {
+        "id": "o1",
+        "text": "Forty to fifty"
+      },
+      {
+        "id": "o3",
+        "text": "Seventy to eighty"
+      },
+      {
+        "id": "o4",
+        "text": "One hundred and twenty to one hundred and thirty"
+      }
+    ],
+    "explanation": "Although reported numbers vary, the TDV article states that the common view places the number between ninety and one hundred Companions.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q51-muahat-012",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "988b7dbee0806059fed69c02404f839e3317ff04b3dbaf4d706ebdd602af3c68",
+    "question": "Which earlier pre-Islamic practice was replaced by an emphasis on religious brotherhood in the pact?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Hilf"
+      },
+      {
+        "id": "o1",
+        "text": "Wala'"
+      },
+      {
+        "id": "o3",
+        "text": "Jiwar"
+      },
+      {
+        "id": "o4",
+        "text": "Nasab"
+      }
+    ],
+    "explanation": "TDV explains that brotherhood among Muslims replaced the understanding of hilf, the alliances of the pre-Islamic period.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q51-muahat-013",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "8db1839079bd1e4588baa3ae696ba7640f5003141a47cbd0a19369faaa3039e9",
+    "question": "Which legal right did paired members of the Ansar and Muhajirun reportedly share for a time?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Commercial partnership"
+      },
+      {
+        "id": "o3",
+        "text": "Joint land ownership"
+      },
+      {
+        "id": "o4",
+        "text": "Guaranteeing debts"
+      },
+      {
+        "id": "o2",
+        "text": "Inheritance rights"
+      }
+    ],
+    "explanation": "In the early period of the brotherhood pact, inheritance rules applied between paired members for a time. This ended following Al-Anfal 8:75.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q51-muahat-014",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "626c5362a169f60a737ced296018be6cde721c68da90f0826136ecc573926807",
+    "question": "Which Companion does TDV describe as taking turns with 'Umar to attend lessons?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Salman al-Farisi"
+      },
+      {
+        "id": "o2",
+        "text": "'Itban ibn Malik"
+      },
+      {
+        "id": "o1",
+        "text": "Sa'd ibn al-Rabi'"
+      },
+      {
+        "id": "o3",
+        "text": "Abu Ayyub al-Ansari"
+      }
+    ],
+    "explanation": "The TDV article gives the example of 'Umar and 'Itban ibn Malik taking turns to attend Prophet Muhammad's teaching and sharing what they learned.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q51-muahat-015",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "fd9121337b25ff2c3a9c5319235e0dcd8747879122308ff89ea85d02ee62145a",
+    "question": "How does TDV describe the Muhajirun supporting themselves in the Ansar's date gardens?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Taking ownership of half the land"
+      },
+      {
+        "id": "o2",
+        "text": "Working for a share of the produce"
+      },
+      {
+        "id": "o1",
+        "text": "Buying the land and farming it in their own names"
+      },
+      {
+        "id": "o3",
+        "text": "Paying fixed rent and taking the entire crop"
+      }
+    ],
+    "explanation": "Ownership of the date gardens remained with the Ansar. The Muhajirun worked in them in return for a share of the produce.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q51-muahat-016",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "229a6a46fca5d9ede29e09a5c6fbd4c888f7f189dabb6ab9fa9686b8d47c684c",
+    "question": "Under the brotherhood arrangement, what was the responsibility of the brother remaining in Madinah during an expedition?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Looking after the other's family's affairs"
+      },
+      {
+        "id": "o1",
+        "text": "Determining the expedition's route in advance"
+      },
+      {
+        "id": "o3",
+        "text": "Distributing the army's provisions"
+      },
+      {
+        "id": "o4",
+        "text": "Conveying news of the expedition to other tribes"
+      }
+    ],
+    "explanation": "The brotherhood arrangement helped ensure that the family of a Companion away on an expedition received support from his brother remaining in the city.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q56-akabe-yil1",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "17bebcb4cc88b1145cc610fe0facf7e4130a4050df03433704b79fc120f421c7",
+    "question": "In which CE year did the First Pledge of 'Aqabah take place?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "610"
+      },
+      {
+        "id": "o2",
+        "text": "621"
+      },
+      {
+        "id": "o3",
+        "text": "622"
+      },
+      {
+        "id": "o4",
+        "text": "632"
+      }
+    ],
+    "explanation": "The TDV Encyclopaedia of Islam dates the First Pledge of 'Aqabah between Madinan Muslims and Prophet Muhammad to 621 CE.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q56-akabe-egitmen",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "bbc86b52227db27009d860e2669d3f518d20b0ed76de7393536740f9ec4b9272",
+    "question": "According to TDV, how many of the twelve Madinans at the First Pledge of 'Aqabah belonged to the Aws?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Six"
+      },
+      {
+        "id": "o4",
+        "text": "Eight"
+      },
+      {
+        "id": "o2",
+        "text": "Two"
+      },
+      {
+        "id": "o1",
+        "text": "Four"
+      }
+    ],
+    "explanation": "TDV describes the first delegation as ten members of the Khazraj and two of the Aws. The question asks for the Aws members rather than the total.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q56-akabe-ikinci",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "bcb2f0cfeb9cf2e78e8c4e414104442cb5ed6cf500b82119fd4387af74c84541",
+    "question": "At the Second Pledge of 'Aqabah, whom did the Madinans undertake to protect as they protected their own families?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Abu Bakr"
+      },
+      {
+        "id": "o2",
+        "text": "Prophet Muhammad"
+      },
+      {
+        "id": "o1",
+        "text": "Al-'Abbas"
+      },
+      {
+        "id": "o3",
+        "text": "'Ali"
+      }
+    ],
+    "explanation": "The Madinans undertook to protect Prophet Muhammad as they protected their own lives, property and families. With obligations relating to warfare, the pledge is also called Bay'at al-Harb.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q56-akabe-konum",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3a0ca49d41ea37a951e68ad36838b8828984dc6ceb9b73fd5d43d9f8196de9ad",
+    "question": "Near which landmark does TDV locate the valley of the Madinans' first two pledges in Makkah?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Al-Jamrah al-Ula"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Khayf Mosque"
+      },
+      {
+        "id": "o2",
+        "text": "Jamrat al-'Aqabah"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Jamrah al-Wusta"
+      }
+    ],
+    "explanation": "According to TDV, the pledges took place in a secluded valley near Jamrat al-'Aqabah within the boundaries of Mina.",
+    "batchId": "history-012-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

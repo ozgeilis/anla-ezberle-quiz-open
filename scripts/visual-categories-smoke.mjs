@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Current catalog/preparation acceptance. Real bank + local games, no hosted writes.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -35,6 +36,7 @@ try {
   for (const width of [320, 360, 390, 1024])
     for (const mode of ["light", "dark"]) {
       const ctx = await browser.newContext({
+        locale: "tr-TR",
         viewport: { width, height: 844 },
         colorScheme: mode,
         reducedMotion: "reduce",
@@ -128,6 +130,7 @@ try {
     "kurban_bayrami",
   ]) {
     const ctx = await browser.newContext({
+        locale: "tr-TR",
       viewport: { width: 320, height: 844 },
     });
     await ctx.route("https://**/*", (r) => r.abort());
@@ -147,6 +150,7 @@ try {
   for (const c of categories)
     for (const level of ["easy", "medium", "hard"]) {
       const ctx = await browser.newContext({
+        locale: "tr-TR",
         viewport: { width: 360, height: 844 },
         reducedMotion: "reduce",
       });
@@ -177,6 +181,7 @@ try {
       await ctx.close();
     }
   const ctx = await browser.newContext({
+        locale: "tr-TR",
     viewport: { width: 320, height: 844 },
   });
   await ctx.route("https://**/*", (r) => r.abort());

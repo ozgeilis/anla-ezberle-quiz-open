@@ -1,3 +1,5 @@
+import { useLanguage } from "../../../localization/LanguageProvider";
+import { presentShellText } from "../../../localization/shell-presentation";
 import React, { useEffect, useState } from "react";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { Button, Page, Txt } from "../../../components/ui";
@@ -13,6 +15,7 @@ export default function PushNotificationRoute() {
   );
 }
 function OwnedNotification({ id }: { id: string }) {
+  const { t, language } = useLanguage();
   const router = useRouter();
   const { session } = useOnlineAuth();
   const actor = session?.user.id;
@@ -52,11 +55,14 @@ function OwnedNotification({ id }: { id: string }) {
       />
     );
   return (
-    <Page title="Bildirimler" onBack={close}>
+    <Page title={t("inbox.title")} onBack={close}>
       {!actor ? (
         <>
-          <Txt>Bu bildirimi görmek için ilgili hesabınla giriş yap.</Txt>
-          <Button title="Giriş Yap" onPress={() => router.push("/online")} />
+          <Txt>{t("shell.inbox.signIn")}</Txt>
+          <Button
+            title={t("ranking.gate.signInButton")}
+            onPress={() => router.push("/online")}
+          />
         </>
       ) : notification ? (
         <NotificationDetail
@@ -67,11 +73,13 @@ function OwnedNotification({ id }: { id: string }) {
         <>
           <Txt accessibilityRole={error ? "alert" : undefined}>
             {!validId
-              ? "Bildirim bağlantısı geçerli değil."
-              : error || "Bildirim yükleniyor…"}
+              ? t("shell.inbox.invalid")
+              : error
+                ? presentShellText(language, error)
+                : t("shell.inbox.loading")}
           </Txt>
           <Button
-            title="Yeniden Dene"
+            title={t("ranking.retry")}
             onPress={() => {
               setError("");
               setAttempt((n) => n + 1);

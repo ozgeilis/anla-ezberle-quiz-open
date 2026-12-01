@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Isolated CI sessions only. No real users, credentials or remote service calls.
 import assert from "node:assert/strict";
 import { join } from "node:path";
@@ -28,6 +29,7 @@ export async function referenceUiSmoke(browser, root) {
   ];
   for (const state of states) {
     const context = await browser.newContext({
+        locale: "tr-TR",
       viewport: { width: state.width, height: state.height },
       colorScheme: state.colorScheme,
       reducedMotion: "reduce",
@@ -62,7 +64,10 @@ export async function referenceUiSmoke(browser, root) {
     };
     await page.goto("http://127.0.0.1:8117/", { waitUntil: "networkidle" });
     await page
-      .getByRole("button", { name: "Oyuna Başla", exact: true })
+      .getByRole("button", {
+        name: "Hemen Oyna, kategorilerden karışık 10 soru",
+        exact: true,
+      })
       .waitFor();
     await shot("home");
     // Category-first route and true 10-question round, with known right/wrong choices.

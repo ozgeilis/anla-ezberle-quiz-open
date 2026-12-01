@@ -1,0 +1,702 @@
+[
+  {
+    "id": "e150-history-031",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "391e78636742e0661ec996e74a07b8314b47a814fcc97ac99a43e4d124f937e7",
+    "question": "Who was the second caliph?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Abu Bakr"
+      },
+      {
+        "id": "o2",
+        "text": "Umar"
+      },
+      {
+        "id": "o3",
+        "text": "Uthman"
+      },
+      {
+        "id": "o4",
+        "text": "Ali"
+      }
+    ],
+    "explanation": "Umar was the second caliph.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-history-022",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "438e65f4d09a5544739ba267e5e178dc6e3d14afa3dc7b7c88bc19030c32fdf3",
+    "question": "In which battle was Hamzah martyred?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Badr"
+      },
+      {
+        "id": "o2",
+        "text": "Uhud"
+      },
+      {
+        "id": "o3",
+        "text": "The Trench"
+      },
+      {
+        "id": "o4",
+        "text": "Khaybar"
+      }
+    ],
+    "explanation": "Hamzah was martyred in the Battle of Uhud.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-081",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d233fde5c493404c7f1ab9cba68caf9e13d14d55008a09c5e66c76637120836d",
+    "question": "In which Indian city is the Taj Mahal?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Agra"
+      },
+      {
+        "id": "o2",
+        "text": "Delhi"
+      },
+      {
+        "id": "o3",
+        "text": "Lahore"
+      },
+      {
+        "id": "o4",
+        "text": "Hyderabad"
+      }
+    ],
+    "explanation": "The Taj Mahal is a mausoleum complex in Agra.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-082",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "19509cb0e801f947b7f060c85041df15aa67928939b889d7c17a4f0e56a4f5b5",
+    "question": "Which Mughal ruler commissioned the Taj Mahal?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Akbar"
+      },
+      {
+        "id": "o2",
+        "text": "Shah Jahan"
+      },
+      {
+        "id": "o3",
+        "text": "Babur"
+      },
+      {
+        "id": "o4",
+        "text": "Humayun"
+      }
+    ],
+    "explanation": "The building was constructed during Shah Jahan's reign.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "history-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "78b6317ec7719cebfa9c3dfdd45748995ab6bc5972f4874f4f821a4bbcdb7511",
+    "question": "In which city is the Prophet's Mosque?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mecca"
+      },
+      {
+        "id": "o2",
+        "text": "Medina"
+      },
+      {
+        "id": "o3",
+        "text": "Jerusalem"
+      },
+      {
+        "id": "o4",
+        "text": "Baghdad"
+      }
+    ],
+    "explanation": "The Prophet's Mosque is in Medina. Its construction began after the Hijrah.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-history-030",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "7a6371959e58c6d594133e1b724750acc1377973ee9568a30044f25f4ced501f",
+    "question": "Who became the first caliph after the Prophet?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Umar"
+      },
+      {
+        "id": "o2",
+        "text": "Abu Bakr"
+      },
+      {
+        "id": "o3",
+        "text": "Uthman"
+      },
+      {
+        "id": "o4",
+        "text": "Ali"
+      }
+    ],
+    "explanation": "Abu Bakr became the first caliph after the Prophet.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-090",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "79c99d9eb905b92b5901f9ba2cbaa8da67fbdefa8f3a0d3c4928adf10527124c",
+    "question": "What is the main building material of the Mosque of Ibn Tulun?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "White marble"
+      },
+      {
+        "id": "o2",
+        "text": "Brick"
+      },
+      {
+        "id": "o3",
+        "text": "Wood"
+      },
+      {
+        "id": "o4",
+        "text": "Basalt blocks"
+      }
+    ],
+    "explanation": "The mosque was built of brick.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-history-008",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "e9b8e044a7366f8b0e110ffa79bef53ebddb5ac2f0bc49904b4493d50dca9e57",
+    "question": "In which region of the Arabian Peninsula is Medina?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Yemen"
+      },
+      {
+        "id": "o2",
+        "text": "The Hijaz"
+      },
+      {
+        "id": "o3",
+        "text": "Hadramawt"
+      },
+      {
+        "id": "o4",
+        "text": "Oman"
+      }
+    ],
+    "explanation": "Medina is in the Hijaz region.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-history-027",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "7c9a5a7b7875796de7b477bc20727d63092eb0196116d1030a9402fa22589189",
+    "question": "In which CE year did the Second Pledge of Aqabah take place?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "621"
+      },
+      {
+        "id": "o2",
+        "text": "622"
+      },
+      {
+        "id": "o3",
+        "text": "624"
+      },
+      {
+        "id": "o4",
+        "text": "628"
+      }
+    ],
+    "explanation": "The Second Pledge of Aqabah took place in 622 CE.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-282",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "15416aad933cc03bc637d145c6c86ec4c83b174fe5b91fb1061b253e84e5fe8a",
+    "question": "Over which river was the Old Bridge of Mostar built?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The Danube"
+      },
+      {
+        "id": "o2",
+        "text": "The Neretva"
+      },
+      {
+        "id": "o3",
+        "text": "The Drina"
+      },
+      {
+        "id": "o4",
+        "text": "The Vardar"
+      }
+    ],
+    "explanation": "The bridge connects the two banks of the city of Mostar.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "learn-history-010",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "7563b8133d3b881c307cbe1549721f3bb95e6c0238edb9982619a43a4d6aaafe",
+    "question": "Which city was the centre of the Nasrid dynasty in Al-Andalus?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Cordoba"
+      },
+      {
+        "id": "o2",
+        "text": "Granada"
+      },
+      {
+        "id": "o3",
+        "text": "Seville"
+      },
+      {
+        "id": "o4",
+        "text": "Toledo"
+      }
+    ],
+    "explanation": "Granada was the Nasrid dynasty's centre in Al-Andalus.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-093",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d11880fb4d7c1e0a151d855caf9f3fd92ed800d66df0dca139cf44bea4d77eb6",
+    "question": "How many domes cover the prayer hall of the Grand Mosque of Bursa?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Twenty"
+      },
+      {
+        "id": "o2",
+        "text": "Nine"
+      },
+      {
+        "id": "o3",
+        "text": "Twelve"
+      },
+      {
+        "id": "o4",
+        "text": "Thirty"
+      }
+    ],
+    "explanation": "Twenty domes form the building's multi-unit layout.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-286",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1ff47f4d8cb3bf80ce6ba904553b40ff9b03259c957b43e8e74119ee89fc3e2d",
+    "question": "In which Balkan city is the Gazi Husrev-beg complex?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Skopje"
+      },
+      {
+        "id": "o2",
+        "text": "Sarajevo"
+      },
+      {
+        "id": "o3",
+        "text": "Prizren"
+      },
+      {
+        "id": "o4",
+        "text": "Plovdiv"
+      }
+    ],
+    "explanation": "The complex is one of the city's important Ottoman charitable endowments.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-354",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1851b484f1e52df1b89bf92a4cdeff3a1d1f39306dd99be9baee1f8cc09ef130",
+    "question": "To which city does Ibn Hawqal's nisbah 'Al-Nasibi' refer?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Nishapur"
+      },
+      {
+        "id": "o2",
+        "text": "Nusaybin"
+      },
+      {
+        "id": "o3",
+        "text": "Nasa"
+      },
+      {
+        "id": "o4",
+        "text": "Nakhchivan"
+      }
+    ],
+    "explanation": "He is described as originally from Nusaybin.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-359",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1845eded106bd43b6086a9f5ad24b3ec898ec61dc2f66688cebd04b4b707048b",
+    "question": "Which place does the geographer Al-Istakhri's nisbah refer to?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Herat in Khurasan"
+      },
+      {
+        "id": "o2",
+        "text": "Wasit in Iraq"
+      },
+      {
+        "id": "o3",
+        "text": "Istakhr in the region of Fars"
+      },
+      {
+        "id": "o4",
+        "text": "Fustat in Egypt"
+      }
+    ],
+    "explanation": "His nisbah refers to the city of Istakhr.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-337",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "0a0dd7f3f1f3279ad0bc9b78c84bc980f5486dd80b98fd8b27cc345b7ff56e27",
+    "question": "Which pen name did Seydi Ali Reis use in his poetry?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Katibi"
+      },
+      {
+        "id": "o2",
+        "text": "Baki"
+      },
+      {
+        "id": "o3",
+        "text": "Fuzuli"
+      },
+      {
+        "id": "o4",
+        "text": "Nedim"
+      }
+    ],
+    "explanation": "The pen name Katibi is associated with his first post as a scribe.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-343",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "bcce3b59009813ade42c4d7c776466e58b1b09f3a7707270147fbe98e42ebe83",
+    "question": "Which educational association founded Darussafaka?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The Encumen-i Danis"
+      },
+      {
+        "id": "o2",
+        "text": "The Red Crescent Society"
+      },
+      {
+        "id": "o3",
+        "text": "The Islamic Educational Society (Cem'iyyet-i Tedrisiyye-i Islamiyye)"
+      },
+      {
+        "id": "o4",
+        "text": "The Ottoman Scientific Society (Cem'iyyet-i Ilmiyye-i Osmaniyye)"
+      }
+    ],
+    "explanation": "The association aimed to educate children in need.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-371",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "5a5a111c0a7ee8a8e9126bdeff89a2dcf85fec9b8db12366d2723b05c2c7b71e",
+    "question": "What is Al-Battani's principal work on astronomy?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Kitab al-Hiyal"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Mansuri"
+      },
+      {
+        "id": "o3",
+        "text": "Kitab al-Zij"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Idrisi's Nuzhat al-Mushtaq"
+      }
+    ],
+    "explanation": "He became known in both the East and the West through his observations and calculations.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-233",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "b7e2c149c26c4706d0a603a709b4b76d17fc41131a8827836c4678a23fe6371f",
+    "question": "Which woman is associated with the name of the hospital at Divrigi?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Turan Melek"
+      },
+      {
+        "id": "o2",
+        "text": "Gevher Nesibe"
+      },
+      {
+        "id": "o3",
+        "text": "Mihrimah Sultan"
+      },
+      {
+        "id": "o4",
+        "text": "Bezmialem Valide Sultan"
+      }
+    ],
+    "explanation": "The hospital at Divrigi, dated 1229, is recorded under the name Turan Melek.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-375",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "f9fedbceb6a2dff0052e55a03dfdf8ee879aff2abd16e1bb6555dd801ac9663f",
+    "question": "For whom did Al-Sharif Al-Idrisi write his geographical work Nuzhat al-Mushtaq?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The Samanid ruler Nuh"
+      },
+      {
+        "id": "o2",
+        "text": "The Mamluk sultan Baybars"
+      },
+      {
+        "id": "o3",
+        "text": "King Roger II of Sicily"
+      },
+      {
+        "id": "o4",
+        "text": "The Ottoman sultan Murad II"
+      }
+    ],
+    "explanation": "The work is also known as Kitab Rujar, the Book of Roger.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

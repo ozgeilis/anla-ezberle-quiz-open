@@ -1,3 +1,5 @@
+import { badgeCopy } from "../../localization/badge-presentation";
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
@@ -8,13 +10,14 @@ import { useGameLibrary } from "../../storage/GameProvider";
 import { showcaseBadges } from "../achievements/presentation";
 import { useTheme } from "../../theme/tokens";
 export function BadgeShowcase() {
+  const { t: tr, language } = useLanguage();
   const router = useRouter();
   const { badges } = useAchievements(),
     { data } = useGameLibrary(),
     t = useTheme();
   const preview = showcaseBadges(badges, data.showcase ?? []);
   return (
-    <Card style={{ gap: 12, padding: 12, borderColor: t.goldBorder }}>
+    <Card style={{ gap: 12, padding: 14 }}>
       <View
         style={{
           flexDirection: "row",
@@ -25,14 +28,14 @@ export function BadgeShowcase() {
       >
         <Txt
           size={18}
-          weight="bold"
+          weight="semibold"
           accessibilityRole="header"
           style={{ flexGrow: 1 }}
         >
-          Rozet Vitrini
+          {tr("badges.showcase")}
         </Txt>
         <TextAction
-          title="Tümünü Gör"
+          title={tr("profile.viewAll")}
           onPress={() => router.push("/achievements")}
         />
       </View>
@@ -40,7 +43,7 @@ export function BadgeShowcase() {
         {preview.map((b) => (
           <Tap
             key={b.id}
-            label={`${b.title}, rozet detayını aç`}
+            label={tr("badges.open", { title: badgeCopy(b, language).title })}
             onPress={() =>
               router.push({
                 pathname: "/achievements",
@@ -55,16 +58,16 @@ export function BadgeShowcase() {
               paddingVertical: 4,
             }}
           >
-            <BadgeArt badge={b} earned size={66} />
-            <Txt size={11} style={{ textAlign: "center" }}>
-              {b.title}
+            <BadgeArt badge={b} earned size={56} />
+            <Txt size={12} numberOfLines={2} style={{ textAlign: "center" }}>
+              {badgeCopy(b, language).title}
             </Txt>
           </Tap>
         ))}
       </View>
       {!preview.length && (
-        <Txt size={12} color={t.muted}>
-          İlk rozetini kazandığında burada sergileyebilirsin.
+        <Txt size={13} color={t.muted}>
+          {tr("badges.showcase.empty")}
         </Txt>
       )}
     </Card>

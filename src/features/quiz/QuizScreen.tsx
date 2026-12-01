@@ -1,7 +1,12 @@
+import { useRoundLanguage } from "../../localization/useRoundLanguage";
+import { localizedGameQuestion } from "../../localization/questions/game-presentation";
+import { TranslationUnavailable } from "../../localization/questions/catalog";
+import { useLanguage } from "../../localization/LanguageProvider";
+import { useAds } from "../ads/AdProvider";
+import { oncePerRound, finishBeforeResults } from "../ads/roundCompletion";
 import { useSound } from "../audio/SoundProvider";
 import { useAudioObservation } from "../audio/useAudioObservation";
 import { quizAudioCues } from "../audio/events";
-import { brand } from "../../branding/identity";
 import { useFeedbackAdvance } from "./useFeedbackAdvance";
 import { QuestionCountdown } from "./QuestionCountdown";
 import React, {
@@ -19,14 +24,7 @@ import {
   StyleSheet,
   View,
 } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
 import { useRouter, Stack, usePreventRemove } from "expo-router";
-import {
-  Book,
-  Scene,
-  CardCorners,
-  Pattern,
-} from "../../components/game/Artwork";
 import {
   Button,
   Chip,
@@ -50,9 +48,23 @@ import {
 } from "../../theme/tokens";
 
 export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
+  const { language, t } = useLanguage();
+  const announcement = useRef(t);
+  useEffect(() => {
+    announcement.current = t;
+  }, [t]);
   const router = useRouter();
   const { play } = useSound();
   const solo = useGame();
+  const ads = useAds();
+  const finishOnce = useRef(oncePerRound());
+  const alive = useRef(true);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
   const duel = useDuel();
   const role = duel.match?.activeRole;
   const player = role ? duel.match?.players[role] : undefined;
@@ -86,19 +98,32 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const [leave, setLeave] = useState(false);
   const disablePrevention = usePreventRemove(!!session, () => setLeave(true));
-  const question = useMemo(
-    () =>
-      session
-        ? gameQuestion(session, session.questionIds[session.cursor] ?? "")
-        : undefined,
-    [session],
+  // Each mounted demo round retains its language too; unavailable English never falls back to Turkish.
+  const demoQuestionLanguage = useRoundLanguage(
+    demo ? session?.id : undefined,
+    language,
   );
+  const questionLanguage = demo ? demoQuestionLanguage : solo.questionLanguage;
+  const question = useMemo(() => {
+    if (!session) return undefined;
+    try {
+      return localizedGameQuestion(
+        session,
+        session.questionIds[session.cursor] ?? "",
+        questionLanguage,
+      );
+    } catch (error) {
+      if (!(error instanceof TranslationUnavailable)) throw error;
+      return undefined;
+    }
+  }, [session, questionLanguage]);
   const chosen = session?.answers.find((a) => a.questionId === question?.id);
   const openQuestion = solo.openQuestion;
   useEffect(() => {
     if (
       demo ||
       !session ||
+      !question ||
       chosen ||
       session.timingVersion === undefined ||
       session.questionOpenedAt !== undefined
@@ -120,7 +145,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
       if (Platform.OS === "web")
         document.removeEventListener("visibilitychange", open);
     };
-  }, [demo, session, chosen, openQuestion]);
+  }, [demo, session, chosen, openQuestion, question]);
   useAudioObservation(
     session && question
       ? {
@@ -137,13 +162,49 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
     if (chosen && question)
       AccessibilityInfo.announceForAccessibility(
         demo
-          ? "Yanıtın kilitlendi. Maç sonunda iki skor karşılaştırılacak."
-          : `${chosen.timedOut ? "Süre doldu. Soru cevapsız." : chosen.option === question.correct ? "Doğru cevap!" : "Yanlış cevap."} Doğru yanıt: ${question.options[question.correct]}. Birazdan sonraki soru.`,
+          ? announcement.current("quiz.announce.demo")
+          : announcement.current("quiz.announce.answer", {
+              status: announcement.current(
+                chosen.timedOut
+                  ? "quiz.announce.timeout"
+                  : chosen.option === question.correct
+                    ? "quiz.announce.correct"
+                    : "quiz.announce.wrong",
+              ),
+              answer: question.options[question.correct] ?? "",
+            }),
       );
   }, [chosen, question, demo]);
   const goNext = async () => {
     if (!session || !chosen || finishing) return;
     if (session.cursor === 9) {
+      if (!demo && ads.roundEndPlacement) {
+        await finishOnce
+          .current(session.id, () =>
+            finishBeforeResults(
+              async () => {
+                setFinishingSession(session);
+                await solo.finish();
+              },
+              () => ads.completeRound(session.id),
+              () => {
+                const latest = solo.getSnapshot();
+                if (
+                  !alive.current ||
+                  latest.session ||
+                  latest.result?.id !== session.id
+                )
+                  return;
+                disablePrevention();
+                router.replace("/results");
+              },
+            ),
+          )
+          .catch(() => {
+            /* Existing providers surface persistence errors. */
+          });
+        return;
+      }
       setFinishingSession(session);
       if (demo) {
         if (!command("finish")) {
@@ -166,21 +227,52 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
     leave || finishing,
     () => void goNext(),
   );
+  const leaveDialog = (
+    <Dialog
+      visible={leave}
+      title={t("quiz.leave.title")}
+      onClose={() => setLeave(false)}
+    >
+      <Txt>{demo ? t("quiz.leave.demo") : t("quiz.leave.solo")}</Txt>
+      <Button title={t("quiz.continue")} onPress={() => setLeave(false)} />
+      <Button
+        title={t("quiz.leave.confirm")}
+        variant="outline"
+        onPress={() => {
+          abandon();
+          disablePrevention();
+          setLeave(false);
+          router.replace(demo ? "/duel" : "/");
+        }}
+      />
+    </Dialog>
+  );
   if (!session || !question)
     return (
       <View style={{ padding: 24, flex: 1, justifyContent: "center", gap: 20 }}>
         <Txt size={26} weight="heavy">
-          Yeni bir tura hazır mısın?
+          {t(session ? "language.unavailable" : "quiz.empty.title")}
         </Txt>
         <Txt>
-          {demo
-            ? "Demo turu şu an açık değil. Maç ekranından devam edebilirsin."
-            : "Aktif yarışma yok. Yeniden açılan uygulamada yalnızca tamamlanmış yarışmalar korunur."}
+          {session
+            ? t("quiz.translationPaused")
+            : demo
+              ? t("quiz.empty.demo")
+              : t("quiz.empty.solo")}
         </Txt>
         <Button
-          title={demo ? "Demo maça dön" : "Ana sayfaya dön"}
-          onPress={() => router.replace(demo ? "/duel" : "/")}
+          title={
+            session
+              ? t("quiz.leave.confirm")
+              : demo
+                ? t("quiz.demo.back")
+                : t("quiz.home")
+          }
+          onPress={() =>
+            session ? setLeave(true) : router.replace(demo ? "/duel" : "/")
+          }
         />
+        {leaveDialog}
       </View>
     );
   const score =
@@ -189,44 +281,35 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
     ).length * 100;
   return (
     <View style={{ flex: 1, backgroundColor: theme.background }}>
-      <Scene />
       <Stack.Screen options={{ gestureEnabled: false }} />
-      <LinearGradient
-        colors={["rgba(0,83,89,.92)", "rgba(0,83,89,.70)"]}
-        style={styles.header}
-      >
-        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-          <Pattern opacity={0.09} />
-        </View>
+      <View style={styles.header}>
         <View style={s.row}>
           <IconButton
             name="chevron-left"
-            label="Yarışmadan ayrıl"
-            light
+            label={t("quiz.leave.label")}
             onPress={() => setLeave(true)}
           />
           <Txt
             size={15}
-            weight="heavy"
-            color={c.white}
+            weight="semibold"
+            numberOfLines={1}
             style={{ flex: 1, textAlign: "center" }}
           >
             {demo
-              ? `Yerel Demo · Oyuncu ${role === "a" ? "A" : "B"}`
-              : brand.subtitle}
+              ? t("quiz.demo.player", { slot: role === "a" ? "A" : "B" })
+              : t("quiz.subtitle")}
           </Txt>
           <IconButton
             name="x"
-            label="Oyundan çıkış onayını aç"
-            light
+            label={t("quiz.leave.open")}
             onPress={() => setLeave(true)}
           />
         </View>
-      </LinearGradient>
+      </View>
       <View
         style={[
           styles.progressDeck,
-          { backgroundColor: theme.card, borderColor: theme.goldBorder },
+          { backgroundColor: theme.card, borderColor: theme.border },
         ]}
       >
         <View
@@ -240,8 +323,8 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
           ]}
         >
           <View>
-            <Txt weight="heavy" size={14}>
-              Soru {session.cursor + 1} / 10
+            <Txt weight="semibold" size={14} tabular>
+              {t("quiz.question", { number: session.cursor + 1 })}
             </Txt>
           </View>
           {(demo ? duel.questionClock : solo.questionClock) ? (
@@ -260,13 +343,13 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             />
           ) : (
             <Txt size={12} color={theme.muted}>
-              Yerel demo
+              {t("quiz.demo")}
             </Txt>
           )}
         </View>
         <View
           accessibilityRole="progressbar"
-          accessibilityLabel="Yanıtlanan sorular"
+          accessibilityLabel={t("quiz.answered")}
           accessibilityValue={{ min: 0, max: 10, now: session.answers.length }}
           style={{ flexDirection: "row", gap: space.xs }}
         >
@@ -276,17 +359,17 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
               ? demo
                 ? c.gold
                 : response.option === gameQuestion(session, id)?.correct
-                  ? c.emerald
-                  : c.coral
+                  ? theme.success
+                  : theme.danger
               : i === session.cursor
                 ? c.gold
-                : theme.border;
+                : theme.track;
             return (
               <View
                 key={id}
                 style={{
                   flex: 1,
-                  height: 8,
+                  height: 6,
                   borderRadius: radius.pill,
                   backgroundColor: fill,
                 }}
@@ -300,26 +383,26 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
         style={{ flex: 1 }}
         contentContainerStyle={styles.content}
       >
-        <View style={styles.question}>
-          <LinearGradient
-            colors={[theme.card, theme.card]}
-            style={StyleSheet.absoluteFill}
-          />
-          <CardCorners />
-          <View
-            pointerEvents="none"
-            accessible={false}
-            style={{ marginBottom: 6 }}
-          >
-            <Book size={32} />
-          </View>
+        {language !== questionLanguage && (
+          <Txt size={12} accessibilityRole="alert">
+            {t("quiz.languageBound", {
+              language: t(`quiz.language.${questionLanguage}`),
+            })}
+          </Txt>
+        )}
+        <View
+          style={[
+            styles.question,
+            { backgroundColor: theme.card, borderColor: theme.border },
+          ]}
+        >
           <Txt
             accessibilityRole="header"
             accessibilityLiveRegion="polite"
-            size={19}
-            weight="heavy"
+            size={21}
+            weight="medium"
             color={theme.text}
-            style={{ textAlign: "center", lineHeight: 27 }}
+            style={{ lineHeight: 29, alignSelf: "stretch" }}
           >
             {question.text}
           </Txt>
@@ -330,28 +413,23 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             const wrong = !demo && !!chosen && chosen.option === i && !correct;
             const demoSelected = demo && chosen?.option === i;
             const background = correct
-              ? c.mint
+              ? theme.successSurface
               : wrong
-                ? c.dangerBg
-                : theme.dark
-                  ? theme.card
-                  : c.cream;
+                ? theme.dangerSurface
+                : theme.card;
             const border = correct
-              ? c.emerald
+              ? theme.success
               : wrong
-                ? c.danger
+                ? theme.danger
                 : demoSelected
-                  ? c.deepBlue
-                  : theme.goldBorder;
-            const textColor = correct
-              ? c.successInk
-              : wrong
-                ? c.danger
-                : theme.text;
+                  ? theme.accent
+                  : theme.border;
+            const textColor = theme.text;
+            const markInk = theme.dark ? c.navy : c.white;
             return (
               <Tap
                 key={`${question.id}-${i}`}
-                label={`${"ABCD"[i]}. ${option}${chosen && !demo ? (correct ? ", doğru cevap" : wrong ? ", yanlış seçimin" : "") : ""}`}
+                label={`${"ABCD"[i]}. ${option}${chosen && !demo ? (correct ? t("quiz.option.correct") : wrong ? t("quiz.option.wrong") : "") : ""}`}
                 disabled={
                   !!chosen ||
                   (session.timingVersion !== undefined &&
@@ -377,25 +455,25 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                       styles.letter,
                       {
                         backgroundColor: correct
-                          ? c.emerald
+                          ? theme.success
                           : wrong
-                            ? c.danger
-                            : theme.background,
+                            ? theme.danger
+                            : theme.panel,
                         borderColor: correct || wrong ? border : theme.border,
                       },
                     ]}
                   >
                     <Txt
                       size={14}
-                      weight="heavy"
-                      color={correct || wrong ? c.white : theme.muted}
+                      weight="semibold"
+                      color={correct || wrong ? markInk : theme.muted}
                     >
                       {"ABCD"[i]}
                     </Txt>
                   </View>
                   <Txt
-                    size={15}
-                    weight="bold"
+                    size={16}
+                    weight="medium"
                     color={textColor}
                     style={{ flex: 1, minWidth: 0 }}
                   >
@@ -404,8 +482,8 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                   {(correct || wrong) && (
                     <Icon
                       name={correct ? "check-circle" : "x-circle"}
-                      color={textColor}
-                      size={25}
+                      color={correct ? theme.success : theme.danger}
+                      size={22}
                     />
                   )}
                 </View>
@@ -415,7 +493,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
         </View>
         {demo && duel.error && (
           <Txt accessibilityRole="alert" color={c.danger}>
-            {duel.error}
+            {language === "tr" ? duel.error : t("quiz.error")}
           </Txt>
         )}
         {chosen && (
@@ -425,10 +503,10 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             style={{
               marginTop: 12,
               padding: 12,
-              borderRadius: 18,
+              borderRadius: 14,
               backgroundColor: theme.card,
               borderWidth: 1,
-              borderColor: theme.goldBorder,
+              borderColor: theme.border,
               flexDirection: "row",
               gap: 8,
               alignItems: "center",
@@ -442,17 +520,23 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                     ? "check-circle"
                     : "info"
               }
-              color={chosen.timedOut ? theme.goldInk : theme.accent}
+              color={
+                chosen.timedOut
+                  ? theme.goldInk
+                  : !demo && chosen.option !== question.correct
+                    ? theme.danger
+                    : theme.success
+              }
               size={20}
             />
-            <Txt size={13} weight="bold" style={{ flex: 1 }}>
+            <Txt size={14} weight="semibold" style={{ flex: 1 }}>
               {demo
-                ? "Yanıtın kilitlendi"
+                ? t("quiz.feedback.demo")
                 : chosen.timedOut
-                  ? "Süre doldu · Cevapsız"
+                  ? t("quiz.feedback.timeout")
                   : chosen.option === question.correct
-                    ? "Harika, doğru cevap!"
-                    : "Yanlış cevap · Doğru yanıt yeşille gösterildi"}
+                    ? t("quiz.feedback.correct")
+                    : t("quiz.feedback.wrong")}
             </Txt>
           </View>
         )}
@@ -475,45 +559,24 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
         >
           <Chip icon="star">
             {demo
-              ? `${session.answers.length}/10 yanıt · Demo`
-              : `${score} puan`}
+              ? t("quiz.demo.answers", { count: session.answers.length })
+              : t("quiz.score", { score })}
           </Chip>
           <Txt
-            size={11}
+            size={13}
             color={theme.muted}
             accessibilityLiveRegion="polite"
             style={{ flexShrink: 1 }}
           >
             {finishing
-              ? "Sonuç kaydediliyor…"
+              ? t("quiz.saving")
               : chosen
-                ? "Birazdan otomatik devam…"
-                : "Cevabını seç"}
+                ? t("quiz.next")
+                : t("quiz.choose")}
           </Txt>
         </View>
       </View>
-      <Dialog
-        visible={leave}
-        title="Turdan ayrılmak istiyor musun?"
-        onClose={() => setLeave(false)}
-      >
-        <Txt>
-          {demo
-            ? "Ayrılırsan demo maç iptal edilir. Tek oyunculu kayıtların etkilenmez."
-            : "Bu tur henüz tamamlanmadı. Ayrılırsan bu turdaki yanıtlar ve puanlar kaydedilmez."}
-        </Txt>
-        <Button title="Oyuna devam et" onPress={() => setLeave(false)} />
-        <Button
-          title="Turdan ayrıl"
-          variant="outline"
-          onPress={() => {
-            abandon();
-            disablePrevention();
-            setLeave(false);
-            router.replace(demo ? "/duel" : "/");
-          }}
-        />
-      </Dialog>
+      {leaveDialog}
     </View>
   );
 }
@@ -550,17 +613,12 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   question: {
-    minHeight: 128,
+    minHeight: 120,
     borderRadius: radius.card,
     borderWidth: 1,
-    borderColor: c.creamBorder,
-    padding: space.lg,
-    alignItems: "center",
+    padding: space.xl,
     justifyContent: "center",
-    marginBottom: space.md,
-    overflow: "hidden",
-    backgroundColor: c.cream,
-    boxShadow: shadows.card,
+    marginBottom: space.lg,
   },
   category: {
     flexDirection: "row",
@@ -574,10 +632,10 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: space.md,
-    minHeight: 48,
-    padding: 10,
+    minHeight: 56,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
     borderRadius: radius.md,
-    boxShadow: shadows.answer,
   },
   letter: {
     width: 30,

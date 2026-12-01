@@ -22,7 +22,9 @@
     "questions:generate": "tsx scripts/consolidate-questions.ts --write",
     "questions:check": "tsx scripts/consolidate-questions.ts --check",
     "export:online-content": "tsx scripts/export-online-content.ts",
-    "start:device": "EXPO_PUBLIC_CONTENT_CHANNEL=prototype expo start --dev-client --lan --port 8111"
+    "start:device": "EXPO_PUBLIC_CONTENT_CHANNEL=prototype expo start --dev-client --lan --port 8111",
+    "localization:check": "tsx scripts/check-localization.ts",
+    "localization:release-check": "tsx scripts/check-localization.ts --release"
   },
   "dependencies": {
     "@expo-google-fonts/manrope": "^0.4.2",
@@ -30,6 +32,7 @@
     "@react-native-async-storage/async-storage": "2.2.0",
     "@supabase/supabase-js": "^2.118.0",
     "expo": "~58.0.21",
+    "expo-apple-authentication": "~58.0.2",
     "expo-asset": "~58.0.19",
     "expo-audio": "~58.0.10",
     "expo-clipboard": "~58.0.4",
@@ -40,12 +43,14 @@
     "expo-font": "~58.0.11",
     "expo-linear-gradient": "~58.0.3",
     "expo-linking": "~58.0.15",
+    "expo-localization": "58.0.5",
     "expo-notifications": "~58.1.7",
     "expo-router": "~58.0.28",
     "expo-secure-store": "~58.0.2",
     "expo-splash-screen": "~58.0.12",
     "expo-status-bar": "~58.0.4",
     "expo-system-ui": "~58.0.7",
+    "expo-tracking-transparency": "~58.0.2",
     "expo-web-browser": "~58.0.7",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -62,8 +67,18 @@
     "@types/react": "~19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
+    "jose": "6.2.14",
     "prettier": "^3.9.10",
     "tsx": "^4.20.0",
     "typescript": "~6.0.3"
+  },
+  "expo": {
+    "autolinking": {
+      "android": {
+        "exclude": [
+          "expo-tracking-transparency"
+        ]
+      }
+    }
   }
 }

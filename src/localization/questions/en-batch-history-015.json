@@ -1,0 +1,724 @@
+[
+  {
+    "id": "q60-erkam-safa",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b7c3e2cdcb2db8d7eeacf27504617d1ab4fe27b3989fdda27d78241f672c18a0",
+    "question": "At the foot of which hill in Makkah was Dar al-Arqam?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Marwah"
+      },
+      {
+        "id": "o2",
+        "text": "Hira"
+      },
+      {
+        "id": "o3",
+        "text": "Thawr"
+      },
+      {
+        "id": "o4",
+        "text": "Safa"
+      }
+    ],
+    "explanation": "The TDV article locates this house at the edge of Al-Masjid al-Haram, at the foot of Safa hill.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-erkam-hizmet",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "e5424210f9f05d92ded619014a20a7d64a5ce1d4c60be9f8d56ebbc011187ee0",
+    "question": "By which other name is Dar al-Arqam, where the first Muslims gathered in Makkah, known?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Dar al-Sunnah"
+      },
+      {
+        "id": "o3",
+        "text": "Dar al-Islam"
+      },
+      {
+        "id": "o1",
+        "text": "Dar al-Nadwah"
+      },
+      {
+        "id": "o2",
+        "text": "Dar al-Hijrah"
+      }
+    ],
+    "explanation": "The introduction to TDV's Dar al-Arqam article states that the house was also known as Dar al-Islam. This question asks for its second name, not its location at Safa.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-erkam-omer",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "60c32605035893d1a8572d8edf251ef2ff0b612ca5ddee540eb6257455c09bb6",
+    "question": "Whom does TDV's account specifically mention as accepting Islam in Dar al-Arqam?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "'Ali"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Bakr"
+      },
+      {
+        "id": "o2",
+        "text": "'Umar"
+      },
+      {
+        "id": "o1",
+        "text": "'Uthman"
+      }
+    ],
+    "explanation": "TDV recounts 'Umar accepting Islam in this house during Prophet Muhammad's teaching and invitation there.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-suffe-kim",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "b5599d564924a09a9259fd0afa2146da937ae8495130ceac6aa02e234d17cec8",
+    "question": "Which pair of scripts belongs together within the Six Scripts?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Diwani and Riq'ah"
+      },
+      {
+        "id": "o2",
+        "text": "Ta'liq and Siyaqat"
+      },
+      {
+        "id": "o3",
+        "text": "Nasta'liq and Jali Diwani"
+      },
+      {
+        "id": "o4",
+        "text": "Thuluth and Naskh"
+      }
+    ],
+    "explanation": "The six scripts are Tawqi', Riqa', Muhaqqaq, Rayhani, Thuluth and Naskh.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Six Scripts labels retain the distinction between Riqa' and the Riq'ah distractor. Specialist transliteration and recognition difficulty need review.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-suffe-adi",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "5c858ebe886a9e1dba7fd04105c862e867d5e4b45eee4b2436ae0fd224b4dc54",
+    "question": "How does Kur'an Yolu's rendering of Ya-Sin 36:55 describe the occupation of the people of Paradise?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Awaiting their reckoning"
+      },
+      {
+        "id": "o3",
+        "text": "Enjoying themselves"
+      },
+      {
+        "id": "o1",
+        "text": "Weighing past deeds"
+      },
+      {
+        "id": "o2",
+        "text": "Awaiting the arrival of witnesses"
+      }
+    ],
+    "explanation": "The rendering states that the people of Paradise are occupied with enjoyment that day.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "English paraphrase of the named Turkish rendering's safa sürmek, not a quotation from an English Quran edition.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-suffe-egitim",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "2cc44547d8e1f48a7590463e27530f8bb122b7c889452eb3826fe95463261c87",
+    "question": "According to TDV, what kind of centre did the Suffah become over time?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "A centre of trade and mutual assistance"
+      },
+      {
+        "id": "o1",
+        "text": "A centre of education and teaching"
+      },
+      {
+        "id": "o2",
+        "text": "A centre of communication and correspondence"
+      },
+      {
+        "id": "o3",
+        "text": "A centre of peace and reconciliation"
+      }
+    ],
+    "explanation": "TDV describes this lodging area becoming a centre of Islamic education over time.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-nebevi-ilk",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "c64c72aea32895d7aac1a898e24e2fa741d61722fc6a6f9b9f1a0db8a0e3c08a",
+    "question": "What material formed the walls on the stone foundation of the first Prophet's Mosque?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Mud brick"
+      },
+      {
+        "id": "o1",
+        "text": "Fired brick"
+      },
+      {
+        "id": "o2",
+        "text": "Wood"
+      },
+      {
+        "id": "o3",
+        "text": "Dressed stone"
+      }
+    ],
+    "explanation": "According to TDV, the first building was enclosed by a single course of mud-brick wall on a stone foundation. It must be distinguished from later dressed-stone construction.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-nebevi-kasva",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "00856ee35b70a4b4894dc50a4e77d6baf07b4f3ffcc6037ceaf586d501dfa4c8",
+    "question": "Which mount of the Prophet is said to have knelt in the account of choosing the mosque's site?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Duldul"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Qaswa'"
+      },
+      {
+        "id": "o1",
+        "text": "Ya'fur"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Sakb"
+      }
+    ],
+    "explanation": "The plot near the place where Prophet Muhammad's camel Al-Qaswa' knelt was chosen for the mosque's construction.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-nebevi-misafir",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "bb5d72d951e69db710a4c2b1c3243eafd65e7968d385b434b0a97b378bc6f878",
+    "question": "At whose house did Prophet Muhammad stay when he arrived in Madinah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Abu Dharr al-Ghifari"
+      },
+      {
+        "id": "o2",
+        "text": "Abu Ayyub al-Ansari"
+      },
+      {
+        "id": "o3",
+        "text": "Zayd ibn Harithah"
+      },
+      {
+        "id": "o4",
+        "text": "'Abdullah ibn 'Umar"
+      }
+    ],
+    "explanation": "Prophet Muhammad stayed with Abu Ayyub al-Ansari, whose house was nearest to the place where Al-Qaswa' knelt.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-nebevi-yetim",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "196846b12744af8205e2e28ee1608b2c95576eca8f6081ff2913cd0b0299af0d",
+    "question": "How does TDV describe ownership of the land purchased for the Prophet's Mosque?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The property of two orphan boys, Sahl and Suhayl"
+      },
+      {
+        "id": "o2",
+        "text": "Abu Ayyub al-Ansari's personal property"
+      },
+      {
+        "id": "o3",
+        "text": "Sa'd ibn Khaythamah's family property"
+      },
+      {
+        "id": "o4",
+        "text": "As'ad ibn Zurarah's personal property"
+      }
+    ],
+    "explanation": "The land belonged to two orphan boys, Sahl and Suhayl. Different accounts about their guardianship must not be confused with ownership of the land.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-nebevi-kible",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "c692675c170b457cc8a5d9f6a8e7033f54109585173f853ae55507416e5250a0",
+    "question": "The Prophet's Mosque's original Qiblah faced a sanctuary in which city?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Damascus"
+      },
+      {
+        "id": "o4",
+        "text": "Jerusalem"
+      },
+      {
+        "id": "o1",
+        "text": "Makkah"
+      },
+      {
+        "id": "o2",
+        "text": "Ta'if"
+      }
+    ],
+    "explanation": "When first built, the Prophet's Mosque faced Jerusalem. Its Qiblah was later changed to the Ka'bah.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-nebevi-kibledeg",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3a4f55c6789b744dd5dc5d789f94447863ac0533fac898026cbd582314327b37",
+    "question": "According to TDV, approximately how long after the Hijrah was the Qiblah changed to the Ka'bah?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Thirty-two to thirty-three months"
+      },
+      {
+        "id": "o3",
+        "text": "Sixteen to seventeen months"
+      },
+      {
+        "id": "o1",
+        "text": "Six to seven months"
+      },
+      {
+        "id": "o2",
+        "text": "Twenty-four to twenty-five months"
+      }
+    ],
+    "explanation": "TDV states that the Qiblah changed from Jerusalem to the Ka'bah in Makkah sixteen or seventeen months after the Hijrah. The approximate range reflects the two reported periods.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q63-karatay-sehir",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "7464858d3486e12f0e6333e8a685ee95a621fdfb6b5420ebd69678de5fbcbc34",
+    "question": "In which Anatolian city is Karatay Madrasa?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Konya"
+      },
+      {
+        "id": "o2",
+        "text": "Sivas"
+      },
+      {
+        "id": "o3",
+        "text": "Bursa"
+      },
+      {
+        "id": "o4",
+        "text": "Diyarbakır"
+      }
+    ],
+    "explanation": "TDV places Karatay Madrasa at the foot of Alaeddin Hill in Konya, describing it as an important example of Seljuk architecture.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q63-karatay-tarih",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "6f49e134668234a8857702a41ac51cb37c8df393e2f0d4c9abddca39ca54570e",
+    "question": "In which CE year was Karatay Madrasa built?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "1271"
+      },
+      {
+        "id": "o4",
+        "text": "1251"
+      },
+      {
+        "id": "o1",
+        "text": "1241"
+      },
+      {
+        "id": "o2",
+        "text": "1261"
+      }
+    ],
+    "explanation": "Based on the portal inscription, TDV dates the madrasa's construction to 649 AH, corresponding to 1251 CE.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q63-karatay-bani",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "e101b6fce7c86fa0951b23481328be4f6ff85e0984198c5061e7a4b8611e7ead",
+    "question": "Who commissioned the tile-decorated madrasa built in Konya in 1251?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Jalal al-Din Karatay"
+      },
+      {
+        "id": "o1",
+        "text": "Sahib Ata Fakhr al-Din 'Ali"
+      },
+      {
+        "id": "o2",
+        "text": "Mu'in al-Din Sulayman Parwanah"
+      },
+      {
+        "id": "o4",
+        "text": "Shams al-Din Altunaba"
+      }
+    ],
+    "explanation": "TDV states that the Seljuk statesman Jalal al-Din Karatay commissioned the building in Konya.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q63-karatay-sultan",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "e0c086342456717b5c5c7fb5d0797f0abda988bb7a3db648262c877179422af9",
+    "question": "During which Seljuk sultan's reign was Karatay Madrasa built in 1251?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "'Izz al-Din Kayka'us II"
+      },
+      {
+        "id": "o1",
+        "text": "'Ala al-Din Kayqubad I"
+      },
+      {
+        "id": "o3",
+        "text": "Ghiyath al-Din Kaykhusraw II"
+      },
+      {
+        "id": "o4",
+        "text": "Ghiyath al-Din Kaykhusraw III"
+      }
+    ],
+    "explanation": "TDV dates the construction in 1251 to the reign of Sultan 'Izz al-Din Kayka'us II.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q63-konya-sircali",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "16a2d8b550246b2b3b127110fd7c3d0257d5f212fe935a073b761df068bf3233",
+    "question": "Which Hijri construction date appears in the portal inscription of Sırçalı Madrasa?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "660"
+      },
+      {
+        "id": "o3",
+        "text": "640"
+      },
+      {
+        "id": "o1",
+        "text": "630"
+      },
+      {
+        "id": "o2",
+        "text": "650"
+      }
+    ],
+    "explanation": "The portal inscription gives the construction date as 640 AH. TDV's dedicated article identifies the commissioner as the Seljuk emir Badr al-Din Muslih.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q63-konya-minare",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "2d97095371d08b44d3dea55adb4ec1c000d27e3318b66c06e6b8a6a3fd040b76",
+    "question": "Which statesman commissioned Konya's İnce Minareli Madrasa?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Jalal al-Din Karatay"
+      },
+      {
+        "id": "o3",
+        "text": "Mu'in al-Din Sulayman Parwanah"
+      },
+      {
+        "id": "o4",
+        "text": "Sayf al-Din Turumtay"
+      },
+      {
+        "id": "o2",
+        "text": "Sahib Ata Fakhr al-Din 'Ali"
+      }
+    ],
+    "explanation": "TDV records that the Seljuk vizier Sahib Ata Fakhr al-Din 'Ali commissioned İnce Minareli Madrasa.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q63-bursa-ulucami",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "2cd3d7efa6c361e47c02e42b5a59a54f5b9720ad5d4789459163910cbe3274ad",
+    "question": "Which Ottoman sultan commissioned the Great Mosque of Bursa?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Bayezid I"
+      },
+      {
+        "id": "o2",
+        "text": "Orhan Ghazi"
+      },
+      {
+        "id": "o3",
+        "text": "Bayezid II"
+      },
+      {
+        "id": "o4",
+        "text": "Suleiman the Magnificent"
+      }
+    ],
+    "explanation": "TDV states that Bayezid I commissioned the Great Mosque of Bursa and that it was completed in 1399–1400.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q63-bursa-bitis",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "bee38b521a0033652ff52a682fd923e9f34c87e26492b7eed643764c260931ca",
+    "question": "Which CE range corresponds to the date 802 on the Great Mosque of Bursa's pulpit?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "1399–1400"
+      },
+      {
+        "id": "o1",
+        "text": "1389–1390"
+      },
+      {
+        "id": "o2",
+        "text": "1409–1410"
+      },
+      {
+        "id": "o3",
+        "text": "1419–1420"
+      }
+    ],
+    "explanation": "The pulpit inscription indicates completion in 802 AH, corresponding to 1399–1400 CE.",
+    "batchId": "history-015-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

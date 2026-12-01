@@ -1,0 +1,226 @@
+{
+  "date": "2026-11-28",
+  "environment": "AnlaTimerAuth34 Android API34 ARM64 emulator",
+  "physicalDeviceTested": false,
+  "package": "com.kovynelstudio.anlaezberle",
+  "version": "0.1.2",
+  "versionCode": 6,
+  "qaArtifactSha256": "0ff68a5264033c0b0cb00343dd31d20fbe202c3e8127d9521d39dc907e201b01",
+  "qaInstallSha256": "2e8d12c96e1f2431aebd8dd269d348c0fd203e435d81bbf6cb219019d6165350",
+  "qaSourceCommit": "5d839100efbea1b9e4363047a556e0dd52c168e3",
+  "userAuthorizedAdbUiAutomation": true,
+  "testAdsOnly": true,
+  "adCreativeClicked": false,
+  "fiveRounds": {
+    "status": "GEÇTİ",
+    "processIdBeforeAndAfter": 17871,
+    "questionsCompleted": 50,
+    "rounds": [
+      {
+        "correct": 0,
+        "wrong": 0,
+        "timeout": 10,
+        "score": 0,
+        "xp": 0
+      },
+      {
+        "correct": 1,
+        "wrong": 7,
+        "timeout": 2,
+        "score": 100,
+        "xp": 10
+      },
+      {
+        "correct": 2,
+        "wrong": 8,
+        "timeout": 0,
+        "score": 200,
+        "xp": 20
+      },
+      {
+        "correct": 2,
+        "wrong": 8,
+        "timeout": 0,
+        "score": 200,
+        "xp": 20
+      },
+      {
+        "correct": 3,
+        "wrong": 6,
+        "timeout": 1,
+        "score": 300,
+        "xp": 30
+      }
+    ],
+    "adActivityCreates": 5,
+    "adActivityFinishes": 5,
+    "displayOrder": "completed quiz → Google test interstitial → result",
+    "homeReplayExtraAdObserved": false,
+    "loadedCallbackInstrumented": false,
+    "note": "Native AdActivity events and fresh screenshots prove five displays/closes. LOADED callbacks are not separately instrumented. First round timed out during UI-tool diagnosis; it is not ten chosen answers."
+  },
+  "progress": {
+    "before": {
+      "games": 2,
+      "score": 200,
+      "totalXp": 20,
+      "level": 1
+    },
+    "afterFive": {
+      "games": 7,
+      "score": 1000,
+      "totalXp": 100,
+      "level": 2
+    },
+    "afterOffline": {
+      "games": 8,
+      "score": 1000,
+      "totalXp": 100,
+      "level": 2
+    }
+  },
+  "offline": {
+    "status": "GEÇTİ",
+    "coldStarted": true,
+    "wifiAndMobileDataDisabled": true,
+    "questionsCompleted": 10,
+    "directResultWithoutAd": true,
+    "networkOriginalRestored": true
+  },
+  "googleAuth": {
+    "status": "GEÇTİ",
+    "flow": "existing Android browser PKCE; existing owner account",
+    "authenticatedSocialUi": true,
+    "persistedAfterProcessRestart": true,
+    "accountUiConfirmedVerifiedEmail": true,
+    "localSignOutCompleted": true,
+    "credentialsRecorded": false
+  },
+  "emailRegistrationVerification": {
+    "status": "GEÇTİ",
+    "registrationSubmittedByOwner": true,
+    "verificationLinkOpenedInEmulatorChrome": true,
+    "verifiedDisposableAccountConfirmedInApp": true,
+    "passwordLoginConfirmed": true,
+    "sessionPersistedAfterProcessRestart": true,
+    "passwordRecorded": false
+  },
+  "accountDeletion": {
+    "status": "GEÇTİ",
+    "finalDeletionAndReauthenticationCompletedByOwner": true,
+    "returnedToSignIn": true,
+    "readOnlyAuthUsersCountForDisposableAccount": 0,
+    "localProgressAfterDeletion": {
+      "games": 8,
+      "score": 1000,
+      "totalXp": 100,
+      "level": 2
+    },
+    "protectedAccountsDeleted": false
+  },
+  "categoryAndDifficulty": "GEÇTİ — category/easy selection and rendered first quiz question; full category round not repeated",
+  "daily": "GEÇTİ — daily entry and rendered timed question; complete daily round not tested",
+  "eeaUmpFormAndRefusal": "ÇALIŞTIRILMADI — no EEA form observed, no debug bypass added",
+  "storeScreenshotDisplay": {
+    "captureSize": "1080x1920",
+    "density": 420,
+    "restoredSize": "720x1600",
+    "restoredDensity": 320
+  },
+  "productionAabCreated": false,
+  "playUploadOrReviewSubmitted": false,
+  "evidenceFiles": [
+    {
+      "filename": "home-initial-20261128.png",
+      "sha256": "ae2f9737e35fd99bfda6bc506e53c4a01dbb5e52c301f67a421d2c35d47a19ea"
+    },
+    {
+      "filename": "profile-before-20261128.png",
+      "sha256": "ad1b8c505d5ae74d081b4621a57781c7cb05c524768b339576cf98580af0b467"
+    },
+    {
+      "filename": "launcher-brand-20261128.png",
+      "sha256": "03a314b1835289b653d93e24d565a8e7a30e05b50039a4180f100db821327dbc"
+    },
+    {
+      "filename": "home-lower-banner-20261128.png",
+      "sha256": "45b14056a6f6d92d7dadeb4b75fff7ab7156e0a993f4b513d10d2b13c402c093"
+    },
+    {
+      "filename": "observed-interstitial-1-20261128.png",
+      "sha256": "6b1be8aa9c282a6c84908dd65fbfc9d78f07a8f08908603a8a5513ffe29e4cb0"
+    },
+    {
+      "filename": "observed-result-1-20261128.png",
+      "sha256": "74202a849b8afaa0e7138d699daa130317c10d2383b40a74c00c90a403c0737b"
+    },
+    {
+      "filename": "ad2-ready-close.png",
+      "sha256": "27aa1dbe7b27fe523572c5f449ef50c55204de655a1a16f4ed5f75440f775201"
+    },
+    {
+      "filename": "round2-results.png",
+      "sha256": "c08b5bf2a9381f75555aabbfd5112b017343e870e98a5a24b493528847d35afd"
+    },
+    {
+      "filename": "ad3-close-ready.png",
+      "sha256": "885000ebfe09065898255bb1a21fd0d57815b719688ba996b83875b226c35d7f"
+    },
+    {
+      "filename": "round3-results.png",
+      "sha256": "b29762aaf8c47b6fcf37d1dfa5fc7b7a60c5affe4f5077d04e9fea6709e39e88"
+    },
+    {
+      "filename": "ad4-close-ready.png",
+      "sha256": "520828d6c652f225f5d6eede3be204e622fd217417f0550a89bb7baa9204a5e0"
+    },
+    {
+      "filename": "round4-results.png",
+      "sha256": "b2c350d9ffd2b5932903c9282001a03c8578f57f80f2a1103d5f71fee1c3f01e"
+    },
+    {
+      "filename": "round5-final-timeout-start.png",
+      "sha256": "6a2b9cfbbdcf7651257b1d4aa80136cd7c302769b28750bfa5969282752f34e8"
+    },
+    {
+      "filename": "round5-final-timeout-after.png",
+      "sha256": "c3e9eee3c557b67a386b54bcbd1e6fc8f178054e155233e225da9961bb14e1ed"
+    },
+    {
+      "filename": "round5-results.png",
+      "sha256": "2403e7473258210c9f20160a3439f93f6da17126269bdd2af3c14f4d75e1b67b"
+    },
+    {
+      "filename": "profile-after-five.png",
+      "sha256": "1c3077d7efa54ec081ce5a28b688025f9085a524d6a90cedb8f8b9e76c816ef8"
+    },
+    {
+      "filename": "offline-results-no-ad.png",
+      "sha256": "c674265afc30f068f5ca851ab0270356e14e4c63906c244ab21504873675eb19"
+    },
+    {
+      "filename": "google-persistent-session.private.png",
+      "sha256": "6df103f325c6974766d7ced4fd5a7c7dbca5c6fc420d943bc4c1cbbc503a9fd3"
+    },
+    {
+      "filename": "email-verified-account.private.png",
+      "sha256": "7765c5ccff136fbda30020fedacddba84f532824fb7ea7fb2aca3923f69b0551"
+    },
+    {
+      "filename": "email-password-login-success.private.png",
+      "sha256": "17b165b8450afee924a6a11aa0fc3197063296299f174b5c4057fbc568ac8d39"
+    },
+    {
+      "filename": "email-persistent-session.private.png",
+      "sha256": "17b165b8450afee924a6a11aa0fc3197063296299f174b5c4057fbc568ac8d39"
+    },
+    {
+      "filename": "email-deletion-outcome.private.png",
+      "sha256": "923b4fca0a5a551e447610f8551728e95c1219ae167cccfb7a65751d3f05fc96"
+    },
+    {
+      "filename": "profile-after-account-deletion.png",
+      "sha256": "12eedf3c76a4a2340397d1fb01dd4a54d7e6b8b9a2d138f55a822b68877478b0"
+    }
+  ]
+}

@@ -1,0 +1,4613 @@
+{
+  "turkishQuestions": 3000,
+  "englishDrafts": 3000,
+  "initialSampleDrafts": 80,
+  "sourceFingerprintAndOptionIdentityValidated": 3000,
+  "sourceComparedByAgent": 3000,
+  "englishContentReviewed": 3000,
+  "independentlyExpertApproved": 0,
+  "releaseApprovedEnglishQuestions": 3000,
+  "remainingToTranslate": 0,
+  "translatedUiKeys": 1471,
+  "batches": {
+    "initial-sample-quran": {
+      "questionIds": [
+        "learn-akaid-019",
+        "quran-004",
+        "v11-quran-001",
+        "new74-quran-349",
+        "quran-001",
+        "quran-010",
+        "new74-quran-331",
+        "new74-quran-353",
+        "new74-quran-369",
+        "new74-quran-275",
+        "new74-quran-322",
+        "new74-quran-328",
+        "q43-insan-7",
+        "e150-quran-040",
+        "e150-quran-032",
+        "e150-quran-036",
+        "e150-quran-034",
+        "e150-quran-038",
+        "new74-quran-361",
+        "new74-quran-352"
+      ],
+      "releaseApproved": 20
+    },
+    "initial-sample-prophets": {
+      "questionIds": [
+        "e150-prophets-002",
+        "prophets-002",
+        "e150-prophets-018",
+        "e150-prophets-027",
+        "new74-prophets-075",
+        "e150-prophets-033",
+        "e150-prophets-038",
+        "e150-prophets-009",
+        "e150-prophets-019",
+        "e150-prophets-022",
+        "e150-prophets-029",
+        "e150-prophets-006",
+        "e150-prophets-023",
+        "new74-prophets-372",
+        "new74-prophets-371",
+        "new74-prophets-080",
+        "new74-prophets-356",
+        "q47-harun-032",
+        "q48-yusuf-030",
+        "new74-prophets-115"
+      ],
+      "releaseApproved": 20
+    },
+    "initial-sample-history": {
+      "questionIds": [
+        "e150-history-031",
+        "e150-history-022",
+        "new74-history-081",
+        "new74-history-082",
+        "history-003",
+        "e150-history-030",
+        "new74-history-090",
+        "e150-history-008",
+        "e150-history-027",
+        "new74-history-282",
+        "learn-history-010",
+        "new74-history-093",
+        "new74-history-286",
+        "new74-history-354",
+        "new74-history-359",
+        "new74-history-337",
+        "new74-history-343",
+        "new74-history-371",
+        "new74-history-233",
+        "new74-history-375"
+      ],
+      "releaseApproved": 20
+    },
+    "initial-sample-general": {
+      "questionIds": [
+        "e150-general-026",
+        "e150-general-010",
+        "e150-general-024",
+        "e150-general-003",
+        "e150-general-009",
+        "e150-general-019",
+        "q62-hac-sayi",
+        "q70-safii-risale",
+        "q62-vakfe-anlam",
+        "q52-sadaka-008",
+        "e150-general-006",
+        "v11-general-011",
+        "q71-kurban-niyet",
+        "q57-ezanbilal",
+        "q70-gazzali-kunye",
+        "e150-general-004",
+        "q68-tirmizi-vefat",
+        "q49-biruni-001",
+        "q59-katib-kesf",
+        "q68-buhari-vefat"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-041-20261129": {
+      "questionIds": [
+        "new74-quran-371",
+        "new74-quran-372",
+        "new74-quran-373",
+        "new74-quran-374",
+        "new74-quran-375"
+      ],
+      "releaseApproved": 5
+    },
+    "quran-040-20261129": {
+      "questionIds": [
+        "new74-quran-346",
+        "new74-quran-347",
+        "new74-quran-348",
+        "new74-quran-350",
+        "new74-quran-351",
+        "new74-quran-354",
+        "new74-quran-355",
+        "new74-quran-356",
+        "new74-quran-357",
+        "new74-quran-358",
+        "new74-quran-359",
+        "new74-quran-360",
+        "new74-quran-362",
+        "new74-quran-363",
+        "new74-quran-364",
+        "new74-quran-365",
+        "new74-quran-366",
+        "new74-quran-367",
+        "new74-quran-368",
+        "new74-quran-370"
+      ],
+      "releaseApproved": 20
+    },
+    "general-039-20261129": {
+      "questionIds": [
+        "new74-general-362",
+        "new74-general-363",
+        "new74-general-364",
+        "new74-general-365",
+        "new74-general-366",
+        "new74-general-367",
+        "new74-general-368",
+        "new74-general-369",
+        "new74-general-370",
+        "new74-general-371",
+        "new74-general-372",
+        "new74-general-373",
+        "new74-general-374",
+        "new74-general-375"
+      ],
+      "releaseApproved": 14
+    },
+    "quran-039-20261129": {
+      "questionIds": [
+        "new74-quran-324",
+        "new74-quran-325",
+        "new74-quran-326",
+        "new74-quran-327",
+        "new74-quran-329",
+        "new74-quran-330",
+        "new74-quran-332",
+        "new74-quran-333",
+        "new74-quran-334",
+        "new74-quran-335",
+        "new74-quran-336",
+        "new74-quran-337",
+        "new74-quran-338",
+        "new74-quran-339",
+        "new74-quran-340",
+        "new74-quran-341",
+        "new74-quran-342",
+        "new74-quran-343",
+        "new74-quran-344",
+        "new74-quran-345"
+      ],
+      "releaseApproved": 20
+    },
+    "general-038-20261129": {
+      "questionIds": [
+        "new74-general-342",
+        "new74-general-343",
+        "new74-general-344",
+        "new74-general-345",
+        "new74-general-346",
+        "new74-general-347",
+        "new74-general-348",
+        "new74-general-349",
+        "new74-general-350",
+        "new74-general-351",
+        "new74-general-352",
+        "new74-general-353",
+        "new74-general-354",
+        "new74-general-355",
+        "new74-general-356",
+        "new74-general-357",
+        "new74-general-358",
+        "new74-general-359",
+        "new74-general-360",
+        "new74-general-361"
+      ],
+      "releaseApproved": 20
+    },
+    "history-038-20261129": {
+      "questionIds": [
+        "new74-history-357",
+        "new74-history-358",
+        "new74-history-360",
+        "new74-history-361",
+        "new74-history-362",
+        "new74-history-363",
+        "new74-history-364",
+        "new74-history-365",
+        "new74-history-366",
+        "new74-history-367",
+        "new74-history-368",
+        "new74-history-369",
+        "new74-history-370",
+        "new74-history-372",
+        "new74-history-373",
+        "new74-history-374"
+      ],
+      "releaseApproved": 16
+    },
+    "quran-038-20261129": {
+      "questionIds": [
+        "new74-quran-303",
+        "new74-quran-304",
+        "new74-quran-305",
+        "new74-quran-306",
+        "new74-quran-307",
+        "new74-quran-308",
+        "new74-quran-309",
+        "new74-quran-310",
+        "new74-quran-311",
+        "new74-quran-312",
+        "new74-quran-313",
+        "new74-quran-314",
+        "new74-quran-315",
+        "new74-quran-316",
+        "new74-quran-317",
+        "new74-quran-318",
+        "new74-quran-319",
+        "new74-quran-320",
+        "new74-quran-321",
+        "new74-quran-323"
+      ],
+      "releaseApproved": 20
+    },
+    "general-037-20261129": {
+      "questionIds": [
+        "new74-general-322",
+        "new74-general-323",
+        "new74-general-324",
+        "new74-general-325",
+        "new74-general-326",
+        "new74-general-327",
+        "new74-general-328",
+        "new74-general-329",
+        "new74-general-330",
+        "new74-general-331",
+        "new74-general-332",
+        "new74-general-333",
+        "new74-general-334",
+        "new74-general-335",
+        "new74-general-336",
+        "new74-general-337",
+        "new74-general-338",
+        "new74-general-339",
+        "new74-general-340",
+        "new74-general-341"
+      ],
+      "releaseApproved": 20
+    },
+    "history-037-20261129": {
+      "questionIds": [
+        "new74-history-334",
+        "new74-history-335",
+        "new74-history-336",
+        "new74-history-338",
+        "new74-history-339",
+        "new74-history-340",
+        "new74-history-341",
+        "new74-history-342",
+        "new74-history-344",
+        "new74-history-345",
+        "new74-history-346",
+        "new74-history-347",
+        "new74-history-348",
+        "new74-history-349",
+        "new74-history-350",
+        "new74-history-351",
+        "new74-history-352",
+        "new74-history-353",
+        "new74-history-355",
+        "new74-history-356"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-037-20261129": {
+      "questionIds": [
+        "new74-quran-283",
+        "new74-quran-284",
+        "new74-quran-285",
+        "new74-quran-286",
+        "new74-quran-287",
+        "new74-quran-288",
+        "new74-quran-289",
+        "new74-quran-290",
+        "new74-quran-291",
+        "new74-quran-292",
+        "new74-quran-293",
+        "new74-quran-294",
+        "new74-quran-295",
+        "new74-quran-296",
+        "new74-quran-297",
+        "new74-quran-298",
+        "new74-quran-299",
+        "new74-quran-300",
+        "new74-quran-301",
+        "new74-quran-302"
+      ],
+      "releaseApproved": 20
+    },
+    "general-036-20261129": {
+      "questionIds": [
+        "new74-general-302",
+        "new74-general-303",
+        "new74-general-304",
+        "new74-general-305",
+        "new74-general-306",
+        "new74-general-307",
+        "new74-general-308",
+        "new74-general-309",
+        "new74-general-310",
+        "new74-general-311",
+        "new74-general-312",
+        "new74-general-313",
+        "new74-general-314",
+        "new74-general-315",
+        "new74-general-316",
+        "new74-general-317",
+        "new74-general-318",
+        "new74-general-319",
+        "new74-general-320",
+        "new74-general-321"
+      ],
+      "releaseApproved": 20
+    },
+    "history-036-20261129": {
+      "questionIds": [
+        "new74-history-314",
+        "new74-history-315",
+        "new74-history-316",
+        "new74-history-317",
+        "new74-history-318",
+        "new74-history-319",
+        "new74-history-320",
+        "new74-history-321",
+        "new74-history-322",
+        "new74-history-323",
+        "new74-history-324",
+        "new74-history-325",
+        "new74-history-326",
+        "new74-history-327",
+        "new74-history-328",
+        "new74-history-329",
+        "new74-history-330",
+        "new74-history-331",
+        "new74-history-332",
+        "new74-history-333"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-036-20261129": {
+      "questionIds": [
+        "new74-quran-262",
+        "new74-quran-263",
+        "new74-quran-264",
+        "new74-quran-265",
+        "new74-quran-266",
+        "new74-quran-267",
+        "new74-quran-268",
+        "new74-quran-269",
+        "new74-quran-270",
+        "new74-quran-271",
+        "new74-quran-272",
+        "new74-quran-273",
+        "new74-quran-274",
+        "new74-quran-276",
+        "new74-quran-277",
+        "new74-quran-278",
+        "new74-quran-279",
+        "new74-quran-280",
+        "new74-quran-281",
+        "new74-quran-282"
+      ],
+      "releaseApproved": 20
+    },
+    "general-035-20261129": {
+      "questionIds": [
+        "new74-general-282",
+        "new74-general-283",
+        "new74-general-284",
+        "new74-general-285",
+        "new74-general-286",
+        "new74-general-287",
+        "new74-general-288",
+        "new74-general-289",
+        "new74-general-290",
+        "new74-general-291",
+        "new74-general-292",
+        "new74-general-293",
+        "new74-general-294",
+        "new74-general-295",
+        "new74-general-296",
+        "new74-general-297",
+        "new74-general-298",
+        "new74-general-299",
+        "new74-general-300",
+        "new74-general-301"
+      ],
+      "releaseApproved": 20
+    },
+    "history-035-20261129": {
+      "questionIds": [
+        "new74-history-294",
+        "new74-history-295",
+        "new74-history-296",
+        "new74-history-297",
+        "new74-history-298",
+        "new74-history-299",
+        "new74-history-300",
+        "new74-history-301",
+        "new74-history-302",
+        "new74-history-303",
+        "new74-history-304",
+        "new74-history-305",
+        "new74-history-306",
+        "new74-history-307",
+        "new74-history-308",
+        "new74-history-309",
+        "new74-history-310",
+        "new74-history-311",
+        "new74-history-312",
+        "new74-history-313"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-035-20261129": {
+      "questionIds": [
+        "new74-quran-242",
+        "new74-quran-243",
+        "new74-quran-244",
+        "new74-quran-245",
+        "new74-quran-246",
+        "new74-quran-247",
+        "new74-quran-248",
+        "new74-quran-249",
+        "new74-quran-250",
+        "new74-quran-251",
+        "new74-quran-252",
+        "new74-quran-253",
+        "new74-quran-254",
+        "new74-quran-255",
+        "new74-quran-256",
+        "new74-quran-257",
+        "new74-quran-258",
+        "new74-quran-259",
+        "new74-quran-260",
+        "new74-quran-261"
+      ],
+      "releaseApproved": 20
+    },
+    "general-034-20261129": {
+      "questionIds": [
+        "new74-general-262",
+        "new74-general-263",
+        "new74-general-264",
+        "new74-general-265",
+        "new74-general-266",
+        "new74-general-267",
+        "new74-general-268",
+        "new74-general-269",
+        "new74-general-270",
+        "new74-general-271",
+        "new74-general-272",
+        "new74-general-273",
+        "new74-general-274",
+        "new74-general-275",
+        "new74-general-276",
+        "new74-general-277",
+        "new74-general-278",
+        "new74-general-279",
+        "new74-general-280",
+        "new74-general-281"
+      ],
+      "releaseApproved": 20
+    },
+    "history-034-20261129": {
+      "questionIds": [
+        "new74-history-272",
+        "new74-history-273",
+        "new74-history-274",
+        "new74-history-275",
+        "new74-history-276",
+        "new74-history-277",
+        "new74-history-278",
+        "new74-history-279",
+        "new74-history-280",
+        "new74-history-281",
+        "new74-history-283",
+        "new74-history-284",
+        "new74-history-285",
+        "new74-history-287",
+        "new74-history-288",
+        "new74-history-289",
+        "new74-history-290",
+        "new74-history-291",
+        "new74-history-292",
+        "new74-history-293"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-034-20261129": {
+      "questionIds": [
+        "new74-quran-222",
+        "new74-quran-223",
+        "new74-quran-224",
+        "new74-quran-225",
+        "new74-quran-226",
+        "new74-quran-227",
+        "new74-quran-228",
+        "new74-quran-229",
+        "new74-quran-230",
+        "new74-quran-231",
+        "new74-quran-232",
+        "new74-quran-233",
+        "new74-quran-234",
+        "new74-quran-235",
+        "new74-quran-236",
+        "new74-quran-237",
+        "new74-quran-238",
+        "new74-quran-239",
+        "new74-quran-240",
+        "new74-quran-241"
+      ],
+      "releaseApproved": 20
+    },
+    "general-033-20261129": {
+      "questionIds": [
+        "new74-general-242",
+        "new74-general-243",
+        "new74-general-244",
+        "new74-general-245",
+        "new74-general-246",
+        "new74-general-247",
+        "new74-general-248",
+        "new74-general-249",
+        "new74-general-250",
+        "new74-general-251",
+        "new74-general-252",
+        "new74-general-253",
+        "new74-general-254",
+        "new74-general-255",
+        "new74-general-256",
+        "new74-general-257",
+        "new74-general-258",
+        "new74-general-259",
+        "new74-general-260",
+        "new74-general-261"
+      ],
+      "releaseApproved": 20
+    },
+    "history-033-20261129": {
+      "questionIds": [
+        "new74-history-252",
+        "new74-history-253",
+        "new74-history-254",
+        "new74-history-255",
+        "new74-history-256",
+        "new74-history-257",
+        "new74-history-258",
+        "new74-history-259",
+        "new74-history-260",
+        "new74-history-261",
+        "new74-history-262",
+        "new74-history-263",
+        "new74-history-264",
+        "new74-history-265",
+        "new74-history-266",
+        "new74-history-267",
+        "new74-history-268",
+        "new74-history-269",
+        "new74-history-270",
+        "new74-history-271"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-033-20261129": {
+      "questionIds": [
+        "new74-quran-202",
+        "new74-quran-203",
+        "new74-quran-204",
+        "new74-quran-205",
+        "new74-quran-206",
+        "new74-quran-207",
+        "new74-quran-208",
+        "new74-quran-209",
+        "new74-quran-210",
+        "new74-quran-211",
+        "new74-quran-212",
+        "new74-quran-213",
+        "new74-quran-214",
+        "new74-quran-215",
+        "new74-quran-216",
+        "new74-quran-217",
+        "new74-quran-218",
+        "new74-quran-219",
+        "new74-quran-220",
+        "new74-quran-221"
+      ],
+      "releaseApproved": 20
+    },
+    "general-032-20261129": {
+      "questionIds": [
+        "new74-general-222",
+        "new74-general-223",
+        "new74-general-224",
+        "new74-general-225",
+        "new74-general-226",
+        "new74-general-227",
+        "new74-general-228",
+        "new74-general-229",
+        "new74-general-230",
+        "new74-general-231",
+        "new74-general-232",
+        "new74-general-233",
+        "new74-general-234",
+        "new74-general-235",
+        "new74-general-236",
+        "new74-general-237",
+        "new74-general-238",
+        "new74-general-239",
+        "new74-general-240",
+        "new74-general-241"
+      ],
+      "releaseApproved": 20
+    },
+    "history-032-20261129": {
+      "questionIds": [
+        "new74-history-231",
+        "new74-history-232",
+        "new74-history-234",
+        "new74-history-235",
+        "new74-history-236",
+        "new74-history-237",
+        "new74-history-238",
+        "new74-history-239",
+        "new74-history-240",
+        "new74-history-241",
+        "new74-history-242",
+        "new74-history-243",
+        "new74-history-244",
+        "new74-history-245",
+        "new74-history-246",
+        "new74-history-247",
+        "new74-history-248",
+        "new74-history-249",
+        "new74-history-250",
+        "new74-history-251"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-032-20261129": {
+      "questionIds": [
+        "new74-quran-182",
+        "new74-quran-183",
+        "new74-quran-184",
+        "new74-quran-185",
+        "new74-quran-186",
+        "new74-quran-187",
+        "new74-quran-188",
+        "new74-quran-189",
+        "new74-quran-190",
+        "new74-quran-191",
+        "new74-quran-192",
+        "new74-quran-193",
+        "new74-quran-194",
+        "new74-quran-195",
+        "new74-quran-196",
+        "new74-quran-197",
+        "new74-quran-198",
+        "new74-quran-199",
+        "new74-quran-200",
+        "new74-quran-201"
+      ],
+      "releaseApproved": 20
+    },
+    "general-031-20261129": {
+      "questionIds": [
+        "new74-general-202",
+        "new74-general-203",
+        "new74-general-204",
+        "new74-general-205",
+        "new74-general-206",
+        "new74-general-207",
+        "new74-general-208",
+        "new74-general-209",
+        "new74-general-210",
+        "new74-general-211",
+        "new74-general-212",
+        "new74-general-213",
+        "new74-general-214",
+        "new74-general-215",
+        "new74-general-216",
+        "new74-general-217",
+        "new74-general-218",
+        "new74-general-219",
+        "new74-general-220",
+        "new74-general-221"
+      ],
+      "releaseApproved": 20
+    },
+    "history-031-20261129": {
+      "questionIds": [
+        "new74-history-211",
+        "new74-history-212",
+        "new74-history-213",
+        "new74-history-214",
+        "new74-history-215",
+        "new74-history-216",
+        "new74-history-217",
+        "new74-history-218",
+        "new74-history-219",
+        "new74-history-220",
+        "new74-history-221",
+        "new74-history-222",
+        "new74-history-223",
+        "new74-history-224",
+        "new74-history-225",
+        "new74-history-226",
+        "new74-history-227",
+        "new74-history-228",
+        "new74-history-229",
+        "new74-history-230"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-031-20261129": {
+      "questionIds": [
+        "new74-quran-162",
+        "new74-quran-163",
+        "new74-quran-164",
+        "new74-quran-165",
+        "new74-quran-166",
+        "new74-quran-167",
+        "new74-quran-168",
+        "new74-quran-169",
+        "new74-quran-170",
+        "new74-quran-171",
+        "new74-quran-172",
+        "new74-quran-173",
+        "new74-quran-174",
+        "new74-quran-175",
+        "new74-quran-176",
+        "new74-quran-177",
+        "new74-quran-178",
+        "new74-quran-179",
+        "new74-quran-180",
+        "new74-quran-181"
+      ],
+      "releaseApproved": 20
+    },
+    "general-030-20261129": {
+      "questionIds": [
+        "new74-general-182",
+        "new74-general-183",
+        "new74-general-184",
+        "new74-general-185",
+        "new74-general-186",
+        "new74-general-187",
+        "new74-general-188",
+        "new74-general-189",
+        "new74-general-190",
+        "new74-general-191",
+        "new74-general-192",
+        "new74-general-193",
+        "new74-general-194",
+        "new74-general-195",
+        "new74-general-196",
+        "new74-general-197",
+        "new74-general-198",
+        "new74-general-199",
+        "new74-general-200",
+        "new74-general-201"
+      ],
+      "releaseApproved": 20
+    },
+    "history-030-20261129": {
+      "questionIds": [
+        "new74-history-191",
+        "new74-history-192",
+        "new74-history-193",
+        "new74-history-194",
+        "new74-history-195",
+        "new74-history-196",
+        "new74-history-197",
+        "new74-history-198",
+        "new74-history-199",
+        "new74-history-200",
+        "new74-history-201",
+        "new74-history-202",
+        "new74-history-203",
+        "new74-history-204",
+        "new74-history-205",
+        "new74-history-206",
+        "new74-history-207",
+        "new74-history-208",
+        "new74-history-209",
+        "new74-history-210"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-030-20261129": {
+      "questionIds": [
+        "new74-prophets-369",
+        "new74-prophets-370",
+        "new74-prophets-373",
+        "new74-prophets-374",
+        "new74-prophets-375"
+      ],
+      "releaseApproved": 5
+    },
+    "quran-030-20261129": {
+      "questionIds": [
+        "new74-quran-142",
+        "new74-quran-143",
+        "new74-quran-144",
+        "new74-quran-145",
+        "new74-quran-146",
+        "new74-quran-147",
+        "new74-quran-148",
+        "new74-quran-149",
+        "new74-quran-150",
+        "new74-quran-151",
+        "new74-quran-152",
+        "new74-quran-153",
+        "new74-quran-154",
+        "new74-quran-155",
+        "new74-quran-156",
+        "new74-quran-157",
+        "new74-quran-158",
+        "new74-quran-159",
+        "new74-quran-160",
+        "new74-quran-161"
+      ],
+      "releaseApproved": 20
+    },
+    "general-029-20261129": {
+      "questionIds": [
+        "new74-general-162",
+        "new74-general-163",
+        "new74-general-164",
+        "new74-general-165",
+        "new74-general-166",
+        "new74-general-167",
+        "new74-general-168",
+        "new74-general-169",
+        "new74-general-170",
+        "new74-general-171",
+        "new74-general-172",
+        "new74-general-173",
+        "new74-general-174",
+        "new74-general-175",
+        "new74-general-176",
+        "new74-general-177",
+        "new74-general-178",
+        "new74-general-179",
+        "new74-general-180",
+        "new74-general-181"
+      ],
+      "releaseApproved": 20
+    },
+    "history-029-20261129": {
+      "questionIds": [
+        "new74-history-171",
+        "new74-history-172",
+        "new74-history-173",
+        "new74-history-174",
+        "new74-history-175",
+        "new74-history-176",
+        "new74-history-177",
+        "new74-history-178",
+        "new74-history-179",
+        "new74-history-180",
+        "new74-history-181",
+        "new74-history-182",
+        "new74-history-183",
+        "new74-history-184",
+        "new74-history-185",
+        "new74-history-186",
+        "new74-history-187",
+        "new74-history-188",
+        "new74-history-189",
+        "new74-history-190"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-029-20261129": {
+      "questionIds": [
+        "new74-prophets-348",
+        "new74-prophets-349",
+        "new74-prophets-350",
+        "new74-prophets-351",
+        "new74-prophets-352",
+        "new74-prophets-353",
+        "new74-prophets-354",
+        "new74-prophets-355",
+        "new74-prophets-357",
+        "new74-prophets-358",
+        "new74-prophets-359",
+        "new74-prophets-360",
+        "new74-prophets-361",
+        "new74-prophets-362",
+        "new74-prophets-363",
+        "new74-prophets-364",
+        "new74-prophets-365",
+        "new74-prophets-366",
+        "new74-prophets-367",
+        "new74-prophets-368"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-029-20261129": {
+      "questionIds": [
+        "new74-quran-122",
+        "new74-quran-123",
+        "new74-quran-124",
+        "new74-quran-125",
+        "new74-quran-126",
+        "new74-quran-127",
+        "new74-quran-128",
+        "new74-quran-129",
+        "new74-quran-130",
+        "new74-quran-131",
+        "new74-quran-132",
+        "new74-quran-133",
+        "new74-quran-134",
+        "new74-quran-135",
+        "new74-quran-136",
+        "new74-quran-137",
+        "new74-quran-138",
+        "new74-quran-139",
+        "new74-quran-140",
+        "new74-quran-141"
+      ],
+      "releaseApproved": 20
+    },
+    "general-028-20261129": {
+      "questionIds": [
+        "new74-general-142",
+        "new74-general-143",
+        "new74-general-144",
+        "new74-general-145",
+        "new74-general-146",
+        "new74-general-147",
+        "new74-general-148",
+        "new74-general-149",
+        "new74-general-150",
+        "new74-general-151",
+        "new74-general-152",
+        "new74-general-153",
+        "new74-general-154",
+        "new74-general-155",
+        "new74-general-156",
+        "new74-general-157",
+        "new74-general-158",
+        "new74-general-159",
+        "new74-general-160",
+        "new74-general-161"
+      ],
+      "releaseApproved": 20
+    },
+    "history-028-20261129": {
+      "questionIds": [
+        "new74-history-151",
+        "new74-history-152",
+        "new74-history-153",
+        "new74-history-154",
+        "new74-history-155",
+        "new74-history-156",
+        "new74-history-157",
+        "new74-history-158",
+        "new74-history-159",
+        "new74-history-160",
+        "new74-history-161",
+        "new74-history-162",
+        "new74-history-163",
+        "new74-history-164",
+        "new74-history-165",
+        "new74-history-166",
+        "new74-history-167",
+        "new74-history-168",
+        "new74-history-169",
+        "new74-history-170"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-028-20261129": {
+      "questionIds": [
+        "new74-prophets-328",
+        "new74-prophets-329",
+        "new74-prophets-330",
+        "new74-prophets-331",
+        "new74-prophets-332",
+        "new74-prophets-333",
+        "new74-prophets-334",
+        "new74-prophets-335",
+        "new74-prophets-336",
+        "new74-prophets-337",
+        "new74-prophets-338",
+        "new74-prophets-339",
+        "new74-prophets-340",
+        "new74-prophets-341",
+        "new74-prophets-342",
+        "new74-prophets-343",
+        "new74-prophets-344",
+        "new74-prophets-345",
+        "new74-prophets-346",
+        "new74-prophets-347"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-028-20261129": {
+      "questionIds": [
+        "new74-quran-102",
+        "new74-quran-103",
+        "new74-quran-104",
+        "new74-quran-105",
+        "new74-quran-106",
+        "new74-quran-107",
+        "new74-quran-108",
+        "new74-quran-109",
+        "new74-quran-110",
+        "new74-quran-111",
+        "new74-quran-112",
+        "new74-quran-113",
+        "new74-quran-114",
+        "new74-quran-115",
+        "new74-quran-116",
+        "new74-quran-117",
+        "new74-quran-118",
+        "new74-quran-119",
+        "new74-quran-120",
+        "new74-quran-121"
+      ],
+      "releaseApproved": 20
+    },
+    "general-027-20261129": {
+      "questionIds": [
+        "new74-general-122",
+        "new74-general-123",
+        "new74-general-124",
+        "new74-general-125",
+        "new74-general-126",
+        "new74-general-127",
+        "new74-general-128",
+        "new74-general-129",
+        "new74-general-130",
+        "new74-general-131",
+        "new74-general-132",
+        "new74-general-133",
+        "new74-general-134",
+        "new74-general-135",
+        "new74-general-136",
+        "new74-general-137",
+        "new74-general-138",
+        "new74-general-139",
+        "new74-general-140",
+        "new74-general-141"
+      ],
+      "releaseApproved": 20
+    },
+    "history-027-20261129": {
+      "questionIds": [
+        "new74-history-131",
+        "new74-history-132",
+        "new74-history-133",
+        "new74-history-134",
+        "new74-history-135",
+        "new74-history-136",
+        "new74-history-137",
+        "new74-history-138",
+        "new74-history-139",
+        "new74-history-140",
+        "new74-history-141",
+        "new74-history-142",
+        "new74-history-143",
+        "new74-history-144",
+        "new74-history-145",
+        "new74-history-146",
+        "new74-history-147",
+        "new74-history-148",
+        "new74-history-149",
+        "new74-history-150"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-027-20261129": {
+      "questionIds": [
+        "new74-prophets-308",
+        "new74-prophets-309",
+        "new74-prophets-310",
+        "new74-prophets-311",
+        "new74-prophets-312",
+        "new74-prophets-313",
+        "new74-prophets-314",
+        "new74-prophets-315",
+        "new74-prophets-316",
+        "new74-prophets-317",
+        "new74-prophets-318",
+        "new74-prophets-319",
+        "new74-prophets-320",
+        "new74-prophets-321",
+        "new74-prophets-322",
+        "new74-prophets-323",
+        "new74-prophets-324",
+        "new74-prophets-325",
+        "new74-prophets-326",
+        "new74-prophets-327"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-027-20261129": {
+      "questionIds": [
+        "new74-quran-082",
+        "new74-quran-083",
+        "new74-quran-084",
+        "new74-quran-085",
+        "new74-quran-086",
+        "new74-quran-087",
+        "new74-quran-088",
+        "new74-quran-089",
+        "new74-quran-090",
+        "new74-quran-091",
+        "new74-quran-092",
+        "new74-quran-093",
+        "new74-quran-094",
+        "new74-quran-095",
+        "new74-quran-096",
+        "new74-quran-097",
+        "new74-quran-098",
+        "new74-quran-099",
+        "new74-quran-100",
+        "new74-quran-101"
+      ],
+      "releaseApproved": 20
+    },
+    "general-026-20261129": {
+      "questionIds": [
+        "new74-general-102",
+        "new74-general-103",
+        "new74-general-104",
+        "new74-general-105",
+        "new74-general-106",
+        "new74-general-107",
+        "new74-general-108",
+        "new74-general-109",
+        "new74-general-110",
+        "new74-general-111",
+        "new74-general-112",
+        "new74-general-113",
+        "new74-general-114",
+        "new74-general-115",
+        "new74-general-116",
+        "new74-general-117",
+        "new74-general-118",
+        "new74-general-119",
+        "new74-general-120",
+        "new74-general-121"
+      ],
+      "releaseApproved": 20
+    },
+    "history-026-20261129": {
+      "questionIds": [
+        "new74-history-111",
+        "new74-history-112",
+        "new74-history-113",
+        "new74-history-114",
+        "new74-history-115",
+        "new74-history-116",
+        "new74-history-117",
+        "new74-history-118",
+        "new74-history-119",
+        "new74-history-120",
+        "new74-history-121",
+        "new74-history-122",
+        "new74-history-123",
+        "new74-history-124",
+        "new74-history-125",
+        "new74-history-126",
+        "new74-history-127",
+        "new74-history-128",
+        "new74-history-129",
+        "new74-history-130"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-026-20261129": {
+      "questionIds": [
+        "new74-prophets-288",
+        "new74-prophets-289",
+        "new74-prophets-290",
+        "new74-prophets-291",
+        "new74-prophets-292",
+        "new74-prophets-293",
+        "new74-prophets-294",
+        "new74-prophets-295",
+        "new74-prophets-296",
+        "new74-prophets-297",
+        "new74-prophets-298",
+        "new74-prophets-299",
+        "new74-prophets-300",
+        "new74-prophets-301",
+        "new74-prophets-302",
+        "new74-prophets-303",
+        "new74-prophets-304",
+        "new74-prophets-305",
+        "new74-prophets-306",
+        "new74-prophets-307"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-026-20261129": {
+      "questionIds": [
+        "new74-quran-062",
+        "new74-quran-063",
+        "new74-quran-064",
+        "new74-quran-065",
+        "new74-quran-066",
+        "new74-quran-067",
+        "new74-quran-068",
+        "new74-quran-069",
+        "new74-quran-070",
+        "new74-quran-071",
+        "new74-quran-072",
+        "new74-quran-073",
+        "new74-quran-074",
+        "new74-quran-075",
+        "new74-quran-076",
+        "new74-quran-077",
+        "new74-quran-078",
+        "new74-quran-079",
+        "new74-quran-080",
+        "new74-quran-081"
+      ],
+      "releaseApproved": 20
+    },
+    "general-025-20261129": {
+      "questionIds": [
+        "new74-general-082",
+        "new74-general-083",
+        "new74-general-084",
+        "new74-general-085",
+        "new74-general-086",
+        "new74-general-087",
+        "new74-general-088",
+        "new74-general-089",
+        "new74-general-090",
+        "new74-general-091",
+        "new74-general-092",
+        "new74-general-093",
+        "new74-general-094",
+        "new74-general-095",
+        "new74-general-096",
+        "new74-general-097",
+        "new74-general-098",
+        "new74-general-099",
+        "new74-general-100",
+        "new74-general-101"
+      ],
+      "releaseApproved": 20
+    },
+    "history-025-20261129": {
+      "questionIds": [
+        "new74-history-089",
+        "new74-history-091",
+        "new74-history-092",
+        "new74-history-094",
+        "new74-history-095",
+        "new74-history-096",
+        "new74-history-097",
+        "new74-history-098",
+        "new74-history-099",
+        "new74-history-100",
+        "new74-history-101",
+        "new74-history-102",
+        "new74-history-103",
+        "new74-history-104",
+        "new74-history-105",
+        "new74-history-106",
+        "new74-history-107",
+        "new74-history-108",
+        "new74-history-109",
+        "new74-history-110"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-025-20261129": {
+      "questionIds": [
+        "new74-prophets-268",
+        "new74-prophets-269",
+        "new74-prophets-270",
+        "new74-prophets-271",
+        "new74-prophets-272",
+        "new74-prophets-273",
+        "new74-prophets-274",
+        "new74-prophets-275",
+        "new74-prophets-276",
+        "new74-prophets-277",
+        "new74-prophets-278",
+        "new74-prophets-279",
+        "new74-prophets-280",
+        "new74-prophets-281",
+        "new74-prophets-282",
+        "new74-prophets-283",
+        "new74-prophets-284",
+        "new74-prophets-285",
+        "new74-prophets-286",
+        "new74-prophets-287"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-025-20261129": {
+      "questionIds": [
+        "new74-quran-042",
+        "new74-quran-043",
+        "new74-quran-044",
+        "new74-quran-045",
+        "new74-quran-046",
+        "new74-quran-047",
+        "new74-quran-048",
+        "new74-quran-049",
+        "new74-quran-050",
+        "new74-quran-051",
+        "new74-quran-052",
+        "new74-quran-053",
+        "new74-quran-054",
+        "new74-quran-055",
+        "new74-quran-056",
+        "new74-quran-057",
+        "new74-quran-058",
+        "new74-quran-059",
+        "new74-quran-060",
+        "new74-quran-061"
+      ],
+      "releaseApproved": 20
+    },
+    "general-024-20261129": {
+      "questionIds": [
+        "new74-general-062",
+        "new74-general-063",
+        "new74-general-064",
+        "new74-general-065",
+        "new74-general-066",
+        "new74-general-067",
+        "new74-general-068",
+        "new74-general-069",
+        "new74-general-070",
+        "new74-general-071",
+        "new74-general-072",
+        "new74-general-073",
+        "new74-general-074",
+        "new74-general-075",
+        "new74-general-076",
+        "new74-general-077",
+        "new74-general-078",
+        "new74-general-079",
+        "new74-general-080",
+        "new74-general-081"
+      ],
+      "releaseApproved": 20
+    },
+    "history-024-20261129": {
+      "questionIds": [
+        "new74-history-067",
+        "new74-history-068",
+        "new74-history-069",
+        "new74-history-070",
+        "new74-history-071",
+        "new74-history-072",
+        "new74-history-073",
+        "new74-history-074",
+        "new74-history-075",
+        "new74-history-076",
+        "new74-history-077",
+        "new74-history-078",
+        "new74-history-079",
+        "new74-history-080",
+        "new74-history-083",
+        "new74-history-084",
+        "new74-history-085",
+        "new74-history-086",
+        "new74-history-087",
+        "new74-history-088"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-024-20261129": {
+      "questionIds": [
+        "new74-prophets-248",
+        "new74-prophets-249",
+        "new74-prophets-250",
+        "new74-prophets-251",
+        "new74-prophets-252",
+        "new74-prophets-253",
+        "new74-prophets-254",
+        "new74-prophets-255",
+        "new74-prophets-256",
+        "new74-prophets-257",
+        "new74-prophets-258",
+        "new74-prophets-259",
+        "new74-prophets-260",
+        "new74-prophets-261",
+        "new74-prophets-262",
+        "new74-prophets-263",
+        "new74-prophets-264",
+        "new74-prophets-265",
+        "new74-prophets-266",
+        "new74-prophets-267"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-024-20261129": {
+      "questionIds": [
+        "new74-quran-022",
+        "new74-quran-023",
+        "new74-quran-024",
+        "new74-quran-025",
+        "new74-quran-026",
+        "new74-quran-027",
+        "new74-quran-028",
+        "new74-quran-029",
+        "new74-quran-030",
+        "new74-quran-031",
+        "new74-quran-032",
+        "new74-quran-033",
+        "new74-quran-034",
+        "new74-quran-035",
+        "new74-quran-036",
+        "new74-quran-037",
+        "new74-quran-038",
+        "new74-quran-039",
+        "new74-quran-040",
+        "new74-quran-041"
+      ],
+      "releaseApproved": 20
+    },
+    "general-023-20261129": {
+      "questionIds": [
+        "new74-general-042",
+        "new74-general-043",
+        "new74-general-044",
+        "new74-general-045",
+        "new74-general-046",
+        "new74-general-047",
+        "new74-general-048",
+        "new74-general-049",
+        "new74-general-050",
+        "new74-general-051",
+        "new74-general-052",
+        "new74-general-053",
+        "new74-general-054",
+        "new74-general-055",
+        "new74-general-056",
+        "new74-general-057",
+        "new74-general-058",
+        "new74-general-059",
+        "new74-general-060",
+        "new74-general-061"
+      ],
+      "releaseApproved": 20
+    },
+    "history-023-20261129": {
+      "questionIds": [
+        "new74-history-047",
+        "new74-history-048",
+        "new74-history-049",
+        "new74-history-050",
+        "new74-history-051",
+        "new74-history-052",
+        "new74-history-053",
+        "new74-history-054",
+        "new74-history-055",
+        "new74-history-056",
+        "new74-history-057",
+        "new74-history-058",
+        "new74-history-059",
+        "new74-history-060",
+        "new74-history-061",
+        "new74-history-062",
+        "new74-history-063",
+        "new74-history-064",
+        "new74-history-065",
+        "new74-history-066"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-023-20261129": {
+      "questionIds": [
+        "new74-prophets-228",
+        "new74-prophets-229",
+        "new74-prophets-230",
+        "new74-prophets-231",
+        "new74-prophets-232",
+        "new74-prophets-233",
+        "new74-prophets-234",
+        "new74-prophets-235",
+        "new74-prophets-236",
+        "new74-prophets-237",
+        "new74-prophets-238",
+        "new74-prophets-239",
+        "new74-prophets-240",
+        "new74-prophets-241",
+        "new74-prophets-242",
+        "new74-prophets-243",
+        "new74-prophets-244",
+        "new74-prophets-245",
+        "new74-prophets-246",
+        "new74-prophets-247"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-023-20261129": {
+      "questionIds": [
+        "new74-quran-002",
+        "new74-quran-003",
+        "new74-quran-004",
+        "new74-quran-005",
+        "new74-quran-006",
+        "new74-quran-007",
+        "new74-quran-008",
+        "new74-quran-009",
+        "new74-quran-010",
+        "new74-quran-011",
+        "new74-quran-012",
+        "new74-quran-013",
+        "new74-quran-014",
+        "new74-quran-015",
+        "new74-quran-016",
+        "new74-quran-017",
+        "new74-quran-018",
+        "new74-quran-019",
+        "new74-quran-020",
+        "new74-quran-021"
+      ],
+      "releaseApproved": 20
+    },
+    "general-022-20261129": {
+      "questionIds": [
+        "new74-general-022",
+        "new74-general-023",
+        "new74-general-024",
+        "new74-general-025",
+        "new74-general-026",
+        "new74-general-027",
+        "new74-general-028",
+        "new74-general-029",
+        "new74-general-030",
+        "new74-general-031",
+        "new74-general-032",
+        "new74-general-033",
+        "new74-general-034",
+        "new74-general-035",
+        "new74-general-036",
+        "new74-general-037",
+        "new74-general-038",
+        "new74-general-039",
+        "new74-general-040",
+        "new74-general-041"
+      ],
+      "releaseApproved": 20
+    },
+    "history-022-20261129": {
+      "questionIds": [
+        "new74-history-027",
+        "new74-history-028",
+        "new74-history-029",
+        "new74-history-030",
+        "new74-history-031",
+        "new74-history-032",
+        "new74-history-033",
+        "new74-history-034",
+        "new74-history-035",
+        "new74-history-036",
+        "new74-history-037",
+        "new74-history-038",
+        "new74-history-039",
+        "new74-history-040",
+        "new74-history-041",
+        "new74-history-042",
+        "new74-history-043",
+        "new74-history-044",
+        "new74-history-045",
+        "new74-history-046"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-022-20261129": {
+      "questionIds": [
+        "new74-prophets-208",
+        "new74-prophets-209",
+        "new74-prophets-210",
+        "new74-prophets-211",
+        "new74-prophets-212",
+        "new74-prophets-213",
+        "new74-prophets-214",
+        "new74-prophets-215",
+        "new74-prophets-216",
+        "new74-prophets-217",
+        "new74-prophets-218",
+        "new74-prophets-219",
+        "new74-prophets-220",
+        "new74-prophets-221",
+        "new74-prophets-222",
+        "new74-prophets-223",
+        "new74-prophets-224",
+        "new74-prophets-225",
+        "new74-prophets-226",
+        "new74-prophets-227"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-022-20261129": {
+      "questionIds": [
+        "q67-rum-24",
+        "q67-rum-25",
+        "q67-rum-30",
+        "q67-rum-38",
+        "q67-rum-40",
+        "q67-rum-41",
+        "q67-rum-42",
+        "q67-rum-48",
+        "q67-rum-50",
+        "q67-rum-54",
+        "q67-rum-60",
+        "q71-sure-114",
+        "q71-sure-medenim",
+        "q71-sure-28",
+        "q71-sure-besmele",
+        "q71-mushaf-ilk",
+        "q71-mushaf-cuz",
+        "q71-ayet-fasila",
+        "q71-mushaf-osmani",
+        "new74-quran-001"
+      ],
+      "releaseApproved": 20
+    },
+    "general-021-20261129": {
+      "questionIds": [
+        "new74-general-002",
+        "new74-general-003",
+        "new74-general-004",
+        "new74-general-005",
+        "new74-general-006",
+        "new74-general-007",
+        "new74-general-008",
+        "new74-general-009",
+        "new74-general-010",
+        "new74-general-011",
+        "new74-general-012",
+        "new74-general-013",
+        "new74-general-014",
+        "new74-general-015",
+        "new74-general-016",
+        "new74-general-017",
+        "new74-general-018",
+        "new74-general-019",
+        "new74-general-020",
+        "new74-general-021"
+      ],
+      "releaseApproved": 20
+    },
+    "history-021-20261129": {
+      "questionIds": [
+        "new74-history-007",
+        "new74-history-008",
+        "new74-history-009",
+        "new74-history-010",
+        "new74-history-011",
+        "new74-history-012",
+        "new74-history-013",
+        "new74-history-014",
+        "new74-history-015",
+        "new74-history-016",
+        "new74-history-017",
+        "new74-history-018",
+        "new74-history-019",
+        "new74-history-020",
+        "new74-history-021",
+        "new74-history-022",
+        "new74-history-023",
+        "new74-history-024",
+        "new74-history-025",
+        "new74-history-026"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-021-20261129": {
+      "questionIds": [
+        "new74-prophets-188",
+        "new74-prophets-189",
+        "new74-prophets-190",
+        "new74-prophets-191",
+        "new74-prophets-192",
+        "new74-prophets-193",
+        "new74-prophets-194",
+        "new74-prophets-195",
+        "new74-prophets-196",
+        "new74-prophets-197",
+        "new74-prophets-198",
+        "new74-prophets-199",
+        "new74-prophets-200",
+        "new74-prophets-201",
+        "new74-prophets-202",
+        "new74-prophets-203",
+        "new74-prophets-204",
+        "new74-prophets-205",
+        "new74-prophets-206",
+        "new74-prophets-207"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-021-20261129": {
+      "questionIds": [
+        "q67-ankebut-20",
+        "q67-ankebut-24",
+        "q67-ankebut-26",
+        "q67-ankebut-36",
+        "q67-ankebut-39",
+        "q67-ankebut-40",
+        "q67-ankebut-41",
+        "q67-ankebut-43",
+        "q67-ankebut-45",
+        "q67-ankebut-46",
+        "q67-ankebut-57",
+        "q67-ankebut-60",
+        "q67-ankebut-69",
+        "q67-rum-2",
+        "q67-rum-17",
+        "q67-rum-19",
+        "q67-rum-20",
+        "q67-rum-21",
+        "q67-rum-22",
+        "q67-rum-23"
+      ],
+      "releaseApproved": 20
+    },
+    "general-020-20261129": {
+      "questionIds": [
+        "q70-ahmed-b-hanbel-dogum",
+        "q70-ahmed-b-hanbel-annesinin-adi",
+        "q70-ahmed-b-hanbel-hoca",
+        "q70-ahmed-b-hanbel-yemen",
+        "q70-ahmed-b-hanbel-eser",
+        "q70-ahmed-b-hanbel-vefat",
+        "q70-gazzali-dogum",
+        "q70-gazzali-lakap",
+        "q70-gazzali-ihya",
+        "q70-gazzali-sam",
+        "q70-gazzali-kudus",
+        "q70-gazzali-kimya",
+        "q71-kurban-kalb",
+        "q71-kurban-vek",
+        "q71-kurban-koyun",
+        "q71-kurban-buyuk",
+        "q71-kurban-tur",
+        "q71-kurban-cins",
+        "q71-kurban-sahip",
+        "new74-general-001"
+      ],
+      "releaseApproved": 20
+    },
+    "history-020-20261129": {
+      "questionIds": [
+        "q69-selmanifarisi-vali",
+        "q69-abdullahbomerbhattab-hafsa",
+        "q69-abdullahbomerbhattab-uhud",
+        "q69-abdullahbomerbhattab-hendek",
+        "q69-abdullahbomerbhattab-hadis",
+        "q69-abdullahbomerbhattab-zincir",
+        "q71-hatice-anne",
+        "q71-hatice-tahire",
+        "q71-hatice-meysere",
+        "q71-fatima-zehra",
+        "q71-fatima-betul",
+        "q71-aise-anne",
+        "q71-aise-kunye",
+        "q71-aise-ifk",
+        "new74-history-001",
+        "new74-history-002",
+        "new74-history-003",
+        "new74-history-004",
+        "new74-history-005",
+        "new74-history-006"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-020-20261129": {
+      "questionIds": [
+        "new74-prophets-168",
+        "new74-prophets-169",
+        "new74-prophets-170",
+        "new74-prophets-171",
+        "new74-prophets-172",
+        "new74-prophets-173",
+        "new74-prophets-174",
+        "new74-prophets-175",
+        "new74-prophets-176",
+        "new74-prophets-177",
+        "new74-prophets-178",
+        "new74-prophets-179",
+        "new74-prophets-180",
+        "new74-prophets-181",
+        "new74-prophets-182",
+        "new74-prophets-183",
+        "new74-prophets-184",
+        "new74-prophets-185",
+        "new74-prophets-186",
+        "new74-prophets-187"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-020-20261129": {
+      "questionIds": [
+        "q67-kasas-22",
+        "q67-kasas-23",
+        "q67-kasas-24",
+        "q67-kasas-26",
+        "q67-kasas-27",
+        "q67-kasas-29",
+        "q67-kasas-30",
+        "q67-kasas-34",
+        "q67-kasas-38",
+        "q67-kasas-40",
+        "q67-kasas-76",
+        "q67-kasas-77",
+        "q67-kasas-78",
+        "q67-kasas-81",
+        "q67-kasas-83",
+        "q67-kasas-88",
+        "q67-ankebut-2",
+        "q67-ankebut-3",
+        "q67-ankebut-6",
+        "q67-ankebut-8"
+      ],
+      "releaseApproved": 20
+    },
+    "general-019-20261129": {
+      "questionIds": [
+        "q68-ibnmace-vefat",
+        "q70-ebu-hanife-asli",
+        "q70-ebu-hanife-dogum",
+        "q70-ebu-hanife-lakap",
+        "q70-ebu-hanife-ticaret",
+        "q70-ebu-hanife-mezhep",
+        "q70-ebu-hanife-kadi",
+        "q70-safii-dogum",
+        "q70-safii-anne",
+        "q70-safii-ilk",
+        "q70-safii-huzeyl",
+        "q70-safii-cedid",
+        "q70-safii-beyan",
+        "q70-malik-b-enes-dogum",
+        "q70-malik-b-enes-egitim",
+        "q70-malik-b-enes-ilk-hoca",
+        "q70-malik-b-enes-eser",
+        "q70-malik-b-enes-amel",
+        "q70-malik-b-enes-vefat",
+        "q70-malik-b-enes-tazi"
+      ],
+      "releaseApproved": 20
+    },
+    "history-019-20261129": {
+      "questionIds": [
+        "q69-enesbmalik-basra",
+        "q69-enesbmalik-veda",
+        "q69-bilalihabesi-anne",
+        "q69-bilalihabesi-vasita",
+        "q69-bilalihabesi-azat",
+        "q69-bilalihabesi-kardes",
+        "q69-bilalihabesi-sabah",
+        "q69-bilalihabesi-kabe",
+        "q69-bilalihabesi-suriye",
+        "q69-ebueyyubelensari-kabile",
+        "q69-ebueyyubelensari-akabe",
+        "q69-ebueyyubelensari-muahat",
+        "q69-ebueyyubelensari-kitap",
+        "q69-ebueyyubelensari-kibris",
+        "q69-ebueyyubelensari-istanbul",
+        "q69-selmanifarisi-asli",
+        "q69-selmanifarisi-sehir",
+        "q69-selmanifarisi-seyahat",
+        "q69-selmanifarisi-mukatebe",
+        "q69-selmanifarisi-kardes"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-019-20261129": {
+      "questionIds": [
+        "new74-prophets-148",
+        "new74-prophets-149",
+        "new74-prophets-150",
+        "new74-prophets-151",
+        "new74-prophets-152",
+        "new74-prophets-153",
+        "new74-prophets-154",
+        "new74-prophets-155",
+        "new74-prophets-156",
+        "new74-prophets-157",
+        "new74-prophets-158",
+        "new74-prophets-159",
+        "new74-prophets-160",
+        "new74-prophets-161",
+        "new74-prophets-162",
+        "new74-prophets-163",
+        "new74-prophets-164",
+        "new74-prophets-165",
+        "new74-prophets-166",
+        "new74-prophets-167"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-019-20261129": {
+      "questionIds": [
+        "q66-neml-44",
+        "q66-neml-name",
+        "q66-meryem-3",
+        "q66-meryem-7",
+        "q66-meryem-10",
+        "q66-meryem-12",
+        "q66-meryem-16",
+        "q66-meryem-25",
+        "q66-meryem-41",
+        "q66-meryem-46",
+        "q66-meryem-54",
+        "q66-meryem-56",
+        "q67-kasas-4",
+        "q67-kasas-7",
+        "q67-kasas-9",
+        "q67-kasas-11",
+        "q67-kasas-12",
+        "q67-kasas-15",
+        "q67-kasas-16",
+        "q67-kasas-20"
+      ],
+      "releaseApproved": 20
+    },
+    "general-018-20261129": {
+      "questionIds": [
+        "q68-sitte-ibnmace",
+        "q68-sitte-bes",
+        "q68-sitte-alternatif",
+        "q68-sitte-darimi",
+        "q68-sitte-dort",
+        "q68-sitte-hamse",
+        "q68-sitte-sunen",
+        "q68-sitte-cami",
+        "q68-sunen-tanim",
+        "q68-sunen-duzen",
+        "q68-sunen-konu",
+        "q68-cami-tanim",
+        "q68-cami-ibadet",
+        "q68-cami-buh",
+        "q68-cami-mus",
+        "q68-buhari-dogum",
+        "q68-buhari-yil",
+        "q68-muslim-vefat",
+        "q68-nesai-vefat",
+        "q68-ebudavud-vefat"
+      ],
+      "releaseApproved": 20
+    },
+    "history-018-20261129": {
+      "questionIds": [
+        "q69-zeydbsabit-annesi",
+        "q69-zeydbsabit-sure",
+        "q69-zeydbsabit-dil",
+        "q69-zeydbsabit-uhud",
+        "q69-zeydbsabit-hayber",
+        "q69-zeydbsabit-cem",
+        "q69-zeydbsabit-istinsah",
+        "q69-zeydbsabit-danisman",
+        "q69-abdullahbabbas-amca",
+        "q69-abdullahbabbas-anne",
+        "q69-abdullahbabbas-teyze",
+        "q69-abdullahbabbas-dua",
+        "q69-abdullahbabbas-hac",
+        "q69-abdullahbabbas-basra",
+        "q69-abdullahbabbas-rivayet",
+        "q69-enesbmalik-kunye",
+        "q69-enesbmalik-lakap",
+        "q69-enesbmalik-anne",
+        "q69-enesbmalik-teyze",
+        "q69-enesbmalik-yil"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-018-20261129": {
+      "questionIds": [
+        "new74-prophets-128",
+        "new74-prophets-129",
+        "new74-prophets-130",
+        "new74-prophets-131",
+        "new74-prophets-132",
+        "new74-prophets-133",
+        "new74-prophets-134",
+        "new74-prophets-135",
+        "new74-prophets-136",
+        "new74-prophets-137",
+        "new74-prophets-138",
+        "new74-prophets-139",
+        "new74-prophets-140",
+        "new74-prophets-141",
+        "new74-prophets-142",
+        "new74-prophets-143",
+        "new74-prophets-144",
+        "new74-prophets-145",
+        "new74-prophets-146",
+        "new74-prophets-147"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-018-20261129": {
+      "questionIds": [
+        "q66-kehf-79",
+        "q66-kehf-82",
+        "q66-kehf-94",
+        "q66-kehf-96",
+        "q66-kehf-109",
+        "q66-neml-15",
+        "q66-neml-16",
+        "q66-neml-17",
+        "q66-neml-18",
+        "q66-neml-19",
+        "q66-neml-20",
+        "q66-neml-22",
+        "q66-neml-23",
+        "q66-neml-24",
+        "q66-neml-29",
+        "q66-neml-30",
+        "q66-neml-35",
+        "q66-neml-39",
+        "q66-neml-40",
+        "q66-neml-42"
+      ],
+      "releaseApproved": 20
+    },
+    "general-017-20261129": {
+      "questionIds": [
+        "q68-hadis-fiili",
+        "q68-hadis-takriri",
+        "q68-hadis-ehadis",
+        "q68-hadis-semail",
+        "q68-hadis-riayet",
+        "q68-ravi-zincir",
+        "q68-ravi-cerh",
+        "q68-ravi-tadil",
+        "q68-zayif-tanim",
+        "q68-zayif-sebep",
+        "q68-zayif-uydurma",
+        "q68-zayif-hasen",
+        "q68-sitte-anlam",
+        "q68-sitte-eser",
+        "q68-sitte-sahihayn",
+        "q68-sitte-buhari",
+        "q68-sitte-muslim",
+        "q68-sitte-tirmizi",
+        "q68-sitte-davud",
+        "q68-sitte-nesai"
+      ],
+      "releaseApproved": 20
+    },
+    "history-017-20261129": {
+      "questionIds": [
+        "q64-uhud-kervan",
+        "q64-uhud-yil",
+        "q64-uhud-mekan",
+        "q64-huneyn-hevazin",
+        "q64-huneyn-kuman",
+        "q64-huneyn-ordu",
+        "q64-huneyn-pusu",
+        "q64-huneyn-kadin",
+        "q64-huneyn-sonrasi",
+        "q64-huneyn-esir",
+        "q64-taif-lat",
+        "q64-taif-heyet",
+        "q64-taif-dua",
+        "q64-medine-eski",
+        "q64-medine-hicret",
+        "q64-medine-ensar",
+        "q64-senet-vufud",
+        "q64-senet-emr",
+        "q64-senet-fetih",
+        "q69-zeydbsabit-dogum"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-017-20261129": {
+      "questionIds": [
+        "new74-prophets-107",
+        "new74-prophets-108",
+        "new74-prophets-109",
+        "new74-prophets-110",
+        "new74-prophets-111",
+        "new74-prophets-112",
+        "new74-prophets-113",
+        "new74-prophets-114",
+        "new74-prophets-116",
+        "new74-prophets-117",
+        "new74-prophets-118",
+        "new74-prophets-119",
+        "new74-prophets-120",
+        "new74-prophets-121",
+        "new74-prophets-122",
+        "new74-prophets-123",
+        "new74-prophets-124",
+        "new74-prophets-125",
+        "new74-prophets-126",
+        "new74-prophets-127"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-017-20261129": {
+      "questionIds": [
+        "q66-kehf-9",
+        "q66-kehf-10",
+        "q66-kehf-11",
+        "q66-kehf-13",
+        "q66-kehf-16",
+        "q66-kehf-18",
+        "q66-kehf-19",
+        "q66-kehf-23",
+        "q66-kehf-25",
+        "q66-kehf-28",
+        "q66-kehf-32",
+        "q66-kehf-34",
+        "q66-kehf-39",
+        "q66-kehf-45",
+        "q66-kehf-46",
+        "q66-kehf-50",
+        "q66-kehf-61",
+        "q66-kehf-65",
+        "q66-kehf-71",
+        "q66-kehf-77"
+      ],
+      "releaseApproved": 20
+    },
+    "general-016-20261129": {
+      "questionIds": [
+        "q62-zekat-sekiz",
+        "q62-zekat-borclu",
+        "q62-fitre-zaman",
+        "q62-fitre-gayesi",
+        "q62-fitre-ad",
+        "q62-sadaka-genis",
+        "q62-sadaka-soyl",
+        "q63-karatay-cini",
+        "q63-karatay-muze",
+        "q63-bursa-vakif",
+        "q63-nizamiye-nehir",
+        "q63-nizamiye-ilk",
+        "q63-nizamiye-kut",
+        "q63-kulliye-tanim",
+        "q64-veda-tek",
+        "q64-veda-hak",
+        "q64-veda-faiz",
+        "q68-hadis-tanim",
+        "q68-hadis-sozluk",
+        "q68-hadis-kavli"
+      ],
+      "releaseApproved": 20
+    },
+    "history-016-20261129": {
+      "questionIds": [
+        "q63-bursa-tamir",
+        "q63-nizamiye-bani",
+        "q63-nizamiye-bagdat",
+        "q63-kulliye-artuk",
+        "q63-kulliye-div",
+        "q63-istanbul-sul",
+        "q63-istanbul-yil",
+        "q63-istanbul-sultan",
+        "q63-selimiye-bani",
+        "q63-selimiye-sehir",
+        "q64-bedir-yerkonum",
+        "q64-bedir-irmak",
+        "q64-bedir-kervan",
+        "q64-bedir-muhbir",
+        "q64-bedir-muhacir",
+        "q64-bedir-at",
+        "q64-bedir-sancak",
+        "q64-bedir-sefer",
+        "q64-uhud-intikam",
+        "q64-uhud-ordu"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-016-20261129": {
+      "questionIds": [
+        "new74-prophets-087",
+        "new74-prophets-088",
+        "new74-prophets-089",
+        "new74-prophets-090",
+        "new74-prophets-091",
+        "new74-prophets-092",
+        "new74-prophets-093",
+        "new74-prophets-094",
+        "new74-prophets-095",
+        "new74-prophets-096",
+        "new74-prophets-097",
+        "new74-prophets-098",
+        "new74-prophets-099",
+        "new74-prophets-100",
+        "new74-prophets-101",
+        "new74-prophets-102",
+        "new74-prophets-103",
+        "new74-prophets-104",
+        "new74-prophets-105",
+        "new74-prophets-106"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-016-20261129": {
+      "questionIds": [
+        "q65-furkan-74",
+        "q65-furkan-75",
+        "q65-furkan-77",
+        "q65-hucurat-1",
+        "q65-hucurat-2",
+        "q65-hucurat-4",
+        "q65-hucurat-5",
+        "q65-hucurat-7",
+        "q65-hucurat-8",
+        "q65-hucurat-9",
+        "q65-hucurat-14",
+        "q65-hucurat-15",
+        "q65-hucurat-18",
+        "q65-hadid-2",
+        "q65-hadid-3",
+        "q65-hadid-7",
+        "q65-hadid-18",
+        "q65-hadid-20",
+        "q65-hadid-21",
+        "q65-hadid-25"
+      ],
+      "releaseApproved": 20
+    },
+    "general-015-20261129": {
+      "questionIds": [
+        "q62-hac-konu",
+        "q62-hac-arafat",
+        "q62-hac-ihram",
+        "q62-hac-hanefi",
+        "q62-tavaf-anlam",
+        "q62-tavaf-sayisi",
+        "q62-tavaf-baslangic",
+        "q62-tavaf-metaf",
+        "q62-tavaf-ziyaret",
+        "q62-tavaf-veda",
+        "q62-tavaf-kudum",
+        "q62-vakfe-iki",
+        "q62-arafat-konum",
+        "q62-arafat-arefe",
+        "q62-arafat-hadis",
+        "q62-say-mekan",
+        "q62-say-sayi",
+        "q62-nisab-anlam",
+        "q62-nisab-ihtiyac",
+        "q62-zekat-ayet"
+      ],
+      "releaseApproved": 20
+    },
+    "history-015-20261129": {
+      "questionIds": [
+        "q60-erkam-safa",
+        "q60-erkam-hizmet",
+        "q60-erkam-omer",
+        "q60-suffe-kim",
+        "q60-suffe-adi",
+        "q60-suffe-egitim",
+        "q60-nebevi-ilk",
+        "q60-nebevi-kasva",
+        "q60-nebevi-misafir",
+        "q60-nebevi-yetim",
+        "q60-nebevi-kible",
+        "q60-nebevi-kibledeg",
+        "q63-karatay-sehir",
+        "q63-karatay-tarih",
+        "q63-karatay-bani",
+        "q63-karatay-sultan",
+        "q63-konya-sircali",
+        "q63-konya-minare",
+        "q63-bursa-ulucami",
+        "q63-bursa-bitis"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-015-20261129": {
+      "questionIds": [
+        "new74-prophets-065",
+        "new74-prophets-066",
+        "new74-prophets-067",
+        "new74-prophets-068",
+        "new74-prophets-069",
+        "new74-prophets-070",
+        "new74-prophets-071",
+        "new74-prophets-072",
+        "new74-prophets-073",
+        "new74-prophets-074",
+        "new74-prophets-076",
+        "new74-prophets-077",
+        "new74-prophets-078",
+        "new74-prophets-079",
+        "new74-prophets-081",
+        "new74-prophets-082",
+        "new74-prophets-083",
+        "new74-prophets-084",
+        "new74-prophets-085",
+        "new74-prophets-086"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-015-20261129": {
+      "questionIds": [
+        "q65-isra-22",
+        "q65-isra-23",
+        "q65-isra-25",
+        "q65-isra-28",
+        "q65-isra-30",
+        "q65-isra-31",
+        "q65-isra-32",
+        "q65-isra-33",
+        "q65-isra-34",
+        "q65-isra-35",
+        "q65-isra-36",
+        "q65-isra-37",
+        "q65-furkan-63",
+        "q65-furkan-64",
+        "q65-furkan-65",
+        "q65-furkan-66",
+        "q65-furkan-67",
+        "q65-furkan-70",
+        "q65-furkan-72",
+        "q65-furkan-73"
+      ],
+      "releaseApproved": 20
+    },
+    "general-014-20261129": {
+      "questionIds": [
+        "q59-beyt-diller",
+        "q59-evliya-cilt",
+        "q59-evliya-yazim",
+        "q59-evliya-asli",
+        "q59-battuta-eser",
+        "q59-battuta-kabile",
+        "q59-kuscu-alan",
+        "q59-kuscu-hoca",
+        "q59-kuscu-risale",
+        "q59-katib-cihan",
+        "q59-katib-dil",
+        "q59-katib-bolum",
+        "q60-suffe-anlam",
+        "q60-suffe-misafir",
+        "q60-haram-konum",
+        "q60-haram-uc",
+        "q60-aksa-sehir",
+        "q60-aksa-beyt",
+        "q60-aksa-uzak",
+        "q60-aksa-isra"
+      ],
+      "releaseApproved": 20
+    },
+    "history-014-20261129": {
+      "questionIds": [
+        "q58-seleme-hud",
+        "q58-seleme-sefer",
+        "q58-suleym-anne",
+        "q58-suleym-kardes",
+        "q58-suleym-ogul",
+        "q58-suleym-rivayet",
+        "q59-beyt-sehir",
+        "q59-beyt-mamun",
+        "q59-beyt-mansur",
+        "q59-beyt-benimusa",
+        "q59-beyt-yikil",
+        "q59-evliya-ilk",
+        "q59-evliya-son",
+        "q59-battuta-dogum",
+        "q59-battuta-kadi",
+        "q59-battuta-yuz",
+        "q59-kuscu-semer",
+        "q59-kuscu-medrese",
+        "q59-katib-ilgi",
+        "q60-erkam-sahip"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-014-20261129": {
+      "questionIds": [
+        "new74-prophets-045",
+        "new74-prophets-046",
+        "new74-prophets-047",
+        "new74-prophets-048",
+        "new74-prophets-049",
+        "new74-prophets-050",
+        "new74-prophets-051",
+        "new74-prophets-052",
+        "new74-prophets-053",
+        "new74-prophets-054",
+        "new74-prophets-055",
+        "new74-prophets-056",
+        "new74-prophets-057",
+        "new74-prophets-058",
+        "new74-prophets-059",
+        "new74-prophets-060",
+        "new74-prophets-061",
+        "new74-prophets-062",
+        "new74-prophets-063",
+        "new74-prophets-064"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-014-20261129": {
+      "questionIds": [
+        "q55-infitar-013",
+        "q55-infitar-014",
+        "q55-infitar-015",
+        "q55-infitar-016",
+        "q55-infitar-017",
+        "q55-infitar-018",
+        "q55-insikak-019",
+        "q55-insikak-020",
+        "q55-insikak-021",
+        "q55-insikak-022",
+        "q55-insikak-023",
+        "q55-insikak-024",
+        "q55-insikak-025",
+        "q55-insikak-026",
+        "q55-kiyamet-027",
+        "q55-kiyamet-028",
+        "q55-kiyamet-029",
+        "q55-kiyamet-030",
+        "q55-kiyamet-031",
+        "q55-kiyamet-032"
+      ],
+      "releaseApproved": 20
+    },
+    "general-013-20261129": {
+      "questionIds": [
+        "q57-vakifdukk",
+        "q57-ezanruya",
+        "q57-ezansebep",
+        "q57-imsakfecr",
+        "q57-oruclft",
+        "q57-imsakkoken",
+        "q58-tefsir-tanim",
+        "q58-tefsir-sozluk",
+        "q58-tefsir-rivayet",
+        "q58-tefsir-dirayet",
+        "q58-tefsir-ilk",
+        "q58-tecvid-ana",
+        "q58-tecvid-mahrec",
+        "q58-tecvid-vakf",
+        "q58-tecvid-vasl",
+        "q58-tecvid-idgam",
+        "q58-tecvid-med",
+        "q58-tecvid-kasir",
+        "q59-beyt-amac",
+        "q59-beyt-gorev"
+      ],
+      "releaseApproved": 20
+    },
+    "history-013-20261129": {
+      "questionIds": [
+        "q56-hicret-konak",
+        "q56-hicret-mescid",
+        "q56-hicret-donus",
+        "q56-hicret-vesika",
+        "q57-hudyer",
+        "q57-hudumre",
+        "q57-hudtanima",
+        "q57-hendekahzab",
+        "q57-hendeksav",
+        "q57-hendektarih",
+        "q57-tebukusre",
+        "q57-tebukmuh",
+        "q57-hayberdate",
+        "q57-gazvetanim",
+        "q58-esma-kunye",
+        "q58-esma-ogul",
+        "q58-esma-azik",
+        "q58-esma-kardes",
+        "q58-seleme-asli",
+        "q58-seleme-kabile"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-013-20261129": {
+      "questionIds": [
+        "new74-prophets-025",
+        "new74-prophets-026",
+        "new74-prophets-027",
+        "new74-prophets-028",
+        "new74-prophets-029",
+        "new74-prophets-030",
+        "new74-prophets-031",
+        "new74-prophets-032",
+        "new74-prophets-033",
+        "new74-prophets-034",
+        "new74-prophets-035",
+        "new74-prophets-036",
+        "new74-prophets-037",
+        "new74-prophets-038",
+        "new74-prophets-039",
+        "new74-prophets-040",
+        "new74-prophets-041",
+        "new74-prophets-042",
+        "new74-prophets-043",
+        "new74-prophets-044"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-013-20261129": {
+      "questionIds": [
+        "q54-ala-017",
+        "q54-ala-018",
+        "q54-ala-019",
+        "q54-ala-020",
+        "q54-ala-021",
+        "q54-ala-022",
+        "q54-ala-023",
+        "q54-ala-024",
+        "q55-tekvir-001",
+        "q55-tekvir-002",
+        "q55-tekvir-003",
+        "q55-tekvir-004",
+        "q55-tekvir-005",
+        "q55-tekvir-006",
+        "q55-tekvir-007",
+        "q55-tekvir-008",
+        "q55-tekvir-009",
+        "q55-tekvir-010",
+        "q55-infitar-011",
+        "q55-infitar-012"
+      ],
+      "releaseApproved": 20
+    },
+    "general-012-20261129": {
+      "questionIds": [
+        "q52-sadaka-009",
+        "q52-sadaka-010",
+        "q52-zekat-011",
+        "q52-zekat-012",
+        "q52-zekat-013",
+        "q52-zekat-014",
+        "q52-zekat-015",
+        "q52-fitre-016",
+        "q52-fitre-017",
+        "q52-fitre-018",
+        "q52-fitre-019",
+        "q52-fitre-020",
+        "q52-kurban-021",
+        "q52-kurban-022",
+        "q52-kurban-023",
+        "q52-kurban-024",
+        "q52-kurban-025",
+        "q57-vakifgay",
+        "q57-vakfiyeterim",
+        "q57-vakfiyepersonel"
+      ],
+      "releaseApproved": 20
+    },
+    "history-012-20261129": {
+      "questionIds": [
+        "q51-ensar-001",
+        "q51-ensar-002",
+        "q51-ensar-003",
+        "q51-ensar-004",
+        "q51-ensar-005",
+        "q51-ensar-006",
+        "q51-ensar-007",
+        "q51-ensar-008",
+        "q51-muahat-009",
+        "q51-muahat-010",
+        "q51-muahat-011",
+        "q51-muahat-012",
+        "q51-muahat-013",
+        "q51-muahat-014",
+        "q51-muahat-015",
+        "q51-muahat-016",
+        "q56-akabe-yil1",
+        "q56-akabe-egitmen",
+        "q56-akabe-ikinci",
+        "q56-akabe-konum"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-012-20261129": {
+      "questionIds": [
+        "new74-prophets-005",
+        "new74-prophets-006",
+        "new74-prophets-007",
+        "new74-prophets-008",
+        "new74-prophets-009",
+        "new74-prophets-010",
+        "new74-prophets-011",
+        "new74-prophets-012",
+        "new74-prophets-013",
+        "new74-prophets-014",
+        "new74-prophets-015",
+        "new74-prophets-016",
+        "new74-prophets-017",
+        "new74-prophets-018",
+        "new74-prophets-019",
+        "new74-prophets-020",
+        "new74-prophets-021",
+        "new74-prophets-022",
+        "new74-prophets-023",
+        "new74-prophets-024"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-012-20261129": {
+      "questionIds": [
+        "q53-gasiye-034",
+        "q53-gasiye-035",
+        "q53-gasiye-036",
+        "q53-gasiye-037",
+        "q54-buruc-001",
+        "q54-buruc-002",
+        "q54-buruc-003",
+        "q54-buruc-004",
+        "q54-buruc-005",
+        "q54-buruc-006",
+        "q54-buruc-007",
+        "q54-tarik-008",
+        "q54-tarik-009",
+        "q54-tarik-010",
+        "q54-tarik-011",
+        "q54-tarik-012",
+        "q54-tarik-013",
+        "q54-tarik-014",
+        "q54-ala-015",
+        "q54-ala-016"
+      ],
+      "releaseApproved": 20
+    },
+    "general-011-20261129": {
+      "questionIds": [
+        "q49-kutub-028",
+        "q49-kutub-029",
+        "q49-kutub-030",
+        "q49-kutub-031",
+        "q49-kutub-032",
+        "q51-suffe-017",
+        "q51-suffe-018",
+        "q51-suffe-019",
+        "q51-suffe-020",
+        "q51-suffe-021",
+        "q51-suffe-022",
+        "q51-suffe-023",
+        "q51-suffe-024",
+        "q52-vakif-001",
+        "q52-vakif-002",
+        "q52-vakif-003",
+        "q52-vakif-004",
+        "q52-vakif-005",
+        "q52-sadaka-006",
+        "q52-sadaka-007"
+      ],
+      "releaseApproved": 20
+    },
+    "history-011-20261129": {
+      "questionIds": [
+        "q48-hicret-017",
+        "q48-hicret-018",
+        "q48-hicret-019",
+        "q48-hicret-020",
+        "q48-hicret-021",
+        "q48-hatice-036",
+        "q48-hatice-037",
+        "q48-hatice-038",
+        "q48-hatice-039",
+        "q48-hatice-040",
+        "q48-hatice-041",
+        "q48-hatice-042",
+        "q49-taberi-009",
+        "q49-taberi-010",
+        "q49-taberi-011",
+        "q49-taberi-012",
+        "q49-taberi-013",
+        "q49-taberi-014",
+        "q49-taberi-015",
+        "q49-taberi-016"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-011-20261129": {
+      "questionIds": [
+        "q61-meryem-secilme",
+        "q61-isa-incil",
+        "q61-isa-meryem",
+        "q61-isa-besik",
+        "q61-isa-kus",
+        "q61-isa-hekim",
+        "q61-isa-sofra",
+        "q61-isa-ahmed",
+        "q71-ilyas-baal",
+        "q71-ilyas-saffat",
+        "q71-ilyas-ilyasin",
+        "q71-elyesa-elisa",
+        "q71-elyesa-sad",
+        "q71-idris-iki",
+        "q71-idris-siddik",
+        "q71-idris-sabir",
+        "new74-prophets-001",
+        "new74-prophets-002",
+        "new74-prophets-003",
+        "new74-prophets-004"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-011-20261129": {
+      "questionIds": [
+        "q53-beled-014",
+        "q53-beled-015",
+        "q53-beled-016",
+        "q53-beled-017",
+        "q53-beled-018",
+        "q53-sems-019",
+        "q53-sems-020",
+        "q53-sems-021",
+        "q53-sems-022",
+        "q53-sems-023",
+        "q53-sems-024",
+        "q53-sems-025",
+        "q53-sems-026",
+        "q53-sems-027",
+        "q53-gasiye-028",
+        "q53-gasiye-029",
+        "q53-gasiye-030",
+        "q53-gasiye-031",
+        "q53-gasiye-032",
+        "q53-gasiye-033"
+      ],
+      "releaseApproved": 20
+    },
+    "general-010-20261129": {
+      "questionIds": [
+        "q48-ebu-hureyre-027",
+        "q48-ebu-hureyre-028",
+        "q49-biruni-002",
+        "q49-biruni-003",
+        "q49-biruni-004",
+        "q49-biruni-005",
+        "q49-biruni-006",
+        "q49-biruni-007",
+        "q49-biruni-008",
+        "q49-ihya-017",
+        "q49-ihya-018",
+        "q49-ihya-019",
+        "q49-ihya-020",
+        "q49-ihya-021",
+        "q49-ihya-022",
+        "q49-ihya-023",
+        "q49-ihya-024",
+        "q49-kutub-025",
+        "q49-kutub-026",
+        "q49-kutub-027"
+      ],
+      "releaseApproved": 20
+    },
+    "history-010-20261129": {
+      "questionIds": [
+        "q47-beyat-015",
+        "q47-beyat-016",
+        "q47-beyat-017",
+        "q47-beyat-018",
+        "q48-esma-001",
+        "q48-esma-002",
+        "q48-esma-003",
+        "q48-esma-004",
+        "q48-esma-005",
+        "q48-esma-006",
+        "q48-esma-007",
+        "q48-ummu-seleme-008",
+        "q48-ummu-seleme-009",
+        "q48-ummu-seleme-010",
+        "q48-ummu-seleme-011",
+        "q48-ummu-seleme-012",
+        "q48-ummu-seleme-013",
+        "q48-ummu-seleme-014",
+        "q48-hicret-015",
+        "q48-hicret-016"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-010-20261129": {
+      "questionIds": [
+        "q57-musadeniz",
+        "q57-davudzebur",
+        "q57-davudcalut",
+        "q61-hud-ad",
+        "q61-hud-ahkaf",
+        "q61-hud-firtina",
+        "q61-hud-sure",
+        "q61-hud-bina",
+        "q61-salihpeygamber-semud",
+        "q61-salihpeygamber-deve",
+        "q61-salihpeygamber-su",
+        "q61-salihpeygamber-zarar",
+        "q61-salihpeygamber-hocr",
+        "q61-salihpeygamber-birlik",
+        "q61-salihpeygamber-son",
+        "q61-meryem-annesi",
+        "q61-meryem-himaye",
+        "q61-meryem-ruya",
+        "q61-meryem-dogum",
+        "q61-meryem-sus"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-010-20261129": {
+      "questionIds": [
+        "q44-insirah-4",
+        "q44-insirah-5",
+        "q44-insirah-7",
+        "q44-insirah-8",
+        "q44-tin-2",
+        "q44-tin-3",
+        "q44-tin-6",
+        "q53-fecr-001",
+        "q53-fecr-002",
+        "q53-fecr-003",
+        "q53-fecr-004",
+        "q53-fecr-005",
+        "q53-fecr-006",
+        "q53-fecr-007",
+        "q53-fecr-008",
+        "q53-fecr-009",
+        "q53-beled-010",
+        "q53-beled-011",
+        "q53-beled-012",
+        "q53-beled-013"
+      ],
+      "releaseApproved": 20
+    },
+    "history-009-20261129": {
+      "questionIds": [
+        "learn-history-019",
+        "learn-women-007",
+        "learn-women-009",
+        "q45-biruni-konu",
+        "q45-biruni-yil",
+        "q45-biruni-sehir",
+        "q47-bedir-001",
+        "q47-bedir-002",
+        "q47-bedir-003",
+        "q47-bedir-004",
+        "q47-bedir-005",
+        "q47-bedir-006",
+        "q47-bedir-007",
+        "q47-hudeybiye-008",
+        "q47-hudeybiye-009",
+        "q47-hudeybiye-010",
+        "q47-hudeybiye-011",
+        "q47-hudeybiye-012",
+        "q47-hudeybiye-013",
+        "q47-beyat-014"
+      ],
+      "releaseApproved": 20
+    },
+    "general-009-20261129": {
+      "questionIds": [
+        "q47-hac-036",
+        "q47-hac-037",
+        "q47-hac-038",
+        "q47-hac-039",
+        "q47-hac-040",
+        "q47-vakfe-041",
+        "q47-vakfe-042",
+        "q47-vakfe-043",
+        "q47-vakfe-044",
+        "q47-teyemmum-045",
+        "q47-teyemmum-046",
+        "q47-teyemmum-047",
+        "q47-oruç-048",
+        "q47-oruç-049",
+        "q47-oruç-050",
+        "q48-ebu-hureyre-022",
+        "q48-ebu-hureyre-023",
+        "q48-ebu-hureyre-024",
+        "q48-ebu-hureyre-025",
+        "q48-ebu-hureyre-026"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-009-20261129": {
+      "questionIds": [
+        "q50-zekeriyya-022",
+        "q50-zekeriyya-023",
+        "q57-nuh950",
+        "q57-nuhalay",
+        "q57-nuhcift",
+        "q57-nuhogul",
+        "q57-yunuszun",
+        "q57-yunuskura",
+        "q57-yunusbitki",
+        "q57-yunuskavim",
+        "q57-yusufruya",
+        "q57-yusufzindan",
+        "q57-yusufgomlek",
+        "q57-yusufbagis",
+        "q57-suaybmed",
+        "q57-suaybolcu",
+        "q57-suaybeyke",
+        "q57-musaasa",
+        "q57-musayed",
+        "q57-musaharun"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-009-20261129": {
+      "questionIds": [
+        "q43-abese-25",
+        "q43-abese-29",
+        "q43-abese-32",
+        "q43-mutaffifin-1",
+        "q43-mutaffifin-2",
+        "q43-mutaffifin-4",
+        "q43-mutaffifin-9",
+        "q44-leyl-5",
+        "q44-leyl-8",
+        "q44-leyl-11",
+        "q44-leyl-12",
+        "q44-leyl-18",
+        "q44-leyl-20",
+        "q44-duha-3",
+        "q44-duha-4",
+        "q44-duha-6",
+        "q44-duha-9",
+        "q44-duha-10",
+        "q44-duha-11",
+        "q44-insirah-1"
+      ],
+      "releaseApproved": 20
+    },
+    "history-008-20261129": {
+      "questionIds": [
+        "learn-history-007",
+        "learn-history-008",
+        "learn-history-009",
+        "learn-history-011",
+        "learn-history-012",
+        "learn-history-013",
+        "learn-history-014",
+        "learn-history-015",
+        "learn-history-016",
+        "learn-history-017",
+        "learn-history-018",
+        "learn-history-020",
+        "learn-women-015",
+        "learn-women-016",
+        "learn-women-019",
+        "learn-women-024",
+        "learn-women-025",
+        "learn-women-026",
+        "learn-women-027",
+        "learn-women-028"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-008-20261129": {
+      "questionIds": [
+        "q50-hud-002",
+        "q50-hud-003",
+        "q50-hud-004",
+        "q50-hud-005",
+        "q50-suayb-006",
+        "q50-suayb-007",
+        "q50-suayb-008",
+        "q50-suayb-009",
+        "q50-suayb-010",
+        "q50-suayb-011",
+        "q50-lut-012",
+        "q50-lut-013",
+        "q50-lut-014",
+        "q50-lut-015",
+        "q50-lut-016",
+        "q50-zekeriyya-017",
+        "q50-zekeriyya-018",
+        "q50-zekeriyya-019",
+        "q50-zekeriyya-020",
+        "q50-zekeriyya-021"
+      ],
+      "releaseApproved": 20
+    },
+    "general-008-20261129": {
+      "questionIds": [
+        "learn-dua-019",
+        "learn-dua-020",
+        "learn-dua-011",
+        "learn-dua-015",
+        "learn-dua-014",
+        "q45-haldun-mukaddime",
+        "q45-haldun-umran",
+        "q45-haldun-bedevi",
+        "q45-haldun-ilim",
+        "q45-cezeri-kitap",
+        "q45-cezeri-saat",
+        "q45-cezeri-tulumba",
+        "q45-cezeri-amir",
+        "q45-ibnsina-kitap",
+        "q45-ibnsina-ilac",
+        "q45-ibnsina-organ",
+        "q45-ibnsina-recete",
+        "q45-harizmi-eser",
+        "q45-harizmi-donem",
+        "q47-hac-035"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-008-20261129": {
+      "questionIds": [
+        "q42-lokman-28",
+        "q42-lokman-29",
+        "q42-lokman-31",
+        "q42-lokman-34",
+        "q43-mulk-3",
+        "q43-mulk-8",
+        "q43-mulk-10",
+        "q43-mulk-13",
+        "q43-mulk-15",
+        "q43-mulk-30",
+        "q43-insan-3",
+        "q43-insan-8",
+        "q43-insan-9",
+        "q43-insan-12",
+        "q43-nebe-6",
+        "q43-nebe-8",
+        "q43-nebe-9",
+        "q43-nebe-10",
+        "q43-abese-1",
+        "q43-abese-24"
+      ],
+      "releaseApproved": 20
+    },
+    "history-007-20261129": {
+      "questionIds": [
+        "learn-women-008",
+        "learn-women-010",
+        "learn-women-011",
+        "learn-women-012",
+        "learn-women-013",
+        "learn-women-014",
+        "learn-women-017",
+        "learn-women-018",
+        "learn-women-020",
+        "learn-women-021",
+        "learn-women-022",
+        "learn-women-023",
+        "learn-women-029",
+        "learn-women-030",
+        "learn-history-001",
+        "learn-history-002",
+        "learn-history-003",
+        "learn-history-004",
+        "learn-history-005",
+        "learn-history-006"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-007-20261129": {
+      "questionIds": [
+        "q47-nuh-021",
+        "q47-nuh-022",
+        "q47-nuh-023",
+        "q47-nuh-024",
+        "q47-suleyman-025",
+        "q47-suleyman-026",
+        "q47-suleyman-027",
+        "q47-suleyman-028",
+        "q47-suleyman-029",
+        "q47-harun-030",
+        "q47-harun-031",
+        "q47-musa-033",
+        "q47-musa-034",
+        "q48-yusuf-029",
+        "q48-yusuf-031",
+        "q48-yusuf-032",
+        "q48-yusuf-033",
+        "q48-yusuf-034",
+        "q48-yusuf-035",
+        "q50-hud-001"
+      ],
+      "releaseApproved": 20
+    },
+    "general-007-20261129": {
+      "questionIds": [
+        "learn-dua-010",
+        "learn-dua-013",
+        "learn-dua-024",
+        "learn-dua-012",
+        "learn-dua-016",
+        "learn-dua-021",
+        "learn-dua-023",
+        "learn-dua-026",
+        "learn-dua-028",
+        "learn-dua-029",
+        "learn-dua-030",
+        "user200-103",
+        "user200-106",
+        "user200-107",
+        "user200-115",
+        "user200-118",
+        "user200-119",
+        "learn-dua-017",
+        "learn-dua-027",
+        "learn-dua-018"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-007-20261129": {
+      "questionIds": [
+        "learn-akaid-012",
+        "learn-akaid-005",
+        "learn-akaid-011",
+        "learn-akaid-013",
+        "learn-akaid-014",
+        "learn-akaid-008",
+        "learn-akaid-016",
+        "learn-akaid-020",
+        "learn-akaid-003",
+        "learn-akaid-015",
+        "learn-akaid-004",
+        "learn-akaid-010",
+        "learn-akaid-002",
+        "learn-akaid-001",
+        "learn-akaid-007",
+        "learn-akaid-017",
+        "q42-lokman-16",
+        "q42-lokman-17",
+        "q42-lokman-20",
+        "q42-lokman-27"
+      ],
+      "releaseApproved": 20
+    },
+    "general-006-20261129": {
+      "questionIds": [
+        "v13-general-001",
+        "v13-general-002",
+        "v13-general-003",
+        "v13-general-004",
+        "v13-general-005",
+        "v13-general-006",
+        "v13-general-007",
+        "v13-general-008",
+        "v13-general-009",
+        "v13-general-010",
+        "v13-general-011",
+        "v13-general-012",
+        "learn-dua-022",
+        "learn-dua-025",
+        "learn-dua-001",
+        "learn-dua-002",
+        "learn-dua-003",
+        "learn-dua-007",
+        "learn-dua-008",
+        "learn-dua-009"
+      ],
+      "releaseApproved": 20
+    },
+    "history-006-20261129": {
+      "questionIds": [
+        "v12-history-010",
+        "v12-history-011",
+        "v12-history-012",
+        "v13-history-001",
+        "v13-history-002",
+        "v13-history-003",
+        "v13-history-004",
+        "v13-history-005",
+        "v13-history-006",
+        "v13-history-007",
+        "v13-history-008",
+        "v13-history-009",
+        "v13-history-010",
+        "v13-history-011",
+        "v13-history-012",
+        "learn-women-002",
+        "learn-women-003",
+        "learn-women-004",
+        "learn-women-005",
+        "learn-women-006"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-006-20261129": {
+      "questionIds": [
+        "v12-prophets-009",
+        "v12-prophets-010",
+        "v12-prophets-011",
+        "v12-prophets-012",
+        "v12-prophets-013",
+        "v13-prophets-001",
+        "v13-prophets-002",
+        "v13-prophets-003",
+        "v13-prophets-004",
+        "v13-prophets-005",
+        "v13-prophets-006",
+        "v13-prophets-007",
+        "v13-prophets-008",
+        "v13-prophets-009",
+        "v13-prophets-010",
+        "v13-prophets-011",
+        "v13-prophets-012",
+        "v13-prophets-013",
+        "q47-nuh-019",
+        "q47-nuh-020"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-006-20261129": {
+      "questionIds": [
+        "v12-quran-008",
+        "v12-quran-009",
+        "v12-quran-010",
+        "v12-quran-011",
+        "v12-quran-012",
+        "v12-quran-013",
+        "v13-quran-001",
+        "v13-quran-002",
+        "v13-quran-003",
+        "v13-quran-004",
+        "v13-quran-005",
+        "v13-quran-006",
+        "v13-quran-007",
+        "v13-quran-008",
+        "v13-quran-009",
+        "v13-quran-010",
+        "v13-quran-011",
+        "v13-quran-012",
+        "v13-quran-013",
+        "learn-akaid-009"
+      ],
+      "releaseApproved": 20
+    },
+    "general-005-20261129": {
+      "questionIds": [
+        "v11-general-004",
+        "v11-general-005",
+        "v11-general-006",
+        "v11-general-007",
+        "v11-general-008",
+        "v11-general-009",
+        "v11-general-010",
+        "v11-general-012",
+        "v12-general-001",
+        "v12-general-002",
+        "v12-general-003",
+        "v12-general-004",
+        "v12-general-005",
+        "v12-general-006",
+        "v12-general-007",
+        "v12-general-008",
+        "v12-general-009",
+        "v12-general-010",
+        "v12-general-011",
+        "v12-general-012"
+      ],
+      "releaseApproved": 20
+    },
+    "history-005-20261129": {
+      "questionIds": [
+        "v11-history-002",
+        "v11-history-003",
+        "v11-history-004",
+        "v11-history-005",
+        "v11-history-006",
+        "v11-history-007",
+        "v11-history-008",
+        "v11-history-009",
+        "v11-history-010",
+        "v11-history-011",
+        "v11-history-012",
+        "v12-history-001",
+        "v12-history-002",
+        "v12-history-003",
+        "v12-history-004",
+        "v12-history-005",
+        "v12-history-006",
+        "v12-history-007",
+        "v12-history-008",
+        "v12-history-009"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-005-20261129": {
+      "questionIds": [
+        "v11-prophets-002",
+        "v11-prophets-003",
+        "v11-prophets-004",
+        "v11-prophets-005",
+        "v11-prophets-006",
+        "v11-prophets-007",
+        "v11-prophets-008",
+        "v11-prophets-009",
+        "v11-prophets-010",
+        "v11-prophets-011",
+        "v11-prophets-012",
+        "v11-prophets-013",
+        "v12-prophets-001",
+        "v12-prophets-002",
+        "v12-prophets-003",
+        "v12-prophets-004",
+        "v12-prophets-005",
+        "v12-prophets-006",
+        "v12-prophets-007",
+        "v12-prophets-008"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-005-20261129": {
+      "questionIds": [
+        "v10-quran-012",
+        "v11-quran-002",
+        "v11-quran-003",
+        "v11-quran-004",
+        "v11-quran-005",
+        "v11-quran-006",
+        "v11-quran-007",
+        "v11-quran-008",
+        "v11-quran-009",
+        "v11-quran-010",
+        "v11-quran-011",
+        "v11-quran-012",
+        "v11-quran-013",
+        "v12-quran-001",
+        "v12-quran-002",
+        "v12-quran-003",
+        "v12-quran-004",
+        "v12-quran-005",
+        "v12-quran-006",
+        "v12-quran-007"
+      ],
+      "releaseApproved": 20
+    },
+    "history-004-20261129": {
+      "questionIds": [
+        "v9-history-006",
+        "v9-history-007",
+        "v9-history-008",
+        "v9-history-009",
+        "v9-history-010",
+        "v10-history-001",
+        "v10-history-002",
+        "v10-history-003",
+        "v10-history-004",
+        "v10-history-005",
+        "v10-history-006",
+        "v10-history-007",
+        "v10-history-008",
+        "v10-history-009",
+        "v10-history-010",
+        "v10-history-011",
+        "v10-history-012",
+        "v10-history-013",
+        "v10-history-014",
+        "v11-history-001"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-004-20261129": {
+      "questionIds": [
+        "v9-prophets-006",
+        "v9-prophets-007",
+        "v9-prophets-008",
+        "v9-prophets-009",
+        "v9-prophets-010",
+        "v10-prophets-001",
+        "v10-prophets-002",
+        "v10-prophets-003",
+        "v10-prophets-004",
+        "v10-prophets-005",
+        "v10-prophets-006",
+        "v10-prophets-007",
+        "v10-prophets-008",
+        "v10-prophets-009",
+        "v10-prophets-010",
+        "v10-prophets-011",
+        "v10-prophets-012",
+        "v10-prophets-013",
+        "v10-prophets-014",
+        "v11-prophets-001"
+      ],
+      "releaseApproved": 20
+    },
+    "general-004-20261129": {
+      "questionIds": [
+        "v9-general-008",
+        "v9-general-009",
+        "v9-general-010",
+        "v10-general-001",
+        "v10-general-002",
+        "v10-general-003",
+        "v10-general-004",
+        "v10-general-005",
+        "v10-general-006",
+        "v10-general-007",
+        "v10-general-008",
+        "v10-general-009",
+        "v10-general-010",
+        "v10-general-011",
+        "v10-general-012",
+        "v10-general-013",
+        "v10-general-014",
+        "v11-general-001",
+        "v11-general-002",
+        "v11-general-003"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-004-20261129": {
+      "questionIds": [
+        "v9-quran-002",
+        "v9-quran-003",
+        "v9-quran-004",
+        "v9-quran-005",
+        "v9-quran-006",
+        "v9-quran-007",
+        "v9-quran-008",
+        "v9-quran-009",
+        "v9-quran-010",
+        "v10-quran-001",
+        "v10-quran-002",
+        "v10-quran-003",
+        "v10-quran-004",
+        "v10-quran-005",
+        "v10-quran-006",
+        "v10-quran-007",
+        "v10-quran-008",
+        "v10-quran-009",
+        "v10-quran-010",
+        "v10-quran-011"
+      ],
+      "releaseApproved": 20
+    },
+    "history-003-20261129": {
+      "questionIds": [
+        "e150-history-029",
+        "e150-history-032",
+        "e150-history-033",
+        "e150-history-034",
+        "e150-history-035",
+        "v7-history-001",
+        "v7-history-002",
+        "v7-history-003",
+        "v7-history-004",
+        "v7-history-005",
+        "v8-history-001",
+        "v8-history-002",
+        "v8-history-003",
+        "v8-history-004",
+        "v8-history-005",
+        "v9-history-001",
+        "v9-history-002",
+        "v9-history-003",
+        "v9-history-004",
+        "v9-history-005"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-003-20261129": {
+      "questionIds": [
+        "e150-prophets-035",
+        "e150-prophets-036",
+        "e150-prophets-037",
+        "e150-prophets-039",
+        "e150-prophets-040",
+        "v7-prophets-001",
+        "v7-prophets-002",
+        "v7-prophets-003",
+        "v7-prophets-004",
+        "v7-prophets-005",
+        "v8-prophets-001",
+        "v8-prophets-002",
+        "v8-prophets-003",
+        "v8-prophets-004",
+        "v8-prophets-005",
+        "v9-prophets-001",
+        "v9-prophets-002",
+        "v9-prophets-003",
+        "v9-prophets-004",
+        "v9-prophets-005"
+      ],
+      "releaseApproved": 20
+    },
+    "general-003-20261129": {
+      "questionIds": [
+        "e150-general-033",
+        "e150-general-034",
+        "e150-general-035",
+        "v7-general-001",
+        "v7-general-002",
+        "v7-general-003",
+        "v7-general-004",
+        "v7-general-005",
+        "v8-general-001",
+        "v8-general-002",
+        "v8-general-003",
+        "v8-general-004",
+        "v8-general-005",
+        "v9-general-001",
+        "v9-general-002",
+        "v9-general-003",
+        "v9-general-004",
+        "v9-general-005",
+        "v9-general-006",
+        "v9-general-007"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-003-20261129": {
+      "questionIds": [
+        "quran-meaning-v72-035",
+        "quran-meaning-v72-036",
+        "quran-meaning-v72-037",
+        "quran-meaning-v72-038",
+        "e150-quran-031",
+        "e150-quran-033",
+        "e150-quran-035",
+        "e150-quran-037",
+        "e150-quran-039",
+        "v7-quran-001",
+        "v7-quran-002",
+        "v7-quran-003",
+        "v7-quran-004",
+        "v7-quran-005",
+        "v8-quran-001",
+        "v8-quran-002",
+        "v8-quran-003",
+        "v8-quran-004",
+        "v8-quran-005",
+        "v9-quran-001"
+      ],
+      "releaseApproved": 20
+    },
+    "general-002-20261129": {
+      "questionIds": [
+        "e150-general-008",
+        "e150-general-011",
+        "e150-general-012",
+        "e150-general-013",
+        "e150-general-014",
+        "e150-general-015",
+        "e150-general-016",
+        "e150-general-017",
+        "e150-general-018",
+        "e150-general-020",
+        "e150-general-021",
+        "e150-general-022",
+        "e150-general-023",
+        "e150-general-025",
+        "e150-general-027",
+        "e150-general-028",
+        "e150-general-029",
+        "e150-general-030",
+        "e150-general-031",
+        "e150-general-032"
+      ],
+      "releaseApproved": 20
+    },
+    "history-002-20261129": {
+      "questionIds": [
+        "e150-history-006",
+        "e150-history-007",
+        "e150-history-009",
+        "e150-history-010",
+        "e150-history-011",
+        "e150-history-012",
+        "e150-history-013",
+        "e150-history-014",
+        "e150-history-015",
+        "e150-history-016",
+        "e150-history-017",
+        "e150-history-018",
+        "e150-history-019",
+        "e150-history-020",
+        "e150-history-021",
+        "e150-history-023",
+        "e150-history-024",
+        "e150-history-025",
+        "e150-history-026",
+        "e150-history-028"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-001-20261129": {
+      "questionIds": [
+        "quran-002",
+        "quran-003",
+        "quran-005",
+        "quran-006",
+        "quran-007",
+        "quran-008",
+        "quran-009",
+        "quran-011",
+        "quran-012",
+        "quran-013",
+        "pilot-quran-001",
+        "pilot-quran-002",
+        "pilot-quran-003",
+        "pilot-quran-004",
+        "quran-meaning-v72-001",
+        "quran-meaning-v72-002",
+        "quran-meaning-v72-004",
+        "quran-meaning-v72-006",
+        "quran-meaning-v72-007",
+        "quran-meaning-v72-008"
+      ],
+      "releaseApproved": 20
+    },
+    "quran-002-20261129": {
+      "questionIds": [
+        "quran-meaning-v72-009",
+        "quran-meaning-v72-011",
+        "quran-meaning-v72-012",
+        "quran-meaning-v72-014",
+        "quran-meaning-v72-015",
+        "quran-meaning-v72-017",
+        "quran-meaning-v72-019",
+        "quran-meaning-v72-020",
+        "quran-meaning-v72-021",
+        "quran-meaning-v72-022",
+        "quran-meaning-v72-023",
+        "quran-meaning-v72-024",
+        "quran-meaning-v72-025",
+        "quran-meaning-v72-026",
+        "quran-meaning-v72-027",
+        "quran-meaning-v72-028",
+        "quran-meaning-v72-029",
+        "quran-meaning-v72-030",
+        "quran-meaning-v72-032",
+        "quran-meaning-v72-033"
+      ],
+      "releaseApproved": 20
+    },
+    "general-001-20261129": {
+      "questionIds": [
+        "general-001",
+        "general-002",
+        "general-003",
+        "general-004",
+        "general-005",
+        "general-006",
+        "general-007",
+        "general-008",
+        "general-009",
+        "general-010",
+        "general-011",
+        "general-012",
+        "pilot-general-001",
+        "pilot-general-002",
+        "pilot-general-003",
+        "pilot-general-004",
+        "e150-general-001",
+        "e150-general-002",
+        "e150-general-005",
+        "e150-general-007"
+      ],
+      "releaseApproved": 20
+    },
+    "history-001-20261129": {
+      "questionIds": [
+        "history-001",
+        "history-002",
+        "history-004",
+        "history-005",
+        "history-006",
+        "history-007",
+        "history-008",
+        "history-009",
+        "history-010",
+        "history-011",
+        "history-012",
+        "pilot-history-001",
+        "pilot-history-002",
+        "pilot-history-003",
+        "pilot-history-004",
+        "e150-history-001",
+        "e150-history-002",
+        "e150-history-003",
+        "e150-history-004",
+        "e150-history-005"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-001-20261129": {
+      "questionIds": [
+        "prophets-001",
+        "prophets-003",
+        "prophets-004",
+        "prophets-005",
+        "prophets-006",
+        "prophets-007",
+        "prophets-008",
+        "prophets-009",
+        "prophets-010",
+        "prophets-011",
+        "prophets-012",
+        "prophets-013",
+        "pilot-prophets-001",
+        "pilot-prophets-002",
+        "pilot-prophets-003",
+        "pilot-prophets-004",
+        "e150-prophets-001",
+        "e150-prophets-003",
+        "e150-prophets-004",
+        "e150-prophets-005"
+      ],
+      "releaseApproved": 20
+    },
+    "prophets-002-20261129": {
+      "questionIds": [
+        "e150-prophets-007",
+        "e150-prophets-008",
+        "e150-prophets-010",
+        "e150-prophets-011",
+        "e150-prophets-012",
+        "e150-prophets-013",
+        "e150-prophets-014",
+        "e150-prophets-015",
+        "e150-prophets-016",
+        "e150-prophets-017",
+        "e150-prophets-020",
+        "e150-prophets-021",
+        "e150-prophets-024",
+        "e150-prophets-025",
+        "e150-prophets-026",
+        "e150-prophets-028",
+        "e150-prophets-030",
+        "e150-prophets-031",
+        "e150-prophets-032",
+        "e150-prophets-034"
+      ],
+      "releaseApproved": 20
+    }
+  },
+  "editorialFlags": [
+    {
+      "id": "new74-quran-351",
+      "note": "Emphatic Arabic ta is disambiguated as ṭā, retaining the canonical list and option key; native font and screen-reader review pending."
+    },
+    {
+      "id": "new74-quran-363",
+      "note": "Compared with the TDV Teshil entry, whose short definition mentions softening hamzah towards ha. This is a source-specific definition, not independent validation of all pedagogical formulations."
+    },
+    {
+      "id": "new74-quran-344",
+      "note": "Salat relating to Allah and angels is rendered as honouring/blessings rather than treating Allah as performing ritual prayer; theological terminology needs editorial approval."
+    },
+    {
+      "id": "new74-general-323",
+      "note": "Keeps the harm-related concession separate from later compensation rules, which differ among legal schools."
+    },
+    {
+      "id": "new74-quran-250",
+      "note": "The flags comparison is explicitly attributed to the named Turkish rendering, not substituted with the mountains wording familiar from other translations. Requires source-focused editorial review."
+    },
+    {
+      "id": "new74-quran-238",
+      "note": "Specialist waqf terminology retained as technical terms to avoid giving away a definition-based answer; pronunciation and cross-language difficulty remain pending."
+    },
+    {
+      "id": "new74-general-233",
+      "note": "Legal terminology is translated without providing a medical diagnosis; the source qualification about medical assessment is retained."
+    },
+    {
+      "id": "new74-history-209",
+      "note": "All four specialist tool names remain transliterations; defining only the correct tool in its option would reveal the answer. Review cross-language difficulty."
+    },
+    {
+      "id": "new74-quran-143",
+      "note": "Retains the named Diyanet rendering of wudu; do not generalise its wording into consensus across schools."
+    },
+    {
+      "id": "new74-general-125",
+      "note": "Waḍi’ah (الوضيعة, below-cost sale) stays distinct from Wadi’ah (الوديعة, safekeeping). Primary source comparison recorded; review font/VoiceOver and terminology before release."
+    },
+    {
+      "id": "new74-general-129",
+      "note": "Retains the child-protection and family-tracing context; the term is not a judgment on the child’s worth."
+    },
+    {
+      "id": "new74-general-140",
+      "note": "Nafaqah is not restricted to post-divorce maintenance."
+    },
+    {
+      "id": "new74-history-132",
+      "note": "Literary genre classification does not authenticate every saint narrative."
+    },
+    {
+      "id": "new74-history-147",
+      "note": "Historical tested remedies are not current treatment advice."
+    },
+    {
+      "id": "new74-prophets-309",
+      "note": "Preserves narrator-specific eleven rakahs and excludes a universal obligatory Tarawih count."
+    },
+    {
+      "id": "new74-prophets-318",
+      "note": "Preserves the circumstance-specific meat-storage instruction and later permission when need changed."
+    },
+    {
+      "id": "new74-prophets-319",
+      "note": "Preserves the capable traveller’s choice and the separate caveat about harm."
+    },
+    {
+      "id": "new74-quran-089",
+      "note": "Preserves measured response to gains/losses without treating all human grief or happiness as forbidden."
+    },
+    {
+      "id": "new74-quran-096",
+      "note": "Thirty months is the combined pregnancy/weaning total, not gestation alone."
+    },
+    {
+      "id": "new74-general-108",
+      "note": "Declaring attribution and granting transmission authority remain distinct; the disputed authority question is retained."
+    },
+    {
+      "id": "new74-general-114",
+      "note": "Gharib Al-Hadith concerns vocabulary, not the chain-count or authenticity classification of an individual gharib narration."
+    },
+    {
+      "id": "new74-general-117",
+      "note": "Preserves the source’s stated Muslim/Bukhari comparison and non-tadlis qualification; review the full specialist conditions before release."
+    },
+    {
+      "id": "new74-general-120",
+      "note": "Retains discernment rather than asserting a fixed universal age for hearing hadith."
+    },
+    {
+      "id": "new74-prophets-288",
+      "note": "The prophet in the ant narrative remains unnamed; no identity is invented."
+    },
+    {
+      "id": "new74-prophets-289",
+      "note": "Preserves the circumstance-specific stray-camel distinction rather than a universal application in every age."
+    },
+    {
+      "id": "new74-prophets-301",
+      "note": "Preserves ritual versus physical impurity; janabah does not become physical contamination."
+    },
+    {
+      "id": "new74-quran-065",
+      "note": "Preserves some people and the explicit caveat against generalizing one condition to all elderly people."
+    },
+    {
+      "id": "new74-quran-076",
+      "note": "Preserves metaphorical inability to grasp truth; physical visual disability is not described as a moral fault."
+    },
+    {
+      "id": "new74-quran-079",
+      "note": "Preserves the metaphorical afterlife trade and the explicit exclusion of a worldly profit guarantee."
+    },
+    {
+      "id": "new74-general-083",
+      "note": "Maqtu concerns attribution to a Successor; munqati concerns a broken chain and is distinct."
+    },
+    {
+      "id": "new74-general-087",
+      "note": "Musalsal describes repeated transmission features and does not guarantee authenticity."
+    },
+    {
+      "id": "new74-general-092",
+      "note": "Retains the source’s weak grading of the report used to encourage forty-hadith collections."
+    },
+    {
+      "id": "new74-general-097",
+      "note": "Preserves Ibn Hajar-specific dot-change terminology and earlier synonymous usage."
+    },
+    {
+      "id": "new74-general-099",
+      "note": "Review shudhudh as technical anomalous contradiction and illah as hidden defect; no change to the canonical key."
+    },
+    {
+      "id": "new74-history-095",
+      "note": "Preserves uncertainty about the architect and proposed alternatives rather than inventing a definite attribution."
+    },
+    {
+      "id": "new74-history-105",
+      "note": "Sherefe is a specialist architectural label; review consistency and English-learner difficulty before release."
+    },
+    {
+      "id": "new74-prophets-269",
+      "note": "Preserves the account’s consent principle without claiming every school’s marriage-law details are identical."
+    },
+    {
+      "id": "new74-prophets-277",
+      "note": "Preserves the explicit statement that no harm was actually done to the child in the judgment narrative."
+    },
+    {
+      "id": "new74-prophets-278",
+      "note": "Preserves rejection of belittling ancestry or skin color, not an endorsement of the reported insult."
+    },
+    {
+      "id": "new74-quran-043",
+      "note": "Preserves the anti-transgression limit in its warfare context; not a general call to violence."
+    },
+    {
+      "id": "new74-quran-047",
+      "note": "Preserves the explicit rejection of a blanket judgment about the People of the Book."
+    },
+    {
+      "id": "new74-quran-053",
+      "note": "Retains the three-day fallback after material expiation options; no cross-school detail or additional rule is invented."
+    },
+    {
+      "id": "new74-general-068",
+      "note": "Distinguishes capacity to hold rights/bear obligations from personal capacity to carry out legal acts."
+    },
+    {
+      "id": "new74-general-072",
+      "note": "Rahn provides security; it does not automatically transfer ownership on default."
+    },
+    {
+      "id": "new74-general-074",
+      "note": "Gharar is not every commercial risk; preserve the source qualification."
+    },
+    {
+      "id": "new74-general-081",
+      "note": "Marfu classifies attribution, not authenticity; do not substitute sahih."
+    },
+    {
+      "id": "new74-history-072",
+      "note": "Al-Azhar’s student riwaqs have a specialized sense distinct from an ordinary courtyard arcade."
+    },
+    {
+      "id": "new74-history-080",
+      "note": "Retains the chronology-based objection to an attribution, not an assertion that Al-Razi never practiced medicine."
+    },
+    {
+      "id": "new74-prophets-250",
+      "note": "Retains the fairness principle without collapsing all gift-law details into one ruling."
+    },
+    {
+      "id": "new74-prophets-257",
+      "note": "Delicate glass paraphrases the source’s crystal metaphor; no new quoted English hadith text or citation is invented."
+    },
+    {
+      "id": "new74-prophets-267",
+      "note": "Retains the distinction between hearing a rightful claim and endorsing insults or injustice."
+    },
+    {
+      "id": "new74-quran-023",
+      "note": "Crops and offspring renders the source’s products/generations phrase in context; no change to the option identity."
+    },
+    {
+      "id": "new74-quran-029",
+      "note": "Retains the explicit rejection of mistreatment; reconciliation is not presented as permission for abuse."
+    },
+    {
+      "id": "new74-quran-033",
+      "note": "Allies renders mutual wilayah in this context; it does not add a separate legal-guardianship ruling."
+    },
+    {
+      "id": "new74-quran-036",
+      "note": "Preserves the source’s explicit exclusion of the disputed speaker-identification issue."
+    },
+    {
+      "id": "new74-general-045",
+      "note": "Preserves the distinction between showing off as an intention and a deed merely being visible."
+    },
+    {
+      "id": "new74-general-051",
+      "note": "Istihsan is evidence-based preference, not arbitrary liking; schools differ."
+    },
+    {
+      "id": "new74-general-056",
+      "note": "Ahad is a transmission-count category, not a synonym for single-narrator or weak."
+    },
+    {
+      "id": "new74-general-060",
+      "note": "Preserves certainty/strong probability and cross-school scope; remote possibility alone is not enough."
+    },
+    {
+      "id": "new74-history-058",
+      "note": "Fez is the city intended by Turkish Fas, not Morocco as a country; all options remain cities."
+    },
+    {
+      "id": "new74-history-059",
+      "note": "Retains attribution to the named historical account about the 859 foundation; not a claim resolving every historiographical debate."
+    },
+    {
+      "id": "new74-prophets-228",
+      "note": "Retains the illustrative thirds as a narrative practice, not a compulsory charitable ratio."
+    },
+    {
+      "id": "new74-prophets-233",
+      "note": "Preserves the explicit caveat against claiming every prophet necessarily had children."
+    },
+    {
+      "id": "new74-prophets-239",
+      "note": "Preserves the conditional/hypothetical nature; no claim that the Prophet fabricated revelation."
+    },
+    {
+      "id": "new74-quran-003",
+      "note": "Retains the officials/illicit-benefit mechanism in the frozen source; do not widen the statement to every legitimate payment."
+    },
+    {
+      "id": "new74-quran-012",
+      "note": "Preserves the life-saving comparison without inventing or omitting an alleged new textual quotation."
+    },
+    {
+      "id": "new74-quran-020",
+      "note": "The question isolates the stated advice to ask people of knowledge; full verse context requires separate review."
+    },
+    {
+      "id": "new74-general-031",
+      "note": "Preserves distinct Hanafi versus Maliki/Shafii/Hanbali rulings; no uniform-school assertion."
+    },
+    {
+      "id": "new74-general-032",
+      "note": "Khuffs is a specific technical category, not every ordinary shoe; conditions must not be generalized."
+    },
+    {
+      "id": "new74-general-033",
+      "note": "Retains the source-specific start point and resident/traveller periods, with the explicit cross-school fatwa limitation."
+    },
+    {
+      "id": "new74-history-028",
+      "note": "True kundekari is specified; do not extend the no-nails/no-glue claim to imitations."
+    },
+    {
+      "id": "new74-history-034",
+      "note": "Retains changing ribat functions over time, not a single universal definition."
+    },
+    {
+      "id": "new74-prophets-214",
+      "note": "Preserves the explicit positive subgroup; do not generalize a negative judgment to an entire people."
+    },
+    {
+      "id": "q71-sure-medenim",
+      "note": "Uses the common chronological criterion around the Hijrah, not geographical revelation location."
+    },
+    {
+      "id": "q71-sure-28",
+      "note": "Preserves the common 86/28 classification and the existence of scholarly differences."
+    },
+    {
+      "id": "q71-mushaf-cuz",
+      "note": "Riba retains the technical source concept; the prompt is not individualized financial advice or a claim that every commercial transaction is lawful."
+    },
+    {
+      "id": "new74-general-003",
+      "note": "Restricted explicitly to Hanafi terminology; do not universalize the definition of masbuq."
+    },
+    {
+      "id": "new74-general-008",
+      "note": "Retains the majority-definition qualification concerning deferred delivery in salam."
+    },
+    {
+      "id": "new74-general-010",
+      "note": "Ariyah returns the same object; qard returns an equivalent. Do not conflate these contracts."
+    },
+    {
+      "id": "new74-history-015",
+      "note": "Named Mesnevi entry supports the source’s scribe/first-halife wording; the Selahaddin-i Zerkub entry gives succession/deputy chronology. Keep the source question unchanged and seek editorial review of the unqualified first-successor wording."
+    },
+    {
+      "id": "new74-history-024",
+      "note": "Uses the technical Arabic-derived artist labels to avoid revealing the answer through an explanatory English title; preserve review of language difficulty."
+    },
+    {
+      "id": "new74-prophets-193",
+      "note": "Preserves evidence and procedural-condition caveats; the translation is not advice to impose punishment without due proof."
+    },
+    {
+      "id": "new74-prophets-201",
+      "note": "Retains the report-specific one-third share and the caveat that detailed bequest rules are separate."
+    },
+    {
+      "id": "new74-prophets-205",
+      "note": "Retains the conscience-based description and the explicit limit that this does not override established religious rulings."
+    },
+    {
+      "id": "new74-prophets-207",
+      "note": "The magician claim is explicitly Pharaoh’s leaders’ accusation, not an assertion by the narrator about Musa."
+    },
+    {
+      "id": "q67-ankebut-36",
+      "note": "Khalifah retains the source term rather than choosing among theological interpretations such as deputy or successor; requires terminology review."
+    },
+    {
+      "id": "q71-kurban-cins",
+      "note": "Retains the distinction between validity and reported preference; species-specific age and health rules are not changed by sex."
+    },
+    {
+      "id": "q71-kurban-sahip",
+      "note": "Preserves the customary, flexible three-part distribution and excludes separate vowed/expiatory sacrifice rules."
+    },
+    {
+      "id": "new74-general-001",
+      "note": "Istikharah is asking for good, not guaranteed knowledge of the unseen; no promise of dream revelation is added."
+    },
+    {
+      "id": "new74-prophets-170",
+      "note": "Preserves the source caveat connecting this passage to later related verses; not a universal independent ruling on seeking forgiveness."
+    },
+    {
+      "id": "new74-prophets-179",
+      "note": "Preserves the stated hasan gharib grading attributed to Al-Tirmidhi; no upgrading to sahih or invented reference."
+    },
+    {
+      "id": "q67-kasas-88",
+      "note": "Allah Himself follows the Turkish source zat wording; it is a paraphrase, not a quotation of an authorised English rendering or a new interpretation of divine attributes."
+    },
+    {
+      "id": "q70-safii-dogum",
+      "note": "Preserves the named source’s preference for Gaza and its acknowledgement of the Ashkelon account."
+    },
+    {
+      "id": "q70-malik-b-enes-amel",
+      "note": "Amal ahl Al-Madinah is a specialist label; do not conflate it with general consensus or customary practice."
+    },
+    {
+      "id": "q69-ebueyyubelensari-istanbul",
+      "note": "Constantinople (Istanbul) identifies the same city as the Turkish source with the historical English name; no target city or question identity changes."
+    },
+    {
+      "id": "new74-prophets-149",
+      "note": "Uff is retained as the reported expression of annoyance; the distractor greetings are translated by meaning."
+    },
+    {
+      "id": "new74-prophets-152",
+      "note": "Preserves the report-specific distinction about intentional arrogance; not a general ruling across legal schools."
+    },
+    {
+      "id": "new74-prophets-160",
+      "note": "Retains the narrator-specific count of one hundred and the source caveat about other reports."
+    },
+    {
+      "id": "new74-prophets-167",
+      "note": "The exception in Yaqub’s requested promise is retained; no unconditional legal obligation is added."
+    },
+    {
+      "id": "q66-meryem-16",
+      "note": "Sign renders the source term delil in context; retain the two explicit qualities without claiming an authorised English verse quotation."
+    },
+    {
+      "id": "q68-sunen-konu",
+      "note": "Retains attribution to the named encyclopedia’s historical account rather than making an unqualified universal priority claim."
+    },
+    {
+      "id": "q68-nesai-vefat",
+      "note": "Preserves the qualified 915 account and mentions the alternative 916 account; do not flatten to an undisputed date."
+    },
+    {
+      "id": "new74-prophets-128",
+      "note": "Wisdom is surrounding context in the question; compassion and purity are the two requested qualities. Review the 19:12–13 context."
+    },
+    {
+      "id": "q66-neml-16",
+      "note": "Follows the named Kur’an Yolu rendering of succession; no independent legal conclusion about inheritance is added."
+    },
+    {
+      "id": "q66-neml-18",
+      "note": "Follows the named Turkish rendering of rushd as right thinking; not a quotation from an English Qur’an edition."
+    },
+    {
+      "id": "q66-neml-39",
+      "note": "Financial-obligation wording paraphrases the Turkish source without presenting it as a verbatim English verse translation; requires editorial review."
+    },
+    {
+      "id": "q68-hadis-fiili",
+      "note": "Uses the technical label in the prompt so that translating it as hadith of action does not give away the answer."
+    },
+    {
+      "id": "q68-hadis-takriri",
+      "note": "Uses the technical label in the prompt rather than giving away the answer with tacit approval."
+    },
+    {
+      "id": "q68-hadis-riayet",
+      "note": "Retains the source-specific term fam-i muhsin as a technical label; the answer explains a qualified reciter, not an exegete."
+    },
+    {
+      "id": "q68-sitte-eser",
+      "note": "English translations of collective titles may make the numerical cue easier than the Arabic-derived Turkish labels; review difficulty before release."
+    },
+    {
+      "id": "q64-medine-eski",
+      "note": "Mistar, hokka, makta and divit are intentionally retained specialist tool names. Review English-learner difficulty before release."
+    },
+    {
+      "id": "q64-medine-ensar",
+      "note": "Riqa is the historical script in the source, not the modern Riqah shorthand script; review transliteration and learner difficulty."
+    },
+    {
+      "id": "q66-kehf-9",
+      "note": "Al-Raqim is retained as a name; do not resolve its disputed identification in translation."
+    },
+    {
+      "id": "q66-kehf-25",
+      "note": "Retains both interpretations noted by the named Turkish commentary; the question asks the textual numbers, not an unqualified historical duration."
+    },
+    {
+      "id": "q63-kulliye-tanim",
+      "note": "Külliye is retained as the named architectural term; proper-name/non-English character retention is intentional. Review recognition difficulty."
+    },
+    {
+      "id": "q68-hadis-tanim",
+      "note": "Shuf'ah remains a specified-conditions legal concept, not unconditional purchase entitlement or legal advice."
+    },
+    {
+      "id": "q63-selimiye-bani",
+      "note": "An animal origin for rumi is presented as a proposed explanation, not a definitive literal depiction; abstraction qualification retained."
+    },
+    {
+      "id": "new74-prophets-099",
+      "note": "Half the night, slightly less or more concerns the amount of night worship. The original address/context qualification is preserved; no general legal ruling is inferred."
+    },
+    {
+      "id": "q65-furkan-74",
+      "note": "An example/leader for the mindful retains the prayer's second request; distinction from learning from them is explicit. Review religious terminology before approval."
+    },
+    {
+      "id": "q65-furkan-77",
+      "note": "Supplication and worship preserves the named Kur'an Yolu rendering, not an independently selected English Quran interpretation."
+    },
+    {
+      "id": "q65-hadid-3",
+      "note": "Muhkam and mutashabih remain distinct technical terms; review English recognition difficulty without changing the answer concept."
+    },
+    {
+      "id": "q62-hac-hanefi",
+      "note": "Uses fard requirements rather than three pillars: Ihram remains a condition and the other two pillars in the cited Hanafi classification."
+    },
+    {
+      "id": "q62-tavaf-baslangic",
+      "note": "Seed follows the named Kur'an Yolu explanation; does not replace the specific interpretation with another translation."
+    },
+    {
+      "id": "q62-nisab-anlam",
+      "note": "Trustee paraphrases vekil in the named source. Review religious terminology and alternative English renderings before release approval."
+    },
+    {
+      "id": "q60-suffe-kim",
+      "note": "Six Scripts labels retain the distinction between Riqa' and the Riq'ah distractor. Specialist transliteration and recognition difficulty need review."
+    },
+    {
+      "id": "q60-suffe-adi",
+      "note": "English paraphrase of the named Turkish rendering's safa sürmek, not a quotation from an English Quran edition."
+    },
+    {
+      "id": "q65-isra-28",
+      "note": "Comforting preserves the cited Kur'an Yolu adjective rahatlatıcı; review against that named rendering rather than another English Quran edition."
+    },
+    {
+      "id": "q65-furkan-63",
+      "note": "Keeps the named footnote's wish-for-peace response distinct from the separate walking-with-humility clause."
+    },
+    {
+      "id": "q60-suffe-misafir",
+      "note": "The Persian ab/dast etymology is preserved; abdest remains the object being defined rather than silently replacing it with the Arabic wudu."
+    },
+    {
+      "id": "q60-aksa-uzak",
+      "note": "Retains the superlative farthest in the answer and the explanatory distance-from-Makkah note; review recognition difficulty."
+    },
+    {
+      "id": "q58-suleym-anne",
+      "note": "Tahnik and naming remain separate practices; technical distractors preserved for focused terminology review."
+    },
+    {
+      "id": "new74-prophets-045",
+      "note": "The disparaging class description is explicitly attributed to rejecting leaders, not endorsed by the narrator or verse."
+    },
+    {
+      "id": "new74-prophets-055",
+      "note": "Retains the family-and-as-many-again wording without adding an unsupported account of how this occurred."
+    },
+    {
+      "id": "q55-infitar-013",
+      "note": "Overflowing preserves the named Kur'an Yolu rendering; do not substitute another English edition's physical imagery."
+    },
+    {
+      "id": "q55-infitar-015",
+      "note": "Retains what was done/not done in the named Turkish rendering rather than importing a sent-ahead/left-behind wording from another edition."
+    },
+    {
+      "id": "q55-infitar-016",
+      "note": "Exalted follows the named Kur'an Yolu rendering's yuce rather than substituting a different edition's generous. Review before approval; distractors are not denials of other divine attributes."
+    },
+    {
+      "id": "q57-oruclft",
+      "note": "Definitive/probabilistic evidence preserves the Hanafi methodological distinction; do not collapse Fard and Wajib or generalise to all schools."
+    },
+    {
+      "id": "q58-tefsir-rivayet",
+      "note": "Riwayah and Dirayah are general methods, not mutually exclusive attributes of a whole work; original qualification retained."
+    },
+    {
+      "id": "q58-tefsir-dirayet",
+      "note": "Retains the distinction between a general method and overlapping linguistic/juristic/scientific approaches."
+    },
+    {
+      "id": "q58-tecvid-kasir",
+      "note": "Qasr retains natural madd duration and omits only added prolongation; not the removal of the long sound."
+    },
+    {
+      "id": "q58-esma-kunye",
+      "note": "Traditional bookbinding terms transliterated; review English recognisability and difficulty."
+    },
+    {
+      "id": "q58-esma-azik",
+      "note": "Traditional bookbinding distractors transliterated; review English recognisability and difficulty."
+    },
+    {
+      "id": "q58-esma-kardes",
+      "note": "Jali denotes large bold script, not a distinct alphabet; specialist terminology review remains pending."
+    },
+    {
+      "id": "q54-ala-018",
+      "note": "Follows the sequence of green growth and darkened remains in the named Kur'an Yolu rendering; alternative explanations remain acknowledged."
+    },
+    {
+      "id": "q54-ala-019",
+      "note": "The exception 'as Allah wills' is retained in the explanation; answer shorthand must not erase that qualification."
+    },
+    {
+      "id": "q54-ala-020",
+      "note": "Retains the cited Kur'an Yolu note about the reminder benefiting; not substituted with another English edition's conditional wording."
+    },
+    {
+      "id": "q55-tekvir-005",
+      "note": "Boiling follows the frozen Turkish rendering; other renderings of the seas' transformation are not silently substituted."
+    },
+    {
+      "id": "q55-tekvir-010",
+      "note": "Keeps the specific footnote on 81:23 separate from disputed identification in 81:19–20."
+    },
+    {
+      "id": "q52-fitre-017",
+      "note": "Retain distinct technical labels Wajib/Fard; translating both merely as obligatory would erase the answer distinction. Review school-specific terminology."
+    },
+    {
+      "id": "q52-fitre-018",
+      "note": "Retain distinct legal labels and named schools; no universal ruling or merged Wajib/Fard distractor."
+    },
+    {
+      "id": "q52-kurban-025",
+      "note": "Retains the cited Turkish interpretation of concealing need versus not concealing it. Review against named rendering, not replacement with another English edition."
+    },
+    {
+      "id": "q51-ensar-001",
+      "note": "Specialist Turkish/Ottoman tool names are transliterated. Review recognisability and comparable difficulty for English learners."
+    },
+    {
+      "id": "q51-ensar-002",
+      "note": "Kalemtirash denotes the traditional reed-pen knife, not a modern pencil-sharpener substitution; specialist terminology review pending."
+    },
+    {
+      "id": "new74-prophets-008",
+      "note": "Tawhid-leader wording follows the cited Kur'an Yolu interpretation of Ibrahim's example; review without treating it as the only lexical rendering."
+    },
+    {
+      "id": "q53-gasiye-036",
+      "note": "Tyrant preserves Diyanet's cited zorba wording. Other editions may render musaytir differently; no substitution or claim of universal English wording."
+    },
+    {
+      "id": "q54-buruc-004",
+      "note": "Seizing paraphrases the named Turkish rendering's yakalama; compare contextual nuance rather than another English edition."
+    },
+    {
+      "id": "q54-tarik-013",
+      "note": "Unwell follows the cited Kur'an Yolu wording, not an independently chosen English Quran quotation."
+    },
+    {
+      "id": "q51-suffe-018",
+      "note": "English meaning of an Arabic term replaces Turkish wording; review term-recognition difficulty."
+    },
+    {
+      "id": "q52-vakif-001",
+      "note": "Root meaning and legal definition are distinct; review term-recognition difficulty."
+    },
+    {
+      "id": "q52-vakif-003",
+      "note": "Retains Abu Hanifah's specific view and the distinction from his two students; no blanket attribution to the Hanafi school."
+    },
+    {
+      "id": "q48-hicret-019",
+      "note": "Preserves the source's explicit distinction between attribution of a report and independent authentication; not a new reliability claim."
+    },
+    {
+      "id": "q61-isa-hekim",
+      "note": "Retains the explicit pair in the named Turkish rendering without adding congenital qualifications from another edition."
+    },
+    {
+      "id": "q71-elyesa-elisa",
+      "note": "Uses conventional English biblical names for the named Old Testament association. Review distractor recognition and cross-language difficulty."
+    },
+    {
+      "id": "q53-beled-018",
+      "note": "ashab al-maymanah follows the named Kur'an Yolu interpretation of truth and virtue; do not substitute a different right-hand wording without review."
+    },
+    {
+      "id": "q53-gasiye-028",
+      "note": "Happy paraphrases the named Turkish rendering's mutlu; no claim of quoting an English Quran edition."
+    },
+    {
+      "id": "q53-gasiye-029",
+      "note": "Empty and useless preserves both adjectives in the cited Turkish rendering; review semantic and difficulty equivalence."
+    },
+    {
+      "id": "q48-esma-006",
+      "note": "Transliterations of Turkish bookbinding terms retained as named distractors; review terminology and English difficulty."
+    },
+    {
+      "id": "q61-meryem-ruya",
+      "note": "Retains the named rendering's ruh terminology as spirit, distinguished from nafs/soul in the distractors. Review terminology and cross-language difficulty."
+    },
+    {
+      "id": "q61-meryem-sus",
+      "note": "Retains Kur'an Yolu's explicit silence-vow interpretation; not a general retranslation of sawm as abstinence from food. Review the named rendering."
+    },
+    {
+      "id": "q53-fecr-006",
+      "note": "English paraphrase of the named Diyanet Turkish rendering, not a quotation from an English Qur'an edition. Review semantic equivalence and difficulty."
+    },
+    {
+      "id": "q47-oruç-050",
+      "note": "The question inherently tests a Turkish word and Persian etymology. Those terms are retained; English-language recognizability/difficulty needs review."
+    },
+    {
+      "id": "q57-nuhcift",
+      "note": "Preserves the explicitly named Turkish rendering rather than selecting a different English translation tradition. Review wording, interpretation and cross-language difficulty before release approval."
+    },
+    {
+      "id": "q44-duha-4",
+      "note": "Preserves the explicitly named Turkish rendering rather than selecting a different English translation tradition. Review wording, interpretation and cross-language difficulty before release approval."
+    },
+    {
+      "id": "q44-duha-9",
+      "note": "Preserves the explicitly named Turkish rendering rather than selecting a different English translation tradition. Review wording, interpretation and cross-language difficulty before release approval."
+    },
+    {
+      "id": "q44-duha-10",
+      "note": "Preserves the explicitly named Turkish rendering rather than selecting a different English translation tradition. Review wording, interpretation and cross-language difficulty before release approval."
+    },
+    {
+      "id": "q50-lut-012",
+      "note": "Appearance of young men is attributed specifically to the cited TDV narrative; it is not presented as an explicit detail of Hud 11:77."
+    },
+    {
+      "id": "q45-haldun-bedevi",
+      "note": "Badawi/hadari are retained as the named Ibn Khaldun concepts; the rural/Bedouin versus urban explanation requires terminology and difficulty review rather than reducing all badawi life to nomadism."
+    },
+    {
+      "id": "learn-women-017",
+      "note": "Retains the Turkish cultural name Hala Sultan rather than translating it; recognition and cross-language difficulty need review."
+    },
+    {
+      "id": "learn-dua-024",
+      "note": "Keeps the particular named Turkish rendering. English is an explanatory paraphrase, not a quotation from an English edition; review source-specific word choice and competing translation traditions."
+    },
+    {
+      "id": "learn-dua-026",
+      "note": "Keeps the particular named Turkish rendering. English is an explanatory paraphrase, not a quotation from an English edition; review source-specific word choice and competing translation traditions."
+    },
+    {
+      "id": "learn-dua-030",
+      "note": "Keeps the particular named Turkish rendering. English is an explanatory paraphrase, not a quotation from an English edition; review source-specific word choice and competing translation traditions."
+    },
+    {
+      "id": "v13-quran-010",
+      "note": "Humility answer retains the named Turkish rendering and its explanatory footnote on dignity; review against that source, not as an exact quotation from an English edition."
+    },
+    {
+      "id": "v12-general-001",
+      "note": "English uff renders the Turkish expression of irritation of. Review cross-language recognizability/difficulty while preserving the cited verse and answer identity."
+    },
+    {
+      "id": "v12-prophets-007",
+      "note": "English seat of honour paraphrases the specific Turkish makam rendering; retain the source-specific qualification and review against the cited rendering, not a universal throne wording."
+    },
+    {
+      "id": "v12-prophets-008",
+      "note": "Pain and sorrow are an English paraphrase of the named Turkish aci/keder pair; review difficulty and semantic distinctions, not a quote from an English Qur'an translation."
+    },
+    {
+      "id": "v11-quran-008",
+      "note": "Paraphrases the named Diyanet Turkish rendering. Morning retained, not generalized across all interpretations of falaq; focused semantic review required."
+    },
+    {
+      "id": "v10-prophets-011",
+      "note": "Keeps the specific Kur'an Yolu interpretation of right side of the valley. English is a paraphrase of the named Turkish rendering, not a quote from an English Qur'an edition; focused editorial review required."
+    },
+    {
+      "id": "v10-quran-002",
+      "note": "Turkish prompt explicitly asks for the Turkish meaning of qasas. English asks for its meaning; concept/key retained, cross-language difficulty needs editorial review."
+    },
+    {
+      "id": "v10-quran-011",
+      "note": "Turkish prompt refers to common Turkish renderings of ahsan al-qasas. English paraphrases the same interpretation and preserves alternatives; interpretation and difficulty need editorial review."
+    },
+    {
+      "id": "e150-prophets-035",
+      "note": "Retain dependence on the named Diyanet rendering for Maryam 19:7; do not turn one interpretation into an unqualified universal statement."
+    },
+    {
+      "id": "v8-quran-001",
+      "note": "Source asks for the Turkish equivalent of Arabic tin; English asks for its meaning without pretending the English options are Turkish words. Same fig concept and option ID; review cross-language difficulty."
+    },
+    {
+      "id": "history-011",
+      "note": "Question explicitly tests the Turkish name Şam. Keep this proper name, and review whether its difficulty remains comparable for English learners."
+    },
+    {
+      "id": "e150-prophets-014",
+      "note": "Container wording is explicitly tied to the named Turkish Quran rendering; do not substitute another English edition."
+    },
+    {
+      "id": "e150-prophets-015",
+      "note": "Idiomatic English renders göğsünü ferahlatmak as putting the heart at ease; review religious terminology before release approval."
+    },
+    {
+      "id": "e150-prophets-016",
+      "note": "Idiomatic English renders göğsünü ferahlatmak as putting the heart at ease; review religious terminology before release approval."
+    }
+  ],
+  "editorialNotesAssessed": 195,
+  "editorialNotesNotYetAssessed": 0,
+  "editorialCorrections": 4,
+  "editorialNativeAcceptancePending": 0,
+  "categoryAndDifficultySample": {
+    "quran": {
+      "easy": 6,
+      "medium": 7,
+      "hard": 7
+    },
+    "prophets": {
+      "easy": 6,
+      "medium": 7,
+      "hard": 7
+    },
+    "history": {
+      "easy": 6,
+      "medium": 7,
+      "hard": 7
+    },
+    "general": {
+      "easy": 6,
+      "medium": 7,
+      "hard": 7
+    }
+  },
+  "categoryAndDifficultyAllDrafts": {
+    "quran": {
+      "easy": 210,
+      "medium": 498,
+      "hard": 117
+    },
+    "prophets": {
+      "easy": 220,
+      "medium": 232,
+      "hard": 153
+    },
+    "history": {
+      "easy": 137,
+      "medium": 369,
+      "hard": 270
+    },
+    "general": {
+      "easy": 327,
+      "medium": 319,
+      "hard": 148
+    }
+  },
+  "fullEnglishReady": true,
+  "integrationReadiness": {
+    "interfaceComplete": true,
+    "localGamePresentationIntegrated": true,
+    "onlinePresentationIntegrated": true,
+    "emailTemplatesLocalized": true,
+    "crossPlatformAcceptancePassed": true
+  },
+  "note": "Structural checks do not establish semantic or religious correctness. Content review is agent source/meaning comparison, not independent expert approval. Unreviewed drafts are rejected; publication acceptance remains separate."
+}

@@ -1,3 +1,9 @@
+import { useLanguage } from "../../localization/LanguageProvider";
+import {
+  localizedNotificationTime,
+  notificationCopyFor,
+  presentSocialText,
+} from "../../localization/social-presentation";
 import React, { useEffect, useRef, useState } from "react";
 import { View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
@@ -6,12 +12,7 @@ import { useTheme } from "../../theme/tokens";
 import { useOnlineAuth } from "./OnlineProvider";
 import { useInbox } from "./InboxProvider";
 import { NotificationDetail } from "./NotificationDetail";
-import {
-  newestFirst,
-  notificationCopy,
-  notificationTime,
-  type InboxSelection,
-} from "./notifications";
+import { newestFirst, type InboxSelection } from "./notifications";
 import { NotificationCard } from "./notification-cards/NotificationCard";
 import {
   NotificationSectionTabs,
@@ -36,6 +37,7 @@ export function InboxScreen({
   );
 }
 function NotificationList({ invitations }: { invitations: boolean }) {
+  const { t: tr, language } = useLanguage();
   const router = useRouter(),
     inbox = useInbox(),
     { session } = useOnlineAuth(),
@@ -75,15 +77,12 @@ function NotificationList({ invitations }: { invitations: boolean }) {
     if (notificationId) void inbox.read(notificationId);
     if (next.matchId)
       router.push({ pathname: "/online", params: { match: next.matchId } });
-    else setNotice("Davet kabul edildi. Güncel ayrıntıları açabilirsin.");
+    else setNotice(tr("inbox.accepted.notice"));
   };
   const later = async (notificationId?: string) => {
     // Deferring is deliberately not a decline, cancel or new backend state.
     const ok = !notificationId || (await inbox.read(notificationId));
-    if (alive.current && ok)
-      setNotice(
-        "Davet bekliyor. Davetler sekmesinden daha sonra yanıtlayabilirsin.",
-      );
+    if (alive.current && ok) setNotice(tr("inbox.later.notice"));
   };
   const inviteCard = (
     c: DirectChallenge,
@@ -93,7 +92,11 @@ function NotificationList({ invitations }: { invitations: boolean }) {
       key={notification?.id ?? c.id}
       challenge={c}
       now={now}
-      time={notificationTime(notification?.createdAt ?? c.createdAt, now)}
+      time={localizedNotificationTime(
+        notification?.createdAt ?? c.createdAt,
+        language,
+        now,
+      )}
       unread={notification ? !notification.read : false}
       busy={inbox.busy}
       onJoin={() => join(c, notification?.id)}
@@ -120,7 +123,7 @@ function NotificationList({ invitations }: { invitations: boolean }) {
   const readAll =
     actor && inbox.unreadCount > 0 ? (
       <TextAction
-        title="Tümünü oku"
+        title={tr("inbox.allRead")}
         disabled={reading}
         onPress={() => {
           if (reading) return;
@@ -133,19 +136,16 @@ function NotificationList({ invitations }: { invitations: boolean }) {
     ) : undefined;
   return (
     <Page
-      title={invitations ? "Davetlerim" : "Bildirimler"}
-      subtitle="İstekler ve davetler"
+      title={invitations ? tr("inbox.invites") : tr("inbox.title")}
+      subtitle={tr("inbox.subtitle")}
       right={fontScale <= 1.3 ? readAll : undefined}
     >
       {!actor ? (
         <Card style={{ gap: 12 }}>
-          <Txt size={14}>
-            Bildirimlerini görmek için hesabınla giriş yap. Yerel ilerlemen
-            korunur.
-          </Txt>
+          <Txt size={14}>{tr("inbox.signIn")}</Txt>
           <Button
             compact
-            title="Hesaba giriş yap"
+            title={tr("inbox.signIn.button")}
             onPress={() => router.push("/online")}
           />
         </Card>
@@ -158,9 +158,9 @@ function NotificationList({ invitations }: { invitations: boolean }) {
           {!!(inbox.error || friends.error) && (
             <Card style={{ gap: 8 }}>
               <Txt size={13} accessibilityRole="alert" color={theme.danger}>
-                {inbox.error || friends.error}
+                {presentSocialText(language, inbox.error || friends.error)}
               </Txt>
-              <TextAction title="Yeniden Dene" onPress={refresh} />
+              <TextAction title={tr("common.retry")} onPress={refresh} />
             </Card>
           )}
           {!!(notice || friends.notice) && (
@@ -169,12 +169,12 @@ function NotificationList({ invitations }: { invitations: boolean }) {
               accessibilityLiveRegion="polite"
               color={theme.success}
             >
-              {notice || friends.notice}
+              {presentSocialText(language, notice || friends.notice)}
             </Txt>
           )}
           {(!inbox.ready || friends.loading) && !inbox.error && (
             <Txt size={13} color={theme.muted}>
-              Bildirimler yükleniyor…
+              {tr("inbox.loading")}
             </Txt>
           )}
           {inbox.ready && empty && (
@@ -182,13 +182,13 @@ function NotificationList({ invitations }: { invitations: boolean }) {
               <Icon name="bell" size={28} color={theme.accent} />
               <Txt size={16} weight="bold">
                 {section === "requests"
-                  ? "Henüz arkadaşlık isteğin yok."
+                  ? tr("inbox.empty.requests")
                   : section === "invites"
-                    ? "Henüz oyun davetin yok."
-                    : "Henüz bildirim yok."}
+                    ? tr("inbox.empty.invites")
+                    : tr("inbox.empty.all")}
               </Txt>
               <Txt size={13} color={theme.muted}>
-                Yeni gelişmeler burada görünecek.
+                {tr("inbox.empty.detail")}
               </Txt>
             </View>
           )}
@@ -197,7 +197,11 @@ function NotificationList({ invitations }: { invitations: boolean }) {
             : notifications.map((n) => {
                 const onOpen = () =>
                   setSelection({ kind: "notification", notification: n });
-                const time = notificationTime(n.createdAt, now);
+                const time = localizedNotificationTime(
+                  n.createdAt,
+                  language,
+                  now,
+                );
                 if (
                   n.kind === "friend_request" ||
                   n.kind === "friend_accepted"
@@ -231,7 +235,7 @@ function NotificationList({ invitations }: { invitations: boolean }) {
                 const c = inbox.challenges.find((c) => c.id === n.referenceId);
                 if (n.kind === "challenge_received" && c)
                   return inviteCard(c, n);
-                const copy = notificationCopy[n.kind];
+                const copy = notificationCopyFor(n.kind, language);
                 return (
                   <NotificationCard
                     key={n.id}

@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Project-owned isolated browser; never reads the operator's browser/storage.
 import assert from "node:assert/strict";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -21,6 +22,7 @@ try {
   for (const width of process.env.UI_EXTRA_ONLY ? [] : [320, 390, 1024])
     for (const theme of ["light", "dark"]) {
       const context = await browser.newContext({
+        locale: "tr-TR",
         viewport: { width, height: 900 },
         colorScheme: theme,
         reducedMotion: "reduce",
@@ -121,6 +123,7 @@ try {
     }
   // Complete a real fresh daily round: no seeded achievements, no repeat-popup on reload.
   const fresh = await browser.newContext({
+        locale: "tr-TR",
     viewport: { width: 390, height: 844 },
     reducedMotion: "reduce",
   });
@@ -230,6 +233,7 @@ try {
   );
   assert.equal((await api("achievement_self", { xp: 100000 })).status, 400);
   const account = await browser.newContext({
+        locale: "tr-TR",
     viewport: { width: 390, height: 844 },
     reducedMotion: "reduce",
   });

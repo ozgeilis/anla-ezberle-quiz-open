@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../localization/LanguageProvider";
 import React from "react";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
 import { Avatar } from "../../../components/game/Artwork";
@@ -26,6 +27,7 @@ export function NotificationCard({
   unread?: boolean;
   onOpen: () => void;
 }>) {
+  const { t: tr } = useLanguage();
   const theme = useTheme(),
     { fontScale } = useWindowDimensions();
   const color = tone === "success" ? theme.success : theme.accent;
@@ -42,7 +44,12 @@ export function NotificationCard({
     >
       <Tap
         onPress={onOpen}
-        label={`${title}. ${summary}. ${time}${unread ? ", okunmamış" : ", okundu"}. Ayrıntıları aç`}
+        label={tr("inbox.card.label", {
+          title,
+          summary,
+          time,
+          read: tr(unread ? "inbox.unread" : "inbox.read"),
+        })}
         style={styles.header}
       >
         <View style={{ alignSelf: "flex-start" }}>

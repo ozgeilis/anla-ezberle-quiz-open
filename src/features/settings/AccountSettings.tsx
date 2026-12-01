@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useState } from "react";
 import { useRouter } from "expo-router";
 import { Button, Card, Txt } from "../../components/ui";
@@ -10,6 +11,7 @@ export function AccountSettings({
 }: {
   setFeedback: React.Dispatch<React.SetStateAction<Feedback | null>>;
 }) {
+  const { t: translate } = useLanguage();
   const router = useRouter();
   const auth = useOnlineAuth(),
     t = useTheme();
@@ -17,24 +19,32 @@ export function AccountSettings({
   return (
     <>
       <Card style={{ gap: 12 }}>
-        <Txt weight="bold">
-          {auth.session ? "Çevrimiçi hesabın" : "Misafir Oyuncu"}
+        <Txt size={18} weight="semibold" accessibilityRole="header">
+          {auth.session
+            ? translate("account.online")
+            : translate("account.guest")}
         </Txt>
         {auth.session ? (
           <>
-            <Txt>{auth.session.user.email}</Txt>
-            <Txt size={12} color={t.muted}>
+            <Txt numberOfLines={1} ellipsizeMode="middle">
+              {auth.session.user.email}
+            </Txt>
+            <Txt size={13} color={t.muted}>
               {auth.session.user.email_confirmed_at
-                ? "E-posta doğrulandı"
-                : "E-posta doğrulamanı tamamla"}
+                ? translate("account.verified")
+                : translate("account.unverified")}
             </Txt>
             <Button
-              title="Şifremi sıfırla"
+              title={translate("account.resetPassword")}
               variant="outline"
               onPress={() => router.push("/online/forgot-password")}
             />
             <Button
-              title={busy ? "Çıkış yapılıyor…" : "Hesaptan Çık"}
+              title={
+                busy
+                  ? translate("account.signingOut")
+                  : translate("account.signOut")
+              }
               variant="outline"
               disabled={busy}
               onPress={() => {
@@ -44,16 +54,15 @@ export function AccountSettings({
                   .then(() =>
                     setFeedback({
                       tone: "information",
-                      title: "Oturum Kapatıldı",
-                      message:
-                        "Yerel oyun kayıtların, XP ve rozetlerin korunuyor.",
+                      title: translate("account.signedOut"),
+                      message: translate("account.localPreserved"),
                     }),
                   )
                   .catch(() =>
                     setFeedback({
                       tone: "error",
-                      title: "Çıkış tamamlanamadı",
-                      message: "Bağlantını kontrol edip yeniden dene.",
+                      title: translate("account.signOut.failed"),
+                      message: translate("account.connection"),
                     }),
                   )
                   .finally(() => setBusy(false));
@@ -62,32 +71,40 @@ export function AccountSettings({
           </>
         ) : (
           <>
-            <Txt size={13}>
-              Yerel oyun geçmişin bu cihazda korunur. Çevrimiçi özellikler için
-              hesabını bağla.
+            <Txt size={14} color={t.muted}>
+              {translate("account.localGuest")}
             </Txt>
             <Button
-              title="Hesap Oluştur / Giriş Yap"
+              title={translate("account.connect")}
               onPress={() => router.push("/online")}
             />
           </>
         )}
         <Button
-          title="E-posta doğrulama"
+          title={translate("account.verifyEmail")}
           variant="outline"
           onPress={() => router.push("/online/verify-email")}
         />
       </Card>
-      <Card style={{ gap: 10, borderColor: t.danger }}>
-        <Txt weight="bold" color={t.danger}>
-          Hesap silme
+      <Card
+        style={{
+          gap: 10,
+          marginTop: 12,
+          borderColor: t.danger,
+          backgroundColor: t.dangerSurface,
+        }}
+      >
+        <Txt
+          size={16}
+          weight="semibold"
+          color={t.danger}
+          accessibilityRole="header"
+        >
+          {translate("account.deletion")}
         </Txt>
-        <Txt size={13}>
-          Kalıcı silme ve güvenli kimlik doğrulaması için mevcut hesap silme
-          ekranına geç.
-        </Txt>
+        <Txt size={14}>{translate("account.deletion.detail")}</Txt>
         <Button
-          title="Hesabımı Sil"
+          title={translate("delete.title")}
           icon="trash-2"
           variant="danger"
           onPress={() => router.push("/account-delete")}

@@ -1,3 +1,5 @@
+import { useLanguage } from "../../localization/LanguageProvider";
+import { presentNotificationText } from "../../localization/notification-presentation";
 import React, { useState } from "react";
 import { Linking, Switch, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -39,6 +41,7 @@ const kinds: {
   },
 ];
 export function NotificationSettings() {
+  const { t: tr, language } = useLanguage();
   const router = useRouter();
   const { session } = useOnlineAuth(),
     push = usePush(),
@@ -90,8 +93,8 @@ export function NotificationSettings() {
     <>
       <Card style={{ gap: 4 }}>
         {row(
-          "Push Bildirimleri",
-          "Telefonuna gelen sosyal oyun bildirimlerini yönet.",
+          tr("notifications.push.title"),
+          tr("notifications.push.detail"),
           "bell",
           effective,
           !session ||
@@ -106,8 +109,8 @@ export function NotificationSettings() {
         )}
         {kinds.map((k) =>
           row(
-            k.title,
-            k.description,
+            tr(`notifications.${k.key}.title`),
+            tr(`notifications.${k.key}.detail`),
             k.icon,
             push.preferences[k.key],
             !session || !push.ready || push.busy || !effective,
@@ -116,47 +119,37 @@ export function NotificationSettings() {
         )}
       </Card>
       <Txt size={12} color={t.muted}>
-        Ana anahtar kapandığında alt tercihlerin korunur. Uygulama içi gelen
-        bildirimler bu ayardan bağımsızdır.
+        {tr("notifications.preferences")}
       </Txt>
       {!session && (
         <>
-          <Txt>
-            Sosyal bildirimler için doğrulanmış hesabınla giriş yap. Misafir
-            oyun kayıtların korunur.
-          </Txt>
+          <Txt>{tr("notifications.signIn")}</Txt>
           <Button
-            title="Hesabını Bağla"
+            title={tr("notifications.connect")}
             onPress={() => router.push("/online")}
           />
         </>
       )}
       {!nativePushSupported && (
         <Txt size={13} color={t.muted}>
-          Telefon push bildirimi bu ortamda kullanılamaz. Desteklenen fiziksel
-          Android veya iPhone uygulama derlemesi gerekir; web ve Expo Go bu
-          akışa dahil değildir.
+          {tr("notifications.unsupported")}
         </Txt>
       )}
       {session && push.ready && !push.available && (
         <Txt size={13} color={t.muted}>
-          Push gönderimi henüz bu sunucuda etkinleştirilmedi. Sistem izni
-          istenmedi.
+          {tr("notifications.disabled")}
         </Txt>
       )}
       {push.permission === "denied" && (
         <>
-          <Txt>
-            Telefonun bildirim izni kapalı. İzin verdiğinde tekrar buradan
-            açabilirsin.
-          </Txt>
+          <Txt>{tr("notifications.denied")}</Txt>
           <Button
-            title="Telefon Bildirim Ayarlarını Aç"
+            title={tr("notifications.system.open")}
             variant="outline"
             onPress={() =>
               void Linking.openSettings().catch(() =>
                 setSystemError(
-                  "Telefon Ayarları → Uygulamalar → Anla & Ezberle → Bildirimler yolundan izin verebilirsin.",
+                  tr("notifications.system.path", { app: tr("app.title") }),
                 ),
               )
             }
@@ -165,14 +158,18 @@ export function NotificationSettings() {
       )}
       {!!push.error && (
         <Txt accessibilityRole="alert" color={t.danger}>
-          {push.error}
+          {presentNotificationText(language, push.error)}
         </Txt>
       )}
-      {!!push.notice && <Txt accessibilityRole="alert">{push.notice}</Txt>}
+      {!!push.notice && (
+        <Txt accessibilityRole="alert">
+          {presentNotificationText(language, push.notice)}
+        </Txt>
+      )}
       {!!systemError && <Txt accessibilityRole="alert">{systemError}</Txt>}
       {!!session && (
         <Button
-          title="Durumu Yenile"
+          title={tr("notifications.refresh")}
           variant="outline"
           disabled={push.busy}
           onPress={() => void push.refresh()}
@@ -180,23 +177,19 @@ export function NotificationSettings() {
       )}
       <Dialog
         visible={explain}
-        title="Bildirimlere izin ver"
+        title={tr("notifications.allow.title")}
         onClose={() => setExplain(false)}
       >
-        <Txt>
-          Arkadaşlık istekleri ve oyun gelişmeleri için telefon bildirimi
-          alabilirsin. Bir sonraki adımda sistem izni sorulur. İstediğin zaman
-          buradan kapatabilirsin.
-        </Txt>
+        <Txt>{tr("notifications.allow.body")}</Txt>
         <Button
-          title="Devam Et"
+          title={tr("notifications.continue")}
           onPress={() => {
             setExplain(false);
             void push.save({ enabled: true }, true);
           }}
         />
         <Button
-          title="Vazgeç"
+          title={tr("common.cancel")}
           variant="outline"
           onPress={() => setExplain(false)}
         />

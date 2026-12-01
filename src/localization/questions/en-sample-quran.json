@@ -1,0 +1,702 @@
+[
+  {
+    "id": "learn-akaid-019",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "61019b01799612edee9fa7781078017ce46b91ef96d7f1ed7b8276b2d18f4319",
+    "question": "Which name is used for Allah in Surah Al-Ikhlas 112:2?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "As-Samad"
+      },
+      {
+        "id": "o1",
+        "text": "Ar-Rahman"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Aziz"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Hakim"
+      }
+    ],
+    "explanation": "In Al-Ikhlas 112:2, Allah is described as As-Samad.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-004",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "7a2f253093cba8a58f1f3a1f5f1db1eb9190878807c65c02dcd550a4a1a2746f",
+    "question": "Which surah comes last in the written order of the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "An-Nas"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Baqarah"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Fatihah"
+      },
+      {
+        "id": "o4",
+        "text": "Ya-Sin"
+      }
+    ],
+    "explanation": "An-Nas is the 114th and final surah in the written order of the Qur'an.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v11-quran-001",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "6fe82bbd68bf1dd9605821a76b7e8dd02088c82932e39814ba51496ef31d846a",
+    "question": "How many verses are in Surah Al-Fatihah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Five"
+      },
+      {
+        "id": "o2",
+        "text": "Seven"
+      },
+      {
+        "id": "o3",
+        "text": "Nine"
+      },
+      {
+        "id": "o4",
+        "text": "Eleven"
+      }
+    ],
+    "explanation": "Surah Al-Fatihah has seven verses and is the first surah of the Qur'an.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-349",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "59e0e73de06efdee52015c5a1b9aa23b28709c912995206c53b6110b09289ce7",
+    "question": "Which two acts of worship are commanded together in Al-Kawthar 108:2?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Offering Salah and sacrificing an animal"
+      },
+      {
+        "id": "o2",
+        "text": "Fasting and spiritual retreat"
+      },
+      {
+        "id": "o3",
+        "text": "Tawaf and Sa'i"
+      },
+      {
+        "id": "o4",
+        "text": "Zakat and travel"
+      }
+    ],
+    "explanation": "Both are to be performed for the Lord.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-001",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "43e38ebff9ee4b6c2e8cb435be632f8da0b083e4ab3978b3fecf135a977ee19e",
+    "question": "How many surahs are in the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "30"
+      },
+      {
+        "id": "o2",
+        "text": "114"
+      },
+      {
+        "id": "o3",
+        "text": "99"
+      },
+      {
+        "id": "o4",
+        "text": "113"
+      }
+    ],
+    "explanation": "The Qur'an consists of 114 surahs. Surahs are chapters of different lengths.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "quran-010",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "e51d7cb5a2d045cc6fa4349ad97242d8381462542883edf2df0cc08a55f0c4fa",
+    "question": "Which is the longest surah in the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ya-Sin"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Fatihah"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Kawthar"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Baqarah"
+      }
+    ],
+    "explanation": "Al-Baqarah is the longest surah. It follows Al-Fatihah in the written order of the Qur'an.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-331",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "131e190228e9ed63b1eaaf735aa1ce2363a929f4462b4ae4e12463678db88e49",
+    "question": "Which examples of trials are mentioned in Al-Baqarah 2:155?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "An increase in wealth and population"
+      },
+      {
+        "id": "o2",
+        "text": "Changes in travel, occupation and language"
+      },
+      {
+        "id": "o3",
+        "text": "Fear, hunger and loss of wealth, lives and crops"
+      },
+      {
+        "id": "o4",
+        "text": "Physical strength, fame and titles"
+      }
+    ],
+    "explanation": "Good news is given to those who remain patient through these losses.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-353",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "2f0a636bcd4f9f37184ada9c177c7f8f6001c753cecd080260711fba10b9c911",
+    "question": "Ghunnah is a sound feature associated especially with which two letters?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mim and Nun"
+      },
+      {
+        "id": "o2",
+        "text": "Lam and Ra"
+      },
+      {
+        "id": "o3",
+        "text": "Alif and Hamzah"
+      },
+      {
+        "id": "o4",
+        "text": "Qaf and Ta"
+      }
+    ],
+    "explanation": "The nasal sound is heard in various ways of reciting these two letters.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-369",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "97a7f9f1dff3f0e12b65ce2118379c710b28295f229c26f4d80bb107df35fc86",
+    "question": "What does Al-Baqarah 2:269 say about a person who is given wisdom?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "They have been given much good"
+      },
+      {
+        "id": "o2",
+        "text": "All their obligations have been removed"
+      },
+      {
+        "id": "o3",
+        "text": "They will never make a mistake again"
+      },
+      {
+        "id": "o4",
+        "text": "They will possess every kind of worldly wealth"
+      }
+    ],
+    "explanation": "Wisdom is described as a great blessing from Allah.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-275",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "ac6c1c7966af2371d2d583c9d024606564d0e059ac7de40dc3ff775897949ff3",
+    "question": "In Al-Sajawandi's pause-mark system, which type of pause does Jim (ج) indicate?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Obligatory"
+      },
+      {
+        "id": "o2",
+        "text": "Unrestricted"
+      },
+      {
+        "id": "o3",
+        "text": "Permissible"
+      },
+      {
+        "id": "o4",
+        "text": "A place where stopping is unsuitable"
+      }
+    ],
+    "explanation": "This symbol is used to mark places where a pause is permissible.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-322",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "8b2e78a59604c00eaf4d5e85ce48b2fb1b9068bec8090ecb91c4557faedcfa1c",
+    "question": "Which question describes the testimony taken from humankind in Al-A'raf 7:172?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Have you chosen a lord other than Me?"
+      },
+      {
+        "id": "o2",
+        "text": "Am I not your Lord?"
+      },
+      {
+        "id": "o3",
+        "text": "From which people did I create you?"
+      },
+      {
+        "id": "o4",
+        "text": "How many years of life were you given?"
+      }
+    ],
+    "explanation": "The verse recalls the testimony acknowledging Allah's Lordship.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-328",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "f81741f75fa7f9eab8aaa37f9bec3b09f2ccbef6cc9ec009e5564a03263a657a",
+    "question": "What quality should words of advice have according to An-Nisa 4:63?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "They must rhyme"
+      },
+      {
+        "id": "o2",
+        "text": "They must contain only old words"
+      },
+      {
+        "id": "o3",
+        "text": "They must be too long to understand"
+      },
+      {
+        "id": "o4",
+        "text": "They should speak effectively to the person addressed"
+      }
+    ],
+    "explanation": "Advice should be effective and suited to the situation of the person addressed.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q43-insan-7",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "1ca0c5dc10543977c68125540dfe259ee2de20bbbc8f1311e2e061adcab6f3b0",
+    "question": "How does Al-Bayyinah 98:8 describe the relationship of pleasure between Allah and the people of Paradise?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Pleasure depends only on worldly blessings"
+      },
+      {
+        "id": "o4",
+        "text": "It is not yet known whether they are pleased"
+      },
+      {
+        "id": "o2",
+        "text": "Allah is pleased with them and they are pleased with Him"
+      },
+      {
+        "id": "o1",
+        "text": "Pleasure means people praising one another"
+      }
+    ],
+    "explanation": "The verse explicitly describes mutual pleasure.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-quran-040",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "d72cd03ee24f2f654c8b7fa774e1e3989601a47372dcccd11011b4d2e2cdb032",
+    "question": "Which surah is 22nd in the written order of the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Mu'minun"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Hajj"
+      },
+      {
+        "id": "o3",
+        "text": "An-Nur"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Fatihah"
+      }
+    ],
+    "explanation": "Al-Hajj is the 22nd surah in the written order of the Qur'an.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-quran-032",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "814d5a5d029367a3770f01e1dc871f412955d2bfad23009d156695d4a92b96fb",
+    "question": "Which surah is 18th in the written order of the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Maryam"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Kahf"
+      },
+      {
+        "id": "o3",
+        "text": "Ta-Ha"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Anbiya"
+      }
+    ],
+    "explanation": "Al-Kahf is the 18th surah in the written order of the Qur'an.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-quran-036",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "3b69c3025c35c23e7df3347ef32e0f7ce0febc25290e155f8c6d78e5b02dc985",
+    "question": "Which surah is 20th in the written order of the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Anbiya"
+      },
+      {
+        "id": "o2",
+        "text": "Ta-Ha"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Hajj"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Mu'minun"
+      }
+    ],
+    "explanation": "Ta-Ha is the 20th surah in the written order of the Qur'an.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-quran-034",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "03a67d88471083fe28df070c5def72cf5c6f759cb5befc647094957e75689356",
+    "question": "Which surah is 19th in the written order of the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ta-Ha"
+      },
+      {
+        "id": "o2",
+        "text": "Maryam"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Anbiya"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Hajj"
+      }
+    ],
+    "explanation": "Maryam is the 19th surah in the written order of the Qur'an.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-quran-038",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "a6036c96533fd689effc02155a82c3e20392b8fde409a62290880e75a72db366",
+    "question": "Which surah is 21st in the written order of the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Hajj"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Anbiya"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Mu'minun"
+      },
+      {
+        "id": "o4",
+        "text": "An-Nur"
+      }
+    ],
+    "explanation": "Al-Anbiya is the 21st surah in the written order of the Qur'an.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-361",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "3e47cfd814696c6d8f9ee84dc2be6e8181425f14dac9f946ff4741e5e53bef6e",
+    "question": "What is the term for marking verses in groups of five in a manuscript of the Qur'an?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Takhmis"
+      },
+      {
+        "id": "o2",
+        "text": "Ta'shir"
+      },
+      {
+        "id": "o3",
+        "text": "Tartil"
+      },
+      {
+        "id": "o4",
+        "text": "Tanwin"
+      }
+    ],
+    "explanation": "This term is distinct from grouping verses in tens.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-quran-352",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1b8d1be1b4ffcf992c6bb55039b0368a8e74e8d9ada168e3c70e093684d65f4c",
+    "question": "What is the specific name for the recitation rule when Ba follows a silent Mim?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Throat Izhar"
+      },
+      {
+        "id": "o2",
+        "text": "Madd Lazim"
+      },
+      {
+        "id": "o3",
+        "text": "A letter of Lin"
+      },
+      {
+        "id": "o4",
+        "text": "Labial Ikhfa"
+      }
+    ],
+    "explanation": "This practice is called Ikhfa Shafawi.",
+    "reviewStatus": "approved",
+    "review": {
+      "method": "agent compared against frozen Turkish source; no independent expert approval",
+      "sourceCompared": true,
+      "independentExpertApproved": false,
+      "releaseApproved": true,
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

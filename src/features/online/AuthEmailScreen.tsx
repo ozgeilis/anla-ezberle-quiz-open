@@ -1,3 +1,5 @@
+import { useLanguage } from "../../localization/LanguageProvider";
+import { presentAuthText } from "../../localization/auth-presentation";
 import React, { useRef, useState } from "react";
 import { TextInput, View } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
@@ -12,6 +14,7 @@ export function AuthEmailScreen({
 }: {
   mode: "recovery" | "verification";
 }) {
+  const { language, t } = useLanguage();
   const router = useRouter();
   const theme = useTheme(),
     auth = useOnlineAuth();
@@ -26,19 +29,21 @@ export function AuthEmailScreen({
   const recovery = mode === "recovery";
   return (
     <Page
-      title={recovery ? "Şifremi Unuttum" : "E-postanı doğrula"}
-      subtitle="Anla & Ezberle hesabın"
+      title={t(recovery ? "auth.forgot" : "auth.verifyEmail")}
+      subtitle={t("auth.accountSubtitle", { app: t("app.title") })}
     >
       <Card style={{ gap: 16 }}>
         <Txt>
-          {recovery
-            ? "Hesabının e-posta adresini yaz. Gelen güvenli bağlantıdan yeni şifreni oluşturabilirsin."
-            : "Doğrulama bekleyen hesabın için yeni bir bağlantı iste. Gelen kutunu ve spam klasörünü kontrol et."}
+          {t(
+            recovery
+              ? "auth.recovery.instructions"
+              : "auth.verify.instructions",
+          )}
         </Txt>
         <View style={{ gap: 6 }}>
-          <Txt weight="bold">E-posta</Txt>
+          <Txt weight="bold">{t("auth.email")}</Txt>
           <TextInput
-            accessibilityLabel="E-posta"
+            accessibilityLabel={t("auth.email")}
             value={email}
             onChangeText={setEmail}
             editable={!busy}
@@ -60,16 +65,18 @@ export function AuthEmailScreen({
           />
         </View>
         {!feedback && !!message && (
-          <Txt accessibilityLiveRegion="polite">{message}</Txt>
+          <Txt accessibilityLiveRegion="polite">
+            {presentAuthText(language, message)}
+          </Txt>
         )}
         <Button
-          title={
+          title={t(
             busy
-              ? "Gönderiliyor…"
+              ? "auth.sending"
               : recovery
-                ? "Şifre Sıfırlama Bağlantısı Gönder"
-                : "Doğrulama E-postasını Yeniden Gönder"
-          }
+                ? "auth.reset.send"
+                : "auth.verify.resend",
+          )}
           disabled={busy || !validEmail(email)}
           onPress={() => {
             if (lock.current) return;
@@ -112,16 +119,24 @@ export function AuthEmailScreen({
           }}
         />
         <Txt size={12} color={theme.muted}>
-          Bağlantı tek kullanımlıktır. Yalnızca en son gelen e-postadaki
-          bağlantıyı kullan.
+          {t("auth.link.singleUse")}
         </Txt>
         <Button
-          title="Giriş Ekranına Dön"
+          title={t("auth.back")}
           variant="outline"
           onPress={() => router.replace("/online")}
         />
       </Card>
-      <FeedbackDialog feedback={feedback} onClose={() => setFeedback(null)} />
+      <FeedbackDialog
+        feedback={
+          feedback && {
+            ...feedback,
+            title: presentAuthText(language, feedback.title),
+            message: presentAuthText(language, feedback.message),
+          }
+        }
+        onClose={() => setFeedback(null)}
+      />
     </Page>
   );
 }

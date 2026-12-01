@@ -3,7 +3,11 @@ export const nativePushSupported = false;
 export async function permission(): Promise<PushPermission> {
   return "unsupported";
 }
-export const askPermission = permission;
+export async function askPermission(
+  _channelName?: string,
+): Promise<PushPermission> {
+  return permission();
+}
 export async function installationId(): Promise<string> {
   throw Error("Web cihaz tokenı desteklenmiyor.");
 }

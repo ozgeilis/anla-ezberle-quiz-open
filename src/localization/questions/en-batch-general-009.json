@@ -1,0 +1,723 @@
+[
+  {
+    "id": "q47-hac-036",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "4ec04365fa982af1227bd0c88efd1f9bdac42d8545642c6a959a1fd067c23033",
+    "question": "According to the Hanafi school, which Tawaf is among the obligatory elements of Hajj?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Farewell Tawaf"
+      },
+      {
+        "id": "o2",
+        "text": "Visitation Tawaf"
+      },
+      {
+        "id": "o3",
+        "text": "Arrival Tawaf"
+      },
+      {
+        "id": "o4",
+        "text": "Voluntary Tawaf"
+      }
+    ],
+    "explanation": "The Hanafi school regards the visitation Tawaf as obligatory for Hajj. Farewell Tawaf is treated as wajib for those who meet the relevant conditions.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q47-hac-037",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "8a3bcf8e046826ad321b328720d3df460ddef73b1ef8c5fe376563cb4ca60402",
+    "question": "According to Hanafi jurisprudence, which time falls within the period for standing at Arafat?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "The afternoon of 10 Dhu al-Hijjah"
+      },
+      {
+        "id": "o4",
+        "text": "The afternoon of 11 Dhu al-Hijjah"
+      },
+      {
+        "id": "o2",
+        "text": "The afternoon of 9 Dhu al-Hijjah"
+      },
+      {
+        "id": "o1",
+        "text": "The afternoon of 8 Dhu al-Hijjah"
+      }
+    ],
+    "explanation": "For Hanafis, the period at Arafat extends from the sun's passing its zenith on Arafah day until dawn on the first day of Eid. Arafah afternoon falls within this interval; Eid afternoons do not.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q47-hac-038",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "487ef8d5008ce1d637d1debd16f04493a8ad229db17f6ee9dad125cd586842a9",
+    "question": "Which types of Madd are distinguished by whether the hamzah after a lengthening letter is in the same word or a separate word?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Lazim and arid"
+      },
+      {
+        "id": "o2",
+        "text": "Muttasil and munfasil"
+      },
+      {
+        "id": "o1",
+        "text": "Tabi'i and lin"
+      },
+      {
+        "id": "o3",
+        "text": "Lin and lazim"
+      }
+    ],
+    "explanation": "If the hamzah is in the same word, the lengthening is muttasil; if it is in a separate word, it is munfasil.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q47-hac-039",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "a30dcf0c8e7c25baafc1ff52a379d184f07f026d3ef7fdb9740cda18d71b3b0f",
+    "question": "What are the boundary locations where pilgrims must enter Ihram for Hajj called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Rawdah"
+      },
+      {
+        "id": "o2",
+        "text": "Miqat"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Haram al-Sharif"
+      },
+      {
+        "id": "o4",
+        "text": "Suffah"
+      }
+    ],
+    "explanation": "The designated places for entering Ihram on the Hajj journey are called miqat; Ihram is entered before or at these boundaries.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q47-hac-040",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3f07078742b07e3210027f81a831951ef72e43cb7ffc7e4567678c0c03240848",
+    "question": "In the usual order of Hajj rites, which place is visited after standing at Arafat?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "The Jamarat"
+      },
+      {
+        "id": "o2",
+        "text": "Muzdalifah"
+      },
+      {
+        "id": "o1",
+        "text": "Mina"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Masjid al-Haram"
+      }
+    ],
+    "explanation": "After standing at Arafat, pilgrims go to Muzdalifah, where another standing and the related acts of worship are performed.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q47-vakfe-041",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "5a339cca399d3d70a6514ed8ddfb97105efd6e86bf9281fb256d5cbc0735a41f",
+    "question": "What are the two standings performed during Hajj called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The Mina and Muzdalifah standings"
+      },
+      {
+        "id": "o3",
+        "text": "The Mina and Arafat standings"
+      },
+      {
+        "id": "o4",
+        "text": "The Safa and Marwah standings"
+      },
+      {
+        "id": "o2",
+        "text": "The Arafat and Muzdalifah standings"
+      }
+    ],
+    "explanation": "The TDV Waqfah article explains that Hajj includes two standings according to location: Arafat and Muzdalifah.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q47-vakfe-042",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b153f7f43f917f37871339f14d0ff9a315431128bfcb7cfcca78606e93de9e48",
+    "question": "What does standing (Waqfah) during the designated Hajj period mean?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Circling the Ka'bah"
+      },
+      {
+        "id": "o3",
+        "text": "Distributing sacrificial meat to people in need"
+      },
+      {
+        "id": "o4",
+        "text": "Shortening the hair when leaving Ihram"
+      },
+      {
+        "id": "o2",
+        "text": "Remaining for a time at the designated place"
+      }
+    ],
+    "explanation": "In Hajj, waqfah means being present for a period at a designated place during its prescribed time.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q47-vakfe-043",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "ef274adc3966ef2642be4a50e1ed5a945814767a3bcca3a307ff8103d6430949",
+    "question": "Which Hajj location is outside the Haram boundaries, in the Hill area?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mina"
+      },
+      {
+        "id": "o3",
+        "text": "Muzdalifah"
+      },
+      {
+        "id": "o4",
+        "text": "The Ka'bah"
+      },
+      {
+        "id": "o2",
+        "text": "Arafat"
+      }
+    ],
+    "explanation": "The TDV Waqfah article states that Arafat lies outside the Haram in the Hill area. Muzdalifah and Mina lie within the Haram, as does the Ka'bah in Makkah.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q47-vakfe-044",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "89ffde22ae5055d26c44e00d8fbf220967dc454e15a43173b252f87c169a23a9",
+    "question": "In Hanafi jurisprudence, what kind of Hajj element is standing at Arafat?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Wajib"
+      },
+      {
+        "id": "o3",
+        "text": "Sunnah"
+      },
+      {
+        "id": "o4",
+        "text": "Mustahabb"
+      },
+      {
+        "id": "o2",
+        "text": "A pillar (Rukn)"
+      }
+    ],
+    "explanation": "In Hanafi jurisprudence, standing at Arafat is both an obligation and a pillar of Hajj. Here, a pillar means an essential constituent of the act of worship.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q47-teyemmum-045",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "667d21fe6584fbbfbb4433527cfc0960b0c717507405d060ece985da7bb626d2",
+    "question": "Which excuse allows the concession of Tayammum when preparing for Salah?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Not immediately determining the Qiblah"
+      },
+      {
+        "id": "o2",
+        "text": "Being unable to access or use water"
+      },
+      {
+        "id": "o1",
+        "text": "Not reaching the congregation in time"
+      },
+      {
+        "id": "o3",
+        "text": "Not learning the prayer time"
+      }
+    ],
+    "explanation": "The TDV Tayammum article describes religious purification using clean earth-type material when water cannot be accessed or used.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q47-teyemmum-046",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "11a36b3b7284614e4de71e7d9e53429e0bed2ba596d00a87d44c52d91c9008dd",
+    "question": "According to Abu Hanifah, which clean surface can be used for Tayammum if no other substance is on it?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Iron"
+      },
+      {
+        "id": "o2",
+        "text": "Stone"
+      },
+      {
+        "id": "o1",
+        "text": "Glass"
+      },
+      {
+        "id": "o3",
+        "text": "Wood"
+      }
+    ],
+    "explanation": "Abu Hanifah considers Tayammum with clean earth-type materials such as stone valid. Glass, wood and iron do not fall in that category. Other schools differ about materials and dust requirements.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q47-teyemmum-047",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "682c23bef3db3542a12ec6317b813083d169f89760dfa8a3ae2e507ebd61ff73",
+    "question": "In Hanafi Tayammum, which body part is wiped along with the face?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "The arms up to the elbows"
+      },
+      {
+        "id": "o1",
+        "text": "The feet up to the ankles"
+      },
+      {
+        "id": "o3",
+        "text": "The ears and behind them"
+      },
+      {
+        "id": "o4",
+        "text": "The head and neck"
+      }
+    ],
+    "explanation": "For Hanafis and Shafi'is, Tayammum includes wiping the face and arms up to the elbows. Malikis and Hanbalis regard wiping to the wrists as obligatory, so the question specifically names Hanafi practice.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q47-oruç-048",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "6a173f00f12af171e122e48fc3d7e14a86093c48cf03e43903287f2be4cee92a",
+    "question": "Which is a basic Arabic term for fasting?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Hajj"
+      },
+      {
+        "id": "o2",
+        "text": "Sawm"
+      },
+      {
+        "id": "o1",
+        "text": "Salah"
+      },
+      {
+        "id": "o3",
+        "text": "Zakat"
+      }
+    ],
+    "explanation": "According to the TDV Fasting article, Arabic uses sawm or siyam for fasting, conveying abstention and self-restraint.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q47-oruç-049",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "c63b4b39559f2a96840d72a1b7a4c41272e15a474235c7f67023163ea91c747e",
+    "question": "Ramadan fasting is one of how many fundamental pillars of Islam?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Two"
+      },
+      {
+        "id": "o2",
+        "text": "Five"
+      },
+      {
+        "id": "o3",
+        "text": "Seven"
+      },
+      {
+        "id": "o4",
+        "text": "Ten"
+      }
+    ],
+    "explanation": "The TDV Encyclopaedia's Fasting article explicitly lists fasting among Islam's five pillars.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q47-oruç-050",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "64fa5fd7de2abb880d64a8c1cf8f46c5028ef58b9194a3ba5043eecd1404934b",
+    "question": "From which Persian word does the Turkish word 'oruc' derive?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Namaz"
+      },
+      {
+        "id": "o3",
+        "text": "Niyaz"
+      },
+      {
+        "id": "o4",
+        "text": "Parhiz"
+      },
+      {
+        "id": "o2",
+        "text": "Ruze"
+      }
+    ],
+    "explanation": "The TDV Fasting article explains that Turkish oruc derives from Persian ruze, the Persian counterpart of Arabic sawm.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "The question inherently tests a Turkish word and Persian etymology. Those terms are retained; English-language recognizability/difficulty needs review.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-ebu-hureyre-022",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "587779a96c3f6c204e783099c4ac624f7b9aa90bca06e416b0e3389828661d4f",
+    "question": "According to the TDV Encyclopaedia, in which field does Abu Hurayrah rank first among the companions by number of reports?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Transmission of recitation readings"
+      },
+      {
+        "id": "o3",
+        "text": "Genealogical knowledge"
+      },
+      {
+        "id": "o4",
+        "text": "Transmission of poetry"
+      },
+      {
+        "id": "o2",
+        "text": "Hadith transmission"
+      }
+    ],
+    "explanation": "The TDV Abu Hurayrah article describes him as a companion known for narrating a large number of Hadith from Prophet Muhammad.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-ebu-hureyre-023",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "57fcd7ee8240702cd0315b9daaec59b31d3587e76ae3075357aef8a7910bec8c",
+    "question": "To which Yemeni tribal branch did Abu Hurayrah belong?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Aws"
+      },
+      {
+        "id": "o2",
+        "text": "Daws"
+      },
+      {
+        "id": "o3",
+        "text": "Khazraj"
+      },
+      {
+        "id": "o4",
+        "text": "Banu Qurayzah"
+      }
+    ],
+    "explanation": "Abu Hurayrah belonged to the Daws branch of the Azd tribe in Yemen; the TDV article reports his tribal affiliation and life accordingly.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-ebu-hureyre-024",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "591e67bf42af193a0acca15081ab6be63447d78016349ee8cc2ddb1fd8fef01a",
+    "question": "According to the report in the TDV article, which behaviour is associated with Abu Hurayrah's kunyah?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Watering a flock of sheep"
+      },
+      {
+        "id": "o4",
+        "text": "Caring for wounded horses"
+      },
+      {
+        "id": "o2",
+        "text": "Looking after kittens"
+      },
+      {
+        "id": "o1",
+        "text": "Feeding young birds"
+      }
+    ],
+    "explanation": "His kunyah Abu Hurayrah is explained by a report that he kept kittens in the fold of his garment and cared for them while tending sheep.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-ebu-hureyre-025",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "430eb637aa515eeb0724f0d93c628f8067e888b1bb26d339222f55b1317c2ea3",
+    "question": "With which community, known for education and accommodation in Madinah, was Abu Hurayrah associated?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The people of Badr"
+      },
+      {
+        "id": "o3",
+        "text": "The companions of the tree pledge"
+      },
+      {
+        "id": "o4",
+        "text": "The migrants to Abyssinia"
+      },
+      {
+        "id": "o2",
+        "text": "The people of the Suffah"
+      }
+    ],
+    "explanation": "Abu Hurayrah is associated with his time staying at the Suffah in the Prophet's Mosque to remain close to the Messenger and learn.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-ebu-hureyre-026",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "8acae4e62928da0b27b05119450a72c1fc19fb93c6af1c1ed5a8f98989138769",
+    "question": "What did Abu Hurayrah request when Prophet Muhammad asked whether he wanted spoils of war?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "A mount for a journey"
+      },
+      {
+        "id": "o4",
+        "text": "Help repaying a debt"
+      },
+      {
+        "id": "o2",
+        "text": "To be taught from the Prophet's knowledge"
+      },
+      {
+        "id": "o1",
+        "text": "Authority for a new task"
+      }
+    ],
+    "explanation": "The TDV article relates that Abu Hurayrah asked Prophet Muhammad to teach him knowledge rather than give him spoils of war.",
+    "batchId": "general-009-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

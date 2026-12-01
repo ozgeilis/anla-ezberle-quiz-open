@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { Image, View } from "react-native";
 import { Tap, Txt } from "../../components/ui";
@@ -10,13 +11,14 @@ export function GoogleSignInButton({
   enabled: boolean;
   onPress: () => void;
 }) {
+  const { t } = useLanguage();
   return (
     <View style={{ gap: 8 }}>
       <Txt size={12} style={{ textAlign: "center" }}>
-        — veya —
+        {t("auth.or")}
       </Txt>
       <Tap
-        label="Google ile Devam Et"
+        label={t("auth.google")}
         disabled={busy || !enabled}
         onPress={onPress}
         style={{
@@ -38,12 +40,10 @@ export function GoogleSignInButton({
           accessible={false}
         />
         <Txt color="#1F1F1F" size={14} weight="semibold">
-          {busy ? "Bağlanıyor…" : "Google ile Devam Et"}
+          {t(busy ? "auth.connecting" : "auth.google")}
         </Txt>
       </Tap>
-      {!enabled && (
-        <Txt size={12}>Google ile giriş kapalı test hazırlığında.</Txt>
-      )}
+      {!enabled && <Txt size={12}>{t("auth.google.closed")}</Txt>}
     </View>
   );
 }

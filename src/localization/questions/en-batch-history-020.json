@@ -1,0 +1,722 @@
+[
+  {
+    "id": "q69-selmanifarisi-vali",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "4f892cb1feed581165f69d333fe09f38e36b1b75574475a78b75216de7fdfab9",
+    "question": "Of which city was Salman Al-Farisi governor?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Kufa"
+      },
+      {
+        "id": "o2",
+        "text": "Basra"
+      },
+      {
+        "id": "o3",
+        "text": "Damascus"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Mada'in"
+      }
+    ],
+    "explanation": "The TDV entry states that Umar appointed Salman Al-Farisi governor of Al-Mada'in.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q69-abdullahbomerbhattab-hafsa",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "a6e7f7497162df9520cac07c98a151b88215e6ec3c06cf6ecc1032833c10ff49",
+    "question": "Who was both Abdullah ibn Umar's sister and a wife of Prophet Muhammad?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sawdah"
+      },
+      {
+        "id": "o2",
+        "text": "Umm Habibah"
+      },
+      {
+        "id": "o3",
+        "text": "Hafsah"
+      },
+      {
+        "id": "o4",
+        "text": "Aishah"
+      }
+    ],
+    "explanation": "According to the TDV biography, Abdullah ibn Umar and Umar's daughter Hafsah were full siblings.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q69-abdullahbomerbhattab-uhud",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "59e6c3728b18a555d0e07d88828900f0e604d0b2dd51b8c8536af7e8e6735d9f",
+    "question": "Which battle did Abdullah ibn Umar wish to join at thirteen but was not permitted to participate in?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Khaybar"
+      },
+      {
+        "id": "o2",
+        "text": "Uhud"
+      },
+      {
+        "id": "o3",
+        "text": "The Trench"
+      },
+      {
+        "id": "o4",
+        "text": "Hunayn"
+      }
+    ],
+    "explanation": "The TDV entry reports that Abdullah ibn Umar wanted to join Uhud at thirteen, but Prophet Muhammad considered him too young and did not permit it.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q69-abdullahbomerbhattab-hendek",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "97fa00310a0243dbb4d8f463512a3befcda74609dbe7b009bfdbd89f91d1e38a",
+    "question": "According to TDV, how old was Abdullah ibn Umar when he participated in the Battle of the Trench?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Fifteen"
+      },
+      {
+        "id": "o2",
+        "text": "Thirteen"
+      },
+      {
+        "id": "o3",
+        "text": "Seventeen"
+      },
+      {
+        "id": "o4",
+        "text": "Nineteen"
+      }
+    ],
+    "explanation": "The TDV biography states that Abdullah ibn Umar joined the Battle of the Trench at fifteen with Prophet Muhammad's permission.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q69-abdullahbomerbhattab-hadis",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "9a3beb3caa2694297988915b8196f9a21ca8d2857a0b8f4fe1b7e0d039a9c482",
+    "question": "According to TDV, how many hadiths did Abdullah ibn Umar narrate?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "2,530"
+      },
+      {
+        "id": "o2",
+        "text": "2,730"
+      },
+      {
+        "id": "o3",
+        "text": "2,830"
+      },
+      {
+        "id": "o4",
+        "text": "2,630"
+      }
+    ],
+    "explanation": "According to the TDV biography, Abdullah ibn Umar is among the prolific narrators, with 2,630 hadith reports attributed to him.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q69-abdullahbomerbhattab-zincir",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "cfcf869e0f1c18e8aa682683ab7d446a073f4352407bd1cad0835e2fb21767c5",
+    "question": "Who transmits from Ibn Umar in the reliable isnad known as Al-Bukhari's 'golden chain'?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Mujahid"
+      },
+      {
+        "id": "o4",
+        "text": "Sa'id ibn Al-Musayyab"
+      },
+      {
+        "id": "o3",
+        "text": "Nafi"
+      },
+      {
+        "id": "o1",
+        "text": "Salim ibn Abdullah"
+      }
+    ],
+    "explanation": "TDV identifies the chain Malik–Nafi–Abdullah ibn Umar among the isnads Al-Bukhari regarded as most authentic.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q71-hatice-anne",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "6f2bfd30fb2ed071a49991b00cced0e4b9c40fc4149ff29d68f7ddc29d690ba9",
+    "question": "What was Khadijah's mother's name?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Fatimah bint Za'idah"
+      },
+      {
+        "id": "o2",
+        "text": "Nawwar bint Malik"
+      },
+      {
+        "id": "o3",
+        "text": "Umm Ruman"
+      },
+      {
+        "id": "o4",
+        "text": "Hamamah"
+      }
+    ],
+    "explanation": "The TDV biography identifies Khadijah's mother as Fatimah bint Za'idah ibn Jundub. She is not Prophet Muhammad's daughter Fatimah.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q71-hatice-tahire",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c844376991a73980cde0130347a1f160bd0c8fc8b3d09c3aced0102e9ea7c81c",
+    "question": "According to TDV, which epithet was Khadijah commonly known by before Islam?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Al-Kubra"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Siddiqah"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Tahirah"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Batul"
+      }
+    ],
+    "explanation": "The TDV entry records that Khadijah was known before Islam as Al-Tahirah because of her virtuous character.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q71-hatice-meysere",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "1973bad208cafa187fda572100df5406f27d9ac7a64b469541acca4b6d76f82a",
+    "question": "Who accompanied Muhammad on Khadijah's trading journey to Syria and reported back to her?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Maysarah"
+      },
+      {
+        "id": "o1",
+        "text": "Abu Talib"
+      },
+      {
+        "id": "o2",
+        "text": "Waraqah ibn Nawfal"
+      },
+      {
+        "id": "o4",
+        "text": "Nafisah bint Umayyah"
+      }
+    ],
+    "explanation": "The TDV biography describes Khadijah's servant Maysarah accompanying the young Muhammad on the trading journey to Syria.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q71-fatima-zehra",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "7192b11828867f9b6f43d866b1fd7eabae0b6a58d2596fc13845105e7e47a765",
+    "question": "Which epithet of Fatimah is explained as meaning radiant and bright?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Dhat Al-Nitaqayn"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Zahra"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Tahirah"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Siddiqah"
+      }
+    ],
+    "explanation": "The TDV entry explains Al-Zahra as radiant or bright-faced. Al-Batul is another of her epithets.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q71-fatima-betul",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "9ad1ff4ddabcd30dfaf5860d0883df11e77ee773e5c29e4f07d40f0d15e4f757",
+    "question": "Which other epithet of Fatimah emphasizes her chastity?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Al-Kubra"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Siddiqah"
+      },
+      {
+        "id": "o4",
+        "text": "Hamidah"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Batul"
+      }
+    ],
+    "explanation": "The TDV biography states that Fatimah was known by Al-Batul, an epithet associated with chastity.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q71-aise-anne",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "d72007d3cac24bf345c14774c42c73c417c9a98cdeddd8f4c3ef967fdb871483",
+    "question": "Who was Aishah's mother?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Umm Sulaym"
+      },
+      {
+        "id": "o2",
+        "text": "Fatimah bint Za'idah"
+      },
+      {
+        "id": "o3",
+        "text": "Nawwar bint Malik"
+      },
+      {
+        "id": "o4",
+        "text": "Umm Ruman"
+      }
+    ],
+    "explanation": "The TDV entry identifies her mother as Umm Ruman bint Amir. Her father was Abu Bakr.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q71-aise-kunye",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "140ae74e1d42f4b1b96ebd490b4cd5932bab910bc80d4ee2d1c533b2e1ab66f0",
+    "question": "With whose name is Aishah's kunyah 'Umm Abdullah' associated?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Abdullah ibn Amr"
+      },
+      {
+        "id": "o3",
+        "text": "Abdullah ibn Al-Zubayr"
+      },
+      {
+        "id": "o1",
+        "text": "Abdullah ibn Abbas"
+      },
+      {
+        "id": "o2",
+        "text": "Abdullah ibn Umar"
+      }
+    ],
+    "explanation": "Aishah was given the kunyah Umm Abdullah in relation to her sister Asma's son Abdullah ibn Al-Zubayr. All four options are named Abdullah, so the kunyah alone does not reveal the answer.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q71-aise-ifk",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "961b1a1b0d6cbe14959e3dde195b460292781ad265aaf90737dc82feb53c3c39",
+    "question": "Which surah contains the verses rejecting the slander against Aishah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Ahzab"
+      },
+      {
+        "id": "o3",
+        "text": "An-Nisa"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Mujadilah"
+      },
+      {
+        "id": "o2",
+        "text": "An-Nur"
+      }
+    ],
+    "explanation": "The TDV entry reports that, after the incident of slander, verses 11–21 of Surah An-Nur were revealed declaring her innocence.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-001",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "0b6f42cd2e80c90ec9278e012485e3e4d825ce3b58ee2d1db21d03694d086f48",
+    "question": "What is notable about the arches above the columns in the original arrangement of the Great Mosque of Cordoba?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "They have two tiers"
+      },
+      {
+        "id": "o2",
+        "text": "They are all made of wood"
+      },
+      {
+        "id": "o3",
+        "text": "They occur only in the outer courtyard"
+      },
+      {
+        "id": "o4",
+        "text": "They are drawn on walls without bearing weight"
+      }
+    ],
+    "explanation": "TDV's architectural description identifies two tiers of arches above the columns, with different arch shapes in the lower and upper tiers.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-002",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "10e858262fe0bebdbe69accfadb1c46e22ad737bf6ba4bdedc27e6e81c5b2949",
+    "question": "To what does TDV relate the description 'hamra' in the Alhambra's name?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The white marble in its courtyard"
+      },
+      {
+        "id": "o2",
+        "text": "The reddish color of its mortar"
+      },
+      {
+        "id": "o3",
+        "text": "The yellow flowers in its garden"
+      },
+      {
+        "id": "o4",
+        "text": "The black metal in its doors"
+      }
+    ],
+    "explanation": "The name's connection with red is explained through the color of the clay mortar used in construction.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-003",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "3c5f1e060dca24e9a05f19418fdce6dd4a3bd2f716fc1648eac684470a7ff888",
+    "question": "In which language did Rumi write his six-book Mathnawi?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Turkish"
+      },
+      {
+        "id": "o2",
+        "text": "Arabic"
+      },
+      {
+        "id": "o3",
+        "text": "Persian"
+      },
+      {
+        "id": "o4",
+        "text": "Urdu"
+      }
+    ],
+    "explanation": "TDV identifies the Mathnawi as a work written in Persian. Translations into Turkish and other languages do not change its original language.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-004",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d8f50466ca1b69d428d022985bc8d5b920b30cf53c766cd06ed01c8047a65b81",
+    "question": "Who prepared the verse passages in the second version of Kitab-i Bahriye?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Katib Celebi"
+      },
+      {
+        "id": "o2",
+        "text": "Seydi Ali Reis"
+      },
+      {
+        "id": "o3",
+        "text": "Evliya Celebi"
+      },
+      {
+        "id": "o4",
+        "text": "Seyyid Muradi"
+      }
+    ],
+    "explanation": "The second version's principal material belongs to Piri Reis. TDV separately notes that Seyyid Muradi prepared its verse passages.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-005",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "a87925100455c47458aaa15873bbf366792bd846a70d448b9fe699fece1ad76c",
+    "question": "According to TDV, which combination of methods strengthened Ibn Al-Haytham's optical research?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mathematical analysis and physical experiments"
+      },
+      {
+        "id": "o2",
+        "text": "Philosophical deduction and oral testimony"
+      },
+      {
+        "id": "o3",
+        "text": "Compiling and classifying earlier opinions"
+      },
+      {
+        "id": "o4",
+        "text": "Astrological interpretation and number symbolism"
+      }
+    ],
+    "explanation": "Ibn Al-Haytham's research on light and vision is described through his combined use of mathematics and experimental testing.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-006",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "5c5baf6619232e5e385ad527ce96326e32b358eb6f80237a8df9c844dce56d5c",
+    "question": "Which property of light did Ibn Al-Haytham investigate through dark-room and shadow experiments?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Passing unchanged through every obstacle"
+      },
+      {
+        "id": "o2",
+        "text": "Travelling in straight lines"
+      },
+      {
+        "id": "o3",
+        "text": "Appearing only when it touches the eye"
+      },
+      {
+        "id": "o4",
+        "text": "Always returning towards its source"
+      }
+    ],
+    "explanation": "TDV lists the straight-line propagation of light among the optical questions Ibn Al-Haytham investigated experimentally.",
+    "batchId": "history-020-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

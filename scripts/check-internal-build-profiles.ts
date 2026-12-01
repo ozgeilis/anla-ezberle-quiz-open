@@ -9,7 +9,11 @@ export interface InternalProfile {
   environment?: string;
   env?: Record<string, string>;
   android?: { buildType?: string };
-  ios?: { simulator?: boolean };
+  ios?: {
+    simulator?: boolean;
+    autoIncrement?: string;
+    buildConfiguration?: string;
+  };
   autoIncrement?: boolean;
 }
 export interface InternalEasConfig {
@@ -31,6 +35,47 @@ export function internalBuildIssues(config: InternalEasConfig): string[] {
   if (!build || typeof build !== "object")
     return [...issues, "Missing build profiles"];
 
+  for (const name of [
+    "ios-development",
+    "ios-simulator-acceptance",
+    "ios-testflight",
+  ]) {
+    const ios = build[name];
+    if (
+      ios &&
+      (ios.env?.ADS_MODE !== "off" ||
+        ios.env?.EXPO_PUBLIC_CONTENT_CHANNEL !== "production" ||
+        ios.env?.IOS_APPLE_AUTH !== "1")
+    )
+      issues.push(
+        `${name}: iOS preparation must keep ads off and current content/Apple preparation explicit`,
+      );
+  }
+  const iosProduction = build["ios-production"];
+  const iosProductionEnv = {
+    IOS_ADS_MODE: "live",
+    ADMOB_IOS_APP_ID: "ca-app-pub-9642662711398587~9145573216",
+    ADMOB_IOS_BANNER_ID: "ca-app-pub-9642662711398587/3318531464",
+    ADMOB_IOS_INTERSTITIAL_ID: "ca-app-pub-9642662711398587/2611295311",
+    RELEASE_APP_VERSION: "0.1.3",
+  };
+  if (
+    iosProduction &&
+    (iosProduction.extends !== "ios-testflight" ||
+      !build["ios-testflight"] ||
+      iosProduction.environment !== "production" ||
+      Object.keys(iosProduction).some(
+        (key) => !["extends", "environment", "env"].includes(key),
+      ) ||
+      Object.keys(iosProduction.env ?? {}).length !==
+        Object.keys(iosProductionEnv).length ||
+      Object.entries(iosProductionEnv).some(
+        ([key, value]) => iosProduction.env?.[key] !== value,
+      ))
+  )
+    issues.push(
+      "ios-production: only the separately gated real-unit production extension is permitted",
+    );
   const expected = ["development", "development-simulator", "preview"];
   const adsProfiles = {
     "ads-preview": "preview",
@@ -41,6 +86,13 @@ export function internalBuildIssues(config: InternalEasConfig): string[] {
     if (
       !expected.includes(name) &&
       name !== "production" &&
+      !["android-production", "android-production-qa"].includes(name) &&
+      ![
+        "ios-development",
+        "ios-simulator-acceptance",
+        "ios-testflight",
+        "ios-production",
+      ].includes(name) &&
       !(name in adsProfiles)
     )
       issues.push(`Unexpected build profile: ${name}`);
@@ -70,6 +122,49 @@ export function internalBuildIssues(config: InternalEasConfig): string[] {
     )
       issues.push(
         `${name}: only an isolated test-ad extension of the reviewed parent profile is permitted`,
+      );
+  }
+  for (const name of ["android-production", "android-production-qa"]) {
+    const profile = build[name];
+    if (!profile) continue;
+    const qa = name === "android-production-qa";
+    const keys = [
+      "ADS_MODE",
+      "ANDROID_BUILD_TARGET",
+      "ADMOB_ANDROID_APP_ID",
+      "ADMOB_ANDROID_BANNER_ID",
+      "ADMOB_ANDROID_INTERSTITIAL_ID",
+      "EXPO_PUBLIC_CONTENT_CHANNEL",
+      ...(qa ? [] : ["RELEASE_APP_VERSION"]),
+    ];
+    if (
+      profile.extends !== (qa ? "preview" : "production") ||
+      !build[qa ? "preview" : "production"] ||
+      Object.keys(profile).some(
+        (key) =>
+          ![
+            "extends",
+            "env",
+            ...(qa ? ["environment", "autoIncrement"] : []),
+          ].includes(key),
+      ) ||
+      (qa &&
+        (profile.autoIncrement !== false ||
+          profile.environment !== "production")) ||
+      (!qa && profile.env?.RELEASE_APP_VERSION !== "0.1.3") ||
+      profile.env?.ADS_MODE !== (qa ? "test" : "live") ||
+      profile.env?.ANDROID_BUILD_TARGET !== (qa ? "qa" : "production") ||
+      profile.env?.EXPO_PUBLIC_CONTENT_CHANNEL !== "production" ||
+      profile.env?.ADMOB_ANDROID_APP_ID !==
+        "ca-app-pub-9642662711398587~8836643534" ||
+      profile.env?.ADMOB_ANDROID_BANNER_ID !==
+        "ca-app-pub-9642662711398587/6077280493" ||
+      profile.env?.ADMOB_ANDROID_INTERSTITIAL_ID !==
+        "ca-app-pub-9642662711398587/8188438512" ||
+      Object.keys(profile.env ?? {}).some((key) => !keys.includes(key))
+    )
+      issues.push(
+        `${name}: only the separate guarded Android release/test configuration is permitted`,
       );
   }
   if (build["ads-closed-test"] && !build.production)

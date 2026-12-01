@@ -1,0 +1,722 @@
+[
+  {
+    "id": "v12-history-010",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "8ac15b6d8104f197f6cccd54c46ac968b0c2a7699d9726d717b2903ec82d8a35",
+    "question": "What are the texts containing the Akhi organization's ethical and commercial rules called?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Futuwwatnamah"
+      },
+      {
+        "id": "o1",
+        "text": "Siyasatnamah"
+      },
+      {
+        "id": "o3",
+        "text": "Seyahatname"
+      },
+      {
+        "id": "o4",
+        "text": "Tabaqatnamah"
+      }
+    ],
+    "explanation": "Professional ethics and principles of conduct in the Akhi tradition were recorded in texts called futuwwatnamahs.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v12-history-011",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "672551adcec337b0e07616b5e580d73739278370c9b8a23884cd1840d8473954",
+    "question": "Which scholar, known as Al-Imam al-A'zam, systematized Iraqi jurisprudence with his students in Kufa?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Abu Hanifah"
+      },
+      {
+        "id": "o1",
+        "text": "Malik ibn Anas"
+      },
+      {
+        "id": "o3",
+        "text": "Muhammad al-Shafi'i"
+      },
+      {
+        "id": "o4",
+        "text": "Ahmad ibn Hanbal"
+      }
+    ],
+    "explanation": "Abu Hanifah and his students systematized the Iraqi jurisprudential tradition centred on Kufa. The Hanafi school is associated with this legacy; its later formation is distinct from the scholarly work during the imam's lifetime.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v12-history-012",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "1da4ab8eee75fc1cd9e2dbd2de5bfb84f078226533fbcc27fdffb97f5ffe1e7d",
+    "question": "Who founded an independent Umayyad emirate in Al-Andalus in 756 CE?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hisham I"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Hakam I"
+      },
+      {
+        "id": "o4",
+        "text": "Abd al-Rahman II"
+      },
+      {
+        "id": "o2",
+        "text": "Abd al-Rahman I"
+      }
+    ],
+    "explanation": "Abd al-Rahman I crossed to Al-Andalus and founded its independent Umayyad emirate in 756 CE.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v13-history-001",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "b35c44535734f6b940dd7e040b78483a0e450b97d23065346c3612d9acb40b8f",
+    "question": "Which jurist grew up in Madinah and is known for Al-Muwatta?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Malik ibn Anas"
+      },
+      {
+        "id": "o1",
+        "text": "Abu Hanifah"
+      },
+      {
+        "id": "o3",
+        "text": "Muhammad al-Shafi'i"
+      },
+      {
+        "id": "o4",
+        "text": "Ahmad ibn Hanbal"
+      }
+    ],
+    "explanation": "Malik ibn Anas grew up in Madinah. In Al-Muwatta he arranged Hadith by legal subject and included the views of companions and the following generation.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v13-history-002",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "d6087c7f7b9f8705f393508546a2072aaa44f6a1e63ee3b3cc2db349f2ee2542",
+    "question": "Which scholar wrote Al-Risalah on the principles of Islamic jurisprudence?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Ahmad ibn Hanbal"
+      },
+      {
+        "id": "o2",
+        "text": "Imam Al-Shafi'i"
+      },
+      {
+        "id": "o1",
+        "text": "Abu Hanifah"
+      },
+      {
+        "id": "o3",
+        "text": "Malik ibn Anas"
+      }
+    ],
+    "explanation": "Al-Risalah is Imam Al-Shafi'i's important work on the principles of Islamic jurisprudence.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v13-history-003",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "cb1cf95334d88cdba05bc0492c7980ac8c91a7ae850491b2dddebd11e57e9590",
+    "question": "To which scholar is the Hanbali school of jurisprudence attributed?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Imam Malik"
+      },
+      {
+        "id": "o3",
+        "text": "Imam Al-Shafi'i"
+      },
+      {
+        "id": "o4",
+        "text": "Imam Abu Hanifah"
+      },
+      {
+        "id": "o2",
+        "text": "Imam Ahmad"
+      }
+    ],
+    "explanation": "The Hanbali school developed around the scholarly views of Ahmad ibn Hanbal and his followers.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v13-history-004",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "47bfb404567e6d8039d4ae3e264dbf6e1e6c3f3f2344b8db8c0b1fd7bb4a0fb2",
+    "question": "Which Andalusian ruler began building the Great Mosque of Cordoba in 786 CE?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hisham I"
+      },
+      {
+        "id": "o3",
+        "text": "Abd al-Rahman II"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Hakam II"
+      },
+      {
+        "id": "o2",
+        "text": "Abd al-Rahman I"
+      }
+    ],
+    "explanation": "Construction of the Great Mosque of Cordoba was begun by Abd al-Rahman I in 786 CE.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v13-history-005",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "2d51eabd075877aa7cadd303896f6abc85f3706eec3c4131352eb3e8e6202ac2",
+    "question": "In which present-day city is the Alhambra, a celebrated example of Andalusian architecture?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Cordoba"
+      },
+      {
+        "id": "o2",
+        "text": "Granada"
+      },
+      {
+        "id": "o3",
+        "text": "Seville"
+      },
+      {
+        "id": "o4",
+        "text": "Toledo"
+      }
+    ],
+    "explanation": "The Alhambra is a famous Andalusian palace in Granada, Spain.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v13-history-006",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "34179a646460c17d95d5f563279d46ca7f65433cfd7fa3a5433894b58be2461f",
+    "question": "Which was the last Muslim dynasty to rule in Al-Andalus, lasting until 1492?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "The Nasrids"
+      },
+      {
+        "id": "o1",
+        "text": "The Andalusian Umayyads"
+      },
+      {
+        "id": "o3",
+        "text": "The Almoravids"
+      },
+      {
+        "id": "o4",
+        "text": "The Almohads"
+      }
+    ],
+    "explanation": "The Nasrids, based in Granada, were the last Muslim dynasty to rule in Al-Andalus, until 1492.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v13-history-007",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "f481aedae8282edda6562402bd948df33e09b8f359660ef00c6a7c84f0c593b5",
+    "question": "Who wrote the religious and ethical work Ihya Ulum al-Din?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Qushayri"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Harith al-Muhasibi"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Mawardi"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Ghazali"
+      }
+    ],
+    "explanation": "Al-Ghazali's Ihya Ulum al-Din discusses worship, ethics and Sufism.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v13-history-008",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "262c7839d171a466db742d0bc1634d7d26c163844f4dd0b512cc10eabb0c52c6",
+    "question": "How many books make up Rumi's Masnavi?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Two"
+      },
+      {
+        "id": "o2",
+        "text": "Six"
+      },
+      {
+        "id": "o3",
+        "text": "Four"
+      },
+      {
+        "id": "o4",
+        "text": "Eight"
+      }
+    ],
+    "explanation": "Rumi's Masnavi is a Persian work consisting of six books.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v13-history-009",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "499e45c94d387e184f887543d05c85c9321daf59cba3a0a892849f1e1f911e53",
+    "question": "Which Hadith scholar is reported to have spent sixteen years compiling his Al-Jami al-Sahih?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Al-Bukhari"
+      },
+      {
+        "id": "o1",
+        "text": "Muslim"
+      },
+      {
+        "id": "o3",
+        "text": "Abu Dawud"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Tirmidhi"
+      }
+    ],
+    "explanation": "Al-Bukhari is reported to have spent sixteen years compiling Al-Jami al-Sahih. Since the same short title is also used for Muslim's collection, the question specifies the compilation period.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v13-history-010",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "a26875fe45197eea53347c09e088610ef1e520a09355c49f6c2c827950fa2865",
+    "question": "Which work on state administration was written by the Great Seljuk vizier Nizam al-Mulk?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Qabusnamah"
+      },
+      {
+        "id": "o3",
+        "text": "Kutadgu Bilig"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Ahkam al-Sultaniyyah"
+      },
+      {
+        "id": "o2",
+        "text": "Siyasatnamah"
+      }
+    ],
+    "explanation": "Nizam al-Mulk discusses the functioning of state institutions and principles of government in the Siyasatnamah.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v13-history-011",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0041d7d46c557d6969c9e26875acad9d7166d6c10088042db951ff5c6481f7d0",
+    "question": "Which part of the Bayezid II complex in Edirne provided healthcare?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Madrasa"
+      },
+      {
+        "id": "o3",
+        "text": "Tabhane"
+      },
+      {
+        "id": "o4",
+        "text": "Imaret"
+      },
+      {
+        "id": "o2",
+        "text": "Dar al-Shifa"
+      }
+    ],
+    "explanation": "The Dar al-Shifa at the Bayezid II complex was designed as a building where healthcare was provided.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "v13-history-012",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "569b627fb56de6b5963a433f6fae3da03d635eb26944cc44a2c1c62348a6e4f9",
+    "question": "Which sciences does Ibn Sina's Al-Shifa generally cover?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Hadith sciences"
+      },
+      {
+        "id": "o2",
+        "text": "Philosophical sciences"
+      },
+      {
+        "id": "o1",
+        "text": "Medical sciences"
+      },
+      {
+        "id": "o3",
+        "text": "Linguistic sciences"
+      }
+    ],
+    "explanation": "Al-Shifa covers disciplines Ibn Sina called philosophical or rational sciences. Its main divisions are logic, natural philosophy, mathematics and metaphysics; it is not a medical encyclopaedia.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "learn-women-002",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "135722daec27adfdc2cc03a5e0245465d3a31b07e087fa956676a8345c8b4b5c",
+    "question": "Which companion, Aishah's older paternal half-sister, helped with preparations for the Hijrah?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Asma bint Abi Bakr"
+      },
+      {
+        "id": "o1",
+        "text": "Asma bint Umays"
+      },
+      {
+        "id": "o3",
+        "text": "Umm Salamah"
+      },
+      {
+        "id": "o4",
+        "text": "Umm Umarah"
+      }
+    ],
+    "explanation": "Asma bint Abi Bakr was Abu Bakr's daughter and Aishah's paternal half-sister. She is also known for helping with preparations for the Hijrah.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "learn-women-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "1803059c03a53205864603b77ac6329c3e50d01aa246af65021b769b8b7ad4b7",
+    "question": "Which Mother of the Believers passed on her knowledge of Hadith and jurisprudence to her nephew Urwah ibn al-Zubayr?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Umm Salamah"
+      },
+      {
+        "id": "o3",
+        "text": "Hafsah"
+      },
+      {
+        "id": "o4",
+        "text": "Zaynab bint Jahsh"
+      },
+      {
+        "id": "o2",
+        "text": "Aishah"
+      }
+    ],
+    "explanation": "Aishah passed on her knowledge of Hadith and jurisprudence to her students. Urwah ibn al-Zubayr, who narrated from her, was the son of her sister Asma and therefore her nephew.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "learn-women-004",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0a99a042382ae6005c1bddcdc96057d25827710d715dfa7892c1236b6662430a",
+    "question": "By which kunyah is Nusaybah bint Ka'b, who was wounded protecting the Prophet at Uhud, known?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Umm Umarah"
+      },
+      {
+        "id": "o1",
+        "text": "Umm Sulaym"
+      },
+      {
+        "id": "o3",
+        "text": "Umm Salamah"
+      },
+      {
+        "id": "o4",
+        "text": "Umm Haram"
+      }
+    ],
+    "explanation": "Nusaybah bint Ka'b is known by the kunyah Umm Umarah. She was among the small number of companions who protected Prophet Muhammad at Uhud.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "learn-women-005",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "20a3adad1438fa055acea5c73491317c0fcacad36d98ea65c9b643ab08bd14d3",
+    "question": "Which female companion was the mother of Anas ibn Malik?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Umm Salamah"
+      },
+      {
+        "id": "o2",
+        "text": "Umm Sulaym"
+      },
+      {
+        "id": "o3",
+        "text": "Hafsah"
+      },
+      {
+        "id": "o4",
+        "text": "Umm Umarah"
+      }
+    ],
+    "explanation": "Umm Sulaym was Anas ibn Malik's mother. In Madinah she placed her son Anas in the service of Prophet Muhammad.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "learn-women-006",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "9a677f2b19be72a3d283f2cb7019e87ecc573b4064a8b52ae5d480f932ae48fc",
+    "question": "Which companion is remembered as the first female martyr of Islam?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Asma bint Yazid"
+      },
+      {
+        "id": "o2",
+        "text": "Sumayyah bint Khubbat"
+      },
+      {
+        "id": "o3",
+        "text": "Umm Salamah"
+      },
+      {
+        "id": "o4",
+        "text": "Fatimah bint Qays"
+      }
+    ],
+    "explanation": "Sumayyah bint Khubbat was among the earliest Muslims in Makkah and is remembered in Islamic history as its first female martyr.",
+    "batchId": "history-006-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

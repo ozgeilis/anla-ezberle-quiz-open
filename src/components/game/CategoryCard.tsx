@@ -1,7 +1,8 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import { useWindowDimensions, View } from "react-native";
-import { categories, CategoryId, Difficulty } from "../../content/questions";
+import { CategoryId, Difficulty } from "../../content/questions";
 import { categoryGradients, colors as c } from "../../theme/tokens";
 import { Icon, Tap, Txt } from "../ui";
 import { CategoryArt, Pattern } from "./Artwork";
@@ -17,12 +18,13 @@ export function CategoryCard({
   selected?: boolean;
   difficulty?: Difficulty;
 }) {
-  const info = categories.find((item) => item.id === category)!;
+  const { t } = useLanguage();
+  const title = t(`category.${category}.title`);
   const compact = useWindowDimensions().width < 360;
   const textColor = category === "history" ? c.navy : c.white;
   return (
     <Tap
-      label={`${info.title}${selected ? ", seçili" : ""}`}
+      label={`${title}${selected ? `, ${t("common.selected")}` : ""}`}
       onPress={onPress}
       selected={selected}
       style={{
@@ -55,7 +57,7 @@ export function CategoryCard({
           size={compact ? 14 : large ? 18 : 16}
           color={textColor}
         >
-          {info.title}
+          {title}
         </Txt>
         <View
           style={{

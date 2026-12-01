@@ -1,93 +1,132 @@
+/**
+ * İslami Quiz brand palette. Keys are kept stable so every existing screen
+ * resolves to the new brand values; legacy names map to their closest role.
+ *
+ * Brand core: deep green #073D35, dark #052C27, secondary green #126052,
+ * gold #CDA85E, soft gold #E7D3A6, light bg #F7F6F2, surface #FFFFFF,
+ * dark surface #10352F, text #162721, secondary text #697771, divider #E5E9E5.
+ */
+export const brandColors = {
+  deepGreen: "#073D35",
+  dark: "#052C27",
+  green: "#126052",
+  gold: "#CDA85E",
+  softGold: "#E7D3A6",
+  lightBg: "#F7F6F2",
+  surface: "#FFFFFF",
+  darkSurface: "#10352F",
+  text: "#162721",
+  /** Brand #697771 darkened slightly: the original is 4.3:1 on #F7F6F2 (fails AA). */
+  textMuted: "#5D6A65",
+  divider: "#E5E9E5",
+  /** Text-safe gold for light surfaces (≥4.5:1 on white). */
+  goldInk: "#7A5B1E",
+  success: "#1D7A4C",
+  successDark: "#7FD4A6",
+  danger: "#B3362C",
+  dangerDark: "#F2A39B",
+} as const;
+
 export const colors = {
-  teal: "#0B6863",
-  emerald: "#0B6863",
-  turquoise: "#14B8A6",
-  gold: "#F5C451",
-  orange: "#FF861C",
-  blue: "#1683E8",
-  coral: "#FF6471",
-  cream: "#FFF9F0",
-  navy: "#092F46",
-  ink: "#17343A",
-  white: "#FFFFFF",
-  muted: "#64748B",
-  creamBorder: "#EEDDC8",
-  paleGold: "#FFE8B3",
-  darkGold: "#8A4C00",
-  deepOrange: "#BC4A00",
-  deepBlue: "#0656AB",
-  deepCoral: "#BA263D",
-  tealLight: "#B7EAE0",
-  mint: "#DDF4E6",
-  successInk: "#006342",
-  danger: "#B5253B",
-  dangerBg: "#FFE6E8",
-  canvas: "#EAEFEA",
-  nightSurface: "#123C4B",
-  nightCard: "#194A56",
-  nightText: "#F6F1E6",
-  nightMuted: "#B8D0D1",
-  sky: "#81DCD7",
-  sand: "#F8D098",
-  bronze: "#CF8521",
-  leaf: "#247D63",
-  deepTeal: "#00484E",
-  softCoral: "#FFA089",
-  warmWhite: "#FFFDF8",
-  softMint: "#E6F5F0",
-  softRose: "#FDECEE",
-  softViolet: "#F0ECFA",
-  mustard: "#E5A51D",
-  dailyRed: "#BD304A",
-  dailyOrange: "#B64B30",
+  teal: brandColors.green,
+  emerald: brandColors.green,
+  turquoise: "#2E8C78",
+  gold: brandColors.gold,
+  orange: "#B8873A",
+  blue: "#2F6E8F",
+  coral: "#B65A4A",
+  cream: brandColors.lightBg,
+  navy: brandColors.dark,
+  ink: brandColors.text,
+  white: brandColors.surface,
+  muted: brandColors.textMuted,
+  creamBorder: brandColors.divider,
+  paleGold: brandColors.softGold,
+  darkGold: brandColors.goldInk,
+  deepOrange: "#8A5A16",
+  deepBlue: "#1F5370",
+  deepCoral: "#8E3B2E",
+  tealLight: "#A9D6C8",
+  mint: "#E3F0EA",
+  successInk: brandColors.success,
+  danger: brandColors.danger,
+  dangerBg: "#F8E7E4",
+  canvas: "#ECEEE9",
+  nightSurface: brandColors.darkSurface,
+  nightCard: "#164239",
+  nightText: "#F3F1EA",
+  nightMuted: "#A7B7B0",
+  sky: "#A9D6C8",
+  sand: brandColors.softGold,
+  bronze: "#A57A35",
+  leaf: brandColors.green,
+  deepTeal: brandColors.deepGreen,
+  softCoral: "#D99A8C",
+  warmWhite: brandColors.surface,
+  softMint: "#EAF2EE",
+  softRose: "#F8ECE9",
+  softViolet: "#EEEDF3",
+  mustard: brandColors.gold,
+  dailyRed: "#8E3B2E",
+  dailyOrange: "#9A6424",
 } as const;
 
 /** Semantic surfaces keep text readable in either saved/system theme. */
 export function themePalette(dark: boolean) {
   return {
     dark,
-    background: dark ? "#0E262A" : colors.cream,
-    card: dark ? "#173A3C" : colors.warmWhite,
-    text: dark ? colors.nightText : "#17343A",
-    muted: dark ? colors.nightMuted : "#586A7D",
-    border: dark ? "#385B62" : colors.creamBorder,
-    panel: dark ? "#16373D" : "#FFF5E3",
-    goldSurface: dark ? "#443A24" : "#FFF0C8",
-    goldInk: dark ? "#FFD373" : "#805000",
-    goldBorder: dark ? "#D8AB48" : "#E3AE37",
-    accent: dark ? colors.tealLight : colors.teal,
-    mintSurface: dark ? "#183F3D" : colors.softMint,
-    roseSurface: dark ? "#432F3B" : colors.softRose,
-    violetSurface: dark ? "#33364E" : colors.softViolet,
-    success: dark ? colors.tealLight : colors.successInk,
-    danger: dark ? "#FFA5AC" : colors.danger,
-    pattern: dark ? colors.tealLight : colors.teal,
+    background: dark ? brandColors.dark : brandColors.lightBg,
+    card: dark ? brandColors.darkSurface : brandColors.surface,
+    text: dark ? colors.nightText : brandColors.text,
+    muted: dark ? colors.nightMuted : brandColors.textMuted,
+    border: dark ? "#24504A" : brandColors.divider,
+    /** Quiet inset surface (grouped rows, inputs, tracks). */
+    panel: dark ? "#0C302A" : "#F0F1EC",
+    goldSurface: dark ? "#2F3420" : "#F6EFDF",
+    goldInk: dark ? brandColors.softGold : brandColors.goldInk,
+    goldBorder: dark ? "#8F7A49" : brandColors.gold,
+    accent: dark ? colors.tealLight : brandColors.green,
+    mintSurface: dark ? "#163F37" : colors.softMint,
+    roseSurface: dark ? "#3A2A25" : colors.softRose,
+    violetSurface: dark ? "#2B3236" : colors.softViolet,
+    success: dark ? brandColors.successDark : brandColors.success,
+    danger: dark ? brandColors.dangerDark : brandColors.danger,
+    pattern: dark ? colors.tealLight : brandColors.green,
+    /** Primary action fill and its foreground. */
+    primary: dark ? brandColors.gold : brandColors.deepGreen,
+    onPrimary: dark ? brandColors.dark : brandColors.surface,
+    /** Answer feedback surfaces. */
+    successSurface: dark ? "#173F2C" : "#E5F2EA",
+    dangerSurface: dark ? "#45231F" : "#F8E7E4",
+    track: dark ? "#24504A" : "#E3E6E1",
   };
 }
+export type ThemePalette = ReturnType<typeof themePalette>;
 
 /** Scoped home accents: preserve semantic theme contrast without tinting other screens. */
 export function homePalette(dark: boolean) {
   return {
-    plaqueLight: "#087E7B",
-    plaque: "#005D61",
-    plaqueDeep: "#004B50",
-    gold: "#F4BD51",
-    goldLight: "#FFE39B",
+    plaqueLight: brandColors.green,
+    plaque: brandColors.deepGreen,
+    plaqueDeep: brandColors.dark,
+    gold: brandColors.gold,
+    goldLight: brandColors.softGold,
     score: dark
-      ? (["#174A59", "#123B49"] as const)
-      : (["#EAF8FF", "#D9F2FF"] as const),
-    scoreBorder: dark ? "#3987A4" : "#87D2EF",
-    scoreInk: dark ? "#D9F5FF" : "#164655",
-    scoreIcon: dark ? "#74E0DB" : "#007B80",
+      ? ([brandColors.darkSurface, brandColors.darkSurface] as const)
+      : ([brandColors.surface, brandColors.surface] as const),
+    scoreBorder: dark ? "#24504A" : brandColors.divider,
+    scoreInk: dark ? colors.nightText : brandColors.text,
+    scoreIcon: dark ? colors.tealLight : brandColors.green,
     badges: dark
-      ? (["#4B3C23", "#392F20"] as const)
-      : (["#FFF3D5", "#FFE6A7"] as const),
-    badgeBorder: dark ? "#B98936" : "#F5BD55",
-    badgeInk: dark ? "#FFE7B0" : "#604011",
-    badgeIcon: dark ? "#FFCE6C" : "#A85C00",
-    nav: dark ? "#203E40" : "#FFF0D6",
+      ? ([brandColors.darkSurface, brandColors.darkSurface] as const)
+      : ([brandColors.surface, brandColors.surface] as const),
+    badgeBorder: dark ? "#24504A" : brandColors.divider,
+    badgeInk: dark ? colors.nightText : brandColors.text,
+    badgeIcon: dark ? brandColors.softGold : brandColors.goldInk,
+    nav: dark ? brandColors.darkSurface : brandColors.surface,
   };
 }
+/** Difficulty keeps three distinguishable but brand-quiet tones. */
 export function difficultyPalette(
   tone: "easy" | "medium" | "hard",
   dark: boolean,
@@ -95,27 +134,27 @@ export function difficultyPalette(
   const tones = {
     easy: {
       gradient: dark
-        ? (["#594516", "#3D3218"] as const)
-        : (["#FFF8DD", "#FFE9A4"] as const),
-      edge: dark ? "#E0AE48" : "#E9A125",
-      ink: dark ? "#FFE7A5" : "#694000",
-      icon: dark ? "#FFCB54" : "#AD5D00",
+        ? (["#1B4A3C", "#1B4A3C"] as const)
+        : (["#EAF2EE", "#EAF2EE"] as const),
+      edge: dark ? "#4E8F78" : "#8DBCA9",
+      ink: dark ? "#D3EDE2" : "#1D5B48",
+      icon: dark ? "#8FD1B6" : brandColors.green,
     },
     medium: {
       gradient: dark
-        ? (["#14514E", "#133C40"] as const)
-        : (["#E0FBF4", "#A9EEE8"] as const),
-      edge: dark ? "#46C3BA" : "#16A8A5",
-      ink: dark ? "#D2FFF5" : "#004E56",
-      icon: dark ? "#6FF1DB" : "#006C72",
+        ? (["#3A3622", "#3A3622"] as const)
+        : (["#F6EFDF", "#F6EFDF"] as const),
+      edge: dark ? "#9C8550" : brandColors.gold,
+      ink: dark ? brandColors.softGold : brandColors.goldInk,
+      icon: dark ? brandColors.softGold : brandColors.goldInk,
     },
     hard: {
       gradient: dark
-        ? (["#5C3431", "#432C2C"] as const)
-        : (["#FFF0E1", "#FFC7AE"] as const),
-      edge: dark ? "#EF977C" : "#ED8259",
-      ink: dark ? "#FFE0CD" : "#762D1D",
-      icon: dark ? "#FFAD8C" : "#B43B21",
+        ? (["#432C27", "#432C27"] as const)
+        : (["#F8ECE9", "#F8ECE9"] as const),
+      edge: dark ? "#A0675B" : "#C98E81",
+      ink: dark ? "#F3D2CA" : "#7C3326",
+      icon: dark ? "#E9A797" : "#9A4434",
     },
   };
   return tones[tone];

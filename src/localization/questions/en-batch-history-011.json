@@ -1,0 +1,723 @@
+[
+  {
+    "id": "q48-hicret-017",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c1cdc1d13296d913b8f983bde0890e8810afc5cf07c02a9150b9682776105ad3",
+    "question": "Who brought news during the three days spent in the Cave of Thawr?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Mus'ab ibn 'Umayr"
+      },
+      {
+        "id": "o2",
+        "text": "'Abdullah ibn Abi Bakr"
+      },
+      {
+        "id": "o1",
+        "text": "'Amir ibn Fuhayrah"
+      },
+      {
+        "id": "o3",
+        "text": "'Abdullah ibn Urayqit"
+      }
+    ],
+    "explanation": "The TDV article on the Hijrah states that Abu Bakr's son 'Abdullah came to the Cave of Thawr at night to report developments in Makkah.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-hicret-018",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "5328d4ae879ba1188f2098c255ef3cdcb96a50cf3484c6fdb8d0cc243945adb1",
+    "question": "Which Companion stayed in Prophet Muhammad's bed on the night of the Hijrah and returned entrusted belongings?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Abu 'Ubaydah ibn al-Jarrah"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Zubayr ibn al-'Awwam"
+      },
+      {
+        "id": "o4",
+        "text": "Mus'ab ibn 'Umayr"
+      },
+      {
+        "id": "o2",
+        "text": "'Ali ibn Abi Talib"
+      }
+    ],
+    "explanation": "On leaving Makkah, the Messenger of Allah assigned 'Ali to return entrusted possessions to their owners and conceal his departure.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-hicret-019",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "c6af57f9d9ce1946f4c8c926f4731b53f9349a06595c60a7f120746b9a3a822d",
+    "question": "According to TDV, which Companion is reported to have departed openly for the Hijrah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "'Uthman ibn 'Affan"
+      },
+      {
+        "id": "o3",
+        "text": "'Abd al-Rahman ibn 'Awf"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Zubayr ibn al-'Awwam"
+      },
+      {
+        "id": "o2",
+        "text": "'Umar ibn al-Khattab"
+      }
+    ],
+    "explanation": "TDV's Hijrah article recounts 'Umar departing openly, while its article on 'Umar records his migration with a group of twenty. This question asks to whom the account of an open departure is attributed; it does not claim independent authentication of the narration.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Preserves the source's explicit distinction between attribution of a report and independent authentication; not a new reliability claim.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-hicret-020",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d1fdb8c6cd549ff102b74c125280ff5fa1596fa22189cebb327cc4a6c274590a",
+    "question": "Who was the wife of 'Amir ibn Rabi'ah, one of the first couples to migrate after permission was granted?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Asma bint Abi Bakr"
+      },
+      {
+        "id": "o2",
+        "text": "Layla bint Abi Hathmah"
+      },
+      {
+        "id": "o3",
+        "text": "Hafsah bint 'Umar"
+      },
+      {
+        "id": "o4",
+        "text": "Umm Salamah"
+      }
+    ],
+    "explanation": "The TDV article on the Hijrah lists 'Amir ibn Rabi'ah and his wife Layla bint Abi Hathmah among the first to migrate after the Second Pledge of 'Aqabah.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-hicret-021",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "db1afb06301c00fde2bccf9f3cdbe393becb6328548500a605077273a7d672a1",
+    "question": "What is the main function of gum arabic in traditional soot-based ink?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Binding the soot to the paper"
+      },
+      {
+        "id": "o1",
+        "text": "Grinding the soot particles smaller"
+      },
+      {
+        "id": "o3",
+        "text": "Filtering oil out of the soot"
+      },
+      {
+        "id": "o4",
+        "text": "Lightening the ink's colour"
+      }
+    ],
+    "explanation": "The gum helps the soot particles bind to the paper.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-hatice-036",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "6cd690574a12da77922a253442a6069298e9b75e77d172327550e3febf52b781",
+    "question": "Which relative did Khadijah take Prophet Muhammad to after the first revelation?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Zayd ibn Harithah"
+      },
+      {
+        "id": "o2",
+        "text": "Waraqah ibn Nawfal"
+      },
+      {
+        "id": "o3",
+        "text": "Khalid ibn al-Walid"
+      },
+      {
+        "id": "o4",
+        "text": "Suhayl ibn 'Amr"
+      }
+    ],
+    "explanation": "After the first revelation, Khadijah comforted the Messenger of Allah and took him to meet her paternal cousin Waraqah ibn Nawfal.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-hatice-037",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "73aedd7b2c6da0673805c279cdf8f3778aa2a918bebd29cda4e61abc04dedb74",
+    "question": "Which woman is reported to have helped arrange the marriage of Khadijah and Muhammad?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Shifa bint 'Abdullah"
+      },
+      {
+        "id": "o2",
+        "text": "Nafisah bint Umayyah"
+      },
+      {
+        "id": "o3",
+        "text": "Umm Hani"
+      },
+      {
+        "id": "o4",
+        "text": "Asma bint 'Umays"
+      }
+    ],
+    "explanation": "The TDV article on Khadijah names her friend Nafisah bint Umayyah as the person reported to have helped arrange the marriage.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-hatice-038",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "6159c137203f61d257fbe22689b920ded9c932229f35e7b9b99d0ac59c9dbe34",
+    "question": "According to TDV, which son from Khadijah's marriage to Abu Halah grew up in Prophet Muhammad's household?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Zayd"
+      },
+      {
+        "id": "o4",
+        "text": "Yahya"
+      },
+      {
+        "id": "o2",
+        "text": "Hind"
+      },
+      {
+        "id": "o1",
+        "text": "Isma'il"
+      }
+    ],
+    "explanation": "TDV records that Hind, Khadijah's son from her marriage to Abu Halah, grew up with Prophet Muhammad. Accounts differ on the order of her earlier marriages; the answer does not depend on that order.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-hatice-039",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0019e4da31cc02ab04fbdf64abbebf5810c04f94401fafe7f3f03d2dc1fdea36",
+    "question": "Which elder of the family died around the same time as Khadijah, in the period known as the Year of Sorrow?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Hamzah"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Lahab"
+      },
+      {
+        "id": "o2",
+        "text": "Abu Talib"
+      },
+      {
+        "id": "o1",
+        "text": "Al-'Abbas"
+      }
+    ],
+    "explanation": "The tenth year of prophethood, in which Khadijah and Abu Talib died, is known in Islamic history as the Year of Sorrow.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-hatice-040",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "8cd94ab74e7d2578bee7562527d8db8ed1ddb15837461f9e934d0ca051f1258e",
+    "question": "Which of Khadijah's former husbands is identified by the nisbah Al-Tamimi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Abu Halah"
+      },
+      {
+        "id": "o1",
+        "text": "'Atiq ibn 'Abid"
+      },
+      {
+        "id": "o3",
+        "text": "Abu Talib"
+      },
+      {
+        "id": "o4",
+        "text": "Abu Sufyan"
+      }
+    ],
+    "explanation": "TDV names Abu Halah as Hind ibn Zurarah al-Tamimi, and her other former husband as 'Atiq ibn 'Abid al-Makhzumi. As accounts differ on the order of the marriages, this question asks about the nisbah rather than their order.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-hatice-041",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "19acbc95101cf271a13a5b4c8d1591ef49ceffa4993809ea790c06f13a5f1bd9",
+    "question": "In Khadijah's words of comfort after the first revelation, which two groups does she recall Prophet Muhammad helping?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Prisoners and debtors"
+      },
+      {
+        "id": "o3",
+        "text": "Migrants and students"
+      },
+      {
+        "id": "o4",
+        "text": "Farmers and craftspeople"
+      },
+      {
+        "id": "o2",
+        "text": "The poor and guests"
+      }
+    ],
+    "explanation": "According to the account in TDV's Khadijah article, she comforted him by recalling his care for relatives, truthfulness, support for the poor and hospitality to guests.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q48-hatice-042",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "8cc98f431455deba87be986583e085bd730a4f27cb5ebf7612cda12e718351ff",
+    "question": "According to the heading of TDV's article, in which CE year did Khadijah die?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "622"
+      },
+      {
+        "id": "o2",
+        "text": "620"
+      },
+      {
+        "id": "o3",
+        "text": "632"
+      },
+      {
+        "id": "o4",
+        "text": "610"
+      }
+    ],
+    "explanation": "The TDV Encyclopaedia of Islam gives Khadijah's death date as 620 CE. This period, also marked by Abu Talib's death, is known as the Year of Sorrow.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q49-taberi-009",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "2437e510c35d3604d24d771b6b27e73c93d1049972727e757a50308e3b78a1a9",
+    "question": "Who wrote the major historical work Tarikh al-umam wa-l-muluk?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Ibn Sina"
+      },
+      {
+        "id": "o4",
+        "text": "Al-Farabi"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Tabari"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Biruni"
+      }
+    ],
+    "explanation": "The TDV encyclopaedia identifies Tarikh al-umam wa-l-muluk as the universal history written by Muhammad ibn Jarir al-Tabari.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q49-taberi-010",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "ebe2a11b366cfca2579070f5bafdd879c43f7767e25eeb20b891479e65f9f685",
+    "question": "What is the main function of ox gall added to marbling paint?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Helping the colours spread on the water's surface"
+      },
+      {
+        "id": "o1",
+        "text": "Thickening the water in the tray"
+      },
+      {
+        "id": "o3",
+        "text": "Increasing the paper's absorbency"
+      },
+      {
+        "id": "o4",
+        "text": "Making the colours settle at the bottom of the tray"
+      }
+    ],
+    "explanation": "The bile acids in ox gall help the colours spread over the surface.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q49-taberi-011",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "62f9ff44fd3128b4401f471d8e1d3e6e136108522d9b7f6b78c43b47932cf8c6",
+    "question": "In which CE year did Al-Tabari begin writing his major history?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "893"
+      },
+      {
+        "id": "o3",
+        "text": "913"
+      },
+      {
+        "id": "o4",
+        "text": "923"
+      },
+      {
+        "id": "o2",
+        "text": "903"
+      }
+    ],
+    "explanation": "The TDV article states that after finishing his commentary, Al-Tabari began his history in 290 AH, corresponding to 903 CE.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q49-taberi-012",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "5a81f847eeb86a76635ab755bcd0915cbd521032e759b3427412bb2279f45547",
+    "question": "In which years did Al-Tabari complete Tarikh al-umam wa-l-muluk?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "905–906"
+      },
+      {
+        "id": "o3",
+        "text": "910–911"
+      },
+      {
+        "id": "o4",
+        "text": "920–921"
+      },
+      {
+        "id": "o2",
+        "text": "915–916"
+      }
+    ],
+    "explanation": "The TDV article records that Al-Tabari completed his history in 303 AH, corresponding to 915–916 CE.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q49-taberi-013",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "6d91ebfb1dbc3e5062cb1bc4cfb47120897dd79d25a43bf1cce5c7789ff55fb4",
+    "question": "Up to which CE year does Al-Tabari's history recount events?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "915"
+      },
+      {
+        "id": "o1",
+        "text": "907"
+      },
+      {
+        "id": "o3",
+        "text": "923"
+      },
+      {
+        "id": "o4",
+        "text": "931"
+      }
+    ],
+    "explanation": "The TDV article on Al-Tabari's history states that its narrative runs from creation to the events of 302 AH, corresponding to 915 CE.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q49-taberi-014",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "47b88e4272a04b4aae5538b8c1f78d2080f5500950caeeea67060420fdb7fdf3",
+    "question": "In his history's preface, which three groups does Al-Tabari say he will recount accounts of?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Poets, orators and musicians"
+      },
+      {
+        "id": "o4",
+        "text": "Physicians, mathematicians and astronomers"
+      },
+      {
+        "id": "o2",
+        "text": "Prophets, rulers and caliphs"
+      },
+      {
+        "id": "o1",
+        "text": "Jurists, Hadith scholars and commentators"
+      }
+    ],
+    "explanation": "In the preface, Al-Tabari names prophets, rulers and caliphs as subjects of his accounts. The presence of other people in the work does not change this explicit description.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q49-taberi-015",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "aa0c992d3781e9f136e28151a529116d2cd396337cf5f748b29cfdbe90ed5ade",
+    "question": "In Al-Fath 48:27, which two practices concerning hair accompany the description of entering the mosque in safety?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Braiding or dyeing it"
+      },
+      {
+        "id": "o2",
+        "text": "Shaving it or cutting it short"
+      },
+      {
+        "id": "o1",
+        "text": "Covering or washing it"
+      },
+      {
+        "id": "o3",
+        "text": "Combing or tying it"
+      }
+    ],
+    "explanation": "The good news of entering Al-Masjid al-Haram in safety mentions both shaving the head and cutting the hair short.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q49-taberi-016",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3f3f64b3843e3ce50123ab26cb09cf4d23455999768f4776eb9ab79e3415abe2",
+    "question": "According to TDV, to whom does Al-Tabari generally leave the decision to accept or reject the reports?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The transmitter"
+      },
+      {
+        "id": "o3",
+        "text": "The first witness"
+      },
+      {
+        "id": "o4",
+        "text": "The compiler"
+      },
+      {
+        "id": "o2",
+        "text": "The reader"
+      }
+    ],
+    "explanation": "TDV's article on Al-Tabari's history explains that he generally records reports without imposing his own judgement, leaving their evaluation to the reader.",
+    "batchId": "history-011-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

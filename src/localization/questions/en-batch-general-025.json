@@ -1,0 +1,727 @@
+[
+  {
+    "id": "new74-general-082",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "5c32cfad17d0863d7e8b748e0711ab5760bc97f5c151ea534f3c0630546aa5a1",
+    "question": "What is a report attributed to a Companion's words or deeds, rather than raised to Prophet Muhammad, called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Marfu"
+      },
+      {
+        "id": "o2",
+        "text": "Mawquf"
+      },
+      {
+        "id": "o3",
+        "text": "Maqtu"
+      },
+      {
+        "id": "o4",
+        "text": "Mu'allaq"
+      }
+    ],
+    "explanation": "In common usage, mawquf means that a report's attribution stops at the Companion.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-083",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "7547bebe1762ef9b3183efde23ba49bbddfc4204f2669e583f2fc9134e3e0f0b",
+    "question": "Which term is used for a report attributed to a Successor's words or deeds?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Marfu"
+      },
+      {
+        "id": "o2",
+        "text": "Mawquf"
+      },
+      {
+        "id": "o3",
+        "text": "Maqtu"
+      },
+      {
+        "id": "o4",
+        "text": "Mu'allaq"
+      }
+    ],
+    "explanation": "Maqtu concerns the generation to which a report is attributed. It differs from munqati, which denotes a break in the chain.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Maqtu concerns attribution to a Successor; munqati concerns a broken chain and is distinct.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-084",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "62b3bd513958a05ca7d31b892948cfeeb1fd7b24cb8dc6200e6a832b022ec586",
+    "question": "What is a hadith transmitted with one or more narrators omitted from the compiler's end of its chain called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mawquf"
+      },
+      {
+        "id": "o2",
+        "text": "Maqtu"
+      },
+      {
+        "id": "o3",
+        "text": "Musalsal"
+      },
+      {
+        "id": "o4",
+        "text": "Mu'allaq"
+      }
+    ],
+    "explanation": "In a mu'allaq report, one or more narrators at the beginning of the chain are not mentioned.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-085",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "6bbe2bb4b7b4d1ef46e26212e64962dd6bfaf0ee259b1eb046f3810bcdd79289",
+    "question": "Which term describes an unbroken isnad in which every narrator received the report from the preceding person through an accepted method?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Muttasil"
+      },
+      {
+        "id": "o2",
+        "text": "Mu'allaq"
+      },
+      {
+        "id": "o3",
+        "text": "Mu'dal"
+      },
+      {
+        "id": "o4",
+        "text": "Mursal"
+      }
+    ],
+    "explanation": "Ittisal means that the transmission chain is connected; the other conditions of authenticity are assessed separately.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-086",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "eecfc6b992126c2e23f46d4a54a0e380b6cee396622a6cb3bd96828e5d96ae9e",
+    "question": "What is a hadith with two or more consecutive narrators omitted from the middle of its chain called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Muttasil"
+      },
+      {
+        "id": "o2",
+        "text": "Mu'dal"
+      },
+      {
+        "id": "o3",
+        "text": "Marfu"
+      },
+      {
+        "id": "o4",
+        "text": "Mawquf"
+      }
+    ],
+    "explanation": "The consecutive nature of the missing narrators matters in the definition of mu'dal. It is not the same as separate breaks at different points.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-087",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "7f1e35e73779e212f72fe0717cb4fc93a77d74e448a6985cb5d57ed6397e7c30",
+    "question": "Which kind of hadith has narrators repeating a particular statement or action through the chain during transmission?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mu'dal"
+      },
+      {
+        "id": "o2",
+        "text": "Maqtu"
+      },
+      {
+        "id": "o3",
+        "text": "Musalsal"
+      },
+      {
+        "id": "o4",
+        "text": "Mawquf"
+      }
+    ],
+    "explanation": "In a musalsal report, a feature accompanying transmission is repeated by the narrators. This alone does not guarantee authenticity.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Musalsal describes repeated transmission features and does not guarantee authenticity.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-088",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "8ef3c7e3a9fbbec427bf6e12b487326b8da60bbb1f1e94e00325110fa3552c59",
+    "question": "Which genre collects reports considered to meet an earlier hadith book's conditions but not included in it?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mustakhraj"
+      },
+      {
+        "id": "o2",
+        "text": "Mu'jam"
+      },
+      {
+        "id": "o3",
+        "text": "Musnad"
+      },
+      {
+        "id": "o4",
+        "text": "Mustadrak"
+      }
+    ],
+    "explanation": "A mustadrak compiler aims to supplement omissions in an earlier work; the assessment of conformity to its conditions is not infallible.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-089",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "f8661d4d19ac44b321d50476847dcd8dce9405e94f9c462c5985de514751ee77",
+    "question": "Which genre compiles reports from an earlier hadith book using the new compiler's own alternative chains?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mustakhraj"
+      },
+      {
+        "id": "o2",
+        "text": "Mustadrak"
+      },
+      {
+        "id": "o3",
+        "text": "Forty hadiths"
+      },
+      {
+        "id": "o4",
+        "text": "Zawa'id"
+      }
+    ],
+    "explanation": "A mustakhraj brings together alternative isnad routes, which also require examination.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-090",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "5c8d72e59adcc07ea3b563ecb82ee0ffc21d322d8d29c21bd401ad55381d970f",
+    "question": "In the common musnad arrangement, what is the primary basis for grouping hadiths?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Chapters of Islamic law"
+      },
+      {
+        "id": "o2",
+        "text": "The names of the Companions who narrate them"
+      },
+      {
+        "id": "o3",
+        "text": "The compiler's teachers' names"
+      },
+      {
+        "id": "o4",
+        "text": "The first letters of the hadith texts"
+      }
+    ],
+    "explanation": "A musnad commonly uses Companion-centered classification, though the detailed ordering is not identical in every book.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-091",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "cd6365e0a00c981c56ecb2b2725d7bc7255c345026ae4f15167fa645bb28099d",
+    "question": "Which hadith-literature genre is commonly arranged alphabetically by narrators, teachers or places?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sunan"
+      },
+      {
+        "id": "o2",
+        "text": "Forty hadiths"
+      },
+      {
+        "id": "o3",
+        "text": "Mu'jam"
+      },
+      {
+        "id": "o4",
+        "text": "Mustadrak"
+      }
+    ],
+    "explanation": "Mu'jam works emphasize arrangements by elements such as names and places; the term is also used in other disciplines.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-092",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "eba812347279c095dd01c0856ec6aacbda224dcf6f3ec1d80c011a383168e20a",
+    "question": "Which compilation tradition does 'arba'un hadith' describe in hadith literature?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Collecting forty different chains for one hadith"
+      },
+      {
+        "id": "o2",
+        "text": "Compiling biographies of forty narrators"
+      },
+      {
+        "id": "o3",
+        "text": "Dividing hadiths into forty subject headings"
+      },
+      {
+        "id": "o4",
+        "text": "Compiling forty hadiths"
+      }
+    ],
+    "explanation": "Forty-hadith works collect selected reports. The source notes that the narration cited to encourage this genre is weak.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retains the source’s weak grading of the report used to encourage forty-hadith collections.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-093",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "a575d22f761768ace39f712e24eab91ec0e1aa2a7cd8e211fdf715060ae5920a",
+    "question": "Which term denotes a narrator's ability to preserve a learned report accurately and transmit it as received?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Dabt"
+      },
+      {
+        "id": "o2",
+        "text": "Jarh"
+      },
+      {
+        "id": "o3",
+        "text": "Ta'liq"
+      },
+      {
+        "id": "o4",
+        "text": "Idraj"
+      }
+    ],
+    "explanation": "Dabt concerns accurate preservation of transmission and is not merely the narrator's good intention.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-094",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "ff983abd1b94214234ff8ddeab1deeb3a4794f70d8e89a84ce39253b7f68728b",
+    "question": "What is the basic distinction between dabt al-sadr and dabt al-kitab in hadith studies?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Reading before a teacher versus hearing from a teacher"
+      },
+      {
+        "id": "o2",
+        "text": "Preserving in memory versus accurately preserving a written source"
+      },
+      {
+        "id": "o3",
+        "text": "Examining chains versus examining texts"
+      },
+      {
+        "id": "o4",
+        "text": "Verbatim transmission versus transmission by meaning"
+      }
+    ],
+    "explanation": "Dabt may concern either sound memorization or a correctly written record protected from alteration.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-095",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "94d37e4ad52f10cd0a56012546b191a85d99cc3cd242057dbfe8557ed9046ff1",
+    "question": "Which term describes a narrator's explanation becoming incorporated into a hadith as though it were part of the original text?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ittisal"
+      },
+      {
+        "id": "o2",
+        "text": "Ta'dil"
+      },
+      {
+        "id": "o3",
+        "text": "Idraj"
+      },
+      {
+        "id": "o4",
+        "text": "Sama"
+      }
+    ],
+    "explanation": "Confusing an explanation with the original words can produce idraj in a text; comparing different transmissions helps identify it.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-096",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "f095080fa123cc8f8e2ad9d637f05ff5c5cd126f0d2c967a2fb15129439369dd",
+    "question": "What is a hadith transmitted with names in the chain or expressions in the text transposed called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Musalsal"
+      },
+      {
+        "id": "o2",
+        "text": "Mawquf"
+      },
+      {
+        "id": "o3",
+        "text": "Maqtu"
+      },
+      {
+        "id": "o4",
+        "text": "Maqlub"
+      }
+    ],
+    "explanation": "A maqlub report contains transposition, which may result from error or intent.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-097",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "0bd98a39df96ff2f9b3475072593611ce97fb387fc50be48072e87f5dd57058d",
+    "question": "Under Ibn Hajar's distinction, how is a hadith affected by changed dots on similar letters classified?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Musahhaf"
+      },
+      {
+        "id": "o2",
+        "text": "Mustadrak"
+      },
+      {
+        "id": "o3",
+        "text": "Musalsal"
+      },
+      {
+        "id": "o4",
+        "text": "Mawquf"
+      }
+    ],
+    "explanation": "In this particular distinction, changed dots are termed musahhaf. The relevant terms were also used synonymously in earlier periods.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Preserves Ibn Hajar-specific dot-change terminology and earlier synonymous usage.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-098",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "44751ee504a5b7f9ebe4c687502fd0fcae7cc2839997fe1961df28629444c601",
+    "question": "Which statement about the origin of tahrif in hadith is correct?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "It arises from adding an explanatory sentence to the text"
+      },
+      {
+        "id": "o2",
+        "text": "It can also arise from misreading or mishearing"
+      },
+      {
+        "id": "o3",
+        "text": "It arises from replacing one chain with another"
+      },
+      {
+        "id": "o4",
+        "text": "It arises from leaving a report's source unstated"
+      }
+    ],
+    "explanation": "Tahrif may arise through transmission error without necessarily being deliberate; examples can occur even among reliable scholars.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-099",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "080fa33ff02fc821eb81484e0687d5ae1e3561b1d6264e1f5ee4f4714f7d3655",
+    "question": "Under the common definition, besides integrity, precision and a connected chain, which two defects must a sahih hadith lack?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Arabic words and names"
+      },
+      {
+        "id": "o2",
+        "text": "A Companion's name and place information"
+      },
+      {
+        "id": "o3",
+        "text": "Anomalous contradiction and a hidden defect"
+      },
+      {
+        "id": "o4",
+        "text": "Oral transmission and written records"
+      }
+    ],
+    "explanation": "Authenticity requires reliable transmission and an unbroken isnad together with the absence of shudhudh and hidden defects.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Review shudhudh as technical anomalous contradiction and illah as hidden defect; no change to the canonical key.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-100",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "91c034bc42bfbcccdd581bc1c489bbfcb3a0b88ce413c561f8ecb90e2bc3dda7",
+    "question": "Under the generally accepted definition, in what respect does a hasan hadith's narrator particularly differ from a sahih hadith's narrator?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Necessarily being a liar"
+      },
+      {
+        "id": "o2",
+        "text": "Always being unidentified"
+      },
+      {
+        "id": "o3",
+        "text": "The report necessarily being fabricated"
+      },
+      {
+        "id": "o4",
+        "text": "Not having the same degree of precision"
+      }
+    ],
+    "explanation": "The definition of hasan emphasizes a lower degree of precision while retaining the other conditions of sahih. Details of historical usage differ.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-101",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "a5c192a9372c8e9133ee9f8f95dd2d62c7cb932245c3ab102beb3f04ddd049d7",
+    "question": "In hadith studies, what are learning a report and transmitting it to another person called, respectively?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Tahammul and ada"
+      },
+      {
+        "id": "o2",
+        "text": "Jarh and ta'dil"
+      },
+      {
+        "id": "o3",
+        "text": "Nasikh and mansukh"
+      },
+      {
+        "id": "o4",
+        "text": "Commentary and translation"
+      }
+    ],
+    "explanation": "Tahammul is receiving and learning a hadith; ada is transmitting it onward.",
+    "batchId": "general-025-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

@@ -1,0 +1,105 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { createPushRegistrationQueue } from "../src/localization/push-registration";
+import { pushCopy } from "../supabase/functions/push-dispatch/copy";
+import { pushDispatchHandler } from "../supabase/functions/push-dispatch/handler";
+
+test("a late device registration uses the current language and cannot overtake a newer registration", async () => {
+  const queue = createPushRegistrationQueue({ language: "tr", active: true });
+  const enqueue = queue.register;
+  const calls: string[] = [];
+  let release!: () => void;
+  const first = enqueue(async (locale) => {
+    calls.push(locale);
+    await new Promise<void>((r) => {
+      release = r;
+    });
+  });
+  await Promise.resolve();
+  await Promise.resolve();
+  queue.update({ language: "en", active: true });
+  const second = enqueue(async (locale) => {
+    calls.push(locale);
+  });
+  assert.deepEqual(calls, ["tr"]);
+  release();
+  await Promise.all([first, second]);
+  assert.deepEqual(calls, ["tr", "en"]);
+  queue.deactivate();
+  await assert.rejects(
+    enqueue(async () => {
+      throw Error("must not send");
+    }),
+    /no longer active/,
+  );
+  queue.update({ language: "en", active: true });
+  await assert.rejects(
+    enqueue(async () => {
+      throw Error("offline");
+    }),
+    /offline/,
+  );
+  assert.equal(await enqueue(async (locale) => locale), "en");
+});
+
+test("every server notification kind has English text without changing the authorized envelope or retry policy", async () => {
+  const kinds = [
+    "friend_request",
+    "friend_accepted",
+    "challenge_received",
+    "challenge_accepted",
+    "match_completed",
+    "turn_ready",
+    "room_started",
+  ];
+  for (const kind of kinds) {
+    assert(pushCopy(kind, "en")?.every((s) => s.trim()));
+    assert.notDeepEqual(pushCopy(kind, "en"), pushCopy(kind, "tr"));
+    assert.deepEqual(pushCopy(kind, undefined), pushCopy(kind, "tr"));
+  }
+  for (const invalid of ["fr", "EN", null, true, {}, 1])
+    assert.equal(pushCopy("friend_request", invalid), undefined);
+  assert.equal(pushCopy("toString", "en"), undefined);
+  const sent: Record<string, unknown>[] = [];
+  const envelope = {
+    version: 1,
+    source: "inbox",
+    notificationId: "synthetic-event",
+    recipientId: "synthetic-actor",
+  };
+  const response = await pushDispatchHandler({
+    secret: "synthetic-local-secret",
+    expoAccessToken: "synthetic-local-expo",
+    rpc: async (operation) =>
+      operation === "claim"
+        ? [
+            {
+              id: "synthetic-job",
+              token: "ExpoPushToken[synthetic_only]",
+              kind: "friend_request",
+              language: "en",
+              ...envelope,
+            },
+          ]
+        : operation === "authorize"
+          ? true
+          : operation === "receipts"
+            ? []
+            : { saved: true },
+    fetch: async (_url, options) => {
+      sent.push(JSON.parse(String(options?.body)));
+      return new Response(
+        JSON.stringify({ data: { status: "ok", id: "synthetic-ticket" } }),
+      );
+    },
+  })(
+    new Request("http://local.invalid", {
+      method: "POST",
+      headers: { Authorization: "Bearer synthetic-local-secret" },
+    }),
+  );
+  assert.equal(response.status, 200);
+  assert.equal(sent.length, 1);
+  assert.deepEqual(sent[0]!.data, envelope);
+  assert.equal(sent[0]!.title, "You have a new friend request!");
+});

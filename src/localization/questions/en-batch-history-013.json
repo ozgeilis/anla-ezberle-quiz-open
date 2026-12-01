@@ -1,0 +1,725 @@
+[
+  {
+    "id": "q56-hicret-konak",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3c44a9938c1228192af72a854857d0371ca99e5d432d0a091b3d73dbfb73576f",
+    "question": "Where did Prophet Muhammad stay during the Hijrah before entering central Madinah?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Quba"
+      },
+      {
+        "id": "o1",
+        "text": "Ta'if"
+      },
+      {
+        "id": "o3",
+        "text": "Khaybar"
+      },
+      {
+        "id": "o4",
+        "text": "Badr"
+      }
+    ],
+    "explanation": "The TDV article on Quba describes it as the village where Prophet Muhammad stayed during the Hijrah and built a mosque.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q56-hicret-mescid",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "14cc2aff6f0f004d36ac00fb241c2b3c5a675eb255b86eaef538653556d9ba64",
+    "question": "According to TDV, what was the area converted into a mosque by the first Muhajirun at Quba previously used for?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "A horse stable"
+      },
+      {
+        "id": "o4",
+        "text": "A castle courtyard"
+      },
+      {
+        "id": "o2",
+        "text": "A date-drying area"
+      },
+      {
+        "id": "o1",
+        "text": "A caravan market"
+      }
+    ],
+    "explanation": "TDV's article on Quba Mosque states that the first Muhajirun converted a date-drying area belonging to the Banu 'Amr ibn 'Awf into a mosque.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q56-hicret-donus",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "29a041e0407102aca675a89de3e94eac8ee98c4f5b2bc29a3c54a89d393366ed",
+    "question": "After the Hijrah, in which city did Prophet Muhammad continue living even after the conquest of Makkah?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Madinah"
+      },
+      {
+        "id": "o1",
+        "text": "Makkah"
+      },
+      {
+        "id": "o3",
+        "text": "Ta'if"
+      },
+      {
+        "id": "o4",
+        "text": "Khaybar"
+      }
+    ],
+    "explanation": "The TDV article on the Hijrah explains that Prophet Muhammad remained in Madinah after the conquest of Makkah out of loyalty to the Ansar.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q56-hicret-vesika",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "1a62e68f53de94a7c4a10377f1fe303fea4c40b8f558b523a7766a3e675acb2f",
+    "question": "Which document regulated relations among different communities in Madinah after the Hijrah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The Treaty of Hudaybiyyah"
+      },
+      {
+        "id": "o2",
+        "text": "The Constitution of Madinah"
+      },
+      {
+        "id": "o3",
+        "text": "The arbitration at the Ka'bah"
+      },
+      {
+        "id": "o4",
+        "text": "The First Pledge of 'Aqabah"
+      }
+    ],
+    "explanation": "After the Hijrah, a document was drawn up to regulate the new political community's relations in Madinah, including Jewish communities.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q57-hudyer",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "14cb3cc60fd3c3718ffae65cbeb7cd162409a47bf8ae1b94882b4fd39a3b9dfe",
+    "question": "In which direction from Makkah is Hudaybiyyah?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "North"
+      },
+      {
+        "id": "o3",
+        "text": "South"
+      },
+      {
+        "id": "o4",
+        "text": "West"
+      },
+      {
+        "id": "o1",
+        "text": "East"
+      }
+    ],
+    "explanation": "According to TDV, Hudaybiyyah lies seventeen kilometres west of Makkah on the old road to Jeddah.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q57-hudumre",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "a2a4eedca6aa633b1bb51ae2b4ce13b697d0b7ff10611f9af64d0d155939c14f",
+    "question": "What was the initial intention of the journey to Hudaybiyyah in 6 AH?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hajj"
+      },
+      {
+        "id": "o2",
+        "text": "A visit to convey the message"
+      },
+      {
+        "id": "o4",
+        "text": "A visit to relatives"
+      },
+      {
+        "id": "o3",
+        "text": "'Umrah"
+      }
+    ],
+    "explanation": "Prophet Muhammad and the Companions set out for Makkah to perform 'Umrah in 6 AH. A peace treaty was concluded at Hudaybiyyah.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q57-hudtanima",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "ac2635560611a697cf1a52d5cbe5e1dfc07a5c23472d0d00f768fe0caaead8be",
+    "question": "What political outcome did the Treaty of Hudaybiyyah demonstrate?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Recognition of Madinah's government as an equal political party"
+      },
+      {
+        "id": "o1",
+        "text": "The transfer of Makkah's government to the Muslims"
+      },
+      {
+        "id": "o3",
+        "text": "The transfer of Madinah's government to the Quraysh"
+      },
+      {
+        "id": "o4",
+        "text": "The unification of Makkah and Madinah under one government"
+      }
+    ],
+    "explanation": "TDV describes the treaty as evidence that the Makkan polytheists formally recognised the Islamic state in Madinah.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q57-hendekahzab",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "9a1fb2d5a976484bee09295405c2b33a9188d0bf7a6e767b5a3b86d6e2b93a49",
+    "question": "What is another common name for the Battle of the Trench?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The Battle of Al-Ahzab"
+      },
+      {
+        "id": "o2",
+        "text": "The Battle of Mu'tah"
+      },
+      {
+        "id": "o3",
+        "text": "The Battle of Hunayn"
+      },
+      {
+        "id": "o4",
+        "text": "The Battle of Badr"
+      }
+    ],
+    "explanation": "The allied groups besieging Madinah are called al-ahzab in the Qur'an, so the Battle of the Trench is also called the Battle of Al-Ahzab.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q57-hendeksav",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "7c7cf3f42953362e6aed5c48aedbf0bd55618866138fb4d12d2138fae5f76aa6",
+    "question": "Which prominent defensive method at Madinah gave the Battle of Al-Ahzab its other name?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Building wooden obstacles"
+      },
+      {
+        "id": "o4",
+        "text": "Digging a trench"
+      },
+      {
+        "id": "o1",
+        "text": "Raising an earthen embankment"
+      },
+      {
+        "id": "o2",
+        "text": "Building a stone wall"
+      }
+    ],
+    "explanation": "The trenches dug to defend Madinah gave the battle its name.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q57-hendektarih",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "9ccd720844d797985552f9e8c5d1361994d583b438c58fbffa8cd9dae2276a46",
+    "question": "To which year after the Hijrah is the Battle of the Trench dated?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The third"
+      },
+      {
+        "id": "o2",
+        "text": "The ninth"
+      },
+      {
+        "id": "o3",
+        "text": "The fifth"
+      },
+      {
+        "id": "o4",
+        "text": "The first"
+      }
+    ],
+    "explanation": "The TDV article dates the battle to 5 AH, corresponding to 627 CE.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q57-tebukusre",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "aecb496ac2eb0142a465492791499db8b044d572f6ed4cb4f67a39693ba7e427",
+    "question": "What does Jaysh al-'Usrah, the name given to the Tabuk army, mean?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "The army of the frontier"
+      },
+      {
+        "id": "o2",
+        "text": "The army of hardship"
+      },
+      {
+        "id": "o1",
+        "text": "The army of conquest"
+      },
+      {
+        "id": "o3",
+        "text": "The army of assistance"
+      }
+    ],
+    "explanation": "Because of the difficulties of the Tabuk expedition, the force was called Jaysh al-'Usrah, the army of hardship. TDV connects the name with the time of hardship in At-Tawbah 9:117.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q57-tebukmuh",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3eb118e5f8901644ca33f5edf8e1b8ce814858c1b9964b1eda8277b8cba7be77",
+    "question": "According to TDV, what was the outcome of Tabuk regarding fighting and treaties?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Fighting occurred; no treaties were made"
+      },
+      {
+        "id": "o3",
+        "text": "Fighting occurred; treaties were made"
+      },
+      {
+        "id": "o4",
+        "text": "No fighting occurred; no treaties were made"
+      },
+      {
+        "id": "o1",
+        "text": "No fighting occurred; treaties were made"
+      }
+    ],
+    "explanation": "There was no direct battle with Byzantine forces at Tabuk. Talks with representatives from nearby Aylah, Jarba, Maqna and Adhruh nevertheless produced agreements regulating protection and taxation.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q57-hayberdate",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "90d8d926737ab80e871024c9d05e3d7583411d90a8107e5d39673713a4916d86",
+    "question": "In which year after the Hijrah did the Khaybar expedition take place?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The third"
+      },
+      {
+        "id": "o2",
+        "text": "The fifth"
+      },
+      {
+        "id": "o3",
+        "text": "The tenth"
+      },
+      {
+        "id": "o4",
+        "text": "The seventh"
+      }
+    ],
+    "explanation": "The TDV article on Khaybar dates the expedition to 7 AH, corresponding to 628 CE.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q57-gazvetanim",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "07d14767b7989f05131c83dad965540d192ad7695763682fa6255167172663ef",
+    "question": "In the common terminology of Sirah scholars, which expeditions are called ghazwah?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Patrols carried out by frontier garrisons"
+      },
+      {
+        "id": "o4",
+        "text": "Journeys accompanying Hajj caravans"
+      },
+      {
+        "id": "o3",
+        "text": "Expeditions in which Prophet Muhammad personally took part"
+      },
+      {
+        "id": "o1",
+        "text": "Expeditions placed under a Companion's command"
+      }
+    ],
+    "explanation": "In common Hadith and Sirah usage, ghazwah refers to expeditions Prophet Muhammad joined personally. Units sent under a Companion's command are called sariyyah, although some historians use the terms differently.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-esma-kunye",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "a19a6cc5ea73a52439b44356d98413b08caf11e323c0b4b70004abf5797474f0",
+    "question": "Which triangular-ended part of a traditional binding is attached to the back cover and folds between the book and front cover?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mikleb"
+      },
+      {
+        "id": "o2",
+        "text": "Shiraza"
+      },
+      {
+        "id": "o3",
+        "text": "Shamsa"
+      },
+      {
+        "id": "o4",
+        "text": "Koshebend"
+      }
+    ],
+    "explanation": "The mikleb is an extension of the binding and can also help mark a place in the book.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Traditional bookbinding terms transliterated; review English recognisability and difficulty.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-esma-ogul",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "d263071f40e8ad892b531848164a28ee3acecdd17db8cb3852a3ddf733fdc65f",
+    "question": "What are the three basic ingredients of a simplified traditional soot-based ink?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Soot, egg white and linseed oil"
+      },
+      {
+        "id": "o2",
+        "text": "Galls, iron sulphate and rosewater"
+      },
+      {
+        "id": "o3",
+        "text": "Plant dye, alum and vinegar"
+      },
+      {
+        "id": "o4",
+        "text": "Soot, gum solution and pure water"
+      }
+    ],
+    "explanation": "TDV's simple recipe prepares soot with gum solution and water.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-esma-azik",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "ee134a46191428fdae1603d9a40f58f776874781760f9613f794128bae4200cd",
+    "question": "What is the woven binding at the top and bottom of a traditional book's spine that holds the leaves?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Mikleb"
+      },
+      {
+        "id": "o4",
+        "text": "Shamsa"
+      },
+      {
+        "id": "o3",
+        "text": "Shiraza"
+      },
+      {
+        "id": "o1",
+        "text": "Zanjirak"
+      }
+    ],
+    "explanation": "The shiraza is woven at the ends of the spine to strengthen the book.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Traditional bookbinding distractors transliterated; review English recognisability and difficulty.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-esma-kardes",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "775ee4370348936dcdfaf7b307f3b3a7ab70736da1237ceab91097c53417d44d",
+    "question": "In calligraphy, what does jali primarily describe?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Writing the lines at an angle"
+      },
+      {
+        "id": "o4",
+        "text": "Leaving letters without vowel marks"
+      },
+      {
+        "id": "o2",
+        "text": "A large, bold form of a script"
+      },
+      {
+        "id": "o1",
+        "text": "Writing on a very small scale"
+      }
+    ],
+    "explanation": "Jali is not a separate alphabet; it describes a script's large-scale character.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Jali denotes large bold script, not a distinct alphabet; specialist terminology review remains pending.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-seleme-asli",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "758c2dc3ea4a8ded79db0c74420c27bbc1f2583acd21b76b25bce1af82cac020",
+    "question": "What was the personal name of the Companion known by the kunyah Umm Salamah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hind"
+      },
+      {
+        "id": "o2",
+        "text": "Ruqayyah"
+      },
+      {
+        "id": "o3",
+        "text": "Rumaysa'"
+      },
+      {
+        "id": "o4",
+        "text": "Safiyyah"
+      }
+    ],
+    "explanation": "The TDV article identifies her as Hind bint Abi Umayyah and notes that she is widely known by her kunyah Umm Salamah rather than her personal name.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q58-seleme-kabile",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "1f7b0633d06e29e37e1a6a5cb064acb7ad39ab9c47f027c55091559aae0f9340",
+    "question": "To which branch of the Quraysh did Umm Salamah belong?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Banu Zuhrah"
+      },
+      {
+        "id": "o4",
+        "text": "Banu Makhzum"
+      },
+      {
+        "id": "o1",
+        "text": "Banu Hashim"
+      },
+      {
+        "id": "o2",
+        "text": "Banu Umayyah"
+      }
+    ],
+    "explanation": "The TDV article on Umm Salamah identifies her as belonging to the Banu Makhzum branch of the Quraysh.",
+    "batchId": "history-013-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Real local GoTrue + Mailpit only. Never contacts the hosted Auth service.
 import { createRequire } from "node:module";
 import { isAbsolute, relative, resolve, sep } from "node:path";
@@ -23,7 +24,8 @@ const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROME_PATH,
   args: ["--no-first-run"],
 });
-const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const page = await browser.newPage({
+        locale: "tr-TR", viewport: { width: 390, height: 844 } });
 const email = "web-" + randomUUID() + "@example.invalid",
   password = "Qa8!" + randomUUID();
 let serverUser;
@@ -87,6 +89,7 @@ try {
   await page.goto(origin + "/online/auth");
   await page.waitForURL("**/profile", { timeout: 10000 });
   const other = await browser.newPage({
+        locale: "tr-TR",
     viewport: { width: 390, height: 844 },
   });
   await other.goto(link);

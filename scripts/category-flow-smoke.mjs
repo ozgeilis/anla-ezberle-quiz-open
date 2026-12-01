@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Runs only in the repository's isolated GitHub CI browser, never against live accounts.
 import assert from "node:assert/strict";
 import { join } from "node:path";
@@ -174,6 +175,7 @@ export async function categoryFlowSmoke(page, root) {
 
 export async function corruptHistorySmoke(browser, root) {
   const context = await browser.newContext({
+        locale: "tr-TR",
     viewport: { width: 390, height: 844 },
   });
   await context.addInitScript(() =>

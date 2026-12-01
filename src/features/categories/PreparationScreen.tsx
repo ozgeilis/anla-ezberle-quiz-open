@@ -1,11 +1,9 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useDeferredValue, useMemo, useState } from "react";
 import { View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
 import { Button, Card, Page, TextAction, Txt } from "../../components/ui";
-import { availableQuestions, difficultyName } from "../../content/questions";
-import { playCategoryName } from "../../domain/game/play-categories";
-import { learningTopicName } from "../../domain/game/learning";
-import { stageDefinition } from "../../domain/game/stages";
+import { availableQuestions } from "../../content/questions";
 import { useGame } from "../../storage/GameProvider";
 import { useTheme } from "../../theme/tokens";
 import { CategoryArtwork } from "./CategoryArtwork";
@@ -18,12 +16,21 @@ export function PreparationScreen({
 }: {
   initial: PreparationSelection;
 }) {
+  const { t: translate } = useLanguage();
   const router = useRouter();
   const [selection, setSelection] = useState(initial),
     [attempted, setAttempted] = useState(false);
   const assessed = useDeferredValue(selection),
     assessing = assessed !== selection;
-  const { start, startError, ready, session, data, storageError } = useGame(),
+  const {
+      start,
+      startError,
+      clearStartError,
+      ready,
+      session,
+      data,
+      storageError,
+    } = useGame(),
     t = useTheme(),
     { fontScale } = useWindowDimensions();
   const status = useMemo(
@@ -34,12 +41,12 @@ export function PreparationScreen({
     (c) => c.id === selection.playCategory,
   );
   const title = selection.playCategory
-    ? playCategoryName(selection.playCategory)
+    ? translate(`category.${selection.playCategory}.title`)
     : selection.topic
-      ? learningTopicName(selection.topic)
+      ? translate(`topic.${selection.topic}`)
       : selection.category === "mixed"
-        ? "Karma"
-        : "Kategori seç";
+        ? translate("category.mixed")
+        : translate("prepare.chooseCategory");
   const chooseCategory = () =>
     router.push({
       pathname: "/categories",
@@ -74,7 +81,7 @@ export function PreparationScreen({
   };
   return (
     <Page
-      title="Oyun Hazırlığı"
+      title={translate("prepare.title")}
       onBack={() =>
         router.canGoBack() ? router.back() : router.replace("/categories")
       }
@@ -98,19 +105,22 @@ export function PreparationScreen({
                 {title}
               </Txt>
               <Txt size={12} color={t.muted}>
-                Seçimini yap, yarışmaya başla
+                {translate("prepare.hint")}
               </Txt>
             </View>
           </View>
-          <TextAction title="Kategori Değiştir" onPress={chooseCategory} />
+          <TextAction
+            title={translate("prepare.changeCategory")}
+            onPress={chooseCategory}
+          />
         </Card>
         <View
           accessibilityRole="radiogroup"
-          accessibilityLabel="Zorluk seçimi"
+          accessibilityLabel={translate("difficulty.select")}
           style={{ gap: 12 }}
         >
           <Txt size={18} weight="bold" accessibilityRole="header">
-            Zorluk Seviyesi
+            {translate("difficulty.title")}
           </Txt>
           <View
             style={{
@@ -130,6 +140,7 @@ export function PreparationScreen({
                       stage: undefined,
                     }));
                     setAttempted(false);
+                    clearStartError();
                   }}
                 />
               </View>
@@ -137,8 +148,9 @@ export function PreparationScreen({
           </View>
           {selection.stage && (
             <Txt size={12}>
-              Önceki bağlantı: {stageDefinition(selection.stage).title}.
-              İstersen yukarıdan zorluk seçebilirsin.
+              {translate("prepare.legacyStage", {
+                stage: translate(`stage.${selection.stage}`),
+              })}
             </Txt>
           )}
         </View>
@@ -146,14 +158,14 @@ export function PreparationScreen({
           <Txt size={14} weight="semibold">
             {title} ·{" "}
             {selection.difficulty
-              ? difficultyName[selection.difficulty]
+              ? translate(`difficulty.${selection.difficulty}`)
               : selection.stage
-                ? stageDefinition(selection.stage).title
-                : "Zorluk seç"}
+                ? translate(`stage.${selection.stage}`)
+                : translate("difficulty.choose")}
           </Txt>
           {!status.canStart && (
             <Txt size={13} color={t.muted} accessibilityLiveRegion="polite">
-              {status.message}
+              {translate(status.messageKey)}
             </Txt>
           )}
           {attempted && startError && (
@@ -162,7 +174,7 @@ export function PreparationScreen({
             </Txt>
           )}
           <Button
-            title={assessing ? "Sorular hazırlanıyor…" : "Oyuna Başla"}
+            title={translate(assessing ? "prepare.preparing" : "prepare.start")}
             icon="play"
             disabled={
               assessing ||
@@ -175,7 +187,7 @@ export function PreparationScreen({
           />
           {"canReplay" in status && status.canReplay === true && !session && (
             <Button
-              title="Görülen sorularla yeniden oyna"
+              title={translate("prepare.replay")}
               variant="outline"
               disabled={assessing || !ready || !!storageError}
               onPress={() => play(true)}
@@ -186,15 +198,18 @@ export function PreparationScreen({
           )}
           {session && (
             <>
-              <Txt>Devam eden bir yarışman var.</Txt>
+              <Txt>{translate("prepare.active")}</Txt>
               <Button
-                title="Yarışmana dön"
+                title={translate("prepare.resume")}
                 variant="outline"
                 onPress={() => router.push("/quiz")}
               />
             </>
           )}
-          <TextAction title="Kategorilere Dön" onPress={chooseCategory} />
+          <TextAction
+            title={translate("prepare.back")}
+            onPress={chooseCategory}
+          />
         </View>
       </View>
     </Page>

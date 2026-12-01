@@ -1,8 +1,9 @@
+import { useLanguage } from "../../localization/LanguageProvider";
+import { localizedResultPresentation } from "../../localization/result-presentation";
 import React, { useEffect, useRef, useState } from "react";
 import { Animated, Image, Platform, View } from "react-native";
 import { Txt, useReducedMotion } from "../../components/ui";
 import { resultArtwork } from "./artwork";
-import { resultPresentation } from "./presentation";
 /** Server counts remain authoritative; this component only selects the presentation. */
 export function RoundResultBadge({
   correct,
@@ -11,13 +12,16 @@ export function RoundResultBadge({
   correct: number;
   total: number;
 }) {
+  const { language, t } = useLanguage();
   const valid =
     Number.isInteger(total) &&
     total > 0 &&
     Number.isInteger(correct) &&
     correct >= 0 &&
     correct <= total;
-  const p = valid ? resultPresentation(correct, total) : null;
+  const p = valid
+    ? localizedResultPresentation(correct, total, language)
+    : null;
   const reduced = useReducedMotion();
   const played = useRef(false);
   const [scale] = useState(() => new Animated.Value(1));
@@ -40,7 +44,7 @@ export function RoundResultBadge({
   if (!p)
     return (
       <Txt accessibilityRole="alert" color="#FFFFFF">
-        Sonuç bilgisi henüz doğrulanamadı.
+        {t("result.unverified")}
       </Txt>
     );
   return (

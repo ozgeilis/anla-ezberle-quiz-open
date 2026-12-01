@@ -1,0 +1,724 @@
+[
+  {
+    "id": "q59-beyt-diller",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "dec22c3ba308085fd0974c1a0872de2118fa3103615f56da930afe0969ea337f",
+    "question": "Around Bayt al-Hikmah, works in Greek, Syriac and Persian were mainly translated into which language?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sanskrit"
+      },
+      {
+        "id": "o3",
+        "text": "Latin"
+      },
+      {
+        "id": "o4",
+        "text": "Coptic"
+      },
+      {
+        "id": "o2",
+        "text": "Arabic"
+      }
+    ],
+    "explanation": "Works in Greek, Syriac, Persian and Sanskrit were translated into Arabic. Some Greek works first passed through Syriac; the question asks for the principal target language.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q59-evliya-cilt",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "a76251b2d0f8c2b15d59e61e3696fa614846925161fc0ab384d3b8056d60e575",
+    "question": "How many volumes make up Evliya Çelebi's Seyahatname?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ten"
+      },
+      {
+        "id": "o2",
+        "text": "Three"
+      },
+      {
+        "id": "o3",
+        "text": "Five"
+      },
+      {
+        "id": "o4",
+        "text": "Twelve"
+      }
+    ],
+    "explanation": "TDV explicitly states that Evliya Çelebi's extensive work consists of ten volumes.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q59-evliya-yazim",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "72099d3040b7df8208192a7f9b7664e649608f35ad630819909668170fc3a37c",
+    "question": "In which country did Evliya Çelebi write the Seyahatname towards the end of his life?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Morocco"
+      },
+      {
+        "id": "o2",
+        "text": "Egypt"
+      },
+      {
+        "id": "o3",
+        "text": "India"
+      },
+      {
+        "id": "o4",
+        "text": "Iran"
+      }
+    ],
+    "explanation": "According to TDV, Evliya Çelebi wrote the work in Egypt, where he spent his final years.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q59-evliya-asli",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "6c98fc76c872f20d15e1d15c36219affcf074cf841c0bc5530ebb332d985d257",
+    "question": "Which cities respectively occupy the entire first and tenth volumes of the Seyahatname?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Damascus and Madinah"
+      },
+      {
+        "id": "o4",
+        "text": "Izmir and Baghdad"
+      },
+      {
+        "id": "o1",
+        "text": "Istanbul and Cairo"
+      },
+      {
+        "id": "o2",
+        "text": "Bursa and Makkah"
+      }
+    ],
+    "explanation": "The whole first volume is devoted to Istanbul and the whole tenth to Cairo. TDV describes these two cities as framing the work's overall structure.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q59-battuta-eser",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "4a8de9b20a4bebce72b2f18ed654a9b15554012ce4737597e47d4f5551e394c9",
+    "question": "By which short Arabic title does TDV identify Ibn Battuta's travel narrative?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Al-Rihlah"
+      },
+      {
+        "id": "o1",
+        "text": "Cihannuma"
+      },
+      {
+        "id": "o2",
+        "text": "Masalik al-mamalik"
+      },
+      {
+        "id": "o4",
+        "text": "Seyahatname"
+      }
+    ],
+    "explanation": "TDV identifies Al-Rihlah as the principal source concerning Ibn Battuta's travels.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q59-battuta-kabile",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "db6a7e7298dc891f5be107adf37e34a1d029e398ecf9686603114f36a0e97003",
+    "question": "To which Berber tribe did Ibn Battuta's family belong?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Zanatah"
+      },
+      {
+        "id": "o3",
+        "text": "Sanhajah"
+      },
+      {
+        "id": "o4",
+        "text": "Masmudah"
+      },
+      {
+        "id": "o1",
+        "text": "Lawatah"
+      }
+    ],
+    "explanation": "TDV states that his family belonged to the Berber Lawatah tribe and traced its origins to Barqah.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q59-kuscu-alan",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "302e18a4a0d1d7e7c3616e9cc034ad5887ef45a1ee8017b94fde579a5f5e4fbd",
+    "question": "For work in which two disciplines is Ali Qushji known?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Architecture and music"
+      },
+      {
+        "id": "o2",
+        "text": "Politics and law"
+      },
+      {
+        "id": "o3",
+        "text": "Astronomy and mathematics"
+      },
+      {
+        "id": "o4",
+        "text": "Medicine and pharmacy"
+      }
+    ],
+    "explanation": "TDV describes Ali Qushji as an important Turkish scholar trained in astronomy and mathematics.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q59-kuscu-hoca",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "8527b6ced15072e464b94cedc689d5bdfb3abe30ef839241d65fbe28cdc7c43f",
+    "question": "Which Timurid ruler was among Ali Qushji's teachers?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Abu Sa'id Khan"
+      },
+      {
+        "id": "o1",
+        "text": "Ulugh Beg"
+      },
+      {
+        "id": "o2",
+        "text": "Shah Rukh"
+      },
+      {
+        "id": "o3",
+        "text": "Husayn Bayqara"
+      }
+    ],
+    "explanation": "TDV recounts Ali Qushji studying mathematics and astronomy in Samarkand with Ulugh Beg, Qadizade al-Rumi and Al-Kashi.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q59-kuscu-risale",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "a31a9401668fc7f60e44ac753a1e00a48987b761e8f2ae8f349e2cb3dfef550a",
+    "question": "Which work on arithmetic did Ali Qushji dedicate to Mehmed II?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Commentary on Ulugh Beg's Zij"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Risalah al-Muhammadiyyah"
+      },
+      {
+        "id": "o1",
+        "text": "Al-Risalah al-Fathiyyah"
+      },
+      {
+        "id": "o2",
+        "text": "Risalah fi al-hay'ah"
+      }
+    ],
+    "explanation": "TDV identifies Al-Risalah al-Muhammadiyyah as Ali Qushji's Arabic work on arithmetic dedicated to Mehmed II.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q59-katib-cihan",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "36c364f6713f0b08bd02c45f69bea4eae348c068e0548763a58e7d516815e0de",
+    "question": "What is the title of Katib Çelebi's famous work on geography?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Tuhfat al-kibar"
+      },
+      {
+        "id": "o2",
+        "text": "Cihannuma"
+      },
+      {
+        "id": "o1",
+        "text": "Kashf al-zunun"
+      },
+      {
+        "id": "o3",
+        "text": "Fezleke"
+      }
+    ],
+    "explanation": "TDV describes Cihannuma as Katib Çelebi's principal work in geography.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q59-katib-dil",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "4bf0afe755fb3243b5494f2c1d6ad53b854c2419789ceba1850da5d1b69b7b10",
+    "question": "In which language did Katib Çelebi write the bibliography Kashf al-zunun?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Turkish"
+      },
+      {
+        "id": "o2",
+        "text": "Persian"
+      },
+      {
+        "id": "o3",
+        "text": "Latin"
+      },
+      {
+        "id": "o4",
+        "text": "Arabic"
+      }
+    ],
+    "explanation": "TDV states that Katib Çelebi wrote the work in Arabic and arranged it alphabetically.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q59-katib-bolum",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "b0051aae9bbe4c436e6a4e6a1e9b63b6006974f137c94c237d36a19676d6c8ad",
+    "question": "In Katib Çelebi's stated two-part plan for Cihannuma, what occupies the first part?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Cities, roads and markets"
+      },
+      {
+        "id": "o4",
+        "text": "Climates, winds and rainfall"
+      },
+      {
+        "id": "o3",
+        "text": "Seas, rivers and islands"
+      },
+      {
+        "id": "o1",
+        "text": "Mountains, plateaus and passes"
+      }
+    ],
+    "explanation": "In this two-part plan, seas, rivers and islands form the first part, and land, cities and countries the second. TDV also explains the different writing plans and the work's unfinished state.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-suffe-anlam",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "995f85083827b24c4973ee3230a4211b63138363ef6968b05bebd0bbeef61b91",
+    "question": "According to TDV, which harvested crop was hung in the mosque for the People of the Suffah?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Wheat"
+      },
+      {
+        "id": "o4",
+        "text": "Olives"
+      },
+      {
+        "id": "o1",
+        "text": "Dates"
+      },
+      {
+        "id": "o2",
+        "text": "Grapes"
+      }
+    ],
+    "explanation": "TDV describes date clusters brought at harvest time being hung in the mosque for the People of the Suffah to eat.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-suffe-misafir",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "636f1aec1cb6f8122435d593f3b8aace59fc56615bdcf1f01843b4d8a3f458d1",
+    "question": "What do the Persian elements ab and dast in the word abdest mean, respectively?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Face and foot"
+      },
+      {
+        "id": "o2",
+        "text": "Water and hand"
+      },
+      {
+        "id": "o3",
+        "text": "Head and water"
+      },
+      {
+        "id": "o4",
+        "text": "Hand and face"
+      }
+    ],
+    "explanation": "Abdest combines two Persian elements meaning water and hand.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "The Persian ab/dast etymology is preserved; abdest remains the object being defined rather than silently replacing it with the Arabic wudu.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-haram-konum",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "052e4893ff5bf548216d0b4c7ed6c0d16f997d1ac4e6c49f65d8889a3c2259ff",
+    "question": "From which city was the pulpit placed in Al-Masjid al-Haram during Mu'awiyah's rule brought?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Damascus"
+      },
+      {
+        "id": "o1",
+        "text": "Kufa"
+      },
+      {
+        "id": "o3",
+        "text": "Basra"
+      },
+      {
+        "id": "o4",
+        "text": "Fustat"
+      }
+    ],
+    "explanation": "TDV recounts a three-step pulpit brought from Damascus being placed to the right of Maqam Ibrahim during Mu'awiyah's rule. The question asks which city it came from.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-haram-uc",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "ce5348f1e11b71081e94773686779bc1f90e22059f66a3e75d992570892a86ff",
+    "question": "Which is one of the three mosques particularly mentioned for visitation in Hadith?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Masjid al-Haram"
+      },
+      {
+        "id": "o2",
+        "text": "The Great Mosque of Kufa"
+      },
+      {
+        "id": "o3",
+        "text": "Süleymaniye Mosque"
+      },
+      {
+        "id": "o4",
+        "text": "Selimiye Mosque"
+      }
+    ],
+    "explanation": "TDV identifies the three as Al-Masjid al-Haram, the Prophet's Mosque and Al-Masjid al-Aqsa.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-aksa-sehir",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "7a96645b491aa8386352d04277e6cb314a867e81124b1b0490a5812525ad6bd2",
+    "question": "In which city is Al-Masjid al-Aqsa?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Makkah"
+      },
+      {
+        "id": "o2",
+        "text": "Madinah"
+      },
+      {
+        "id": "o3",
+        "text": "Damascus"
+      },
+      {
+        "id": "o4",
+        "text": "Jerusalem"
+      }
+    ],
+    "explanation": "TDV describes Al-Masjid al-Aqsa as the sacred mosque in Jerusalem associated with the Muslims' first Qiblah.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-aksa-beyt",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "b38743877b5511eb62cad9c1a44d84f0135e1025f1f71d799031c45ee9e6d421",
+    "question": "With which sacred site is the name Bayt al-Maqdis connected?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The Prophet's Mosque"
+      },
+      {
+        "id": "o2",
+        "text": "Al-Masjid al-Haram"
+      },
+      {
+        "id": "o3",
+        "text": "Al-Masjid al-Aqsa"
+      },
+      {
+        "id": "o4",
+        "text": "Quba Mosque"
+      }
+    ],
+    "explanation": "TDV explains the Arabic expression Bayt al-Maqdis as meaning the sacred house in its article on Al-Masjid al-Aqsa.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-aksa-uzak",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "8ec0666886cbf5c238abc710b40d0af3be01c8a1e94274fd68bc44f240c6486a",
+    "question": "What does aqsa in Al-Masjid al-Aqsa mean?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The brightest"
+      },
+      {
+        "id": "o2",
+        "text": "The farthest"
+      },
+      {
+        "id": "o3",
+        "text": "The oldest"
+      },
+      {
+        "id": "o4",
+        "text": "The highest"
+      }
+    ],
+    "explanation": "TDV explains that aqsa conveys distance and refers to the site's remoteness from Makkah.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retains the superlative farthest in the answer and the explanatory distance-from-Makkah note; review recognition difficulty.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "q60-aksa-isra",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1fdbd98e099f0af4ec629b19e43ad99a9a8af6cfad29c78ef861596daead3e5d",
+    "question": "Which mosque is described as having blessed surroundings in Al-Isra 17:1?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Al-Masjid al-Aqsa"
+      },
+      {
+        "id": "o2",
+        "text": "Quba Mosque"
+      },
+      {
+        "id": "o3",
+        "text": "The Prophet's Mosque"
+      },
+      {
+        "id": "o4",
+        "text": "The Mosque of Kufa"
+      }
+    ],
+    "explanation": "TDV states that the designation in the opening verse of Surah Al-Isra refers to Bayt al-Maqdis.",
+    "batchId": "general-014-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

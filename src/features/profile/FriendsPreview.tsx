@@ -1,3 +1,4 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -6,12 +7,13 @@ import { Card, Icon, Tap, TextAction, Txt } from "../../components/ui";
 import { useTheme } from "../../theme/tokens";
 import { useProfileFriends } from "./useProfileFriends";
 export function FriendsPreview() {
+  const { t: tr } = useLanguage();
   const router = useRouter();
   const { friends, loading, error, signedIn } = useProfileFriends(),
     t = useTheme();
   const open = () => router.push("/online/players");
   return (
-    <Card style={{ padding: 12, gap: 12 }}>
+    <Card style={{ padding: 14, gap: 12 }}>
       <View
         style={{
           flexDirection: "row",
@@ -22,22 +24,22 @@ export function FriendsPreview() {
       >
         <Txt
           size={18}
-          weight="bold"
+          weight="semibold"
           accessibilityRole="header"
           style={{ flexGrow: 1 }}
         >
-          Arkadaşlar
+          {tr("profile.friends")}
         </Txt>
-        <TextAction title="Tümünü Gör" onPress={open} />
+        <TextAction title={tr("profile.viewAll")} onPress={open} />
       </View>
       {loading && (
-        <Txt size={12} color={t.muted}>
-          Arkadaşların yükleniyor…
+        <Txt size={13} color={t.muted}>
+          {tr("profile.friends.loading")}
         </Txt>
       )}
       {!!error && (
-        <Txt size={12} accessibilityRole="alert">
-          Arkadaşların şu anda yüklenemedi.
+        <Txt size={13} color={t.danger} accessibilityRole="alert">
+          {tr("profile.friends.failed")}
         </Txt>
       )}
       {!!friends.length && (
@@ -49,12 +51,16 @@ export function FriendsPreview() {
           {friends.slice(0, 5).map((f) => (
             <Tap
               key={f.id}
-              label={`${f.player!.name}, arkadaşlarını aç`}
+              label={tr("profile.friends.open", { name: f.player!.name })}
               onPress={open}
               style={{ width: 64, alignItems: "center", gap: 6 }}
             >
               <Avatar variant={f.player!.avatar} size={48} />
-              <Txt size={11} style={{ textAlign: "center" }}>
+              <Txt
+                size={12}
+                numberOfLines={1}
+                style={{ textAlign: "center", alignSelf: "stretch" }}
+              >
                 {f.player!.name}
               </Txt>
             </Tap>
@@ -62,14 +68,14 @@ export function FriendsPreview() {
         </ScrollView>
       )}
       {!loading && !error && !friends.length && (
-        <Txt size={12} color={t.muted}>
+        <Txt size={13} color={t.muted}>
           {signedIn
-            ? "Birlikte öğrenmek için ilk arkadaşını ekle."
-            : "Arkadaşlarını görmek için hesabını bağla."}
+            ? tr("profile.friends.first")
+            : tr("profile.friends.signIn")}
         </Txt>
       )}
       <Tap
-        label="Arkadaş ekle"
+        label={tr("profile.friends.addLabel")}
         onPress={open}
         style={{
           minHeight: 44,
@@ -80,7 +86,7 @@ export function FriendsPreview() {
       >
         <Icon name="user-plus" color={t.accent} size={20} />
         <Txt size={13} weight="semibold" color={t.accent}>
-          Arkadaş Ekle
+          {tr("profile.friends.add")}
         </Txt>
       </Tap>
     </Card>

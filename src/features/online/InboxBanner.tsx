@@ -1,10 +1,12 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { View } from "react-native";
 import { useRouter, usePathname } from "expo-router";
 import { Tap, Txt, Icon } from "../../components/ui";
 import { useTheme } from "../../theme/tokens";
-import { useInbox, notificationTitle } from "./InboxProvider";
+import { useInbox } from "./InboxProvider";
 export function InboxBanner() {
+  const { t } = useLanguage();
   const router = useRouter();
   const inbox = useInbox(),
     theme = useTheme(),
@@ -15,7 +17,7 @@ export function InboxBanner() {
   return (
     <View style={{ padding: 8, backgroundColor: theme.goldSurface }}>
       <Tap
-        label={`Bildirimler: ${inbox.unreadCount} okunmamış`}
+        label={t("shell.inbox.unread", { count: inbox.unreadCount })}
         onPress={() => router.push("/online/inbox")}
         style={{
           flexDirection: "row",
@@ -32,7 +34,7 @@ export function InboxBanner() {
           color={theme.goldInk}
           style={{ flex: 1 }}
         >
-          {latest ? notificationTitle[latest.kind] : "Bildirimlerin var"} ·{" "}
+          {latest ? t(`shell.inbox.${latest.kind}`) : t("shell.inbox.any")} ·{" "}
           {inbox.unreadCount}
         </Txt>
       </Tap>

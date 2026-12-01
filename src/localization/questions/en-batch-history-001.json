@@ -1,0 +1,723 @@
+[
+  {
+    "id": "history-001",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "184801e77537b707959e836fd50c8034121e1a1512731ba8ea95edb770fdfc71",
+    "question": "What is Prophet Muhammad's migration from Makkah to Madinah called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hijrah"
+      },
+      {
+        "id": "o2",
+        "text": "Bay'ah"
+      },
+      {
+        "id": "o3",
+        "text": "Mu'akhah"
+      },
+      {
+        "id": "o4",
+        "text": "Conquest"
+      }
+    ],
+    "explanation": "In this context, Hijrah is the name for the migration from Makkah to Madinah. The Muslims who migrated are known as the Muhajirun.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "history-002",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "6e64a34b580b7067a60f435f2b83225b97e78744d5427905a0fac4155d09ea8e",
+    "question": "In which year of the Common Era did the migration from Makkah to Madinah take place?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "571"
+      },
+      {
+        "id": "o2",
+        "text": "610"
+      },
+      {
+        "id": "o3",
+        "text": "632"
+      },
+      {
+        "id": "o4",
+        "text": "622"
+      }
+    ],
+    "explanation": "This migration took place in 622 CE. The year of the event differs from the later date when the Hijri calendar was formally established.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "history-004",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "5fdbaa4049697588d588d08a936d1130a276fc71e1e8d6277edeeeab4c669ef5",
+    "question": "What are the Muslims of Madinah who helped the migrants called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Muhajirun"
+      },
+      {
+        "id": "o2",
+        "text": "Hawariyyun"
+      },
+      {
+        "id": "o3",
+        "text": "Ansar"
+      },
+      {
+        "id": "o4",
+        "text": "Quraysh"
+      }
+    ],
+    "explanation": "The Muslims of Madinah are called the Ansar because of the help they gave the migrants.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "history-005",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "67a1f6b2ff6e58bb4224936b83c6102eba01a36d4c20d920fe97a5cae2840450",
+    "question": "What was Madinah called before the Hijrah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Yathrib"
+      },
+      {
+        "id": "o2",
+        "text": "Ta'if"
+      },
+      {
+        "id": "o3",
+        "text": "Khaybar"
+      },
+      {
+        "id": "o4",
+        "text": "Fadak"
+      }
+    ],
+    "explanation": "Madinah was called Yathrib before the Hijrah. Ta'if, Khaybar and Fadak are the names of other historical settlements.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "history-006",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "946fb1dc3f4c78ba1afa1175e4f5c74aa8422eba014b1fc2332985984891b705",
+    "question": "What was the area of the Prophet's Mosque associated with accommodation and learning called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Dar an-Nadwah"
+      },
+      {
+        "id": "o2",
+        "text": "Suffah"
+      },
+      {
+        "id": "o3",
+        "text": "Dar al-Arqam"
+      },
+      {
+        "id": "o4",
+        "text": "Bayt al-Mal"
+      }
+    ],
+    "explanation": "The Suffah was the area where Companions without a place to stay were accommodated. It also became known for learning and educational activities.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "history-007",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "0de684d98ca033ad08196a4666939c2cedd675ad1bb4c40b1481e0d2f440bdf1",
+    "question": "What are the Muslims who migrated from Makkah to Madinah called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ansar"
+      },
+      {
+        "id": "o2",
+        "text": "Hawariyyun"
+      },
+      {
+        "id": "o3",
+        "text": "Muhajirun"
+      },
+      {
+        "id": "o4",
+        "text": "Aws"
+      }
+    ],
+    "explanation": "The Muslims who made this migration are called the Muhajirun. The Muslims of Madinah who helped them are the Ansar.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "history-008",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "9f8ec82c331595c8638c249769190c74380ca9ebc355b3d3b6a27bb16792c417",
+    "question": "What term describes the bond of brotherhood established between some of the Ansar and Muhajirun in Madinah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Bay'ah"
+      },
+      {
+        "id": "o2",
+        "text": "Hijrah"
+      },
+      {
+        "id": "o3",
+        "text": "Shura"
+      },
+      {
+        "id": "o4",
+        "text": "Mu'akhah"
+      }
+    ],
+    "explanation": "Mu'akhah means declaring people brothers. It strengthened solidarity between the migrants and their hosts in Madinah.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "history-009",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "4c2f74d93cbf6bd295b98896f6bf746c007014ac447e9c36b5b53623228cd461",
+    "question": "What is the house in Makkah where the early Muslims gathered for learning and conveying the message known as?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Dar al-Arqam"
+      },
+      {
+        "id": "o2",
+        "text": "Dar an-Nadwah"
+      },
+      {
+        "id": "o3",
+        "text": "Bayt al-Mal"
+      },
+      {
+        "id": "o4",
+        "text": "Suffah"
+      }
+    ],
+    "explanation": "The house belonging to Al-Arqam ibn Abi al-Arqam is known as Dar al-Arqam. It was used for teaching and conveying the message during the Makkan period.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "history-010",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "942eb5b0c6fe5a74ea16f6d27098006c3fc8ea18934b712e8c2fe45e62795408",
+    "question": "Which city did Caliph Al-Mansur found as the Abbasid capital?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Damascus"
+      },
+      {
+        "id": "o2",
+        "text": "Kufa"
+      },
+      {
+        "id": "o3",
+        "text": "Baghdad"
+      },
+      {
+        "id": "o4",
+        "text": "Cairo"
+      }
+    ],
+    "explanation": "Al-Mansur founded Baghdad as the capital. The city's circular plan is a notable example in the history of urban planning.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "history-011",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "81b19a7aecc160a185e1bc1908947bd91fdb4941ad5704943b1123785e2d9d28",
+    "question": "Dimashq, which Muawiyah chose as the Umayyad capital, is known by which name in Turkish?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Jerusalem"
+      },
+      {
+        "id": "o2",
+        "text": "Şam"
+      },
+      {
+        "id": "o3",
+        "text": "Basra"
+      },
+      {
+        "id": "o4",
+        "text": "Kufa"
+      }
+    ],
+    "explanation": "Dimashq is called Şam in Turkish. Muawiyah's choice of the city as his capital increased its political importance.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Question explicitly tests the Turkish name Şam. Keep this proper name, and review whether its difficulty remains comparable for English learners.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "history-012",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "efcb893b3c8796730038af480aab3d79e665178fbed14442e72250975717666b",
+    "question": "During whose caliphate was the Hijrah adopted as the starting point of the official calendar?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Abu Bakr"
+      },
+      {
+        "id": "o2",
+        "text": "Uthman"
+      },
+      {
+        "id": "o3",
+        "text": "Ali"
+      },
+      {
+        "id": "o4",
+        "text": "Umar"
+      }
+    ],
+    "explanation": "The Hijrah was adopted as the starting point of the calendar during Umar's caliphate. Sources differ on the precise date of the decision, so this question does not ask for a year.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "pilot-history-001",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "89886c83c62da156b07c51d2618ef221bb9d0259eb65a9290590f77f882d555f",
+    "question": "In which year after the Hijrah did the Battle of Badr take place?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The first"
+      },
+      {
+        "id": "o2",
+        "text": "The second"
+      },
+      {
+        "id": "o3",
+        "text": "The third"
+      },
+      {
+        "id": "o4",
+        "text": "The fifth"
+      }
+    ],
+    "explanation": "The Battle of Badr took place in the second year after the Hijrah, in 624 CE.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "pilot-history-002",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "f296dd4db3001dea135f11931ab7d4a6ddeaf7a1b5745a5bb89e1351f408dd61",
+    "question": "Near which city did the Battle of Uhud take place?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Ta'if"
+      },
+      {
+        "id": "o4",
+        "text": "Khaybar"
+      },
+      {
+        "id": "o3",
+        "text": "Madinah"
+      },
+      {
+        "id": "o1",
+        "text": "Makkah"
+      }
+    ],
+    "explanation": "Mount Uhud is north of Madinah; the Battle of Uhud is associated with this area.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "pilot-history-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "3270571f32f415ef0b86cc1cd6f10287c360b796359b27339b12a10a2208ba5d",
+    "question": "The Treaty of Hudaybiyyah was made between the Muslims of Madinah and which group?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "The Quraysh of Makkah"
+      },
+      {
+        "id": "o1",
+        "text": "The Jews of Khaybar"
+      },
+      {
+        "id": "o3",
+        "text": "The Thaqif of Ta'if"
+      },
+      {
+        "id": "o4",
+        "text": "The Jews of Madinah"
+      }
+    ],
+    "explanation": "The Treaty of Hudaybiyyah was concluded between the Madinan side represented by the Prophet and representatives of the Quraysh in Makkah.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "pilot-history-004",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "f5968fa4e4bf65ccb4b944bde41c3caad66c108f62989c8dbe01b17ea1817cfd",
+    "question": "In which year after the Hijrah did the conquest of Makkah take place?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The second"
+      },
+      {
+        "id": "o2",
+        "text": "The fifth"
+      },
+      {
+        "id": "o3",
+        "text": "The eighth"
+      },
+      {
+        "id": "o4",
+        "text": "The tenth"
+      }
+    ],
+    "explanation": "The conquest of Makkah is dated to the eighth year after the Hijrah, in 630 CE.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-history-001",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "6520f3382a88294f18cb74c94e0da96bf4a2478aba9cdb755a4b0c04e315a398",
+    "question": "By what other name is Mount Hira, where the first revelation came, known?",
+    "options": [
+      {
+        "id": "o4",
+        "text": "Mount Arafat"
+      },
+      {
+        "id": "o2",
+        "text": "Jabal an-Nur"
+      },
+      {
+        "id": "o1",
+        "text": "Mount Thawr"
+      },
+      {
+        "id": "o3",
+        "text": "Mount Uhud"
+      }
+    ],
+    "explanation": "Mount Hira is also called Jabal an-Nur, the Mountain of Light. The Cave of Hira, where the first revelation came, is on this mountain.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-history-002",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "7ad1db8421f665739db2c88e237826db634504716e1ce3cd628eb23d7cb5b0f2",
+    "question": "In underglaze tile decoration, what main layer does the fired transparent glaze form on the tile?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "A thick, opaque primer covering the paint"
+      },
+      {
+        "id": "o2",
+        "text": "A protective transparent layer"
+      },
+      {
+        "id": "o3",
+        "text": "A clay layer applied before glazing"
+      },
+      {
+        "id": "o4",
+        "text": "Coloured paper attached to the clay body"
+      }
+    ],
+    "explanation": "In tile decoration, the melting glaze forms a protective layer on the tile.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-history-003",
+    "bankVersion": 74,
+    "questionVersion": 2,
+    "sourceSha256": "0d8da6183e519b20e923582a052f685ae976746ae91d294e52c4f9a8f2a6daca",
+    "question": "According to TDV's general account of the geography of the Hijaz, in which historical region of the Arabian Peninsula is Makkah located?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Yemen"
+      },
+      {
+        "id": "o2",
+        "text": "Hijaz"
+      },
+      {
+        "id": "o3",
+        "text": "Oman"
+      },
+      {
+        "id": "o4",
+        "text": "Hadramawt"
+      }
+    ],
+    "explanation": "TDV's Hijaz article lists Makkah among the region's principal cities.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-history-004",
+    "bankVersion": 74,
+    "questionVersion": 3,
+    "sourceSha256": "228617d184463a222c7242f27f499ad74e27c192d825b1e8f5e7a248a42c9940",
+    "question": "On which mountain was the cave where the Prophet and Abu Bakr took refuge during the Hijrah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mount Hira"
+      },
+      {
+        "id": "o3",
+        "text": "Mount Uhud"
+      },
+      {
+        "id": "o4",
+        "text": "Mount Arafat"
+      },
+      {
+        "id": "o2",
+        "text": "Mount Thawr"
+      }
+    ],
+    "explanation": "During the Hijrah, the Prophet and Abu Bakr took refuge in the Cave of Thawr.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "e150-history-005",
+    "bankVersion": 74,
+    "questionVersion": 4,
+    "sourceSha256": "d7297ae909f12927a1fcd1cbb0930bb0227f74f89336ca556b360785b4a7afaf",
+    "question": "In which city did the Muhajirun who left Makkah and were supported by the Ansar settle?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Makkah"
+      },
+      {
+        "id": "o3",
+        "text": "Ta'if"
+      },
+      {
+        "id": "o4",
+        "text": "Khaybar"
+      },
+      {
+        "id": "o2",
+        "text": "Madinah"
+      }
+    ],
+    "explanation": "The Muhajirun are the Muslims who migrated from Makkah to Madinah.",
+    "batchId": "history-001-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

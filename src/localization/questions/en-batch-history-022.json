@@ -1,0 +1,724 @@
+[
+  {
+    "id": "new74-history-027",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "7d8e8541ca3775b4890f1baa2c3dc50d19948aa3aed68e94e7b6fd40480708df",
+    "question": "Which names have been used for an artist who paints miniatures in Islamic art?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mudhahhib"
+      },
+      {
+        "id": "o2",
+        "text": "Mujallid"
+      },
+      {
+        "id": "o3",
+        "text": "Musawwir or naqqash"
+      },
+      {
+        "id": "o4",
+        "text": "Muwaqqit"
+      }
+    ],
+    "explanation": "TDV states that a miniature is called a taswir and its artist a musawwir or naqqash.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-028",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "f636f7f84b9a395b1beb81a36af5c9e869052e5c555eb310ff000357d141727b",
+    "question": "How are the small geometric wooden pieces joined in true kundekari?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "By carving the surface of one board"
+      },
+      {
+        "id": "o2",
+        "text": "By nailing small boards to a flat surface"
+      },
+      {
+        "id": "o3",
+        "text": "By drawing the pattern only in paint"
+      },
+      {
+        "id": "o4",
+        "text": "By interlocking them without nails or glue"
+      }
+    ],
+    "explanation": "Kundekari relies on fitting geometric wooden pieces together using grooves and projecting and recessed joints.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "True kundekari is specified; do not extend the no-nails/no-glue claim to imitations.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-029",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "82e300f4c3c3495367cb8ad9da5930533846de42588a4e2cba84fb144c6b81f5",
+    "question": "What is one technical advantage of the small-piece arrangement in kundekari?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "It reduces bending and warping caused by humidity and temperature"
+      },
+      {
+        "id": "o2",
+        "text": "It melts joined pieces into one board"
+      },
+      {
+        "id": "o3",
+        "text": "It requires all wooden surfaces to remain unpainted"
+      },
+      {
+        "id": "o4",
+        "text": "It makes wood entirely unaffected by changes in humidity"
+      }
+    ],
+    "explanation": "Arranging the pieces with different grain directions helps prevent the warping that may affect a single wooden board.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-030",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "a432e40f6e990282103ff25b7e01b0aa15a049573b3c30c1097d9a572e83d87d",
+    "question": "Which description best captures the appearance of muqarnas decoration?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Colored tile bands repeated on a single plane"
+      },
+      {
+        "id": "o2",
+        "text": "A three-dimensional arrangement of stepped cells or honeycombs"
+      },
+      {
+        "id": "o3",
+        "text": "A flat composition made of letters"
+      },
+      {
+        "id": "o4",
+        "text": "A single row of arches connecting columns"
+      }
+    ],
+    "explanation": "Muqarnas consists of cell-like forms stacked in tiers and may serve both structural and decorative purposes.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-031",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "467dd73ec3ae22d15ebf01dc3f69c5ac4ef3005e7a907d582524f090ce719aae",
+    "question": "What is the covered gallery adjoining a wall and open at the front called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Minaret"
+      },
+      {
+        "id": "o2",
+        "text": "Mihrab"
+      },
+      {
+        "id": "o3",
+        "text": "Riwaq"
+      },
+      {
+        "id": "o4",
+        "text": "Kumbet"
+      }
+    ],
+    "explanation": "A riwaq forms a semi-open space through its supports and covering; the term does not denote just a row of columns.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-032",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "7d1e66b43335923b21b50bd0920999a69872974fdd8418dd0f879acc789d4336",
+    "question": "Which basic function explains the use of riwaqs in hot climates?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Storing water in the courtyard's center"
+      },
+      {
+        "id": "o2",
+        "text": "Providing a high lookout point"
+      },
+      {
+        "id": "o3",
+        "text": "Keeping books in enclosed compartments"
+      },
+      {
+        "id": "o4",
+        "text": "Providing shade protected from the sun"
+      }
+    ],
+    "explanation": "TDV explains the creation of shaded space protected from the sun as a principal reason for using riwaqs.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-033",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "2e2f1ed1b8541ee963cbfaf7ac46966e2f025be3a348944eb511106fde2a0502",
+    "question": "Which endowed building provides safe lodging for caravans along trade routes?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Caravanserai"
+      },
+      {
+        "id": "o2",
+        "text": "Observatory"
+      },
+      {
+        "id": "o3",
+        "text": "Dar Al-Qurra"
+      },
+      {
+        "id": "o4",
+        "text": "Mausoleum"
+      }
+    ],
+    "explanation": "Caravanserais serve travel, lodging and trade. They resemble urban inns in some respects but differ in location.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-034",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "3ba81646462dcca8e2965c0a325082fbeaca55e7d530a6ad69488a3af360a287",
+    "question": "What was the principal function of early ribats associated with the development of caravanserais?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Astronomical observation for travel calculations"
+      },
+      {
+        "id": "o2",
+        "text": "Military lodging and defense at frontiers and strategic points"
+      },
+      {
+        "id": "o3",
+        "text": "Palace education for rulers' children"
+      },
+      {
+        "id": "o4",
+        "text": "Workshops for binding manuscripts"
+      }
+    ],
+    "explanation": "Some military ribats became shelters for travellers as borders and needs changed. The term does not have a single function in every period.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retains changing ribat functions over time, not a single universal definition.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-035",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "b5766cbb833f78b453cf71485bb1d1a21647922a81f7dafc60ec4638e70aba8a",
+    "question": "Which activity falls within the hisbah institution's responsibilities?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Preparing imperial monograms for state correspondence"
+      },
+      {
+        "id": "o2",
+        "text": "Compiling all the poetry in the palace"
+      },
+      {
+        "id": "o3",
+        "text": "Market inspections of measures and weights alongside public order"
+      },
+      {
+        "id": "o4",
+        "text": "Calculating stellar tables at observatories"
+      }
+    ],
+    "explanation": "Hisbah includes activities to maintain public order. A muhtasib was also expected to know arithmetic for inspecting measures, weights and prices.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-036",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d6d987d2ce7982cb577b766d947485633524de23a75a27108549f54ce8c72ae1",
+    "question": "What do hilyah panels principally concern in Ottoman culture?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Routes of Hajj journeys"
+      },
+      {
+        "id": "o2",
+        "text": "A city's endowment revenues"
+      },
+      {
+        "id": "o3",
+        "text": "Sultans' names and titles"
+      },
+      {
+        "id": "o4",
+        "text": "Texts describing Prophet Muhammad's qualities"
+      }
+    ],
+    "explanation": "Hilyah refers especially to works describing Prophet Muhammad's physical characteristics and calligraphic panels arranged with these texts.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-037",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "8e1a03c4214e23b82f528855b511dcb23928fe936c2b6c03bee44ca3237e1a9f",
+    "question": "What is the principal subject of the na't genre in Turkish-Islamic literature?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Praising Prophet Muhammad"
+      },
+      {
+        "id": "o2",
+        "text": "Describing a ruler's accession"
+      },
+      {
+        "id": "o3",
+        "text": "Depicting the beauty of a city"
+      },
+      {
+        "id": "o4",
+        "text": "Lamenting a hero's death"
+      }
+    ],
+    "explanation": "A na't is a poem praising Prophet Muhammad and should not be confused with other genres of religious literature.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-038",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "89a60c015a100b827435c1804aaff7362bd9f6689db37d5e3bf4f74cbee7d03c",
+    "question": "Which written emblem in Ottoman documents represents the sultan and may include his name and titles?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Endowment deed"
+      },
+      {
+        "id": "o2",
+        "text": "Tughra"
+      },
+      {
+        "id": "o3",
+        "text": "Isnad"
+      },
+      {
+        "id": "o4",
+        "text": "Index"
+      }
+    ],
+    "explanation": "The tughra is a sign of sovereignty placed on documents in the sultan's name and developed into a distinctive calligraphic form.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-039",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "02becde2e35a10cc2b09e56682aeb7499014c4a41d9d2407168e497a57fd918e",
+    "question": "What is a binding's principal protective function in traditional book arts?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Writing letters according to aesthetic rules"
+      },
+      {
+        "id": "o2",
+        "text": "Decorating page borders with gold"
+      },
+      {
+        "id": "o3",
+        "text": "Keeping the leaves together without losing their order"
+      },
+      {
+        "id": "o4",
+        "text": "Transferring a pattern from water to paper"
+      }
+    ],
+    "explanation": "A binding protects a book's leaves. Its decoration may have artistic value, but its basic role is to hold the book together.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-040",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "65ea8b9b3619849242876287b20a13e3bcc5035207b8bae11d6ac6da4f7f8206",
+    "question": "Which term denotes money and gifts sent to the two holy cities for the Hajj season?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Tughra"
+      },
+      {
+        "id": "o2",
+        "text": "Kundekari"
+      },
+      {
+        "id": "o3",
+        "text": "Zij"
+      },
+      {
+        "id": "o4",
+        "text": "Surrah"
+      }
+    ],
+    "explanation": "Surrah refers especially to money and goods sent for distribution to the people of Makkah and Madinah. The practice does not belong exclusively to one dynasty.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-041",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "f37a8ed033b1f15fcc52ce373bccebab8802675dcf273f945f54b5cbd7a61a14",
+    "question": "In which present-day country is the historic Islamic city of Kairouan?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Tunisia"
+      },
+      {
+        "id": "o2",
+        "text": "Morocco"
+      },
+      {
+        "id": "o3",
+        "text": "Algeria"
+      },
+      {
+        "id": "o4",
+        "text": "Egypt"
+      }
+    ],
+    "explanation": "TDV identifies Kairouan as a historic city in the Republic of Tunisia.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-042",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "34c6f422c794b4369782b6ed7183c5e218ddda773cf138d400dfbca3799450c7",
+    "question": "What does TDV give as one reason for the Abbasid establishment of Samarra?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Building a coastal port for the navy"
+      },
+      {
+        "id": "o2",
+        "text": "Easing tensions between Baghdad's residents and military units"
+      },
+      {
+        "id": "o3",
+        "text": "Moving Cairo's palace to Baghdad"
+      },
+      {
+        "id": "o4",
+        "text": "Concentrating Andalusian trade in one city"
+      }
+    ],
+    "explanation": "The source lists problems between military units and Baghdad's residents among the reasons for establishing a new center.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-043",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "c04aba2ccf762fce74d4ea5ab9f5908e4d9d07d2fca63998cb75f8ee5166636a",
+    "question": "To which city did the caliphal administration return as the Samarra period ended under Al-Mu'tamid?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Kufa"
+      },
+      {
+        "id": "o2",
+        "text": "Damascus"
+      },
+      {
+        "id": "o3",
+        "text": "Baghdad"
+      },
+      {
+        "id": "o4",
+        "text": "Cairo"
+      }
+    ],
+    "explanation": "TDV states that the caliphal administration moved back to Baghdad in 892 CE, ending Samarra's period as capital.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-044",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "267dc5fa497725164df90f1ac5e6dccabdd5c1bbe0893b0c15744f7641efb726",
+    "question": "What was the main shape of the original Baghdad founded by Caliph Al-Mansur?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "A triangle"
+      },
+      {
+        "id": "o2",
+        "text": "A long coastal strip"
+      },
+      {
+        "id": "o3",
+        "text": "Disconnected islands"
+      },
+      {
+        "id": "o4",
+        "text": "A circle"
+      }
+    ],
+    "explanation": "The original Baghdad is a notable example of a circular city plan. The city later expanded beyond this core.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-045",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "776057c5d6729ef0845adac86386f1bbeb1b8c23cf362080d36343ee2f18d120",
+    "question": "What official name did Al-Mansur give the Baghdad he founded?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Madinat Al-Salam"
+      },
+      {
+        "id": "o2",
+        "text": "Madinat Al-Zahra"
+      },
+      {
+        "id": "o3",
+        "text": "Madinat Al-Nabi"
+      },
+      {
+        "id": "o4",
+        "text": "Fustat"
+      }
+    ],
+    "explanation": "TDV notes the use of Madinat Al-Salam in documents and on coins and separately records other names for Baghdad.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-history-046",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "4088586b1455fe7fa0fee0b3571a231f7cf66a44fe5f3b935a25b90457d395b1",
+    "question": "Which institution in Islamic states handled the delivery of official news and correspondence?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hisbah"
+      },
+      {
+        "id": "o2",
+        "text": "Barid"
+      },
+      {
+        "id": "o3",
+        "text": "Shurtah"
+      },
+      {
+        "id": "o4",
+        "text": "Diwan Al-Insha"
+      }
+    ],
+    "explanation": "Barid is the postal and communications system. Preparing correspondence and transporting it are distinct duties.",
+    "batchId": "history-022-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

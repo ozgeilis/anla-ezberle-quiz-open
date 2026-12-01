@@ -3,8 +3,11 @@ import { View } from "react-native";
 import { Txt } from "../../components/ui";
 import { useTheme } from "../../theme/tokens";
 import { useAds } from "./AdProvider";
+import { adConfig } from "./adConfig";
+import { useLanguage } from "../../localization/LanguageProvider";
 
 function BannerSlot() {
+  const { t } = useLanguage();
   const { bannerRuntime } = useAds();
   const theme = useTheme();
   const [width, setWidth] = useState(0),
@@ -26,7 +29,7 @@ function BannerSlot() {
     >
       {loaded && (
         <Txt size={11} color={theme.muted}>
-          Test reklamı
+          {t(adConfig.mode === "live" ? "ads.banner.live" : "ads.banner.test")}
         </Txt>
       )}
       {width > 0 && (

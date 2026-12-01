@@ -1,17 +1,22 @@
+import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
-import { Text, View } from "react-native";
+import { Image, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import { Avatar, Scene } from "../../components/game/Artwork";
+import { Avatar } from "../../components/game/Artwork";
 import { Icon } from "../../components/ui";
 import { useGame } from "../../storage/GameProvider";
 import { usePlayerIdentity } from "../online/SocialIdentityProvider";
 import {
+  brandColors,
   colors as c,
   fonts,
   gradients,
   themePalette,
 } from "../../theme/tokens";
 import { progress } from "../../domain/scoring/progress";
+import { visibleDisplayName } from "./identity-display";
+
+const brandMark = require("../../../assets/images/brand-mark.png");
 
 export function ThemePreview({
   dark,
@@ -20,6 +25,7 @@ export function ThemePreview({
   dark: boolean;
   compact?: boolean;
 }) {
+  const { t: tr } = useLanguage();
   const palette = themePalette(dark);
   const { data } = useGame();
   const { displayName } = usePlayerIdentity();
@@ -47,10 +53,10 @@ export function ThemePreview({
           <Avatar variant={data.profile.avatar} size={17} />
           <View style={{ flex: 1 }}>
             <Text numberOfLines={1} style={{ ...caption, fontSize: 7 }}>
-              {displayName}
+              {visibleDisplayName(displayName, tr("social.player"))}
             </Text>
             <Text style={{ ...caption, fontSize: 6, color: palette.accent }}>
-              Seviye {p.level}
+              {tr("player.level", { level: p.level })}
             </Text>
           </View>
         </View>
@@ -59,14 +65,23 @@ export function ThemePreview({
             height: 44,
             borderRadius: 7,
             overflow: "hidden",
-            backgroundColor: palette.accent,
+            backgroundColor: brandColors.deepGreen,
             justifyContent: "flex-end",
             padding: 4,
           }}
         >
-          <View pointerEvents="none" style={{ position: "absolute", inset: 0 }}>
-            <Scene />
-          </View>
+          <Image
+            source={brandMark}
+            accessible={false}
+            style={{
+              position: "absolute",
+              right: 4,
+              top: 4,
+              width: 28,
+              height: 28,
+              borderRadius: 6,
+            }}
+          />
           <Text
             numberOfLines={1}
             style={{
@@ -77,7 +92,7 @@ export function ThemePreview({
               textShadowRadius: 2,
             }}
           >
-            Anla & Ezberle
+            {tr("app.title")}
           </Text>
         </View>
         <View
@@ -90,7 +105,7 @@ export function ThemePreview({
           }}
         >
           <Text style={{ fontFamily: fonts.bold, fontSize: 5, color: c.navy }}>
-            Oyuna Başla
+            {tr("prepare.start")}
           </Text>
         </View>
       </View>
@@ -115,9 +130,9 @@ export function ThemePreview({
       <View style={{ flexDirection: "row", gap: 7, alignItems: "center" }}>
         <Avatar variant={data.profile.avatar} size={29} />
         <View style={{ flex: 1 }}>
-          <Text style={caption}>Merhaba!</Text>
+          <Text style={caption}>{tr("player.hello")}!</Text>
           <Text numberOfLines={1} style={{ ...caption, color: palette.accent }}>
-            {displayName}
+            {visibleDisplayName(displayName, tr("social.player"))}
           </Text>
         </View>
         <Icon name="star" size={16} color={palette.goldInk} />
@@ -132,19 +147,28 @@ export function ThemePreview({
           overflow: "hidden",
         }}
       >
-        <View pointerEvents="none" style={{ position: "absolute", inset: 0 }}>
-          <Scene />
-        </View>
+        <Image
+          source={brandMark}
+          accessible={false}
+          style={{
+            position: "absolute",
+            right: 12,
+            top: 12,
+            width: 40,
+            height: 40,
+            borderRadius: 10,
+          }}
+        />
         <Text style={{ fontFamily: fonts.heavy, fontSize: 15, color: c.white }}>
-          Anla &
+          {tr("app.title.primary")}
         </Text>
         <Text style={{ fontFamily: fonts.heavy, fontSize: 24, color: c.gold }}>
-          Ezberle
+          {tr("app.title.secondary")}
         </Text>
         <Text
           style={{ ...caption, color: c.white, fontSize: 9, marginBottom: 9 }}
         >
-          Bilgini sına, öğren, ilerle!
+          {tr("app.slogan")}
         </Text>
         <LinearGradient
           colors={gradients.mustard}
@@ -158,7 +182,9 @@ export function ThemePreview({
           }}
         >
           <Icon name="play-circle" size={14} color={c.navy} />
-          <Text style={{ ...caption, color: c.navy }}>Oyuna Başla</Text>
+          <Text style={{ ...caption, color: c.navy }}>
+            {tr("prepare.start")}
+          </Text>
         </LinearGradient>
       </LinearGradient>
       <View style={{ flexDirection: "row", gap: 7 }}>
@@ -173,7 +199,7 @@ export function ThemePreview({
           }}
         >
           <Text style={{ ...caption, color: palette.goldInk }}>
-            Seviye {p.level}
+            {tr("player.level", { level: p.level })}
           </Text>
         </View>
         <View
@@ -195,7 +221,7 @@ export function ThemePreview({
           width: "36%",
           alignSelf: "center",
           borderRadius: 3,
-          backgroundColor: palette.accent,
+          backgroundColor: brandColors.deepGreen,
           opacity: 0.8,
         }}
       />

@@ -1,0 +1,725 @@
+[
+  {
+    "id": "new74-general-002",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "2ec4449c335f45579d85026eacd1ea530bd78163a691fdc5981764415e64a5b5",
+    "question": "Which statement about dreams in Istikharah is consistent with TDV's explanation?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "A dream always follows every Istikharah"
+      },
+      {
+        "id": "o2",
+        "text": "Dreaming is not a mandatory religious condition for a result"
+      },
+      {
+        "id": "o3",
+        "text": "Colors in dreams establish definite religious rulings"
+      },
+      {
+        "id": "o4",
+        "text": "Dreaming alone is enough instead of supplication"
+      }
+    ],
+    "explanation": "Drawing conclusions from colors in dreams is associated with personal experiences, not treated as an obligatory part of Istikharah.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-003",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d00d7d33cb6387677bbed9ae78ad4228ff19658e7a34db88711e21f655d0d78e",
+    "question": "In Hanafi legal terminology, what is someone who joins the imam after missing the first rak'ah called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mudrik"
+      },
+      {
+        "id": "o2",
+        "text": "Munfarid"
+      },
+      {
+        "id": "o3",
+        "text": "Masbuq"
+      },
+      {
+        "id": "o4",
+        "text": "Muezzin"
+      }
+    ],
+    "explanation": "In Hanafi usage, a masbuq joins the congregation after missing the first rak'ah. The question is limited to Hanafi usage because the term's scope can differ in other schools.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Restricted explicitly to Hanafi terminology; do not universalize the definition of masbuq.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-004",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "7c1ee746753e19a624a8bd919f5d7e344227590681a637a8eef448742201d84e",
+    "question": "What term is used for someone who catches the first rak'ah and prays every rak'ah with the imam?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Masbuq"
+      },
+      {
+        "id": "o2",
+        "text": "Lahiq"
+      },
+      {
+        "id": "o3",
+        "text": "Munfarid"
+      },
+      {
+        "id": "o4",
+        "text": "Mudrik"
+      }
+    ],
+    "explanation": "TDV calls the person who prays all the rak'ahs with the imam a mudrik. The other terms refer to different circumstances of participation in prayer.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-005",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "0d4ede7e68c623fbc2d6997c9971352786c35d200771a86d5a93faa9c3b7fdcf",
+    "question": "When does someone who misses the first rak'ah complete the missed rak'ahs?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "By standing after the imam gives the closing salam"
+      },
+      {
+        "id": "o2",
+        "text": "By breaking off the prayer before the imam begins reciting"
+      },
+      {
+        "id": "o3",
+        "text": "By giving the final salam with the imam and leaving"
+      },
+      {
+        "id": "o4",
+        "text": "By giving salam alone before the imam finishes"
+      }
+    ],
+    "explanation": "The schools agree that missed rak'ahs are completed after the imam's closing salam, though some details of how to do so differ.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-006",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "16ab88730c1e2f6479cbcb6be84354284b468bd9129c1d275b94fb34e7c3c81e",
+    "question": "Which behavior is recommended when trying to reach congregational Salah?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Pushing through the rows to arrive in time"
+      },
+      {
+        "id": "o2",
+        "text": "Moving calmly rather than rushing and disturbing concentration"
+      },
+      {
+        "id": "o3",
+        "text": "Shouting loudly to make the imam wait"
+      },
+      {
+        "id": "o4",
+        "text": "Treating running to reach the congregation as obligatory"
+      }
+    ],
+    "explanation": "The report from Al-Bukhari relayed by TDV advises against running to catch the prayer. Being late does not justify disturbing the prayer's tranquility.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-007",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "85e83dde116daef866a9028e5af827a4398fb729d4dfb658dabb27059121c366",
+    "question": "Which partnership shares profit between one party providing capital and another providing work and management?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Wadi'ah"
+      },
+      {
+        "id": "o2",
+        "text": "Ariyah"
+      },
+      {
+        "id": "o3",
+        "text": "Mudarabah"
+      },
+      {
+        "id": "o4",
+        "text": "Hibah"
+      }
+    ],
+    "explanation": "Mudarabah brings a capital provider and an operator together on a profit-sharing basis. This definition does not make every partnership a mudarabah.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-008",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "b99fc3021e596079778c3e9110d028f36704c7bdc0a575e71db1e5caa65dc544",
+    "question": "Under the majority definition, what is a sale called when the price is paid in advance for later delivery of specified goods?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Wadi'ah"
+      },
+      {
+        "id": "o2",
+        "text": "Qard"
+      },
+      {
+        "id": "o3",
+        "text": "Ariyah"
+      },
+      {
+        "id": "o4",
+        "text": "Salam"
+      }
+    ],
+    "explanation": "In salam, the goods are specified and payment is made in advance. The question uses the majority definition because schools differ on details concerning deferred delivery.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Retains the majority-definition qualification concerning deferred delivery in salam.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-009",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "a02dcb46456750e2d256e4959da2820cbfe9d860c1c9ca0ff4034fbba2e24db3",
+    "question": "Which legal term describes entrusting property to another person for safekeeping rather than use?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Wadi'ah"
+      },
+      {
+        "id": "o2",
+        "text": "Ariyah"
+      },
+      {
+        "id": "o3",
+        "text": "Salam"
+      },
+      {
+        "id": "o4",
+        "text": "Mudarabah"
+      }
+    ],
+    "explanation": "Wadi'ah is a particular relationship of trust: its basic obligations are protecting the property and returning it when requested.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-010",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "05e94188860b9e6369e4cfffc45318cd9e89bdfca4d06cbc7ad8cccae397847c",
+    "question": "Borrowing a book to use free of charge and then return the same book is an example of which contract?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Salam"
+      },
+      {
+        "id": "o2",
+        "text": "Ariyah"
+      },
+      {
+        "id": "o3",
+        "text": "Wadi'ah"
+      },
+      {
+        "id": "o4",
+        "text": "Qard"
+      }
+    ],
+    "explanation": "Ariyah permits use of property without charge, with the same item generally returned. It must not be confused with a loan of consumable or fungible property such as money.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "editorialNote": "Ariyah returns the same object; qard returns an equivalent. Do not conflate these contracts.",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-011",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "f328ca6c85cde0e88ff4f251b168be1f31139276f43e9bb68af09551b10a018f",
+    "question": "Which virtue means being satisfied with what one has rather than coveting others' possessions?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Envy"
+      },
+      {
+        "id": "o2",
+        "text": "Greed"
+      },
+      {
+        "id": "o3",
+        "text": "Contentment"
+      },
+      {
+        "id": "o4",
+        "text": "Wastefulness"
+      }
+    ],
+    "explanation": "Contentment means being satisfied with one's means and avoiding excessive desire for wealth.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-012",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "9dab72134d81f6604bbac92b00ab4e93034b30c60b5120e0091d6911fe258364",
+    "question": "What kind of behavior does 'rifq' describe in Islamic ethics?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Being satisfied with one's means"
+      },
+      {
+        "id": "o2",
+        "text": "Carrying tales to cause discord"
+      },
+      {
+        "id": "o3",
+        "text": "Praising others for personal gain"
+      },
+      {
+        "id": "o4",
+        "text": "Treating people gently and kindly"
+      }
+    ],
+    "explanation": "Rifq denotes being agreeable, considerate and gentle. Harsh and hurtful conduct is its opposite.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-013",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "e2d6ed4ad2fb5f7a90c022ae5ce70ae420a9421a47a72e558038dc3ae1b8e906",
+    "question": "What is carrying remarks between people in order to set them against one another called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Namimah"
+      },
+      {
+        "id": "o2",
+        "text": "Maintaining family ties"
+      },
+      {
+        "id": "o3",
+        "text": "Consultation"
+      },
+      {
+        "id": "o4",
+        "text": "Sincere advice"
+      }
+    ],
+    "explanation": "Namimah centers on tale-bearing intended to cause hostility and discord. The truth of a remark does not automatically make such conduct permissible.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-014",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "e8b840bbaba3470aec55608ae6294f52cf7711c8888ca018eaaa9a9282f5a724",
+    "question": "As an ethical term, what does 'tajassus' describe?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Joining scientific research with consent"
+      },
+      {
+        "id": "o2",
+        "text": "Investigating someone's private matters without permission"
+      },
+      {
+        "id": "o3",
+        "text": "Openly consulting the relevant person"
+      },
+      {
+        "id": "o4",
+        "text": "Gathering information to find a missing relative"
+      }
+    ],
+    "explanation": "Tajassus means prying into someone's private affairs without consent. It is not correct to place every attempt to obtain information under the same ruling.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-015",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "73d23a1db7848e4dc1aa8c39fa69ccec3b1297ea86da2e632a5e2925a46eab2b",
+    "question": "Which awareness is central to the Sufi term 'muraqabah'?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Examining one's past actions individually"
+      },
+      {
+        "id": "o2",
+        "text": "Being satisfied with one's means and reducing greed"
+      },
+      {
+        "id": "o3",
+        "text": "Living with awareness that one is always under Allah's observation"
+      },
+      {
+        "id": "o4",
+        "text": "Seeking others' opinions about a decision"
+      }
+    ],
+    "explanation": "Muraqabah is explained as living in awareness that Allah observes one's inward and outward life.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-016",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "382d4b78371cfb4dee63f4547b588c06d4b6bd6d0c74c3bf9b6c82dc1cf5f8e4",
+    "question": "Which legal term describes lending money or similar property to be repaid?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hibah"
+      },
+      {
+        "id": "o2",
+        "text": "Wadi'ah"
+      },
+      {
+        "id": "o3",
+        "text": "Ariyah"
+      },
+      {
+        "id": "o4",
+        "text": "Qard"
+      }
+    ],
+    "explanation": "In qard, an equivalent of what was borrowed is returned. A gift requires no repayment, and ariyah differs because the same object is returned.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-017",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "35b364a55a58b00f2a7f4ee294a31ae4589e0c3a5a97010cd86e7b0ac9c43c44",
+    "question": "What is performing Hajj alone without combining it with Umrah called?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hajj Al-Ifrad"
+      },
+      {
+        "id": "o2",
+        "text": "Hajj Al-Tamattu"
+      },
+      {
+        "id": "o3",
+        "text": "Hajj Al-Qiran"
+      },
+      {
+        "id": "o4",
+        "text": "Umrat Al-Qada"
+      }
+    ],
+    "explanation": "Ifrad is the performance of Hajj rites without combining them with Umrah.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-018",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "d673f609e50fa5083a00643ec29755196615739ca95a129719a8926a2a39571d",
+    "question": "Which practice involves leaving ihram after Umrah and entering ihram again for Hajj in the same Hajj season?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hajj Al-Qiran"
+      },
+      {
+        "id": "o2",
+        "text": "Hajj Al-Tamattu"
+      },
+      {
+        "id": "o3",
+        "text": "Hajj Al-Ifrad"
+      },
+      {
+        "id": "o4",
+        "text": "I'tikaf"
+      }
+    ],
+    "explanation": "In tamattu, Umrah is performed first and ihram is ended; the person then enters ihram again for Hajj.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-019",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "acbbaab35777ccd7572a50c318f1688b4c7037ccea7f6a7e16651e7f5c084f0d",
+    "question": "Which type of Hajj combines Umrah and Hajj with a joint intention and a single state of ihram?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hajj Al-Tamattu"
+      },
+      {
+        "id": "o2",
+        "text": "Hajj Al-Ifrad"
+      },
+      {
+        "id": "o3",
+        "text": "Hajj Al-Qiran"
+      },
+      {
+        "id": "o4",
+        "text": "Farewell Tawaf"
+      }
+    ],
+    "explanation": "In qiran, Umrah and Hajj are combined in the same ihram, without leaving ihram between them as in tamattu.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-020",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "1831d91f446d31292fa3736fdd436f88ddd4a89a13baccc01f631da8dc2eddf3",
+    "question": "In the hadith TDV cites about salam sales, which aspects of the transaction must be specified?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "The seller's cost, target profit and expenses"
+      },
+      {
+        "id": "o2",
+        "text": "The goods' origin, producer and brand"
+      },
+      {
+        "id": "o3",
+        "text": "The place of sale, market price and transport fee"
+      },
+      {
+        "id": "o4",
+        "text": "The measure, weight and delivery time"
+      }
+    ],
+    "explanation": "The reports from Al-Bukhari and Muslim emphasize specifying measure, weight and time in salam, so that the object of the obligation is not left uncertain.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  },
+  {
+    "id": "new74-general-021",
+    "bankVersion": 74,
+    "questionVersion": 1,
+    "sourceSha256": "43686749a76a3b5b9034ab793109eedc4fbad0c8167102ff2de97ce2e11d1bc9",
+    "question": "Which legal concept generally describes purification from physical or ritual impurity?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Taharah"
+      },
+      {
+        "id": "o2",
+        "text": "Ihram"
+      },
+      {
+        "id": "o3",
+        "text": "Nisab"
+      },
+      {
+        "id": "o4",
+        "text": "Intention"
+      }
+    ],
+    "explanation": "Taharah means purification and is not limited in Islamic law to removing visible dirt.",
+    "batchId": "general-021-20261129",
+    "reviewStatus": "approved",
+    "review": {
+      "sourceCompared": true,
+      "releaseApproved": true,
+      "independentExpertApproved": false,
+      "method": "Agent compared against frozen Turkish question, all four options and explanation; no independent expert approval.",
+      "date": "2026-11-29",
+      "contentApproved": true
+    }
+  }
+]

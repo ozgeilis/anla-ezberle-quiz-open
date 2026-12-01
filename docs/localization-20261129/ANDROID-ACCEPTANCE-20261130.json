@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-30",
+  "runtimeCommit": "3a0294631d349bf4a90c98a7ac2de26d109b74bd",
+  "emulator": "AnlaTimerAuth34/API34",
+  "physicalAndroid": false,
+  "automaticFirstLanguageObserved": "en",
+  "manualTurkishSurvivedRelaunch": true,
+  "manualEnglishSurvivedRelaunch": true,
+  "existingProgressObservedBeforeGames": true,
+  "fiveConsecutiveRoundsWithoutAppRelaunch": true,
+  "processAtRound3AndAfterRound5Matches": true,
+  "rounds": [
+    {
+      "round": 1,
+      "questionsCompleted": 10,
+      "answerSelections": 10,
+      "finalTimeoutWaited": false,
+      "resultObserved": true
+    },
+    {
+      "round": 2,
+      "questionsCompleted": 10,
+      "answerSelections": 10,
+      "finalTimeoutWaited": false,
+      "resultObserved": true
+    },
+    {
+      "round": 3,
+      "questionsCompleted": 10,
+      "answerSelections": 10,
+      "finalTimeoutWaited": false,
+      "resultObserved": true
+    },
+    {
+      "round": 4,
+      "questionsCompleted": 10,
+      "answerSelections": 10,
+      "finalTimeoutWaited": false,
+      "resultObserved": true
+    },
+    {
+      "round": 5,
+      "questionsCompleted": 10,
+      "answerSelections": 9,
+      "finalTimeoutWaited": true,
+      "resultObserved": true
+    }
+  ],
+  "resultsAndProgressObserved": true,
+  "savedOlderRecordBytesCompared": false,
+  "realAdvertisingUsed": false,
+  "nativeInterstitialImpressionsVerified": false,
+  "onlineScoringAndPushAccepted": false,
+  "authChanges": false,
+  "offlineEnglishRound": {
+    "completed": true,
+    "tenAnswers": true,
+    "resultObserved": true,
+    "previousWifiAndMobileStatesRestored": true,
+    "noAppDataReset": true
+  }
+}

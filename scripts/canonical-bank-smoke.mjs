@@ -1,3 +1,4 @@
+// Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Real web UI, fresh guest storage only. No hosted account or API mutation.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -25,6 +26,7 @@ try {
   for (const width of [320, 360, 390])
     for (const theme of ["light", "dark"]) {
       const ctx = await browser.newContext({
+        locale: "tr-TR",
         viewport: { width, height: 844 },
         colorScheme: theme,
         reducedMotion: "reduce",
