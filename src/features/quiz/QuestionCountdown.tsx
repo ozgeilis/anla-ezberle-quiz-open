@@ -70,19 +70,19 @@ export function QuestionCountdown({
         paddingVertical: 5,
         backgroundColor: theme.goldSurface,
         borderWidth: 1,
-        borderColor: !stopped && seconds <= 3 ? c.coral : theme.goldBorder,
+        borderColor: !stopped && seconds <= 3 ? theme.danger : theme.border,
       }}
     >
       <Svg width={23} height={34} viewBox="0 0 32 44" accessible={false}>
         <Defs>
           <LinearGradient id="sand" x1="0" y1="0" x2="1" y2="1">
-            <Stop stopColor="#FFE39B" />
-            <Stop offset="1" stopColor="#CB8414" />
+            <Stop stopColor="#E7D3A6" />
+            <Stop offset="1" stopColor="#CDA85E" />
           </LinearGradient>
         </Defs>
         <Path
           d="M8 5 C8 14 10 17 16 22 C22 17 24 14 24 5 Z M16 22 C10 27 8 30 8 39 L24 39 C24 30 22 27 16 22Z"
-          fill={theme.dark ? "#005F65" : "#FFF8EE"}
+          fill={theme.dark ? "#10352F" : "#FFFFFF"}
           stroke={c.darkGold}
           strokeWidth="1.6"
         />
@@ -101,10 +101,10 @@ export function QuestionCountdown({
         <Rect x="4" y="39" width="24" height="4" rx="2" fill="url(#sand)" />
       </Svg>
       <View>
-        <Txt size={10} color={theme.muted}>
+        <Txt size={11} color={theme.muted}>
           {stopped ? t("quiz.timer.locked") : t("quiz.timer.title")}
         </Txt>
-        <Txt size={17} weight="heavy" color={theme.text}>
+        <Txt size={17} weight="semibold" color={theme.text} tabular>
           00:{String(seconds).padStart(2, "0")}
         </Txt>
       </View>

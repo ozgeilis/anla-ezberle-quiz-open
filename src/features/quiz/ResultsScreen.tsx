@@ -9,7 +9,6 @@ import React, { useEffect, useState } from "react";
 import { Platform, Share, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Button, Chip, Dialog, TextAction, Txt } from "../../components/ui";
-import { resultPresentation } from "../results/presentation";
 import { ResultExperience } from "../results/ResultExperience";
 import { formatTime, stats } from "../../domain/game/engine";
 import { progress } from "../../domain/scoring/progress";
@@ -58,10 +57,6 @@ export function ResultsScreen() {
         />
       </View>
     );
-  const appearance = resultPresentation(
-    stats(result).correct,
-    result.questionIds.length,
-  );
   const summary = stats(result),
     total = result.questionIds.length;
   const savedIndex = data.games.findIndex((g) => g.id === result.id),
@@ -158,7 +153,7 @@ export function ResultsScreen() {
           </Chip>
         )}
         {repeatedSet && (
-          <Txt size={11} color="#D9F3E9">
+          <Txt size={13} color="#D9F3E9">
             {t("result.repeat")}
           </Txt>
         )}
@@ -172,13 +167,7 @@ export function ResultsScreen() {
         )}
         <Button
           title={t("result.replay")}
-          variant={
-            appearance.tier === "steady"
-              ? "mustard"
-              : appearance.tier === "beginning"
-                ? "orange"
-                : "green"
-          }
+          variant="mustard"
           icon="play"
           disabled={saving || !saved}
           onPress={() => exit(replay)}
@@ -191,7 +180,7 @@ export function ResultsScreen() {
         />
         <Txt
           accessibilityLiveRegion="polite"
-          size={11}
+          size={13}
           color="#D0E8DF"
           style={{ textAlign: "center" }}
         >
