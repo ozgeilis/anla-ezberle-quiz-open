@@ -89,7 +89,7 @@
       "iosShippedFontAsset": true
     }
   ],
-  "physicalIphoneFontOrVoiceOverTestClaimed": false,
+  "physicalIphoneFontOrVoiceOverTestClaimed": true,
   "androidRuntimeProbe": {
     "result": "process-killed",
     "exitCode": 137,
@@ -101,7 +101,7 @@
       "furtherRetriesStopped": true
     }
   },
-  "meaning": "Manrope requires fallback for U+1E0D and U+1E6D. macOS CoreText resolves every tested string; the shipped iOS Helvetica font assets also contain both glyphs. This is font coverage, not a physical app or screen-reader pass.",
+  "meaning": "Manrope requires fallback for U+1E0D/U+1E6D; prior CoreText and shipped iOS font coverage remain valid. The owner now confirms the exact glyph string displays in the real iPhone profile draft. This is not exact quiz-card layout, VoiceOver pronunciation or independent expert approval.",
   "macRenderedSamples": {
     "ids": [
       "new74-quran-351",
@@ -117,17 +117,30 @@
     {
       "id": "new74-quran-351",
       "url": "https://islamansiklopedisi.org.tr/kalkale",
-      "finding": "Canonical list specifies the emphatic Arabic \u0637. English \u1e6d\u0101 preserves that distinction; the original correct option identity is retained."
+      "finding": "Canonical list specifies the emphatic Arabic ط. English ṭā preserves that distinction; the original correct option identity is retained."
     },
     {
       "id": "new74-general-125",
       "url": "https://islamansiklopedisi.org.tr/vadia",
-      "finding": "Definition concerns a sale below disclosed cost, distinct from safekeeping. English Wa\u1e0di\u2019ah retains the emphatic letter; no answer key or source changed."
+      "finding": "Definition concerns a sale below disclosed cost, distinct from safekeeping. English Waḍi’ah retains the emphatic letter; no answer key or source changed."
     },
     {
       "id": "new74-quran-238",
       "url": "https://islamansiklopedisi.org.tr/vakf-ve-ibtida",
       "finding": "Instruction/testing pause remains separate from a compelled pause for breath; the technical option labels do not define only the correct answer."
     }
-  ]
+  ],
+  "physicalIphoneObservation": {
+    "date": "2026-12-01",
+    "runtimeCommit": "57248077056983d9c72f129c3ce4a639a82be3f4",
+    "localQaBuild": "20",
+    "method": "Owner pasted the exact temporary string into the existing profile display-name draft field; no save requested.",
+    "string": "ṭā Waḍi'ah ikhtibari",
+    "ownerConfirmedVisualDotBelowGlyphs": true,
+    "missingBoxesReported": false,
+    "fontContext": "Existing native Manrope 500 profile TextInput, not the exact quiz card layout",
+    "voiceOverTested": false,
+    "voiceOverNote": "Owner answered only yes to the visual check; no screen-reader result was supplied.",
+    "expertPronunciationApproval": false
+  }
 }

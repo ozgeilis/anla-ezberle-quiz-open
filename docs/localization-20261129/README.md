@@ -895,3 +895,23 @@ but ten captured screens/answers or a physically observed final timeout are not
 claimed. This closes the changed live-flow evidence, not every other online mode,
 VoiceOver/term case or store-publication requirement. See
 INDEPENDENT-NATIVE-ACCEPTANCE-20261201.json.
+
+
+### Current-main reconciliation and remaining provider checks
+
+The current main 61868e3 was integrated INTO this feature branch, never the reverse.
+Its only conflict was the old-brand privacy component versus the translated
+component. All 26 legal/data paragraphs match the published main text exactly;
+the two intentional differences are current approved branding/legacy attribution
+and the date for the added language disclosure. Keeping the translated component
+therefore preserves the published policy. Main's previously approved three Ubuntu
+24.04 pins were also restored in the feature branch. The merge changes no runtime,
+SDK, question bank, native configuration or installed QA bundle; a new merge-tree
+preflight is clean. Main/Vercel production remain unchanged.
+
+The owner confirmed dotted-letter rendering of the exact temporary specialist
+string in the iPhone's existing profile draft field. This is a native visual glyph
+observation; VoiceOver and exact quiz-card layout were not reported. The browser
+still reports local use disabled, so current private store forms and published
+UMP language/default cannot be read directly. The owner sees Turkish plus one
+other message language; its identity/default and iOS scope are not yet verified.
