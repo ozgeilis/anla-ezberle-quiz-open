@@ -51,6 +51,31 @@ export function internalBuildIssues(config: InternalEasConfig): string[] {
         `${name}: iOS preparation must keep ads off and current content/Apple preparation explicit`,
       );
   }
+  const iosProduction = build["ios-production"];
+  const iosProductionEnv = {
+    IOS_ADS_MODE: "live",
+    ADMOB_IOS_APP_ID: "ca-app-pub-9642662711398587~9145573216",
+    ADMOB_IOS_BANNER_ID: "ca-app-pub-9642662711398587/3318531464",
+    ADMOB_IOS_INTERSTITIAL_ID: "ca-app-pub-9642662711398587/2611295311",
+    RELEASE_APP_VERSION: "0.1.3",
+  };
+  if (
+    iosProduction &&
+    (iosProduction.extends !== "ios-testflight" ||
+      !build["ios-testflight"] ||
+      iosProduction.environment !== "production" ||
+      Object.keys(iosProduction).some(
+        (key) => !["extends", "environment", "env"].includes(key),
+      ) ||
+      Object.keys(iosProduction.env ?? {}).length !==
+        Object.keys(iosProductionEnv).length ||
+      Object.entries(iosProductionEnv).some(
+        ([key, value]) => iosProduction.env?.[key] !== value,
+      ))
+  )
+    issues.push(
+      "ios-production: only the separately gated real-unit production extension is permitted",
+    );
   const expected = ["development", "development-simulator", "preview"];
   const adsProfiles = {
     "ads-preview": "preview",
@@ -66,6 +91,7 @@ export function internalBuildIssues(config: InternalEasConfig): string[] {
         "ios-development",
         "ios-simulator-acceptance",
         "ios-testflight",
+        "ios-production",
       ].includes(name) &&
       !(name in adsProfiles)
     )
@@ -109,6 +135,7 @@ export function internalBuildIssues(config: InternalEasConfig): string[] {
       "ADMOB_ANDROID_BANNER_ID",
       "ADMOB_ANDROID_INTERSTITIAL_ID",
       "EXPO_PUBLIC_CONTENT_CHANNEL",
+      ...(qa ? [] : ["RELEASE_APP_VERSION"]),
     ];
     if (
       profile.extends !== (qa ? "preview" : "production") ||
@@ -124,6 +151,7 @@ export function internalBuildIssues(config: InternalEasConfig): string[] {
       (qa &&
         (profile.autoIncrement !== false ||
           profile.environment !== "production")) ||
+      (!qa && profile.env?.RELEASE_APP_VERSION !== "0.1.3") ||
       profile.env?.ADS_MODE !== (qa ? "test" : "live") ||
       profile.env?.ANDROID_BUILD_TARGET !== (qa ? "qa" : "production") ||
       profile.env?.EXPO_PUBLIC_CONTENT_CHANNEL !== "production" ||

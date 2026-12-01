@@ -2,7 +2,7 @@ import { useLanguage } from "../../localization/LanguageProvider";
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import { type PlayCategoryId } from "../../domain/game/play-categories";
-import { Image, StyleSheet, View, useWindowDimensions } from "react-native";
+import { View, useWindowDimensions } from "react-native";
 import { CategoryArtwork, type CategoryArtworkId } from "./CategoryArtwork";
 import { Icon, Tap, Txt, s } from "../../components/ui";
 import { Difficulty } from "../../content/questions";
@@ -38,36 +38,25 @@ function PaintedCategory({
       selected={selected}
       onPress={onPress}
       style={{
-        borderRadius: 18,
+        borderRadius: 16,
         overflow: "hidden",
-        borderWidth: 1,
-        borderColor: selected ? c.mustard : theme.goldBorder,
-        boxShadow: selected ? shadows.categorySelected : shadows.card,
+        borderColor: selected ? c.gold : theme.border,
+        borderWidth: selected ? 2 : 1,
+        boxShadow: shadows.card,
       }}
     >
       <LinearGradient
         colors={colors}
         style={{ flex: 1, padding: 8, paddingTop: 8, gap: 4 }}
       >
-        <Image
-          source={require("../../../assets/images/reference-ui/mosque-garden.webp")}
-          resizeMode="cover"
-          style={[
-            StyleSheet.absoluteFill,
-            { width: "100%", height: "100%", opacity: 0.08 },
-          ]}
-        />
         <CategoryArtwork id={illustration} />
         <Txt
           testID={`category-title-${illustration}`}
           size={width < 360 ? 14 : 16}
-          weight="heavy"
+          weight="semibold"
           color={c.white}
           style={{
             minHeight: fontScale > 1.3 ? undefined : width < 360 ? 60 : 44,
-            textShadowColor: "#002D35",
-            textShadowRadius: 3,
-            textShadowOffset: { width: 0, height: 1 },
           }}
         >
           {title}

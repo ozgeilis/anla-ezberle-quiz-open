@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import { View, Switch, useWindowDimensions } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
-import { Avatar, Scene, Pattern, Medal } from "../../components/game/Artwork";
+import { Avatar, Medal } from "../../components/game/Artwork";
 import {
   Button,
   Card,
@@ -49,33 +49,22 @@ export function RankingScreen() {
       <LinearGradient
         colors={gradients.hero}
         style={{
-          borderRadius: 18,
-          padding: 12,
+          borderRadius: 16,
+          padding: 16,
           overflow: "hidden",
           minHeight: 96,
-          borderWidth: 1,
-          borderColor: c.gold,
           marginBottom: 18,
         }}
       >
-        <View
-          pointerEvents="none"
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={{ position: "absolute", inset: 0, opacity: 0.35 }}
-        >
-          <Scene />
-          <Pattern opacity={0.15} />
-        </View>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <View style={{ flex: 1, gap: 8 }}>
-            <Txt color={c.gold} size={12} weight="heavy">
+            <Txt color={c.paleGold} size={12} weight="semibold">
               {tr("ranking.hero.eyebrow")}
             </Txt>
-            <Txt color={c.white} size={18} weight="heavy">
+            <Txt color={c.white} size={18} weight="semibold">
               {tr("ranking.hero.title")}
             </Txt>
-            <Txt color={c.white} size={12}>
+            <Txt color={c.paleGold} size={13}>
               {tr("ranking.hero.detail")}
             </Txt>
           </View>
@@ -98,17 +87,17 @@ export function RankingScreen() {
               minHeight: 48,
               paddingHorizontal: 5,
               paddingVertical: 9,
-              borderRadius: 17,
-              borderWidth: section === key ? 2 : 1,
-              borderColor: section === key ? c.gold : theme.border,
+              borderRadius: 12,
+              borderWidth: 1,
+              borderColor: section === key ? theme.accent : theme.border,
               backgroundColor: section === key ? theme.mintSurface : theme.card,
               alignItems: "center",
               justifyContent: "center",
             }}
           >
             <Txt
-              size={12}
-              weight="heavy"
+              size={13}
+              weight={section === key ? "semibold" : "medium"}
               color={section === key ? theme.accent : theme.text}
               style={{ textAlign: "center" }}
             >

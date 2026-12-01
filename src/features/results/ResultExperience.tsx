@@ -85,9 +85,9 @@ export function ResultExperience({
     animation.start();
     return () => animation.stop();
   }, [reduced, entrance, fill, burst]);
-  const ink = theme.dark ? "#F4FFF9" : "#17343A",
-    muted = theme.dark ? "#C9E4DC" : "#64748B";
-  const panel = theme.dark ? "rgba(18,39,56,.94)" : "#FFFDF8";
+  const ink = theme.text,
+    muted = theme.muted;
+  const panel = theme.card;
   return (
     <LinearGradient colors={outcome.background} style={{ flex: 1 }}>
       <ScrollView
@@ -233,21 +233,15 @@ export function ResultExperience({
           <Txt
             accessibilityRole="header"
             size={28}
-            weight="heavy"
+            weight="semibold"
             color="#FFFFFF"
-            style={{
-              textAlign: "center",
-              marginTop: 5,
-              textShadowColor: "rgba(0,0,0,.32)",
-              textShadowOffset: { width: 0, height: 2 },
-              textShadowRadius: 3,
-            }}
+            style={{ textAlign: "center", marginTop: 5 }}
           >
             {outcome.title}
           </Txt>
           <Txt
-            size={13}
-            color="#E8F8EF"
+            size={15}
+            color="#E7D3A6"
             style={{ textAlign: "center", maxWidth: 350, marginTop: 5 }}
           >
             {outcome.message}
@@ -257,7 +251,7 @@ export function ResultExperience({
           <View
             style={[
               styles.panel,
-              { backgroundColor: panel, borderColor: `${outcome.accent}66` },
+              { backgroundColor: panel, borderColor: theme.border },
             ]}
           >
             <View
@@ -278,28 +272,37 @@ export function ResultExperience({
                   gap: 6,
                 }}
               >
-                <Txt size={14} color={ink} weight="heavy">
+                <Txt size={14} color={muted} weight="medium">
                   {t("result.score")}
                 </Txt>
                 <Txt
                   testID="result-score-value"
-                  size={24}
-                  weight="heavy"
+                  size={28}
+                  weight="semibold"
                   color={ink}
+                  tabular
                 >
                   {score.toLocaleString(locale)}
                 </Txt>
               </View>
-              <Txt size={12} color={muted} weight="bold">
+              <Txt size={13} color={theme.goldInk} weight="semibold" tabular>
                 {xp} XP
               </Txt>
             </View>
             {isRecord && (
               <Txt
-                size={11}
-                weight="heavy"
-                color={outcome.accent}
-                style={{ marginBottom: 10 }}
+                size={12}
+                weight="semibold"
+                color={theme.goldInk}
+                style={{
+                  marginBottom: 10,
+                  alignSelf: "flex-start",
+                  paddingHorizontal: 8,
+                  paddingVertical: 2,
+                  borderRadius: 999,
+                  backgroundColor: theme.goldSurface,
+                  overflow: "hidden",
+                }}
               >
                 {t("result.record")}
               </Txt>
@@ -315,13 +318,13 @@ export function ResultExperience({
                   name: "check" as const,
                   value: String(correct),
                   label: t("result.correct"),
-                  colors: ["#26F0AB", "#009871"] as const,
+                  tone: theme.success,
                 },
                 {
                   name: "x" as const,
                   value: String(wrong),
                   label: t("result.wrong"),
-                  colors: ["#FF8C68", "#EF4558"] as const,
+                  tone: theme.danger,
                 },
                 ...(unanswered
                   ? [
@@ -329,7 +332,7 @@ export function ResultExperience({
                         name: "minus" as const,
                         value: String(unanswered),
                         label: t("result.unanswered"),
-                        colors: ["#FFD56B", "#C4831B"] as const,
+                        tone: theme.goldInk,
                       },
                     ]
                   : []),
@@ -337,7 +340,7 @@ export function ResultExperience({
                   name: "clock" as const,
                   value: seconds,
                   label: t("result.time"),
-                  colors: ["#68BEFF", "#176DE4"] as const,
+                  tone: theme.accent,
                 },
               ].map((item, i) => (
                 <View
@@ -347,20 +350,22 @@ export function ResultExperience({
                     minWidth: 0,
                     alignItems: "center",
                     borderLeftWidth: i && fontScale <= 1.35 ? 1 : 0,
-                    borderColor: theme.dark ? "#FFFFFF19" : "#0C4F4520",
+                    borderColor: theme.border,
                     gap: 3,
                     flexDirection: fontScale > 1.35 ? "row" : "column",
                     justifyContent:
                       fontScale > 1.35 ? "space-between" : undefined,
                   }}
                 >
-                  <LinearGradient colors={item.colors} style={styles.statIcon}>
-                    <Icon name={item.name} color="#FFFFFF" size={18} />
-                  </LinearGradient>
-                  <Txt size={18} weight="heavy" color={ink}>
+                  <View
+                    style={[styles.statIcon, { backgroundColor: theme.panel }]}
+                  >
+                    <Icon name={item.name} color={item.tone} size={16} />
+                  </View>
+                  <Txt size={20} weight="semibold" color={ink} tabular>
                     {item.value}
                   </Txt>
-                  <Txt size={11} color={muted}>
+                  <Txt size={12} color={muted}>
                     {item.label}
                   </Txt>
                 </View>
@@ -370,7 +375,7 @@ export function ResultExperience({
           <View
             style={[
               styles.panel,
-              { backgroundColor: panel, borderColor: `${outcome.accent}55` },
+              { backgroundColor: panel, borderColor: theme.border },
             ]}
           >
             <View
@@ -381,10 +386,10 @@ export function ResultExperience({
                 marginBottom: 9,
               }}
             >
-              <Txt size={13} weight="bold" color={ink}>
+              <Txt size={14} weight="medium" color={muted}>
                 {t("result.accuracy")}
               </Txt>
-              <Txt size={19} weight="heavy" color={ink}>
+              <Txt size={20} weight="semibold" color={ink} tabular>
                 {new Intl.NumberFormat(locale, {
                   style: "percent",
                   maximumFractionDigits: 1,
@@ -400,9 +405,9 @@ export function ResultExperience({
               accessibilityLabel={t("result.accuracy.label")}
               accessibilityValue={{ min: 0, max: 100, now: outcome.percent }}
               style={{
-                height: 12,
-                borderRadius: 12,
-                backgroundColor: theme.dark ? "#FFFFFF16" : "#0A50431C",
+                height: 8,
+                borderRadius: 4,
+                backgroundColor: theme.track,
                 overflow: "hidden",
               }}
             >
@@ -414,11 +419,12 @@ export function ResultExperience({
                   transform: [{ scaleX: fill }],
                 }}
               >
-                <LinearGradient
-                  colors={[outcome.accent, outcome.fill]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 0 }}
-                  style={{ height: "100%", borderRadius: 12 }}
+                <View
+                  style={{
+                    height: "100%",
+                    borderRadius: 4,
+                    backgroundColor: outcome.fill,
+                  }}
                 />
               </Animated.View>
             </View>
@@ -432,9 +438,8 @@ export function ResultExperience({
 const styles = StyleSheet.create({
   panel: {
     borderWidth: 1,
-    borderRadius: 18,
-    padding: 12,
-    boxShadow: "0px 3px 8px rgba(0,12,21,.08)",
+    borderRadius: 16,
+    padding: 14,
   },
   statIcon: {
     width: 30,
@@ -442,7 +447,5 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 1,
-    borderColor: "#FFFFFF66",
   },
 });

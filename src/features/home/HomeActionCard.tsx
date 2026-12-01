@@ -1,21 +1,18 @@
 import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
-import { View } from "react-native";
-import { Icon, Tap, Txt } from "../../components/ui";
+import { Image, View } from "react-native";
+import { Icon, Tap, TextAction, Txt } from "../../components/ui";
 import type { IconName } from "../../components/ui/primitives";
-import {
-  ColorCardIcon,
-  ColorCardSurface,
-  colorCardInk,
-  type ColorCardTone,
-} from "../../components/ui/ColorCard";
+import { brandColors, useTheme } from "../../theme/tokens";
 
+const brandMark = require("../../../assets/images/brand-mark.png");
+
+/** One card system for every home tile: surface, icon tile, title, value. */
 export function HomeActionCard({
   id,
   title,
   label,
   icon,
-  tone,
   value,
   description,
   onPress,
@@ -24,18 +21,25 @@ export function HomeActionCard({
   title: string;
   label: string;
   icon: IconName;
-  tone: ColorCardTone;
   value?: string;
   description?: string;
   onPress: () => void;
 }) {
-  const ink = colorCardInk(tone);
+  const t = useTheme();
   return (
     <Tap fill label={label} onPress={onPress}>
-      <ColorCardSurface
-        tone={tone}
+      <View
         testID={`home-card-${id}`}
-        style={{ padding: 12, minHeight: 124, gap: 8 }}
+        style={{
+          flex: 1,
+          minHeight: 120,
+          padding: 14,
+          gap: 10,
+          borderRadius: 16,
+          borderWidth: 1,
+          borderColor: t.border,
+          backgroundColor: t.card,
+        }}
       >
         <View
           style={{
@@ -44,55 +48,115 @@ export function HomeActionCard({
             justifyContent: "space-between",
           }}
         >
-          <ColorCardIcon size={34}>
-            <Icon name={icon} size={24} color={ink} />
-          </ColorCardIcon>
-          <Icon name="chevron-right" size={16} color={ink} />
+          <View
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: 10,
+              backgroundColor: t.mintSurface,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Icon name={icon} size={19} color={t.accent} />
+          </View>
+          <Icon name="chevron-right" size={18} color={t.muted} />
         </View>
-        <Txt size={14} weight="semibold" color={ink} style={{ flexGrow: 1 }}>
-          {title}
-        </Txt>
-        {value !== undefined && (
-          <Txt size={26} weight="heavy" color={ink} style={{ lineHeight: 34 }}>
-            {value}
+        <View style={{ flexGrow: 1, justifyContent: "flex-end", gap: 2 }}>
+          <Txt size={15} weight="semibold">
+            {title}
           </Txt>
-        )}
-        {description && (
-          <Txt size={11} color={ink}>
-            {description}
-          </Txt>
-        )}
-      </ColorCardSurface>
+          {value !== undefined && (
+            <Txt size={24} weight="semibold" tabular numberOfLines={1}>
+              {value}
+            </Txt>
+          )}
+          {description && (
+            <Txt size={13} color={t.muted}>
+              {description}
+            </Txt>
+          )}
+        </View>
+      </View>
     </Tap>
+  );
+}
+
+/** Brand header with the single primary game action. */
+export function HomeBrandCard({
+  onPlay,
+  onChoose,
+}: {
+  onPlay: () => void;
+  onChoose: () => void;
+}) {
+  const { t } = useLanguage();
+  return (
+    <View
+      testID="home-brand"
+      style={{
+        borderRadius: 20,
+        padding: 16,
+        paddingBottom: 4,
+        gap: 14,
+        backgroundColor: brandColors.deepGreen,
+      }}
+    >
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+        <Image
+          source={brandMark}
+          accessibilityIgnoresInvertColors
+          accessible={false}
+          style={{ width: 48, height: 48, borderRadius: 12 }}
+        />
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <Txt
+            size={20}
+            weight="semibold"
+            color={brandColors.surface}
+            accessibilityRole="header"
+          >
+            {t("app.title")}
+          </Txt>
+          <Txt size={13} color={brandColors.softGold}>
+            {t("app.slogan")}
+          </Txt>
+        </View>
+      </View>
+      <HomePlayButton onPress={onPlay} />
+      <TextAction
+        title={t("home.choose")}
+        color={brandColors.softGold}
+        onPress={onChoose}
+      />
+    </View>
   );
 }
 
 export function HomePlayButton({ onPress }: { onPress: () => void }) {
   const { t } = useLanguage();
   return (
-    <Tap label={t("home.play.label")} onPress={onPress}>
-      <ColorCardSurface
-        tone="green"
-        style={{
-          minHeight: 52,
-          paddingVertical: 8,
-          paddingHorizontal: 14,
-          flexDirection: "row",
-          alignItems: "center",
-          gap: 12,
-        }}
-      >
-        <Icon name="play" size={26} color="#FFFFFF" />
-        <Txt
-          size={16}
-          weight="bold"
-          color="#FFFFFF"
-          style={{ flex: 1, textAlign: "center" }}
-        >
-          {t("home.play")}
-        </Txt>
-        <Icon name="chevron-right" size={18} color="#FFFFFF" />
-      </ColorCardSurface>
+    <Tap
+      label={t("home.play.label")}
+      onPress={onPress}
+      style={{
+        minHeight: 52,
+        width: "100%",
+        maxWidth: 480,
+        alignSelf: "center",
+        borderRadius: 14,
+        paddingHorizontal: 16,
+        backgroundColor: brandColors.gold,
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 10,
+      }}
+    >
+      <Icon name="play" size={18} color={brandColors.dark} />
+      <Txt size={16} weight="semibold" color={brandColors.dark}>
+        {t("home.play")}
+      </Txt>
     </Tap>
   );
 }

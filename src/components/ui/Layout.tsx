@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from "react";
 import { ScrollView, StyleProp, View, ViewStyle } from "react-native";
-import { Pattern } from "../game/Artwork";
 import { colors as c, useTheme } from "../../theme/tokens";
 import { Icon, IconName, Txt } from "./primitives";
 import { BackButton } from "./BackButton";
@@ -13,7 +12,7 @@ export function Chip({
   return (
     <View style={[s.chip, style]}>
       {icon && <Icon name={icon} color={c.darkGold} size={13} />}
-      <Txt size={11} weight="bold" color={c.darkGold}>
+      <Txt size={12} weight="semibold" color={c.darkGold}>
         {children}
       </Txt>
     </View>
@@ -73,31 +72,28 @@ export function Page({
       keyboardShouldPersistTaps="handled"
     >
       <View
-        pointerEvents="none"
-        style={{
-          position: "absolute",
-          top: 0,
-          right: 0,
-          left: 0,
-          height: 260,
-          opacity: 0.055,
-        }}
-      >
-        <Pattern color={theme.pattern} opacity={1} />
-      </View>
-      <View
         style={[
           s.row,
-          { marginTop: 0, marginBottom: 20, justifyContent: "space-between" },
+          {
+            marginTop: 0,
+            marginBottom: 16,
+            gap: 12,
+            justifyContent: "space-between",
+          },
         ]}
       >
         <BackButton onPress={onBack} />
         <View style={{ flex: 1, minWidth: 0 }}>
-          <Txt accessibilityRole="header" size={22} weight="heavy">
+          <Txt
+            accessibilityRole="header"
+            size={26}
+            weight="semibold"
+            numberOfLines={2}
+          >
             {title}
           </Txt>
           {subtitle && (
-            <Txt size={12} color={theme.muted} style={{ marginTop: 4 }}>
+            <Txt size={13} color={theme.muted} style={{ marginTop: 2 }}>
               {subtitle}
             </Txt>
           )}

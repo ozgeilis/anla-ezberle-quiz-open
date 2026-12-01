@@ -13,7 +13,8 @@ function resolveIosBuild(env, currentId) {
   // EAS config/credential resolution does not always set EAS_BUILD_PROFILE.
   // The profile env marker is available during both local and worker resolution.
   const store =
-    profile === "ios-testflight" || env.IOS_BUILD_TARGET === "store";
+    ["ios-testflight", "ios-production"].includes(profile) ||
+    env.IOS_BUILD_TARGET === "store";
   const registered =
     (store ||
       profile === "ios-development" ||

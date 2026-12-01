@@ -7,6 +7,15 @@ import iosSkAdNetworkItems from "./config/ios-skadnetwork.json";
 export default function ({ config }: ConfigContext): ExpoConfig {
   const ads = resolveAdBuild(process.env);
   const ios = resolveIosBuild(process.env, config.ios?.bundleIdentifier);
+  const releaseVersion = process.env.RELEASE_APP_VERSION;
+  if (
+    releaseVersion &&
+    (!/^\d+\.\d+\.\d+$/.test(releaseVersion) ||
+      !(ios.storeDistribution || ads.androidRelease))
+  )
+    throw Error(
+      "Release version requires an explicit iOS/Android release configuration",
+    );
   const file = process.env.GOOGLE_SERVICES_JSON;
   if (file) {
     if (!existsSync(file))
@@ -45,6 +54,7 @@ export default function ({ config }: ConfigContext): ExpoConfig {
     process.env.EAS_BUILD_PLATFORM !== "ios"
       ? { version: "0.1.2" }
       : {}),
+    ...(releaseVersion ? { version: releaseVersion } : {}),
     icon: `./${brandAssets.outputs.icon}`,
     web: {
       ...config.web,

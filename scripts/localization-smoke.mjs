@@ -12,7 +12,12 @@ const { chromium } = require(
 const origin = process.env.SETTINGS_ORIGIN ?? "http://127.0.0.1:8117";
 const output = process.env.LOCALIZATION_ARTIFACTS ?? "artifacts/localization";
 await mkdir(output, { recursive: true });
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.PLAYWRIGHT_CHANNEL
+    ? { channel: process.env.PLAYWRIGHT_CHANNEL }
+    : {}),
+});
 const checks = [];
 // Match Turkish words, not the substring "hangi" in English "changing".
 const untranslatedQuizCopy = /\b(?:hangi|kimdir|Soru \d|Doğru cevap)\b/i;
@@ -78,17 +83,15 @@ try {
         exact: true,
       })
       .click();
-    await page.getByRole("radio", { name: "🇬🇧 English", exact: true }).click();
+    await page.getByRole("radio", { name: "English", exact: true }).click();
     await page
       .getByRole("heading", { name: "Settings", exact: true })
       .waitFor();
     await page.reload();
-    await page
-      .getByRole("radio", { name: "🇬🇧 English", exact: true })
-      .waitFor();
+    await page.getByRole("radio", { name: "English", exact: true }).waitFor();
     assert.equal(
       await page
-        .getByRole("radio", { name: "🇬🇧 English", exact: true })
+        .getByRole("radio", { name: "English", exact: true })
         .getAttribute("aria-checked"),
       "true",
     );

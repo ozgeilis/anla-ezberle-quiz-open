@@ -1,18 +1,22 @@
 import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
-import { Text, View } from "react-native";
+import { Image, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import { Avatar, Scene } from "../../components/game/Artwork";
+import { Avatar } from "../../components/game/Artwork";
 import { Icon } from "../../components/ui";
 import { useGame } from "../../storage/GameProvider";
 import { usePlayerIdentity } from "../online/SocialIdentityProvider";
 import {
+  brandColors,
   colors as c,
   fonts,
   gradients,
   themePalette,
 } from "../../theme/tokens";
 import { progress } from "../../domain/scoring/progress";
+import { visibleDisplayName } from "./identity-display";
+
+const brandMark = require("../../../assets/images/brand-mark.png");
 
 export function ThemePreview({
   dark,
@@ -49,7 +53,7 @@ export function ThemePreview({
           <Avatar variant={data.profile.avatar} size={17} />
           <View style={{ flex: 1 }}>
             <Text numberOfLines={1} style={{ ...caption, fontSize: 7 }}>
-              {displayName}
+              {visibleDisplayName(displayName, tr("social.player"))}
             </Text>
             <Text style={{ ...caption, fontSize: 6, color: palette.accent }}>
               {tr("player.level", { level: p.level })}
@@ -61,14 +65,23 @@ export function ThemePreview({
             height: 44,
             borderRadius: 7,
             overflow: "hidden",
-            backgroundColor: palette.accent,
+            backgroundColor: brandColors.deepGreen,
             justifyContent: "flex-end",
             padding: 4,
           }}
         >
-          <View pointerEvents="none" style={{ position: "absolute", inset: 0 }}>
-            <Scene />
-          </View>
+          <Image
+            source={brandMark}
+            accessible={false}
+            style={{
+              position: "absolute",
+              right: 4,
+              top: 4,
+              width: 28,
+              height: 28,
+              borderRadius: 6,
+            }}
+          />
           <Text
             numberOfLines={1}
             style={{
@@ -119,7 +132,7 @@ export function ThemePreview({
         <View style={{ flex: 1 }}>
           <Text style={caption}>{tr("player.hello")}!</Text>
           <Text numberOfLines={1} style={{ ...caption, color: palette.accent }}>
-            {displayName}
+            {visibleDisplayName(displayName, tr("social.player"))}
           </Text>
         </View>
         <Icon name="star" size={16} color={palette.goldInk} />
@@ -134,9 +147,18 @@ export function ThemePreview({
           overflow: "hidden",
         }}
       >
-        <View pointerEvents="none" style={{ position: "absolute", inset: 0 }}>
-          <Scene />
-        </View>
+        <Image
+          source={brandMark}
+          accessible={false}
+          style={{
+            position: "absolute",
+            right: 12,
+            top: 12,
+            width: 40,
+            height: 40,
+            borderRadius: 10,
+          }}
+        />
         <Text style={{ fontFamily: fonts.heavy, fontSize: 15, color: c.white }}>
           {tr("app.title.primary")}
         </Text>
@@ -199,7 +221,7 @@ export function ThemePreview({
           width: "36%",
           alignSelf: "center",
           borderRadius: 3,
-          backgroundColor: palette.accent,
+          backgroundColor: brandColors.deepGreen,
           opacity: 0.8,
         }}
       />

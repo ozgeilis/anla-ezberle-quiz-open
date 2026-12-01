@@ -941,3 +941,41 @@ observation; VoiceOver and exact quiz-card layout were not reported. The browser
 still reports local use disabled, so current private store forms and published
 UMP language/default cannot be read directly. The owner sees Turkish plus one
 other message language; its identity/default and iOS scope are not yet verified.
+
+
+## Combined premium release candidate — 1 December
+
+The owner's combined-release instruction adds the complete local premium branch
+`2a96a9b` to PR #36. The merge is conflict-free and retains all seven premium
+commits. Its 39 changed files are presentation/assets; the accepted bilingual
+room, Auth, ad lifecycle, content, storage, domain and server trees remain
+byte-identical. The theme preview now reuses the same brand mark and localized
+safe display name instead of its old illustrated home and untranslated default.
+The browser fixture follows the updated English radio label.
+
+Existing targeted behavior checks (83), profile guards (8), two new production
+profile guards, TypeScript and lint pass. Three actual local browser language
+cases completed seven rounds / 70 persisted answers. A separate TR/EN, light/dark
+320px matrix checked 20 home/profile/settings/theme/live-guest views without
+horizontal overflow; screenshots were inspected. These are automated browser
+checks, not fresh physical premium-UI or advertising acceptance. No owner game
+tests were repeated, no new account was used, and no real ad traffic was generated.
+
+The browser is now accessible. Read-only Apple checks show published 0.1.2 (18),
+latest visible complete upload 18 and manual release selected. Play shows
+published 0.1.2 (7), untouched Alpha (6), managed publishing enabled and no required
+app-content declarations pending. Published App Privacy has 17 data types and
+Data Safety has 12; existing Other Data Types/Other Actions functionality purposes
+cover the new language hint. Existing SDK advertising/tracking disclosures stay.
+The published iOS UMP message now has English default, Turkish additional and
+Do not consent enabled. No provider or privacy form was saved by this inspection.
+
+The prepared profiles resolve 0.1.3 with real platform-specific AdMob IDs. The new
+`ios-production` profile inherits registered identity, Apple Auth and Release
+configuration from the existing store profile and enters its full approval/public
+client gates; narrow beta-only approval cannot authorize it. Existing iOS QA,
+TestFlight, Android QA and Alpha test-ad profiles remain unchanged. Production
+approval gates are still closed; no IPA/AAB, upload or review has occurred.
+Proposed unused numbers are Apple 21 and Android 8, not store reservations.
+See COMBINED-RELEASE-READINESS-20261201.json for source hashes, coverage limits
+and remaining package/metadata/publication work.

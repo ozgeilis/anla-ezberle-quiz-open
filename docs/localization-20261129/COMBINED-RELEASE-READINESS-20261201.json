@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-01",
+  "status": "Combined source staged; production binaries and review submissions not yet created",
+  "sources": {
+    "localization": {
+      "branch": "feat/tr-en-localization-20261129",
+      "pr": 36,
+      "nativeAcceptedRuntime": "57248077056983d9c72f129c3ce4a639a82be3f4",
+      "publicationMetadataCommit": "d43bf9a"
+    },
+    "friends": {
+      "pr": 36,
+      "commit": "57248077056983d9c72f129c3ce4a639a82be3f4",
+      "includesIndependentLivePace": true,
+      "serverRollout": "independent-live-application.json",
+      "nativeAcceptance": "INDEPENDENT-NATIVE-ACCEPTANCE-20261201.json"
+    },
+    "premium": {
+      "branch": "feat/premium-ui-20261201",
+      "commit": "2a96a9b4c32aa236f57163fbae6df53de9e4cfc2",
+      "separateRemotePrFound": false,
+      "baseline": "9030681",
+      "authoredChangedFiles": 39,
+      "workingTreeWasClean": true
+    },
+    "main": {
+      "commit": "61868e3e7afbb4ff50e9d1157cabdd3614c90ada",
+      "alreadyIntegratedIntoFeature": true,
+      "featureMergedIntoMain": false
+    }
+  },
+  "merge": {
+    "gitConflicts": [],
+    "allPremiumCommitsRetainedAsMergeParent": true,
+    "protectedRuntimeTreesByteIdenticalToBilingualAcceptedBaseline": [
+      "src/content/",
+      "src/domain/",
+      "src/storage/",
+      "src/features/ads/",
+      "src/features/online/",
+      "src/features/live/",
+      "modules/",
+      "supabase/"
+    ],
+    "integrationCorrections": [
+      "Theme preview reuses the premium brand mark and safe localized default display name",
+      "Browser fixture uses the updated English radio accessible name; no app Auth operation changed"
+    ]
+  },
+  "content": {
+    "turkishRows": 3000,
+    "englishRows": 3000,
+    "englishSourceMeaningCompared": 3000,
+    "independentExpertApproved": 0,
+    "pairedUiKeys": 1471,
+    "frozenTurkishSha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+    "idsKeysAndOriginalsPreserved": true
+  },
+  "ads": {
+    "policyChanged": false,
+    "ios": "Two completed rounds per eligible attempt, before results; ready/consent/foreground/save guards retained",
+    "androidProduction": "Eligible attempt after every completed saved round, before results; no-wait/no-repeat retained",
+    "androidAlphaChanged": false,
+    "providerIdsChanged": false,
+    "bannerPlacementChanged": false
+  },
+  "checks": {
+    "typeScript": "passed",
+    "eslint": "passed",
+    "relatedBehaviorTests": 83,
+    "existingProfileTests": 8,
+    "newProductionGateTests": 2,
+    "failures": 0,
+    "browserLocales": [
+      "tr-TR",
+      "en-US",
+      "fr-FR"
+    ],
+    "browserCompletedRounds": 7,
+    "browserAnswersPersisted": 70,
+    "browserProfileAndSettingsInspected": true,
+    "smallScreenMatrix": {
+      "views": 20,
+      "width": 320,
+      "locales": [
+        "tr-TR",
+        "en-US"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "horizontalOverflowCases": 0
+    },
+    "newCombinedPhysicalDeviceTested": false,
+    "priorPhysicalIphoneAndAndroidEmulatorEvidenceRetained": true,
+    "physicalAndroidTested": false,
+    "realAdTrafficGeneratedByTheseChecks": false
+  },
+  "storesReadOnlyObserved": {
+    "applePublishedVersion": "0.1.2",
+    "applePublishedBuild": 18,
+    "appleHighestVisibleCompleteUpload": 18,
+    "appleManualReleaseSelected": true,
+    "applePrivacyPublishedDataTypes": 17,
+    "appleOtherDataTypesIncludesAppFunctionality": true,
+    "appleTrackingStillDeclaredForDeviceId": true,
+    "playPublishedVersion": "0.1.2",
+    "playHighestVisibleVersionCode": 7,
+    "playAlphaVersionCode": 6,
+    "playManagedPublishingEnabled": true,
+    "playPrivacyTypes": 12,
+    "playOtherActionsIncludesAppFunctionality": true,
+    "playNoPendingRequiredAppContentDeclarations": true,
+    "privacyFormsChanged": false,
+    "iosUmp": {
+      "published": true,
+      "lastModified": "2026-12-01",
+      "defaultLanguage": "en",
+      "additionalLanguages": [
+        "tr"
+      ],
+      "doNotConsentEnabled": true,
+      "changedByAgent": false
+    }
+  },
+  "productionPreparation": {
+    "proposedVersion": "0.1.3",
+    "proposedAppleBuild": 21,
+    "proposedAndroidVersionCode": 8,
+    "storeReservationClaimed": false,
+    "iosProfile": "ios-production",
+    "androidProfile": "android-production",
+    "productionApprovalGatesStillClosed": true,
+    "newIosProfileUsesExistingIdentityAndLiveIosUnits": true,
+    "existingTestflightDevelopmentAndAlphaProfilesPreserved": true,
+    "noNewNativeDependency": true,
+    "ipaCreated": false,
+    "aabCreated": false
+  },
+  "remaining": [
+    "Inspect final source CI and concrete full diff before main integration",
+    "Align EAS counters with the observed store ceilings without creating or rotating signing credentials",
+    "Finalize store locales, reviewer instructions and genuine native screenshots for the combined UI",
+    "Publish the narrow language privacy disclosure with the approved integration/web scope",
+    "Verify actual production artifact SDK manifests and configuration after the single allowed build",
+    "Keep manual release/managed publishing; public release requires separate owner approval"
+  ],
+  "notClaimed": [
+    "Every online mode physically exercised",
+    "Fresh physical Google/Apple/deletion test on the combined premium interface",
+    "VoiceOver or independent religious expert approval",
+    "Production upload or review submission"
+  ]
+}

@@ -34,7 +34,7 @@ function resolveAdBuild(env) {
         : null;
     if (mode === "live") {
       if (
-        profile !== "ios-testflight" &&
+        !["ios-testflight", "ios-production"].includes(profile) &&
         !(!profile && env.IOS_BUILD_TARGET === "store")
       )
         throw Error(

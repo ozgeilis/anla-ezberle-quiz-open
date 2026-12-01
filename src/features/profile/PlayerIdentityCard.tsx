@@ -1,97 +1,192 @@
 import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
-import { View } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import { View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
-import { Avatar, Pattern } from "../../components/game/Artwork";
+import { Avatar } from "../../components/game/Artwork";
 import { Icon, Tap, Txt } from "../../components/ui";
-import { ProgressMeter } from "../../components/ui/visuals";
 import type { progress } from "../../domain/scoring/progress";
+import { brandColors, useTheme } from "../../theme/tokens";
+import { visibleDisplayName, visibleHandle } from "./identity-display";
 
+/** Compact identity: avatar, name, optional handle, level and a quiet XP bar. */
 export function PlayerIdentityCard({
   name,
   username,
+  signedIn,
   avatar,
   progress: p,
 }: {
   name: string;
   username?: string | null;
+  signedIn: boolean;
   avatar: number;
   progress: ReturnType<typeof progress>;
 }) {
-  const { t: tr } = useLanguage();
+  const { t: tr, locale } = useLanguage();
   const router = useRouter();
+  const theme = useTheme();
+  const { fontScale } = useWindowDimensions();
+  const stacked = fontScale > 1.35;
+  const shownName = visibleDisplayName(name, tr("social.player"));
+  const secondary =
+    visibleHandle(username) ?? (signedIn ? null : tr("profile.guest"));
+  const max = p.level === 100;
+  const n = (v: number) => new Intl.NumberFormat(locale).format(v);
+  const xpText = max
+    ? tr("player.maxLevel")
+    : `${n(p.levelXp)} / ${n(p.requiredXp)} XP`;
   return (
-    <LinearGradient
-      colors={["#0B6863", "#074B4D", "#073C40"]}
+    <View
+      testID="profile-identity"
       style={{
-        padding: 16,
-        borderRadius: 20,
-        gap: 12,
+        backgroundColor: theme.card,
+        borderColor: theme.border,
         borderWidth: 1,
-        borderColor: "#B79B52",
-        overflow: "hidden",
+        borderRadius: 16,
+        padding: 16,
+        gap: 14,
       }}
     >
       <View
-        pointerEvents="none"
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-        style={{ position: "absolute", inset: 0 }}
+        style={{
+          flexDirection: stacked ? "column" : "row",
+          gap: 14,
+          alignItems: stacked ? "flex-start" : "center",
+        }}
       >
-        <Pattern color="#F5C451" opacity={0.08} />
-      </View>
-      <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
         <Tap
           label={tr("profile.editAvatar")}
           onPress={() => router.push("/settings/profile")}
-          style={{ padding: 3, borderRadius: 44, backgroundColor: "#F5C451" }}
+          style={{ borderRadius: 32 }}
         >
-          <Avatar variant={avatar} size={72} />
+          <View
+            style={{
+              borderRadius: 32,
+              borderWidth: 2,
+              borderColor: brandColors.gold,
+              padding: 2,
+            }}
+          >
+            <Avatar variant={avatar} size={56} />
+          </View>
           <View
             pointerEvents="none"
             style={{
               position: "absolute",
-              bottom: 0,
-              right: 0,
-              width: 25,
-              height: 25,
-              borderRadius: 14,
-              backgroundColor: "#F5C451",
+              bottom: -2,
+              right: -2,
+              width: 22,
+              height: 22,
+              borderRadius: 11,
+              backgroundColor: theme.card,
+              borderWidth: 1,
+              borderColor: theme.border,
               alignItems: "center",
               justifyContent: "center",
             }}
           >
-            <Icon name="edit-2" size={13} color="#17343A" />
+            <Icon name="edit-2" size={11} color={theme.accent} />
           </View>
         </Tap>
-        <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
-          <Txt size={21} weight="bold" color="#FFFDF8">
-            {name}
+        <View
+          style={{
+            flex: stacked ? undefined : 1,
+            minWidth: 0,
+            gap: 2,
+            alignSelf: "stretch",
+          }}
+        >
+          <Txt
+            size={20}
+            weight="semibold"
+            numberOfLines={1}
+            ellipsizeMode="tail"
+            accessibilityRole="header"
+            testID="profile-name"
+          >
+            {shownName}
           </Txt>
-          <Txt size={12} color="#BBE4DE">
-            {username ? `@${username}` : tr("profile.guest")}
-          </Txt>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-            <Icon name="star" size={16} color="#F5C451" />
-            <Txt size={13} weight="semibold" color="#FFE39B">
-              {tr("player.level", { level: p.level })}
-            </Txt>
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 8,
+              flexWrap: "wrap",
+            }}
+          >
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 4,
+                paddingHorizontal: 8,
+                paddingVertical: 2,
+                borderRadius: 999,
+                backgroundColor: theme.goldSurface,
+              }}
+            >
+              <Icon name="star" size={12} color={theme.goldInk} />
+              <Txt size={12} weight="semibold" color={theme.goldInk} tabular>
+                {tr("player.level", { level: p.level })}
+              </Txt>
+            </View>
+            {secondary && (
+              <Txt
+                size={13}
+                color={theme.muted}
+                numberOfLines={1}
+                ellipsizeMode="middle"
+                testID="profile-handle"
+                style={{ flexShrink: 1 }}
+              >
+                {secondary}
+              </Txt>
+            )}
           </View>
         </View>
       </View>
-      <ProgressMeter
-        label={tr("player.levelProgress")}
-        value={p.levelPercent}
-        max={100}
-        onJewel
-        tone="gold"
-      />
-      <Txt size={12} color="#D6EDE8" style={{ textAlign: "right" }}>
-        {p.level === 100
-          ? tr("player.maxLevel")
-          : `${p.levelXp} / ${p.requiredXp} XP`}
-      </Txt>
-    </LinearGradient>
+      <View style={{ gap: 6 }}>
+        <View
+          accessible
+          accessibilityRole="progressbar"
+          accessibilityLabel={tr("player.levelProgress")}
+          accessibilityValue={{
+            min: 0,
+            max: 100,
+            now: p.levelPercent,
+            text: xpText,
+          }}
+          style={{
+            height: 6,
+            borderRadius: 3,
+            backgroundColor: theme.track,
+            overflow: "hidden",
+          }}
+        >
+          <View
+            style={{
+              width: `${Math.max(0, Math.min(100, p.levelPercent))}%`,
+              height: "100%",
+              borderRadius: 3,
+              backgroundColor: brandColors.gold,
+            }}
+          />
+        </View>
+        <View
+          style={{
+            flexDirection: stacked ? "column" : "row",
+            justifyContent: "space-between",
+            gap: stacked ? 2 : 8,
+          }}
+        >
+          <Txt size={12} color={theme.muted} style={{ flexShrink: 1 }}>
+            {tr("player.levelProgress")}
+          </Txt>
+          <Txt size={12} weight="medium" color={theme.muted} tabular>
+            {xpText}
+          </Txt>
+        </View>
+      </View>
+    </View>
   );
 }

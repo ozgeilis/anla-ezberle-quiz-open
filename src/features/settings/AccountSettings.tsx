@@ -19,15 +19,17 @@ export function AccountSettings({
   return (
     <>
       <Card style={{ gap: 12 }}>
-        <Txt weight="bold">
+        <Txt size={18} weight="semibold" accessibilityRole="header">
           {auth.session
             ? translate("account.online")
             : translate("account.guest")}
         </Txt>
         {auth.session ? (
           <>
-            <Txt>{auth.session.user.email}</Txt>
-            <Txt size={12} color={t.muted}>
+            <Txt numberOfLines={1} ellipsizeMode="middle">
+              {auth.session.user.email}
+            </Txt>
+            <Txt size={13} color={t.muted}>
               {auth.session.user.email_confirmed_at
                 ? translate("account.verified")
                 : translate("account.unverified")}
@@ -69,7 +71,9 @@ export function AccountSettings({
           </>
         ) : (
           <>
-            <Txt size={13}>{translate("account.localGuest")}</Txt>
+            <Txt size={14} color={t.muted}>
+              {translate("account.localGuest")}
+            </Txt>
             <Button
               title={translate("account.connect")}
               onPress={() => router.push("/online")}
@@ -82,11 +86,23 @@ export function AccountSettings({
           onPress={() => router.push("/online/verify-email")}
         />
       </Card>
-      <Card style={{ gap: 10, borderColor: t.danger }}>
-        <Txt weight="bold" color={t.danger}>
+      <Card
+        style={{
+          gap: 10,
+          marginTop: 12,
+          borderColor: t.danger,
+          backgroundColor: t.dangerSurface,
+        }}
+      >
+        <Txt
+          size={16}
+          weight="semibold"
+          color={t.danger}
+          accessibilityRole="header"
+        >
           {translate("account.deletion")}
         </Txt>
-        <Txt size={13}>{translate("account.deletion.detail")}</Txt>
+        <Txt size={14}>{translate("account.deletion.detail")}</Txt>
         <Button
           title={translate("delete.title")}
           icon="trash-2"

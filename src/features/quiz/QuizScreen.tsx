@@ -24,14 +24,7 @@ import {
   StyleSheet,
   View,
 } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
 import { useRouter, Stack, usePreventRemove } from "expo-router";
-import {
-  Book,
-  Scene,
-  CardCorners,
-  Pattern,
-} from "../../components/game/Artwork";
 import {
   Button,
   Chip,
@@ -288,26 +281,18 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
     ).length * 100;
   return (
     <View style={{ flex: 1, backgroundColor: theme.background }}>
-      <Scene />
       <Stack.Screen options={{ gestureEnabled: false }} />
-      <LinearGradient
-        colors={["rgba(0,83,89,.92)", "rgba(0,83,89,.70)"]}
-        style={styles.header}
-      >
-        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-          <Pattern opacity={0.09} />
-        </View>
+      <View style={styles.header}>
         <View style={s.row}>
           <IconButton
             name="chevron-left"
             label={t("quiz.leave.label")}
-            light
             onPress={() => setLeave(true)}
           />
           <Txt
             size={15}
-            weight="heavy"
-            color={c.white}
+            weight="semibold"
+            numberOfLines={1}
             style={{ flex: 1, textAlign: "center" }}
           >
             {demo
@@ -317,15 +302,14 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
           <IconButton
             name="x"
             label={t("quiz.leave.open")}
-            light
             onPress={() => setLeave(true)}
           />
         </View>
-      </LinearGradient>
+      </View>
       <View
         style={[
           styles.progressDeck,
-          { backgroundColor: theme.card, borderColor: theme.goldBorder },
+          { backgroundColor: theme.card, borderColor: theme.border },
         ]}
       >
         <View
@@ -339,7 +323,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
           ]}
         >
           <View>
-            <Txt weight="heavy" size={14}>
+            <Txt weight="semibold" size={14} tabular>
               {t("quiz.question", { number: session.cursor + 1 })}
             </Txt>
           </View>
@@ -375,17 +359,17 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
               ? demo
                 ? c.gold
                 : response.option === gameQuestion(session, id)?.correct
-                  ? c.emerald
-                  : c.coral
+                  ? theme.success
+                  : theme.danger
               : i === session.cursor
                 ? c.gold
-                : theme.border;
+                : theme.track;
             return (
               <View
                 key={id}
                 style={{
                   flex: 1,
-                  height: 8,
+                  height: 6,
                   borderRadius: radius.pill,
                   backgroundColor: fill,
                 }}
@@ -406,26 +390,19 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             })}
           </Txt>
         )}
-        <View style={styles.question}>
-          <LinearGradient
-            colors={[theme.card, theme.card]}
-            style={StyleSheet.absoluteFill}
-          />
-          <CardCorners />
-          <View
-            pointerEvents="none"
-            accessible={false}
-            style={{ marginBottom: 6 }}
-          >
-            <Book size={32} />
-          </View>
+        <View
+          style={[
+            styles.question,
+            { backgroundColor: theme.card, borderColor: theme.border },
+          ]}
+        >
           <Txt
             accessibilityRole="header"
             accessibilityLiveRegion="polite"
-            size={19}
-            weight="heavy"
+            size={21}
+            weight="medium"
             color={theme.text}
-            style={{ textAlign: "center", lineHeight: 27 }}
+            style={{ lineHeight: 29, alignSelf: "stretch" }}
           >
             {question.text}
           </Txt>
@@ -436,24 +413,19 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             const wrong = !demo && !!chosen && chosen.option === i && !correct;
             const demoSelected = demo && chosen?.option === i;
             const background = correct
-              ? c.mint
+              ? theme.successSurface
               : wrong
-                ? c.dangerBg
-                : theme.dark
-                  ? theme.card
-                  : c.cream;
+                ? theme.dangerSurface
+                : theme.card;
             const border = correct
-              ? c.emerald
+              ? theme.success
               : wrong
-                ? c.danger
+                ? theme.danger
                 : demoSelected
-                  ? c.deepBlue
-                  : theme.goldBorder;
-            const textColor = correct
-              ? c.successInk
-              : wrong
-                ? c.danger
-                : theme.text;
+                  ? theme.accent
+                  : theme.border;
+            const textColor = theme.text;
+            const markInk = theme.dark ? c.navy : c.white;
             return (
               <Tap
                 key={`${question.id}-${i}`}
@@ -483,25 +455,25 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                       styles.letter,
                       {
                         backgroundColor: correct
-                          ? c.emerald
+                          ? theme.success
                           : wrong
-                            ? c.danger
-                            : theme.background,
+                            ? theme.danger
+                            : theme.panel,
                         borderColor: correct || wrong ? border : theme.border,
                       },
                     ]}
                   >
                     <Txt
                       size={14}
-                      weight="heavy"
-                      color={correct || wrong ? c.white : theme.muted}
+                      weight="semibold"
+                      color={correct || wrong ? markInk : theme.muted}
                     >
                       {"ABCD"[i]}
                     </Txt>
                   </View>
                   <Txt
-                    size={15}
-                    weight="bold"
+                    size={16}
+                    weight="medium"
                     color={textColor}
                     style={{ flex: 1, minWidth: 0 }}
                   >
@@ -510,8 +482,8 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                   {(correct || wrong) && (
                     <Icon
                       name={correct ? "check-circle" : "x-circle"}
-                      color={textColor}
-                      size={25}
+                      color={correct ? theme.success : theme.danger}
+                      size={22}
                     />
                   )}
                 </View>
@@ -531,10 +503,10 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             style={{
               marginTop: 12,
               padding: 12,
-              borderRadius: 18,
+              borderRadius: 14,
               backgroundColor: theme.card,
               borderWidth: 1,
-              borderColor: theme.goldBorder,
+              borderColor: theme.border,
               flexDirection: "row",
               gap: 8,
               alignItems: "center",
@@ -548,10 +520,16 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                     ? "check-circle"
                     : "info"
               }
-              color={chosen.timedOut ? theme.goldInk : theme.accent}
+              color={
+                chosen.timedOut
+                  ? theme.goldInk
+                  : !demo && chosen.option !== question.correct
+                    ? theme.danger
+                    : theme.success
+              }
               size={20}
             />
-            <Txt size={13} weight="bold" style={{ flex: 1 }}>
+            <Txt size={14} weight="semibold" style={{ flex: 1 }}>
               {demo
                 ? t("quiz.feedback.demo")
                 : chosen.timedOut
@@ -585,7 +563,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
               : t("quiz.score", { score })}
           </Chip>
           <Txt
-            size={11}
+            size={13}
             color={theme.muted}
             accessibilityLiveRegion="polite"
             style={{ flexShrink: 1 }}
@@ -635,17 +613,12 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   question: {
-    minHeight: 128,
+    minHeight: 120,
     borderRadius: radius.card,
     borderWidth: 1,
-    borderColor: c.creamBorder,
-    padding: space.lg,
-    alignItems: "center",
+    padding: space.xl,
     justifyContent: "center",
-    marginBottom: space.md,
-    overflow: "hidden",
-    backgroundColor: c.cream,
-    boxShadow: shadows.card,
+    marginBottom: space.lg,
   },
   category: {
     flexDirection: "row",
@@ -659,10 +632,10 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: space.md,
-    minHeight: 48,
-    padding: 10,
+    minHeight: 56,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
     borderRadius: radius.md,
-    boxShadow: shadows.answer,
   },
   letter: {
     width: 30,

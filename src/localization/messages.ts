@@ -56,6 +56,14 @@ export const messages = {
     "settings.profile.open": "Profil detaylarını aç",
     "settings.accountApp": "Hesap ve Uygulama",
     "settings.other": "Diğer",
+    "settings.group.account": "Hesap",
+    "settings.group.app": "Uygulama",
+    "settings.group.privacy": "Gizlilik ve reklam",
+    "settings.group.support": "Destek",
+    "settings.value.on": "Açık",
+    "settings.value.off": "Kapalı",
+    "settings.value.signedIn": "Bağlı",
+    "settings.value.guest": "Misafir",
     "settings.data.title": "Verilerin ve gizlilik",
     "settings.data.body":
       "Yerel tek oyunculu ilerlemen bu cihazda; çevrimiçi profilin hesabında saklanır. Oyuncu arama görünürlüğünü mevcut profil düzenleyicisinden yönetebilirsin.",
@@ -117,8 +125,8 @@ export const messages = {
     "dialog.back": "Geri Dön",
     "language.title": "Dil / Language",
     "language.detail": "Uygulamanın dilini seç",
-    "language.tr": "🇹🇷 Türkçe",
-    "language.en": "🇬🇧 English",
+    "language.tr": "Türkçe",
+    "language.en": "English",
     "language.saveError":
       "Dil tercihi kaydedilemedi. Mevcut dilin korundu; tekrar deneyebilirsin.",
     "language.readError":
@@ -167,6 +175,14 @@ export const messages = {
     "settings.profile.open": "Open profile details",
     "settings.accountApp": "Account and App",
     "settings.other": "More",
+    "settings.group.account": "Account",
+    "settings.group.app": "App",
+    "settings.group.privacy": "Privacy and ads",
+    "settings.group.support": "Support",
+    "settings.value.on": "On",
+    "settings.value.off": "Off",
+    "settings.value.signedIn": "Signed in",
+    "settings.value.guest": "Guest",
     "settings.data.title": "Your data and privacy",
     "settings.data.body":
       "Local solo progress is stored on this device; your online profile is stored in your account. Manage your visibility in player searches through the profile editor.",
@@ -228,8 +244,8 @@ export const messages = {
     "dialog.back": "Go back",
     "language.title": "Dil / Language",
     "language.detail": "Choose the app language",
-    "language.tr": "🇹🇷 Türkçe",
-    "language.en": "🇬🇧 English",
+    "language.tr": "Türkçe",
+    "language.en": "English",
     "language.saveError":
       "Your language preference could not be saved. The current language was kept; you can try again.",
     "language.readError":

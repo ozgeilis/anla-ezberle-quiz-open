@@ -22,7 +22,7 @@ assert(
       "android-production-qa",
     ].includes(profile)
   ),
-  "Use the separately gated ios-testflight profile for iOS store distribution",
+  "Use the separately gated ios-testflight/ios-production profile for iOS store distribution",
 );
 const storeProfiles = ["production", "ads-closed-test"];
 if (
@@ -35,9 +35,12 @@ if (
       ...storeProfiles,
     ].includes(profile)) ||
   (ios &&
-    ["ios-development", "ios-simulator-acceptance", "ios-testflight"].includes(
-      profile,
-    ))
+    [
+      "ios-development",
+      "ios-simulator-acceptance",
+      "ios-testflight",
+      "ios-production",
+    ].includes(profile))
 ) {
   const allowed = new Set([
     "EXPO_PUBLIC_CONTENT_CHANNEL",
@@ -103,10 +106,22 @@ if (process.env.EAS_BUILD_PLATFORM === "ios" && profile === "ios-development") {
     "Registered iOS development build requires separate owner approval, verified App ID and Team; old development profiles remain unchanged.",
   );
 }
-if (process.env.EAS_BUILD_PLATFORM === "ios" && profile === "ios-testflight") {
+if (
+  process.env.EAS_BUILD_PLATFORM === "ios" &&
+  ["ios-testflight", "ios-production"].includes(profile)
+) {
   const approval = JSON.parse(
     readFileSync("config/ios-store-approval.json", "utf8"),
   );
+  if (profile === "ios-production") {
+    assert(
+      process.env.IOS_PUBLIC_BETA_CANDIDATE !== "1" &&
+        process.env.IOS_TESTFLIGHT_UPLOAD_ONLY !== "1",
+      "Narrow beta-only approval cannot authorize an iOS production build",
+    );
+    assert.equal(process.env.IOS_ADS_MODE, "live");
+    assert.equal(process.env.RELEASE_APP_VERSION, "0.1.3");
+  }
   if (process.env.IOS_PUBLIC_BETA_CANDIDATE === "1") {
     iosApproval.validatePublicBetaCandidate(
       approval,

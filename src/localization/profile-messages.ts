@@ -15,6 +15,8 @@ export const profileMessages = {
       "Doğruluk Oranı: {value}. Cevapsızlar dahildir.",
     "profile.stats.gamesDetail": "Oynanan Oyun: {count}",
     "profile.stats.scoreDetail": "Toplam Skor: {score}",
+    "profile.stats.empty":
+      "İlk turunu tamamladığında doğruluk ve favori kategorin burada görünür.",
     "profile.stats.day": "{count} gün",
     "profile.stats.days": "{count} gün",
     "profile.editAvatar": "Profil avatarını düzenle",
@@ -304,6 +306,8 @@ export const profileMessages = {
       "Accuracy: {value}. Unanswered questions are included.",
     "profile.stats.gamesDetail": "Games played: {count}",
     "profile.stats.scoreDetail": "Total score: {score}",
+    "profile.stats.empty":
+      "Your accuracy and favourite category appear here after your first round.",
     "profile.stats.day": "{count} day",
     "profile.stats.days": "{count} days",
     "profile.editAvatar": "Edit profile avatar",

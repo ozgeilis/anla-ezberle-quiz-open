@@ -13,7 +13,7 @@ export function FriendsPreview() {
     t = useTheme();
   const open = () => router.push("/online/players");
   return (
-    <Card style={{ padding: 12, gap: 12 }}>
+    <Card style={{ padding: 14, gap: 12 }}>
       <View
         style={{
           flexDirection: "row",
@@ -24,7 +24,7 @@ export function FriendsPreview() {
       >
         <Txt
           size={18}
-          weight="bold"
+          weight="semibold"
           accessibilityRole="header"
           style={{ flexGrow: 1 }}
         >
@@ -33,12 +33,12 @@ export function FriendsPreview() {
         <TextAction title={tr("profile.viewAll")} onPress={open} />
       </View>
       {loading && (
-        <Txt size={12} color={t.muted}>
+        <Txt size={13} color={t.muted}>
           {tr("profile.friends.loading")}
         </Txt>
       )}
       {!!error && (
-        <Txt size={12} accessibilityRole="alert">
+        <Txt size={13} color={t.danger} accessibilityRole="alert">
           {tr("profile.friends.failed")}
         </Txt>
       )}
@@ -56,7 +56,11 @@ export function FriendsPreview() {
               style={{ width: 64, alignItems: "center", gap: 6 }}
             >
               <Avatar variant={f.player!.avatar} size={48} />
-              <Txt size={11} style={{ textAlign: "center" }}>
+              <Txt
+                size={12}
+                numberOfLines={1}
+                style={{ textAlign: "center", alignSelf: "stretch" }}
+              >
                 {f.player!.name}
               </Txt>
             </Tap>
@@ -64,7 +68,7 @@ export function FriendsPreview() {
         </ScrollView>
       )}
       {!loading && !error && !friends.length && (
-        <Txt size={12} color={t.muted}>
+        <Txt size={13} color={t.muted}>
           {signedIn
             ? tr("profile.friends.first")
             : tr("profile.friends.signIn")}

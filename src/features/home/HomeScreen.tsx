@@ -2,17 +2,13 @@ import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useState } from "react";
 import { ScrollView, View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
-import { HomeTitlePlaque } from "../../components/game/HomeTitlePlaque";
-import {
-  PlayerHeader,
-  ReferenceHero,
-} from "../../components/game/ReferenceHero";
 import { Button, Dialog, TextAction, Txt } from "../../components/ui";
 import { useAchievements } from "../achievements/AchievementProvider";
 import { dateKey, stats } from "../../domain/game/engine";
 import { useGameLibrary } from "../../storage/GameProvider";
-import { colors, useTheme } from "../../theme/tokens";
-import { HomeActionCard, HomePlayButton } from "./HomeActionCard";
+import { useTheme } from "../../theme/tokens";
+import { HomeActionCard, HomeBrandCard } from "./HomeActionCard";
+import { HomeTopBar } from "./HomeTopBar";
 import { AdBanner } from "../ads/AdBanner";
 
 export function HomeScreen() {
@@ -39,29 +35,24 @@ export function HomeScreen() {
           width: "100%",
           maxWidth: 760,
           alignSelf: "center",
+          padding: 16,
           paddingBottom: 24,
+          gap: 20,
         }}
       >
-        <ReferenceHero>
-          <PlayerHeader notifications />
-          <HomeTitlePlaque dense />
-          <HomePlayButton
-            onPress={() => {
-              if (
-                start("mixed", undefined, undefined, undefined, undefined, {
-                  quickPlay: true,
-                })
-              )
-                router.push("/quiz");
-            }}
-          />
-          <TextAction
-            title={t("home.choose")}
-            color={colors.white}
-            onPress={() => router.push("/categories")}
-          />
-        </ReferenceHero>
-        <View style={{ paddingHorizontal: 16, gap: 20 }}>
+        <HomeTopBar />
+        <HomeBrandCard
+          onPlay={() => {
+            if (
+              start("mixed", undefined, undefined, undefined, undefined, {
+                quickPlay: true,
+              })
+            )
+              router.push("/quiz");
+          }}
+          onChoose={() => router.push("/categories")}
+        />
+        <View style={{ gap: 20 }}>
           <View
             style={{
               flexDirection: fontScale > 1.3 ? "column" : "row",
@@ -72,7 +63,6 @@ export function HomeScreen() {
               id="daily"
               title={t("home.daily")}
               icon="calendar"
-              tone="gold"
               description={
                 daily
                   ? t("home.daily.completed", { score: stats(daily).score })
@@ -92,14 +82,13 @@ export function HomeScreen() {
               id="social"
               title={t("home.social")}
               icon="users"
-              tone="blue"
               description={t("home.social.detail")}
               label={t("home.social")}
               onPress={() => router.push("/live")}
             />
           </View>
           <View style={{ gap: 8 }}>
-            <Txt size={18} weight="bold" accessibilityRole="header">
+            <Txt size={18} weight="semibold" accessibilityRole="header">
               {t("home.progress")}
             </Txt>
             <View
@@ -112,7 +101,6 @@ export function HomeScreen() {
                 id="score"
                 title={t("home.score")}
                 icon="target"
-                tone="green"
                 value={last ? String(stats(last).score) : "—"}
                 label={t("home.score.label")}
                 onPress={() =>
@@ -126,7 +114,6 @@ export function HomeScreen() {
                 id="badges"
                 title={t("nav.badges")}
                 icon="award"
-                tone="purple"
                 value={`${badges.filter((b) => b.earned).length} / ${badges.length}`}
                 label={t("home.badges.label")}
                 onPress={() => router.push("/achievements")}
@@ -144,7 +131,7 @@ export function HomeScreen() {
       >
         <Txt>{t("home.help.rules")}</Txt>
         <Txt>{t("home.help.xp")}</Txt>
-        <Txt size={12} color={theme.muted}>
+        <Txt size={13} color={theme.muted}>
           {t("home.help.review")}
         </Txt>
         <Button title={t("common.understood")} onPress={() => setHelp(false)} />

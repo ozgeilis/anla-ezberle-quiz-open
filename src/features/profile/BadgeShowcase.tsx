@@ -17,7 +17,7 @@ export function BadgeShowcase() {
     t = useTheme();
   const preview = showcaseBadges(badges, data.showcase ?? []);
   return (
-    <Card style={{ gap: 12, padding: 12, borderColor: t.goldBorder }}>
+    <Card style={{ gap: 12, padding: 14 }}>
       <View
         style={{
           flexDirection: "row",
@@ -28,7 +28,7 @@ export function BadgeShowcase() {
       >
         <Txt
           size={18}
-          weight="bold"
+          weight="semibold"
           accessibilityRole="header"
           style={{ flexGrow: 1 }}
         >
@@ -58,15 +58,15 @@ export function BadgeShowcase() {
               paddingVertical: 4,
             }}
           >
-            <BadgeArt badge={b} earned size={66} />
-            <Txt size={11} style={{ textAlign: "center" }}>
+            <BadgeArt badge={b} earned size={56} />
+            <Txt size={12} numberOfLines={2} style={{ textAlign: "center" }}>
               {badgeCopy(b, language).title}
             </Txt>
           </Tap>
         ))}
       </View>
       {!preview.length && (
-        <Txt size={12} color={t.muted}>
+        <Txt size={13} color={t.muted}>
           {tr("badges.showcase.empty")}
         </Txt>
       )}
