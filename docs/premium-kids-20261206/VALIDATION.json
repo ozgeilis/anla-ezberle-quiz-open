@@ -18,10 +18,10 @@
   "adultQuestions": 3000,
   "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
   "children": {
-    "authoredBilingual": 150,
-    "sourceTranslationLanguageCompared": 150,
+    "authoredBilingual": 250,
+    "sourceTranslationLanguageCompared": 250,
     "pendingReview": 0,
-    "notAuthored": 850,
+    "notAuthored": 750,
     "target": 1000,
     "independentExpertApproved": 0,
     "releaseGateExitCode": 1
@@ -61,5 +61,30 @@
     "focusedTests": "14 passed: child integrity/history/gates/review-fingerprint drift/source-label localization, profile identity and contrast",
     "ci": "Follow GitHub Actions for the current PR head; browser harness expectations updated to existing main labels and v74.",
     "browserRecapture": "not performed: local browser access disabled; earlier screenshots predate hero copy edit and batch 002"
+  },
+  "contentBatches003004": {
+    "addedBilingual": 100,
+    "authoredTotal": 250,
+    "comparedTotal": 250,
+    "perTopicCompared": 25,
+    "target": 1000,
+    "notAuthored": 750,
+    "independentExpertApproved": 0,
+    "typeScript": "passed",
+    "changedSourceEslint": "passed, zero warnings",
+    "childrenAudit": "passed, zero errors; releaseReady false",
+    "focusedTests": {
+      "passed": 7,
+      "failed": 0,
+      "scope": "content integrity, TR/EN key alignment, five rounds in memory, local history, review fingerprint drift, source labels and adult-bank preservation"
+    },
+    "previous150Records": "batch-001.json and batch-002.json verified byte-for-byte unchanged against parent",
+    "browserOrNativeAcceptanceForTheseBatches": "not performed",
+    "lastObservedCi": {
+      "source": "f48441c",
+      "completedWorkflows": 10,
+      "passed": 10,
+      "doesNotCertifyNewHead": true
+    }
   }
 }

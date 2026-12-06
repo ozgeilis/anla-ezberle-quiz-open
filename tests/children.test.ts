@@ -35,12 +35,12 @@ test("children content has distinct IDs, four aligned options and explicit revie
       error.includes("option identity drift"),
     ),
   );
-  assert.equal(audit.authored, 150);
+  assert.equal(audit.authored, 250);
   assert.equal(audit.releaseReady, false);
-  assert.equal(audit.playable, 150);
+  assert.equal(audit.playable, 250);
   for (const topic of childTopics) {
     const pool = playableChildQuestions.filter((q) => q.topic === topic);
-    assert.equal(pool.length, 15, `${topic}: reviewed batch coverage`);
+    assert.equal(pool.length, 25, `${topic}: reviewed batch coverage`);
     assert.equal(new Set(createChildRound(pool, "en").ids).size, 10);
   }
   const adultIds = new Set(questionsV74.map((q) => q.id));
@@ -193,6 +193,26 @@ test("child source labels retain locators in both languages without editorial st
       "en",
     ),
     "Sahih al-Bukhari 3",
+  );
+  assert.equal(
+    childSourceLabel(
+      {
+        url: "https://sunnah.com/tirmidhi:2745",
+        locator: "Jami' at-Tirmidhi 2745; source compared",
+      },
+      "tr",
+    ),
+    "Tirmizî 2745",
+  );
+  assert.equal(
+    childSourceLabel(
+      {
+        url: "https://islamansiklopedisi.org.tr/muhammed",
+        locator: "TDV Encyclopedia — Muhammad, Life; source compared",
+      },
+      "en",
+    ),
+    "TDV Encyclopaedia — Muhammad (Life)",
   );
   for (const question of childQuestions)
     for (const source of question.sources)

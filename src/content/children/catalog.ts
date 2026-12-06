@@ -1,9 +1,13 @@
 import { childQuestionPlayable, type ChildQuestion } from "./model";
 import batch001 from "./batch-001.json";
 import batch002 from "./batch-002.json";
+import batch003 from "./batch-003.json";
+import batch004 from "./batch-004.json";
 export const childQuestions = [
   ...batch001,
   ...batch002,
+  ...batch003,
+  ...batch004,
 ] as unknown as readonly ChildQuestion[];
 export const playableChildQuestions = childQuestions.filter(
   childQuestionPlayable,
