@@ -1,236 +1,964 @@
 {
   "target": 1000,
   "authored": 100,
-  "compared": 38,
+  "compared": 100,
   "independentExpertApproved": 0,
   "reviews": [
     {
       "id": "kids-0001",
       "source": "112:1",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "bcacf97aaef3ecea8727dc2b07dcdea94083499a13ed318de9acb8f0388c0095"
+    },
+    {
+      "id": "kids-0002",
+      "source": "Lord of all worlds is Allah (1:2).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/1/2"
+      ],
+      "contentSha256": "f87628ac6af6ededae6762bc8ecd3165dbe8f6a40a66d82065af392439886a60"
     },
     {
       "id": "kids-0003",
       "source": "2:285",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "d1934aae9eede33c682335f461ba6e3cbe6975371c642e687f391c1fd1ba7e0a"
     },
     {
       "id": "kids-0004",
       "source": "2:285",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "8039800694d135973cfeb51de13b64da3dd00548102e078068ddc271a485cafc"
     },
     {
       "id": "kids-0005",
       "source": "2:285",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "39469c19725383ea2e497ac281067119beeea71d1da42b159d343f2ce646eb29"
+    },
+    {
+      "id": "kids-0006",
+      "source": "Supplication is addressed to Allah (2:186).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/2/186"
+      ],
+      "contentSha256": "423a7195f3336839a9c1f7c24f7994628e01379841e6dc3ec44016669d4b3576"
+    },
+    {
+      "id": "kids-0007",
+      "source": "The call of the supplicant is heard/responded to (2:186); no guaranteed worldly outcome claimed.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/2/186"
+      ],
+      "contentSha256": "e6061dafde9c26c81cea0c77727d4cb34e4dae757f5916811ce61fc5cc33a7cc"
+    },
+    {
+      "id": "kids-0008",
+      "source": "Even a tiny good deed is accounted for (99:7).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/99/7"
+      ],
+      "contentSha256": "60d3206a0a25574c15494ac910fdd633aa583fcffe7b39a1d0aa64cf51aca7bd"
+    },
+    {
+      "id": "kids-0009",
+      "source": "Hope and repentance rather than despair (39:53-54); no automatic forgiveness without repentance claimed.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/39/53"
+      ],
+      "contentSha256": "12023d93780df5559af313fd0d781aa3539fc9a028840e60e6b6a5b9f19feec5"
+    },
+    {
+      "id": "kids-0010",
+      "source": "Knowledge of all things belongs to Allah (64:11).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/64/11"
+      ],
+      "contentSha256": "fde5cbcb2a8f9d696e7c3ff7258c7462ed2c04c064bb2ef43806da42408dff1b"
     },
     {
       "id": "kids-0011",
       "source": "20:14",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "5c88fafec2c57ffce2025c35ed19e98aa949f90adef7a255a1d1fcaeef43bf63"
     },
     {
       "id": "kids-0012",
       "source": "2:144",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "d495a1dd12b5a692e923531b688c7f359c8ae6b7adfd6a223cb33b5971997dad"
     },
     {
       "id": "kids-0013",
       "source": "5:6",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "3a7a4b9c935caf1baff01a570a33e667452dd817c402161c2613efbcfe799825"
     },
     {
       "id": "kids-0014",
       "source": "4:103",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "366b394ac5aa1f8ae105c69f1be4feaf1794d18ba6f86c928772e83800215dc7"
+    },
+    {
+      "id": "kids-0015",
+      "source": "Friday call directs believers to remembrance (62:9); no child obligation asserted.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/62/9"
+      ],
+      "contentSha256": "082c402f2b9c65dab1a54e3fbfe92b97662a3678d0aad86568a3dbf72b704146"
     },
     {
       "id": "kids-0016",
       "source": "29:45",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "aa2223ed42692e11a890d5f145dd57a83cd803488a32f5df2ecef5a057fc0fac"
+    },
+    {
+      "id": "kids-0017",
+      "source": "Humility in Salah (23:1-2).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/23/1-2"
+      ],
+      "contentSha256": "2d6ca84f500ae8dbc9f363e98c79e517c5aed5866fccb49b246c900b60662149"
+    },
+    {
+      "id": "kids-0018",
+      "source": "Bowing in prayer (2:43).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/2/43"
+      ],
+      "contentSha256": "609dfe851b7e68cac3cb825d3d45d70a6fb877f4e32510e591cac3a5f2be0358"
+    },
+    {
+      "id": "kids-0019",
+      "source": "Prostration near Allah (96:19 in prayer context); removed answer-giving wording from the stem.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/96/19"
+      ],
+      "contentSha256": "23e49990c789e211b67552e8cc7f8b904245956993cb0dd1409d4fc8939b8ce1"
+    },
+    {
+      "id": "kids-0020",
+      "source": "Patience with family prayer (20:132); asking family for help is an age-appropriate application.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/20/132"
+      ],
+      "contentSha256": "e6d88208677f3ee3df976769b333e22c4d30d0ea1b07b0818c54acaa59cf8da2"
     },
     {
       "id": "kids-0021",
       "source": "5:6",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "746c7da4d1baca7d1e87e5e2c4b62da84784cca182ed04bbf471540032e204cf"
     },
     {
       "id": "kids-0022",
       "source": "5:6",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "c425caaca528afb871dfe72ee9a711de71cce709439a7182626a906f8d8b9b05"
     },
     {
       "id": "kids-0023",
       "source": "5:6",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "d173a80718cc00113177828d0ae0cd3bdceb590dc28fd71f7b11879885c16e2f"
     },
     {
       "id": "kids-0024",
       "source": "5:6",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "1b92e29145ef4eaa62e1e22162062e09a9ba6670097aadc429c18da0517316e9"
     },
     {
       "id": "kids-0025",
       "source": "5:6",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "8ba9a022172c97595e55203e8351506470f180e76747ef40a9fe5ad049cc1390"
+    },
+    {
+      "id": "kids-0026",
+      "source": "Clean garments (74:4); natural Turkish distractor corrected.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/74/4"
+      ],
+      "contentSha256": "f979d451fc98260eadb8105797d9a4110319fe9fcee98cd3bff054a2e1219625"
+    },
+    {
+      "id": "kids-0027",
+      "source": "Purification is loved (9:108).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/9/108"
+      ],
+      "contentSha256": "dc21b8722ae61a35bb1957704af4a2de991bfbf1cd835f4f780e8cbc483ba594"
+    },
+    {
+      "id": "kids-0028",
+      "source": "Avoid waste (7:31); Wudu application is explicitly an inference, not a verbatim water-specific command in that verse.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/7/31"
+      ],
+      "contentSha256": "b8ca89bcb2d2cc06c26b77e4e6eaafb6afd4d28db53f9dd5542db9c49eb977f3"
     },
     {
       "id": "kids-0029",
       "source": "5:6",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "22828374904bba1f28490dbd174c1864110ece6c23e286167a28a8ce1cf9befd"
+    },
+    {
+      "id": "kids-0030",
+      "source": "Purification is loved (2:222 ending); child wording does not reproduce surrounding adult material.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/2/222"
+      ],
+      "contentSha256": "06738b31412bffdc1575f8e6d5b469608787acb48d1bc643458ef742e85ec6d7"
     },
     {
       "id": "kids-0031",
       "source": "2:185",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "923287b82a573469173353321d1995f06292acc3b7c4ecb0d2d08301be1dd161"
     },
     {
       "id": "kids-0032",
       "source": "2:183",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "aafea93e3044d9b8aae34f604da7a16ad8199def926895d858dd79c56e594640"
     },
     {
       "id": "kids-0033",
       "source": "2:187",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "2a548b7c751f39e591e2e80a6fbfa01bcead4709f05609d54d79e725be394355"
     },
     {
       "id": "kids-0034",
       "source": "2:185",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "6ddcd30abb6ef27f35f9fe524fc4aff2a46570bb1016e1d6f8655bff8e504561"
     },
     {
       "id": "kids-0035",
       "source": "2:185",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "60cb80665ec27e38be9768fc27eaf61d9130faaeabec757547c626de8698ac85"
     },
     {
       "id": "kids-0036",
       "source": "2:185",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "e256f593eeebbe212f2b349a838480ae5fe6d56865e060cd295fb2ea05da4855"
     },
     {
       "id": "kids-0037",
       "source": "2:184",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "4843069ca98b617d39c4dee1d30bae579af0a5123104a7f385e65739de3fc594"
     },
     {
       "id": "kids-0038",
       "source": "2:187",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "3edfd06e6e1ee4e00b6fd6983edde32f8bd798f9a36e0b1c8e6634a696015c1c"
+    },
+    {
+      "id": "kids-0039",
+      "source": "Night of Qadr and revelation (97:1).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/97/1"
+      ],
+      "contentSha256": "d4428b98ed6ecaf075fc9b59c31ddc1157b6f828b4e0fa305ed5189f97f622c2"
     },
     {
       "id": "kids-0040",
       "source": "2:183",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "ab510f896f8aa25decd6af1a6107bcb21df1ef8a818de0e1b9fd0b7ff5f73c31"
+    },
+    {
+      "id": "kids-0041",
+      "source": "2:43 commands Zakat; 9:60 identifies obligatory giving and recipients. No rate or child obligation asserted.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/9/60",
+        "https://quran.com/2/43"
+      ],
+      "contentSha256": "c32e928317e2a1a93515818077666415c7f62b0218ed7acbcf135b512757de38"
+    },
+    {
+      "id": "kids-0042",
+      "source": "Pilgrimage to the sacred House (3:96-97); no obligation to travel for a child asserted.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/3/97"
+      ],
+      "contentSha256": "fc15f1602292a62e7fdcf86cd0c67c66d927c3944e726e6f0020e343b4a0b7bb"
+    },
+    {
+      "id": "kids-0043",
+      "source": "Hajj and Umrah for Allah (2:196).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/2/196"
+      ],
+      "contentSha256": "0b3bc772c6ad2cc9ca78854306bcc4e59c6a1d28de069d74136b639db2cfe9b5"
+    },
+    {
+      "id": "kids-0044",
+      "source": "Circling the House (2:125); Tawaf is the conventional name, not a claimed English quote.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/2/125"
+      ],
+      "contentSha256": "628686dd5117bf543e1c8534ee264b2c29f81928ed3a17a5597a8125193ce07e"
+    },
+    {
+      "id": "kids-0045",
+      "source": "Safa/Marwah passage (2:158); Sa'y name compared with official Hajj Ministry indexed definition; full Ministry page was unavailable.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://haj.gov.sa/tr/Hajj/saai",
+        "https://quran.com/2/158"
+      ],
+      "contentSha256": "91a9002ec1e8acb7db5673968e1464fd7457159db7670d1180f3ee68dcf0f061"
+    },
+    {
+      "id": "kids-0046",
+      "source": "Reward for charitable giving (2:261).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/2/261"
+      ],
+      "contentSha256": "bae4a7e9ac5a5362bc4250c50241afca48ea777d674a3ade10ac2d63c1866d01"
+    },
+    {
+      "id": "kids-0047",
+      "source": "Do not undo charity through hurtful reminders (2:264).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/2/264"
+      ],
+      "contentSha256": "a6213aed3ac62b9f9a70fe6164e18ed876204d5bc543ec5418a4f13d9a7d5f6e"
+    },
+    {
+      "id": "kids-0048",
+      "source": "Donate good things, not worthless items (2:267).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/2/267"
+      ],
+      "contentSha256": "3929aef5f2c4fd308776d4b33aa1e354c3756446b3d589fabbdeb0fa88fcaffc"
+    },
+    {
+      "id": "kids-0049",
+      "source": "Giving food to those in need (76:8).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/76/8"
+      ],
+      "contentSha256": "27b19a28892247ac9d3be34bbc779f93e1159f98a045ac2718931ced5b4c202b"
+    },
+    {
+      "id": "kids-0050",
+      "source": "Taqwa rather than meat/blood is central (22:37); no graphic material in the question.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/22/37"
+      ],
+      "contentSha256": "7e223fe73f6672c6caaba9e06333a0690a0bea717ec6588a2418110480329ce4"
+    },
+    {
+      "id": "kids-0051",
+      "source": "Muhammad as seal of prophets (33:40).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/33/40"
+      ],
+      "contentSha256": "6ee76d8382bbf868da6a432f06f5147cd4a10bb9f81d1f77b646553bc19476db"
+    },
+    {
+      "id": "kids-0052",
+      "source": "Mercy to all worlds (21:107).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/21/107"
+      ],
+      "contentSha256": "9659a9f3894640a6dfd893e7bbd7a89df5aa74a3ef888cf45294a87844ca9ab8"
+    },
+    {
+      "id": "kids-0053",
+      "source": "Excellent character (68:4).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/68/4"
+      ],
+      "contentSha256": "a97484149b5d194fa9f8866246839e48926bff7c86eed5fc1738b57d3cbaa2bc"
+    },
+    {
+      "id": "kids-0054",
+      "source": "Prophet and companion in cave after being driven out (9:40).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/9/40"
+      ],
+      "contentSha256": "a7b5450c839e4e0587ae66cb65c5fe1b2ee6b7959834d42997a3361dd4c07a01"
     },
     {
       "id": "kids-0055",
       "source": "93:6",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "0468c9d5d907a8e5d073ca8cb80386df56c609468e55e91fab6a101290636f95"
     },
     {
       "id": "kids-0056",
       "source": "3:159",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "b23e539981c4c5ab9edff2e1cec3d69db59f6049fdb44e6b031965c82b4b958c"
     },
     {
       "id": "kids-0057",
       "source": "3:159",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "8769e7f0e1bfe5fb806d3299433ad7f84ea26b003c427c8e833dcacfa3373d92"
     },
     {
       "id": "kids-0058",
       "source": "33:21",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "5aeb6406e55b890245682ee90a8961a55ca193ee61cf33daed718e68c3f4f3f7"
+    },
+    {
+      "id": "kids-0059",
+      "source": "Concern for suffering and well-being (9:128).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/9/128"
+      ],
+      "contentSha256": "0629069a4155a0a444cd0bbe37ef01fbf8d9a411f2e5b7c096ab062ee5cc911e"
+    },
+    {
+      "id": "kids-0060",
+      "source": "Bukhari 3 establishes first-revelation chronology, which 96:1 alone does not establish.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:3",
+        "https://quran.com/96/1"
+      ],
+      "contentSha256": "9a74525021deff71cc02362c4202423f29d87050fb90241b650d7db48e2be0f7"
+    },
+    {
+      "id": "kids-0061",
+      "source": "71:1 names Nuh; 11:36-37 supplies ark context missing in the original locator.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/11/36-37",
+        "https://quran.com/71/1"
+      ],
+      "contentSha256": "e7d9cad4b39baa2bd605ecabf3d11ffed481e44fb45918966a200f4201fb3179"
+    },
+    {
+      "id": "kids-0062",
+      "source": "Ark construction (11:37 and prior verse identifies Nuh).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/11/37"
+      ],
+      "contentSha256": "184a7cb37e6629ce6354efd151302174190500e8c0939ec349f9393ba734723d"
+    },
+    {
+      "id": "kids-0063",
+      "source": "Ibrahim/Ismail and foundations of House (2:127); English options rewritten naturally without changing option identity.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/2/127"
+      ],
+      "contentSha256": "7d25bc9bb875a7098279d328f12247f3dfaf59ce1540d660ba3e3f40445090f5"
+    },
+    {
+      "id": "kids-0064",
+      "source": "Yusuf and eleven stars (12:4).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/12/4"
+      ],
+      "contentSha256": "b279817c15db0bfbbaa3cb19215bf17340643359fe4ff5e2bf1cb65a1d36a76c"
+    },
+    {
+      "id": "kids-0065",
+      "source": "12:4/6 tafsir explicitly identifies father Yaqub; verse 12:6 alone is insufficient without context.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/12/4",
+        "https://quran.com/12/6"
+      ],
+      "contentSha256": "9986be029a07afcab4555c36518936edc68e5d8c69ca6ce36af194b92881627d"
+    },
+    {
+      "id": "kids-0066",
+      "source": "Family helper then Harun my brother (20:29-30).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/20/29-30"
+      ],
+      "contentSha256": "ea5df81e2cac391ea07367dc0eaad2ba07713ecb128a94923cb75c528dcac3c7"
+    },
+    {
+      "id": "kids-0067",
+      "source": "Yunus identified in 37:139 then fish in 37:142; no fish species certainty added.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/37/139-142",
+        "https://quran.com/37/142"
+      ],
+      "contentSha256": "0667c815ffb8f9c14f0849aecf809bb4ad870fa992e4b3766352eb80620434e5"
+    },
+    {
+      "id": "kids-0068",
+      "source": "Ant speaks then Sulayman reacts (27:18-19).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/27/18-19",
+        "https://quran.com/27/18"
+      ],
+      "contentSha256": "1e0c72a4d4ffe77f87b7a733d1e6974c51d7bc621cad380635ee8aa2c8e7a352"
+    },
+    {
+      "id": "kids-0069",
+      "source": "Zakariyya receives news of Yahya (19:7); established Arabic names retained.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/19/7"
+      ],
+      "contentSha256": "0405ccfac26a0005d9b6d95042ea0a3590f0853335574c9ba83c6ac1fd4ae601"
+    },
+    {
+      "id": "kids-0070",
+      "source": "Isa identified as son of Maryam (19:34).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/19/34"
+      ],
+      "contentSha256": "37f2e7e8f552d941c649b4f82a86a95c98ae5c198de51c460cce3fe0acbe2834"
     },
     {
       "id": "kids-0071",
       "source": "49:11",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "919830555bf9f71049b4d7095739e168bc33fbbffe925f9f3a8e58ae7ca0abcd"
     },
     {
       "id": "kids-0072",
       "source": "49:11",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "b559f7229c8bf233f7a0abca4b2037daf663f921a5e473b29990c8d9a9e1bbdf"
     },
     {
       "id": "kids-0073",
       "source": "49:12",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "ae71ffec80ffac4ad6c74692da18c9867f3d189c0cb9b7bbb3b6d8c941327470"
+    },
+    {
+      "id": "kids-0074",
+      "source": "Respectful treatment of parents (17:23); no obedience to harmful acts implied.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/17/23"
+      ],
+      "contentSha256": "ddbb5dda962d9a0caeab898cba1d68e2e291cd5b2b9fe1d4da57a6d40a786a27"
     },
     {
       "id": "kids-0075",
       "source": "4:58",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "780fbf6d47d0f69c3f58bea3cbac0869262f3acac68358d5990c3c3e4f526f7b"
+    },
+    {
+      "id": "kids-0076",
+      "source": "Honour pledges (17:34).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/17/34"
+      ],
+      "contentSha256": "e5cb4df30d4cf8ccef3c75a8364969ac9730b06448f42ff05dff92f1404f5a61"
     },
     {
       "id": "kids-0077",
       "source": "31:18",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "7e89ab5c06beb820d01b832b4a42fa559548b8924ec28b2fea6790aaa838d909"
     },
     {
       "id": "kids-0078",
       "source": "31:19",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "0a040b4bfb35818bbb5a7be1d899fa1244ad882f3ea52ae138ea760a13631982"
     },
     {
       "id": "kids-0079",
       "source": "16:90",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "7f1986df716f5ee8cb7053ee334f0ca807845265ccad6718f3bd3ed4cc94910f"
+    },
+    {
+      "id": "kids-0080",
+      "source": "Cooperation in good, not wrongdoing (5:2).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/5/2"
+      ],
+      "contentSha256": "946a1aeb991a418e7845ca3b2287789178dca6fd12c90434bfcd79cd655f8452"
+    },
+    {
+      "id": "kids-0081",
+      "source": "2:2 and its tafsir identify the Book as the Qur'an.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/2/2"
+      ],
+      "contentSha256": "d9809536dd4b222b404182b5bd78c76a4f9f6fa119a77eaa81976a6385f536da"
+    },
+    {
+      "id": "kids-0082",
+      "source": "Arabic revelation (12:2).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/12/2"
+      ],
+      "contentSha256": "92d1d90cd81f48908950e2bb9355198cde3e38cf8e568e54c1190647814e8c83"
+    },
+    {
+      "id": "kids-0083",
+      "source": "The term Surah occurs in 2:23; standard chapter meaning retained.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/2/23"
+      ],
+      "contentSha256": "f4a230480b40d2f971c88eb06add9c3af8ff9d8fd22c8d8725b0186a6495512d"
+    },
+    {
+      "id": "kids-0084",
+      "source": "Seek refuge in Allah before recitation (16:98); possessive-only English options made natural.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/16/98"
+      ],
+      "contentSha256": "f512b408f0853390c65864d293f7c37e7c22aad5c74272e0ceef1595bd781d41"
+    },
+    {
+      "id": "kids-0085",
+      "source": "Reflect on verses (38:29).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/38/29"
+      ],
+      "contentSha256": "b091d47005c2eafe9ec9a116cc65c23e28e12f9a5f8fbbba287e96ebc55ec659"
+    },
+    {
+      "id": "kids-0086",
+      "source": "Listen attentively (7:204).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/7/204"
+      ],
+      "contentSha256": "2fe57cb10d3e41f54e60ee8723381c4338cd64d39bea490b40b6fb199d4750e8"
     },
     {
       "id": "kids-0087",
       "source": "112:1",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "ffcba8ba081134ec77f664558f7e59a1d8b22c53424982effd62529f5f0df1ee"
+    },
+    {
+      "id": "kids-0088",
+      "source": "Allah alone is asked for help in Al-Fatihah (1:5).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/1/5"
+      ],
+      "contentSha256": "4fef87e8f00be6877c96ead6c62a5b316b48f2b9b514a2b137557e08a8124d03"
+    },
+    {
+      "id": "kids-0089",
+      "source": "Lord of humankind (114:1); natural English stem/options corrected.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/114/1"
+      ],
+      "contentSha256": "6afe00d99050aa772b61d2f88c45ef1e84469a221fa31548f1aac09a24400754"
+    },
+    {
+      "id": "kids-0090",
+      "source": "Truth and patience (103:3).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/103/3"
+      ],
+      "contentSha256": "0a66c5a4fe898c601e112e85a6f913c977a6d84966c41c1006cef42e4ba0b341"
+    },
+    {
+      "id": "kids-0091",
+      "source": "Return greeting equally or better (4:86).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/4/86"
+      ],
+      "contentSha256": "8f7b1ae426e94d1c8314a4f6315adee1bd2219787237eff9521c65bdcc458289"
+    },
+    {
+      "id": "kids-0092",
+      "source": "Permission and greeting before entry (24:27).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/24/27"
+      ],
+      "contentSha256": "386c3a2d9046f2ee7a5ae849d546b74075a17375be92c58bd57272ce95ab28a9"
+    },
+    {
+      "id": "kids-0093",
+      "source": "Avoid waste in eating/drinking (7:31).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/7/31"
+      ],
+      "contentSha256": "1f6c7b362426a492276ae21e3eaa774dae3bd9bf7d51e04fb56671ab58f639a1"
+    },
+    {
+      "id": "kids-0094",
+      "source": "Gratitude for blessings (14:7).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/14/7"
+      ],
+      "contentSha256": "d5b5bbea9ac8d526693749e2322de5703f3deb6e13a562ffbba1c19dd0653190"
+    },
+    {
+      "id": "kids-0095",
+      "source": "Kind speech to people (2:83).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/2/83"
+      ],
+      "contentSha256": "f3848879d9f1d3d90ba7b73aeef1270de49434dbdfed8c57bc82a8bdfb0ec9da"
+    },
+    {
+      "id": "kids-0096",
+      "source": "Verify reports to prevent unjust harm (49:6); child should seek trusted-adult support, not confront a suspected wrongdoer.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/49/6"
+      ],
+      "contentSha256": "223c37ee471a62b984459bbe4467d1dac1c8ca67b3705f7257475e8021a4bcb7"
     },
     {
       "id": "kids-0097",
       "source": "4:36",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "f76f01d4ee1b48bbae43dffec928ca69169edc40ec7d63ccc49b8181e36d7725"
+    },
+    {
+      "id": "kids-0098",
+      "source": "Property by consent, not wrongful taking (4:29).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/4/29"
+      ],
+      "contentSha256": "75b033ea924fb289b826dddcbe59d6f77b3ba76645af5f081d45665103be6bf5"
+    },
+    {
+      "id": "kids-0099",
+      "source": "Dislike is no excuse for injustice (5:8).",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; no educator approval.",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/5/8"
+      ],
+      "contentSha256": "1138acef28758b0c1810cbff2d2a0d82d8dde5603ed073ee7474388b4d66fd03"
     },
     {
       "id": "kids-0100",
       "source": "93:9",
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
-      "age": "7–12 language pass; no educator approval claimed"
+      "age": "7–12 language pass; no educator approval claimed",
+      "contentSha256": "54079baa27e3da4d562ce4fba37c6214f99ada30a8368735ae190cf77aa364b1"
     }
-  ]
+  ],
+  "method": "Agent source/meaning/translation/reading-level comparison, not independent religious or educator certification. Source URLs do not themselves prove that a page was readable."
 }

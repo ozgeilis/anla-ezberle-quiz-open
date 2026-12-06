@@ -1,3 +1,4 @@
+import { checkChildReviewEvidence } from "../scripts/fixtures/children-review";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
@@ -34,7 +35,7 @@ test("children content has distinct IDs, four aligned options and explicit revie
   );
   assert.equal(audit.authored, 100);
   assert.equal(audit.releaseReady, false);
-  assert.ok(audit.playable > 10 && audit.playable < 100);
+  assert.equal(audit.playable, 100);
   const adultIds = new Set(questionsV74.map((q) => q.id));
   assert.ok(childQuestions.every((q) => !adultIds.has(q.id)));
   for (const q of childQuestions)
@@ -133,4 +134,33 @@ test("child shell is outside ad/Auth/push/social providers and does not import t
     /if \(safety.active\)[\s\S]*?<ChildrenScreen \/>[\s\S]*?<AdultProviders>/,
   );
   assert.match(root, /!safety.ready/);
+});
+
+test("reviewed wording, sources and answer identities cannot change under an old comparison claim", () => {
+  const report = JSON.parse(
+    readFileSync("docs/premium-kids-20261206/CONTENT-REVIEW.json", "utf8"),
+  );
+  assert.deepEqual(
+    checkChildReviewEvidence(childQuestions, report.reviews),
+    [],
+  );
+  const first = childQuestions[0]!;
+  const changed: ChildQuestion = {
+    ...first,
+    text: {
+      ...first.text,
+      en: { ...first.text.en, question: "Changed wording?" },
+    },
+  };
+  assert.ok(
+    checkChildReviewEvidence(
+      [changed, ...childQuestions.slice(1)],
+      report.reviews,
+    ).some((e) => e.includes("reviewed content changed")),
+  );
+  assert.ok(
+    checkChildReviewEvidence(childQuestions, []).some((e) =>
+      e.includes("missing editorial evidence"),
+    ),
+  );
 });

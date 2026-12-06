@@ -282,6 +282,7 @@ export function ResultExperience({
                 </Txt>
                 <Txt
                   testID="result-score-value"
+                  style={{ lineHeight: 40 }}
                   size={28}
                   weight="semibold"
                   color={ink}

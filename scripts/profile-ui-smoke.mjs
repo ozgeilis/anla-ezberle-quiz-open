@@ -1,3 +1,4 @@
+import "./fixtures/ci-browser-diagnostics.mjs";
 // Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Real browser, isolated synthetic HTTP and engine records. Never hosted writes.
 import assert from "node:assert/strict";
@@ -59,6 +60,7 @@ try {
             { key: fixture.storageKey, data: fixture.data },
           );
         const p = await ctx.newPage();
+        p.setDefaultTimeout(30_000);
         current = p;
         if (populated) {
           await p.goto(origin + "/online");
@@ -148,6 +150,7 @@ try {
   const f = setup();
   await f.install(ctx);
   const p = await ctx.newPage();
+  p.setDefaultTimeout(30_000);
   current = p;
   for (const path of [
     "/online/inbox",

@@ -1,3 +1,4 @@
+import "./fixtures/ci-browser-diagnostics.mjs";
 // Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Real browser games in isolated CI state. No result override or test route in the app.
 import assert from "node:assert/strict";
@@ -40,6 +41,7 @@ try {
   await ctx.route("https://**/*", (r) => r.abort());
   const page = await ctx.newPage(),
     errors = [];
+  page.setDefaultTimeout(30_000);
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(`${origin}/`, { waitUntil: "domcontentloaded" });
   await page.getByTestId("studio-intro").waitFor();

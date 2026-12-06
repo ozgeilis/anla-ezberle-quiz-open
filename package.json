@@ -18,7 +18,7 @@
     "export:web:test": "node scripts/export-web-test.mjs",
     "preview": "node scripts/preview.mjs",
     "format": "prettier --write src tests scripts *.json *.js *.yaml docs/*.md README.md",
-    "check": "pnpm questions:check && pnpm typecheck && pnpm lint && pnpm test",
+    "check": "pnpm questions:check && pnpm children:check && pnpm typecheck && pnpm lint && pnpm test",
     "questions:generate": "tsx scripts/consolidate-questions.ts --write",
     "questions:check": "tsx scripts/consolidate-questions.ts --check",
     "export:online-content": "tsx scripts/export-online-content.ts",

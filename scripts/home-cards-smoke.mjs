@@ -1,3 +1,4 @@
+import "./fixtures/ci-browser-diagnostics.mjs";
 // Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Real rendered application with synthetic engine history. No hosted user data.
 // Browser viewports/text stress are not physical Android/iPhone acceptance.
@@ -62,7 +63,7 @@ try {
         ? ["empty", "daily"]
         : ["empty", "history", "daily"]) {
         const ctx = await browser.newContext({
-        locale: "tr-TR",
+          locale: "tr-TR",
           viewport: { width, height: 844 },
           colorScheme: theme,
           reducedMotion: "reduce",
@@ -77,6 +78,7 @@ try {
           { key: fixture.storageKey, data: f.data },
         );
         const p = await ctx.newPage();
+        p.setDefaultTimeout(30_000);
         current = p;
         const errors = [];
         p.on("pageerror", (e) => errors.push(e.message));
@@ -133,16 +135,19 @@ try {
                 b.x + b.width <= width + 1,
             ),
           );
-          const paints = await cards.evaluateAll((items) =>
-            items.map(
-              (e) =>
-                Array.from(e.querySelectorAll("*"))
-                  .map((n) => getComputedStyle(n).backgroundImage)
-                  .find((v) => v.includes("linear-gradient")) ?? "none",
+          const accents = await cards.evaluateAll((items) =>
+            items.map((e) => ({
+              surface: getComputedStyle(e).backgroundColor,
+              edge: getComputedStyle(e).borderTopColor,
+              width: parseFloat(getComputedStyle(e).borderTopWidth),
+            })),
+          );
+          assert(
+            accents.every(
+              (p) => p.surface !== "rgba(0, 0, 0, 0)" && p.width >= 3,
             ),
           );
-          assert(paints.every((p) => p.includes("linear-gradient")));
-          assert.equal(new Set(paints).size, 4);
+          assert.equal(new Set(accents.map((p) => p.edge)).size, 4);
           assert(
             (
               await btn(
@@ -161,17 +166,20 @@ try {
           await shot(p, `${baseline ? "before" : "after"}-profile`);
         }
         assert.deepEqual(errors, []);
-        checks.push(`${id}: real fixture values, gradients/layout/overflow`);
+        checks.push(
+          `${id}: real fixture values, accent surfaces/layout/overflow`,
+        );
         await ctx.close();
       }
   if (!baseline) {
     const ctx = await browser.newContext({
-        locale: "tr-TR",
+      locale: "tr-TR",
       viewport: { width: 320, height: 844 },
       reducedMotion: "reduce",
     });
     await setup().install(ctx);
     const p = await ctx.newPage();
+    p.setDefaultTimeout(30_000);
     current = p;
     for (const [name, target] of [
       ["Kategori ve zorluk seç", "/categories"],

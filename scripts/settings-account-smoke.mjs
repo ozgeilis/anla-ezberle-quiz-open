@@ -1,3 +1,4 @@
+import "./fixtures/ci-browser-diagnostics.mjs";
 // Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Real Chromium rendering against isolated HTTP fixtures, never a hosted account.
 // All auth tokens/addresses below are synthetic and have no server authority.
