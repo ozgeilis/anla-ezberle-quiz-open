@@ -1,7 +1,7 @@
 {
   "target": 1000,
-  "authored": 100,
-  "compared": 100,
+  "authored": 150,
+  "compared": 150,
   "independentExpertApproved": 0,
   "reviews": [
     {
@@ -958,6 +958,558 @@
       "translation": "TR/EN stem, four options and explanation compared by agent; not independent expert approval",
       "age": "7–12 language pass; no educator approval claimed",
       "contentSha256": "54079baa27e3da4d562ce4fba37c6214f99ada30a8368735ae190cf77aa364b1"
+    },
+    {
+      "id": "kids-0101",
+      "source": "Sleep and drowsiness do not overtake Allah.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "ef38bf55e426fb5f8c1b7469d820016af4ff7933d092d3f8478efa423921800f",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/2/255"
+      ]
+    },
+    {
+      "id": "kids-0102",
+      "source": "Nothing is like Allah; no physical description introduced.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "c55d665e4631ea5da96989e2b9387b0b69ae86a4a09d1a3c422bbc5611b64d82",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/42/11"
+      ]
+    },
+    {
+      "id": "kids-0103",
+      "source": "Compassion/mercy, without a disputed detailed distinction of the two names.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "d8456849536eb96ad92564b70cec2be9aab79777596820922172edcf837b143b",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/1/3"
+      ]
+    },
+    {
+      "id": "kids-0104",
+      "source": "Creator of heavens and earth, distinct from the preceding incomparability question.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "860cf211e17ebde344d795e8e34357e4627cd5c69562e5e4cda940f12f69d7d6",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/42/11"
+      ]
+    },
+    {
+      "id": "kids-0105",
+      "source": "Remembrance and heart's comfort; not a claim to replace mental-health care.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "8622bd1f8fc6e6a8c45c30ab89da03ff7384e33dbad68adba3fd198e4eea6e2d",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/13/28"
+      ]
+    },
+    {
+      "id": "kids-0106",
+      "source": "Five daily prayers in Bukhari 46; no assertion that all children are legally obligated.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "6f60d720001bd71be173f1f385426a4a01552ee811f7baffed8295430f0e42dc",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:46"
+      ]
+    },
+    {
+      "id": "kids-0107",
+      "source": "Adhan at prayer time is explicitly in the report.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "b395ed8d0a7dd3f4cd512e084b2717c1afe834e331810989fa8883b44dfe0af6",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:631"
+      ]
+    },
+    {
+      "id": "kids-0108",
+      "source": "Report instructs a person to lead; Imam is the standard role term, not a quote from the translation.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "760d7d9d84f293aec9fbce52b4974e14c5690744fbdd8c85c8f64c7a0ce086f8",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:631"
+      ]
+    },
+    {
+      "id": "kids-0109",
+      "source": "Pray following the Prophet's observed prayer; no school-specific posture claim.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "26292dcd698f7e09cfa023b81bc0c322925fb3f9f88795fa292ef392a8323790",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:631"
+      ]
+    },
+    {
+      "id": "kids-0110",
+      "source": "Straight rows in Bukhari 723, no push/force or child row-exclusion rule.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "9736821d03ef2d600fe268475ce005540cd1f7b072c090bab6a72eccc1bd8511",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:723"
+      ]
+    },
+    {
+      "id": "kids-0111",
+      "source": "Teeth cleaning in Bukhari 887; no dental-treatment claim.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "7dbda105eb85337e9ce87c0a6d4c98217dcbfd279be357568bbc2d5c96e06254",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:887"
+      ]
+    },
+    {
+      "id": "kids-0112",
+      "source": "Waking hands/water container portion only; adult purification details excluded.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "e7524ea70a573d91ad5b2afa37347a22a47569c7102366513d27499394e99d67",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:162"
+      ]
+    },
+    {
+      "id": "kids-0113",
+      "source": "Water in the nose in Bukhari 162; no forceful inhalation or swallowing instruction.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "0b024c37602c6d7ab1b03b899be5b1fca1c45725f349ce6e484e73f2df0ba0b8",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:162"
+      ]
+    },
+    {
+      "id": "kids-0114",
+      "source": "Age-safe application of removing harm; child is never told to handle glass.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "e624a580e1a4653c2a6b7baeccdfe177be0e8b84e891b27f60156e4453289625",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/muslim:35b"
+      ]
+    },
+    {
+      "id": "kids-0115",
+      "source": "Purification as half of faith; not an arithmetic grading rule for people.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "2fb5345c46f98c2e252b7a174d26c7bb85ef375a58d41d8db289a55c64911ccc",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/muslim:223"
+      ]
+    },
+    {
+      "id": "kids-0116",
+      "source": "Blessed Suhur meal; timing also cross-referenced with 2:187.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "7660e2deccaac2fc30465c37a9e2f9f4dc10bd4a88020e13963fff6b8403d6b5",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:1923",
+        "https://quran.com/2/187"
+      ]
+    },
+    {
+      "id": "kids-0117",
+      "source": "Iftar in report/chapter; sunset timing corroborated by 2:187.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "4146960189e03a7827b64f141563d4d958d83327a2a05ad6e2a22ca2617afa5e",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:1957",
+        "https://quran.com/2/187"
+      ]
+    },
+    {
+      "id": "kids-0118",
+      "source": "Avoid quarreling in Bukhari 1904; no instruction to endure bullying without help.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "8de772e2b59b804de41b3dcaaff5df7fd6949be46d4ac4a7fbf5c10a11ad34d3",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:1904"
+      ]
+    },
+    {
+      "id": "kids-0119",
+      "source": "Ramadan generosity in Bukhari 6.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "4693c2c4b787b007cc223427218a56326a7375faf98ace716b51c54c7d2acd62",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:6"
+      ]
+    },
+    {
+      "id": "kids-0120",
+      "source": "Qur'an review with Gabriel in Bukhari 6; established Jibril form follows glossary.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "18136d8034210a3b52c73bd51609bd302680e11caf4b6aea488336d99f8fd2e3",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:6"
+      ]
+    },
+    {
+      "id": "kids-0121",
+      "source": "Five principles explicitly enumerated in Bukhari 8.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "92c3ca6ba2f86e949927da9d6cd3f6f9f7cac5ccaed8c93b464eca14ba983799",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:8"
+      ]
+    },
+    {
+      "id": "kids-0122",
+      "source": "Cheerful face in Muslim 2626; not labelled as an obligatory monetary payment.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "176e64170ae8b4da215d59e6153f129cf585cf632cab03cb0480bbfac719b831",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/muslim:2626"
+      ]
+    },
+    {
+      "id": "kids-0123",
+      "source": "Good word is charity, Muslim 1009; distinguishes charity from cash alone.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "a5ef6bb9790d1ee04797d7fc48b82d2e6973e1275128c2755bccbe3f5fc7761b",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/muslim:1009"
+      ]
+    },
+    {
+      "id": "kids-0124",
+      "source": "Helping load luggage in Muslim 1009; contemporary application limited to safe ability.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "d2671c1421c6f919fe6f71419559d03d632c3c5648dfd608935032b50f7945cb",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/muslim:1009"
+      ]
+    },
+    {
+      "id": "kids-0125",
+      "source": "Fair settlement described as charity in Muslim 1009; no child asked to intervene in violence.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "8600d696a5fd8cd4c2a0ba50fae9b79662f83d3874db7051e7cc7a28aa49809a",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/muslim:1009"
+      ]
+    },
+    {
+      "id": "kids-0126",
+      "source": "Hira explicitly in Bukhari 3; Thawr distractor belongs to a different event.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "a88fdbfe798b8a9f72ea6c78008b3bad7b5e0e2ec0067152fe34c952993504fc",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:3"
+      ]
+    },
+    {
+      "id": "kids-0127",
+      "source": "Khadijah's reassurance in Bukhari 3; other women not misidentified as his wives.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "916a7f0069a227599554fe1fa6c18e169824911bc6938f7c2c1a01a7bfb8f56b",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:3"
+      ]
+    },
+    {
+      "id": "kids-0128",
+      "source": "Gabriel identified by Waraqa in Bukhari 3, also Ramadan account Bukhari 6.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "1364fb428b1f710bbe9b89bf656613d4615be542f58d3f7d99e6df3f2ee2a288",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:3"
+      ]
+    },
+    {
+      "id": "kids-0129",
+      "source": "Facilitate and give good tidings in Bukhari 69; no permission to invent religious rulings.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "27a40ab11e946b0687fae215a3703f5a260a6f02be6c3b859e8cab28deb47bef",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:69"
+      ]
+    },
+    {
+      "id": "kids-0130",
+      "source": "Affection towards Al-Hasan and mercy in Bukhari 5997; no forced physical contact instruction.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "ab2205b07e9141d46ebce04714c9e1b1e8345771db4db0561850aeff856296e5",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:5997"
+      ]
+    },
+    {
+      "id": "kids-0131",
+      "source": "Staff in 20:18 and transformation in 20:20; miracle, not ordinary human ability.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "fd1cd8502939beffda51fd56b63bece348de4e900a0fb38f679ff619ab4f5807",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/20/17-21"
+      ]
+    },
+    {
+      "id": "kids-0132",
+      "source": "Ibrahim identified in 21:69; explicit non-imitation warning.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "74e8d9f72c8be1809c60fd9f4e6fafeaaac3359febcc87b63fa6622e1d5b377a",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/21/69"
+      ]
+    },
+    {
+      "id": "kids-0133",
+      "source": "David/Psalms at end of 4:163; glossary keeps conventional Islamic names.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "94ba3c14073328048b5a002845a478a59c24f2853ec379b1a8a6b0505ef2829c",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/4/163"
+      ]
+    },
+    {
+      "id": "kids-0134",
+      "source": "Jesus and Gospel in 5:46; no claim about a specific modern edition.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "7d66884fc557f6f2df5a1efbd8bf147a8db168c926e49ab27c73b37871b8f124",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/5/46"
+      ]
+    },
+    {
+      "id": "kids-0135",
+      "source": "Hoopoe in 27:20 and Sulayman in context; threat in the next verse is not reproduced.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "3b158007253e8adb5f94bdb64c39bb7bc17a2791bc3a1304d6921228f3eeff91",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/27/20"
+      ]
+    },
+    {
+      "id": "kids-0136",
+      "source": "Self-control rather than overpowering others in Bukhari 6114; emotions not shamed.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "634d0089adcfad4c08226ea1eab7f81c93e509807b97433eedb571c4ad652c2b",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:6114"
+      ]
+    },
+    {
+      "id": "kids-0137",
+      "source": "Truthfulness in Bukhari 6094; punishment wording not reproduced.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "208b8e6f1c8ea9ea7ebaad0bffe30daf8601cf3cad2a79575e3efe6d60a7309b",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:6094"
+      ]
+    },
+    {
+      "id": "kids-0138",
+      "source": "Forgive/pardon in 24:22; no duty to remain in harmful situations.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "a4c7648a62093aeef7c07d32d87101e345a78d2b623e74e7e2a504962d352eac",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/24/22"
+      ]
+    },
+    {
+      "id": "kids-0139",
+      "source": "Truthful testimony even against close relations in 4:135; child-friendly application.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "7456dff2bb61d08e61d4da56b51a9ff3f3f9dd59f6d2a4ede3facb8945ae56c0",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/4/135"
+      ]
+    },
+    {
+      "id": "kids-0140",
+      "source": "Reconciliation in 49:10; safe adult intervention rather than child physical intervention.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "a745d988344a42e1763bee20a1ee83e78948e3e8b517ca637ef5108acf9f78ad",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/49/10"
+      ]
+    },
+    {
+      "id": "kids-0141",
+      "source": "Daybreak in 113:1; no disputed magic/medical interpretation included.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "7af3fda516d1bf6c78d2e81274885b1dc85993a0441943c1fd656a288fbbcaa8",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/113/1"
+      ]
+    },
+    {
+      "id": "kids-0142",
+      "source": "Guidance to straight path in 1:6, distinct from asking whom for help in 1:5.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "6baf53ed547f0eddf8db9f0c60a695f7f98b1aadc664ea48b9da5c9b9ec373ad",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/1/6"
+      ]
+    },
+    {
+      "id": "kids-0143",
+      "source": "Meal table in 5:112 and tafsir explicitly relates it to the Surah's name.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "f254a2676f5844fd999b0c44a61ac2066943650d71451c443f575f00ff9838cb",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/5/112"
+      ]
+    },
+    {
+      "id": "kids-0144",
+      "source": "Cow in 2:67; no graphic story detail reproduced.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "812ba48e687257b676839f70bf6492bcfc8897954ad14dba1e3044e65b0d517d",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/2/67"
+      ]
+    },
+    {
+      "id": "kids-0145",
+      "source": "Fig/olive in 95:1; no disputed symbolic location interpretation.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "2a9d64161c8ef1112debee1033d23fc208e8c3fbcb7b99edaf55f96bcd098c33",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/95/1"
+      ]
+    },
+    {
+      "id": "kids-0146",
+      "source": "Mention Allah's name, Bukhari 5376; Bismillah is standard wording, not a long quoted formula.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "6d543f49563c1bee6c91abf7cc3bcc51c7984d11efcaef117bb5957f63f2d77c",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:5376"
+      ]
+    },
+    {
+      "id": "kids-0147",
+      "source": "Right hand in Bukhari 5376; disability exception avoids shaming or coercion.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "b9094c11be193f5e3cc2d9248383c0583b59f6ea8f2baa3e89cf2a9ae1f3d896",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:5376"
+      ]
+    },
+    {
+      "id": "kids-0148",
+      "source": "Eat what is nearest, Bukhari 5376; limited to shared dish rather than all food service.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "979993b2ef6883abc9b8dcabc0ee6b81d24d23fd565daa9d2b0acaeb86b2293a",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://sunnah.com/bukhari:5376"
+      ]
+    },
+    {
+      "id": "kids-0149",
+      "source": "No entry without permission when nobody is home, 24:28; distinct from asking permission in 24:27.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "74423bde37aa9d070b37837da2b5c4126b4c54ffa3977b17e94acda5c2c4eb8b",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/24/28"
+      ]
+    },
+    {
+      "id": "kids-0150",
+      "source": "Application of impartial justice in 4:135; not presented as a verse specifically about games.",
+      "translation": "Agent compared the full TR/EN stem, four aligned options and explanation; no independent expert approval.",
+      "age": "Agent language review for 7–12; safety caveats added for sharp objects, fire, bullying, disability and physical conflict. No educator approval.",
+      "contentSha256": "c8ff5586c72a02bce98f0698a46a60bb56a35de36b54b4c4e7e5430cc8190675",
+      "date": "2026-12-06",
+      "evidenceUrls": [
+        "https://quran.com/4/135"
+      ]
     }
   ],
   "method": "Agent source/meaning/translation/reading-level comparison, not independent religious or educator certification. Source URLs do not themselves prove that a page was readable."

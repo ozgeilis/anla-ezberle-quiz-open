@@ -3,7 +3,7 @@
 Base: `main` / `84fbe5b`. Branch: `feat/premium-kids-20261206`.
 Target audience for the separate section: **7–12**, selected by the owner.
 
-**This is not a completed 4,000-question release.** There are 100 newly authored bilingual child candidates, 100 source/translation/language-compared records, and 0 pending records. The other 900 requested child questions have not been authored. The PR must remain draft. No independent religious expert or educator approval is claimed.
+**This is not a completed 4,000-question release.** There are 150 newly authored bilingual child candidates, 150 source/translation/language-compared records, and 0 pending records. The other 850 requested child questions have not been authored. The PR must remain draft. No independent religious expert or educator approval is claimed.
 
 ## Interface
 
@@ -17,17 +17,17 @@ Typography uses the existing **Manrope 400/500/600/700**, with no new font or na
 
 | Topic | Planned | Authored TR + EN | Source / meaning / language compared |
 |---|---:|---:|---:|
-| Faith | 100 | 10 | 10 |
-| Salah | 100 | 10 | 10 |
-| Cleanliness / Wudu | 100 | 10 | 10 |
-| Fasting / Ramadan | 100 | 10 | 10 |
-| Worship / Hajj / giving | 100 | 10 | 10 |
-| Prophet Muhammad's life | 100 | 10 | 10 |
-| Prophets | 100 | 10 | 10 |
-| Good character | 100 | 10 | 10 |
-| Qur'an | 100 | 10 | 10 |
-| Everyday kindness | 100 | 10 | 10 |
-| **Total** | **1,000** | **100** | **100** |
+| Faith | 100 | 15 | 15 |
+| Salah | 100 | 15 | 15 |
+| Cleanliness / Wudu | 100 | 15 | 15 |
+| Fasting / Ramadan | 100 | 15 | 15 |
+| Worship / Hajj / giving | 100 | 15 | 15 |
+| Prophet Muhammad's life | 100 | 15 | 15 |
+| Prophets | 100 | 15 | 15 |
+| Good character | 100 | 15 | 15 |
+| Qur'an | 100 | 15 | 15 |
+| Everyday kindness | 100 | 15 | 15 |
+| **Total** | **1,000** | **150** | **150** |
 
 `CONTENT-REVIEW.json` records each actual comparison. Every candidate contains a passage locator, a Turkish stem/four options/explanation and English counterparts. `kids-0001` etc. and one canonical `o1..o4` list are shared by both languages. Answer identity drift, duplicate stems, incomplete language data or references fail the audit. URL presence alone is not source verification. Failed/inaccessible source reads were not treated as verification.
 
@@ -50,10 +50,12 @@ Ad/Auth/SDK internals, 3,000-question snapshots and English catalogue, scoring/s
 - Responsive web at 320/390/768; light and dark examples. Native large-text, screen-reader and iOS/Android device acceptance remain pending.
 - Expo iOS/Android/web JavaScript export checks are **not** Xcode/Gradle compilation or real-device SDK acceptance. No IPA/AAB or store upload.
 
-Remaining: author the other 900 questions; complete full-bank source/answer/distractor/age/translation review; resolve whole-app mixed-audience privacy/ad gating; perform native acceptance using test ads. Only then prepare a reviewed production candidate. Main, the live site, stores, Android Alpha and live Supabase remain unchanged.
+Remaining: author the other 850 questions; complete full-bank source/answer/distractor/age/translation review; resolve whole-app mixed-audience privacy/ad gating; perform native acceptance using test ads. Only then prepare a reviewed production candidate. Main, the live site, stores, Android Alpha and live Supabase remain unchanged.
 
 CI environment note: the first category job stopped before running the UI test because `ubuntu-latest` resolved to 26.04, unsupported by the workflow's pinned Playwright 1.56.1. The four remaining browser workflows are pinned to Ubuntu 24.04, matching the already-pinned localization/content/settings/audio jobs. No SDK upgrade, permission change, test removal or live-system operation is involved. First failure: [job log](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/47664894664/job/146130513214). CI status must be read separately from local acceptance.
 
 CI follow-up: existing browser harnesses still expected 1,500 questions / v73, old settings row names and five empty-profile statistics, although main already uses 3,000 / v74 and hides unavailable statistics. The assertions now follow the current accessible labels and active-bank count; authentication, history, score and answer checks remain. The XP browser test exposed a real web accessibility gap: the profile progress bar now supplies explicit ARIA min/max/current/text values alongside the existing native accessibilityValue.
 
 Follow-up: the Home hero detail contains no question count in either language. Earlier screenshots are retained as layout evidence and predate this copy edit. The remaining 62 candidates in batch 001 were compared, with several child/English phrases clarified and chronology/context sources added. Full-text comparison hashes now fail the ordinary check if wording, option identity or references change without renewed review. This remains an agent review, not expert certification or a completed 1,000-question bank. Browser re-capture was unavailable because local browser access was disabled.
+
+Batch 002 adds 50 separately authored TR/EN records (five per topic). Primary passages were read before the source/translation/reading-level comparison; the ledger records each fact and exact content hash. Named Islamic concepts use the shared terminology. No copied long modern translation passages, new adult questions, changes to existing IDs or adult rewards are involved. The total remains 150/1,000, not a finished content release.

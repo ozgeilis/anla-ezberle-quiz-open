@@ -148,15 +148,16 @@ try {
             ),
           );
           assert.equal(new Set(accents.map((p) => p.edge)).size, 4);
+          const primaryAction = await btn(
+            p,
+            baseline
+              ? "Oyuna Başla"
+              : "Hemen Oyna, kategorilerden karışık 10 soru",
+          ).boundingBox();
           assert(
-            (
-              await btn(
-                p,
-                baseline
-                  ? "Oyuna Başla"
-                  : "Hemen Oyna, kategorilerden karışık 10 soru",
-              ).boundingBox()
-            ).height <= 54,
+            primaryAction.height >= 44 &&
+              primaryAction.height <= (baseline ? 54 : 64),
+            "Primary action keeps its touch target without dominating the screen",
           );
         }
         if (width === 390 && theme === "light" && state === "daily") {

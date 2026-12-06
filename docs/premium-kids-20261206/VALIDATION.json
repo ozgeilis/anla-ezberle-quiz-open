@@ -18,10 +18,10 @@
   "adultQuestions": 3000,
   "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
   "children": {
-    "authoredBilingual": 100,
-    "sourceTranslationLanguageCompared": 100,
+    "authoredBilingual": 150,
+    "sourceTranslationLanguageCompared": 150,
     "pendingReview": 0,
-    "notAuthored": 900,
+    "notAuthored": 850,
     "target": 1000,
     "independentExpertApproved": 0,
     "releaseGateExitCode": 1
@@ -43,10 +43,10 @@
   "finalChildViewSmoke": "catalogue, question, return challenge and adult return rendered after component extraction; 5 stored child rounds + adult 30 XP retained",
   "exportSourceCommit": "514867d9651fd012832511719679dc03ff4acd23",
   "followUp": {
-    "typeScript": "passed after explicit ARIA values and child text-node correction",
-    "eslint": "passed, zero warnings on changed files",
+    "typeScript": "passed after hero copy, score line-height and second 50-question bilingual batch",
+    "eslint": "passed, zero warnings on changed source/check files",
     "focusedTests": "13 passed: child integrity/history/gates and review-fingerprint drift, profile identity and contrast",
     "ci": "Follow GitHub Actions for the current PR head; browser harness expectations updated to existing main labels and v74.",
-    "browserRecapture": "not performed: local browser access disabled"
+    "browserRecapture": "not performed: local browser access disabled; earlier screenshots predate hero copy edit and batch 002"
   }
 }

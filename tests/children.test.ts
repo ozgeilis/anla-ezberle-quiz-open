@@ -9,6 +9,7 @@ import {
 import { auditChildQuestions } from "../src/content/children/audit";
 import {
   childQuestionPlayable,
+  childTopics,
   type ChildQuestion,
 } from "../src/content/children/model";
 import {
@@ -33,9 +34,14 @@ test("children content has distinct IDs, four aligned options and explicit revie
       error.includes("option identity drift"),
     ),
   );
-  assert.equal(audit.authored, 100);
+  assert.equal(audit.authored, 150);
   assert.equal(audit.releaseReady, false);
-  assert.equal(audit.playable, 100);
+  assert.equal(audit.playable, 150);
+  for (const topic of childTopics) {
+    const pool = playableChildQuestions.filter((q) => q.topic === topic);
+    assert.equal(pool.length, 15, `${topic}: reviewed batch coverage`);
+    assert.equal(new Set(createChildRound(pool, "en").ids).size, 10);
+  }
   const adultIds = new Set(questionsV74.map((q) => q.id));
   assert.ok(childQuestions.every((q) => !adultIds.has(q.id)));
   for (const q of childQuestions)
