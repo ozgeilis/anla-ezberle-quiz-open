@@ -35,12 +35,12 @@ test("children content has distinct IDs, four aligned options and explicit revie
       error.includes("option identity drift"),
     ),
   );
-  assert.equal(audit.authored, 250);
+  assert.equal(audit.authored, 400);
   assert.equal(audit.releaseReady, false);
-  assert.equal(audit.playable, 250);
+  assert.equal(audit.playable, 400);
   for (const topic of childTopics) {
     const pool = playableChildQuestions.filter((q) => q.topic === topic);
-    assert.equal(pool.length, 25, `${topic}: reviewed batch coverage`);
+    assert.equal(pool.length, 40, `${topic}: reviewed batch coverage`);
     assert.equal(new Set(createChildRound(pool, "en").ids).size, 10);
   }
   const adultIds = new Set(questionsV74.map((q) => q.id));

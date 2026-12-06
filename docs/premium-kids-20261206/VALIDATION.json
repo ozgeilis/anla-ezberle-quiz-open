@@ -18,10 +18,10 @@
   "adultQuestions": 3000,
   "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
   "children": {
-    "authoredBilingual": 250,
-    "sourceTranslationLanguageCompared": 250,
+    "authoredBilingual": 400,
+    "sourceTranslationLanguageCompared": 400,
     "pendingReview": 0,
-    "notAuthored": 750,
+    "notAuthored": 600,
     "target": 1000,
     "independentExpertApproved": 0,
     "releaseGateExitCode": 1
@@ -82,6 +82,54 @@
     "browserOrNativeAcceptanceForTheseBatches": "not performed",
     "lastObservedCi": {
       "source": "f48441c",
+      "completedWorkflows": 10,
+      "passed": 10,
+      "doesNotCertifyNewHead": true
+    }
+  },
+  "contentBatches005007": {
+    "addedBilingual": 150,
+    "authoredTotal": 400,
+    "comparedTotal": 400,
+    "perTopicCompared": 40,
+    "target": 1000,
+    "notAuthored": 600,
+    "independentExpertApproved": 0,
+    "typeScript": "passed",
+    "changedSourceEslint": "passed, zero warnings",
+    "childrenAudit": "passed, zero errors; releaseReady false",
+    "focusedTests": {
+      "passed": 7,
+      "failed": 0,
+      "scope": "400-record integrity, TR/EN keys, five rounds in memory per language, local history, editorial hash drift, localized attributions and adult-bank preservation"
+    },
+    "priorBatchByteChecks": [
+      {
+        "file": "src/content/children/batch-001.json",
+        "sha256": "c66e2fce1210f56d9115dc007bf53f744283b6376fbc52b00b7cd7e601f2ec41",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-002.json",
+        "sha256": "d387fda374b79c4dddc655888df0cd9ec7872514dde696f7512de24330939503",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-003.json",
+        "sha256": "2afbb0b1ee2edb9c335c0a1f2199d9eea345f361908fd3d972685425a8c7d69a",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-004.json",
+        "sha256": "d18b5cd7d8c6195eaaf2c3e7253d18475ca2e06a58203c7a953ddeeb13f10a2f",
+        "unchanged": true
+      }
+    ],
+    "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+    "releaseGateExitCode": 1,
+    "browserOrNativeAcceptanceForTheseBatches": "not performed",
+    "lastObservedCi": {
+      "source": "f2ef9de5e953465621587fc81f16b7223dff966a",
       "completedWorkflows": 10,
       "passed": 10,
       "doesNotCertifyNewHead": true
