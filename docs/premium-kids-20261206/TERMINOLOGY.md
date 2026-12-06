@@ -204,5 +204,27 @@
 | Birr                         | Goodness in faith, worship and character                                                           |
 | Nasihat                      | Nasihah (sincere counsel)                                                                          |
 | Müsrif                       | Wasteful; word learning, not a label for actual children                                           |
+| Selâm                        | As-Salam (free from imperfection, source of peace)                                                 |
+| Mü'min (ilâhî isim)          | Al-Mu'min (Giver of security; distinguish from a human believer)                                   |
+| Mukīt                        | Al-Muqit (Sustainer and Protector)                                                                 |
+| Vâsi‘                        | Al-Wasi (All-Encompassing; not bodily size)                                                        |
+| Şehîd (ilâhî isim)           | Ash-Shahid (Witness over all things)                                                               |
+| Sütre                        | Sutrah (barrier marking the space in front of a person praying)                                    |
+| Felâh                        | Falah (true success / salvation)                                                                   |
+| Vaaz                         | Wa'z (religious advice talk)                                                                       |
+| Hatip                        | Khatib (khutbah speaker)                                                                           |
+| Rıfk                         | Rifq (gentleness)                                                                                  |
+| Hilim                        | Hilm (thoughtful forbearance, not acceptance of abuse)                                             |
+| İstikamet                    | Istiqamah (steadfast uprightness)                                                                  |
+| Gufrâneke                    | Ghufranaka (I ask Your forgiveness)                                                                |
+| Tefe'ül                      | Fa'l (encouragement from a good word; not predictive magic)                                        |
+| Câmi‘ (ilâhî isim)           | Al-Jami (the Gatherer)                                                                             |
+| Bâkī                         | Al-Baqi (the Everlasting)                                                                          |
+| Vâris (ilâhî isim)           | Al-Warith (lasting true Owner, not a needy human inheritor)                                        |
+| Müheymin                     | Al-Muhaymin (watching over and governing creation)                                                 |
+| Müteâlî                      | Al-Muta'ali (supreme in glory and power, not physical height)                                      |
+| Seccade                      | Prayer mat; not a condition for every valid prayer                                                 |
+| Rahle                        | Rahl (book stand)                                                                                  |
+| Tahiyyetü'l-mescid           | Tahiyyat al-Masjid (mosque greeting prayer)                                                        |
 
 Use Arabic-derived prophet names consistently (Musa, Yusuf, Nuh, Ibrahim, etc.). Do not change a reference to match a more familiar English name. No invented hadith attribution or literal verse quotation is added. Explanations are original concise summaries, not authoritative translations. Child health is not subordinated to fasting practice; the learning introduction explicitly asks children to seek family help and avoid health risks. The remaining source and age review is recorded separately from authoring/translation completeness.

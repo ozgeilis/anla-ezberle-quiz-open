@@ -35,12 +35,12 @@ test("children content has distinct IDs, four aligned options and explicit revie
       error.includes("option identity drift"),
     ),
   );
-  assert.equal(audit.authored, 800);
+  assert.equal(audit.authored, 900);
   assert.equal(audit.releaseReady, false);
-  assert.equal(audit.playable, 800);
+  assert.equal(audit.playable, 900);
   for (const topic of childTopics) {
     const pool = playableChildQuestions.filter((q) => q.topic === topic);
-    assert.equal(pool.length, 80, `${topic}: reviewed batch coverage`);
+    assert.equal(pool.length, 90, `${topic}: reviewed batch coverage`);
     assert.equal(new Set(createChildRound(pool, "en").ids).size, 10);
   }
   const adultIds = new Set(questionsV74.map((q) => q.id));
@@ -223,6 +223,36 @@ test("child source labels retain locators in both languages without editorial st
       "tr",
     ),
     "Tirmizî 2035",
+  );
+  assert.equal(
+    childSourceLabel(
+      {
+        url: "https://sunnah.com/ibnmajah:2443",
+        locator: "Sunan Ibn Majah 2443; Sahih (Darussalam)",
+      },
+      "tr",
+    ),
+    "İbn Mâce 2443",
+  );
+  assert.equal(
+    childSourceLabel(
+      {
+        url: "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+        locator: "FDA — Safe Food Handling, Clean",
+      },
+      "tr",
+    ),
+    "FDA — Güvenli Gıda Hazırlama",
+  );
+  assert.equal(
+    childSourceLabel(
+      {
+        url: "https://www.mouthhealthy.org/all-topics-a-z/flossing",
+        locator: "ADA MouthHealthy — Flossing, children and tools",
+      },
+      "tr",
+    ),
+    "Amerikan Diş Hekimleri Birliği — Diş Arası Temizliği",
   );
   for (const question of childQuestions)
     for (const source of question.sources)

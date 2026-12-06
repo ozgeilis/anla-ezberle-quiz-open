@@ -1,6 +1,75 @@
 import type { Language } from "../../localization/language";
 import type { ChildQuestion } from "../../content/children/model";
 const encyclopediaTitles: Record<string, Record<Language, string>> = {
+  "https://islamansiklopedisi.org.tr/aise": { tr: "Âişe", en: "Aishah" },
+  "https://islamansiklopedisi.org.tr/baki--esma-i-husna": {
+    tr: "Bâkī",
+    en: "Al-Baqi",
+  },
+  "https://islamansiklopedisi.org.tr/beyyine-suresi": {
+    tr: "Beyyine Sûresi",
+    en: "Surah Al-Bayyinah",
+  },
+  "https://islamansiklopedisi.org.tr/cami--esma-i-husna": {
+    tr: "Câmi‘",
+    en: "Al-Jami",
+  },
+  "https://islamansiklopedisi.org.tr/ezan": { tr: "Ezan", en: "Adhan" },
+  "https://islamansiklopedisi.org.tr/fecr-suresi": {
+    tr: "Fecr Sûresi",
+    en: "Surah Al-Fajr",
+  },
+  "https://islamansiklopedisi.org.tr/hilim": { tr: "Hilim", en: "Forbearance" },
+  "https://islamansiklopedisi.org.tr/hulefa-yi-rasidin": {
+    tr: "Hulefâ-yi Râşidîn",
+    en: "The First Four Caliphs",
+  },
+  "https://islamansiklopedisi.org.tr/insan-suresi": {
+    tr: "İnsân Sûresi",
+    en: "Surah Al-Insan",
+  },
+  "https://islamansiklopedisi.org.tr/istikamet": {
+    tr: "İstikamet",
+    en: "Steadfast Uprightness",
+  },
+  "https://islamansiklopedisi.org.tr/maun-suresi": {
+    tr: "Mâûn Sûresi",
+    en: "Surah Al-Maun",
+  },
+  "https://islamansiklopedisi.org.tr/muheymin": {
+    tr: "Müheymin",
+    en: "Al-Muhaymin",
+  },
+  "https://islamansiklopedisi.org.tr/mukit": { tr: "Mukīt", en: "Al-Muqit" },
+  "https://islamansiklopedisi.org.tr/mumin--esma-i-husna": {
+    tr: "Mü'min (İlâhî İsim)",
+    en: "Al-Mu'min (Divine Name)",
+  },
+  "https://islamansiklopedisi.org.tr/mutaffifin-suresi": {
+    tr: "Mutaffifîn Sûresi",
+    en: "Surah Al-Mutaffifin",
+  },
+  "https://islamansiklopedisi.org.tr/muteali": {
+    tr: "Müteâlî",
+    en: "Al-Muta'ali",
+  },
+  "https://islamansiklopedisi.org.tr/rahle": { tr: "Rahle", en: "Book Stand" },
+  "https://islamansiklopedisi.org.tr/rifk": { tr: "Rıfk", en: "Gentleness" },
+  "https://islamansiklopedisi.org.tr/seccade": {
+    tr: "Seccade",
+    en: "Prayer Mat",
+  },
+  "https://islamansiklopedisi.org.tr/selam--esma-i-husna": {
+    tr: "Selâm (İlâhî İsim)",
+    en: "As-Salam (Divine Name)",
+  },
+  "https://islamansiklopedisi.org.tr/sutre": { tr: "Sütre", en: "Sutrah" },
+  "https://islamansiklopedisi.org.tr/tarik-suresi": {
+    tr: "Târık Sûresi",
+    en: "Surah At-Tariq",
+  },
+  "https://islamansiklopedisi.org.tr/vaaz": { tr: "Vaaz", en: "Wa'z" },
+  "https://islamansiklopedisi.org.tr/varis": { tr: "Vâris", en: "Al-Warith" },
   "https://islamansiklopedisi.org.tr/ay": { tr: "Ay", en: "The Moon" },
   "https://islamansiklopedisi.org.tr/hac": { tr: "Hac", en: "Hajj" },
   "https://islamansiklopedisi.org.tr/mina": { tr: "Mina", en: "Mina" },
@@ -578,6 +647,9 @@ export function childSourceLabel(
   const abuDawud = source.locator.match(/^Sunan Abi Dawud (\d+)/);
   if (abuDawud)
     return `${language === "tr" ? "Ebû Dâvûd" : "Sunan Abi Dawud"} ${abuDawud[1]}`;
+  const ibnMajah = source.locator.match(/^Sunan Ibn Majah (\d+)/);
+  if (ibnMajah)
+    return `${language === "tr" ? "İbn Mâce" : "Sunan Ibn Majah"} ${ibnMajah[1]}`;
   const encyclopediaTitle = encyclopediaTitles[source.url]?.[language];
   if (encyclopediaTitle)
     return `${language === "tr" ? "TDV İslâm Ansiklopedisi" : "TDV Encyclopaedia"} — ${encyclopediaTitle}`;
@@ -595,6 +667,29 @@ export function childSourceLabel(
     return language === "tr"
       ? "FDA — Meyve ve Sebze Temizliği"
       : "FDA — Cleaning Fruits and Vegetables";
+  if (
+    source.url ===
+    "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling"
+  )
+    return language === "tr"
+      ? "FDA — Güvenli Gıda Hazırlama"
+      : "FDA — Safe Food Handling";
+  const dentalTitle = {
+    "https://www.mouthhealthy.org/all-topics-a-z/brushing-your-teeth": {
+      tr: "Diş Fırçalama",
+      en: "Brushing Your Teeth",
+    },
+    "https://www.mouthhealthy.org/all-topics-a-z/flossing": {
+      tr: "Diş Arası Temizliği",
+      en: "Cleaning Between Teeth",
+    },
+    "https://www.mouthhealthy.org/all-topics-a-z/mouthguards": {
+      tr: "Ağız Koruyucular",
+      en: "Mouthguards",
+    },
+  }[source.url]?.[language];
+  if (dentalTitle)
+    return `${language === "tr" ? "Amerikan Diş Hekimleri Birliği" : "American Dental Association"} — ${dentalTitle}`;
   const healthTitle = healthSourceTitles[source.url]?.[language];
   if (healthTitle) return `CDC — ${healthTitle}`;
   if (

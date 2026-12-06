@@ -18,10 +18,10 @@
   "adultQuestions": 3000,
   "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
   "children": {
-    "authoredBilingual": 800,
-    "sourceTranslationLanguageCompared": 800,
+    "authoredBilingual": 900,
+    "sourceTranslationLanguageCompared": 900,
     "pendingReview": 0,
-    "notAuthored": 200,
+    "notAuthored": 100,
     "target": 1000,
     "independentExpertApproved": 0,
     "releaseGateExitCode": 1
@@ -364,6 +364,33 @@
     "browserOrNativeAcceptanceForTheseBatches": "not performed",
     "lastObservedCi": {
       "source": "a032a01a3484b688f0dd541eb80e52bb55d4515a",
+      "completedWorkflows": 10,
+      "passed": 10,
+      "doesNotCertifyNewHead": true
+    }
+  },
+  "contentBatches016017": {
+    "addedBilingual": 100,
+    "authoredTotal": 900,
+    "comparedTotal": 900,
+    "perTopicCompared": 90,
+    "notAuthored": 100,
+    "independentExpertApproved": 0,
+    "typeScript": "passed",
+    "changedSourceEslint": "passed, zero warnings",
+    "childrenAudit": "passed, zero errors; releaseReady false",
+    "focusedTests": {
+      "passed": 7,
+      "failed": 0,
+      "scope": "integrity, shared TR/EN keys, in-memory rounds, history, review fingerprints, localized attribution and adult-bank preservation"
+    },
+    "previousSource": "31dad97c51628b9b6e99d5a7e8e544c72cb675f3",
+    "previous800Records": "15 batch files byte-identical; first 800 ledger entries unchanged",
+    "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+    "releaseGateExitCode": 1,
+    "newNativeBrowserOrDeviceAcceptance": "not performed",
+    "lastObservedCi": {
+      "source": "31dad97c51628b9b6e99d5a7e8e544c72cb675f3",
       "completedWorkflows": 10,
       "passed": 10,
       "doesNotCertifyNewHead": true
