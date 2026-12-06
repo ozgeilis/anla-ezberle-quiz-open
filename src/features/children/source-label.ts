@@ -1,6 +1,9 @@
 import type { Language } from "../../localization/language";
 import type { ChildQuestion } from "../../content/children/model";
 const encyclopediaTitles: Record<string, Record<Language, string>> = {
+  "https://islamansiklopedisi.org.tr/ay": { tr: "Ay", en: "The Moon" },
+  "https://islamansiklopedisi.org.tr/hac": { tr: "Hac", en: "Hajj" },
+  "https://islamansiklopedisi.org.tr/mina": { tr: "Mina", en: "Mina" },
   "https://islamansiklopedisi.org.tr/abbas--sahabi": {
     tr: "Abbas",
     en: "Abbas",
@@ -239,6 +242,90 @@ const encyclopediaTitles: Record<string, Record<Language, string>> = {
     tr: "Necm Sûresi",
     en: "Surah An-Najm",
   },
+  "https://islamansiklopedisi.org.tr/ahid": {
+    tr: "Ahid ve Ahde Vefa",
+    en: "Covenants and Faithfulness",
+  },
+  "https://islamansiklopedisi.org.tr/ala-suresi": {
+    tr: "A‘lâ Sûresi",
+    en: "Surah Al-Ala",
+  },
+  "https://islamansiklopedisi.org.tr/alak-suresi": {
+    tr: "Alak Sûresi",
+    en: "Surah Al-Alaq",
+  },
+  "https://islamansiklopedisi.org.tr/asr-suresi": {
+    tr: "Asr Sûresi",
+    en: "Surah Al-Asr",
+  },
+  "https://islamansiklopedisi.org.tr/asura": { tr: "Âşûrâ", en: "Ashura" },
+  "https://islamansiklopedisi.org.tr/ayetul-kursi": {
+    tr: "Âyetü’l-Kürsî",
+    en: "Ayat al-Kursi",
+  },
+  "https://islamansiklopedisi.org.tr/beled-suresi": {
+    tr: "Beled Sûresi",
+    en: "Surah Al-Balad",
+  },
+  "https://islamansiklopedisi.org.tr/darulerkam": {
+    tr: "Dârülerkam",
+    en: "Dar al-Arqam",
+  },
+  "https://islamansiklopedisi.org.tr/hafsa": { tr: "Hafsa", en: "Hafsa" },
+  "https://islamansiklopedisi.org.tr/haset": {
+    tr: "Haset ve Gıpta",
+    en: "Envy and Positive Emulation",
+  },
+  "https://islamansiklopedisi.org.tr/iman": { tr: "İman", en: "Faith" },
+  "https://islamansiklopedisi.org.tr/islam": { tr: "İslâm", en: "Islam" },
+  "https://islamansiklopedisi.org.tr/kabe": { tr: "Kâbe", en: "The Kaaba" },
+  "https://islamansiklopedisi.org.tr/muavvizeteyn": {
+    tr: "Muavvizeteyn",
+    en: "Al-Muawwidhatayn",
+  },
+  "https://islamansiklopedisi.org.tr/musamaha#1": {
+    tr: "Müsamaha",
+    en: "Tolerance",
+  },
+  "https://islamansiklopedisi.org.tr/muzdelife": {
+    tr: "Müzdelife",
+    en: "Muzdalifah",
+  },
+  "https://islamansiklopedisi.org.tr/namazgah": {
+    tr: "Namazgâh",
+    en: "Outdoor Prayer Place",
+  },
+  "https://islamansiklopedisi.org.tr/nemime": {
+    tr: "Nemîme",
+    en: "Malicious Tale-carrying",
+  },
+  "https://islamansiklopedisi.org.tr/rebiulevvel": {
+    tr: "Rebîülevvel",
+    en: "Rabi al-Awwal",
+  },
+  "https://islamansiklopedisi.org.tr/riya": { tr: "Riya", en: "Showing Off" },
+  "https://islamansiklopedisi.org.tr/rusvet": { tr: "Rüşvet", en: "Bribery" },
+  "https://islamansiklopedisi.org.tr/sadirvan": {
+    tr: "Şadırvan",
+    en: "Ablution Fountain",
+  },
+  "https://islamansiklopedisi.org.tr/saf": { tr: "Saf", en: "Rows in Salah" },
+  "https://islamansiklopedisi.org.tr/safer": { tr: "Safer", en: "Safar" },
+  "https://islamansiklopedisi.org.tr/selam": { tr: "Selam", en: "Greetings" },
+  "https://islamansiklopedisi.org.tr/seyma": { tr: "Şeymâ", en: "Shayma" },
+  "https://islamansiklopedisi.org.tr/suffe": { tr: "Suffe", en: "The Suffah" },
+  "https://islamansiklopedisi.org.tr/teenni": {
+    tr: "Teennî",
+    en: "Deliberation",
+  },
+  "https://islamansiklopedisi.org.tr/tevbe-suresi": {
+    tr: "Tevbe Sûresi",
+    en: "Surah At-Tawbah",
+  },
+  "https://islamansiklopedisi.org.tr/ummu-eymen": {
+    tr: "Ümmü Eymen",
+    en: "Umm Ayman",
+  },
 };
 const healthSourceTitles: Record<string, Record<Language, string>> = {
   "https://www.cdc.gov/hygiene/about/coughing-and-sneezing.html": {
@@ -249,6 +336,15 @@ const healthSourceTitles: Record<string, Record<Language, string>> = {
     tr: "El Yıkama",
     en: "Handwashing",
   },
+  "https://www.cdc.gov/hygiene/about/hair-and-scalp-hygiene.html": {
+    tr: "Saç ve Saç Derisi Temizliği",
+    en: "Hair and Scalp Hygiene",
+  },
+  "https://www.cdc.gov/hygiene/about/when-and-how-to-clean-and-disinfect-your-home.html":
+    {
+      tr: "Ev Temizliği ve Güvenli Ürün Kullanımı",
+      en: "Home Cleaning and Safe Product Use",
+    },
   "https://www.cdc.gov/oral-health/about/index.html": {
     tr: "Ağız Sağlığı",
     en: "Oral Health",
@@ -280,7 +376,7 @@ export function childSourceLabel(
         : `Sahih ${hadith[1]}`;
     return `${book} ${hadith[2]}`;
   }
-  const tirmidhi = source.locator.match(/^Jami' at-Tirmidhi (\d+)/);
+  const tirmidhi = source.locator.match(/^Jami'? at-Tirmidhi (\d+)/);
   if (tirmidhi)
     return `${language === "tr" ? "Tirmizî" : "Jami' at-Tirmidhi"} ${tirmidhi[1]}`;
   const abuDawud = source.locator.match(/^Sunan Abi Dawud (\d+)/);
@@ -316,5 +412,9 @@ export function childSourceLabel(
     return language === "tr"
       ? "Hac ve Umre Bakanlığı — Sa'y"
       : "Ministry of Hajj and Umrah — Sa'i";
+  if (source.url === "https://saudipedia.com/en/holy-makkah-municipality")
+    return language === "tr"
+      ? "Suudi Ansiklopedisi — Mekke Belediyesi"
+      : "Saudipedia — Holy Makkah Municipality";
   return source.locator.split(/[;·]/)[0]!.trim();
 }

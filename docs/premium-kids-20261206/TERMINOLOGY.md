@@ -99,5 +99,50 @@
 | Nisab                        | Nisab (wealth threshold); no unreviewed currency amount                                            |
 | İstincâ                      | Istinja (personal cleaning after using the toilet)                                                 |
 | Kanaat                       | Contentment; never a reason to ignore basic needs or accept harm                                   |
+| İman / Mümin                 | Iman (faith) / Mumin (believer)                                                                    |
+| Müslüman                     | Muslim                                                                                             |
+| Saf                          | Saff (a row in Salah)                                                                              |
+| Fıtrat                       | Fitrah; name the hygiene context without reducing the entire concept to grooming                   |
+| Takva                        | Taqwa (mindful responsibility towards Allah)                                                       |
+| Şavt                         | Shawt (one circuit in Tawaf)                                                                       |
+| Suffe                        | The Suffah                                                                                         |
+| Dârülerkam                   | Dar al-Arqam                                                                                       |
+| Şeymâ                        | Shayma                                                                                             |
+| Riya                         | Riya (showing off); public good deeds are not automatically insincere                              |
+| Gıpta                        | Ghibtah (positive emulation without wishing another to lose a blessing)                            |
+| Âşûrâ                        | Ashura                                                                                             |
+| Muavvizeteyn                 | Al-Muawwidhatayn (Al-Falaq and An-Nas, not a three-Surah grouping)                                 |
+| Ganî                         | Al-Ghani (the Self-Sufficient)                                                                     |
+| Mücîb                        | Al-Mujib (the One who answers prayers); no instant-outcome guarantee                               |
+| Tevvâb                       | At-Tawwab (the One who accepts repentance)                                                         |
+| Vehhâb                       | Al-Wahhab (the Giver)                                                                              |
+| Berr                         | Al-Barr (the Most Kind)                                                                            |
+| Hadesten taharet             | Ritual purification; no judgement of personal worth                                                |
+| Necasetten taharet           | Purification from physical impurities                                                              |
+| Safer                        | Safar                                                                                              |
+| Rebîülevvel                  | Rabi al-Awwal                                                                                      |
+| Hacı                         | Hajji                                                                                              |
+| Kasvâ                        | Al-Qaswa                                                                                           |
+| Rukıyye                      | Ruqayyah                                                                                           |
+| Ümmü Külsûm                  | Umm Kulthum                                                                                        |
+| Müsamaha                     | Musamaha (tolerance); not accepting harm                                                           |
+| Cezâkellahu hayran           | Jazak Allahu khayran (may Allah reward you with good)                                              |
+| Selâmün aleyküm              | Assalamu alaykum (peace be upon you)                                                               |
+| Hak                          | Al-Haqq (the Truth)                                                                                |
+| Bedî‘                        | Al-Badi (the Originator)                                                                           |
+| Velî                         | Al-Wali (the Protector)                                                                            |
+| Hâdî                         | Al-Hadi (the Guide)                                                                                |
+| Kavî                         | Al-Qawi (perfect strength without a bodily description)                                            |
+| İstihare                     | Istikhara (seeking good in a decision); no compulsory dream or fortune-telling                     |
+| Kuşluk / Duha                | Duha / forenoon prayer                                                                             |
+| Teheccüd                     | Tahajjud / night prayer                                                                            |
+| Namazgâh                     | Namazgah (outdoor prayer place)                                                                    |
+| Şadırvan                     | Shadirvan (ablution fountain)                                                                      |
+| Hafsa                        | Hafsa                                                                                              |
+| Ümmü Eymen                   | Umm Ayman (caregiver, distinct from Halimah)                                                       |
+| Nemîme                       | Namimah (malicious tale-carrying); does not include reporting harm for help                        |
+| Ahde vefa                    | Faithfulness to proper promises; no obligation to keep harmful secrets                             |
+| Teennî                       | Ta'anni (deliberation); never delay emergency help                                                 |
+| Yerhamükellah                | Yarhamuk Allah (may Allah have mercy on you)                                                       |
 
 Use Arabic-derived prophet names consistently (Musa, Yusuf, Nuh, Ibrahim, etc.). Do not change a reference to match a more familiar English name. No invented hadith attribution or literal verse quotation is added. Explanations are original concise summaries, not authoritative translations. Child health is not subordinated to fasting practice; the learning introduction explicitly asks children to seek family help and avoid health risks. The remaining source and age review is recorded separately from authoring/translation completeness.

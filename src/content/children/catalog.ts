@@ -8,6 +8,9 @@ import batch006 from "./batch-006.json";
 import batch007 from "./batch-007.json";
 import batch008 from "./batch-008.json";
 import batch009 from "./batch-009.json";
+import batch010 from "./batch-010.json";
+import batch011 from "./batch-011.json";
+import batch012 from "./batch-012.json";
 export const childQuestions = [
   ...batch001,
   ...batch002,
@@ -18,6 +21,9 @@ export const childQuestions = [
   ...batch007,
   ...batch008,
   ...batch009,
+  ...batch010,
+  ...batch011,
+  ...batch012,
 ] as unknown as readonly ChildQuestion[];
 export const playableChildQuestions = childQuestions.filter(
   childQuestionPlayable,

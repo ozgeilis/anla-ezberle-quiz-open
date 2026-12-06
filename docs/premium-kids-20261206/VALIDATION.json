@@ -18,10 +18,10 @@
   "adultQuestions": 3000,
   "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
   "children": {
-    "authoredBilingual": 500,
-    "sourceTranslationLanguageCompared": 500,
+    "authoredBilingual": 650,
+    "sourceTranslationLanguageCompared": 650,
     "pendingReview": 0,
-    "notAuthored": 500,
+    "notAuthored": 350,
     "target": 1000,
     "independentExpertApproved": 0,
     "releaseGateExitCode": 1
@@ -195,6 +195,83 @@
     "browserOrNativeAcceptanceForTheseBatches": "not performed",
     "lastObservedCi": {
       "source": "dc87e5526946749e8e261ee891a325c15966f365",
+      "completedWorkflows": 10,
+      "passed": 10,
+      "doesNotCertifyNewHead": true
+    }
+  },
+  "contentBatches010012": {
+    "addedBilingual": 150,
+    "authoredTotal": 650,
+    "comparedTotal": 650,
+    "perTopicCompared": 65,
+    "target": 1000,
+    "notAuthored": 350,
+    "independentExpertApproved": 0,
+    "typeScript": "passed",
+    "changedSourceEslint": "passed, zero warnings",
+    "childrenAudit": "passed, zero errors; releaseReady false",
+    "focusedTests": {
+      "passed": 7,
+      "failed": 0,
+      "scope": "650-record integrity, TR/EN keys, five ten-question rounds in memory per language, local history, editorial hash drift, localized attributions and adult-bank preservation"
+    },
+    "previousSource": "06d96d47657f5fe1ddb90851f2cfba85b2639807",
+    "priorBatchByteChecks": [
+      {
+        "file": "src/content/children/batch-001.json",
+        "sha256": "c66e2fce1210f56d9115dc007bf53f744283b6376fbc52b00b7cd7e601f2ec41",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-002.json",
+        "sha256": "d387fda374b79c4dddc655888df0cd9ec7872514dde696f7512de24330939503",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-003.json",
+        "sha256": "2afbb0b1ee2edb9c335c0a1f2199d9eea345f361908fd3d972685425a8c7d69a",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-004.json",
+        "sha256": "d18b5cd7d8c6195eaaf2c3e7253d18475ca2e06a58203c7a953ddeeb13f10a2f",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-005.json",
+        "sha256": "c5b74892c908953c8333126a6f53b370638f3ae866c14c9d4f78f74f54d5199c",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-006.json",
+        "sha256": "cdacb8d73030a825db4d9d2c3221cac672848f73d20fdfb8a2130c8bcb1a64af",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-007.json",
+        "sha256": "19aea6b5ee59bc2ecad61216d06ea88bac171353eca3ecbecf6fda2fed1905f4",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-008.json",
+        "sha256": "00ac4676ad9640b6eb67a903c03ba6b6466955f7739893bd330636613e292aea",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-009.json",
+        "sha256": "6680db8fdfda36231323473dd48d2a944d8ad6e12f0d6fb687e8f3d04b136eeb",
+        "unchanged": true
+      }
+    ],
+    "prior500EditorialEntries": "unchanged",
+    "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+    "ids": "kids-0001 through kids-0650; unique and consecutive",
+    "releaseGateExitCode": 1,
+    "releaseGateReason": "target of 1,000 source/translation/language-compared candidates incomplete",
+    "browserOrNativeAcceptanceForTheseBatches": "not performed",
+    "lastObservedCi": {
+      "source": "06d96d47657f5fe1ddb90851f2cfba85b2639807",
       "completedWorkflows": 10,
       "passed": 10,
       "doesNotCertifyNewHead": true
