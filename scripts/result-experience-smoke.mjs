@@ -32,7 +32,7 @@ const browser = await chromium.launch({
 });
 try {
   const ctx = await browser.newContext({
-        locale: "tr-TR",
+    locale: "tr-TR",
     viewport: { width: 390, height: 844 },
     colorScheme: "light",
     reducedMotion: "reduce",
@@ -45,7 +45,10 @@ try {
   await page.getByTestId("studio-intro").waitFor();
   await page.screenshot({ path: join(root, "studio-cold-start.png") });
   await page
-    .getByRole("button", { name: "Oyuna Başla", exact: true })
+    .getByRole("button", {
+      name: "Hemen Oyna, kategorilerden karışık 10 soru",
+      exact: true,
+    })
     .waitFor();
   const history = [];
   for (const [right, title, tier] of [
@@ -140,7 +143,10 @@ try {
     .getByRole("button", { name: "Ana Sayfaya Dön", exact: true })
     .click();
   await page
-    .getByRole("button", { name: "Oyuna Başla", exact: true })
+    .getByRole("button", {
+      name: "Hemen Oyna, kategorilerden karışık 10 soru",
+      exact: true,
+    })
     .waitFor();
   assert.equal(
     await page.getByTestId("studio-intro").count(),
@@ -157,7 +163,7 @@ try {
   assert.equal(await cards.count(), 6);
   assert.equal(
     Object.keys(answers).length,
-    1500,
+    3000,
     "Canonical bank remains complete",
   );
   for (const card of await cards.all()) {

@@ -156,6 +156,10 @@ export function PlayerIdentityCard({
           accessible
           accessibilityRole="progressbar"
           accessibilityLabel={tr("player.levelProgress")}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={p.levelPercent}
+          aria-valuetext={xpText}
           accessibilityValue={{
             min: 0,
             max: 100,

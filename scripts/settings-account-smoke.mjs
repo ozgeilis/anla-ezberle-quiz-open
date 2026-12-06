@@ -55,7 +55,17 @@ async function shot(page, name) {
   assert(sizes.width <= sizes.screen + 2, `${name}: horizontal overflow`);
   await page.screenshot({ path: join(root, `${name}.png`) });
 }
-const button = (page, name) => page.getByRole("button", { name, exact: true });
+const settingsMenuNames = {
+  Profil: "Profil detaylarını aç",
+  Ses: /^Ses, (Açık|Kapalı)$/,
+  Tema: /^Tema, (Açık|Koyu|Sistem)$/,
+  Hesap: /^Hesap, (Bağlı|Misafir)$/,
+};
+const button = (page, name) =>
+  page.getByRole("button", {
+    name: settingsMenuNames[name] ?? name,
+    exact: true,
+  });
 const closeFeedback = async (page) => {
   await page
     .getByRole("dialog")

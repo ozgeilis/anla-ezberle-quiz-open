@@ -41,7 +41,7 @@ try {
     for (const theme of ["light", "dark"])
       for (const populated of [false, true]) {
         const ctx = await browser.newContext({
-        locale: "tr-TR",
+          locale: "tr-TR",
           viewport: { width, height: 844 },
           colorScheme: theme,
           reducedMotion: "reduce",
@@ -83,7 +83,7 @@ try {
         await p.getByTestId("studio-intro").waitFor({ state: "hidden" });
         assert.equal(
           await p.locator('[data-testid^="profile-stat-"]').count(),
-          5,
+          populated ? 5 : 3,
         );
         if (populated) {
           await p.getByText("@bilgi_yolculugu_2026", { exact: true }).waitFor();
@@ -105,7 +105,12 @@ try {
             0,
           );
         } else {
-          await p.getByText("Henüz belirlenmedi", { exact: true }).waitFor();
+          await p
+            .getByText(
+              "İlk turunu tamamladığında doğruluk ve favori kategorin burada görünür.",
+              { exact: true },
+            )
+            .waitFor();
           assert.equal(
             await p.getByRole("button", { name: /rozet detayını aç$/ }).count(),
             0,
@@ -136,7 +141,7 @@ try {
         await ctx.close();
       }
   const ctx = await browser.newContext({
-        locale: "tr-TR",
+    locale: "tr-TR",
     viewport: { width: 320, height: 844 },
     reducedMotion: "reduce",
   });
