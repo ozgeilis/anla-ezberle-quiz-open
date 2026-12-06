@@ -35,12 +35,12 @@ test("children content has distinct IDs, four aligned options and explicit revie
       error.includes("option identity drift"),
     ),
   );
-  assert.equal(audit.authored, 650);
+  assert.equal(audit.authored, 800);
   assert.equal(audit.releaseReady, false);
-  assert.equal(audit.playable, 650);
+  assert.equal(audit.playable, 800);
   for (const topic of childTopics) {
     const pool = playableChildQuestions.filter((q) => q.topic === topic);
-    assert.equal(pool.length, 65, `${topic}: reviewed batch coverage`);
+    assert.equal(pool.length, 80, `${topic}: reviewed batch coverage`);
     assert.equal(new Set(createChildRound(pool, "en").ids).size, 10);
   }
   const adultIds = new Set(questionsV74.map((q) => q.id));
@@ -226,9 +226,20 @@ test("child source labels retain locators in both languages without editorial st
   );
   for (const question of childQuestions)
     for (const source of question.sources)
-      for (const language of ["tr", "en"] as const)
+      for (const language of ["tr", "en"] as const) {
+        const label = childSourceLabel(source, language);
         assert.doesNotMatch(
-          childSourceLabel(source, language),
+          label,
           /compared|unavailable|pending|source text|passage|search-indexed/i,
         );
+        if (source.url.startsWith("https://islamansiklopedisi.org.tr/"))
+          assert.ok(
+            label.startsWith(
+              language === "tr"
+                ? "TDV İslâm Ansiklopedisi — "
+                : "TDV Encyclopaedia — ",
+            ),
+            `${question.id}: ${language} attribution must not fall back to editorial metadata`,
+          );
+      }
 });

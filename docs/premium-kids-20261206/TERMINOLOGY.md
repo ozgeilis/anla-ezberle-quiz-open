@@ -144,5 +144,65 @@
 | Ahde vefa                    | Faithfulness to proper promises; no obligation to keep harmful secrets                             |
 | Teennî                       | Ta'anni (deliberation); never delay emergency help                                                 |
 | Yerhamükellah                | Yarhamuk Allah (may Allah have mercy on you)                                                       |
+| Mikâil                       | Mikail                                                                                             |
+| İsrafil                      | Israfil                                                                                            |
+| Sahifeler                    | Scriptures; Suhuf where teaching the Arabic term                                                   |
+| Âmin                         | Amin; devotional request for acceptance, no guaranteed instant outcome                             |
+| Rebîülâhir / Rebîüssânî      | Rabi al-Akhir / Rabi al-Thani                                                                      |
+| Cemâziyelevvel               | Jumada al-Ula                                                                                      |
+| Cemâziyelâhir                | Jumada al-Akhirah                                                                                  |
+| Receb                        | Rajab                                                                                              |
+| Kisve                        | Kiswah (the Kaaba covering)                                                                        |
+| Arefe                        | Arafah                                                                                             |
+| Remy-i cimâr                 | Ramy al-Jimar; designated Hajj rite, no child stone-throwing exercise                              |
+| Edep                         | Adab (good conduct)                                                                                |
+| Cömertlik                    | Generosity; voluntary and proportionate                                                            |
+| Cimrilik                     | Miserliness; distinct from poverty or prudent boundaries                                           |
+| Suizan                       | Suizan / unfounded negative suspicion; do not dismiss real danger                                  |
+| Hüsnüzan                     | Husn al-zann / thinking well of others; do not ignore warning signs                                |
+| Kerîm                        | Al-Karim (the Most Generous)                                                                       |
+| Fettâh                       | Al-Fattah; preserve verse-specific judging meaning alongside other valid meanings                  |
+| Kebîr                        | Al-Kabir (the All-Great); no bodily size                                                           |
+| Bâri‘                        | Al-Bari (bringing creation into being)                                                             |
+| Rakîb                        | Ar-Raqib (the Ever Watchful)                                                                       |
+| Afiyet                       | Afiyah (wellbeing / safety); no medical outcome promise                                            |
+| Kazâ                         | Qada (making up worship)                                                                           |
+| Edâ                          | Ada (proper performance within the appointed time)                                                 |
+| Mahya                        | Mahya / Ramadan illuminations; cultural practice, not required worship                             |
+| Tehlil                       | Tahlil                                                                                             |
+| Tilavet                      | Tilawah (careful Qur'an recitation)                                                                |
+| Sâlih amel                   | Righteous deeds                                                                                    |
+| Şükür secdesi                | Prostration of gratitude                                                                           |
+| Sıddîk                       | As-Siddiq                                                                                          |
+| Fârûk                        | Al-Faruq                                                                                           |
+| Zü'n-nûreyn                  | Dhu al-Nurayn                                                                                      |
+| Selmân-ı Fârisî              | Salman al-Farisi                                                                                   |
+| Ebû Hüreyre                  | Abu Hurayrah                                                                                       |
+| Zünnûn                       | Dhun-Nun (title referring to Yunus); do not invent a species or physical form                      |
+| Hanîf                        | Hanif (upright devotion to Allah alone)                                                            |
+| Havvâ                        | Hawwa; tradition-scoped, not explicitly named in the Qur'an                                        |
+| Zulüm                        | Zulm (wrongdoing / injustice)                                                                      |
+| Azim / Kararlılık            | Azm (resolve); distinguish from a divine-name context                                              |
+| Mâlikü'l-mülk                | Malik al-Mulk                                                                                      |
+| Mucize                       | Miracle; Prophet-confirming sign, not a child imitation exercise                                   |
+| Raûf                         | Ar-Rauf                                                                                            |
+| Hamîd                        | Al-Hamid (the Praiseworthy)                                                                        |
+| İstiğfar                     | Istighfar                                                                                          |
+| İstiâze                      | Isti'adhah (seeking refuge with Allah)                                                             |
+| Havkale                      | Hawqalah; preserve effort and practical help                                                       |
+| Visâl                        | Wisal (joining fasts without the night break); not a child challenge                               |
+| Külliye                      | Kulliye (a complex of complementary public-service buildings)                                      |
+| İmaret                       | Imaret; charitable kitchen in the specified Ottoman context                                        |
+| Sebil                        | Sebil (drinking-water facility)                                                                    |
+| Medrese                      | Madrasa                                                                                            |
+| Hat                          | Islamic calligraphy                                                                                |
+| Ümmehâtü'l-müminîn           | Mothers of the Believers; honorific, not biological parentage                                      |
+| İsrâil                       | Israil; historical name of Yaqub, no modern-state inference                                        |
+| Hâcer                        | Hajar                                                                                              |
+| Sâre                         | Sarah                                                                                              |
+| Recâ                         | Raja (hope in Allah's mercy)                                                                       |
+| Birr                         | Goodness in faith, worship and character                                                           |
+| Nasihat                      | Nasihah (sincere counsel)                                                                          |
+| Müsrif                       | Wasteful; word learning, not a label for actual children                                           |
 
 Use Arabic-derived prophet names consistently (Musa, Yusuf, Nuh, Ibrahim, etc.). Do not change a reference to match a more familiar English name. No invented hadith attribution or literal verse quotation is added. Explanations are original concise summaries, not authoritative translations. Child health is not subordinated to fasting practice; the learning introduction explicitly asks children to seek family help and avoid health risks. The remaining source and age review is recorded separately from authoring/translation completeness.

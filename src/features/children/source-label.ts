@@ -326,8 +326,204 @@ const encyclopediaTitles: Record<string, Record<Language, string>> = {
     tr: "Ümmü Eymen",
     en: "Umm Ayman",
   },
+  "https://islamansiklopedisi.org.tr/amel": {
+    tr: "Amel ve Sâlih Amel",
+    en: "Actions and Righteous Deeds",
+  },
+  "https://islamansiklopedisi.org.tr/amin": { tr: "Âmin", en: "Amin" },
+  "https://islamansiklopedisi.org.tr/arefe": {
+    tr: "Arefe",
+    en: "The Day of Arafah",
+  },
+  "https://islamansiklopedisi.org.tr/azim": {
+    tr: "Azim ve Kararlılık",
+    en: "Resolve and Determination",
+  },
+  "https://islamansiklopedisi.org.tr/cemaziyelevvel": {
+    tr: "Cemâziyelevvel ve Cemâziyelâhir",
+    en: "The Jumada Months",
+  },
+  "https://islamansiklopedisi.org.tr/cemre": {
+    tr: "Cemreler",
+    en: "The Jamarat",
+  },
+  "https://islamansiklopedisi.org.tr/cimrilik": {
+    tr: "Cimrilik",
+    en: "Miserliness",
+  },
+  "https://islamansiklopedisi.org.tr/comertlik": {
+    tr: "Cömertlik",
+    en: "Generosity",
+  },
+  "https://islamansiklopedisi.org.tr/dua": { tr: "Dua", en: "Supplication" },
+  "https://islamansiklopedisi.org.tr/ebu-bekir": {
+    tr: "Ebû Bekir",
+    en: "Abu Bakr",
+  },
+  "https://islamansiklopedisi.org.tr/ebu-hureyre": {
+    tr: "Ebû Hüreyre",
+    en: "Abu Hurayrah",
+  },
+  "https://islamansiklopedisi.org.tr/edep": {
+    tr: "Edep",
+    en: "Adab and Good Conduct",
+  },
+  "https://islamansiklopedisi.org.tr/enbiya-suresi": {
+    tr: "Enbiyâ Sûresi",
+    en: "Surah Al-Anbiya",
+  },
+  "https://islamansiklopedisi.org.tr/feth-suresi": {
+    tr: "Feth Sûresi",
+    en: "Surah Al-Fath",
+  },
+  "https://islamansiklopedisi.org.tr/fidye": { tr: "Fidye", en: "Fidyah" },
+  "https://islamansiklopedisi.org.tr/havva": { tr: "Havvâ", en: "Hawwa" },
+  "https://islamansiklopedisi.org.tr/imsak": { tr: "İmsak", en: "Imsak" },
+  "https://islamansiklopedisi.org.tr/kaza--ibadet": {
+    tr: "İbadette Kazâ",
+    en: "Making Up Worship",
+  },
+  "https://islamansiklopedisi.org.tr/mahya--ramazan": {
+    tr: "Ramazan Mahyası",
+    en: "Ramadan Illuminations",
+  },
+  "https://islamansiklopedisi.org.tr/mescid-i-aksa": {
+    tr: "Mescid-i Aksâ",
+    en: "Al-Masjid Al-Aqsa",
+  },
+  "https://islamansiklopedisi.org.tr/nisa-suresi": {
+    tr: "Nisâ Sûresi",
+    en: "Surah An-Nisa",
+  },
+  "https://islamansiklopedisi.org.tr/omer": { tr: "Ömer", en: "Umar" },
+  "https://islamansiklopedisi.org.tr/osman": { tr: "Osman", en: "Uthman" },
+  "https://islamansiklopedisi.org.tr/receb": { tr: "Receb", en: "Rajab" },
+  "https://islamansiklopedisi.org.tr/secde-suresi": {
+    tr: "Secde Sûresi",
+    en: "Surah As-Sajdah",
+  },
+  "https://islamansiklopedisi.org.tr/selman-i-farisi": {
+    tr: "Selmân-ı Fârisî",
+    en: "Salman al-Farisi",
+  },
+  "https://islamansiklopedisi.org.tr/tilavet": { tr: "Tilavet", en: "Tilawah" },
+  "https://islamansiklopedisi.org.tr/zan": {
+    tr: "Zan ve Ahlâk",
+    en: "Opinions and Assumptions",
+  },
+  "https://islamansiklopedisi.org.tr/zikir": { tr: "Zikir", en: "Dhikr" },
+  "https://islamansiklopedisi.org.tr/zulum": { tr: "Zulüm", en: "Wrongdoing" },
+  "https://islamansiklopedisi.org.tr/zumer-suresi": {
+    tr: "Zümer Sûresi",
+    en: "Surah Az-Zumar",
+  },
+  "https://islamansiklopedisi.org.tr/mucize": { tr: "Mucize", en: "Miracles" },
+  "https://islamansiklopedisi.org.tr/magfiret": {
+    tr: "Mağfiret ve İstiğfar",
+    en: "Forgiveness and Istighfar",
+  },
+  "https://islamansiklopedisi.org.tr/istiaze": {
+    tr: "İstiâze",
+    en: "Seeking Refuge",
+  },
+  "https://islamansiklopedisi.org.tr/havkale": {
+    tr: "Havkale",
+    en: "Hawqalah",
+  },
+  "https://islamansiklopedisi.org.tr/su": {
+    tr: "Su ve Temizlik",
+    en: "Water and Purification",
+  },
+  "https://islamansiklopedisi.org.tr/eda--fikih": {
+    tr: "Edâ",
+    en: "Timely Performance",
+  },
+  "https://islamansiklopedisi.org.tr/uc-aylar": {
+    tr: "Üç Aylar",
+    en: "The Three Months",
+  },
+  "https://islamansiklopedisi.org.tr/fitre": {
+    tr: "Fitre ve Fıtr",
+    en: "Zakat al-Fitr and Fitr",
+  },
+  "https://islamansiklopedisi.org.tr/kulliye": {
+    tr: "Külliye",
+    en: "Religious and Charitable Complexes",
+  },
+  "https://islamansiklopedisi.org.tr/imaret--osmanli": {
+    tr: "Osmanlı İmareti",
+    en: "Ottoman Charitable Kitchens",
+  },
+  "https://islamansiklopedisi.org.tr/sebil": {
+    tr: "Sebil",
+    en: "Drinking-water Facilities",
+  },
+  "https://islamansiklopedisi.org.tr/medrese": { tr: "Medrese", en: "Madrasa" },
+  "https://islamansiklopedisi.org.tr/hat": {
+    tr: "Hat Sanatı",
+    en: "Islamic Calligraphy",
+  },
+  "https://islamansiklopedisi.org.tr/hudeybiye-antlasmasi": {
+    tr: "Hudeybiye Antlaşması",
+    en: "Treaty of Hudaybiyyah",
+  },
+  "https://islamansiklopedisi.org.tr/yakub": { tr: "Yakub", en: "Yaqub" },
+  "https://islamansiklopedisi.org.tr/hacer": { tr: "Hâcer", en: "Hajar" },
+  "https://islamansiklopedisi.org.tr/sare": { tr: "Sâre", en: "Sarah" },
+  "https://islamansiklopedisi.org.tr/reca": {
+    tr: "Recâ",
+    en: "Hope in Allah's Mercy",
+  },
+  "https://islamansiklopedisi.org.tr/birr": {
+    tr: "Birr",
+    en: "Birr and Goodness",
+  },
+  "https://islamansiklopedisi.org.tr/nasihat": {
+    tr: "Nasihat",
+    en: "Sincere Counsel",
+  },
+  "https://islamansiklopedisi.org.tr/israf": {
+    tr: "İsraf",
+    en: "Wastefulness",
+  },
+  "https://islamansiklopedisi.org.tr/meryem-suresi": {
+    tr: "Meryem Sûresi",
+    en: "Surah Maryam",
+  },
+  "https://islamansiklopedisi.org.tr/ahzab-suresi": {
+    tr: "Ahzâb Sûresi",
+    en: "Surah Al-Ahzab",
+  },
+  "https://islamansiklopedisi.org.tr/kaf-suresi": {
+    tr: "Kāf Sûresi",
+    en: "Surah Qaf",
+  },
+  "https://islamansiklopedisi.org.tr/vakia-suresi": {
+    tr: "Vâkıa Sûresi",
+    en: "Surah Al-Waqiah",
+  },
 };
 const healthSourceTitles: Record<string, Record<Language, string>> = {
+  "https://www.cdc.gov/food-safety/prevention/index.html": {
+    tr: "Gıda Güvenliği",
+    en: "Food Safety",
+  },
+  "https://www.cdc.gov/hygiene/about/nail-hygiene.html": {
+    tr: "Tırnak Temizliği",
+    en: "Nail Hygiene",
+  },
+  "https://www.cdc.gov/ringworm/about/index.html": {
+    tr: "Kişisel Eşya ve Ayak Temizliği",
+    en: "Personal Items and Foot Hygiene",
+  },
+  "https://www.cdc.gov/food-safety/foods/no-raw-dough.html": {
+    tr: "Çiğ Un ve Hamur",
+    en: "Raw Flour and Dough",
+  },
+  "https://www.cdc.gov/food-safety/foods/raw-milk.html": {
+    tr: "Süt Güvenliği",
+    en: "Milk Safety",
+  },
   "https://www.cdc.gov/hygiene/about/coughing-and-sneezing.html": {
     tr: "Öksürme ve Hapşırma",
     en: "Coughing and Sneezing",
