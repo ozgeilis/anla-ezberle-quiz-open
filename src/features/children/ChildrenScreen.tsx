@@ -1,3 +1,4 @@
+import { childSourceLabel } from "./source-label";
 import { childPalette } from "../../theme/palette";
 import { ChildrenCatalogue } from "./ChildrenCatalogue";
 import { ChildRoundView } from "./ChildRoundView";
@@ -257,7 +258,9 @@ export function ChildrenScreen() {
                   <Txt color={ink}>{tx.explanation}</Txt>
                   <Txt color={muted} size={11}>
                     {Array.from(
-                      new Set(q.sources.map((s) => s.locator.split(" · ")[0])),
+                      new Set(
+                        q.sources.map((s) => childSourceLabel(s, language)),
+                      ),
                     ).join(" · ")}
                   </Txt>
                 </View>

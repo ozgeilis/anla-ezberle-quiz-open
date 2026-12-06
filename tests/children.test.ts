@@ -1,3 +1,4 @@
+import { childSourceLabel } from "../src/features/children/source-label";
 import { checkChildReviewEvidence } from "../scripts/fixtures/children-review";
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -169,4 +170,35 @@ test("reviewed wording, sources and answer identities cannot change under an old
       e.includes("missing editorial evidence"),
     ),
   );
+});
+
+test("child source labels retain locators in both languages without editorial status or access notes", () => {
+  assert.equal(
+    childSourceLabel(
+      {
+        url: "https://quran.com/12/4",
+        locator:
+          "Qur'an 12:4, Ibn Kathir abridged; passage compared 2026-12-06",
+      },
+      "tr",
+    ),
+    "Kur'an 12:4 (İbn Kesîr tefsiri)",
+  );
+  assert.equal(
+    childSourceLabel(
+      {
+        url: "https://sunnah.com/bukhari:3",
+        locator: "Sahih al-Bukhari 3; first revelation account",
+      },
+      "en",
+    ),
+    "Sahih al-Bukhari 3",
+  );
+  for (const question of childQuestions)
+    for (const source of question.sources)
+      for (const language of ["tr", "en"] as const)
+        assert.doesNotMatch(
+          childSourceLabel(source, language),
+          /compared|unavailable|pending|source text|passage|search-indexed/i,
+        );
 });
