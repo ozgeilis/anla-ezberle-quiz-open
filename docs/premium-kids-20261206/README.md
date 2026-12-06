@@ -3,7 +3,7 @@
 Base: `main` / `84fbe5b`. Branch: `feat/premium-kids-20261206`.
 Target audience for the separate section: **7–12**, selected by the owner.
 
-**This is not a completed 4,000-question release.** There are 400 newly authored bilingual child candidates, 400 source/translation/language-compared records, and 0 pending records. The other 600 requested child questions have not been authored. The PR must remain draft. No independent religious expert or educator approval is claimed.
+**This is not a completed 4,000-question release.** There are 500 newly authored bilingual child candidates, 500 source/translation/language-compared records, and 0 pending records. The other 500 requested child questions have not been authored. The PR must remain draft. No independent religious expert or educator approval is claimed.
 
 ## Interface
 
@@ -17,17 +17,17 @@ Typography uses the existing **Manrope 400/500/600/700**, with no new font or na
 
 | Topic                   |   Planned | Authored TR + EN | Source / meaning / language compared |
 | ----------------------- | --------: | ---------------: | -----------------------------------: |
-| Faith                   |       100 |               40 |                                   40 |
-| Salah                   |       100 |               40 |                                   40 |
-| Cleanliness / Wudu      |       100 |               40 |                                   40 |
-| Fasting / Ramadan       |       100 |               40 |                                   40 |
-| Worship / Hajj / giving |       100 |               40 |                                   40 |
-| Prophet Muhammad's life |       100 |               40 |                                   40 |
-| Prophets                |       100 |               40 |                                   40 |
-| Good character          |       100 |               40 |                                   40 |
-| Qur'an                  |       100 |               40 |                                   40 |
-| Everyday kindness       |       100 |               40 |                                   40 |
-| **Total**               | **1,000** |          **400** |                              **400** |
+| Faith                   |       100 |               50 |                                   50 |
+| Salah                   |       100 |               50 |                                   50 |
+| Cleanliness / Wudu      |       100 |               50 |                                   50 |
+| Fasting / Ramadan       |       100 |               50 |                                   50 |
+| Worship / Hajj / giving |       100 |               50 |                                   50 |
+| Prophet Muhammad's life |       100 |               50 |                                   50 |
+| Prophets                |       100 |               50 |                                   50 |
+| Good character          |       100 |               50 |                                   50 |
+| Qur'an                  |       100 |               50 |                                   50 |
+| Everyday kindness       |       100 |               50 |                                   50 |
+| **Total**               | **1,000** |          **500** |                              **500** |
 
 `CONTENT-REVIEW.json` records each actual comparison. Every candidate contains a passage locator, a Turkish stem/four options/explanation and English counterparts. `kids-0001` etc. and one canonical `o1..o4` list are shared by both languages. Answer identity drift, duplicate stems, incomplete language data or references fail the audit. URL presence alone is not source verification. Failed/inaccessible source reads were not treated as verification.
 
@@ -50,7 +50,7 @@ Ad/Auth/SDK internals, 3,000-question snapshots and English catalogue, scoring/s
 - Responsive web at 320/390/768; light and dark examples. Native large-text, screen-reader and iOS/Android device acceptance remain pending.
 - Expo iOS/Android/web JavaScript export checks are **not** Xcode/Gradle compilation or real-device SDK acceptance. No IPA/AAB or store upload.
 
-Remaining: author the other 600 questions; complete full-bank source/answer/distractor/age/translation review; resolve the conflict between mixed-audience advertising rules and the owner's no-age-selection preference, plus whole-app SDK/identifier treatment; implement child advertising only after these requirements are verified; perform native acceptance using test ads. Only then prepare a reviewed production candidate. Main, the live site, stores, Android Alpha and live Supabase remain unchanged.
+Remaining: author the other 500 questions; complete full-bank source/answer/distractor/age/translation review; resolve the conflict between mixed-audience advertising rules and the owner's no-age-selection preference, plus whole-app SDK/identifier treatment; implement child advertising only after these requirements are verified; perform native acceptance using test ads. Only then prepare a reviewed production candidate. Main, the live site, stores, Android Alpha and live Supabase remain unchanged.
 
 CI environment note: the first category job stopped before running the UI test because `ubuntu-latest` resolved to 26.04, unsupported by the workflow's pinned Playwright 1.56.1. The four remaining browser workflows are pinned to Ubuntu 24.04, matching the already-pinned localization/content/settings/audio jobs. No SDK upgrade, permission change, test removal or live-system operation is involved. First failure: [job log](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/47664894664/job/146130513214). CI status must be read separately from local acceptance.
 
@@ -66,8 +66,14 @@ Batches 003 and 004 add another 100 separately authored TR/EN questions, ten per
 
 New Tirmidhi, Abu Dawud and TDV article attributions are localized independently of editorial notes, keeping hadith/verse identifiers visible. TypeScript, changed-source ESLint, the 250-record audit and seven focused child integrity/round/history/attribution tests passed. No new native build, physical-device acceptance, live backend, ad request or store action was performed for these content batches. Before these additions, all ten GitHub workflow runs passed for `f48441c`; this is a source-specific result, not a claim that checks for a later head already passed.
 
-Batches 005–007 add 150 separately authored bilingual questions (15 per topic), bringing the current bank to **400/1,000**. The source/meaning/TR–EN/reading-level ledger contains 400 exact fingerprints and **0 independent expert approvals**. Definitions are scoped: Sunnah as the Prophet’s example is distinguished from its legal recommended-act meaning; ordinary four-rakah prayers exclude travel-shortening cases. General hygiene guidance is attributed to CDC/UNICEF and is not presented as a ritual-validity rule. Modern privacy/resource-use scenarios are identified as applications of principles rather than literal verse claims.
+Batches 005–007 add 150 separately authored bilingual questions (15 per topic), bringing the bank at that checkpoint to **400/1,000**. At that checkpoint the source/meaning/TR–EN/reading-level ledger contained 400 exact fingerprints and **0 independent expert approvals**. Definitions are scoped: Sunnah as the Prophet’s example is distinguished from its legal recommended-act meaning; ordinary four-rakah prayers exclude travel-shortening cases. General hygiene guidance is attributed to CDC/UNICEF and is not presented as a ritual-validity rule. Modern privacy/resource-use scenarios are identified as applications of principles rather than literal verse claims.
 
 Review changes before admission: removed a stem that revealed its own answer; replaced a repeated prayer-time fact; clarified a double-negative seating question; used the actual TDV Hijrah article after a Muhajir URL proved to be only a cross-reference. Inaccessible proposed source pages were replaced with readable references or different questions. Short explanations are original paraphrases. No long modern translation passage is copied. The previous 250 records and adult v74 bytes remain unchanged.
 
 Validation for these additions: TypeScript, changed-source ESLint, the 400-record audit, seven focused tests and git diff whitespace checks passed. The release gate still rejects the incomplete 1,000-question target. No new browser/native/physical-device acceptance was performed. Before these additions, all ten GitHub workflows passed for `f2ef9de`; this does not certify a later commit. New CDC/UNICEF and encyclopedia source labels are localized for both languages. Child advertising remains disabled pending the documented policy/SDK gates; no age-selection UI, adult ad change, SDK upgrade, native build, store operation or live data write was made.
+
+Batches 008–009 add 100 separately authored bilingual questions, ten per topic. The current total is **500/1,000**, with **50 per topic** and **0 independent expert or educator approvals**. All previous 400 question files remain byte-for-byte unchanged; their editorial entries also remain unchanged. Each new record has a passage-specific source note, TR/EN/answer/reading-level comparison and content fingerprint. Source labels remain localized separately from editorial notes.
+
+Review corrections: paired Al-Awwal/Al-Akhir to avoid a created-time interpretation; read the actual prayer-specific Jamaah and combined Istinja entries after finding cross-reference pages; corrected the mosque and broth hadith numbers; clarified that Sa'i means seven one-way lengths, not seven round trips. Replaced a Turkish giveaway stem and a secret-keeping candidate. New scenarios explicitly distinguish direct source statements from modern applications; unsafe gift acceptance, physical confrontation, concealing harm and forced child fasting are not taught. Personal hygiene guidance is attributed to ADA/FDA and is not a ritual-validity ruling. A worn toothbrush is described using observable wear rather than testing an inflexible medical replacement interval.
+
+For these additions, TypeScript, changed-source ESLint, the 500-record integrity/review audit, seven focused tests and whitespace checks passed. The release gate deliberately exits 1 because the other 500 requested questions are not authored. Simulated five-round TR/EN acceptance and storage integrity are covered by the existing tests; no new real-device, native build, SDK network, browser or store acceptance is claimed. All ten GitHub workflows passed for the preceding `dc87e55`; checks of a later head are a separate result. The child-advertising and native-acceptance blockers remain. No app SDK/runtime policy, adult content, production configuration, live backend, main or store record was changed.

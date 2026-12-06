@@ -1,6 +1,108 @@
 import type { Language } from "../../localization/language";
 import type { ChildQuestion } from "../../content/children/model";
 const encyclopediaTitles: Record<string, Record<Language, string>> = {
+  "https://islamansiklopedisi.org.tr/abbas--sahabi": {
+    tr: "Abbas",
+    en: "Abbas",
+  },
+  "https://islamansiklopedisi.org.tr/ali": { tr: "Ali", en: "Ali" },
+  "https://islamansiklopedisi.org.tr/cemaat--namaz": {
+    tr: "Namazda Cemaat",
+    en: "Congregation in Salah",
+  },
+  "https://islamansiklopedisi.org.tr/duhan-suresi": {
+    tr: "Duhân Sûresi",
+    en: "Surah Ad-Dukhan",
+  },
+  "https://islamansiklopedisi.org.tr/ebu-eyyub-el-ensari": {
+    tr: "Ebû Eyyûb el-Ensârî",
+    en: "Abu Ayyub al-Ansari",
+  },
+  "https://islamansiklopedisi.org.tr/evvel": {
+    tr: "Evvel ve Âhir",
+    en: "Al-Awwal and Al-Akhir",
+  },
+  "https://islamansiklopedisi.org.tr/furkan-suresi": {
+    tr: "Furkān Sûresi",
+    en: "Surah Al-Furqan",
+  },
+  "https://islamansiklopedisi.org.tr/hacerulesved": {
+    tr: "Hacerülesved",
+    en: "The Black Stone",
+  },
+  "https://islamansiklopedisi.org.tr/hadid-suresi": {
+    tr: "Hadîd Sûresi",
+    en: "Surah Al-Hadid",
+  },
+  "https://islamansiklopedisi.org.tr/hamza": { tr: "Hamza", en: "Hamza" },
+  "https://islamansiklopedisi.org.tr/hatice": { tr: "Hatice", en: "Khadijah" },
+  "https://islamansiklopedisi.org.tr/hucurat-suresi": {
+    tr: "Hucurât Sûresi",
+    en: "Surah Al-Hujurat",
+  },
+  "https://islamansiklopedisi.org.tr/istibra-ve-istinca": {
+    tr: "İstibrâ ve İstincâ",
+    en: "Istibra and Istinja",
+  },
+  "https://islamansiklopedisi.org.tr/kanaat": {
+    tr: "Kanaat",
+    en: "Contentment",
+  },
+  "https://islamansiklopedisi.org.tr/kehf-suresi": {
+    tr: "Kehf Sûresi",
+    en: "Surah Al-Kahf",
+  },
+  "https://islamansiklopedisi.org.tr/kuddus": { tr: "Kuddûs", en: "Al-Quddus" },
+  "https://islamansiklopedisi.org.tr/latif": { tr: "Latîf", en: "Al-Latif" },
+  "https://islamansiklopedisi.org.tr/mikat": { tr: "Mikat", en: "Miqat" },
+  "https://islamansiklopedisi.org.tr/minare": { tr: "Minare", en: "Minaret" },
+  "https://islamansiklopedisi.org.tr/muharrem--ay": {
+    tr: "Muharrem",
+    en: "Muharram",
+  },
+  "https://islamansiklopedisi.org.tr/mulk-suresi": {
+    tr: "Mülk Sûresi",
+    en: "Surah Al-Mulk",
+  },
+  "https://islamansiklopedisi.org.tr/nebe-suresi": {
+    tr: "Nebe Sûresi",
+    en: "Surah An-Naba",
+  },
+  "https://islamansiklopedisi.org.tr/neml-suresi": {
+    tr: "Neml Sûresi",
+    en: "Surah An-Naml",
+  },
+  "https://islamansiklopedisi.org.tr/nisab": { tr: "Nisab", en: "Nisab" },
+  "https://islamansiklopedisi.org.tr/rad-suresi": {
+    tr: "Ra‘d Sûresi",
+    en: "Surah Ar-Ra'd",
+  },
+  "https://islamansiklopedisi.org.tr/saban": { tr: "Şaban", en: "Shaban" },
+  "https://islamansiklopedisi.org.tr/sahabe": {
+    tr: "Sahâbe",
+    en: "The Companions",
+  },
+  "https://islamansiklopedisi.org.tr/say": { tr: "Sa‘y", en: "Sa'i" },
+  "https://islamansiklopedisi.org.tr/siyer-ve-megazi": {
+    tr: "Siyer ve Megāzî",
+    en: "Sirah and Maghazi",
+  },
+  "https://islamansiklopedisi.org.tr/takvim": { tr: "Takvim", en: "Calendars" },
+  "https://islamansiklopedisi.org.tr/tavaf": { tr: "Tavaf", en: "Tawaf" },
+  "https://islamansiklopedisi.org.tr/veda-hacci": {
+    tr: "Vedâ Haccı",
+    en: "The Farewell Hajj",
+  },
+  "https://islamansiklopedisi.org.tr/zekat": { tr: "Zekât", en: "Zakat" },
+  "https://islamansiklopedisi.org.tr/zilhicce": {
+    tr: "Zilhicce",
+    en: "Dhul-Hijjah",
+  },
+  "https://islamansiklopedisi.org.tr/zilkade": {
+    tr: "Zilkade",
+    en: "Dhul-Qadah",
+  },
+
   "https://islamansiklopedisi.org.tr/bakara-suresi": {
     tr: "Bakara Sûresi",
     en: "Surah Al-Baqarah",
@@ -187,6 +289,20 @@ export function childSourceLabel(
   const encyclopediaTitle = encyclopediaTitles[source.url]?.[language];
   if (encyclopediaTitle)
     return `${language === "tr" ? "TDV İslâm Ansiklopedisi" : "TDV Encyclopaedia"} — ${encyclopediaTitle}`;
+  if (
+    source.url ===
+    "https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes"
+  )
+    return language === "tr"
+      ? "Amerikan Diş Hekimleri Birliği — Diş Fırçaları"
+      : "American Dental Association — Toothbrushes";
+  if (
+    source.url ===
+    "https://www.fda.gov/consumers/consumer-updates/7-tips-cleaning-fruits-vegetables"
+  )
+    return language === "tr"
+      ? "FDA — Meyve ve Sebze Temizliği"
+      : "FDA — Cleaning Fruits and Vegetables";
   const healthTitle = healthSourceTitles[source.url]?.[language];
   if (healthTitle) return `CDC — ${healthTitle}`;
   if (
