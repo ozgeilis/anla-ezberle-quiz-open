@@ -3,7 +3,7 @@
 Base: `main` / `84fbe5b`. Branch: `feat/premium-kids-20261206`.
 Target audience for the separate section: **7–12**, selected by the owner.
 
-**This is not a completed 4,000-question release.** There are 900 newly authored bilingual child candidates, 900 source/translation/language-compared records, and 0 pending records. The other 100 requested child questions have not been authored. The PR must remain draft. No independent religious expert or educator approval is claimed.
+**The content count is complete; the product is not release-ready.** The bank contains 1,000 authored TR/EN child records with question, four options and explanation, all source/meaning/translation/language-compared by the agent. The existing 3,000 adult records are unchanged. There are 0 missing or pending child records and **0 independent religious expert or educator approvals**. This is not a claim of independent certification. The PR remains draft because child-advertising/whole-app SDK safety and native acceptance are unresolved.
 
 ## Interface
 
@@ -13,25 +13,25 @@ Typography uses the existing **Manrope 400/500/600/700**, with no new font or na
 
 [Home](screenshots/home-en.jpg) · [Categories](screenshots/categories-tr.jpg) · [Profile](screenshots/profile-en.jpg) · [Settings](screenshots/settings-en.jpg) · [Rankings](screenshots/ranking-en.jpg) · [Badges](screenshots/badges-en.jpg) · [Friends](screenshots/friends-tr.jpg) · [Children](screenshots/children-tr.jpg) · [Quiz](screenshots/quiz-en.jpg) · [Results](screenshots/result-tr.jpg)
 
-## Content: current counts, not a claim of completion
+## Content: complete count and review scope
 
 | Topic                   |   Planned | Authored TR + EN | Source / meaning / language compared |
 | ----------------------- | --------: | ---------------: | -----------------------------------: |
-| Faith                   |       100 |               90 |                                   90 |
-| Salah                   |       100 |               90 |                                   90 |
-| Cleanliness / Wudu      |       100 |               90 |                                   90 |
-| Fasting / Ramadan       |       100 |               90 |                                   90 |
-| Worship / Hajj / giving |       100 |               90 |                                   90 |
-| Prophet Muhammad's life |       100 |               90 |                                   90 |
-| Prophets                |       100 |               90 |                                   90 |
-| Good character          |       100 |               90 |                                   90 |
-| Qur'an                  |       100 |               90 |                                   90 |
-| Everyday kindness       |       100 |               90 |                                   90 |
-| **Total**               | **1,000** |          **900** |                              **900** |
+| Faith                   |       100 |              100 |                                  100 |
+| Salah                   |       100 |              100 |                                  100 |
+| Cleanliness / Wudu      |       100 |              100 |                                  100 |
+| Fasting / Ramadan       |       100 |              100 |                                  100 |
+| Worship / Hajj / giving |       100 |              100 |                                  100 |
+| Prophet Muhammad's life |       100 |              100 |                                  100 |
+| Prophets                |       100 |              100 |                                  100 |
+| Good character          |       100 |              100 |                                  100 |
+| Qur'an                  |       100 |              100 |                                  100 |
+| Everyday kindness       |       100 |              100 |                                  100 |
+| **Total**               | **1,000** |        **1,000** |                            **1,000** |
 
 `CONTENT-REVIEW.json` records each actual comparison. Every candidate contains a passage locator, a Turkish stem/four options/explanation and English counterparts. `kids-0001` etc. and one canonical `o1..o4` list are shared by both languages. Answer identity drift, duplicate stems, incomplete language data or references fail the audit. URL presence alone is not source verification. Failed/inaccessible source reads were not treated as verification.
 
-Only a record whose three review fields passed enters the learning pool. Topics with fewer than ten eligible questions cannot start a topic round. Pending material is never substituted into the pool. `children:release-check` deliberately fails while the requested 1,000 reviewed records are incomplete. Small factual paraphrases are original; modern translation text is not copied. See [terminology](TERMINOLOGY.md).
+Only a record whose three review fields passed enters the learning pool. Topics with fewer than ten eligible questions cannot start a topic round. Pending material is never substituted into the pool. `children:release-check` now passes the 1,000-record **content completeness/schema/evidence gate only**. Its `releaseReady: true` field does not certify religious expertise, native behaviour, advertising compliance or readiness to publish. Small factual paraphrases are original; modern translation text is not copied. See [terminology](TERMINOLOGY.md).
 
 ## Isolation and retained behaviour
 
@@ -50,7 +50,7 @@ Ad/Auth/SDK internals, 3,000-question snapshots and English catalogue, scoring/s
 - Responsive web at 320/390/768; light and dark examples. Native large-text, screen-reader and iOS/Android device acceptance remain pending.
 - Expo iOS/Android/web JavaScript export checks are **not** Xcode/Gradle compilation or real-device SDK acceptance. No IPA/AAB or store upload.
 
-Remaining: author the other 100 questions; complete full-bank source/answer/distractor/age/translation review; resolve the conflict between mixed-audience advertising rules and the owner's no-age-selection preference, plus whole-app SDK/identifier treatment; implement child advertising only after these requirements are verified; perform native acceptance using test ads. Only then prepare a reviewed production candidate. Main, the live site, stores, Android Alpha and live Supabase remain unchanged.
+Remaining: final independent editorial/educator assessment is not performed; resolve the conflict between mixed-audience advertising rules and the owner's no-age-selection preference, plus whole-app SDK/identifier treatment; implement child advertising only after these requirements are verified; perform native acceptance using test ads. Only then prepare a reviewed production candidate. Main, the live site, stores, Android Alpha and live Supabase remain unchanged.
 
 CI environment note: the first category job stopped before running the UI test because `ubuntu-latest` resolved to 26.04, unsupported by the workflow's pinned Playwright 1.56.1. The four remaining browser workflows are pinned to Ubuntu 24.04, matching the already-pinned localization/content/settings/audio jobs. No SDK upgrade, permission change, test removal or live-system operation is involved. First failure: [job log](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/47664894664/job/146130513214). CI status must be read separately from local acceptance.
 
@@ -86,7 +86,7 @@ Source attribution now covers every current encyclopedia/health/geography refere
 
 All ten GitHub workflow runs passed for the preceding `06d96d4`. This records that source only; checks on the next pushed head must be read separately.
 
-Batches 013–015 add **150 separately authored TR/EN questions**, 15 per topic. The current total is **800/1,000**, with **80 per topic**, 200 not yet authored and **0 independent religious expert or educator approvals**. All prior 650 question records and editorial entries remain unchanged. The 3,000-question adult v74 fingerprint remains unchanged. IDs are consecutive through `kids-0800`, with one shared option/answer identity in both languages.
+Batches 013–015 add **150 separately authored TR/EN questions**, 15 per topic. At that checkpoint the total was **800/1,000**, with **80 per topic**, 200 not yet authored and **0 independent religious expert or educator approvals**. All prior 650 question records and editorial entries remain unchanged. The 3,000-question adult v74 fingerprint remains unchanged. IDs are consecutive through `kids-0800`, with one shared option/answer identity in both languages.
 
 The source/meaning/language review used actual passages, not URL presence. Where a proposed slug was unavailable or only a cross-reference, the corresponding real article was read or the candidate was replaced. Examples include Maghfirah for Istighfar, the worship-specific Qada entry, Ottoman Imaret, and the actual Jumada/Rabi paired-month passages. No inaccessible page is counted as evidence. Hadith grades were read before recording them. A repeated justice candidate was replaced with the definition of a miracle; a giveaway Birr stem was shortened. Related terms and comparisons remain distinct without claiming that all underlying themes occur only once across the bank.
 
@@ -96,10 +96,20 @@ TypeScript, changed-source ESLint, the 800-record integrity/review audit, seven 
 
 All ten GitHub workflows passed for the preceding `a032a01`. PR #37 was still open and draft, based on main `84fbe5b`. This records the previous source; checks on the next pushed head are a separate result.
 
-Batches 016–017 add **100 separately authored bilingual records**, ten per topic. At this checkpoint the total is **900/1,000**, with **90 per topic**, 100 not yet authored and **0 independent religious expert or educator approvals**. The previous 800 question records and editorial entries are unchanged; the adult 3,000-question v74 SHA-256 is unchanged. Every new question has aligned TR/EN options, one shared answer identity, a passage-specific comparison note and exact content fingerprint.
+Batches 016–017 add **100 separately authored bilingual records**, ten per topic. At that checkpoint the total was **900/1,000**, with **90 per topic**, 100 not yet authored and **0 independent religious expert or educator approvals**. The previous 800 question records and editorial entries are unchanged; the adult 3,000-question v74 SHA-256 is unchanged. Every new question has aligned TR/EN options, one shared answer identity, a passage-specific comparison note and exact content fingerprint.
 
 Editorial review replaced a repeated Hashr 9 sharing candidate with Istiqamah before admission. Historical succession is presented as chronological history, not a ranking of religious worth. Divine names distinguish non-bodily meanings from human inheritance or physical size. Verse-based classroom/privacy examples are labelled applications rather than invented quotations. A modern astronomy conflation in ancillary commentary was excluded in favour of the actual constellation verse. Health guidance comes from CDC/FDA/ADA and is not ritual law; dangerous food handling, sharp tools and dental fitting are adult-assisted. Voluntary fasting, nighttime worship and employment examples do not impose adult duties on children.
 
 For these two batches, TypeScript, changed-source ESLint, the 900-record integrity/evidence audit and seven focused tests passed. Source labels now localize Ibn Majah, new encyclopedia articles, FDA food handling and ADA dental guidance. The five-round test is **in memory**, not a new physical-device test. The release gate remains incomplete while 100 questions are not authored. No new browser/native/device acceptance, SDK/ad request, production configuration, backend write, main merge, build or store action was performed. Child advertising remains disabled behind the existing policy/SDK gates; no age-selection interface was added.
 
 All ten GitHub workflows passed for the preceding `31dad97`; main remained `84fbe5b`. This certifies that preceding source only, not a later head.
+
+## Completed content target: batches 018–019
+
+The final two batches add 100 bilingual records, ten per topic. The current bank has **1,000 child questions in both languages, 100 per topic**, plus the preserved **3,000 adult questions**. IDs are consecutive through `kids-1000`; Turkish and English share the same immutable option/answer identities. Questions, all four options, explanations and source locators are present. The ledger contains 1,000 exact comparison fingerprints, with **0 independent expert or educator approvals**. This is an agent source/meaning/language comparison, not independent religious certification. Related themes recur for learning; distinct stems or hashes alone are not proof of semantic originality.
+
+The previous 900 records and their editorial entries are unchanged; all prior 800 preservation evidence is also retained. The adult v74 SHA-256 remains `f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c`. Source meanings are scoped: traditional names such as Bilqis are not presented as explicitly named in the Qur'an; divine names use the correct encyclopedia entry rather than similarly named human/moral terms. Dua keeps the original meaning without rejecting necessary human help. Fasting rewards do not create child obligations or permission to harm others. Household/health scenarios are labelled practical applications, not invented religious quotations. Food and ventilation tasks preserve adult assistance and safety conditions.
+
+TypeScript, changed-source ESLint and all **seven focused tests passed**. The 1,000-record audit reports zero errors; the content-only `--release` check exits **0**. A deliberately incomplete 999-record bank still fails the content-completeness condition. Five ten-question TR/EN rounds are simulated in memory; storage validation, answer-key alignment, changed-review-hash rejection, localized sources and adult-bank integrity are covered. This is not a new browser/native/physical-device or SDK-network acceptance. Earlier screenshots and JavaScript exports remain historical evidence for their original source, not fresh acceptance of these batches.
+
+No age-selection UI, child advertising, adult ad-policy change, SDK dependency, native build, IPA/AAB, production configuration, live Supabase write, main merge or store action was introduced. **Child advertising remains disabled** until the documented policy/SDK requirements can be satisfied. Whole-app native in-flight SDK behaviour and iOS/Android acceptance remain open. Completing the content count therefore does not make this draft a production candidate.

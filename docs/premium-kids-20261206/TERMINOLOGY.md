@@ -226,5 +226,24 @@
 | Seccade                      | Prayer mat; not a condition for every valid prayer                                                 |
 | Rahle                        | Rahl (book stand)                                                                                  |
 | Tahiyyetü'l-mescid           | Tahiyyat al-Masjid (mosque greeting prayer)                                                        |
+| Rûhulemîn                    | Ruh al-Amin (the Trustworthy Spirit, Jibril)                                                       |
+| Ta‘dîl-i erkân               | Ta'dil al-arkan (calm, proper prayer postures)                                                     |
+| Tespih (araç)                | Prayer beads; distinguish from Dhikr itself                                                        |
+| Hayrat                       | Charitable facilities serving the public                                                           |
+| Mektep                       | Maktab (elementary school in the historical context)                                               |
+| Sevap                        | Thawab (religious reward, not app XP)                                                              |
+| İrade                        | Will (human choice; no speculative theological claim)                                              |
+| Kul hakkı                    | People's rights in relation to one another                                                         |
+| Hakkaniyet                   | Equity / fairness, accounting for rights and needs                                                 |
+| Alî (ilâhî isim)             | Al-Ali (the Most High; not bodily height)                                                          |
+| Azîm (ilâhî isim)            | Al-Azim (the Magnificent; distinguish from azm, determination)                                     |
+| Vekîl (ilâhî isim)           | Al-Wakil (the One relied upon, without abandoning necessary effort)                                |
+| Hasîb                        | Al-Hasib (the Reckoner; one supported sense)                                                       |
+| Metîn (ilâhî isim)           | Al-Matin (unfailing power; not physical hardness)                                                  |
+| Teşrik günleri               | Days of Tashriq; common 11–13 Dhul-Hijjah usage scoped                                             |
+| Kefâret                      | Kaffarah; vocabulary, not a personal ruling or duty for children                                   |
+| Zehrâ                        | Az-Zahra (title of Fatimah)                                                                        |
+| Tâhire                       | Tahirah (title of Khadijah)                                                                        |
+| Medine Vesikası              | The Document of Madinah                                                                            |
 
 Use Arabic-derived prophet names consistently (Musa, Yusuf, Nuh, Ibrahim, etc.). Do not change a reference to match a more familiar English name. No invented hadith attribution or literal verse quotation is added. Explanations are original concise summaries, not authoritative translations. Child health is not subordinated to fasting practice; the learning introduction explicitly asks children to seek family help and avoid health risks. The remaining source and age review is recorded separately from authoring/translation completeness.

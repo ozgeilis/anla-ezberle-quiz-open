@@ -1,6 +1,76 @@
 import type { Language } from "../../localization/language";
 import type { ChildQuestion } from "../../content/children/model";
 const encyclopediaTitles: Record<string, Record<Language, string>> = {
+  "https://islamansiklopedisi.org.tr/adalet": { tr: "Adâlet", en: "Justice" },
+  "https://islamansiklopedisi.org.tr/ali--esma-i-husna": {
+    tr: "Alî (İlâhî İsim)",
+    en: "Al-Ali (Divine Name)",
+  },
+  "https://islamansiklopedisi.org.tr/azim--esma-i-husna": {
+    tr: "Azîm (İlâhî İsim)",
+    en: "Al-Azim (Divine Name)",
+  },
+  "https://islamansiklopedisi.org.tr/belkis": { tr: "Belkıs", en: "Bilqis" },
+  "https://islamansiklopedisi.org.tr/cafer-b-ebu-talib": {
+    tr: "Ca‘fer bin Ebû Talib",
+    en: "Ja'far ibn Abi Talib",
+  },
+  "https://islamansiklopedisi.org.tr/cebrail": { tr: "Cebrail", en: "Jibril" },
+  "https://islamansiklopedisi.org.tr/esma-bint-ebu-bekir": {
+    tr: "Esmâ bint Ebû Bekir",
+    en: "Asma bint Abi Bakr",
+  },
+  "https://islamansiklopedisi.org.tr/hak": { tr: "Hak", en: "Rights" },
+  "https://islamansiklopedisi.org.tr/hamam": { tr: "Hamam", en: "Bathhouses" },
+  "https://islamansiklopedisi.org.tr/hasib": { tr: "Hasîb", en: "Al-Hasib" },
+  "https://islamansiklopedisi.org.tr/irade": { tr: "İrade", en: "Will" },
+  "https://islamansiklopedisi.org.tr/kefaret": {
+    tr: "Kefâret",
+    en: "Kaffarah",
+  },
+  "https://islamansiklopedisi.org.tr/kubbe": { tr: "Kubbe", en: "Domes" },
+  "https://islamansiklopedisi.org.tr/medine-vesikasi": {
+    tr: "Medine Vesikası",
+    en: "The Document of Madinah",
+  },
+  "https://islamansiklopedisi.org.tr/mektep": {
+    tr: "Mektep",
+    en: "Elementary Schools",
+  },
+  "https://islamansiklopedisi.org.tr/metin--esma-i-husna": {
+    tr: "Metîn (İlâhî İsim)",
+    en: "Al-Matin (Divine Name)",
+  },
+  "https://islamansiklopedisi.org.tr/misvak": { tr: "Misvak", en: "Siwak" },
+  "https://islamansiklopedisi.org.tr/musab-b-umeyr": {
+    tr: "Mus‘ab bin Umeyr",
+    en: "Mus'ab ibn Umayr",
+  },
+  "https://islamansiklopedisi.org.tr/necasi-ashame": {
+    tr: "Necâşî Ashame",
+    en: "Najashi Ashamah",
+  },
+  "https://islamansiklopedisi.org.tr/sevap": { tr: "Sevap", en: "Thawab" },
+  "https://islamansiklopedisi.org.tr/tadil-i-erkan": {
+    tr: "Ta‘dîl-i Erkân",
+    en: "Ta'dil al-Arkan",
+  },
+  "https://islamansiklopedisi.org.tr/tesbih--tespih": {
+    tr: "Tespih Boncukları",
+    en: "Prayer Beads",
+  },
+  "https://islamansiklopedisi.org.tr/tesrik": {
+    tr: "Teşrik Günleri",
+    en: "The Days of Tashriq",
+  },
+  "https://islamansiklopedisi.org.tr/usame-b-zeyd": {
+    tr: "Üsâme bin Zeyd",
+    en: "Usamah ibn Zayd",
+  },
+  "https://islamansiklopedisi.org.tr/vekil--esma-i-husna": {
+    tr: "Vekîl (İlâhî İsim)",
+    en: "Al-Wakil (Divine Name)",
+  },
   "https://islamansiklopedisi.org.tr/aise": { tr: "Âişe", en: "Aishah" },
   "https://islamansiklopedisi.org.tr/baki--esma-i-husna": {
     tr: "Bâkī",
@@ -573,6 +643,15 @@ const encyclopediaTitles: Record<string, Record<Language, string>> = {
   },
 };
 const healthSourceTitles: Record<string, Record<Language, string>> = {
+  "https://www.cdc.gov/clean-hands/about/hand-sanitizer.html": {
+    tr: "El Dezenfektanının Güvenli Kullanımı",
+    en: "Safe Hand Sanitizer Use",
+  },
+  "https://www.cdc.gov/niosh/ventilation/prevention/air-circulation.html": {
+    tr: "Güvenli Havalandırma",
+    en: "Safe Ventilation",
+  },
+
   "https://www.cdc.gov/food-safety/prevention/index.html": {
     tr: "Gıda Güvenliği",
     en: "Food Safety",
@@ -690,6 +769,11 @@ export function childSourceLabel(
   }[source.url]?.[language];
   if (dentalTitle)
     return `${language === "tr" ? "Amerikan Diş Hekimleri Birliği" : "American Dental Association"} — ${dentalTitle}`;
+  if (
+    source.url ===
+    "https://www.fda.gov/food/buy-store-serve-safe-food/food-allergies-what-you-need-know"
+  )
+    return language === "tr" ? "FDA — Gıda Alerjileri" : "FDA — Food Allergies";
   const healthTitle = healthSourceTitles[source.url]?.[language];
   if (healthTitle) return `CDC — ${healthTitle}`;
   if (

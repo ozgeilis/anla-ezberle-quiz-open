@@ -26,7 +26,7 @@ import {
 import { questionsV74 } from "../src/content/questions/questions-v74";
 import { createHash } from "node:crypto";
 
-test("children content has distinct IDs, four aligned options and explicit review gates; 1,000 is not claimed prematurely", () => {
+test("children content has 1,000 aligned bilingual records; content completeness does not assert independent approval", () => {
   const audit = auditChildQuestions(childQuestions);
   assert.deepEqual(audit.errors, []);
   const changed = { ...childQuestions[0]!, correctOptionId: "o4" as const };
@@ -35,12 +35,20 @@ test("children content has distinct IDs, four aligned options and explicit revie
       error.includes("option identity drift"),
     ),
   );
-  assert.equal(audit.authored, 900);
-  assert.equal(audit.releaseReady, false);
-  assert.equal(audit.playable, 900);
+  assert.equal(audit.authored, 1000);
+  assert.equal(audit.releaseReady, true);
+  assert.equal(
+    auditChildQuestions(childQuestions.slice(0, -1)).releaseReady,
+    false,
+  );
+  assert.equal(
+    childQuestions.filter((q) => q.review.independentExpert).length,
+    0,
+  );
+  assert.equal(audit.playable, 1000);
   for (const topic of childTopics) {
     const pool = playableChildQuestions.filter((q) => q.topic === topic);
-    assert.equal(pool.length, 90, `${topic}: reviewed batch coverage`);
+    assert.equal(pool.length, 100, `${topic}: reviewed batch coverage`);
     assert.equal(new Set(createChildRound(pool, "en").ids).size, 10);
   }
   const adultIds = new Set(questionsV74.map((q) => q.id));

@@ -18,13 +18,15 @@
   "adultQuestions": 3000,
   "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
   "children": {
-    "authoredBilingual": 900,
-    "sourceTranslationLanguageCompared": 900,
+    "authoredBilingual": 1000,
+    "sourceTranslationLanguageCompared": 1000,
     "pendingReview": 0,
-    "notAuthored": 100,
+    "notAuthored": 0,
     "target": 1000,
     "independentExpertApproved": 0,
-    "releaseGateExitCode": 1
+    "releaseGateExitCode": 0,
+    "contentGateOnly": true,
+    "overallProductReleaseReady": false
   },
   "expoExport": {
     "ios": "passed JS/Hermes bundle resolution",
@@ -395,5 +397,39 @@
       "passed": 10,
       "doesNotCertifyNewHead": true
     }
+  },
+  "contentBatches018019": {
+    "addedBilingual": 100,
+    "authoredTotal": 1000,
+    "comparedTotal": 1000,
+    "perTopicCompared": 100,
+    "notAuthored": 0,
+    "independentExpertApproved": 0,
+    "typeScript": "passed",
+    "changedSourceEslint": "passed, zero warnings",
+    "childrenAudit": {
+      "errors": 0,
+      "authored": 1000,
+      "playable": 1000,
+      "contentCompletenessGate": true,
+      "doesNotCertifyAppRelease": true
+    },
+    "contentOnlyReleaseGateExitCode": 0,
+    "focusedTests": {
+      "passed": 7,
+      "failed": 0,
+      "fiveRoundsScope": "in memory per language, not a physical device",
+      "incomplete999RecordCompletenessGuard": "passed"
+    },
+    "previousSource": "7459b4c",
+    "previous900Records": "17 batch files byte-identical; first 900 ledger entries unchanged",
+    "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+    "newBrowserNativeDeviceOrSdkNetworkAcceptance": "not performed",
+    "overallProductReleaseReady": false,
+    "remaining": [
+      "whole-app child SDK/identifier and advertising policy gates",
+      "native iOS/Android acceptance",
+      "independent editorial/educator assessment not performed"
+    ]
   }
 }
