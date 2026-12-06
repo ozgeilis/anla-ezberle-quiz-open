@@ -35,7 +35,7 @@ Only a record whose three review fields passed enters the learning pool. Topics 
 
 ## Isolation and retained behaviour
 
-The child shell is outside ad, account, social, push, achievement and duel providers. It contains no sign-in, external link, banner, interstitial or advertising calls. No countdown or competitive leaderboard is added to this learning area. Adult timed games retain their 20-second clock.
+The child shell currently remains outside ad, account, social, push, achievement and duel providers. It contains no sign-in, external link, banner, interstitial or advertising calls. The owner now requests child advertising, superseding ad-free as the product target; **it has not been enabled**. TR/EN copy no longer promises an ad-free final product. The SDK/startup and mixed-audience policy requirements are recorded in the [child-advertising plan](CHILD-ADVERTISING-PLAN.md). No countdown or competitive leaderboard is added to this learning area. Adult timed games retain their 20-second clock.
 
 Child history uses a new device-only key. It does not write adult games, XP, solved IDs or online records. History validation refuses unknown/corrupt formats instead of replacing them. Completion is saved before the success view; failed writes expose retry. Entering/leaving the section does not sign out or erase the stored adult session. The section lock survives relaunch; a local adult-return challenge protects the exit. This challenge is **not** proof of age or regulatory parental consent.
 
@@ -50,7 +50,7 @@ Ad/Auth/SDK internals, 3,000-question snapshots and English catalogue, scoring/s
 - Responsive web at 320/390/768; light and dark examples. Native large-text, screen-reader and iOS/Android device acceptance remain pending.
 - Expo iOS/Android/web JavaScript export checks are **not** Xcode/Gradle compilation or real-device SDK acceptance. No IPA/AAB or store upload.
 
-Remaining: author the other 850 questions; complete full-bank source/answer/distractor/age/translation review; resolve whole-app mixed-audience privacy/ad gating; perform native acceptance using test ads. Only then prepare a reviewed production candidate. Main, the live site, stores, Android Alpha and live Supabase remain unchanged.
+Remaining: author the other 850 questions; complete full-bank source/answer/distractor/age/translation review; resolve the conflict between mixed-audience advertising rules and the owner's no-age-selection preference, plus whole-app SDK/identifier treatment; implement child advertising only after these requirements are verified; perform native acceptance using test ads. Only then prepare a reviewed production candidate. Main, the live site, stores, Android Alpha and live Supabase remain unchanged.
 
 CI environment note: the first category job stopped before running the UI test because `ubuntu-latest` resolved to 26.04, unsupported by the workflow's pinned Playwright 1.56.1. The four remaining browser workflows are pinned to Ubuntu 24.04, matching the already-pinned localization/content/settings/audio jobs. No SDK upgrade, permission change, test removal or live-system operation is involved. First failure: [job log](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/47664894664/job/146130513214). CI status must be read separately from local acceptance.
 

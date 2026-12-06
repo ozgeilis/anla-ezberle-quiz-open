@@ -2,7 +2,7 @@ export const childCopy = {
   tr: {
     title: "Çocuklar İçin",
     subtitle: "Öğren, düşün, keşfet.",
-    safe: "REKLAMSIZ · HESAPSIZ · BU CİHAZDA",
+    safe: "HESAPSIZ · SAKİN ÖĞRENME",
     intro: "Her soru yeni bir keşif",
     detail:
       "İnanç, ibadet ve güzel davranışları birlikte öğrenelim. Acelemiz yok; burada geri sayım yok. İbadetleri öğrenirken ailenden destek al ve sağlığını riske atma.",
@@ -26,7 +26,7 @@ export const childCopy = {
     correct: "Doğru cevap",
     preparing: "İÇERİK İNCELEMESİ SÜRÜYOR",
     privacy:
-      "Bu alanda reklam, sohbet, hesap girişi veya dış bağlantı yok. Çocuk turu yetişkin XP ve sıralamasını değiştirmez.",
+      "Öğrenme turların yalnız bu cihazda saklanır. Bu alanda sohbet veya hesap girişi yok. Çocuk turu yetişkin XP ve sıralamasını değiştirmez.",
     total: "incelenmiş soru",
     rounds: "öğrenme turu",
     save: "Kaydı Yeniden Dene",
@@ -46,7 +46,7 @@ export const childCopy = {
   en: {
     title: "For Children",
     subtitle: "Learn, think, discover.",
-    safe: "AD-FREE · NO ACCOUNT · ON THIS DEVICE",
+    safe: "NO ACCOUNT · LEARN AT YOUR OWN PACE",
     intro: "Every question is a discovery",
     detail:
       "Let's learn about faith, worship and kindness. Take your time; there is no countdown here. Ask your family for help when learning about worship, and never put your health at risk.",
@@ -71,7 +71,7 @@ export const childCopy = {
     correct: "Correct answer",
     preparing: "CONTENT REVIEW IN PROGRESS",
     privacy:
-      "No ads, chat, account sign-in or external links in this area. Children's rounds do not change adult XP or rankings.",
+      "Learning rounds are saved only on this device. This area has no chat or account sign-in. Children's rounds do not change adult XP or rankings.",
     total: "reviewed questions",
     rounds: "learning rounds",
     save: "Retry Saving",

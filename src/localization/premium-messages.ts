@@ -7,7 +7,7 @@ export const premiumMessages = {
     "premium.explore": "Keşfet ve yarış",
     "premium.kids": "Çocuklar İçin",
     "premium.kids.detail":
-      "Küçük adımlar, güzel bilgiler. Ayrı ve reklamsız öğrenme alanı.",
+      "Küçük adımlar, güzel bilgiler. Çocuklara özel öğrenme alanı.",
     "premium.kids.open": "Çocuk bölümünü aç",
     "premium.kids.badge": "ÖĞRENME ALANI",
   },
@@ -18,7 +18,7 @@ export const premiumMessages = {
     "premium.explore": "Explore and compete",
     "premium.kids": "For Children",
     "premium.kids.detail":
-      "Small steps, meaningful discoveries. A separate, ad-free learning space.",
+      "Small steps, meaningful discoveries. A learning space for children.",
     "premium.kids.open": "Open the children's section",
     "premium.kids.badge": "LEARNING SPACE",
   },

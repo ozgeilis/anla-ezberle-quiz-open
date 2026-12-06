@@ -42,6 +42,19 @@
   "storeSubmission": false,
   "finalChildViewSmoke": "catalogue, question, return challenge and adult return rendered after component extraction; 5 stored child rounds + adult 30 XP retained",
   "exportSourceCommit": "514867d9651fd012832511719679dc03ff4acd23",
+  "childAdvertisingRequest": {
+    "productTarget": "requested by owner; supersedes ad-free as the final product goal",
+    "runtimeEnabled": false,
+    "ageSelectionAdded": false,
+    "blocker": "Google Play mixed-audience advertising age-screening requirement conflicts with current no-age-selection instruction; whole-app SDK boundary and exact native SDK eligibility not verified",
+    "changes": "TR/EN copy and review plan only; adult ad runtime unchanged",
+    "typeScript": "passed",
+    "changedSourceEslint": "passed, zero warnings",
+    "gitDiffCheck": "passed",
+    "newTestsAdded": 0,
+    "childAdNativeOrNetworkAcceptance": "not performed",
+    "previousLargeTextFixCi": "profile-ui passed on 588c9ae; run 47670292150"
+  },
   "followUp": {
     "typeScript": "passed after hero copy, score line-height and second 50-question bilingual batch",
     "eslint": "passed, zero warnings on changed source/check files",
