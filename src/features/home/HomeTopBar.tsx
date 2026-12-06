@@ -31,6 +31,9 @@ export function HomeTopBar() {
       : `${n(p.levelXp)} / ${n(p.requiredXp)} XP`;
   return (
     <View style={{ gap: 12 }}>
+      <Txt size={24} weight="bold" accessibilityRole="header">
+        {t("app.title")}
+      </Txt>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
         <Tap
           fill
@@ -49,7 +52,7 @@ export function HomeTopBar() {
             <Txt size={13} color={theme.muted}>
               {t("player.hello")}
             </Txt>
-            <Txt size={17} weight="semibold" numberOfLines={1}>
+            <Txt size={18} weight="semibold" numberOfLines={2}>
               {visibleDisplayName(displayName, t("social.player"))}
             </Txt>
           </View>

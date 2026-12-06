@@ -1,9 +1,12 @@
+import { LinearGradient } from "expo-linear-gradient";
+import { BrandMotif } from "../../components/ui/BrandMotif";
 import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
-import { Image, View } from "react-native";
+import { Image, View, useWindowDimensions } from "react-native";
 import { Icon, Tap, TextAction, Txt } from "../../components/ui";
 import type { IconName } from "../../components/ui/primitives";
-import { brandColors, useTheme } from "../../theme/tokens";
+import { brandColors, gradients, useTheme } from "../../theme/tokens";
+import { homeActionTone } from "../../theme/palette";
 
 const brandMark = require("../../../assets/images/brand-mark.png");
 
@@ -26,18 +29,21 @@ export function HomeActionCard({
   onPress: () => void;
 }) {
   const t = useTheme();
+  const tone = homeActionTone(id, t.dark);
   return (
     <Tap fill label={label} onPress={onPress}>
       <View
         testID={`home-card-${id}`}
         style={{
           flex: 1,
-          minHeight: 120,
-          padding: 14,
+          minHeight: 144,
+          padding: 16,
           gap: 10,
-          borderRadius: 16,
+          borderRadius: 22,
           borderWidth: 1,
           borderColor: t.border,
+          borderTopWidth: 3,
+          borderTopColor: tone.edge,
           backgroundColor: t.card,
         }}
       >
@@ -50,24 +56,24 @@ export function HomeActionCard({
         >
           <View
             style={{
-              width: 36,
-              height: 36,
+              width: 40,
+              height: 40,
               borderRadius: 10,
               backgroundColor: t.mintSurface,
               alignItems: "center",
               justifyContent: "center",
             }}
           >
-            <Icon name={icon} size={19} color={t.accent} />
+            <Icon name={icon} size={19} color={tone.icon} />
           </View>
           <Icon name="chevron-right" size={18} color={t.muted} />
         </View>
         <View style={{ flexGrow: 1, justifyContent: "flex-end", gap: 2 }}>
-          <Txt size={15} weight="semibold">
+          <Txt size={16} weight="semibold">
             {title}
           </Txt>
           {value !== undefined && (
-            <Txt size={24} weight="semibold" tabular numberOfLines={1}>
+            <Txt size={26} weight="bold" tabular numberOfLines={1}>
               {value}
             </Txt>
           )}
@@ -91,35 +97,61 @@ export function HomeBrandCard({
   onChoose: () => void;
 }) {
   const { t } = useLanguage();
+  const { width, fontScale } = useWindowDimensions();
+  const stacked = width < 360 || fontScale > 1.3;
   return (
-    <View
+    <LinearGradient
+      colors={gradients.hero}
       testID="home-brand"
       style={{
-        borderRadius: 20,
-        padding: 16,
-        paddingBottom: 4,
-        gap: 14,
+        borderRadius: 26,
+        padding: 22,
+        paddingBottom: 10,
+        gap: 18,
+        overflow: "hidden",
         backgroundColor: brandColors.deepGreen,
       }}
     >
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+      <BrandMotif />
+      <Txt
+        size={11}
+        weight="bold"
+        color={brandColors.softGold}
+        style={{ letterSpacing: 1.5 }}
+      >
+        {t("premium.eyebrow")}
+      </Txt>
+      <View
+        style={{
+          flexDirection: stacked ? "column" : "row",
+          alignItems: stacked ? "flex-start" : "center",
+          gap: 14,
+        }}
+      >
         <Image
           source={brandMark}
           accessibilityIgnoresInvertColors
           accessible={false}
           style={{ width: 48, height: 48, borderRadius: 12 }}
         />
-        <View style={{ flex: 1, minWidth: 0 }}>
+        <View
+          style={{
+            flex: stacked ? undefined : 1,
+            minWidth: 0,
+            alignSelf: "stretch",
+            gap: 4,
+          }}
+        >
           <Txt
-            size={20}
+            size={28}
             weight="semibold"
             color={brandColors.surface}
             accessibilityRole="header"
           >
-            {t("app.title")}
+            {t("premium.headline")}
           </Txt>
           <Txt size={13} color={brandColors.softGold}>
-            {t("app.slogan")}
+            {t("premium.detail")}
           </Txt>
         </View>
       </View>
@@ -129,7 +161,7 @@ export function HomeBrandCard({
         color={brandColors.softGold}
         onPress={onChoose}
       />
-    </View>
+    </LinearGradient>
   );
 }
 
@@ -140,11 +172,11 @@ export function HomePlayButton({ onPress }: { onPress: () => void }) {
       label={t("home.play.label")}
       onPress={onPress}
       style={{
-        minHeight: 52,
+        minHeight: 56,
         width: "100%",
         maxWidth: 480,
         alignSelf: "center",
-        borderRadius: 14,
+        borderRadius: 18,
         paddingHorizontal: 16,
         backgroundColor: brandColors.gold,
         flexDirection: "row",

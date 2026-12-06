@@ -3,12 +3,23 @@ import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import { type PlayCategoryId } from "../../domain/game/play-categories";
 import { View, useWindowDimensions } from "react-native";
-import { CategoryArtwork, type CategoryArtworkId } from "./CategoryArtwork";
+import { type CategoryArtworkId } from "./CategoryArtwork";
+import { type IconName } from "../../components/ui/primitives";
+import { BrandMotif } from "../../components/ui/BrandMotif";
 import { Icon, Tap, Txt, s } from "../../components/ui";
 import { Difficulty } from "../../content/questions";
 import { colors as c, radius, shadows, useTheme } from "../../theme/tokens";
 import { topicVisuals } from "./category-visuals";
 import { visibleCategoryOptions } from "./learning-options";
+
+const categoryIcons: Partial<Record<CategoryArtworkId, IconName>> = {
+  quran: "book-open",
+  siyer: "sunrise",
+  peygamberler: "compass",
+  fikih: "moon",
+  ahlak: "heart",
+  medeniyet: "globe",
+};
 
 function PaintedCategory({
   title,
@@ -38,7 +49,7 @@ function PaintedCategory({
       selected={selected}
       onPress={onPress}
       style={{
-        borderRadius: 16,
+        borderRadius: 22,
         overflow: "hidden",
         borderColor: selected ? c.gold : theme.border,
         borderWidth: selected ? 2 : 1,
@@ -47,9 +58,28 @@ function PaintedCategory({
     >
       <LinearGradient
         colors={colors}
-        style={{ flex: 1, padding: 8, paddingTop: 8, gap: 4 }}
+        style={{ flex: 1, padding: 16, paddingTop: 16, gap: 10 }}
       >
-        <CategoryArtwork id={illustration} />
+        <BrandMotif />
+        <View
+          style={{
+            width: 56,
+            height: 56,
+            borderRadius: 18,
+            backgroundColor: "#FFFFFF12",
+            borderWidth: 1,
+            borderColor: "#F7DF9D55",
+            alignItems: "center",
+            justifyContent: "center",
+            marginBottom: 8,
+          }}
+        >
+          <Icon
+            name={categoryIcons[illustration] ?? "bookmark"}
+            color="#F7DF9D"
+            size={28}
+          />
+        </View>
         <Txt
           testID={`category-title-${illustration}`}
           size={width < 360 ? 14 : 16}
@@ -61,7 +91,15 @@ function PaintedCategory({
         >
           {title}
         </Txt>
-        <View style={{ position: "absolute", top: 8, right: 8 }}>
+        <Txt size={12} color="#FFFFFFDD">
+          {subtitle}
+        </Txt>
+        {footer && (
+          <Txt size={11} color="#F7DF9D">
+            {footer}
+          </Txt>
+        )}
+        <View style={{ position: "absolute", top: 14, right: 14 }}>
           <View
             style={{
               width: 26,

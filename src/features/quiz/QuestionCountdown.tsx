@@ -73,7 +73,12 @@ export function QuestionCountdown({
         borderColor: !stopped && seconds <= 3 ? theme.danger : theme.border,
       }}
     >
-      <Svg width={23} height={34} viewBox="0 0 32 44" accessible={false}>
+      <Svg
+        width={23}
+        height={34}
+        viewBox="0 0 32 44"
+        accessible={Platform.OS === "web" ? undefined : false}
+      >
         <Defs>
           <LinearGradient id="sand" x1="0" y1="0" x2="1" y2="1">
             <Stop stopColor="#E7D3A6" />

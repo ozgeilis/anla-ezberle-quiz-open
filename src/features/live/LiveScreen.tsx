@@ -43,13 +43,7 @@ import {
 import { Avatar, Cup, Medal, Pattern } from "../../components/game/Artwork";
 import { RoundResultBadge } from "../results/RoundResultBadge";
 import { Celebration } from "../../components/game/Celebration";
-import {
-  colors as c,
-  gradients,
-  radius,
-  shadows,
-  useTheme,
-} from "../../theme/tokens";
+import { colors as c, gradients, shadows, useTheme } from "../../theme/tokens";
 import { learningTopicsV1 } from "../../content/questions/learning-topics-v1";
 import { liveClock, liveLevels, liveCounts } from "../../domain/live/rules";
 import { useOnlineAuth } from "../online/OnlineProvider";
@@ -64,8 +58,8 @@ function Jewel({ children }: { children: React.ReactNode }) {
     <LinearGradient
       colors={gradients.hero}
       style={{
-        padding: 16,
-        borderRadius: radius.card,
+        padding: 22,
+        borderRadius: 26,
         gap: 12,
         overflow: "hidden",
         borderWidth: 1,

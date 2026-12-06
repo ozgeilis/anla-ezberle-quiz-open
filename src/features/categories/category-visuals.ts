@@ -10,15 +10,15 @@ export const topicVisuals: Record<
   { readonly colors: readonly [string, string, string] }
 > = {
   quran: { colors: BRAND_CARD },
-  siyer: { colors: BRAND_CARD },
-  peygamberler: { colors: BRAND_CARD },
-  fikih: { colors: BRAND_CARD },
+  siyer: { colors: ["#895343", "#643C36", "#432E2C"] },
+  peygamberler: { colors: ["#68609A", "#4B426F", "#352E51"] },
+  fikih: { colors: ["#30758A", "#215465", "#183D4B"] },
   akaid: { colors: BRAND_CARD },
-  ahlak: { colors: BRAND_CARD },
+  ahlak: { colors: ["#597744", "#3E5833", "#2B3F27"] },
   islam_tarihi: { colors: BRAND_CARD },
   sahabe: { colors: BRAND_CARD },
   dualar: { colors: BRAND_CARD },
-  medeniyet: { colors: BRAND_CARD },
+  medeniyet: { colors: ["#756331", "#574A28", "#3E361E"] },
 };
 
 export type SeasonalCategory = {

@@ -1,0 +1,3859 @@
+[
+  {
+    "id": "kids-0001",
+    "topic": "belief",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "İslam inancında Allah kaç tanedir?",
+        "options": ["Bir", "İki", "Üç", "Dört"],
+        "explanation": "İslam'da Allah'ın bir olduğuna inanırız."
+      },
+      "en": {
+        "question": "In Islam, how many gods are there?",
+        "options": ["One", "Two", "Three", "Four"],
+        "explanation": "In Islam, we believe that Allah is One."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=112&ayet=1",
+        "locator": "Qur'an 112:1"
+      },
+      {
+        "url": "https://quran.com/112/1",
+        "locator": "Qur'an 112:1 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0002",
+    "topic": "belief",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Bütün âlemlerin Rabbi kimdir?",
+        "options": ["Bir kral", "Allah", "Bir melek", "Bir insan"],
+        "explanation": "Allah, bütün âlemlerin Rabbidir."
+      },
+      "en": {
+        "question": "Who is the Lord of all worlds?",
+        "options": ["A king", "Allah", "An angel", "A human"],
+        "explanation": "Allah is the Lord of all worlds."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=1&ayet=2",
+        "locator": "Qur'an 1:2"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0003",
+    "topic": "belief",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Allah'ın mesajını insanlara ulaştıran seçilmiş insanlara ne denir?",
+        "options": ["Mimar", "Terzi", "Peygamber", "Çiftçi"],
+        "explanation": "Peygamberler Allah'ın mesajını insanlara bildirir."
+      },
+      "en": {
+        "question": "What do we call people chosen to bring Allah's message?",
+        "options": ["Architects", "Tailors", "Prophets", "Farmers"],
+        "explanation": "Prophets bring Allah's message to people."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=285",
+        "locator": "Qur'an 2:285"
+      },
+      {
+        "url": "https://quran.com/2/285",
+        "locator": "Qur'an 2:285 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0004",
+    "topic": "belief",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Hangisine inanmak İslam inancının bir parçasıdır?",
+        "options": [
+          "Uğursuz sayılara",
+          "Taşların tanrı olduğuna",
+          "Yıldızların kader yazdığına",
+          "Meleklere"
+        ],
+        "explanation": "Meleklere inanmak iman esaslarındandır."
+      },
+      "en": {
+        "question": "Which belief is part of Islam?",
+        "options": [
+          "Belief in unlucky numbers",
+          "Belief that stones are gods",
+          "Belief that stars write our destiny",
+          "Belief in angels"
+        ],
+        "explanation": "Belief in angels is part of the Islamic faith."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=285",
+        "locator": "Qur'an 2:285"
+      },
+      {
+        "url": "https://quran.com/2/285",
+        "locator": "Qur'an 2:285 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0005",
+    "topic": "belief",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Kur'an hangi konuda Allah'ın elçilerini birbirinden ayırmamamızı öğretir?",
+        "options": [
+          "Hepsine iman etmek",
+          "Hepsinin aynı şehirde yaşaması",
+          "Hepsinin aynı mesleği yapması",
+          "Hepsinin aynı yaşta olması"
+        ],
+        "explanation": "Müslümanlar Allah'ın gönderdiği bütün peygamberlere inanır."
+      },
+      "en": {
+        "question": "In what way does the Qur'an teach us not to divide Allah's messengers?",
+        "options": [
+          "Believing in all of them",
+          "All living in the same city",
+          "All having the same job",
+          "All being the same age"
+        ],
+        "explanation": "Muslims believe in all the prophets sent by Allah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=285",
+        "locator": "Qur'an 2:285"
+      },
+      {
+        "url": "https://quran.com/2/285",
+        "locator": "Qur'an 2:285 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0006",
+    "topic": "belief",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Dua ederken kime yöneliriz?",
+        "options": ["Bir heykele", "Allah'a", "Güneşe", "Aya"],
+        "explanation": "Dua, Allah'a yönelip O'ndan istemektir."
+      },
+      "en": {
+        "question": "Whom do we turn to in Dua?",
+        "options": ["A statue", "Allah", "The sun", "The moon"],
+        "explanation": "Dua is turning to Allah and asking Him."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=186",
+        "locator": "Qur'an 2:186"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0007",
+    "topic": "belief",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Allah dua edenleri işitir mi?",
+        "options": [
+          "Yalnız yüksek sesle konuşanları",
+          "Yalnız yetişkinleri",
+          "Evet, işitir",
+          "Yalnız tek bir şehirdekileri"
+        ],
+        "explanation": "Allah, dua eden kullarının duasını işitir."
+      },
+      "en": {
+        "question": "Does Allah hear those who make Dua?",
+        "options": [
+          "Only those who shout",
+          "Only adults",
+          "Yes, He does",
+          "Only people in one city"
+        ],
+        "explanation": "Allah hears the prayers of those who call upon Him."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=186",
+        "locator": "Qur'an 2:186"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0008",
+    "topic": "belief",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Küçücük bir iyilik Allah katında değersiz midir?",
+        "options": [
+          "Evet, hepsi unutulur",
+          "Yalnız büyük hediyeler değerlidir",
+          "Yalnız para vermek değerlidir",
+          "Hayır, onun da değeri vardır"
+        ],
+        "explanation": "Allah küçük iyilikleri de bilir; hiçbiri boşa gitmez."
+      },
+      "en": {
+        "question": "Is even a tiny good deed worthless to Allah?",
+        "options": [
+          "Yes, all such deeds are forgotten",
+          "Only big gifts matter",
+          "Only giving money matters",
+          "No, it matters too"
+        ],
+        "explanation": "Allah knows even small good deeds; they are not wasted."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=99&ayet=7",
+        "locator": "Qur'an 99:7"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0009",
+    "topic": "belief",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Yanlış yapınca Allah'ın rahmetinden ümit kesmeli miyiz?",
+        "options": [
+          "Hayır, tövbe etmeliyiz",
+          "Evet, iyilik yapmayı bırakmalıyız",
+          "Hatayı hep sürdürmeliyiz",
+          "Özür dilemeyi bırakmalıyız"
+        ],
+        "explanation": "Hata yapınca ümitsiz olmak yerine Allah'tan bağışlanma dileriz."
+      },
+      "en": {
+        "question": "Should we lose hope in Allah's mercy after a mistake?",
+        "options": [
+          "No, we should repent",
+          "Yes, we should stop doing good",
+          "We should keep making the mistake",
+          "We should stop apologizing"
+        ],
+        "explanation": "After a mistake, we ask Allah for forgiveness instead of losing hope."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=39&ayet=53",
+        "locator": "Qur'an 39:53"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0010",
+    "topic": "belief",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Her şeyi bilen kimdir?",
+        "options": ["Bir öğretmen", "Allah", "Bir doktor", "Bir öğrenci"],
+        "explanation": "Allah her şeyi bilir; insanların bilgisi sınırlıdır."
+      },
+      "en": {
+        "question": "Who knows everything?",
+        "options": ["A teacher", "Allah", "A doctor", "A student"],
+        "explanation": "Allah knows everything; human knowledge is limited."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=64&ayet=11",
+        "locator": "Qur'an 64:11"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0011",
+    "topic": "prayer",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Allah'ı anmak için yaptığımız ibadetlerden biri hangisidir?",
+        "options": ["Alışveriş", "Yarışmak", "Namaz", "Boyama yapmak"],
+        "explanation": "Namaz Allah'ı anmak için kılınır."
+      },
+      "en": {
+        "question": "Which act of worship helps us remember Allah?",
+        "options": ["Shopping", "Racing", "Salah", "Painting"],
+        "explanation": "Salah is performed to remember Allah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=20&ayet=14",
+        "locator": "Qur'an 20:14"
+      },
+      {
+        "url": "https://quran.com/20/14",
+        "locator": "Qur'an 20:14 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0012",
+    "topic": "prayer",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Namazda yöneldiğimiz yöne ne denir?",
+        "options": ["Merdiven", "Pencere", "Bahçe", "Kıble"],
+        "explanation": "Namazda kıbleye yöneliriz."
+      },
+      "en": {
+        "question": "What is the direction we face in Salah called?",
+        "options": ["Stairway", "Window", "Garden", "Qiblah"],
+        "explanation": "We face the Qiblah when we pray Salah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=144",
+        "locator": "Qur'an 2:144"
+      },
+      {
+        "url": "https://quran.com/2/144",
+        "locator": "Qur'an 2:144 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0013",
+    "topic": "prayer",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Namazdan önce hangi temizliği yaparız?",
+        "options": ["Abdest", "Duvar boyama", "Bulaşık dizme", "Oyuncak sayma"],
+        "explanation": "Abdest namaza hazırlıktaki temizliktir."
+      },
+      "en": {
+        "question": "What cleansing do we perform before Salah?",
+        "options": [
+          "Wudu",
+          "Painting a wall",
+          "Arranging dishes",
+          "Counting toys"
+        ],
+        "explanation": "Wudu is cleansing in preparation for Salah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=5&ayet=6",
+        "locator": "Qur'an 5:6"
+      },
+      {
+        "url": "https://quran.com/5/6",
+        "locator": "Qur'an 5:6 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0014",
+    "topic": "prayer",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Namaz vakitleri için hangisi doğrudur?",
+        "options": [
+          "Yalnız tatillerde kılınır",
+          "Belirli vakitleri vardır",
+          "Yalnız gece yarısı kılınır",
+          "Yılda bir kez kılınır"
+        ],
+        "explanation": "Namaz Müslümanlara belirli vakitlerde emredilmiştir."
+      },
+      "en": {
+        "question": "What is true about the times of Salah?",
+        "options": [
+          "It is only on holidays",
+          "There are set prayer times",
+          "It is only at midnight",
+          "It is only once a year"
+        ],
+        "explanation": "Muslims are instructed to pray Salah at set times."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=4&ayet=103",
+        "locator": "Qur'an 4:103"
+      },
+      {
+        "url": "https://quran.com/4/103",
+        "locator": "Qur'an 4:103 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0015",
+    "topic": "prayer",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Cuma namazına çağrı yapıldığında neye yönelmemiz öğütlenir?",
+        "options": [
+          "Yeni bir oyuna",
+          "Alışverişi artırmaya",
+          "Allah'ı anmaya",
+          "Bir yarış başlatmaya"
+        ],
+        "explanation": "Cuma çağrısı Allah'ı anmaya davet eder."
+      },
+      "en": {
+        "question": "What are believers called to do at the Friday prayer call?",
+        "options": [
+          "Start a new game",
+          "Do more shopping",
+          "Remember Allah",
+          "Start a race"
+        ],
+        "explanation": "The Friday prayer call invites believers to remember Allah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=62&ayet=9",
+        "locator": "Qur'an 62:9"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0016",
+    "topic": "prayer",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Namazın bizi uzaklaştırması gereken davranış hangisidir?",
+        "options": ["Dürüstlük", "Yardımlaşma", "Nezaket", "Kötülük"],
+        "explanation": "Namaz insanı kötülükten uzaklaştırmaya yardımcı olur."
+      },
+      "en": {
+        "question": "What should Salah help us stay away from?",
+        "options": ["Honesty", "Helping others", "Kindness", "Wrongdoing"],
+        "explanation": "Salah should help a person stay away from wrongdoing."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=29&ayet=45",
+        "locator": "Qur'an 29:45"
+      },
+      {
+        "url": "https://quran.com/29/45",
+        "locator": "Qur'an 29:45 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0017",
+    "topic": "prayer",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Namazda nasıl bir tutum güzeldir?",
+        "options": [
+          "Saygılı ve dikkatli olmak",
+          "Arkadaşını dürtmek",
+          "Bağırmak",
+          "Eşyalarla oynamak"
+        ],
+        "explanation": "Namazı saygı ve dikkatle kılmaya çalışırız."
+      },
+      "en": {
+        "question": "What is a good attitude during Salah?",
+        "options": [
+          "Being humble and attentive",
+          "Poking a friend",
+          "Shouting",
+          "Playing with objects"
+        ],
+        "explanation": "We try to pray Salah humbly and attentively."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=23&ayet=1",
+        "locator": "Qur'an 23:1-2"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0018",
+    "topic": "prayer",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Rükûda ne yapılır?",
+        "options": ["Koşarız", "Eğiliriz", "Uçarız", "Yüzeriz"],
+        "explanation": "Rükû, namazdaki eğilme hareketidir."
+      },
+      "en": {
+        "question": "What do we do in Ruku during Salah?",
+        "options": ["We run", "We bow", "We fly", "We swim"],
+        "explanation": "Ruku is the bowing position in Salah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=43",
+        "locator": "Qur'an 2:43"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0019",
+    "topic": "prayer",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Namazdaki secde hangi ibadetin parçasıdır?",
+        "options": ["Zekât hesabı", "Oruç takvimi", "Namaz", "Hac yolculuğu"],
+        "explanation": "Secde, Allah'a ibadet ederken yere kapanma hareketidir."
+      },
+      "en": {
+        "question": "Sujud, or prostration, is part of which act of worship?",
+        "options": [
+          "Calculating Zakat",
+          "Planning fasting dates",
+          "Salah",
+          "Travelling for Hajj"
+        ],
+        "explanation": "Sujud means prostrating to Allah in worship."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=96&ayet=19",
+        "locator": "Qur'an 96:19"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0020",
+    "topic": "prayer",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Ailede namaz öğrenirken hangi tutum uygundur?",
+        "options": [
+          "Öğrenenle alay etmek",
+          "Hemen vazgeçmek",
+          "Yardım istememek",
+          "Sabırla öğrenmek"
+        ],
+        "explanation": "Namazı öğrenirken sabırlı olmak ve yardım istemek güzeldir."
+      },
+      "en": {
+        "question": "What is a good attitude when learning Salah with family?",
+        "options": [
+          "Mocking a learner",
+          "Giving up at once",
+          "Refusing to ask for help",
+          "Learning patiently"
+        ],
+        "explanation": "Patience and asking for help are good when learning Salah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=20&ayet=132",
+        "locator": "Qur'an 20:132"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0021",
+    "topic": "cleanliness",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Abdestte yüzümüze ne yaparız?",
+        "options": ["Yıkarız", "Boyarız", "Kum süreriz", "Örteriz"],
+        "explanation": "Abdestte yüz yıkanır."
+      },
+      "en": {
+        "question": "What do we do to our face in Wudu?",
+        "options": ["Wash it", "Paint it", "Rub sand on it", "Cover it"],
+        "explanation": "The face is washed in Wudu."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=5&ayet=6",
+        "locator": "Qur'an 5:6"
+      },
+      {
+        "url": "https://quran.com/5/6",
+        "locator": "Qur'an 5:6 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0022",
+    "topic": "cleanliness",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Abdestte ellerimizle birlikte nereye kadar yıkarız?",
+        "options": [
+          "Yalnız parmak uçlarına",
+          "Dirseklere kadar",
+          "Yalnız tırnaklara",
+          "Omuzları hiç ıslatmadan yalnız sırta"
+        ],
+        "explanation": "Abdestte kollar dirseklerle birlikte yıkanır."
+      },
+      "en": {
+        "question": "In Wudu, how far up do we wash our arms?",
+        "options": [
+          "Only the fingertips",
+          "Up to and including the elbows",
+          "Only the nails",
+          "Only the back"
+        ],
+        "explanation": "In Wudu, the arms are washed up to and including the elbows."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=5&ayet=6",
+        "locator": "Qur'an 5:6"
+      },
+      {
+        "url": "https://quran.com/5/6",
+        "locator": "Qur'an 5:6 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0023",
+    "topic": "cleanliness",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Abdestte başa yapılan işlem hangisidir?",
+        "options": [
+          "Saçı boyamak",
+          "Şapka takmak",
+          "Mesh etmek",
+          "Tarak saklamak"
+        ],
+        "explanation": "Abdestte baş mesh edilir."
+      },
+      "en": {
+        "question": "What do we do to the head in Wudu?",
+        "options": [
+          "Dye the hair",
+          "Put on a hat",
+          "Wipe it with wet hands",
+          "Hide a comb"
+        ],
+        "explanation": "The head is wiped with wet hands in Wudu."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=5&ayet=6",
+        "locator": "Qur'an 5:6"
+      },
+      {
+        "url": "https://quran.com/5/6",
+        "locator": "Qur'an 5:6 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0024",
+    "topic": "cleanliness",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Abdestte ayaklar hangi kısımla birlikte yıkanır?",
+        "options": ["Dizler", "Omuzlar", "Dirsekler", "Topuklar"],
+        "explanation": "Abdestte ayaklar topuklarla birlikte yıkanır."
+      },
+      "en": {
+        "question": "In Wudu, the feet are washed up to and including what?",
+        "options": ["The knees", "The shoulders", "The elbows", "The ankles"],
+        "explanation": "The feet are washed up to and including the ankles in Wudu."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=5&ayet=6",
+        "locator": "Qur'an 5:6"
+      },
+      {
+        "url": "https://quran.com/5/6",
+        "locator": "Qur'an 5:6 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0025",
+    "topic": "cleanliness",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Su kullanılamadığında dinimiz hangi kolaylığı öğretir?",
+        "options": [
+          "Teyemmüm",
+          "Boya sürmek",
+          "Çamurda oynamak",
+          "İbadeti küçümsemek"
+        ],
+        "explanation": "Gerekli şartlarda temiz toprakla teyemmüm yapılabilir."
+      },
+      "en": {
+        "question": "What alternative does Islam teach when water cannot be used?",
+        "options": [
+          "Tayammum",
+          "Applying paint",
+          "Playing in mud",
+          "Mocking worship"
+        ],
+        "explanation": "Under the required conditions, Tayammum can be performed with clean earth."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=5&ayet=6",
+        "locator": "Qur'an 5:6"
+      },
+      {
+        "url": "https://quran.com/5/6",
+        "locator": "Qur'an 5:6 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0026",
+    "topic": "cleanliness",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Giysilerimiz konusunda hangi davranış güzeldir?",
+        "options": [
+          "Bilerek kirletmek",
+          "Temiz tutmak",
+          "Çöpe atmak",
+          "Başkasına saklamak"
+        ],
+        "explanation": "Temiz giysilerle yaşamak güzel bir alışkanlıktır."
+      },
+      "en": {
+        "question": "What is a good habit concerning our clothes?",
+        "options": [
+          "Dirtying them on purpose",
+          "Keeping them clean",
+          "Throwing them away",
+          "Hiding them from others"
+        ],
+        "explanation": "Keeping clothes clean is a good habit."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=74&ayet=4",
+        "locator": "Qur'an 74:4"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0027",
+    "topic": "cleanliness",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Allah hangi davranışı sever?",
+        "options": [
+          "Bilerek kirlenmeyi",
+          "Suya çöp atmayı",
+          "Temizlenmeyi",
+          "Pisliği yaymayı"
+        ],
+        "explanation": "Kur'an temizliğe önem verenleri över."
+      },
+      "en": {
+        "question": "Which habit does Allah love?",
+        "options": [
+          "Getting dirty on purpose",
+          "Littering water",
+          "Keeping clean",
+          "Spreading dirt"
+        ],
+        "explanation": "The Qur'an praises those who take care to be clean."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=9&ayet=108",
+        "locator": "Qur'an 9:108"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0028",
+    "topic": "cleanliness",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Abdestte su kullanırken hangisini yapmalıyız?",
+        "options": [
+          "Musluğu gereksiz açık bırakmalıyız",
+          "Suyu oyuncağa çevirmeliyiz",
+          "Suyu bilerek dökmeliyiz",
+          "İsraftan kaçınmalıyız"
+        ],
+        "explanation": "İsraftan kaçınma ilkesi abdestte su kullanırken de geçerlidir."
+      },
+      "en": {
+        "question": "How should we use water when making Wudu?",
+        "options": [
+          "Leave the tap running needlessly",
+          "Treat the water as a toy",
+          "Pour water away on purpose",
+          "Avoid waste"
+        ],
+        "explanation": "The principle of avoiding waste also applies to water used in Wudu."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=7&ayet=31",
+        "locator": "Qur'an 7:31"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0029",
+    "topic": "cleanliness",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Abdest ve namaz için doğru sıra hangisidir?",
+        "options": [
+          "Önce abdest, sonra namaz",
+          "Önce namaz, sonra abdest",
+          "İkisi tamamen aynı şeydir",
+          "İkisinin arasında ilişki yoktur"
+        ],
+        "explanation": "Abdest, namaz öncesindeki temizlenmedir."
+      },
+      "en": {
+        "question": "What is the correct order for Wudu and Salah?",
+        "options": [
+          "Wudu first, then Salah",
+          "Salah first, then Wudu",
+          "They are exactly the same thing",
+          "They are not related"
+        ],
+        "explanation": "Wudu is cleansing before Salah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=5&ayet=6",
+        "locator": "Qur'an 5:6"
+      },
+      {
+        "url": "https://quran.com/5/6",
+        "locator": "Qur'an 5:6 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0030",
+    "topic": "cleanliness",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Temizliğe özen göstermek dinimizde nasıl bir davranıştır?",
+        "options": [
+          "Gereksiz bir davranış",
+          "Sevilen bir davranış",
+          "Yasak bir davranış",
+          "Yalnız bayramda yapılan bir iş"
+        ],
+        "explanation": "Kur'an temizlenenlerin Allah tarafından sevildiğini bildirir."
+      },
+      "en": {
+        "question": "How does Islam view taking care to be clean?",
+        "options": [
+          "A useless habit",
+          "A loved habit",
+          "A forbidden habit",
+          "Something only done on Eid"
+        ],
+        "explanation": "The Qur'an tells us that Allah loves those who keep clean."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=222",
+        "locator": "Qur'an 2:222"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0031",
+    "topic": "fasting",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Müslümanlar hangi ayda oruç tutar?",
+        "options": ["Şevval", "Muharrem", "Ramazan", "Recep"],
+        "explanation": "Ramazan oruç ayıdır."
+      },
+      "en": {
+        "question": "In which month do Muslims fast?",
+        "options": ["Shawwal", "Muharram", "Ramadan", "Rajab"],
+        "explanation": "Ramadan is the month of fasting."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=185",
+        "locator": "Qur'an 2:185"
+      },
+      {
+        "url": "https://quran.com/2/185",
+        "locator": "Qur'an 2:185 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0032",
+    "topic": "fasting",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Oruç bize neyi öğretmeye yardımcı olur?",
+        "options": [
+          "Başkalarını küçümsemeyi",
+          "İsraf etmeyi",
+          "Yalan söylemeyi",
+          "Kendimizi kontrol etmeyi"
+        ],
+        "explanation": "Oruç, Allah'a karşı sorumluluk bilincimizi güçlendirir."
+      },
+      "en": {
+        "question": "What can fasting help us learn?",
+        "options": [
+          "Looking down on others",
+          "Wastefulness",
+          "Lying",
+          "Self-control"
+        ],
+        "explanation": "Fasting strengthens our awareness of our responsibility to Allah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=183",
+        "locator": "Qur'an 2:183"
+      },
+      {
+        "url": "https://quran.com/2/183",
+        "locator": "Qur'an 2:183 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0033",
+    "topic": "fasting",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Oruç gününün sonunda hangi vakitte yemek yiyebiliriz?",
+        "options": [
+          "Güneş battıktan sonra",
+          "Öğle vakti",
+          "Güneş doğarken",
+          "Kuşluk vakti"
+        ],
+        "explanation": "Gündüz orucu güneş batınca biter."
+      },
+      "en": {
+        "question": "When may we eat at the end of a fasting day?",
+        "options": ["After sunset", "At noon", "At sunrise", "Mid-morning"],
+        "explanation": "The daytime fast ends at sunset."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=187",
+        "locator": "Qur'an 2:187"
+      },
+      {
+        "url": "https://quran.com/2/187",
+        "locator": "Qur'an 2:187 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0034",
+    "topic": "fasting",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Ramazan hangi kutsal kitapla özel olarak ilişkilidir?",
+        "options": ["Bir atlas", "Kur'an", "Bir sözlük", "Bir masal kitabı"],
+        "explanation": "Kur'an Ramazan ayında indirilmeye başlanmıştır."
+      },
+      "en": {
+        "question": "Which holy book is especially connected with Ramadan?",
+        "options": ["An atlas", "The Qur'an", "A dictionary", "A storybook"],
+        "explanation": "The Qur'an began to be revealed in Ramadan."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=185",
+        "locator": "Qur'an 2:185"
+      },
+      {
+        "url": "https://quran.com/2/185",
+        "locator": "Qur'an 2:185 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0035",
+    "topic": "fasting",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Oruç tutamayacak kadar hasta olan kişiye dinimiz ne tanır?",
+        "options": [
+          "İyileşene kadar su içmeme zorunluluğu",
+          "Hastalığını saklama görevi",
+          "Bir kolaylık",
+          "Doktora gitmeme görevi"
+        ],
+        "explanation": "Hasta olanlara oruç konusunda kolaylık tanınır; sağlık ihmal edilmez."
+      },
+      "en": {
+        "question": "What does Islam allow a person who is too ill to fast?",
+        "options": [
+          "A duty to avoid water until recovery",
+          "A duty to hide the illness",
+          "A concession",
+          "A duty not to see a doctor"
+        ],
+        "explanation": "There are fasting concessions for those who are ill; health must not be neglected."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=185",
+        "locator": "Qur'an 2:185"
+      },
+      {
+        "url": "https://quran.com/2/185",
+        "locator": "Qur'an 2:185 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0036",
+    "topic": "fasting",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Allah kulları için neyi ister?",
+        "options": [
+          "Gereksiz zorluk",
+          "Sürekli açlık",
+          "Hastalığı gizlemek",
+          "Kolaylık"
+        ],
+        "explanation": "Oruç ayetinde Allah'ın kolaylık istediği bildirilir."
+      },
+      "en": {
+        "question": "What does Allah want for people?",
+        "options": [
+          "Needless hardship",
+          "Constant hunger",
+          "Hiding illness",
+          "Ease"
+        ],
+        "explanation": "The verse about fasting explains that Allah wants ease for people."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=185",
+        "locator": "Qur'an 2:185"
+      },
+      {
+        "url": "https://quran.com/2/185",
+        "locator": "Qur'an 2:185 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0037",
+    "topic": "fasting",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Yolculukta ertelenen farz oruç ne zaman tutulabilir?",
+        "options": [
+          "Başka günlerde",
+          "Yalnız aynı yolculukta",
+          "Hiçbir zaman",
+          "Yalnız geceleyin"
+        ],
+        "explanation": "Yolculukta ertelenen oruçlar başka günlerde tutulabilir."
+      },
+      "en": {
+        "question": "When can an obligatory fast delayed during travel be made up?",
+        "options": [
+          "On other days",
+          "Only during the same journey",
+          "Never",
+          "Only at night"
+        ],
+        "explanation": "Fasts delayed during travel can be made up on other days."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=184",
+        "locator": "Qur'an 2:184"
+      },
+      {
+        "url": "https://quran.com/2/184",
+        "locator": "Qur'an 2:184 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0038",
+    "topic": "fasting",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Oruçlu kişi gündüz içecek konusunda ne yapar?",
+        "options": [
+          "Her saat meyve suyu içer",
+          "İçmekten uzak durur",
+          "Yalnız süt içer",
+          "Suyu gizlice içer"
+        ],
+        "explanation": "Oruç, belirlenen gündüz süresinde yeme ve içmeden uzak durmayı içerir."
+      },
+      "en": {
+        "question": "What does a fasting person do about drinks during the day?",
+        "options": [
+          "Drinks juice every hour",
+          "Abstains from drinking",
+          "Drinks only milk",
+          "Drinks water secretly"
+        ],
+        "explanation": "Fasting includes abstaining from food and drink during the prescribed daytime hours."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=187",
+        "locator": "Qur'an 2:187"
+      },
+      {
+        "url": "https://quran.com/2/187",
+        "locator": "Qur'an 2:187 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0039",
+    "topic": "fasting",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Kur'an'ın indirilişiyle anılan gece hangisidir?",
+        "options": [
+          "Her pazartesi gecesi",
+          "Her cuma gecesi",
+          "Kadir Gecesi",
+          "Yılın en soğuk gecesi"
+        ],
+        "explanation": "Kadir Gecesi Kur'an'ın indirilişiyle anılır."
+      },
+      "en": {
+        "question": "Which night is connected with the revelation of the Qur'an?",
+        "options": [
+          "Every Monday night",
+          "Every Friday night",
+          "Laylat al-Qadr",
+          "The coldest night of the year"
+        ],
+        "explanation": "Laylat al-Qadr is connected with the revelation of the Qur'an."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=97&ayet=1",
+        "locator": "Qur'an 97:1"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0040",
+    "topic": "fasting",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Oruç yalnız bizim ümmetimize mi öğretilmiştir?",
+        "options": [
+          "Evet, ilk defa bize",
+          "Yalnız tek bir kişiye",
+          "Yalnız denizcilere",
+          "Hayır, önceki topluluklara da"
+        ],
+        "explanation": "Oruç önceki topluluklara da emredilmiş bir ibadettir."
+      },
+      "en": {
+        "question": "Was fasting taught only to our community?",
+        "options": [
+          "Yes, for the first time to us",
+          "Only to one person",
+          "Only to sailors",
+          "No, earlier communities too"
+        ],
+        "explanation": "Fasting was also prescribed for earlier communities."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=183",
+        "locator": "Qur'an 2:183"
+      },
+      {
+        "url": "https://quran.com/2/183",
+        "locator": "Qur'an 2:183 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0041",
+    "topic": "worship",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "İhtiyaç sahiplerine verilmesi gereken mal payının adı nedir?",
+        "options": ["Zekât", "Tatil", "Yarış", "Oyun"],
+        "explanation": "Zekât, gerekli şartları taşıyan maldan verilen farz paydır."
+      },
+      "en": {
+        "question": "What is the required share of eligible wealth given to those in need called?",
+        "options": ["Zakat", "Holiday", "Race", "Game"],
+        "explanation": "Zakat is the obligatory share given from wealth that meets its conditions."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=43",
+        "locator": "Qur'an 2:43"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0042",
+    "topic": "worship",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Hac ibadeti hangi kutsal evle ilişkilidir?",
+        "options": ["Bir saray", "Kâbe", "Bir okul", "Bir müze"],
+        "explanation": "Hac Kâbe'nin bulunduğu kutsal yerlere yapılan ibadettir."
+      },
+      "en": {
+        "question": "Which sacred house is Hajj connected with?",
+        "options": ["A palace", "The Ka'bah", "A school", "A museum"],
+        "explanation": "Hajj is worship performed at the sacred sites associated with the Ka'bah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=3&ayet=97",
+        "locator": "Qur'an 3:97"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0043",
+    "topic": "worship",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Hac ve umre kimin için yapılır?",
+        "options": [
+          "Gösteriş için",
+          "Alkış için",
+          "Allah için",
+          "Ödül kupası için"
+        ],
+        "explanation": "Hac ve umre Allah için yapılır."
+      },
+      "en": {
+        "question": "For whom are Hajj and Umrah performed?",
+        "options": [
+          "For showing off",
+          "For applause",
+          "For Allah",
+          "For a trophy"
+        ],
+        "explanation": "Hajj and Umrah are performed for Allah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=196",
+        "locator": "Qur'an 2:196"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0044",
+    "topic": "worship",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Kâbe çevresinde dönerek yapılan ibadete ne denir?",
+        "options": ["Ezan", "Oruç", "Abdest", "Tavaf"],
+        "explanation": "Kâbe'nin çevresinde ibadet amacıyla dönmeye tavaf denir."
+      },
+      "en": {
+        "question": "What is worshipfully going around the Ka'bah called?",
+        "options": ["Adhan", "Fasting", "Wudu", "Tawaf"],
+        "explanation": "Going around the Ka'bah as worship is called Tawaf."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=125",
+        "locator": "Qur'an 2:125"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0045",
+    "topic": "worship",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Safa ve Merve arasında yapılan ibadetle ilgili hareket hangisidir?",
+        "options": ["Sa'y", "Ezan", "Hutbe", "İkamet"],
+        "explanation": "Safa ve Merve arasında gidip gelmeye sa'y denir."
+      },
+      "en": {
+        "question": "What is the worshipful passage between Safa and Marwah called?",
+        "options": ["Sa'i", "Adhan", "Khutbah", "Iqamah"],
+        "explanation": "Passing between Safa and Marwah is called Sa'i."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=158",
+        "locator": "Qur'an 2:158"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0046",
+    "topic": "worship",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Allah rızası için paylaşmak nasıl bir davranıştır?",
+        "options": [
+          "Boşa harcama",
+          "Değerli bir iyilik",
+          "Yasak bir iş",
+          "Yararsız bir davranış"
+        ],
+        "explanation": "Allah için yapılan yardımlar değerlidir."
+      },
+      "en": {
+        "question": "What kind of act is sharing to please Allah?",
+        "options": [
+          "A waste",
+          "A valuable good deed",
+          "Something forbidden",
+          "A useless act"
+        ],
+        "explanation": "Giving help for Allah's sake is valuable."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=261",
+        "locator": "Qur'an 2:261"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0047",
+    "topic": "worship",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Birine yardım ettikten sonra ne yapmamalıyız?",
+        "options": [
+          "Nazik olmayı",
+          "Saygılı davranmayı",
+          "Başına kakmayı",
+          "İyiliği gizli tutmayı"
+        ],
+        "explanation": "Yardım ederken incitmek ve başa kakmak doğru değildir."
+      },
+      "en": {
+        "question": "What should we avoid after helping someone?",
+        "options": [
+          "Being kind",
+          "Showing respect",
+          "Reminding them hurtfully",
+          "Keeping the good deed private"
+        ],
+        "explanation": "We should not hurt people or shame them about our help."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=264",
+        "locator": "Qur'an 2:264"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0048",
+    "topic": "worship",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Yardım için hangi eşyayı seçmek daha uygundur?",
+        "options": [
+          "Bilerek kırılmış oyuncak",
+          "Bozulmuş yiyecek",
+          "İşe yaramayan atık",
+          "Kullanılabilir iyi eşya"
+        ],
+        "explanation": "Kendimize istemeyeceğimiz kötü şeyleri yardım diye vermemeliyiz."
+      },
+      "en": {
+        "question": "What should we choose when donating belongings?",
+        "options": [
+          "A toy broken on purpose",
+          "Spoiled food",
+          "Useless rubbish",
+          "Good usable items"
+        ],
+        "explanation": "We should not give poor items that we would not accept ourselves."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=267",
+        "locator": "Qur'an 2:267"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0049",
+    "topic": "worship",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Kur'an hangi davranışı güzel örnek olarak anlatır?",
+        "options": [
+          "Aç olana yemek vermek",
+          "Aç olanla alay etmek",
+          "Yemeği çöpe dökmek",
+          "Yardımı engellemek"
+        ],
+        "explanation": "İhtiyaç sahibine yiyecek vermek güzel bir yardımdır."
+      },
+      "en": {
+        "question": "Which action does the Qur'an describe as a good example?",
+        "options": [
+          "Feeding someone who is hungry",
+          "Mocking someone who is hungry",
+          "Throwing food away",
+          "Preventing help"
+        ],
+        "explanation": "Giving food to someone in need is a good form of help."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=76&ayet=8",
+        "locator": "Qur'an 76:8"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0050",
+    "topic": "worship",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Kurban ibadetinde Allah katında önemli olan nedir?",
+        "options": ["Gösteriş", "Takva ve samimiyet", "Alkış", "Etin rengi"],
+        "explanation": "Allah katında önemli olan kulların takvasıdır."
+      },
+      "en": {
+        "question": "What matters to Allah in the sacrifice of Eid al-Adha?",
+        "options": [
+          "Showing off",
+          "Mindfulness of Allah and sincerity",
+          "Applause",
+          "The colour of the meat"
+        ],
+        "explanation": "What matters to Allah is people's mindfulness of Him."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=22&ayet=37",
+        "locator": "Qur'an 22:37"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0051",
+    "topic": "prophet",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Müslümanların son peygamberi kimdir?",
+        "options": ["Hz. Nuh", "Hz. Yusuf", "Hz. Muhammed", "Hz. Musa"],
+        "explanation": "Hz. Muhammed peygamberlerin sonuncusudur."
+      },
+      "en": {
+        "question": "Who is the final prophet in Islam?",
+        "options": [
+          "Prophet Nuh",
+          "Prophet Yusuf",
+          "Prophet Muhammad",
+          "Prophet Musa"
+        ],
+        "explanation": "Prophet Muhammad is the final prophet."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=33&ayet=40",
+        "locator": "Qur'an 33:40"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0052",
+    "topic": "prophet",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Peygamberimiz âlemlere nasıl gönderilmiştir?",
+        "options": [
+          "Korkutucu bir kral olarak",
+          "Mal toplayan biri olarak",
+          "İnsanları küçümseyen biri olarak",
+          "Rahmet olarak"
+        ],
+        "explanation": "Peygamberimiz bütün âlemlere rahmet olarak gönderilmiştir."
+      },
+      "en": {
+        "question": "How was Prophet Muhammad sent to the worlds?",
+        "options": [
+          "As a frightening king",
+          "As someone who hoards wealth",
+          "As someone who belittles people",
+          "As a mercy"
+        ],
+        "explanation": "Prophet Muhammad was sent as a mercy to all worlds."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=21&ayet=107",
+        "locator": "Qur'an 21:107"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0053",
+    "topic": "prophet",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Kur'an Peygamberimizin hangi yönünü över?",
+        "options": [
+          "Güzel ahlakını",
+          "Saraylarını",
+          "Tacını",
+          "Topladığı altınları"
+        ],
+        "explanation": "Peygamberimizin ahlakı Kur'an'da övülür."
+      },
+      "en": {
+        "question": "Which quality of Prophet Muhammad does the Qur'an praise?",
+        "options": [
+          "His excellent character",
+          "His palaces",
+          "His crown",
+          "His collected gold"
+        ],
+        "explanation": "The Qur'an praises Prophet Muhammad's excellent character."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=68&ayet=4",
+        "locator": "Qur'an 68:4"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0054",
+    "topic": "prophet",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Peygamberimiz hicret yolculuğunda arkadaşıyla nerede sığınmıştı?",
+        "options": ["Bir sarayda", "Bir mağarada", "Bir gemide", "Bir kulede"],
+        "explanation": "Hicret yolculuğunda Peygamberimiz ve arkadaşı bir mağaraya sığınmıştı."
+      },
+      "en": {
+        "question": "Where did Prophet Muhammad take shelter with his companion during the Hijrah journey?",
+        "options": ["In a palace", "In a cave", "On a ship", "In a tower"],
+        "explanation": "During the Hijrah journey, Prophet Muhammad and his companion sheltered in a cave."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=9&ayet=40",
+        "locator": "Qur'an 9:40"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0055",
+    "topic": "prophet",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Peygamberimiz küçükken babasını kaybetmiş miydi?",
+        "options": [
+          "Evet",
+          "Hayır, babası hep yanındaydı",
+          "Yalnız yetişkin olduktan sonra",
+          "Babası onunla hicret etti"
+        ],
+        "explanation": "Peygamberimiz babasını küçük yaşta kaybetmiş bir yetimdi."
+      },
+      "en": {
+        "question": "Did Prophet Muhammad lose his father as a child?",
+        "options": [
+          "Yes",
+          "No, his father was always with him",
+          "Only after he became an adult",
+          "His father migrated with him"
+        ],
+        "explanation": "Prophet Muhammad was an orphan who had lost his father while young."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=93&ayet=6",
+        "locator": "Qur'an 93:6"
+      },
+      {
+        "url": "https://quran.com/93/6",
+        "locator": "Qur'an 93:6 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0056",
+    "topic": "prophet",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Peygamberimiz insanlara nasıl davranırdı?",
+        "options": [
+          "Kırıcı ve kaba",
+          "Hep alay ederek",
+          "Sürekli küçümseyerek",
+          "Yumuşak ve merhametli"
+        ],
+        "explanation": "Peygamberimiz insanlara merhametle yaklaşırdı."
+      },
+      "en": {
+        "question": "How did Prophet Muhammad treat people?",
+        "options": [
+          "Hurtfully and rudely",
+          "Always mocking them",
+          "Always belittling them",
+          "Gently and mercifully"
+        ],
+        "explanation": "Prophet Muhammad treated people with mercy."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=3&ayet=159",
+        "locator": "Qur'an 3:159"
+      },
+      {
+        "url": "https://quran.com/3/159",
+        "locator": "Qur'an 3:159 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0057",
+    "topic": "prophet",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Peygamberimiz önemli işlerde hangi davranışa önem verirdi?",
+        "options": [
+          "Danışmaya",
+          "Kimseyi dinlememeye",
+          "Hep bağırmaya",
+          "Alay etmeye"
+        ],
+        "explanation": "Peygamberimiz başkalarıyla görüş alışverişinde bulunurdu."
+      },
+      "en": {
+        "question": "What did Prophet Muhammad value when making important decisions?",
+        "options": [
+          "Consultation",
+          "Listening to nobody",
+          "Always shouting",
+          "Mockery"
+        ],
+        "explanation": "Prophet Muhammad consulted others."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=3&ayet=159",
+        "locator": "Qur'an 3:159"
+      },
+      {
+        "url": "https://quran.com/3/159",
+        "locator": "Qur'an 3:159 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0058",
+    "topic": "prophet",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Peygamberimizin hayatını öğrenmek bize ne sunar?",
+        "options": [
+          "Bir gösteriş yarışı",
+          "Güzel bir örnek",
+          "Zenginlik garantisi",
+          "Hiç çalışmadan başarı"
+        ],
+        "explanation": "Peygamberimizin hayatında güzel örnekler vardır."
+      },
+      "en": {
+        "question": "What does learning about Prophet Muhammad's life give us?",
+        "options": [
+          "A contest in showing off",
+          "A good example",
+          "A guarantee of wealth",
+          "Success without effort"
+        ],
+        "explanation": "Prophet Muhammad's life offers a good example."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=33&ayet=21",
+        "locator": "Qur'an 33:21"
+      },
+      {
+        "url": "https://quran.com/33/21",
+        "locator": "Qur'an 33:21 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0059",
+    "topic": "prophet",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Peygamberimiz insanların sıkıntı çekmesine nasıl yaklaşırdı?",
+        "options": [
+          "Eğlenirdi",
+          "Alay ederdi",
+          "Üzülür ve önemserdi",
+          "Hiç önemsemezdi"
+        ],
+        "explanation": "Peygamberimiz insanların iyiliğini ister, sıkıntılarına üzülürdü."
+      },
+      "en": {
+        "question": "How did Prophet Muhammad feel about people suffering?",
+        "options": [
+          "He enjoyed it",
+          "He mocked them",
+          "He cared and was saddened",
+          "He did not care"
+        ],
+        "explanation": "Prophet Muhammad cared about people's well-being and was saddened by their troubles."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=9&ayet=128",
+        "locator": "Qur'an 9:128"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0060",
+    "topic": "prophet",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Peygamberimize gelen ilk vahyin başlangıcında hangi emir vardır?",
+        "options": ["Yarış", "Saklan", "Boya", "Oku"],
+        "explanation": "İlk vahiy oku emriyle başlar."
+      },
+      "en": {
+        "question": "Which command begins the first revelation to Prophet Muhammad?",
+        "options": ["Race", "Hide", "Paint", "Read"],
+        "explanation": "The first revelation begins with the command to read."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=96&ayet=1",
+        "locator": "Qur'an 96:1"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0061",
+    "topic": "prophets",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Kavmine gönderilen ve gemisiyle hatırlanan peygamber kimdir?",
+        "options": ["Hz. Nuh", "Hz. Yusuf", "Hz. Davud", "Hz. Harun"],
+        "explanation": "Hz. Nuh'un kıssasında gemi ve tufan anlatılır."
+      },
+      "en": {
+        "question": "Which prophet was sent to his people and is remembered for his ark?",
+        "options": [
+          "Prophet Nuh",
+          "Prophet Yusuf",
+          "Prophet Dawud",
+          "Prophet Harun"
+        ],
+        "explanation": "Prophet Nuh's story includes the ark and the flood."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=71&ayet=1",
+        "locator": "Qur'an 71:1"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0062",
+    "topic": "prophets",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Hz. Nuh'a ne yapması bildirilmişti?",
+        "options": ["Saray", "Gemi", "Kale", "Kule"],
+        "explanation": "Allah, Hz. Nuh'a gemi yapmasını bildirmişti."
+      },
+      "en": {
+        "question": "What was Prophet Nuh instructed to build?",
+        "options": ["A palace", "An ark", "A fortress", "A tower"],
+        "explanation": "Allah instructed Prophet Nuh to build an ark."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=11&ayet=37",
+        "locator": "Qur'an 11:37"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0063",
+    "topic": "prophets",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Hz. İbrahim ve Hz. İsmail hangi evin temellerini yükseltti?",
+        "options": [
+          "Bir kralın sarayının",
+          "Bir kulenin",
+          "Kâbe'nin",
+          "Bir müzenin"
+        ],
+        "explanation": "Hz. İbrahim ve Hz. İsmail Kâbe'nin temellerini yükseltti."
+      },
+      "en": {
+        "question": "Which house's foundations did Prophets Ibrahim and Ismail raise?",
+        "options": [
+          "A king's palace's",
+          "A tower's",
+          "The Ka'bah's",
+          "A museum's"
+        ],
+        "explanation": "Prophets Ibrahim and Ismail raised the foundations of the Ka'bah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=127",
+        "locator": "Qur'an 2:127"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0064",
+    "topic": "prophets",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Rüyasında on bir yıldız gören peygamber kimdir?",
+        "options": ["Hz. Nuh", "Hz. Musa", "Hz. Davud", "Hz. Yusuf"],
+        "explanation": "Hz. Yusuf'un kıssası onun gördüğü rüyayla başlar."
+      },
+      "en": {
+        "question": "Which prophet saw eleven stars in his dream?",
+        "options": [
+          "Prophet Nuh",
+          "Prophet Musa",
+          "Prophet Dawud",
+          "Prophet Yusuf"
+        ],
+        "explanation": "Prophet Yusuf's story begins with his dream."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=12&ayet=4",
+        "locator": "Qur'an 12:4"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0065",
+    "topic": "prophets",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Hz. Yusuf'un babası hangi peygamberdi?",
+        "options": ["Hz. Yakub", "Hz. Yunus", "Hz. Harun", "Hz. Salih"],
+        "explanation": "Hz. Yusuf, Hz. Yakub'un oğludur."
+      },
+      "en": {
+        "question": "Which prophet was the father of Prophet Yusuf?",
+        "options": [
+          "Prophet Yaqub",
+          "Prophet Yunus",
+          "Prophet Harun",
+          "Prophet Salih"
+        ],
+        "explanation": "Prophet Yusuf was the son of Prophet Yaqub."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=12&ayet=6",
+        "locator": "Qur'an 12:6"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0066",
+    "topic": "prophets",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Hz. Musa'nın yardımını istediği kardeşi kimdir?",
+        "options": ["Hz. İsmail", "Hz. Harun", "Hz. İshak", "Hz. Yahya"],
+        "explanation": "Hz. Harun, Hz. Musa'nın kardeşidir."
+      },
+      "en": {
+        "question": "Which brother did Prophet Musa ask to help him?",
+        "options": [
+          "Prophet Ismail",
+          "Prophet Harun",
+          "Prophet Ishaq",
+          "Prophet Yahya"
+        ],
+        "explanation": "Prophet Harun was Prophet Musa's brother."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=20&ayet=29",
+        "locator": "Qur'an 20:29-30"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0067",
+    "topic": "prophets",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Kıssasında büyük bir balık bulunan peygamber kimdir?",
+        "options": ["Hz. İbrahim", "Hz. Davud", "Hz. Yunus", "Hz. İdris"],
+        "explanation": "Hz. Yunus'un kıssasında büyük bir balık anlatılır."
+      },
+      "en": {
+        "question": "Which prophet's story includes a great fish?",
+        "options": [
+          "Prophet Ibrahim",
+          "Prophet Dawud",
+          "Prophet Yunus",
+          "Prophet Idris"
+        ],
+        "explanation": "Prophet Yunus's story includes a great fish."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=37&ayet=142",
+        "locator": "Qur'an 37:142"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0068",
+    "topic": "prophets",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Hz. Süleyman hangi küçük canlının sözünü işitmişti?",
+        "options": ["Kelebek", "Salyangoz", "Solucan", "Karınca"],
+        "explanation": "Kur'an, Hz. Süleyman'ın bir karıncanın sözünü işittiğini anlatır."
+      },
+      "en": {
+        "question": "Which small creature did Prophet Sulayman hear speaking?",
+        "options": ["A butterfly", "A snail", "A worm", "An ant"],
+        "explanation": "The Qur'an tells how Prophet Sulayman heard an ant speaking."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=27&ayet=18",
+        "locator": "Qur'an 27:18"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0069",
+    "topic": "prophets",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Hz. Zekeriyya'ya müjdelenen oğlun adı nedir?",
+        "options": ["Yahya", "Yusuf", "Yunus", "İsmail"],
+        "explanation": "Hz. Zekeriyya'ya Yahya adlı bir oğul müjdelenmiştir."
+      },
+      "en": {
+        "question": "What was the name of the son promised to Prophet Zakariyya?",
+        "options": ["Yahya", "Yusuf", "Yunus", "Ismail"],
+        "explanation": "Prophet Zakariyya was given good news of a son named Yahya."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=19&ayet=7",
+        "locator": "Qur'an 19:7"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0070",
+    "topic": "prophets",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Hz. İsa'nın annesi kimdir?",
+        "options": ["Hz. Âsiye", "Hz. Meryem", "Hz. Hatice", "Hz. Âmine"],
+        "explanation": "Hz. İsa'nın annesi Hz. Meryem'dir."
+      },
+      "en": {
+        "question": "Who is the mother of Prophet Isa?",
+        "options": ["Asiyah", "Maryam", "Khadijah", "Aminah"],
+        "explanation": "Prophet Isa's mother is Maryam."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=19&ayet=34",
+        "locator": "Qur'an 19:34"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0071",
+    "topic": "manners",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Bir arkadaşımızla alay etmek doğru mudur?",
+        "options": [
+          "Evet, hep komiktir",
+          "Yalnız kalabalıkta doğrudur",
+          "Hayır, onu incitir",
+          "Yalnız küçüklerle doğrudur"
+        ],
+        "explanation": "Kur'an başkalarıyla alay etmeyi yasaklar."
+      },
+      "en": {
+        "question": "Is it right to make fun of a friend?",
+        "options": [
+          "Yes, it is always funny",
+          "Only in a crowd",
+          "No, it hurts them",
+          "Only with younger children"
+        ],
+        "explanation": "The Qur'an forbids mocking others."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=49&ayet=11",
+        "locator": "Qur'an 49:11"
+      },
+      {
+        "url": "https://quran.com/49/11",
+        "locator": "Qur'an 49:11 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0072",
+    "topic": "manners",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Bir arkadaşımıza hangi adla seslenmeliyiz?",
+        "options": [
+          "Sevmediği lakapla",
+          "Onu üzen bir sözle",
+          "Alaycı bir adla",
+          "Sevdiği ve saygılı bir adla"
+        ],
+        "explanation": "İncitici lakaplar kullanmak doğru değildir."
+      },
+      "en": {
+        "question": "How should we address a friend?",
+        "options": [
+          "By a disliked nickname",
+          "With a hurtful word",
+          "By a mocking name",
+          "By a respectful name they like"
+        ],
+        "explanation": "Using hurtful nicknames is wrong."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=49&ayet=11",
+        "locator": "Qur'an 49:11"
+      },
+      {
+        "url": "https://quran.com/49/11",
+        "locator": "Qur'an 49:11 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0073",
+    "topic": "manners",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Birisi yokken onun kusurlarını konuşmaya ne denir?",
+        "options": ["Gıybet", "Selamlaşma", "Yardımlaşma", "Teşekkür"],
+        "explanation": "İnsanların arkasından onları üzecek biçimde konuşmamalıyız."
+      },
+      "en": {
+        "question": "What is talking about someone's faults behind their back called?",
+        "options": ["Backbiting", "Greeting", "Helping", "Thanking"],
+        "explanation": "We should not speak about people behind their backs in a hurtful way."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=49&ayet=12",
+        "locator": "Qur'an 49:12"
+      },
+      {
+        "url": "https://quran.com/49/12",
+        "locator": "Qur'an 49:12 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0074",
+    "topic": "manners",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Anne ve babamıza nasıl davranmalıyız?",
+        "options": ["Kaba", "Saygılı ve nazik", "Alaycı", "İncitici"],
+        "explanation": "Anne babamıza nazik ve saygılı davranmak öğütlenir."
+      },
+      "en": {
+        "question": "How should we treat our parents?",
+        "options": [
+          "Rudely",
+          "Respectfully and kindly",
+          "Mockingly",
+          "Hurtfully"
+        ],
+        "explanation": "We are taught to treat our parents kindly and respectfully."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=17&ayet=23",
+        "locator": "Qur'an 17:23"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0075",
+    "topic": "manners",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Bize emanet edilen eşyayı ne yapmalıyız?",
+        "options": [
+          "Gizlice satmalıyız",
+          "Kendimizin saymalıyız",
+          "Sahibine geri vermeliyiz",
+          "Bilerek kırmalıyız"
+        ],
+        "explanation": "Emanet, sahibine güvenle geri verilmelidir."
+      },
+      "en": {
+        "question": "What should we do with something entrusted to us?",
+        "options": [
+          "Sell it secretly",
+          "Treat it as our own",
+          "Return it to its owner",
+          "Break it on purpose"
+        ],
+        "explanation": "What is entrusted to us should be returned safely to its owner."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=4&ayet=58",
+        "locator": "Qur'an 4:58"
+      },
+      {
+        "url": "https://quran.com/4/58",
+        "locator": "Qur'an 4:58 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0076",
+    "topic": "manners",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Verdiğimiz bir söz için hangisi doğrudur?",
+        "options": [
+          "Hemen unutmalıyız",
+          "Hiç önemsememeliyiz",
+          "Alay konusu yapmalıyız",
+          "Sözümüzü tutmaya çalışmalıyız"
+        ],
+        "explanation": "Verilen sözün sorumluluğu vardır."
+      },
+      "en": {
+        "question": "What is right about a promise we make?",
+        "options": [
+          "We should forget it at once",
+          "We should not care",
+          "We should make fun of it",
+          "We should try to keep it"
+        ],
+        "explanation": "We are responsible for the promises we make."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=17&ayet=34",
+        "locator": "Qur'an 17:34"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0077",
+    "topic": "manners",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "İnsanlara karşı hangi davranıştan kaçınmalıyız?",
+        "options": [
+          "Kibirlenmek",
+          "Selam vermek",
+          "Yardım etmek",
+          "Teşekkür etmek"
+        ],
+        "explanation": "Kur'an kibirlenmemeyi öğütler."
+      },
+      "en": {
+        "question": "Which attitude towards people should we avoid?",
+        "options": ["Arrogance", "Greeting", "Helping", "Thanking"],
+        "explanation": "The Qur'an teaches us not to be arrogant."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=31&ayet=18",
+        "locator": "Qur'an 31:18"
+      },
+      {
+        "url": "https://quran.com/31/18",
+        "locator": "Qur'an 31:18 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0078",
+    "topic": "manners",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Konuşurken sesimizi nasıl kullanmalıyız?",
+        "options": [
+          "Her zaman bağırarak",
+          "Gereksiz yere yükseltmeden",
+          "İnsanları korkutarak",
+          "Başkalarını bastırarak"
+        ],
+        "explanation": "Gereksiz yere bağırmadan konuşmak güzel bir davranıştır."
+      },
+      "en": {
+        "question": "How should we use our voice when speaking?",
+        "options": [
+          "By always shouting",
+          "Without needlessly raising it",
+          "By frightening people",
+          "By drowning others out"
+        ],
+        "explanation": "Speaking without needless shouting is a good habit."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=31&ayet=19",
+        "locator": "Qur'an 31:19"
+      },
+      {
+        "url": "https://quran.com/31/19",
+        "locator": "Qur'an 31:19 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0079",
+    "topic": "manners",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Allah hangi güzel davranışı emreder?",
+        "options": [
+          "Haksızlık yapmayı",
+          "Yalan söylemeyi",
+          "Adaletli olmayı",
+          "Hile yapmayı"
+        ],
+        "explanation": "Kur'an adaleti ve iyilik yapmayı emreder."
+      },
+      "en": {
+        "question": "Which good action does Allah command?",
+        "options": ["Being unfair", "Lying", "Being just", "Cheating"],
+        "explanation": "The Qur'an commands justice and doing good."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=16&ayet=90",
+        "locator": "Qur'an 16:90"
+      },
+      {
+        "url": "https://quran.com/16/90",
+        "locator": "Qur'an 16:90 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0080",
+    "topic": "manners",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Hangi konuda birbirimize yardım etmeliyiz?",
+        "options": ["Haksızlıkta", "Zorbalıkta", "Hilede", "İyilikte"],
+        "explanation": "İyilikte yardımlaşmak, kötülüğe destek olmamak gerekir."
+      },
+      "en": {
+        "question": "In what should we help one another?",
+        "options": ["Doing wrong", "Bullying", "Cheating", "Doing good"],
+        "explanation": "We should help one another do good, not support wrongdoing."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=5&ayet=2",
+        "locator": "Qur'an 5:2"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0081",
+    "topic": "quran",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Müslümanların kutsal kitabının adı nedir?",
+        "options": ["Kur'an", "Atlas", "Sözlük", "Defter"],
+        "explanation": "Kur'an Müslümanların kutsal kitabıdır."
+      },
+      "en": {
+        "question": "What is the name of Muslims' holy book?",
+        "options": ["The Qur'an", "An atlas", "A dictionary", "A notebook"],
+        "explanation": "The Qur'an is Muslims' holy book."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=2",
+        "locator": "Qur'an 2:2"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0082",
+    "topic": "quran",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Kur'an hangi dilde indirilmiştir?",
+        "options": ["Türkçe", "Arapça", "İngilizce", "Fransızca"],
+        "explanation": "Kur'an Arapça olarak indirilmiştir."
+      },
+      "en": {
+        "question": "In which language was the Qur'an revealed?",
+        "options": ["Turkish", "Arabic", "English", "French"],
+        "explanation": "The Qur'an was revealed in Arabic."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=12&ayet=2",
+        "locator": "Qur'an 12:2"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0083",
+    "topic": "quran",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Kur'an'ın adlandırılmış bölümlerine ne denir?",
+        "options": ["Paragraf defteri", "Cilt kapağı", "Sure", "Harita"],
+        "explanation": "Kur'an'ın bölümlerine sure denir."
+      },
+      "en": {
+        "question": "What are the named chapters of the Qur'an called?",
+        "options": ["Paragraph notebooks", "Book covers", "Surahs", "Maps"],
+        "explanation": "The chapters of the Qur'an are called Surahs."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=23",
+        "locator": "Qur'an 2:23"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0084",
+    "topic": "quran",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Kur'an okumadan önce kime sığınırız?",
+        "options": ["Bir heykele", "Bir yıldıza", "Bir taşa", "Allah'a"],
+        "explanation": "Kur'an okumadan önce Allah'a sığınırız."
+      },
+      "en": {
+        "question": "Whose protection do we seek before reading the Qur'an?",
+        "options": ["A statue's", "A star's", "A stone's", "Allah's"],
+        "explanation": "Before reading the Qur'an, we seek Allah's protection."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=16&ayet=98",
+        "locator": "Qur'an 16:98"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0085",
+    "topic": "quran",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Kur'an'ın ayetlerini okurken ne yapmamız istenir?",
+        "options": [
+          "Anlamını düşünmek",
+          "Hep acele etmek",
+          "Hiç dinlememek",
+          "Başkalarıyla alay etmek"
+        ],
+        "explanation": "Kur'an, ayetleri üzerinde düşünmemizi öğütler."
+      },
+      "en": {
+        "question": "What are we encouraged to do when reading the Qur'an's verses?",
+        "options": [
+          "Reflect on their meaning",
+          "Always rush",
+          "Never listen",
+          "Mock others"
+        ],
+        "explanation": "The Qur'an encourages reflection on its verses."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=38&ayet=29",
+        "locator": "Qur'an 38:29"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0086",
+    "topic": "quran",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Kur'an okunurken nasıl dinlemeliyiz?",
+        "options": [
+          "Bağırarak",
+          "Dikkatle",
+          "Alay ederek",
+          "Gürültü çıkararak"
+        ],
+        "explanation": "Kur'an okunurken onu dikkatle dinlemek öğütlenir."
+      },
+      "en": {
+        "question": "How should we listen when the Qur'an is recited?",
+        "options": [
+          "While shouting",
+          "Attentively",
+          "While mocking",
+          "While making noise"
+        ],
+        "explanation": "We are taught to listen attentively when the Qur'an is recited."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=7&ayet=204",
+        "locator": "Qur'an 7:204"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0087",
+    "topic": "quran",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Allah'ın birliğini anlatan kısa sure hangisidir?",
+        "options": ["Fîl", "Kureyş", "İhlâs", "Mesed"],
+        "explanation": "İhlâs suresi Allah'ın birliğini anlatır."
+      },
+      "en": {
+        "question": "Which short Surah teaches that Allah is One?",
+        "options": ["Al-Fil", "Quraysh", "Al-Ikhlas", "Al-Masad"],
+        "explanation": "Surah Al-Ikhlas teaches that Allah is One."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=112&ayet=1",
+        "locator": "Qur'an 112:1"
+      },
+      {
+        "url": "https://quran.com/112/1",
+        "locator": "Qur'an 112:1 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0088",
+    "topic": "quran",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Fâtiha suresinde yardımı kimden isteriz?",
+        "options": ["Güneşten", "Aydan", "Bir heykelden", "Allah'tan"],
+        "explanation": "Fâtiha'da yalnız Allah'a ibadet ettiğimizi ve O'ndan yardım istediğimizi söyleriz."
+      },
+      "en": {
+        "question": "In Surah Al-Fatihah, whom do we ask for help?",
+        "options": ["The sun", "The moon", "A statue", "Allah"],
+        "explanation": "In Al-Fatihah, we say that we worship Allah alone and seek His help."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=1&ayet=5",
+        "locator": "Qur'an 1:5"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0089",
+    "topic": "quran",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Nâs suresinde kime sığınırız?",
+        "options": [
+          "İnsanların Rabbine",
+          "Bir dağa",
+          "Bir binaya",
+          "Bir gemiye"
+        ],
+        "explanation": "Nâs suresinde insanların Rabbi olan Allah'a sığınırız."
+      },
+      "en": {
+        "question": "Whose protection do we seek in Surah An-Nas?",
+        "options": [
+          "The Lord of humankind's",
+          "A mountain's",
+          "A building's",
+          "A ship's"
+        ],
+        "explanation": "In An-Nas, we seek the protection of Allah, the Lord of humankind."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=114&ayet=1",
+        "locator": "Qur'an 114:1"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0090",
+    "topic": "quran",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Asr suresi birbirimize neyi öğütlememizi öğretir?",
+        "options": [
+          "Hileyi ve yalanı",
+          "Hakkı ve sabrı",
+          "Kibri ve gösterişi",
+          "Gürültüyü ve alayı"
+        ],
+        "explanation": "Asr suresi hakkı ve sabrı tavsiye etmeyi öğretir."
+      },
+      "en": {
+        "question": "What does Surah Al-Asr teach us to encourage in one another?",
+        "options": [
+          "Cheating and lying",
+          "Truth and patience",
+          "Arrogance and showing off",
+          "Noise and mockery"
+        ],
+        "explanation": "Al-Asr teaches us to encourage truth and patience."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=103&ayet=3",
+        "locator": "Qur'an 103:3"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0091",
+    "topic": "daily",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Biri bize selam verince ne yapmalıyız?",
+        "options": [
+          "Onunla alay etmeliyiz",
+          "Ona bağırmalıyız",
+          "Selamına karşılık vermeliyiz",
+          "Onu itmeliyiz"
+        ],
+        "explanation": "Selama güzelce karşılık vermek öğütlenir."
+      },
+      "en": {
+        "question": "What should we do when someone greets us?",
+        "options": [
+          "Mock them",
+          "Shout at them",
+          "Return the greeting",
+          "Push them"
+        ],
+        "explanation": "We are taught to respond to greetings kindly."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=4&ayet=86",
+        "locator": "Qur'an 4:86"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0092",
+    "topic": "daily",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Başkasının evine girerken önce ne yapmalıyız?",
+        "options": [
+          "Gizlice girmeliyiz",
+          "Kapıyı zorlamalıyız",
+          "Pencereden bakmalıyız",
+          "İzin istemeliyiz"
+        ],
+        "explanation": "Bir eve girerken izin istemek ve selam vermek gerekir."
+      },
+      "en": {
+        "question": "What should we do before entering someone else's home?",
+        "options": [
+          "Sneak in",
+          "Force the door",
+          "Peer through a window",
+          "Ask permission"
+        ],
+        "explanation": "We should ask permission and greet people before entering a home."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=24&ayet=27",
+        "locator": "Qur'an 24:27"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0093",
+    "topic": "daily",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Yemek yerken hangi davranıştan kaçınmalıyız?",
+        "options": [
+          "İsraftan",
+          "Paylaşmaktan",
+          "Şükretmekten",
+          "Temiz olmaktan"
+        ],
+        "explanation": "Yiyeceği israf etmemeli, ihtiyacımız kadar almalıyız."
+      },
+      "en": {
+        "question": "What should we avoid when eating?",
+        "options": ["Waste", "Sharing", "Gratitude", "Cleanliness"],
+        "explanation": "We should avoid wasting food and take what we need."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=7&ayet=31",
+        "locator": "Qur'an 7:31"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0094",
+    "topic": "daily",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Sahip olduğumuz güzellikler için ne yapmalıyız?",
+        "options": [
+          "Hepsini küçümsemeliyiz",
+          "Şükretmeliyiz",
+          "Bilerek yok etmeliyiz",
+          "Hiç önemsememeliyiz"
+        ],
+        "explanation": "Nimetler için Allah'a şükrederiz."
+      },
+      "en": {
+        "question": "What should we do for the blessings we have?",
+        "options": [
+          "Belittle them all",
+          "Be grateful",
+          "Destroy them on purpose",
+          "Never care about them"
+        ],
+        "explanation": "We thank Allah for our blessings."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=14&ayet=7",
+        "locator": "Qur'an 14:7"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0095",
+    "topic": "daily",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "İnsanlarla konuşurken hangi sözleri seçmeliyiz?",
+        "options": [
+          "Kırıcı sözler",
+          "Alaycı sözler",
+          "Güzel ve nazik sözler",
+          "Yalan sözler"
+        ],
+        "explanation": "Kur'an insanlara güzel söz söylemeyi öğütler."
+      },
+      "en": {
+        "question": "What kind of words should we use with people?",
+        "options": [
+          "Hurtful words",
+          "Mocking words",
+          "Good and kind words",
+          "Lies"
+        ],
+        "explanation": "The Qur'an teaches us to speak kindly to people."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=2&ayet=83",
+        "locator": "Qur'an 2:83"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0096",
+    "topic": "daily",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Bir arkadaşımız hakkında kötü bir haber duyarsak ne yapmalıyız?",
+        "options": [
+          "Hemen herkese yaymalıyız",
+          "Alay konusu yapmalıyız",
+          "Hiç düşünmeden suçlamalıyız",
+          "Doğru olup olmadığını araştırmalıyız"
+        ],
+        "explanation": "Duyduğumuz haberi doğrulamadan insanlara zarar vermemeliyiz."
+      },
+      "en": {
+        "question": "What should we do if we hear a bad report about a friend?",
+        "options": [
+          "Spread it immediately",
+          "Make it a joke",
+          "Blame them without thinking",
+          "Check whether it is true"
+        ],
+        "explanation": "We should not harm people by acting on unverified reports."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=49&ayet=6",
+        "locator": "Qur'an 49:6"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  },
+  {
+    "id": "kids-0097",
+    "topic": "daily",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Komşumuza nasıl davranmalıyız?",
+        "options": ["İyilikle", "Kabalıkla", "Alayla", "Haksızlıkla"],
+        "explanation": "Kur'an komşulara iyilik etmeyi öğütler."
+      },
+      "en": {
+        "question": "How should we treat our neighbours?",
+        "options": ["Kindly", "Rudely", "Mockingly", "Unfairly"],
+        "explanation": "The Qur'an teaches kindness towards neighbours."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=4&ayet=36",
+        "locator": "Qur'an 4:36"
+      },
+      {
+        "url": "https://quran.com/4/36",
+        "locator": "Qur'an 4:36 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1"
+  },
+  {
+    "id": "kids-0098",
+    "topic": "daily",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Başkasının eşyasını izinsiz almak doğru mudur?",
+        "options": [
+          "Evet, canımız isterse",
+          "Hayır",
+          "Evet, kimse görmezse",
+          "Evet, sonra saklarsak"
+        ],
+        "explanation": "Başkalarının malına ve hakkına saygı göstermeliyiz."
+      },
+      "en": {
+        "question": "Is it right to take someone else's belongings without permission?",
+        "options": [
+          "Yes, if we want to",
+          "No",
+          "Yes, if nobody sees",
+          "Yes, if we hide it later"
+        ],
+        "explanation": "We should respect other people's property and rights."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=4&ayet=29",
+        "locator": "Qur'an 4:29"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2"
+  },
+  {
+    "id": "kids-0099",
+    "topic": "daily",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Sevmediğimiz birine karşı da adaletli olmalı mıyız?",
+        "options": [
+          "Hayır",
+          "Yalnız bizi izliyorlarsa",
+          "Evet",
+          "Yalnız hediye verirlerse"
+        ],
+        "explanation": "Birini sevmemek ona haksızlık yapmayı doğru kılmaz."
+      },
+      "en": {
+        "question": "Should we be fair even to someone we dislike?",
+        "options": [
+          "No",
+          "Only if we are watched",
+          "Yes",
+          "Only if they give a gift"
+        ],
+        "explanation": "Disliking someone does not make it right to treat them unfairly."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=5&ayet=8",
+        "locator": "Qur'an 5:8"
+      }
+    ],
+    "review": {
+      "source": "pending",
+      "translation": "pending",
+      "age": "pending",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3"
+  },
+  {
+    "id": "kids-0100",
+    "topic": "daily",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Anne veya babasını kaybetmiş bir çocuğa nasıl davranmalıyız?",
+        "options": ["Kabalıkla", "Alayla", "Dışlayarak", "Şefkatle"],
+        "explanation": "Kur'an yetimlere kötü davranılmamasını öğütler."
+      },
+      "en": {
+        "question": "How should we treat a child who has lost a parent?",
+        "options": [
+          "With rudeness",
+          "With mockery",
+          "By excluding them",
+          "With compassion"
+        ],
+        "explanation": "The Qur'an teaches us not to mistreat orphans."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://kuran.diyanet.gov.tr/kuran?mode=kuran-meal&sure=93&ayet=9",
+        "locator": "Qur'an 93:9"
+      },
+      {
+        "url": "https://quran.com/93/9",
+        "locator": "Qur'an 93:9 · source text compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    },
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4"
+  }
+]

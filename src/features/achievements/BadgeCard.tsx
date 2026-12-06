@@ -32,8 +32,8 @@ export const BadgeCard = React.memo(function BadgeCard({
       onPress={onPress}
       style={{
         flex: 1,
-        borderRadius: 18,
-        padding: 12,
+        borderRadius: 24,
+        padding: 16,
         gap: 8,
         borderWidth: 1,
         borderColor: b.earned ? t.goldBorder : t.border,
@@ -42,7 +42,7 @@ export const BadgeCard = React.memo(function BadgeCard({
     >
       <View testID={`badge-${b.id}`} style={{ flex: 1, gap: 8 }}>
         <View style={{ alignItems: "center" }}>
-          <BadgeArt badge={b} earned={b.earned} size={72} />
+          <BadgeArt badge={b} earned={b.earned} size={80} />
         </View>
         <Txt size={14} weight="semibold">
           {badgeCopy(b, language).title}

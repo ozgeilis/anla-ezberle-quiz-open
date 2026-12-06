@@ -66,7 +66,7 @@ export function Page({
         padding: 16,
         paddingBottom: 24,
         width: "100%",
-        maxWidth: 900,
+        maxWidth: 760,
         alignSelf: "center",
       }}
       keyboardShouldPersistTaps="handled"
@@ -76,7 +76,7 @@ export function Page({
           s.row,
           {
             marginTop: 0,
-            marginBottom: 16,
+            marginBottom: 24,
             gap: 12,
             justifyContent: "space-between",
           },
@@ -92,6 +92,15 @@ export function Page({
           >
             {title}
           </Txt>
+          <View
+            style={{
+              width: 28,
+              height: 3,
+              borderRadius: 2,
+              backgroundColor: c.gold,
+              marginTop: 8,
+            }}
+          />
           {subtitle && (
             <Txt size={13} color={theme.muted} style={{ marginTop: 2 }}>
               {subtitle}

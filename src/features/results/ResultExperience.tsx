@@ -1,3 +1,4 @@
+import { BrandMotif } from "../../components/ui/BrandMotif";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { localizedResultPresentation } from "../../localization/result-presentation";
 import React, { useEffect, useRef, useState } from "react";
@@ -89,7 +90,11 @@ export function ResultExperience({
     muted = theme.muted;
   const panel = theme.card;
   return (
-    <LinearGradient colors={outcome.background} style={{ flex: 1 }}>
+    <LinearGradient
+      colors={theme.dark ? ["#042E2D", "#0B403C"] : ["#F4F6F1", "#E5EEE8"]}
+      style={{ flex: 1 }}
+    >
+      <BrandMotif color={theme.dark ? "#F7DF9D" : "#064C43"} />
       <ScrollView
         testID={`result-${outcome.tier}`}
         contentContainerStyle={{

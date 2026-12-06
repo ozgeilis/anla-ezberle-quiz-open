@@ -24,7 +24,9 @@
     "export:online-content": "tsx scripts/export-online-content.ts",
     "start:device": "EXPO_PUBLIC_CONTENT_CHANNEL=prototype expo start --dev-client --lan --port 8111",
     "localization:check": "tsx scripts/check-localization.ts",
-    "localization:release-check": "tsx scripts/check-localization.ts --release"
+    "localization:release-check": "tsx scripts/check-localization.ts --release",
+    "children:check": "tsx scripts/check-children.ts",
+    "children:release-check": "tsx scripts/check-children.ts --release"
   },
   "dependencies": {
     "@expo-google-fonts/manrope": "^0.4.2",

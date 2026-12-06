@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-06",
+  "base": "84fbe5b56530dcc79c1cb5e136e6b6209b3035f1",
+  "typeScript": "passed",
+  "eslint": "passed, zero warnings",
+  "targetedTests": {
+    "regressionRun": {
+      "passed": 65,
+      "failed": 0
+    },
+    "finalViewAndContentRun": {
+      "passed": 9,
+      "failed": 0
+    },
+    "uniquePassingTests": 66
+  },
+  "canonicalAdultBank": "unchanged; v71/v72/v73/v74 check passed",
+  "adultQuestions": 3000,
+  "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+  "children": {
+    "authoredBilingual": 100,
+    "sourceTranslationLanguageCompared": 38,
+    "pendingReview": 62,
+    "notAuthored": 900,
+    "target": 1000,
+    "independentExpertApproved": 0,
+    "releaseGateExitCode": 1
+  },
+  "expoExport": {
+    "ios": "passed JS/Hermes bundle resolution",
+    "android": "passed JS/Hermes bundle resolution",
+    "web": "passed JS/assets export",
+    "isNativeBuildOrDeviceAcceptance": false
+  },
+  "physicalDevice": {
+    "ios": "not performed",
+    "android": "not performed"
+  },
+  "simulatorNativeUI": "not performed",
+  "liveWrites": false,
+  "mainMerge": false,
+  "storeSubmission": false,
+  "finalChildViewSmoke": "catalogue, question, return challenge and adult return rendered after component extraction; 5 stored child rounds + adult 30 XP retained"
+}

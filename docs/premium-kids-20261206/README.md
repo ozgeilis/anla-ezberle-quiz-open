@@ -1,0 +1,53 @@
+# Premium UI + separate children's learning area — review draft
+
+Base: `main` / `84fbe5b`. Branch: `feat/premium-kids-20261206`.
+Target audience for the separate section: **7–12**, selected by the owner.
+
+**This is not a completed 4,000-question release.** There are 100 newly authored bilingual child candidates, 38 source/translation/language-compared records, and 62 pending records. The other 900 requested child questions have not been authored. The PR must remain draft. No independent religious expert or educator approval is claimed.
+
+## Interface
+
+Home, category selection, profile/statistics, settings, quiz, results, friend-room entry, rankings and badges share the updated emerald/gold system. Secondary accents distinguish daily, social and topic cards. Adult categories use original restrained vector ornaments and outline icons instead of the existing jewel illustrations. The app icon/logo is unchanged. The child area has its own warm cream/leaf surfaces.
+
+Typography uses the existing **Manrope 400/500/600/700**, with no new font or native dependency. Roles: page 26/34, hero 28/36, question 21/30, section 18/24, card/button 16/24, body 15/22, secondary 13/20, label 12/18, navigation 11/14. Adult content width is capped at 760; 4-point spacing, 16-point page gutters and 44-point minimum controls remain. Narrow/large-text home hero and child topic grids stack; profile names may wrap; numeric values remain tabular. Native Dynamic Type acceptance is still pending.
+
+[Home](screenshots/home-en.jpg) · [Categories](screenshots/categories-tr.jpg) · [Profile](screenshots/profile-en.jpg) · [Settings](screenshots/settings-en.jpg) · [Rankings](screenshots/ranking-en.jpg) · [Badges](screenshots/badges-en.jpg) · [Friends](screenshots/friends-tr.jpg) · [Children](screenshots/children-tr.jpg) · [Quiz](screenshots/quiz-en.jpg) · [Results](screenshots/result-tr.jpg)
+
+## Content: current counts, not a claim of completion
+
+| Topic | Planned | Authored TR + EN | Source / meaning / language compared |
+|---|---:|---:|---:|
+| Faith | 100 | 10 | 4 |
+| Salah | 100 | 10 | 5 |
+| Cleanliness / Wudu | 100 | 10 | 6 |
+| Fasting / Ramadan | 100 | 10 | 9 |
+| Worship / Hajj / giving | 100 | 10 | 0 |
+| Prophet Muhammad's life | 100 | 10 | 4 |
+| Prophets | 100 | 10 | 0 |
+| Good character | 100 | 10 | 7 |
+| Qur'an | 100 | 10 | 1 |
+| Everyday kindness | 100 | 10 | 2 |
+| **Total** | **1,000** | **100** | **38** |
+
+`CONTENT-REVIEW.json` records each actual comparison. Every candidate contains a passage locator, a Turkish stem/four options/explanation and English counterparts. `kids-0001` etc. and one canonical `o1..o4` list are shared by both languages. Answer identity drift, duplicate stems, incomplete language data or references fail the audit. URL presence alone is not source verification. Failed/inaccessible source reads were not treated as verification.
+
+Only a record whose three review fields passed enters the learning pool. Topics with fewer than ten eligible questions cannot start a topic round. Pending material is never substituted into the pool. `children:release-check` deliberately fails while the requested 1,000 reviewed records are incomplete. Small factual paraphrases are original; modern translation text is not copied. See [terminology](TERMINOLOGY.md).
+
+## Isolation and retained behaviour
+
+The child shell is outside ad, account, social, push, achievement and duel providers. It contains no sign-in, external link, banner, interstitial or advertising calls. No countdown or competitive leaderboard is added to this learning area. Adult timed games retain their 20-second clock.
+
+Child history uses a new device-only key. It does not write adult games, XP, solved IDs or online records. History validation refuses unknown/corrupt formats instead of replacing them. Completion is saved before the success view; failed writes expose retry. Entering/leaving the section does not sign out or erase the stored adult session. The section lock survives relaunch; a local adult-return challenge protects the exit. This challenge is **not** proof of age or regulatory parental consent.
+
+Ad/Auth/SDK internals, 3,000-question snapshots and English catalogue, scoring/storage, live-room protocol, native modules, logo, bundle/package IDs and native production configuration are unchanged. Existing Auth-provider cleanup already stops auto-refresh; existing ad cleanup retires the interstitial/listeners. No Supabase setting, data, RLS or migration was changed. See the limits in [policy review](CHILD-POLICY.md): native in-flight traffic has not been audited and whole-app age handling is a release blocker.
+
+## Validation and remaining gates
+
+- TypeScript and ESLint: recorded in `VALIDATION.json` after the final source check.
+- 65 regression tests plus a final 9-test view/content check (66 unique tests): child data/round/history/gates, adult bank fingerprint, profile/contrast/clock, ad order/cadence and localization regressions. No new authentication accounts or backend fixtures.
+- Canonical bank check: frozen v71/v72/v73 + active v74 match their original files; 3,000 adult entries retained.
+- Actual browser: five child rounds / 50 questions (two TR, three EN), persistence after reload, adult XP unchanged; one adult ten-question smoke round saved score 300 / 30 XP. See acceptance JSONs. These are not physical-device tests.
+- Responsive web at 320/390/768; light and dark examples. Native large-text, screen-reader and iOS/Android device acceptance remain pending.
+- Expo iOS/Android/web JavaScript export checks are **not** Xcode/Gradle compilation or real-device SDK acceptance. No IPA/AAB or store upload.
+
+Remaining: author the other 900 questions; compare 62 pending records; complete full-bank source/answer/distractor/age/translation review; resolve whole-app mixed-audience privacy/ad gating; perform native acceptance using test ads. Only then prepare a reviewed production candidate. Main, the live site, stores, Android Alpha and live Supabase remain unchanged.

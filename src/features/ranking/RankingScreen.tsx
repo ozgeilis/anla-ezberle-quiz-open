@@ -49,8 +49,8 @@ export function RankingScreen() {
       <LinearGradient
         colors={gradients.hero}
         style={{
-          borderRadius: 16,
-          padding: 16,
+          borderRadius: 24,
+          padding: 22,
           overflow: "hidden",
           minHeight: 96,
           marginBottom: 18,
@@ -523,7 +523,7 @@ function RankRow({
         gap: 10,
         padding: 12,
         minHeight: 64,
-        borderRadius: 16,
+        borderRadius: 24,
         borderWidth: own ? 2 : 1,
         borderColor: own ? c.gold : t.border,
         backgroundColor: own ? t.mintSurface : t.card,

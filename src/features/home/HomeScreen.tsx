@@ -1,3 +1,4 @@
+import { ChildrenEntryCard } from "../children/ChildrenEntryCard";
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useState } from "react";
 import { ScrollView, View, useWindowDimensions } from "react-native";
@@ -53,6 +54,9 @@ export function HomeScreen() {
           onChoose={() => router.push("/categories")}
         />
         <View style={{ gap: 20 }}>
+          <Txt size={18} weight="bold" accessibilityRole="header">
+            {t("premium.explore")}
+          </Txt>
           <View
             style={{
               flexDirection: fontScale > 1.3 ? "column" : "row",
@@ -87,6 +91,7 @@ export function HomeScreen() {
               onPress={() => router.push("/live")}
             />
           </View>
+          <ChildrenEntryCard />
           <View style={{ gap: 8 }}>
             <Txt size={18} weight="semibold" accessibilityRole="header">
               {t("home.progress")}

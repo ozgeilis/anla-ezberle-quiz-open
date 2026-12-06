@@ -1,0 +1,136 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { readFileSync } from "node:fs";
+import {
+  childQuestions,
+  playableChildQuestions,
+} from "../src/content/children/catalog";
+import { auditChildQuestions } from "../src/content/children/audit";
+import {
+  childQuestionPlayable,
+  type ChildQuestion,
+} from "../src/content/children/model";
+import {
+  createChildRound,
+  answerChildRound,
+  finishChildRound,
+  CHILD_PROGRESS_KEY,
+} from "../src/features/children/round";
+import {
+  decodeChildHistory,
+  appendChildRecord,
+} from "../src/features/children/history";
+import { questionsV74 } from "../src/content/questions/questions-v74";
+import { createHash } from "node:crypto";
+
+test("children content has distinct IDs, four aligned options and explicit review gates; 1,000 is not claimed prematurely", () => {
+  const audit = auditChildQuestions(childQuestions);
+  assert.deepEqual(audit.errors, []);
+  const changed = { ...childQuestions[0]!, correctOptionId: "o4" as const };
+  assert.ok(
+    auditChildQuestions([changed]).errors.some((error) =>
+      error.includes("option identity drift"),
+    ),
+  );
+  assert.equal(audit.authored, 100);
+  assert.equal(audit.releaseReady, false);
+  assert.ok(audit.playable > 10 && audit.playable < 100);
+  const adultIds = new Set(questionsV74.map((q) => q.id));
+  assert.ok(childQuestions.every((q) => !adultIds.has(q.id)));
+  for (const q of childQuestions)
+    for (const field of ["source", "translation", "age"] as const) {
+      const pending: ChildQuestion = {
+        ...q,
+        review: { ...q.review, [field]: "pending" },
+      };
+      assert.equal(childQuestionPlayable(pending), false);
+    }
+});
+test("five ten-question rounds preserve one TR/EN answer key and never invoke advertising or adult XP", () => {
+  for (const language of ["tr", "en"] as const) {
+    let history = [] as NonNullable<ReturnType<typeof finishChildRound>>[];
+    for (let i = 0; i < 5; i++) {
+      let round = createChildRound(
+        playableChildQuestions,
+        language,
+        () => 0.37,
+      );
+      assert.equal(new Set(round.ids).size, 10);
+      assert.equal(
+        finishChildRound(round, playableChildQuestions, "unfinished", "now"),
+        null,
+      );
+      for (const id of round.ids) {
+        const q = playableChildQuestions.find((q) => q.id === id)!;
+        assert.equal(q.text.tr.options.length, q.text.en.options.length);
+        round = answerChildRound(round, q.correct);
+      }
+      assert.equal(answerChildRound(round, 1), round);
+      const saved = finishChildRound(
+        round,
+        playableChildQuestions,
+        `${language}-${i}`,
+        "2026-12-06T12:00:00Z",
+      )!;
+      assert.equal(saved.correct, 10);
+      history = appendChildRecord(history, saved);
+      assert.equal(appendChildRecord(history, saved).length, history.length);
+    }
+    assert.deepEqual(
+      decodeChildHistory(JSON.stringify({ version: 1, records: history })),
+      history,
+    );
+    assert.equal(history.length, 5);
+    assert.equal(history[0]!.language, language);
+  }
+  assert.notEqual(CHILD_PROGRESS_KEY, "anla-ezberle");
+});
+test("invalid or unknown child progress is preserved by refusing to deserialize rather than resetting it", () => {
+  assert.deepEqual(decodeChildHistory(null), []);
+  for (const raw of [
+    "broken",
+    '{"version":2,"records":[]}',
+    '{"version":1,"records":[{}]}',
+  ])
+    assert.throws(() => decodeChildHistory(raw));
+  const round = createChildRound(playableChildQuestions, "en", () => 0.4);
+  assert.equal(answerChildRound(round, -1), round);
+  assert.equal(answerChildRound(round, 4), round);
+  assert.equal(
+    finishChildRound(
+      {
+        ...round,
+        ids: Array(10).fill("kids-missing"),
+        answers: Array(10).fill(0),
+      },
+      playableChildQuestions,
+      "invalid",
+      "now",
+    ),
+    null,
+  );
+});
+test("accepted adult bank bytes, IDs, option keys and 3000 entries remain untouched", () => {
+  assert.equal(questionsV74.length, 3000);
+  const source = readFileSync("src/content/questions/questions-v74.ts");
+  assert.equal(
+    createHash("sha256").update(source).digest("hex"),
+    "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+  );
+});
+test("child shell is outside ad/Auth/push/social providers and does not import their APIs", () => {
+  const child = readFileSync(
+    "src/features/children/ChildrenScreen.tsx",
+    "utf8",
+  );
+  assert.doesNotMatch(
+    child,
+    /useAds|useOnlineAuth|supabase|AdBanner|Linking|fetch\(/,
+  );
+  const root = readFileSync("src/app/_layout.tsx", "utf8");
+  assert.match(
+    root,
+    /if \(safety.active\)[\s\S]*?<ChildrenScreen \/>[\s\S]*?<AdultProviders>/,
+  );
+  assert.match(root, /!safety.ready/);
+});

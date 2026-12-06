@@ -1,3 +1,5 @@
+import { LinearGradient } from "expo-linear-gradient";
+import { BrandMotif } from "../../components/ui/BrandMotif";
 import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
@@ -36,17 +38,20 @@ export function PlayerIdentityCard({
     ? tr("player.maxLevel")
     : `${n(p.levelXp)} / ${n(p.requiredXp)} XP`;
   return (
-    <View
+    <LinearGradient
+      colors={theme.dark ? ["#0D5047", "#073A36"] : ["#EBF4EB", "#F8F2E0"]}
       testID="profile-identity"
       style={{
         backgroundColor: theme.card,
+        overflow: "hidden",
         borderColor: theme.border,
         borderWidth: 1,
-        borderRadius: 16,
-        padding: 16,
+        borderRadius: 24,
+        padding: 20,
         gap: 14,
       }}
     >
+      <BrandMotif color={theme.dark ? "#F7DF9D" : "#064C43"} />
       <View
         style={{
           flexDirection: stacked ? "column" : "row",
@@ -79,6 +84,7 @@ export function PlayerIdentityCard({
               height: 22,
               borderRadius: 11,
               backgroundColor: theme.card,
+              overflow: "hidden",
               borderWidth: 1,
               borderColor: theme.border,
               alignItems: "center",
@@ -99,7 +105,7 @@ export function PlayerIdentityCard({
           <Txt
             size={20}
             weight="semibold"
-            numberOfLines={1}
+            numberOfLines={2}
             ellipsizeMode="tail"
             accessibilityRole="header"
             testID="profile-name"
@@ -187,6 +193,6 @@ export function PlayerIdentityCard({
           </Txt>
         </View>
       </View>
-    </View>
+    </LinearGradient>
   );
 }

@@ -369,7 +369,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                 key={id}
                 style={{
                   flex: 1,
-                  height: 6,
+                  height: 8,
                   borderRadius: radius.pill,
                   backgroundColor: fill,
                 }}
@@ -402,7 +402,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             size={21}
             weight="medium"
             color={theme.text}
-            style={{ lineHeight: 29, alignSelf: "stretch" }}
+            style={{ lineHeight: 30, alignSelf: "stretch" }}
           >
             {question.text}
           </Txt>
@@ -613,8 +613,8 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   question: {
-    minHeight: 120,
-    borderRadius: radius.card,
+    minHeight: 152,
+    borderRadius: 24,
     borderWidth: 1,
     padding: space.xl,
     justifyContent: "center",

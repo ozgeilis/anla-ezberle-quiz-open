@@ -79,7 +79,7 @@ export function AchievementsScreen() {
           padding: 16,
           paddingBottom: 24,
           width: "100%",
-          maxWidth: 900,
+          maxWidth: 760,
           alignSelf: "center",
           gap: 12,
         }}
@@ -91,8 +91,8 @@ export function AchievementsScreen() {
             >
               <BackButton />
               <Txt
-                size={22}
-                weight="bold"
+                size={26}
+                weight="semibold"
                 accessibilityRole="header"
                 style={{ flex: 1 }}
               >

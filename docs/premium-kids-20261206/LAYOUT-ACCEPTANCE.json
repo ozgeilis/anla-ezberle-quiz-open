@@ -1,0 +1,66 @@
+{
+  "kind": "web DOM checks only",
+  "checks": [
+    {
+      "screen": "home-en",
+      "scrollWidth": 320,
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "screen": "home-en",
+      "scrollWidth": 390,
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "screen": "home-en",
+      "scrollWidth": 768,
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "screen": "home-en",
+      "theme": "light",
+      "scrollWidth": 390,
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "screen": "categories-en",
+      "theme": "light",
+      "scrollWidth": 390,
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "screen": "profile-en",
+      "theme": "light",
+      "scrollWidth": 390,
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "screen": "ranking-en",
+      "theme": "light",
+      "scrollWidth": 390,
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "screen": "badges-en",
+      "theme": "light",
+      "scrollWidth": 390,
+      "width": 390,
+      "overflow": false
+    }
+  ],
+  "childProgressAfterReload": 5,
+  "adultXpAfterChildren": 0,
+  "adultSmokeRound": {
+    "questions": 10,
+    "score": 300,
+    "xp": 30
+  },
+  "nativePhysicalTested": false
+}

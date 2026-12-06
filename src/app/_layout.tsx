@@ -1,3 +1,8 @@
+import {
+  ChildSafetyProvider,
+  useChildSafety,
+} from "../features/children/ChildSafetyProvider";
+import { ChildrenScreen } from "../features/children/ChildrenScreen";
 import { LanguagePreviewNotice } from "../localization/LanguageSettings";
 import {
   LanguageProvider,
@@ -93,6 +98,65 @@ function AppShell({
     </AdProvider>
   );
 }
+function AdultProviders({ children }: React.PropsWithChildren) {
+  return (
+    <OnlineProvider>
+      <PushProvider>
+        <InboxProvider>
+          <SocialIdentityProvider>
+            <AchievementProvider>
+              <DuelProvider>{children}</DuelProvider>
+            </AchievementProvider>
+          </SocialIdentityProvider>
+        </InboxProvider>
+      </PushProvider>
+    </OnlineProvider>
+  );
+}
+function AudienceShell(props: Parameters<typeof AppShell>[0]) {
+  const safety = useChildSafety();
+  const { ready } = useGameDisplay();
+  const { ready: languageReady } = useLanguage();
+  useEffect(() => {
+    if (
+      safety.ready &&
+      ready &&
+      languageReady &&
+      props.fontsReady &&
+      props.introDone &&
+      safety.active &&
+      Platform.OS !== "web"
+    )
+      void SplashScreen.hideAsync().catch(() => undefined);
+  }, [
+    safety.ready,
+    safety.active,
+    ready,
+    languageReady,
+    props.fontsReady,
+    props.introDone,
+  ]);
+  if (
+    !safety.ready ||
+    !ready ||
+    !languageReady ||
+    !props.fontsReady ||
+    !props.introDone
+  )
+    return <StudioIntro onDone={props.finishIntro} />;
+  if (safety.active)
+    return (
+      <SafeAreaView style={{ flex: 1, backgroundColor: "#F7F5E9" }}>
+        <StatusBar style="dark" />
+        <ChildrenScreen />
+      </SafeAreaView>
+    );
+  return (
+    <AdultProviders>
+      <AppShell {...props} />
+    </AdultProviders>
+  );
+}
 export default function RootLayout() {
   const [introDone, setIntroDone] = useState(false);
   const finishIntro = useCallback(() => setIntroDone(true), []);
@@ -104,29 +168,19 @@ export default function RootLayout() {
   });
   return (
     <SafeAreaProvider>
-      <LanguageProvider>
-        <GameProvider>
-          <SoundProvider>
-            <OnlineProvider>
-              <PushProvider>
-                <InboxProvider>
-                  <SocialIdentityProvider>
-                    <AchievementProvider>
-                      <DuelProvider>
-                        <AppShell
-                          fontsReady={loaded || !!error}
-                          introDone={introDone}
-                          finishIntro={finishIntro}
-                        />
-                      </DuelProvider>
-                    </AchievementProvider>
-                  </SocialIdentityProvider>
-                </InboxProvider>
-              </PushProvider>
-            </OnlineProvider>
-          </SoundProvider>
-        </GameProvider>
-      </LanguageProvider>
+      <ChildSafetyProvider>
+        <LanguageProvider>
+          <GameProvider>
+            <SoundProvider>
+              <AudienceShell
+                fontsReady={loaded || !!error}
+                introDone={introDone}
+                finishIntro={finishIntro}
+              />
+            </SoundProvider>
+          </GameProvider>
+        </LanguageProvider>
+      </ChildSafetyProvider>
     </SafeAreaProvider>
   );
 }

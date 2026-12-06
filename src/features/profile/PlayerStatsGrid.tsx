@@ -100,7 +100,7 @@ export function PlayerStatsGrid({
           backgroundColor: t.card,
           borderColor: t.border,
           borderWidth: 1,
-          borderRadius: 16,
+          borderRadius: 22,
           flexDirection: "row",
           flexWrap: "wrap",
           overflow: "hidden",
@@ -121,7 +121,7 @@ export function PlayerStatsGrid({
               testID={`profile-stat-${cell.key}`}
               style={{
                 width: full ? "100%" : "50%",
-                padding: 14,
+                padding: 18,
                 gap: 6,
                 borderTopWidth: (single ? index > 0 : cell.wide || half >= 2)
                   ? 1
@@ -133,7 +133,11 @@ export function PlayerStatsGrid({
               <View
                 style={{ flexDirection: "row", alignItems: "center", gap: 6 }}
               >
-                <StatGlyph name={cell.icon} color={t.accent} size={16} />
+                <StatGlyph
+                  name={cell.icon}
+                  color={index % 2 === 0 ? t.accent : t.goldInk}
+                  size={16}
+                />
                 <Txt
                   size={12}
                   weight="medium"
@@ -145,7 +149,7 @@ export function PlayerStatsGrid({
               </View>
               <Txt
                 size={cell.wide ? 17 : 24}
-                weight="semibold"
+                weight="bold"
                 tabular={!cell.wide}
                 numberOfLines={cell.wide ? 2 : 1}
                 adjustsFontSizeToFit={!cell.wide}
