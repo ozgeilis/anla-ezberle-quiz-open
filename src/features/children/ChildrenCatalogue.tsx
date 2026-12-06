@@ -40,7 +40,6 @@ export function ChildrenCatalogue({
   const { fontScale } = useWindowDimensions();
   return (
     <>
-      {" "}
       {
         <View
           accessibilityRole="radiogroup"

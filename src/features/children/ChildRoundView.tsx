@@ -25,7 +25,6 @@ export function ChildRoundView({
   const text = question.text[round.language];
   return (
     <>
-      {" "}
       {
         <>
           <Txt color={muted} weight="bold">

@@ -40,5 +40,12 @@
   "liveWrites": false,
   "mainMerge": false,
   "storeSubmission": false,
-  "finalChildViewSmoke": "catalogue, question, return challenge and adult return rendered after component extraction; 5 stored child rounds + adult 30 XP retained"
+  "finalChildViewSmoke": "catalogue, question, return challenge and adult return rendered after component extraction; 5 stored child rounds + adult 30 XP retained",
+  "exportSourceCommit": "514867d9651fd012832511719679dc03ff4acd23",
+  "followUp": {
+    "typeScript": "passed after explicit ARIA values and child text-node correction",
+    "eslint": "passed, zero warnings on changed files",
+    "focusedTests": "12 passing (child data/history/isolation, profile identity and palette contrast)",
+    "ci": "Follow GitHub Actions for the current PR head; browser harness expectations updated to existing main labels and v74."
+  }
 }
