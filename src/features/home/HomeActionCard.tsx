@@ -68,12 +68,19 @@ export function HomeActionCard({
           </View>
           <Icon name="chevron-right" size={18} color={t.muted} />
         </View>
-        <View style={{ flexGrow: 1, justifyContent: "flex-end", gap: 2 }}>
+        <View
+          style={{
+            flexGrow: 1,
+            minWidth: 0,
+            justifyContent: "flex-end",
+            gap: 2,
+          }}
+        >
           <Txt size={16} weight="semibold">
             {title}
           </Txt>
           {value !== undefined && (
-            <Txt size={26} weight="bold" tabular numberOfLines={1}>
+            <Txt size={26} weight="bold" tabular>
               {value}
             </Txt>
           )}

@@ -212,18 +212,24 @@ try {
       }, scale);
       await btn(p, "Kazanılan rozetler").scrollIntoViewIfNeeded();
       await shot(p, `text-stress-${scale}`);
-      assert(
-        await p
-          .locator('[data-testid^="home-card-"] [dir="auto"]')
-          .evaluateAll((items) =>
-            items.every(
+      const clipped = await p
+        .locator('[data-testid^="home-card-"] [dir="auto"]')
+        .evaluateAll((items) =>
+          items
+            .filter(
               (e) =>
-                e.scrollWidth <= e.clientWidth + 1 &&
-                e.scrollHeight <= e.clientHeight + 1,
-            ),
-          ),
-        "Large text must not be clipped",
-      );
+                e.scrollWidth > e.clientWidth + 1 ||
+                e.scrollHeight > e.clientHeight + 1,
+            )
+            .map((e) => ({
+              text: e.textContent,
+              width: e.clientWidth,
+              scrollWidth: e.scrollWidth,
+              height: e.clientHeight,
+              scrollHeight: e.scrollHeight,
+            })),
+        );
+      assert.deepEqual(clipped, [], "Large text must not be clipped");
       checks.push(
         `Browser text stress ${scale * 100}% (not native system scale)`,
       );
