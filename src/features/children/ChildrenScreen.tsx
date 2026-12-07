@@ -2,8 +2,7 @@ import { childSourceLabel } from "./source-label";
 import { childPalette } from "../../theme/palette";
 import { ChildrenCatalogue } from "./ChildrenCatalogue";
 import { ChildRoundView } from "./ChildRoundView";
-import { ChildReturnGate } from "./ChildReturnGate";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { BackHandler, ScrollView, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Button, Icon, Tap, Txt } from "../../components/ui";
@@ -37,7 +36,6 @@ export function ChildrenScreen() {
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [saveError, setSaveError] = useState(false);
   const saving = useRef(false);
-  const [parent, setParent] = useState(false);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   useEffect(() => {
     let alive = true;
@@ -58,14 +56,18 @@ export function ChildrenScreen() {
       alive = false;
     };
   }, [loadAttempt]);
-  const openParent = () => setParent(true);
+  const goHome = useCallback(async () => {
+    // Never discard a completed record while its write is pending/failed.
+    if (saving.current || (saveError && result !== null)) return;
+    await safety.leave();
+  }, [safety, saveError, result]);
   useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
-      openParent();
+      void goHome();
       return true;
     });
     return () => sub.remove();
-  }, []);
+  }, [goHome]);
   const pool = topic
     ? playableChildQuestions.filter((q) => q.topic === topic)
     : playableChildQuestions;
@@ -127,7 +129,8 @@ export function ChildrenScreen() {
     >
       <View
         style={{
-          padding: 16,
+          paddingHorizontal: 20,
+          paddingVertical: 10,
           flexDirection: "row",
           alignItems: "center",
           gap: 12,
@@ -135,35 +138,33 @@ export function ChildrenScreen() {
           borderColor: edge,
         }}
       >
-        <View
+        <Tap
+          label={copy.exit}
+          onPress={() => void goHome()}
+          disabled={saveError && result !== null}
           style={{
-            backgroundColor: childPalette.panel,
-            padding: 10,
-            borderRadius: 14,
+            minHeight: 44,
+            paddingHorizontal: 10,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 6,
+            borderRadius: 12,
+            backgroundColor: childPalette.card,
           }}
         >
-          <Icon name="sun" size={24} color={childPalette.accent} />
-        </View>
-        <View style={{ flex: 1 }}>
-          <Txt size={22} weight="bold" color={ink}>
+          <Icon name="arrow-left" size={17} color={ink} />
+          <Txt size={12} weight="semibold" color={ink}>
+            {copy.exit}
+          </Txt>
+        </Tap>
+        <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+          <Txt size={17} weight="semibold" color={ink}>
             {copy.title}
           </Txt>
-          <Txt size={12} color={muted}>
+          <Txt size={11} color={muted}>
             {copy.subtitle}
           </Txt>
         </View>
-        <Tap
-          label={copy.exit}
-          onPress={openParent}
-          style={{
-            minWidth: 44,
-            minHeight: 44,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Icon name="lock" color={ink} />
-        </Tap>
       </View>
       <ScrollView
         ref={scroll}
@@ -280,13 +281,6 @@ export function ChildrenScreen() {
           </Txt>
         )}
       </ScrollView>
-      {parent && (
-        <ChildReturnGate
-          blocked={saveError && result !== null}
-          onClose={() => setParent(false)}
-          onLeave={safety.leave}
-        />
-      )}
     </View>
   );
 }
