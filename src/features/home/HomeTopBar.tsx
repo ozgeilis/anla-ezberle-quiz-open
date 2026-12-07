@@ -55,8 +55,9 @@ export function HomeTopBar() {
           <Txt size={13} color={theme.muted}>
             {t("player.hello")},{" "}
             <Txt size={13} weight="semibold">
-              {visibleDisplayName(displayName, t("social.player"))}.
+              {visibleDisplayName(displayName, t("social.player"))}
             </Txt>
+            {"."}
           </Txt>
         </View>
       </Tap>

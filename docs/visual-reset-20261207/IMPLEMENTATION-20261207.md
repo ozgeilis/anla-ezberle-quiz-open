@@ -39,3 +39,7 @@ Kullanıcı onayı: “onaylıyorum tüm ekranları düzenle”. Aynı `feat/pre
 Gerçek uygulama ekranlarını onay maketleriyle karşılaştırma; TR/EN açık/koyu ve dar/geniş yerleşim kabulü; ardından yeni revision için fiziksel cihaz/Dynamic Type ve bitmap bellek kabulü. Çocuk içeriğinin bağımsız uzman/eğitimci doğrulaması ve bütün uygulamanın çocuk/SDK/mağaza gizlilik incelemesi önceki PR’da açık kalır; bu görsel değişiklikler o kapıları kapatmaz. Çocuk alanında reklam çağrısı eklenmediği, tüm uygulamanın hukuki uyumluluk sertifikası değildir.
 
 Main merge, canlı backend, IPA/AAB, mağaza yükleme/gönderim veya herkese açık yayın yapılmadı.
+
+## Sonraki CI checkpoint'i
+
+`e4d3924` üzerinde 17 kontrolden 16’sı geçti; bildirim başlığı ve beş sonuç/kategori dönüşü düzeltmeleri doğrulandı. Profil, TR/EN ve izole Auth/SMTP de geçti. Tek kalan ayarlar kontrolü, selamlamadaki noktanın oyuncu adının kendi metnine eklenmesi nedeniyle `Ayşe` tam eşleşmesini bulamadı. Nokta ad span’inden selamlama cümlesine taşındı; görünen cümle değişmez, gerçek ad ve testin tam ad şartı korunur. Sonraki revizyon için kapanış CI sonucu ayrıca değerlendirilir.
