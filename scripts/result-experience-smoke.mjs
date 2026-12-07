@@ -159,9 +159,13 @@ try {
   await page
     .getByRole("heading", { name: "Kategoriler", exact: true })
     .waitFor();
+  // Home also has a Categories section heading now. Wait for the actual
+  // catalogue, not the departing home's heading during tab navigation.
+  await page.getByTestId("category-scroll").waitFor();
   const cards = page.getByRole("radio", {
     name: /^(Kur'an ve Dualar|Peygamberimizin Hayatı ve Sahabe|Peygamber Kıssaları|İbadet ve Fıkıh|İman ve Ahlak|İslam Tarihi ve Medeniyeti)\./,
   });
+  await cards.first().waitFor();
   assert.equal(await cards.count(), 6);
   assert.equal(
     Object.keys(answers).length,

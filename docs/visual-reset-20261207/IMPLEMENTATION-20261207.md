@@ -29,6 +29,8 @@ Kullanıcı onayı: “onaylıyorum tüm ekranları düzenle”. Aynı `feat/pre
 - İlk tam koşu: 571 test, 570 geçti; mor yüzeyde ikincil metin kontrastı başarısızdı. Metin koyulaştırıldı; aynı 5 renk testi ve 2 yeni font/glif testi geçti. Son sosyal sunum değişiklikleri ardından 38 hedefli çocuk/canlı oda/ses/reklam sırası/renk/font testi de geçti. Hatalı ilk koşu gizlenmiyor.
 - Web dışa aktarımı: geçti; 6 statik font + Feather çıktıda doğrulandı, 7 gerçek public font yolu hazırlandı. Native build değildir.
 - Korunan kaynak baytları: yetişkin v74, GameProvider, native reklam motoru, çocuk shell ve onaylı logo eşit (`PROTECTED-SOURCES.json`).
+- GitHub `2eeb3e2` ekran kontrolleri sıralama, Google giriş UI, kategori yerleşimi, push, oyun UI ve ses senaryolarında geçti. Bildirim başlığı dar ekranda sıkıştı; okundu eylemi küçük ekranda alt satıra taşındı. Sonuç senaryosunda ana sayfanın yeni Kategoriler başlığı eski sayfa-geçiş beklemesini erken tamamlıyordu; gerçek `category-scroll` listesi beklenir, 6 kategori şartı korunur. Sonuç testi önce 5 gerçek yerel tur/5 başarı seviyesi kısmını geçti; ilk tüm koşu başarılı sayılmaz.
+- Aynı CI başında izole Auth/SMTP kabulü de başarısızdı. Ayrıntılı log erişimi HTTP 403; yalnız çıkış kodu görüldü. İlgili backend/Auth kaynakları değiştirilmedi; bu iş başarılı sayılmaz ve uygulama/hesap ayarlarına müdahale edilmedi.
 - Gerçek tarayıcı görsel kabulü: erişim engeli nedeniyle bekliyor. Araç “Local browser access is unavailable for this chat” döndü. Kullanıcıdan yalnız yerel Playwright alternatifi istendi; izin gelmeden çalıştırılmadı.
 - Fiziksel iPhone, fiziksel Android, native simülatör: bu revizyonda yapılmadı. Önceki sonuçlar yeni ekran başarısı sayılmaz.
 

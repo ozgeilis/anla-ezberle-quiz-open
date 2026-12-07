@@ -42,7 +42,8 @@ function NotificationList({ invitations }: { invitations: boolean }) {
     inbox = useInbox(),
     { session } = useOnlineAuth(),
     theme = useTheme();
-  const { fontScale } = useWindowDimensions();
+  const { fontScale, width } = useWindowDimensions();
+  const stackedActions = fontScale > 1.3 || width < 480;
   const actor = session?.user.is_anonymous ? undefined : session?.user.id;
   const [section, setSection] = useState<NotificationSection>(
       invitations ? "invites" : "all",
@@ -138,7 +139,7 @@ function NotificationList({ invitations }: { invitations: boolean }) {
     <Page
       title={invitations ? tr("inbox.invites") : tr("inbox.title")}
       subtitle={tr("inbox.subtitle")}
-      right={fontScale <= 1.3 ? readAll : undefined}
+      right={stackedActions ? undefined : readAll}
     >
       {!actor ? (
         <Card style={{ gap: 12 }}>
@@ -151,7 +152,7 @@ function NotificationList({ invitations }: { invitations: boolean }) {
         </Card>
       ) : (
         <View style={{ gap: 12 }}>
-          {fontScale > 1.3 && readAll && (
+          {stackedActions && readAll && (
             <View style={{ alignItems: "flex-end" }}>{readAll}</View>
           )}
           <NotificationSectionTabs value={section} onChange={setSection} />
