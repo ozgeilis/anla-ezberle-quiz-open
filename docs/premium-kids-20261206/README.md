@@ -3,7 +3,7 @@
 Base: `main` / `84fbe5b`. Branch: `feat/premium-kids-20261206`.
 Target audience for the separate section: **7–12**, selected by the owner.
 
-**The content count is complete; the product is not release-ready.** The bank contains 1,000 authored TR/EN child records with question, four options and explanation, all source/meaning/translation/language-compared by the agent. The existing 3,000 adult records are unchanged. There are 0 missing or pending child records and **0 independent religious expert or educator approvals**. This is not a claim of independent certification. The PR remains draft because child-advertising/whole-app SDK safety and native acceptance are unresolved.
+**The content count is complete; the product is not release-ready.** The bank contains 1,000 authored TR/EN child records with question, four options and explanation, all source/meaning/translation/language-compared by the agent. The existing 3,000 adult records are unchanged. There are 0 missing or pending child records and **0 independent religious expert or educator approvals**. This is not a claim of independent certification. The PR remains draft because whole-app child SDK/privacy safety and native acceptance are unresolved. The owner chose an ad-free child section on 2026-12-07; child-ad enablement is no longer a deliverable.
 
 ## Interface
 
@@ -35,7 +35,7 @@ Only a record whose three review fields passed enters the learning pool. Topics 
 
 ## Isolation and retained behaviour
 
-The child shell currently remains outside ad, account, social, push, achievement and duel providers. It contains no sign-in, external link, banner, interstitial or advertising calls. The owner now requests child advertising, superseding ad-free as the product target; **it has not been enabled**. TR/EN copy no longer promises an ad-free final product. The SDK/startup and mixed-audience policy requirements are recorded in the [child-advertising plan](CHILD-ADVERTISING-PLAN.md). No countdown or competitive leaderboard is added to this learning area. Adult timed games retain their 20-second clock.
+The child shell currently remains outside ad, account, social, push, achievement and duel providers. It contains no sign-in, external link, banner, interstitial or advertising calls. On 2026-12-07 the owner chose **no advertising in the child section**, superseding the earlier request to add it. The existing no-child-ad implementation is retained; no adult-ad setting, age-selection screen or new parental-confirmation step is introduced. The [decision and historical advertising review](CHILD-ADVERTISING-PLAN.md) distinguish this product choice from the remaining whole-app SDK/privacy assessment. No countdown or competitive leaderboard is added to this learning area. Adult timed games retain their 20-second clock.
 
 Child history uses a new device-only key. It does not write adult games, XP, solved IDs or online records. History validation refuses unknown/corrupt formats instead of replacing them. Completion is saved before the success view; failed writes expose retry. Entering/leaving the section does not sign out or erase the stored adult session. The section lock survives relaunch; a local adult-return challenge protects the exit. This challenge is **not** proof of age or regulatory parental consent.
 
@@ -50,7 +50,7 @@ Ad/Auth/SDK internals, 3,000-question snapshots and English catalogue, scoring/s
 - Responsive web at 320/390/768; light and dark examples. Native large-text, screen-reader and iOS/Android device acceptance remain pending.
 - Expo iOS/Android/web JavaScript export checks are **not** Xcode/Gradle compilation or real-device SDK acceptance. No IPA/AAB or store upload.
 
-Remaining: final independent editorial/educator assessment is not performed; resolve the conflict between mixed-audience advertising rules and the owner's no-age-selection preference, plus whole-app SDK/identifier treatment; implement child advertising only after these requirements are verified; perform native acceptance using test ads. Only then prepare a reviewed production candidate. Main, the live site, stores, Android Alpha and live Supabase remain unchanged.
+Remaining: independent editorial/educator assessment is not performed; verify whole-app SDK/identifier behaviour and store audience/privacy requirements, and perform native acceptance. **Adding child advertising is no longer required:** the owner's 2026-12-07 decision keeps this section ad-free. No age-screening step or change to adult advertising was added. Only after the remaining gates are resolved can a reviewed production candidate be prepared. Main, the live site, stores, Android Alpha and live Supabase remain unchanged.
 
 CI environment note: the first category job stopped before running the UI test because `ubuntu-latest` resolved to 26.04, unsupported by the workflow's pinned Playwright 1.56.1. The four remaining browser workflows are pinned to Ubuntu 24.04, matching the already-pinned localization/content/settings/audio jobs. No SDK upgrade, permission change, test removal or live-system operation is involved. First failure: [job log](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/47664894664/job/146130513214). CI status must be read separately from local acceptance.
 
@@ -113,3 +113,9 @@ The previous 900 records and their editorial entries are unchanged; all prior 80
 TypeScript, changed-source ESLint and all **seven focused tests passed**. The 1,000-record audit reports zero errors; the content-only `--release` check exits **0**. A deliberately incomplete 999-record bank still fails the content-completeness condition. Five ten-question TR/EN rounds are simulated in memory; storage validation, answer-key alignment, changed-review-hash rejection, localized sources and adult-bank integrity are covered. This is not a new browser/native/physical-device or SDK-network acceptance. Earlier screenshots and JavaScript exports remain historical evidence for their original source, not fresh acceptance of these batches.
 
 No age-selection UI, child advertising, adult ad-policy change, SDK dependency, native build, IPA/AAB, production configuration, live Supabase write, main merge or store action was introduced. **Child advertising remains disabled** until the documented policy/SDK requirements can be satisfied. Whole-app native in-flight SDK behaviour and iOS/Android acceptance remain open. Completing the content count therefore does not make this draft a production candidate.
+
+## Current advertising scope — 2026-12-07
+
+The owner chose **no ads in the children's section**. This supersedes the earlier advertising target in the historical checkpoint notes above. The existing child UI already stays outside the ad provider and contains no advertising calls, so no runtime change, new feature or build was necessary. Adult banner/interstitial behaviour, UMP/ATT and ad units remain unchanged. No age-selection screen was added. Whole-app startup/in-flight SDK and native acceptance findings are still open; this product choice is not a blanket compliance certification.
+
+All ten GitHub workflows passed for runtime/content commit `8ed0330`. This decision update changes documentation only; tests are not repeated for a runtime that has not changed.

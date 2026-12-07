@@ -2,6 +2,12 @@
 
 This is a review draft, not a compliance certification or an instruction to publish.
 
+## Current owner decision — 2026-12-07
+
+The owner explicitly decided **no advertising in the children's section**, superseding the earlier request for child ads. The existing implementation already makes no child ad request and mounts the child UI outside the ad/account/social/push providers. Do not implement the previous child-ad plan. Adult advertising, UMP and ATT are unchanged. No new age-selection or parental-confirmation step is authorized or added.
+
+Child-ad enablement is no longer a release deliverable. Whole-app first-launch/in-flight SDK behaviour, store audience/privacy declarations and native acceptance remain unverified; parental supervision and absence of ads in one section do not by themselves prove a platform-policy exemption. The following 2026-12-06 analysis is retained as historical evidence, including the superseded advertising request.
+
 ## Google Play
 
 Adding a 7–12 section changes the app's intended audience. Before release, the owner must review Target Audience and Content, IARC and Data Safety. Google considers the actual imagery/content as well as declarations. A mixed-audience app must not transmit advertising/device identifiers for children or users of unknown age. If ads are served to those users, the exact SDK version, age screening and Families requirements matter. NPA/G-rated/under-consent flags alone do not establish compliance. [Google Families requirements](https://support.google.com/googleplay/android-developer/answer/9893335?hl=en), [data practices](https://support.google.com/googleplay/android-developer/answer/11043825?hl=en).
@@ -20,7 +26,7 @@ A separate learning section does not automatically put the whole app in the Kids
 
 Existing Auth lifecycle was compared with [Supabase stopAutoRefresh](https://supabase.com/docs/reference/javascript/auth-stopautorefresh) and [startAutoRefresh](https://supabase.com/docs/reference/javascript/auth-startautorefresh). This was a local code/doc review, not a live configuration change or a new account/session test.
 
-## Owner product decision — 2026-12-06
+## Historical owner decisions — 2026-12-06, superseded for child ads
 
 The owner explicitly rejected adding an age scale/age-selection screen. The app remains adult-oriented with a separate section children may use on an adult's phone. No new age collection or age UI is authorized by this decision. Device ownership does not determine the current player's age. It therefore does not prove that mixed-audience obligations or identifier restrictions are inapplicable. No live declaration is being made in this PR.
 
@@ -28,4 +34,4 @@ The owner's subsequent instruction **requests advertising in the child section t
 
 The full Google Play Families policy, **Ads and Monetization → Ads SDKs**, explicitly requires age-screening measures for apps targeting children and older users. The separate APIs/SDKs clause permits implementations that collect no child data, but that clause must not be treated as an exemption from the advertising-specific age-screening requirement. Applying child treatment to every unknown user is a conservative data measure, **not demonstrated permission to omit the required screening**. This conflicts with the current no-age-selection product instruction. Do not invent an exception, label a math exit challenge an age check, or silently add screening.
 
-Child advertising remains a **release/enablement gate** until the audience decision and whole-app SDK boundary are resolved and the precise SDK/ad-serving configuration is verified. See the concrete [child-advertising plan](CHILD-ADVERTISING-PLAN.md). Adult ad configuration, live AdMob/UMP settings and store declarations have not been changed.
+Under that superseded advertising goal, child advertising was a **release/enablement gate** until the audience decision and whole-app SDK boundary are resolved and the precise SDK/ad-serving configuration is verified. See the concrete [child-advertising plan](CHILD-ADVERTISING-PLAN.md). Adult ad configuration, live AdMob/UMP settings and store declarations have not been changed.

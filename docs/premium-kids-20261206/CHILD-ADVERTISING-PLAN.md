@@ -1,13 +1,17 @@
-# Çocuk bölümü reklamları — uygulama öncesi karar ve teknik plan
+# Çocuk bölümü reklam kararı ve önceki teknik inceleme
 
 Tarih: 2026-12-06. Aynı taslak PR #37 kapsamındadır. Bu belge reklamların etkinleştirildiği, mağaza uyumu sağlandığı veya fiziksel cihaz kabulünün geçtiği anlamına gelmez.
 
-## Güncel talimat ve mevcut durum
+## Güncel karar — 2026-12-07
 
-- Ürün hedefi artık çocuk bölümünde de reklam bulunmasıdır. Önceki reklamsız ürün hedefi geçerli değildir.
-- Yaş skalası / yaş seçimi ekranı eklenmeyecek talimatı hâlen geçerlidir. Bu PR yaş veya doğum tarihi toplamaz.
-- Şu anda çocuk ekranında reklam sağlayıcısı veya reklam isteği yoktur. Yetişkin reklam ayarları değiştirilmemiştir.
-- Ana sayfa ve çocuk ekranının TR/EN metinlerinden kalıcı reklamsızlık vaadi kaldırıldı; yerel öğrenme kaydı ve hesapsız kullanım açıklamaları korunur.
+Kullanıcının son talimatı: **“çocuklar bölümü için o zaman direkt reklam olmasın.”** Önceki çocuk bölümünde reklam hedefi kaldırılmıştır. Aşağıdaki reklam etkinleştirme taslağı tarihî incelemedir; uygulanacak iş listesi veya izin değildir.
+
+- Çocuk bölümünde banner, geçiş, ödüllü reklam veya yeni reklam isteği olmayacak. Mevcut kaynak zaten bunu sağlar: `AudienceShell`, çocuk bölümünü `AdProvider` dışında açar; çocuk bileşenleri reklam API'si çağırmaz.
+- Yetişkin reklam akışı, birimleri, sıklığı, UMP ve ATT ayarları korunur. Yeni yaş aralığı ekranı veya ebeveyn onayı adımı eklenmez.
+- Bu karar için uygulama kodu, SDK, AdMob, mağaza veya canlı backend ayarı değiştirilmedi. Yeni build ya da cihaz testi yapılmadı.
+- Çocuk reklamının açılması artık yayın için gerekli bir iş değildir. Önceden yetişkin ana sayfasında başlayan SDK/ağ işlemleri, hedef kitle beyanları ve native kabulün açık durumu ayrıca değerlendirilmelidir. Bölümde reklam olmaması veya ebeveyn gözetimi, bütün uygulamanın mağaza uyumunun kendiliğinden doğrulandığı anlamına gelmez.
+
+## Önceki inceleme — çocuk reklamı hedefi artık geçerli değil
 
 ## Doğrulanmış engel
 
@@ -19,19 +23,19 @@ Aynı politikanın APIs/SDKs kısmındaki çocuk verisi toplamayan uygulama alte
 
 ## Kaynak koddan saptananlar
 
-| Konu | Doğrulanan durum | Sonuç |
-|---|---|---|
-| Yetişkin reklam runtime'ı | `src/features/ads/runtime.native.tsx`: `tagForChildDirectedTreatment: false`; G içerik sınırı ve NPA istekleri | G/NPA ayarı çocuklara yönelik işleme ayarının yerine geçmez. Bu runtime çocuklara doğrudan bağlanamaz. |
-| iOS takip | Runtime iOS'ta UMP kararını ATT akışına bağlar | Çocuk reklam yolu yetişkin ATT/kimlik kullanımını miras almamalı. |
-| SDK başlangıcı | İlk açılışta yetişkin ana sayfa, çocuk bölümü seçilmeden önce SDK işlemlerini başlatabilir | Sadece çocuk ekranında bayrak değiştirmek bütün uygulamanın çocuk verisi sınırını doğrulamaz. |
-| Ortak SDK ayarı | Google RequestConfiguration uygulama genelidir | Aynı işlemde yetişkin/çocuk sağlayıcılarının yarışması veya eski reklam nesnelerinin taşınması önlenmeli. React sağlayıcısını ayırmak yeterli kanıt değil. |
-| Android izinleri | `app.config.ts`: AD_ID ve AdServices kimlik/konu/attribution izinleri engelli | Korunacak; tek başına SDK'nın tüm veri davranışının denetimi sayılmaz. |
-| SDK bağımlılıkları | Sabit RN Google Mobile Ads **17.4.0**; paket podspec/Gradle varsayılanları iOS GMA **13.10.0**, UMP **3.1.0**; Android classic GMA **25.5.0**, UMP **4.0.0** | Bunlar mevcut bağımlılık kaynaklarından okundu. Bu PR için yeni native paket üretilmedi; derlenmiş son paketin kanıtı değildir. |
-| Families SDK listesi | [Google listesi](https://support.google.com/googleplay/android-developer/answer/12955712?hl=en) AdMob 19.0.0 ve sonrasını listeler; kesin sürüm durumunu SDK Index'ten kontrol etmeyi ister. [SDK Index](https://play.google.com/sdks/details/com-google-android-gms-play-services-ads) 25.5.0'ı gösteriyor | Okunabilen sayfa bireysel sürümün Families durumunu göstermedi. Kesin sürüm uygunluğu doğrulandı diye işaretlenmedi. Wrapper/mediation veya tüm uygulama için sertifika iddiası yok. |
+| Konu                      | Doğrulanan durum                                                                                                                                                                                                                                                                                            | Sonuç                                                                                                                                                                                |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Yetişkin reklam runtime'ı | `src/features/ads/runtime.native.tsx`: `tagForChildDirectedTreatment: false`; G içerik sınırı ve NPA istekleri                                                                                                                                                                                              | G/NPA ayarı çocuklara yönelik işleme ayarının yerine geçmez. Bu runtime çocuklara doğrudan bağlanamaz.                                                                               |
+| iOS takip                 | Runtime iOS'ta UMP kararını ATT akışına bağlar                                                                                                                                                                                                                                                              | Çocuk reklam yolu yetişkin ATT/kimlik kullanımını miras almamalı.                                                                                                                    |
+| SDK başlangıcı            | İlk açılışta yetişkin ana sayfa, çocuk bölümü seçilmeden önce SDK işlemlerini başlatabilir                                                                                                                                                                                                                  | Sadece çocuk ekranında bayrak değiştirmek bütün uygulamanın çocuk verisi sınırını doğrulamaz.                                                                                        |
+| Ortak SDK ayarı           | Google RequestConfiguration uygulama genelidir                                                                                                                                                                                                                                                              | Aynı işlemde yetişkin/çocuk sağlayıcılarının yarışması veya eski reklam nesnelerinin taşınması önlenmeli. React sağlayıcısını ayırmak yeterli kanıt değil.                           |
+| Android izinleri          | `app.config.ts`: AD_ID ve AdServices kimlik/konu/attribution izinleri engelli                                                                                                                                                                                                                               | Korunacak; tek başına SDK'nın tüm veri davranışının denetimi sayılmaz.                                                                                                               |
+| SDK bağımlılıkları        | Sabit RN Google Mobile Ads **17.4.0**; paket podspec/Gradle varsayılanları iOS GMA **13.10.0**, UMP **3.1.0**; Android classic GMA **25.5.0**, UMP **4.0.0**                                                                                                                                                | Bunlar mevcut bağımlılık kaynaklarından okundu. Bu PR için yeni native paket üretilmedi; derlenmiş son paketin kanıtı değildir.                                                      |
+| Families SDK listesi      | [Google listesi](https://support.google.com/googleplay/android-developer/answer/12955712?hl=en) AdMob 19.0.0 ve sonrasını listeler; kesin sürüm durumunu SDK Index'ten kontrol etmeyi ister. [SDK Index](https://play.google.com/sdks/details/com-google-android-gms-play-services-ads) 25.5.0'ı gösteriyor | Okunabilen sayfa bireysel sürümün Families durumunu göstermedi. Kesin sürüm uygunluğu doğrulandı diye işaretlenmedi. Wrapper/mediation veya tüm uygulama için sertifika iddiası yok. |
 
-## Çözümden sonra uygulanacak en dar kapsam
+## Önceki etkinleştirme taslağı — uygulanmayacak
 
-Bu bölüm **önerilen uygulama planıdır; henüz yazılmış reklam kodu değildir**.
+Bu bölüm önceki çocuk reklamı isteği için hazırlanmıştı. **2026-12-07 kararıyla etkin iş kapsamından çıkarıldı; reklam kodu yazılmayacak.**
 
 1. Önce hedef kitle/yaş kontrolü çelişkisi çözülecek ve çocuk ekranından önce başlayan SDK/veri akışı için doğrulanabilir sınır belirlenecek. Varsayılan ana sayfa kullanıcısı telefon sahibine bakılarak yetişkin sayılmayacak.
 2. Çocuk istekleri için gerçek native SDK'nın desteklediği çocuk işlem sinyali (`ageRestrictedTreatment: child` veya doğrulanmış eşdeğer TFCD), G içerik sınırı ve gerekli rıza yaş sinyalleri **SDK initialize / ilk istekten önce** uygulanacak. UMP sinyali ile GMA sinyalinin ayrı olduğu dikkate alınacak. NPA tek başına yeterli sayılmayacak.
@@ -43,7 +47,7 @@ Bu bölüm **önerilen uygulama planıdır; henüz yazılmış reklam kodu deği
 
 Olası uygulama noktaları: `src/app/_layout.tsx` (SDK başlangıç sınırı), `src/features/ads/runtime.native.tsx` ve mevcut consent/initialization katmanı (uygulama genelinde seri yapılandırma), çocuk katalog/sonuç bileşenleri (onaylanan yerleşim), mevcut TR/EN reklam etiketleri. Yeni SDK veya ayrı AdMob uygulaması oluşturmak bu planın parçası değildir.
 
-## Gerekli hedefli kabul
+## Önceki çocuk reklamı kabul taslağı — artık planlanmıyor
 
 - Otomatik: çocuk ayarı ilk SDK çağrısından önce; UMP/GMA sinyallerinin ayrı uygulanması; yetişkin rızasının taşınmaması; geç callback/bölüm değişimi; SDK ve ağ hatasında öğrenmenin devamı; kayıt/XP ayrılığı.
 - Native QA: yalnız test reklamlarıyla iOS ve Android; ilk açılış, yetişkin → çocuk → yeniden açılış; gerçek SDK istek ayarları ve kimlik aktarımı denetimi. Test banner'ı görmek tek başına çocuk gizliliği onayı sayılmaz.

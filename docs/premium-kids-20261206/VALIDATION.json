@@ -45,17 +45,27 @@
   "finalChildViewSmoke": "catalogue, question, return challenge and adult return rendered after component extraction; 5 stored child rounds + adult 30 XP retained",
   "exportSourceCommit": "514867d9651fd012832511719679dc03ff4acd23",
   "childAdvertisingRequest": {
-    "productTarget": "requested by owner; supersedes ad-free as the final product goal",
+    "currentOwnerDecisionDate": "2026-12-07",
+    "productTarget": "no advertising in the child section; supersedes previous request for child ads",
     "runtimeEnabled": false,
     "ageSelectionAdded": false,
-    "blocker": "Google Play mixed-audience advertising age-screening requirement conflicts with current no-age-selection instruction; whole-app SDK boundary and exact native SDK eligibility not verified",
-    "changes": "TR/EN copy and review plan only; adult ad runtime unchanged",
-    "typeScript": "passed",
-    "changedSourceEslint": "passed, zero warnings",
-    "gitDiffCheck": "passed",
-    "newTestsAdded": 0,
-    "childAdNativeOrNetworkAcceptance": "not performed",
-    "previousLargeTextFixCi": "profile-ui passed on 588c9ae; run 47670292150"
+    "adultAdvertisingChanged": false,
+    "runtimeChangeRequiredForThisDecision": false,
+    "newTestsOrBuildsForThisDecision": false,
+    "wholeAppSdkPrivacyAndNativeAcceptance": "still not verified; no compliance exemption claimed",
+    "previousRequestHistorical": {
+      "productTarget": "requested by owner; supersedes ad-free as the final product goal",
+      "runtimeEnabled": false,
+      "ageSelectionAdded": false,
+      "blocker": "Google Play mixed-audience advertising age-screening requirement conflicts with current no-age-selection instruction; whole-app SDK boundary and exact native SDK eligibility not verified",
+      "changes": "TR/EN copy and review plan only; adult ad runtime unchanged",
+      "typeScript": "passed",
+      "changedSourceEslint": "passed, zero warnings",
+      "gitDiffCheck": "passed",
+      "newTestsAdded": 0,
+      "childAdNativeOrNetworkAcceptance": "not performed",
+      "previousLargeTextFixCi": "profile-ui passed on 588c9ae; run 47670292150"
+    }
   },
   "followUp": {
     "typeScript": "passed after hero copy, score line-height and second 50-question bilingual batch",
@@ -427,9 +437,16 @@
     "newBrowserNativeDeviceOrSdkNetworkAcceptance": "not performed",
     "overallProductReleaseReady": false,
     "remaining": [
-      "whole-app child SDK/identifier and advertising policy gates",
+      "whole-app child SDK/identifier and store audience/privacy assessment",
       "native iOS/Android acceptance",
       "independent editorial/educator assessment not performed"
     ]
+  },
+  "lastObservedRuntimeCi": {
+    "source": "8ed03301f4a4868200b691e97124287685f84cc8",
+    "completedWorkflows": 10,
+    "passed": 10,
+    "observedDate": "2026-12-07",
+    "documentationDecisionUpdateDoesNotChangeRuntime": true
   }
 }
