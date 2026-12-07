@@ -15,7 +15,7 @@ export function SettingsButton() {
       onPress={() => router.push("/settings")}
       style={[
         headerButton,
-        { backgroundColor: theme.card, borderColor: theme.border },
+        { backgroundColor: theme.panel, borderColor: "transparent" },
       ]}
     >
       <Icon name="settings" color={theme.accent} size={20} />
@@ -35,7 +35,7 @@ export function NotificationsButton() {
       onPress={() => router.push("/online/inbox")}
       style={[
         headerButton,
-        { backgroundColor: theme.card, borderColor: theme.border },
+        { backgroundColor: theme.panel, borderColor: "transparent" },
       ]}
     >
       <Icon name="bell" color={theme.accent} size={20} />

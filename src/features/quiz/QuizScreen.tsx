@@ -1,5 +1,3 @@
-import { LinearGradient } from "expo-linear-gradient";
-import { BrandMotif } from "../../components/ui/BrandMotif";
 import { useRoundLanguage } from "../../localization/useRoundLanguage";
 import { localizedGameQuestion } from "../../localization/questions/game-presentation";
 import { TranslationUnavailable } from "../../localization/questions/catalog";
@@ -42,7 +40,6 @@ import { gameQuestion } from "../../content/questions/registry";
 import { useDuel } from "../../storage/DuelProvider";
 import { useGame } from "../../storage/GameProvider";
 import {
-  brandColors,
   premiumPalette,
   colors as c,
   radius,
@@ -287,11 +284,10 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
   return (
     <View style={{ flex: 1, backgroundColor: paint.canvas }}>
       <Stack.Screen options={{ gestureEnabled: false }} />
-      <View style={[styles.header, { backgroundColor: brandColors.dark }]}>
+      <View style={[styles.header, { backgroundColor: theme.background }]}>
         <View style={s.row}>
           <IconButton
             name="chevron-left"
-            light
             label={t("quiz.leave.label")}
             onPress={() => setLeave(true)}
           />
@@ -308,19 +304,17 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
           </Txt>
           <IconButton
             name="x"
-            light
             label={t("quiz.leave.open")}
             onPress={() => setLeave(true)}
           />
         </View>
       </View>
-      <LinearGradient
-        colors={paint.stage}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={[styles.progressDeck, { borderColor: paint.stageEdge }]}
+      <View
+        style={[
+          styles.progressDeck,
+          { backgroundColor: theme.mintSurface, borderColor: theme.border },
+        ]}
       >
-        <BrandMotif />
         <View
           style={[
             s.row,
@@ -368,11 +362,11 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
               ? demo
                 ? c.gold
                 : response.option === gameQuestion(session, id)?.correct
-                  ? brandColors.successDark
-                  : brandColors.dangerDark
+                  ? theme.success
+                  : theme.danger
               : i === session.cursor
                 ? c.gold
-                : "#406558";
+                : theme.track;
             return (
               <View
                 key={id}
@@ -386,7 +380,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             );
           })}
         </View>
-      </LinearGradient>
+      </View>
       <ScrollView
         ref={scroll}
         style={{ flex: 1 }}
@@ -402,41 +396,17 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
         <View
           style={[
             styles.question,
-            { backgroundColor: paint.paper, borderColor: paint.edge },
+            { backgroundColor: "transparent", borderColor: "transparent" },
           ]}
         >
-          <View
-            pointerEvents="none"
-            accessible={false}
-            aria-hidden
-            style={{
-              position: "absolute",
-              top: 7,
-              bottom: 7,
-              left: 7,
-              right: 7,
-              borderRadius: 18,
-              borderWidth: 1,
-              borderColor: paint.edge,
-            }}
-          />
-          <View
-            pointerEvents="none"
-            style={{
-              width: 30,
-              height: 3,
-              borderRadius: 2,
-              backgroundColor: brandColors.gold,
-              marginBottom: 16,
-            }}
-          />
           <Txt
             accessibilityRole="header"
             accessibilityLiveRegion="polite"
             size={21}
             weight="semibold"
+            face="body"
             color={theme.text}
-            style={{ lineHeight: 30, alignSelf: "stretch" }}
+            style={{ lineHeight: 31, alignSelf: "stretch" }}
           >
             {question.text}
           </Txt>
@@ -447,7 +417,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             const wrong = !demo && !!chosen && chosen.option === i && !correct;
             const demoSelected = demo && chosen?.option === i;
             const background = correct
-              ? theme.successSurface
+              ? theme.success
               : wrong
                 ? theme.dangerSurface
                 : paint.paper;
@@ -458,7 +428,11 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                 : demoSelected
                   ? theme.accent
                   : paint.edge;
-            const textColor = theme.text;
+            const textColor = correct
+              ? theme.dark
+                ? c.navy
+                : c.white
+              : theme.text;
             const markInk = theme.dark ? c.navy : c.white;
             return (
               <Tap
@@ -492,16 +466,15 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                           ? theme.success
                           : wrong
                             ? theme.danger
-                            : brandColors.deepGreen,
-                        borderColor:
-                          correct || wrong ? border : brandColors.deepGreen,
+                            : theme.panel,
+                        borderColor: correct || wrong ? border : theme.panel,
                       },
                     ]}
                   >
                     <Txt
                       size={14}
                       weight="semibold"
-                      color={correct || wrong ? markInk : "#FFF9E9"}
+                      color={correct || wrong ? markInk : theme.muted}
                     >
                       {"ABCD"[i]}
                     </Txt>
@@ -517,7 +490,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                   {(correct || wrong) && (
                     <Icon
                       name={correct ? "check-circle" : "x-circle"}
-                      color={correct ? theme.success : theme.danger}
+                      color={correct ? textColor : theme.danger}
                       size={22}
                     />
                   )}
@@ -649,11 +622,12 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   question: {
-    minHeight: 176,
-    borderRadius: 24,
-    borderWidth: 1,
-    padding: 26,
-    boxShadow: shadows.card,
+    minHeight: 160,
+    borderRadius: 0,
+    borderWidth: 0,
+    paddingHorizontal: 8,
+    paddingVertical: 22,
+    boxShadow: "none",
     justifyContent: "center",
     marginBottom: space.lg,
   },
@@ -677,7 +651,7 @@ const styles = StyleSheet.create({
   letter: {
     width: 32,
     minHeight: 32,
-    borderRadius: 10,
+    borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,

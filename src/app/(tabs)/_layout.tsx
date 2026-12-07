@@ -72,7 +72,7 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                 gap: 2,
                 borderRadius: 15,
                 paddingHorizontal: 1,
-                backgroundColor: active ? theme.mintSurface : "transparent",
+                backgroundColor: "transparent",
               }}
             >
               <Icon
@@ -104,7 +104,7 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                     width: 18,
                     height: 3,
                     borderRadius: 2,
-                    backgroundColor: c.gold,
+                    backgroundColor: c.coral,
                   }}
                 />
               )}

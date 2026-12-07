@@ -1,4 +1,3 @@
-import { BrandMotif } from "../../components/ui/BrandMotif";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { localizedResultPresentation } from "../../localization/result-presentation";
 import React, { useEffect, useRef, useState } from "react";
@@ -12,8 +11,6 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
-import Svg, { Defs, Ellipse, RadialGradient, Stop } from "react-native-svg";
 import { Icon, IconButton, Txt, useReducedMotion } from "../../components/ui";
 import { BackButton } from "../../components/ui/BackButton";
 import { resultArtwork } from "./artwork";
@@ -90,11 +87,7 @@ export function ResultExperience({
     muted = theme.muted;
   const panel = theme.card;
   return (
-    <LinearGradient
-      colors={theme.dark ? ["#042E2D", "#0B403C"] : ["#F4F6F1", "#E5EEE8"]}
-      style={{ flex: 1 }}
-    >
-      <BrandMotif color={theme.dark ? "#F7DF9D" : "#064C43"} />
+    <View style={{ flex: 1, backgroundColor: theme.background }}>
       <ScrollView
         testID={`result-${outcome.tier}`}
         contentContainerStyle={{
@@ -114,59 +107,9 @@ export function ResultExperience({
           }}
         >
           <BackButton onPress={onHome} />
-          <IconButton
-            name="x"
-            label={t("result.close")}
-            onPress={onHome}
-            light
-          />
+          <IconButton name="x" label={t("result.close")} onPress={onHome} />
         </View>
-        <View
-          style={{ alignItems: "center", marginTop: -16, paddingBottom: 12 }}
-        >
-          <View
-            pointerEvents="none"
-            accessible={false}
-            aria-hidden
-            style={{
-              position: "absolute",
-              top: -24,
-              width: 290,
-              height: 240,
-              borderRadius: 160,
-              overflow: "hidden",
-            }}
-          >
-            <Svg
-              width="100%"
-              height="100%"
-              viewBox="0 0 290 240"
-              accessible={false}
-            >
-              <Defs>
-                <RadialGradient id="result-halo">
-                  <Stop
-                    offset="0"
-                    stopColor={outcome.accent}
-                    stopOpacity=".45"
-                  />
-                  <Stop
-                    offset=".42"
-                    stopColor={outcome.fill}
-                    stopOpacity=".17"
-                  />
-                  <Stop offset="1" stopColor={outcome.fill} stopOpacity="0" />
-                </RadialGradient>
-              </Defs>
-              <Ellipse
-                cx="145"
-                cy="118"
-                rx="145"
-                ry="118"
-                fill="url(#result-halo)"
-              />
-            </Svg>
-          </View>
+        <View style={{ alignItems: "center", marginTop: 6, paddingBottom: 12 }}>
           {!reduced && outcome.confetti > 0 && (
             <View
               testID="result-confetti"
@@ -230,8 +173,8 @@ export function ResultExperience({
               accessibilityLabel={outcome.label}
               resizeMode="contain"
               style={{
-                width: 144,
-                height: 144,
+                width: 176,
+                height: 176,
               }}
             />
           </Animated.View>
@@ -239,14 +182,14 @@ export function ResultExperience({
             accessibilityRole="header"
             size={28}
             weight="semibold"
-            color="#FFFFFF"
+            color={theme.text}
             style={{ textAlign: "center", marginTop: 5 }}
           >
             {outcome.title}
           </Txt>
           <Txt
             size={15}
-            color="#E7D3A6"
+            color={theme.muted}
             style={{ textAlign: "center", maxWidth: 350, marginTop: 5 }}
           >
             {outcome.message}
@@ -438,7 +381,7 @@ export function ResultExperience({
           {children}
         </View>
       </ScrollView>
-    </LinearGradient>
+    </View>
   );
 }
 const styles = StyleSheet.create({

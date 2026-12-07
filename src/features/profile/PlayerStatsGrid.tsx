@@ -98,10 +98,10 @@ export function PlayerStatsGrid({
       <View
         testID="profile-stats"
         style={{
-          backgroundColor: paint.paper,
+          backgroundColor: "transparent",
           borderColor: paint.edge,
-          borderWidth: 1,
-          borderRadius: 22,
+          borderWidth: 0,
+          borderRadius: 0,
           flexDirection: "row",
           flexWrap: "wrap",
           overflow: "hidden",
@@ -113,7 +113,7 @@ export function PlayerStatsGrid({
           // leaving an empty grid slot.
           const full =
             single || cell.wide || (halves % 2 === 1 && half === halves - 1);
-          const column = full ? 0 : half % 2;
+
           return (
             <View
               key={cell.key}
@@ -122,12 +122,10 @@ export function PlayerStatsGrid({
               testID={`profile-stat-${cell.key}`}
               style={{
                 width: full ? "100%" : "50%",
-                padding: 18,
+                paddingVertical: 16,
+                paddingHorizontal: 4,
                 gap: 6,
-                borderTopWidth: (single ? index > 0 : cell.wide || half >= 2)
-                  ? 1
-                  : 0,
-                borderLeftWidth: column === 1 ? 1 : 0,
+                borderBottomWidth: 1,
                 borderColor: paint.edge,
               }}
             >
@@ -160,9 +158,10 @@ export function PlayerStatsGrid({
                 </Txt>
               </View>
               <Txt
-                size={cell.wide ? 17 : 28}
+                size={cell.wide ? 17 : 32}
+                face={cell.wide ? "body" : "display"}
                 weight="bold"
-                style={{ lineHeight: cell.wide ? 24 : 40 }}
+                style={{ lineHeight: cell.wide ? 24 : 44 }}
                 tabular={!cell.wide}
                 numberOfLines={cell.wide ? 2 : 1}
                 adjustsFontSizeToFit={!cell.wide}

@@ -23,10 +23,7 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
-import { Manrope_400Regular } from "@expo-google-fonts/manrope/400Regular";
-import { Manrope_500Medium } from "@expo-google-fonts/manrope/500Medium";
-import { Manrope_600SemiBold } from "@expo-google-fonts/manrope/600SemiBold";
-import { Manrope_700Bold } from "@expo-google-fonts/manrope/700Bold";
+import { fontAssets } from "../branding/font-assets";
 import { GameProvider, useGameDisplay } from "../storage/GameProvider";
 import { DuelProvider } from "../storage/DuelProvider";
 import { colors as c, useTheme } from "../theme/tokens";
@@ -160,12 +157,7 @@ function AudienceShell(props: Parameters<typeof AppShell>[0]) {
 export default function RootLayout() {
   const [introDone, setIntroDone] = useState(false);
   const finishIntro = useCallback(() => setIntroDone(true), []);
-  const [loaded, error] = useFonts({
-    Manrope_400Regular,
-    Manrope_500Medium,
-    Manrope_600SemiBold,
-    Manrope_700Bold,
-  });
+  const [loaded, error] = useFonts(fontAssets);
   return (
     <SafeAreaProvider>
       <ChildSafetyProvider>

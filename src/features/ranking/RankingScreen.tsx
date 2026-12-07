@@ -1,3 +1,4 @@
+import { GameIllustration } from "../../components/game/GameIllustration";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { presentSocialText } from "../../localization/social-presentation";
 import { getLevelFromXp } from "../../domain/scoring/levels";
@@ -5,7 +6,7 @@ import React, { useState } from "react";
 import { View, Switch, useWindowDimensions } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
-import { Avatar, Medal } from "../../components/game/Artwork";
+import { Avatar } from "../../components/game/Artwork";
 import {
   Button,
   Card,
@@ -16,7 +17,7 @@ import {
   Txt,
 } from "../../components/ui";
 import { SettingsButton } from "../../components/ui/SettingsButton";
-import { colors as c, gradients, shadows, useTheme } from "../../theme/tokens";
+import { colors as c, shadows, useTheme } from "../../theme/tokens";
 import { PublicAchievements } from "../achievements/PublicAchievements";
 import { onlineConfigured } from "../online/client";
 import { useOnlineAuth } from "../online/OnlineProvider";
@@ -46,31 +47,28 @@ export function RankingScreen() {
       right={<SettingsButton />}
       subtitle={tr("ranking.subtitle")}
     >
-      <LinearGradient
-        colors={gradients.hero}
+      <View
         style={{
-          borderRadius: 24,
-          padding: 22,
-          overflow: "hidden",
-          minHeight: 96,
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 12,
+          paddingVertical: 8,
           marginBottom: 18,
         }}
       >
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-          <View style={{ flex: 1, gap: 8 }}>
-            <Txt color={c.paleGold} size={12} weight="semibold">
-              {tr("ranking.hero.eyebrow")}
-            </Txt>
-            <Txt color={c.white} size={18} weight="semibold">
-              {tr("ranking.hero.title")}
-            </Txt>
-            <Txt color={c.paleGold} size={13}>
-              {tr("ranking.hero.detail")}
-            </Txt>
-          </View>
-          <Medal size={48} />
+        <View style={{ flex: 1, gap: 8 }}>
+          <Txt size={11} weight="bold" color={theme.accent}>
+            {tr("ranking.hero.eyebrow")}
+          </Txt>
+          <Txt size={24} face="display" weight="semibold">
+            {tr("ranking.hero.title")}
+          </Txt>
+          <Txt size={13} color={theme.muted}>
+            {tr("ranking.hero.detail")}
+          </Txt>
         </View>
-      </LinearGradient>
+        <GameIllustration name="progress" size={116} />
+      </View>
       <View
         accessibilityRole="tablist"
         style={{ flexDirection: "row", gap: 6, marginBottom: 18 }}

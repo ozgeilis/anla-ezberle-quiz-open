@@ -4,7 +4,6 @@ import { test } from "node:test";
 import {
   difficultyPalette,
   premiumPalette,
-  brandColors,
   homePalette,
   homeActionTone,
   childPalette,
@@ -101,7 +100,7 @@ test("child learning text retains AA contrast on its warm surfaces", () => {
   }
 });
 
-test("editorial adult surfaces and permanent emerald panels keep AA text contrast", () => {
+test("adult canvas and theme-aware game surfaces keep AA text contrast", () => {
   for (const dark of [false, true]) {
     const p = premiumPalette(dark);
     for (const surface of [p.canvas, p.paper, p.inset]) {
@@ -112,8 +111,8 @@ test("editorial adult surfaces and permanent emerald panels keep AA text contras
     for (const surface of p.stage) {
       assert.ok(contrast(p.onStage, surface) >= 4.5);
       assert.ok(contrast(p.stageMuted, surface) >= 4.5);
-      assert.ok(contrast(brandColors.successDark, surface) >= 3);
-      assert.ok(contrast(brandColors.dangerDark, surface) >= 3);
+      assert.ok(contrast(themePalette(dark).success, surface) >= 3);
+      assert.ok(contrast(themePalette(dark).danger, surface) >= 3);
     }
   }
 });

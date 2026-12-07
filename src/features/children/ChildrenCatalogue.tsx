@@ -1,7 +1,7 @@
 import { childPalette } from "../../theme/palette";
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import { GameIllustration } from "../../components/game/GameIllustration";
 import { Button, Icon, Tap, Txt } from "../../components/ui";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { childTopics, type ChildTopic } from "../../content/children/model";
@@ -75,8 +75,7 @@ export function ChildrenCatalogue({
       }
       {
         <>
-          <LinearGradient
-            colors={childPalette.gradient}
+          <View
             style={{
               padding: 24,
               gap: 12,
@@ -85,7 +84,11 @@ export function ChildrenCatalogue({
               borderColor: edge,
             }}
           >
-            <Icon name="book-open" color={childPalette.accent} size={42} />
+            <GameIllustration
+              name="children"
+              size={180}
+              style={{ alignSelf: "center", width: "100%", height: 140 }}
+            />
             <Txt size={30} weight="bold" color={ink}>
               {copy.intro}
             </Txt>
@@ -94,7 +97,7 @@ export function ChildrenCatalogue({
               {playableChildQuestions.length} {copy.total} · {completedRounds}{" "}
               {copy.rounds}
             </Txt>
-          </LinearGradient>
+          </View>
           <Tap
             role="radio"
             selected={topic === null}

@@ -63,7 +63,7 @@ export function Page({
       ref={scroll}
       style={{ flex: 1, backgroundColor: theme.background }}
       contentContainerStyle={{
-        padding: 16,
+        padding: 24,
         paddingBottom: 24,
         width: "100%",
         maxWidth: 760,
@@ -92,17 +92,8 @@ export function Page({
           >
             {title}
           </Txt>
-          <View
-            style={{
-              width: 28,
-              height: 3,
-              borderRadius: 2,
-              backgroundColor: c.gold,
-              marginTop: 8,
-            }}
-          />
           {subtitle && (
-            <Txt size={13} color={theme.muted} style={{ marginTop: 2 }}>
+            <Txt size={13} color={theme.muted} style={{ marginTop: 6 }}>
               {subtitle}
             </Txt>
           )}

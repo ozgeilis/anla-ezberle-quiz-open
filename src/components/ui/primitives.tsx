@@ -1,8 +1,15 @@
+import { needsBodyGlyphs } from "../../theme/font-family";
 import Feather from "@expo/vector-icons/Feather";
 import React, { ComponentProps, useEffect, useState } from "react";
 import { AccessibilityInfo, Text, TextProps } from "react-native";
 import { useGameDisplay } from "../../storage/GameProvider";
-import { colors as c, fonts, typography, useTheme } from "../../theme/tokens";
+import {
+  colors as c,
+  fonts,
+  displayFonts,
+  typography,
+  useTheme,
+} from "../../theme/tokens";
 export type IconName = ComponentProps<typeof Feather>["name"];
 export function Icon({
   name,
@@ -31,12 +38,14 @@ export function Txt({
   weight = "regular",
   color,
   tabular = false,
+  face,
   maxFontSizeMultiplier,
   style,
   ...props
 }: TextProps & {
   size?: number;
   weight?: keyof typeof fonts;
+  face?: "body" | "display";
   color?: string;
   /** Equal-width digits for scores, counters and statistics. */
   tabular?: boolean;
@@ -50,7 +59,15 @@ export function Txt({
       maxFontSizeMultiplier={maxFontSizeMultiplier ?? (size >= 22 ? 1.4 : 2)}
       style={[
         {
-          fontFamily: fonts[weight],
+          fontFamily:
+            !needsBodyGlyphs(children) &&
+            (face === "display" ||
+              (face !== "body" &&
+                (size >= 24 || props.accessibilityRole === "header")))
+              ? displayFonts[
+                  weight === "bold" || weight === "heavy" ? "bold" : "semibold"
+                ]
+              : fonts[weight],
           fontSize: size,
           color: color ?? theme.text,
           lineHeight:

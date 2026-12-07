@@ -37,7 +37,7 @@ export const BadgeCard = React.memo(function BadgeCard({
         padding: 16,
         gap: 8,
         borderWidth: 1,
-        borderColor: b.earned ? t.goldBorder : paint.edge,
+        borderColor: b.earned ? t.accent : paint.edge,
         backgroundColor: paint.paper,
       }}
     >
@@ -47,7 +47,7 @@ export const BadgeCard = React.memo(function BadgeCard({
             alignItems: "center",
             paddingVertical: 10,
             borderRadius: 16,
-            backgroundColor: paint.inset,
+            backgroundColor: "transparent",
           }}
         >
           <BadgeArt badge={b} earned={b.earned} size={80} />

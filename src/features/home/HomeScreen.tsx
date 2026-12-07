@@ -1,3 +1,4 @@
+import { HomeTopics } from "./HomeTopics";
 import { ChildrenEntryCard } from "../children/ChildrenEntryCard";
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useState } from "react";
@@ -36,9 +37,10 @@ export function HomeScreen() {
           width: "100%",
           maxWidth: 760,
           alignSelf: "center",
-          padding: 16,
+          paddingHorizontal: 24,
+          paddingTop: 12,
           paddingBottom: 24,
-          gap: 20,
+          gap: 8,
         }}
       >
         <HomeTopBar />
@@ -54,43 +56,34 @@ export function HomeScreen() {
           onChoose={() => router.push("/categories")}
         />
         <View style={{ gap: 20 }}>
-          <Txt size={18} weight="bold" accessibilityRole="header">
-            {t("premium.explore")}
-          </Txt>
-          <View
-            style={{
-              flexDirection: fontScale > 1.3 ? "column" : "row",
-              gap: 12,
+          <HomeActionCard
+            id="daily"
+            title={t("home.daily")}
+            icon="calendar"
+            description={
+              daily
+                ? t("home.daily.completed", { score: stats(daily).score })
+                : t("home.daily.start")
+            }
+            label={daily ? t("home.daily.review") : t("home.daily.label")}
+            onPress={() => {
+              if (daily)
+                router.push({
+                  pathname: "/ranking",
+                  params: { section: "personal" },
+                });
+              else if (start("daily")) router.push("/quiz");
             }}
-          >
-            <HomeActionCard
-              id="daily"
-              title={t("home.daily")}
-              icon="calendar"
-              description={
-                daily
-                  ? t("home.daily.completed", { score: stats(daily).score })
-                  : t("home.daily.start")
-              }
-              label={daily ? t("home.daily.review") : t("home.daily.label")}
-              onPress={() => {
-                if (daily)
-                  router.push({
-                    pathname: "/ranking",
-                    params: { section: "personal" },
-                  });
-                else if (start("daily")) router.push("/quiz");
-              }}
-            />
-            <HomeActionCard
-              id="social"
-              title={t("home.social")}
-              icon="users"
-              description={t("home.social.detail")}
-              label={t("home.social")}
-              onPress={() => router.push("/live")}
-            />
-          </View>
+          />
+          <HomeTopics />
+          <HomeActionCard
+            id="social"
+            title={t("home.social")}
+            icon="users"
+            description={t("premium.social.title")}
+            label={t("home.social")}
+            onPress={() => router.push("/live")}
+          />
           <ChildrenEntryCard />
           <View style={{ gap: 8 }}>
             <Txt size={18} weight="semibold" accessibilityRole="header">

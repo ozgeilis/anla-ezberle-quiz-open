@@ -5,17 +5,9 @@ Target audience for the separate section: **7–12**, selected by the owner.
 
 **The content count is complete; the product is not release-ready.** The bank contains 1,000 authored TR/EN child records with question, four options and explanation, all source/meaning/translation/language-compared by the agent. The existing 3,000 adult records are unchanged. There are 0 missing or pending child records and **0 independent religious expert or educator approvals**. This is not a claim of independent certification. The PR remains draft because whole-app child SDK/privacy safety and native acceptance are unresolved. The owner chose an ad-free child section on 2026-12-07; child-ad enablement is no longer a deliverable.
 
-## Interface
+## Interface — current art direction
 
-Home, category selection, profile/statistics, settings, quiz, results, friend-room entry, rankings and badges share the updated emerald/gold system. Secondary accents distinguish daily, social and topic cards. Adult categories use original restrained vector ornaments and outline icons instead of the existing jewel illustrations. The app icon/logo is unchanged. The child area has its own warm cream/leaf surfaces.
-
-Typography uses the existing **Manrope 400/500/600/700**, with no new font or native dependency. Roles: page 26/34, hero 28/36, question 21/30, section 18/24, card/button 16/24, body 15/22, secondary 13/20, label 12/18, navigation 11/14. Adult content width is capped at 760; 4-point spacing, 16-point page gutters and 44-point minimum controls remain. Narrow/large-text home hero and child topic grids stack; profile names may wrap; numeric values remain tabular. Native Dynamic Type acceptance is still pending.
-
-**Latest visual polish (2026-12-07):** [review and exact validation scope](VISUAL-POLISH-20261207.md). The adult Home, identity/statistics, badge family and quiz now use scoped ivory materials and permanent emerald brand panels in both themes. No game or ad policy changed.
-
-[Current Home](screenshots/polish-20261207/home-tr-light-390.jpg) · [Current Profile](screenshots/polish-20261207/profile-tr-light-390.jpg) · [Current Badges](screenshots/polish-20261207/badges-en-light-320.jpg) · [Current Quiz](screenshots/polish-20261207/quiz-en-light-320.jpg)
-
-Earlier unchanged-screen evidence: [Categories](screenshots/categories-tr.jpg) · [Settings](screenshots/settings-en.jpg) · [Rankings](screenshots/ranking-en.jpg) · [Friends](screenshots/friends-tr.jpg) · [Children](screenshots/children-tr.jpg) · [Results](screenshots/result-tr.jpg)
+The owner approved the visual reset on 2026-12-07 and requested application to all screens. [Current implementation and verification scope](../visual-reset-20261207/IMPLEMENTATION-20261207.md). The old emerald/gold presentation and earlier screenshots below are historical evidence, not the current design. Adult surfaces now use an open ivory canvas, turquoise actions, measured coral/yellow/indigo accents and a shared family of original textured PNG illustrations. Outfit 600/700 display and static Jakarta 400/500/600/700 body fonts replace the runtime Manrope roles without adding a native dependency. The approved app logo, IDs, game/storage/auth/ad policies and ad-free child shell are preserved. Current-revision native/device acceptance remains pending.
 
 ## Content: complete count and review scope
 

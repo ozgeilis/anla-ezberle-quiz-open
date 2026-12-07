@@ -1,10 +1,10 @@
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useRef, useState } from "react";
 import { AppState, Platform, View } from "react-native";
-import Svg, { Path, Rect, Defs, LinearGradient, Stop } from "react-native-svg";
+import Svg, { Circle } from "react-native-svg";
 import { QuestionClock } from "../../domain/game/question-clock";
 import { Txt, useReducedMotion } from "../../components/ui";
-import { colors as c, useTheme } from "../../theme/tokens";
+import { useTheme } from "../../theme/tokens";
 import { useSound } from "../audio/SoundProvider";
 // This leaf alone ticks; no second-by-second state travels into GameProvider.
 export function QuestionCountdown({
@@ -53,6 +53,7 @@ export function QuestionCountdown({
   }, [clock, stopped, play, reduced, onExpire]);
   const seconds = Math.ceil(remaining / 1000),
     fraction = remaining / clock.limitMs;
+  const ink = !stopped && seconds <= 3 ? theme.danger : theme.accent;
   return (
     <View
       accessible
@@ -62,54 +63,63 @@ export function QuestionCountdown({
           : t("quiz.timer.remaining", { seconds })
       }
       style={{
-        flexDirection: "row",
+        width: 88,
+        height: 88,
         alignItems: "center",
-        gap: 7,
-        borderRadius: 20,
-        paddingHorizontal: 10,
-        paddingVertical: 5,
-        backgroundColor: theme.goldSurface,
-        borderWidth: 1,
-        borderColor: !stopped && seconds <= 3 ? theme.danger : theme.border,
+        justifyContent: "center",
       }}
     >
       <Svg
-        width={23}
-        height={34}
-        viewBox="0 0 32 44"
+        width={88}
+        height={88}
+        viewBox="0 0 88 88"
         accessible={Platform.OS === "web" ? undefined : false}
+        aria-hidden
       >
-        <Defs>
-          <LinearGradient id="sand" x1="0" y1="0" x2="1" y2="1">
-            <Stop stopColor="#E7D3A6" />
-            <Stop offset="1" stopColor="#CDA85E" />
-          </LinearGradient>
-        </Defs>
-        <Path
-          d="M8 5 C8 14 10 17 16 22 C22 17 24 14 24 5 Z M16 22 C10 27 8 30 8 39 L24 39 C24 30 22 27 16 22Z"
-          fill={theme.dark ? "#10352F" : "#FFFFFF"}
-          stroke={c.darkGold}
-          strokeWidth="1.6"
+        <Circle
+          cx={44}
+          cy={44}
+          r={38}
+          fill={theme.card}
+          stroke={theme.track}
+          strokeWidth={5}
         />
-        <Path
-          d={`M10 ${7 + (1 - fraction) * 11} L22 ${7 + (1 - fraction) * 11} Q21 17 16 20 Q11 17 10 ${7 + (1 - fraction) * 11}`}
-          fill="url(#sand)"
+        <Circle
+          cx={44}
+          cy={44}
+          r={38}
+          fill="none"
+          stroke={ink}
+          strokeWidth={5}
+          strokeLinecap="round"
+          strokeDasharray={`${2 * Math.PI * 38}`}
+          strokeDashoffset={
+            (1 - Math.max(0, Math.min(1, fraction))) * 2 * Math.PI * 38
+          }
+          rotation={-90}
+          origin="44,44"
         />
-        <Path
-          d={`M10 37 L22 37 L16 ${37 - (1 - fraction) * 11}Z`}
-          fill="url(#sand)"
-        />
-        {!stopped && seconds > 0 && (
-          <Path d="M16 22V33" stroke={c.gold} strokeWidth="1" />
-        )}
-        <Rect x="4" y="1" width="24" height="4" rx="2" fill="url(#sand)" />
-        <Rect x="4" y="39" width="24" height="4" rx="2" fill="url(#sand)" />
       </Svg>
-      <View>
-        <Txt size={11} color={theme.muted}>
+      <View
+        pointerEvents="none"
+        style={{ position: "absolute", alignItems: "center", gap: 1 }}
+      >
+        <Txt
+          size={9}
+          weight="semibold"
+          color={theme.muted}
+          style={{ lineHeight: 13 }}
+        >
           {stopped ? t("quiz.timer.locked") : t("quiz.timer.title")}
         </Txt>
-        <Txt size={17} weight="semibold" color={theme.text} tabular>
+        <Txt
+          size={23}
+          face="display"
+          weight="semibold"
+          color={ink}
+          tabular
+          style={{ lineHeight: 31 }}
+        >
           00:{String(seconds).padStart(2, "0")}
         </Txt>
       </View>

@@ -8,11 +8,9 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { LinearGradient } from "expo-linear-gradient";
-import { Pattern } from "../../components/game/Artwork";
 import { Button, Icon, Tap, Txt, s } from "../../components/ui";
 import { useGame } from "../../storage/GameProvider";
-import { colors as c, gradients, shadows, useTheme } from "../../theme/tokens";
+import { shadows, useTheme } from "../../theme/tokens";
 import { AvatarChoices } from "./AvatarChoices";
 import { AppearanceChoices } from "./AppearanceChoices";
 
@@ -98,7 +96,7 @@ export function PersonalizationDialog({
           backgroundColor: theme.background,
           borderRadius: 28,
           borderWidth: 1,
-          borderColor: theme.goldBorder,
+          borderColor: theme.border,
           overflow: "hidden",
           boxShadow: shadows.button,
         }}
@@ -133,21 +131,14 @@ export function PersonalizationDialog({
             </Txt>
           </View>
         ) : (
-          <LinearGradient
-            colors={gradients.hero}
-            style={{ padding: 18, gap: 8 }}
+          <View
+            style={{ padding: 22, gap: 8, backgroundColor: theme.mintSurface }}
           >
-            <View
-              pointerEvents="none"
-              style={{ position: "absolute", inset: 0 }}
-            >
-              <Pattern opacity={0.08} />
-            </View>
             <View style={[s.row, { justifyContent: "space-between" }]}>
               <View style={{ flex: 1, gap: 3 }}>
                 <Txt
                   size={10}
-                  color={c.gold}
+                  color={theme.accent}
                   weight="heavy"
                   style={{ letterSpacing: 2 }}
                 >
@@ -157,7 +148,7 @@ export function PersonalizationDialog({
                   accessibilityRole="header"
                   size={24}
                   weight="heavy"
-                  color={c.white}
+                  color={theme.text}
                 >
                   {kind === "avatar"
                     ? tr("appearance.chooseStyle")
@@ -177,15 +168,15 @@ export function PersonalizationDialog({
                   backgroundColor: "rgba(255,255,255,.13)",
                 }}
               >
-                <Icon name="x" color={c.white} />
+                <Icon name="x" color={theme.text} />
               </Tap>
             </View>
-            <Txt size={13} color={c.tealLight}>
+            <Txt size={13} color={theme.muted}>
               {kind === "avatar"
                 ? tr("appearance.avatar.hint")
                 : tr("appearance.hint")}
             </Txt>
-          </LinearGradient>
+          </View>
         )}
         <ScrollView
           contentContainerStyle={{ padding: 16, gap: 16 }}

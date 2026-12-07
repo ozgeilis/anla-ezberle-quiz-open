@@ -17,7 +17,8 @@ export function SettingsGroup({
     <View style={{ gap: 8 }} testID={testID}>
       {title && (
         <Txt
-          size={13}
+          size={17}
+          face="display"
           weight="semibold"
           color={t.muted}
           accessibilityRole="header"
@@ -30,8 +31,8 @@ export function SettingsGroup({
         style={{
           backgroundColor: t.card,
           borderColor: t.border,
-          borderWidth: 1,
-          borderRadius: 22,
+          borderWidth: 0,
+          borderRadius: 18,
           overflow: "hidden",
         }}
       >
@@ -154,7 +155,7 @@ export function SettingsFrame({
     <View style={{ flex: 1, backgroundColor: t.background }}>
       <View
         style={{
-          paddingHorizontal: 16,
+          paddingHorizontal: 24,
           paddingTop: 12,
           paddingBottom: 8,
           flexDirection: "row",
@@ -181,7 +182,7 @@ export function SettingsFrame({
             height: 44,
             alignItems: "center",
             justifyContent: "center",
-            borderRadius: 22,
+            borderRadius: 18,
             borderWidth: 1,
             borderColor: t.border,
             backgroundColor: t.card,
@@ -191,6 +192,7 @@ export function SettingsFrame({
         </Tap>
         <Txt
           size={26}
+          face="display"
           weight="semibold"
           accessibilityRole="header"
           numberOfLines={2}
@@ -202,7 +204,8 @@ export function SettingsFrame({
       <ScrollView
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{
-          padding: 16,
+          paddingHorizontal: 24,
+          paddingTop: 16,
           paddingBottom: 32,
           gap: 20,
           width: "100%",

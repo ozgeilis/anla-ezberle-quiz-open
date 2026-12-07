@@ -10,15 +10,17 @@ export {
   premiumPalette,
 } from "./palette";
 export type { ThemePalette } from "./palette";
-/** Manrope ships real 400–700 weight files with full Turkish (Latin Ext-A) glyphs. */
+/** Shared Turkish/English body typography; display roles use Outfit. */
 export const fonts = {
-  regular: "Manrope_400Regular",
-  medium: "Manrope_500Medium",
-  semibold: "Manrope_600SemiBold",
-  bold: "Manrope_700Bold",
-  /** Legacy "heavy" maps to 700: the premium scale tops out at bold, and
-   * the 800 file is no longer bundled. */
-  heavy: "Manrope_700Bold",
+  regular: "Jakarta_400",
+  medium: "Jakarta_500",
+  semibold: "Jakarta_600",
+  bold: "Jakarta_700",
+  heavy: "Jakarta_700",
+} as const;
+export const displayFonts = {
+  semibold: "Outfit_600",
+  bold: "Outfit_700",
 } as const;
 export const radius = {
   sm: 10,
@@ -73,13 +75,13 @@ export const typeScale = {
   score: 36,
 };
 export const shadows = {
-  card: "0px 4px 16px rgba(7, 61, 53, 0.07)",
-  answer: "0px 4px 16px rgba(7, 61, 53, 0.07)",
+  card: "none",
+  answer: "none",
   button: "0px 4px 12px rgba(5, 44, 39, 0.16)",
   goldButton: "0px 4px 12px rgba(5, 44, 39, 0.16)",
   reward: "0px 4px 16px rgba(5, 44, 39, 0.10)",
-  selected: `0px 0px 0px 2px ${brandColors.gold}`,
-  categorySelected: `0px 0px 0px 2px ${brandColors.gold}`,
+  selected: `0px 0px 0px 2px ${brandColors.green}`,
+  categorySelected: `0px 0px 0px 2px ${brandColors.green}`,
   dock: "0px -1px 0px rgba(7, 61, 53, 0.06)",
 } as const;
 /** Gradients are reserved for the brand header and primary CTA only. */

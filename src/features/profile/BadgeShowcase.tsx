@@ -8,7 +8,7 @@ import { BadgeArt } from "../achievements/BadgeArt";
 import { useAchievements } from "../achievements/AchievementProvider";
 import { useGameLibrary } from "../../storage/GameProvider";
 import { showcaseBadges } from "../achievements/presentation";
-import { brandColors, premiumPalette, useTheme } from "../../theme/tokens";
+import { premiumPalette, useTheme } from "../../theme/tokens";
 export function BadgeShowcase() {
   const { t: tr, language } = useLanguage();
   const router = useRouter();
@@ -21,10 +21,10 @@ export function BadgeShowcase() {
     <View
       style={{
         gap: 18,
-        padding: 20,
-        backgroundColor: paint.paper,
-        borderRadius: 24,
-        borderWidth: 1,
+        paddingVertical: 16,
+        backgroundColor: "transparent",
+        borderRadius: 0,
+        borderWidth: 0,
         borderColor: paint.edge,
       }}
     >
@@ -83,8 +83,8 @@ export function BadgeShowcase() {
                 width: "100%",
                 paddingVertical: 10,
                 borderRadius: 20,
-                backgroundColor: paint.inset,
-                borderWidth: 1,
+                backgroundColor: "transparent",
+                borderWidth: 0,
                 borderColor: paint.edge,
               }}
             >
@@ -93,7 +93,7 @@ export function BadgeShowcase() {
                 style={{
                   height: 2,
                   width: 36,
-                  backgroundColor: brandColors.gold,
+                  backgroundColor: t.accent,
                   borderRadius: 1,
                 }}
               />
@@ -110,7 +110,7 @@ export function BadgeShowcase() {
             padding: 18,
             gap: 10,
             alignItems: "center",
-            backgroundColor: paint.inset,
+            backgroundColor: "transparent",
             borderRadius: 16,
           }}
         >

@@ -9,13 +9,12 @@ import { useRouter, useLocalSearchParams } from "expo-router";
 import { BackButton } from "../../components/ui/BackButton";
 import React, { useState } from "react";
 import { FlatList, View, useWindowDimensions } from "react-native";
-import { Button, Dialog, Icon, TextAction, Txt } from "../../components/ui";
+import { Button, Dialog, TextAction, Txt } from "../../components/ui";
 import { SettingsButton } from "../../components/ui/SettingsButton";
 import { ProgressMeter } from "../../components/ui/visuals";
 import { useGame } from "../../storage/GameProvider";
-import { LinearGradient } from "expo-linear-gradient";
-import { BrandMotif } from "../../components/ui/BrandMotif";
-import { brandColors, premiumPalette, useTheme } from "../../theme/tokens";
+import { GameIllustration } from "../../components/game/GameIllustration";
+import { premiumPalette, useTheme } from "../../theme/tokens";
 import { useAchievements } from "./AchievementProvider";
 import { BadgeCard } from "./BadgeCard";
 import { BadgeArt } from "./BadgeArt";
@@ -102,8 +101,7 @@ export function AchievementsScreen() {
               </Txt>
               <SettingsButton />
             </View>
-            <LinearGradient
-              colors={paint.stage}
+            <View
               style={{
                 gap: 18,
                 padding: 22,
@@ -114,27 +112,14 @@ export function AchievementsScreen() {
                 marginBottom: 8,
               }}
             >
-              <BrandMotif />
               <View
                 style={{ flexDirection: "row", alignItems: "center", gap: 12 }}
               >
-                <View
-                  style={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: 14,
-                    borderWidth: 1,
-                    borderColor: paint.stageEdge,
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Icon name="award" size={26} color={brandColors.softGold} />
-                </View>
+                <GameIllustration name="progress" size={62} />
                 <Txt
                   size={18}
                   weight="semibold"
-                  color={paint.onStage}
+                  color={paint.ink}
                   style={{ flex: 1 }}
                 >
                   {tr("badges.count", {
@@ -142,7 +127,7 @@ export function AchievementsScreen() {
                     total: badges.length,
                   })}
                 </Txt>
-                <Txt size={13} weight="semibold" color={brandColors.softGold}>
+                <Txt size={13} weight="semibold" color={paint.goldInk}>
                   {new Intl.NumberFormat(locale, {
                     style: "percent",
                     maximumFractionDigits: 0,
@@ -153,9 +138,8 @@ export function AchievementsScreen() {
                 label={tr("badges.collection")}
                 value={earned.length}
                 max={badges.length}
-                onJewel
               />
-            </LinearGradient>
+            </View>
             {!!error && (
               <View>
                 <Txt accessibilityRole="alert">
@@ -202,7 +186,7 @@ export function AchievementsScreen() {
             <Txt size={14} style={{ textAlign: "center" }}>
               {badgeCopy(badge, language).description}
             </Txt>
-            <Txt size={13} weight="semibold" color={brandColors.softGold}>
+            <Txt size={13} weight="semibold" color={paint.goldInk}>
               {localizedBadgeState(badge, language).label}
             </Txt>
           </View>

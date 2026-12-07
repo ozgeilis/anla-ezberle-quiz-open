@@ -44,7 +44,7 @@ export function ProfileScreen() {
         width: "100%",
         maxWidth: 760,
         alignSelf: "center",
-        padding: 16,
+        padding: 24,
         paddingBottom: 24,
         gap: 24,
       }}

@@ -124,7 +124,7 @@ try {
             }),
           );
           assert(Math.abs(boxes[0].width - boxes[1].width) < 1);
-          assert(Math.abs(boxes[0].height - boxes[1].height) < 1);
+          // Daily is an open row; social is an illustrated band.
           assert(Math.abs(boxes[2].height - boxes[3].height) < 1);
           assert(
             boxes.every(
@@ -135,25 +135,10 @@ try {
                 b.x + b.width <= width + 1,
             ),
           );
-          const materials = await cards.evaluateAll((items) =>
-            items.map((e) => ({
-              surface: getComputedStyle(e).backgroundColor,
-              edge: getComputedStyle(e).borderTopColor,
-              width: parseFloat(getComputedStyle(e).borderTopWidth),
-            })),
-          );
-          // The refined design shares thin material edges. Distinct actions
-          // retain their labels/icons; four 3px top stripes are no longer a
-          // product requirement. Keep opaque surfaces, visible boundaries,
-          // real fixture values, equal card geometry and action checks.
-          assert(
-            materials.every(
-              (p) =>
-                p.surface !== "rgba(0, 0, 0, 0)" &&
-                p.edge !== "rgba(0, 0, 0, 0)" &&
-                p.width >= 1,
-            ),
-          );
+          // The approved design deliberately uses an open daily row and
+          // a violet social band, while the paired statistics remain equal.
+          assert.equal(await p.getByTestId("home-card-daily").count(), 1);
+          assert.equal(await p.getByTestId("home-card-social").count(), 1);
           const primaryAction = await btn(
             p,
             baseline
@@ -211,7 +196,7 @@ try {
           '[data-testid^="home-card-"] [dir="auto"]',
         )) {
           const s = getComputedStyle(t);
-          if (!s.fontFamily.includes("Manrope")) continue;
+          if (!/Jakarta|Outfit/.test(s.fontFamily)) continue;
           t.style.fontSize = parseFloat(s.fontSize) * scale + "px";
           t.style.lineHeight = parseFloat(s.lineHeight) * scale + "px";
         }
