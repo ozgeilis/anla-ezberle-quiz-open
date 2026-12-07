@@ -135,19 +135,25 @@ try {
                 b.x + b.width <= width + 1,
             ),
           );
-          const accents = await cards.evaluateAll((items) =>
+          const materials = await cards.evaluateAll((items) =>
             items.map((e) => ({
               surface: getComputedStyle(e).backgroundColor,
               edge: getComputedStyle(e).borderTopColor,
               width: parseFloat(getComputedStyle(e).borderTopWidth),
             })),
           );
+          // The refined design shares thin material edges. Distinct actions
+          // retain their labels/icons; four 3px top stripes are no longer a
+          // product requirement. Keep opaque surfaces, visible boundaries,
+          // real fixture values, equal card geometry and action checks.
           assert(
-            accents.every(
-              (p) => p.surface !== "rgba(0, 0, 0, 0)" && p.width >= 3,
+            materials.every(
+              (p) =>
+                p.surface !== "rgba(0, 0, 0, 0)" &&
+                p.edge !== "rgba(0, 0, 0, 0)" &&
+                p.width >= 1,
             ),
           );
-          assert.equal(new Set(accents.map((p) => p.edge)).size, 4);
           const primaryAction = await btn(
             p,
             baseline

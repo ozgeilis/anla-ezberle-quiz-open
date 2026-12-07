@@ -525,6 +525,15 @@
       "usePreventRemove warning after finish"
     ],
     "newNativeDependencies": 0,
-    "nativeBuildOrStoreAction": false
+    "nativeBuildOrStoreAction": false,
+    "firstCiFollowUp": {
+      "source": "945921fa86ff31ebf98abcb6432d0783d41b7f5b",
+      "profileUiGroups": "12 passed; later home subcheck expected obsolete four distinct 3px top borders",
+      "homeCardAcceptanceFix": "test-only shared visible 1px edge; fixture, layout, action and history assertions retained",
+      "v74BuildSqlAndQuickPlay": "passed",
+      "authEmailFixture": "not run: SMTP Docker image download failed with toomanyrequests: Rate exceeded",
+      "followUpRuntimeChanges": false,
+      "latestCiStatus": "see PR; not assumed successful"
+    }
   }
 }

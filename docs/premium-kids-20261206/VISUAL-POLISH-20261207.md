@@ -43,3 +43,9 @@ Geliştirme modunda mevcut sonuç SVG'sinin `accessible=false` DOM uyarısı ve 
 Bu son işçilik için fiziksel iPhone/Android, Xcode/Gradle derlemesi, native Dynamic Type ve ekran okuyucu kabulü yapılmadı. Tarayıcı kanıtları bunların yerine geçmez. Main, canlı site, Supabase, Android Alpha ve mağazalar değişmedi. Görsel sunum kodda ve tarayıcıda tamamlandı; bütün ürünün yayına hazır olduğu iddia edilmez.
 
 [TR ana sayfa](screenshots/polish-20261207/home-tr-light-390.jpg) · [TR profil](screenshots/polish-20261207/profile-tr-light-390.jpg) · [EN rozetler](screenshots/polish-20261207/badges-en-light-320.jpg) · [EN yarışma](screenshots/polish-20261207/quiz-en-light-320.jpg)
+
+## İlk GitHub CI sonucu ve takip
+
+`945921f` için profilin 12 kabul grubu geçti; ardından ana sayfa alt kontrolü eski tasarımdaki dört farklı 3px üst kenarı zorunlu tuttuğu için durdu. Yeni ortak ince kenar tasarımına göre bu eski CSS koşulu güncellendi; eşit kart boyutları, görünür/opak yüzey, yatay taşma, gerçek skor/rozet değerleri, tıklama ve geçmiş koruma kontrolleri korunur. Uygulama runtime'ı bu test düzeltmesinde değiştirilmedi. [İlk iş kaydı](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/47810923905).
+
+Aynı kaynağın v74 build/SQL/ACL/skor ve tarayıcı Hemen Oyna kontrolü geçti. İzole e-posta kabulü başlamadan SMTP container imajı `public.ecr.aws/supabase/mailpit:v1.31.3` indirmesi `toomanyrequests: Rate exceeded` ile durdu. Bu çalışma Auth kodunu veya canlı ayarı değiştirmez; altyapı hatası başarı sayılmadı. [İlk iş kaydı](https://github.com/ozgeilis/anla-ezberle-quiz-open/actions/runs/47810923736). Sonraki CI sonucu PR'da ayrıca bildirilir.
