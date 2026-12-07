@@ -43,3 +43,9 @@ Production profilleri 0.1.4 olarak hazırlanır; Alpha ve test profillerinin sü
 Resmî npm kaynağından EAS CLI 28.2.0 yalnız özel araç klasörüne kuruldu; uygulamanın Expo/RN/SDK veya paket bağımlılıkları değiştirilmedi. Mevcut Expo oturumu sahibi doğrulandı. EAS envanterinde son Android production 0.1.3 / versionCode 8 bulunuyor; EAS'te iOS build kaydı yok. Bu liste Google Play'in yayımlanmış sürümü veya Apple'ın kullanılmamış build numarası için tek başına kanıt değildir.
 
 0.1.4 değişikliği ilk build-profile testinde eski 0.1.3 kesin sürüm kontrolüne takıldı (25 testin 24'ü geçti). Kontrolün iki production sürüm beklentisi 0.1.4 ile eşleştirildi; ilgili 10 build-profile testi tekrar geçti. Mevcut güvenlik/onay koşulları gevşetilmedi; tüm build onay kapıları kapalı kaldı. Yeni IPA, AAB veya QA APK talebi gönderilmedi.
+
+## Kaynak yükleme arşivi düzeltmesi
+
+İlk Android QA kaynak yüklemesi 168 MB arşivin sonuna yaklaşırken EPIPE ile kesildi. Uzak API bu commit için **0 build** döndürdü; ikinci QA işi oluşturulmuş sayılmaz. Resmî EAS `build:inspect --stage archive` çıktısında `.git` 124.056.977 bayt yer tutuyordu. Kurulu CLI'nin Git istemcisi `ignore.ignores('.git')` kontrolü yapıyor; eski `/.git/` kuralı bu çıplak yol kontrolünü karşılamıyordu. `.easignore` kuralı `/.git` olarak düzeltildi. Ayrıca ayrı yüklenecek mağaza görselleri/metinleri `/store/` arşiv dışına alındı. Gerçek Git geçmişine, worktree'ye veya mağaza dosyalarına silme uygulanmadı.
+
+Bu yalnız kaynak aktarım arşivi düzeltmesidir; uygulamanın mağaza indirme boyutunda tasarruf iddiası değildir. Yeniden denemeden önce arşivde `.git`, özel kayıtlar/anahtarlar ve mağaza görselleri olmadığı; gerekli Swift/podspec/native modül ve runtime kaynaklarının korunduğu doğrulanır.
