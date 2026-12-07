@@ -7,7 +7,7 @@ import { Button, Dialog, TextAction, Txt } from "../../components/ui";
 import { useAchievements } from "../achievements/AchievementProvider";
 import { dateKey, stats } from "../../domain/game/engine";
 import { useGameLibrary } from "../../storage/GameProvider";
-import { useTheme } from "../../theme/tokens";
+import { premiumPalette, useTheme } from "../../theme/tokens";
 import { HomeActionCard, HomeBrandCard } from "./HomeActionCard";
 import { HomeTopBar } from "./HomeTopBar";
 import { AdBanner } from "../ads/AdBanner";
@@ -31,7 +31,7 @@ export function HomeScreen() {
     <>
       <ScrollView
         testID="compact-home"
-        style={{ flex: 1, backgroundColor: theme.background }}
+        style={{ flex: 1, backgroundColor: premiumPalette(theme.dark).canvas }}
         contentContainerStyle={{
           width: "100%",
           maxWidth: 760,

@@ -1,3 +1,5 @@
+import { LinearGradient } from "expo-linear-gradient";
+import { BrandMotif } from "../../components/ui/BrandMotif";
 import { useRoundLanguage } from "../../localization/useRoundLanguage";
 import { localizedGameQuestion } from "../../localization/questions/game-presentation";
 import { TranslationUnavailable } from "../../localization/questions/catalog";
@@ -40,6 +42,8 @@ import { gameQuestion } from "../../content/questions/registry";
 import { useDuel } from "../../storage/DuelProvider";
 import { useGame } from "../../storage/GameProvider";
 import {
+  brandColors,
+  premiumPalette,
   colors as c,
   radius,
   shadows,
@@ -94,6 +98,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
   const next = () => (demo ? command("next") : solo.next());
   const abandon = () => (demo ? duel.act({ type: "cancel" }) : solo.abandon());
   const theme = useTheme();
+  const paint = premiumPalette(theme.dark);
   const reduced = useReducedMotion();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const [leave, setLeave] = useState(false);
@@ -280,17 +285,19 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
       (a) => gameQuestion(session, a.questionId)?.correct === a.option,
     ).length * 100;
   return (
-    <View style={{ flex: 1, backgroundColor: theme.background }}>
+    <View style={{ flex: 1, backgroundColor: paint.canvas }}>
       <Stack.Screen options={{ gestureEnabled: false }} />
-      <View style={styles.header}>
+      <View style={[styles.header, { backgroundColor: brandColors.dark }]}>
         <View style={s.row}>
           <IconButton
             name="chevron-left"
+            light
             label={t("quiz.leave.label")}
             onPress={() => setLeave(true)}
           />
           <Txt
             size={15}
+            color={paint.onStage}
             weight="semibold"
             numberOfLines={1}
             style={{ flex: 1, textAlign: "center" }}
@@ -301,17 +308,19 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
           </Txt>
           <IconButton
             name="x"
+            light
             label={t("quiz.leave.open")}
             onPress={() => setLeave(true)}
           />
         </View>
       </View>
-      <View
-        style={[
-          styles.progressDeck,
-          { backgroundColor: theme.card, borderColor: theme.border },
-        ]}
+      <LinearGradient
+        colors={paint.stage}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={[styles.progressDeck, { borderColor: paint.stageEdge }]}
       >
+        <BrandMotif />
         <View
           style={[
             s.row,
@@ -323,7 +332,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
           ]}
         >
           <View>
-            <Txt weight="semibold" size={14} tabular>
+            <Txt weight="bold" size={16} color={paint.onStage} tabular>
               {t("quiz.question", { number: session.cursor + 1 })}
             </Txt>
           </View>
@@ -342,7 +351,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
               }
             />
           ) : (
-            <Txt size={12} color={theme.muted}>
+            <Txt size={12} color={paint.stageMuted}>
               {t("quiz.demo")}
             </Txt>
           )}
@@ -359,17 +368,17 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
               ? demo
                 ? c.gold
                 : response.option === gameQuestion(session, id)?.correct
-                  ? theme.success
-                  : theme.danger
+                  ? brandColors.successDark
+                  : brandColors.dangerDark
               : i === session.cursor
                 ? c.gold
-                : theme.track;
+                : "#406558";
             return (
               <View
                 key={id}
                 style={{
                   flex: 1,
-                  height: 8,
+                  height: 5,
                   borderRadius: radius.pill,
                   backgroundColor: fill,
                 }}
@@ -377,7 +386,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             );
           })}
         </View>
-      </View>
+      </LinearGradient>
       <ScrollView
         ref={scroll}
         style={{ flex: 1 }}
@@ -393,14 +402,39 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
         <View
           style={[
             styles.question,
-            { backgroundColor: theme.card, borderColor: theme.border },
+            { backgroundColor: paint.paper, borderColor: paint.edge },
           ]}
         >
+          <View
+            pointerEvents="none"
+            accessible={false}
+            aria-hidden
+            style={{
+              position: "absolute",
+              top: 7,
+              bottom: 7,
+              left: 7,
+              right: 7,
+              borderRadius: 18,
+              borderWidth: 1,
+              borderColor: paint.edge,
+            }}
+          />
+          <View
+            pointerEvents="none"
+            style={{
+              width: 30,
+              height: 3,
+              borderRadius: 2,
+              backgroundColor: brandColors.gold,
+              marginBottom: 16,
+            }}
+          />
           <Txt
             accessibilityRole="header"
             accessibilityLiveRegion="polite"
             size={21}
-            weight="medium"
+            weight="semibold"
             color={theme.text}
             style={{ lineHeight: 30, alignSelf: "stretch" }}
           >
@@ -416,14 +450,14 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
               ? theme.successSurface
               : wrong
                 ? theme.dangerSurface
-                : theme.card;
+                : paint.paper;
             const border = correct
               ? theme.success
               : wrong
                 ? theme.danger
                 : demoSelected
                   ? theme.accent
-                  : theme.border;
+                  : paint.edge;
             const textColor = theme.text;
             const markInk = theme.dark ? c.navy : c.white;
             return (
@@ -438,7 +472,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                 selected={chosen?.option === i}
                 sound={false}
                 onPress={() => answer(i)}
-                style={{ opacity: 1, borderRadius: radius.md }}
+                style={{ opacity: 1, borderRadius: 18 }}
               >
                 <View
                   style={[
@@ -458,15 +492,16 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                           ? theme.success
                           : wrong
                             ? theme.danger
-                            : theme.panel,
-                        borderColor: correct || wrong ? border : theme.border,
+                            : brandColors.deepGreen,
+                        borderColor:
+                          correct || wrong ? border : brandColors.deepGreen,
                       },
                     ]}
                   >
                     <Txt
                       size={14}
                       weight="semibold"
-                      color={correct || wrong ? markInk : theme.muted}
+                      color={correct || wrong ? markInk : "#FFF9E9"}
                     >
                       {"ABCD"[i]}
                     </Txt>
@@ -544,7 +579,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
       <View
         style={[
           styles.dock,
-          { backgroundColor: theme.background, borderColor: theme.border },
+          { backgroundColor: paint.canvas, borderColor: paint.edge },
         ]}
       >
         <View
@@ -591,7 +626,8 @@ const styles = StyleSheet.create({
     paddingTop: space.md,
     paddingBottom: space.lg,
     marginTop: 0,
-    borderRadius: radius.lg,
+    overflow: "hidden",
+    borderRadius: 22,
     borderWidth: 1,
     marginHorizontal: 16,
     marginBottom: 10,
@@ -613,10 +649,11 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   question: {
-    minHeight: 152,
+    minHeight: 176,
     borderRadius: 24,
     borderWidth: 1,
-    padding: space.xl,
+    padding: 26,
+    boxShadow: shadows.card,
     justifyContent: "center",
     marginBottom: space.lg,
   },
@@ -632,15 +669,15 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: space.md,
-    minHeight: 56,
+    minHeight: 60,
     paddingHorizontal: 12,
     paddingVertical: 12,
-    borderRadius: radius.md,
+    borderRadius: 18,
   },
   letter: {
-    width: 30,
-    minHeight: 30,
-    borderRadius: radius.pill,
+    width: 32,
+    minHeight: 32,
+    borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,

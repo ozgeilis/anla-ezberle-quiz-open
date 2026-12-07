@@ -448,5 +448,83 @@
     "passed": 10,
     "observedDate": "2026-12-07",
     "documentationDecisionUpdateDoesNotChangeRuntime": true
+  },
+  "visualPolish20261207": {
+    "base": "918e42e7b767698a3e2dc1d4e17ab2264ee10249",
+    "typeScript": "passed",
+    "changedSourceEslint": "passed, zero warnings",
+    "focusedTests": {
+      "passed": 37,
+      "failed": 0,
+      "paletteRecheckAfterFinalColourAdjustment": 5
+    },
+    "browser": "actual local guest prototype; no backend credentials or ads",
+    "screenshots": [
+      {
+        "file": "badges-en-dark-768.jpg",
+        "bytes": 77144,
+        "sha256": "aff51dbdc015a03a4071ad9cf85d1bb3149ffd4fc39a21592e3e0e5d8e7ff47a"
+      },
+      {
+        "file": "badges-en-light-320.jpg",
+        "bytes": 35427,
+        "sha256": "69637f99a92e2dc6573a3214b251680a5f18d725457d80ec78237ddf30df7138"
+      },
+      {
+        "file": "badges-tr-light-390.jpg",
+        "bytes": 37171,
+        "sha256": "afdc80d1cfe9a52f8c18b56f5082cee43ee35972dfcf3c93e11b91e4b6bd36df"
+      },
+      {
+        "file": "home-en-dark-390.jpg",
+        "bytes": 42186,
+        "sha256": "2c3c0441d0dcf7bf8e54f4117ec0db3c843c5a61a7d6ef77ec45d802927ddbdc"
+      },
+      {
+        "file": "home-en-light-320.jpg",
+        "bytes": 38180,
+        "sha256": "806d325f926ea8fea5c7738723e7ff688305493f960fa60b056cac49aa5a5c31"
+      },
+      {
+        "file": "home-tr-light-390.jpg",
+        "bytes": 41420,
+        "sha256": "2413dd7f283117d2d793e26b4aaabde3843e33b95268aead23068b24ddc8a274"
+      },
+      {
+        "file": "profile-en-dark-768.jpg",
+        "bytes": 49960,
+        "sha256": "48ea44df38e7c284ed48cf97357a92586a66255da05c25d8022a97a824f1adb9"
+      },
+      {
+        "file": "profile-en-light-320.jpg",
+        "bytes": 33038,
+        "sha256": "4f8e3836699650f34a82f50d8960e321b87311d36b29ac6de995d6e83713aa59"
+      },
+      {
+        "file": "profile-tr-light-390.jpg",
+        "bytes": 36004,
+        "sha256": "e0530bb633710a699511564e5bf019021f2f1c4a6924e4a7ffde35bb7a7fccc2"
+      },
+      {
+        "file": "quiz-en-light-320.jpg",
+        "bytes": 31688,
+        "sha256": "7af05e463e694f532cf2abfada74ab3842ca93c0abcfc7b5810f5a4223ff81b8"
+      }
+    ],
+    "localCompletedRound": {
+      "games": 1,
+      "score": 200,
+      "xp": 20,
+      "persistedAfterReloadAndLocaleThemeChange": true
+    },
+    "quizStateAndAdLogicUnchanged": true,
+    "adultBankSHA256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+    "nativeDeviceAcceptance": "not performed for this visual follow-up",
+    "knownExistingDevWarnings": [
+      "ResultExperience SVG accessible=false web DOM warning",
+      "usePreventRemove warning after finish"
+    ],
+    "newNativeDependencies": 0,
+    "nativeBuildOrStoreAction": false
   }
 }

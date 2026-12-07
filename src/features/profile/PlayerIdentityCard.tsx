@@ -7,7 +7,7 @@ import { useRouter } from "expo-router";
 import { Avatar } from "../../components/game/Artwork";
 import { Icon, Tap, Txt } from "../../components/ui";
 import type { progress } from "../../domain/scoring/progress";
-import { brandColors, useTheme } from "../../theme/tokens";
+import { brandColors, premiumPalette, useTheme } from "../../theme/tokens";
 import { visibleDisplayName, visibleHandle } from "./identity-display";
 
 /** Compact identity: avatar, name, optional handle, level and a quiet XP bar. */
@@ -27,6 +27,7 @@ export function PlayerIdentityCard({
   const { t: tr, locale } = useLanguage();
   const router = useRouter();
   const theme = useTheme();
+  const paint = premiumPalette(theme.dark);
   const { fontScale } = useWindowDimensions();
   const stacked = fontScale > 1.35;
   const shownName = visibleDisplayName(name, tr("social.player"));
@@ -39,19 +40,22 @@ export function PlayerIdentityCard({
     : `${n(p.levelXp)} / ${n(p.requiredXp)} XP`;
   return (
     <LinearGradient
-      colors={theme.dark ? ["#0D5047", "#073A36"] : ["#EBF4EB", "#F8F2E0"]}
+      colors={paint.stage}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
       testID="profile-identity"
       style={{
         backgroundColor: theme.card,
         overflow: "hidden",
-        borderColor: theme.border,
+        borderColor: paint.stageEdge,
         borderWidth: 1,
         borderRadius: 24,
-        padding: 20,
-        gap: 14,
+        padding: 24,
+        gap: 22,
+        boxShadow: "0px 10px 26px rgba(4,46,45,0.16)",
       }}
     >
-      <BrandMotif color={theme.dark ? "#F7DF9D" : "#064C43"} />
+      <BrandMotif />
       <View
         style={{
           flexDirection: stacked ? "column" : "row",
@@ -62,17 +66,17 @@ export function PlayerIdentityCard({
         <Tap
           label={tr("profile.editAvatar")}
           onPress={() => router.push("/settings/profile")}
-          style={{ borderRadius: 32 }}
+          style={{ borderRadius: 42 }}
         >
           <View
             style={{
-              borderRadius: 32,
+              borderRadius: 42,
               borderWidth: 2,
               borderColor: brandColors.gold,
               padding: 2,
             }}
           >
-            <Avatar variant={avatar} size={56} />
+            <Avatar variant={avatar} size={68} />
           </View>
           <View
             pointerEvents="none"
@@ -103,8 +107,9 @@ export function PlayerIdentityCard({
           }}
         >
           <Txt
-            size={20}
-            weight="semibold"
+            size={24}
+            weight="bold"
+            color={paint.onStage}
             numberOfLines={2}
             ellipsizeMode="tail"
             accessibilityRole="header"
@@ -128,18 +133,18 @@ export function PlayerIdentityCard({
                 paddingHorizontal: 8,
                 paddingVertical: 2,
                 borderRadius: 999,
-                backgroundColor: theme.goldSurface,
+                backgroundColor: "#F7DF9D",
               }}
             >
-              <Icon name="star" size={12} color={theme.goldInk} />
-              <Txt size={12} weight="semibold" color={theme.goldInk} tabular>
+              <Icon name="star" size={12} color={brandColors.dark} />
+              <Txt size={12} weight="semibold" color={brandColors.dark} tabular>
                 {tr("player.level", { level: p.level })}
               </Txt>
             </View>
             {secondary && (
               <Txt
                 size={13}
-                color={theme.muted}
+                color={paint.stageMuted}
                 numberOfLines={1}
                 ellipsizeMode="middle"
                 testID="profile-handle"
@@ -167,9 +172,9 @@ export function PlayerIdentityCard({
             text: xpText,
           }}
           style={{
-            height: 6,
+            height: 8,
             borderRadius: 3,
-            backgroundColor: theme.track,
+            backgroundColor: "#315F52",
             overflow: "hidden",
           }}
         >
@@ -189,10 +194,10 @@ export function PlayerIdentityCard({
             gap: stacked ? 2 : 8,
           }}
         >
-          <Txt size={12} color={theme.muted} style={{ flexShrink: 1 }}>
+          <Txt size={12} color={paint.stageMuted} style={{ flexShrink: 1 }}>
             {tr("player.levelProgress")}
           </Txt>
-          <Txt size={12} weight="medium" color={theme.muted} tabular>
+          <Txt size={12} weight="medium" color={paint.stageMuted} tabular>
             {xpText}
           </Txt>
         </View>

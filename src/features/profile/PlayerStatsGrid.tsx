@@ -3,7 +3,7 @@ import { localizedSubjectTitle } from "../../localization/subject-presentation";
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
 import { Txt } from "../../components/ui";
-import { useTheme } from "../../theme/tokens";
+import { premiumPalette, useTheme } from "../../theme/tokens";
 import { profileSummary } from "./summary";
 import { StatGlyph, type StatIcon } from "./StatGlyph";
 
@@ -24,6 +24,7 @@ export function PlayerStatsGrid({
 }) {
   const { t: tr, language, locale } = useLanguage();
   const t = useTheme();
+  const paint = premiumPalette(t.dark);
   const { fontScale, width } = useWindowDimensions();
   const number = (n: number) =>
     new Intl.NumberFormat(
@@ -97,8 +98,8 @@ export function PlayerStatsGrid({
       <View
         testID="profile-stats"
         style={{
-          backgroundColor: t.card,
-          borderColor: t.border,
+          backgroundColor: paint.paper,
+          borderColor: paint.edge,
           borderWidth: 1,
           borderRadius: 22,
           flexDirection: "row",
@@ -127,17 +128,28 @@ export function PlayerStatsGrid({
                   ? 1
                   : 0,
                 borderLeftWidth: column === 1 ? 1 : 0,
-                borderColor: t.border,
+                borderColor: paint.edge,
               }}
             >
               <View
                 style={{ flexDirection: "row", alignItems: "center", gap: 6 }}
               >
-                <StatGlyph
-                  name={cell.icon}
-                  color={index % 2 === 0 ? t.accent : t.goldInk}
-                  size={16}
-                />
+                <View
+                  style={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: 9,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    backgroundColor: paint.inset,
+                  }}
+                >
+                  <StatGlyph
+                    name={cell.icon}
+                    color={index % 2 === 0 ? t.accent : paint.goldInk}
+                    size={15}
+                  />
+                </View>
                 <Txt
                   size={12}
                   weight="medium"
@@ -148,7 +160,7 @@ export function PlayerStatsGrid({
                 </Txt>
               </View>
               <Txt
-                size={cell.wide ? 17 : 24}
+                size={cell.wide ? 17 : 28}
                 weight="bold"
                 tabular={!cell.wide}
                 numberOfLines={cell.wide ? 2 : 1}

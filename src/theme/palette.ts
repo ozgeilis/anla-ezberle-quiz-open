@@ -187,3 +187,20 @@ export const childPalette = {
   error: "#8C352F",
   gradient: ["#E3EDCC", "#F3E6BC"],
 } as const;
+
+/** Material palette for the adult editorial surfaces; never used by child UI. */
+export function premiumPalette(dark: boolean) {
+  return {
+    canvas: dark ? brandColors.dark : "#F6F3EB",
+    paper: dark ? "#103E37" : "#FFFDF7",
+    inset: dark ? "#163F37" : "#EFE9DA",
+    edge: dark ? "#396057" : "#DED6C3",
+    ink: dark ? "#F3F1EA" : "#162F29",
+    muted: dark ? "#BBCAC2" : "#62665A",
+    goldInk: dark ? brandColors.softGold : "#785C25",
+    stage: ["#0B5145", "#063E36", "#042E2D"] as const,
+    onStage: "#FFF9E9",
+    stageMuted: "#D4E3D5",
+    stageEdge: "#567362",
+  };
+}

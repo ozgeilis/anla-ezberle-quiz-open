@@ -7,6 +7,7 @@ export {
   themePalette,
   homePalette,
   difficultyPalette,
+  premiumPalette,
 } from "./palette";
 export type { ThemePalette } from "./palette";
 /** Manrope ships real 400–700 weight files with full Turkish (Latin Ext-A) glyphs. */

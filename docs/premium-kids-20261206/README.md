@@ -11,7 +11,11 @@ Home, category selection, profile/statistics, settings, quiz, results, friend-ro
 
 Typography uses the existing **Manrope 400/500/600/700**, with no new font or native dependency. Roles: page 26/34, hero 28/36, question 21/30, section 18/24, card/button 16/24, body 15/22, secondary 13/20, label 12/18, navigation 11/14. Adult content width is capped at 760; 4-point spacing, 16-point page gutters and 44-point minimum controls remain. Narrow/large-text home hero and child topic grids stack; profile names may wrap; numeric values remain tabular. Native Dynamic Type acceptance is still pending.
 
-[Home](screenshots/home-en.jpg) · [Categories](screenshots/categories-tr.jpg) · [Profile](screenshots/profile-en.jpg) · [Settings](screenshots/settings-en.jpg) · [Rankings](screenshots/ranking-en.jpg) · [Badges](screenshots/badges-en.jpg) · [Friends](screenshots/friends-tr.jpg) · [Children](screenshots/children-tr.jpg) · [Quiz](screenshots/quiz-en.jpg) · [Results](screenshots/result-tr.jpg)
+**Latest visual polish (2026-12-07):** [review and exact validation scope](VISUAL-POLISH-20261207.md). The adult Home, identity/statistics, badge family and quiz now use scoped ivory materials and permanent emerald brand panels in both themes. No game or ad policy changed.
+
+[Current Home](screenshots/polish-20261207/home-tr-light-390.jpg) · [Current Profile](screenshots/polish-20261207/profile-tr-light-390.jpg) · [Current Badges](screenshots/polish-20261207/badges-en-light-320.jpg) · [Current Quiz](screenshots/polish-20261207/quiz-en-light-320.jpg)
+
+Earlier unchanged-screen evidence: [Categories](screenshots/categories-tr.jpg) · [Settings](screenshots/settings-en.jpg) · [Rankings](screenshots/ranking-en.jpg) · [Friends](screenshots/friends-tr.jpg) · [Children](screenshots/children-tr.jpg) · [Results](screenshots/result-tr.jpg)
 
 ## Content: complete count and review scope
 

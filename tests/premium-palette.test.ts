@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   difficultyPalette,
+  premiumPalette,
+  brandColors,
   homePalette,
   homeActionTone,
   childPalette,
@@ -96,5 +98,22 @@ test("child learning text retains AA contrast on its warm surfaces", () => {
   ]) {
     assert.ok(contrast(childPalette.ink, fill) >= 4.5);
     assert.ok(contrast(childPalette.muted, fill) >= 4.5);
+  }
+});
+
+test("editorial adult surfaces and permanent emerald panels keep AA text contrast", () => {
+  for (const dark of [false, true]) {
+    const p = premiumPalette(dark);
+    for (const surface of [p.canvas, p.paper, p.inset]) {
+      assert.ok(contrast(p.ink, surface) >= 4.5);
+      assert.ok(contrast(p.muted, surface) >= 4.5);
+      assert.ok(contrast(p.goldInk, surface) >= 4.5);
+    }
+    for (const surface of p.stage) {
+      assert.ok(contrast(p.onStage, surface) >= 4.5);
+      assert.ok(contrast(p.stageMuted, surface) >= 4.5);
+      assert.ok(contrast(brandColors.successDark, surface) >= 3);
+      assert.ok(contrast(brandColors.dangerDark, surface) >= 3);
+    }
   }
 });

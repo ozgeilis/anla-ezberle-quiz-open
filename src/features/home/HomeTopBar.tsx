@@ -1,6 +1,6 @@
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useMemo } from "react";
-import { View, useWindowDimensions } from "react-native";
+import { Image, View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
 import { Avatar } from "../../components/game/Artwork";
 import { Icon, Tap, Txt } from "../../components/ui";
@@ -10,7 +10,7 @@ import {
 } from "../../components/ui/SettingsButton";
 import { progress } from "../../domain/scoring/progress";
 import { useGameLibrary } from "../../storage/GameProvider";
-import { brandColors, useTheme } from "../../theme/tokens";
+import { brandColors, premiumPalette, useTheme } from "../../theme/tokens";
 import { usePlayerIdentity } from "../online/SocialIdentityProvider";
 import { visibleDisplayName } from "../profile/identity-display";
 
@@ -19,6 +19,7 @@ export function HomeTopBar() {
   const router = useRouter();
   const { t, locale } = useLanguage();
   const theme = useTheme();
+  const paint = premiumPalette(theme.dark);
   const { fontScale } = useWindowDimensions();
   const stacked = fontScale > 1.35;
   const { displayName } = usePlayerIdentity();
@@ -31,9 +32,31 @@ export function HomeTopBar() {
       : `${n(p.levelXp)} / ${n(p.requiredXp)} XP`;
   return (
     <View style={{ gap: 12 }}>
-      <Txt size={24} weight="bold" accessibilityRole="header">
-        {t("app.title")}
-      </Txt>
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 10,
+          paddingBottom: 8,
+          borderBottomWidth: 1,
+          borderBottomColor: paint.edge,
+        }}
+      >
+        <Image
+          source={require("../../../assets/images/brand-mark.png")}
+          accessible={false}
+          accessibilityIgnoresInvertColors
+          style={{ width: 36, height: 36, borderRadius: 10 }}
+        />
+        <Txt
+          size={24}
+          weight="bold"
+          accessibilityRole="header"
+          style={{ flex: 1, letterSpacing: -0.6 }}
+        >
+          {t("app.title")}
+        </Txt>
+      </View>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
         <Tap
           fill
@@ -72,8 +95,8 @@ export function HomeTopBar() {
           paddingVertical: 10,
           borderRadius: 14,
           borderWidth: 1,
-          borderColor: theme.border,
-          backgroundColor: theme.card,
+          borderColor: paint.edge,
+          backgroundColor: paint.paper,
         }}
       >
         <Icon name="star" size={15} color={theme.goldInk} />
