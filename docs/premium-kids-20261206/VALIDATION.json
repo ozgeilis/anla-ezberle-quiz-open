@@ -492,18 +492,18 @@
       },
       {
         "file": "profile-en-dark-768.jpg",
-        "bytes": 49960,
-        "sha256": "48ea44df38e7c284ed48cf97357a92586a66255da05c25d8022a97a824f1adb9"
+        "bytes": 49850,
+        "sha256": "b7d18fdfa44e2288b7caf6b525dca7984000572ed7a329150d09075eb06e41f5"
       },
       {
         "file": "profile-en-light-320.jpg",
-        "bytes": 33038,
-        "sha256": "4f8e3836699650f34a82f50d8960e321b87311d36b29ac6de995d6e83713aa59"
+        "bytes": 32914,
+        "sha256": "dd2de319014d06f960585eb6fcd6f226457f870cb4c04ce04c7e38feba77b328"
       },
       {
         "file": "profile-tr-light-390.jpg",
-        "bytes": 36004,
-        "sha256": "e0530bb633710a699511564e5bf019021f2f1c4a6924e4a7ffde35bb7a7fccc2"
+        "bytes": 35784,
+        "sha256": "f35a502ec6033e895d880892508bdf46963987d13c310f8639d915cc17636f7f"
       },
       {
         "file": "quiz-en-light-320.jpg",
@@ -533,6 +533,20 @@
       "v74BuildSqlAndQuickPlay": "passed",
       "authEmailFixture": "not run: SMTP Docker image download failed with toomanyrequests: Rate exceeded",
       "followUpRuntimeChanges": false,
+      "latestCiStatus": "see PR; not assumed successful"
+    },
+    "largeTextFollowUp": {
+      "observedOn": "a8ffa3c609dae9d0a804745f3c433f83fc40947f",
+      "failure": "home card tabular values clip vertically by 2px at 150% browser text stress",
+      "fix": "explicit 40px line height for 28px home values and profile statistics",
+      "testToleranceOrFontScalingChanged": false,
+      "refreshedProfiles": [
+        "profile-tr-light-390.jpg",
+        "profile-en-light-320.jpg",
+        "profile-en-dark-768.jpg"
+      ],
+      "v74IsolatedAuthAcceptanceOnObservedSource": "passed",
+      "nativeDynamicTypeAcceptance": "not performed",
       "latestCiStatus": "see PR; not assumed successful"
     }
   }

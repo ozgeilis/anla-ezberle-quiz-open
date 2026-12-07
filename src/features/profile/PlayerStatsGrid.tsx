@@ -162,6 +162,7 @@ export function PlayerStatsGrid({
               <Txt
                 size={cell.wide ? 17 : 28}
                 weight="bold"
+                style={{ lineHeight: cell.wide ? 24 : 40 }}
                 tabular={!cell.wide}
                 numberOfLines={cell.wide ? 2 : 1}
                 adjustsFontSizeToFit={!cell.wide}

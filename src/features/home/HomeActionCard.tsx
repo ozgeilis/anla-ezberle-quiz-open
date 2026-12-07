@@ -99,7 +99,13 @@ export function HomeActionCard({
             {title}
           </Txt>
           {value !== undefined && (
-            <Txt size={28} weight="bold" color={paint.ink} tabular>
+            <Txt
+              size={28}
+              weight="bold"
+              color={paint.ink}
+              tabular
+              style={{ lineHeight: 40 }}
+            >
               {value}
             </Txt>
           )}
