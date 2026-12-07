@@ -1,8 +1,3 @@
-import {
-  ChildSafetyProvider,
-  useChildSafety,
-} from "../features/children/ChildSafetyProvider";
-import { ChildrenScreen } from "../features/children/ChildrenScreen";
 import { LanguagePreviewNotice } from "../localization/LanguageSettings";
 import {
   LanguageProvider,
@@ -110,44 +105,13 @@ function AdultProviders({ children }: React.PropsWithChildren) {
     </OnlineProvider>
   );
 }
+// Child learning is deferred from this store release. Its source/history remain
+// intact, but no child provider, screen or catalogue enters the app import graph.
 function AudienceShell(props: Parameters<typeof AppShell>[0]) {
-  const safety = useChildSafety();
   const { ready } = useGameDisplay();
   const { ready: languageReady } = useLanguage();
-  useEffect(() => {
-    if (
-      safety.ready &&
-      ready &&
-      languageReady &&
-      props.fontsReady &&
-      props.introDone &&
-      safety.active &&
-      Platform.OS !== "web"
-    )
-      void SplashScreen.hideAsync().catch(() => undefined);
-  }, [
-    safety.ready,
-    safety.active,
-    ready,
-    languageReady,
-    props.fontsReady,
-    props.introDone,
-  ]);
-  if (
-    !safety.ready ||
-    !ready ||
-    !languageReady ||
-    !props.fontsReady ||
-    !props.introDone
-  )
+  if (!ready || !languageReady || !props.fontsReady || !props.introDone)
     return <StudioIntro onDone={props.finishIntro} />;
-  if (safety.active)
-    return (
-      <SafeAreaView style={{ flex: 1, backgroundColor: "#F7F5E9" }}>
-        <StatusBar style="dark" />
-        <ChildrenScreen />
-      </SafeAreaView>
-    );
   return (
     <AdultProviders>
       <AppShell {...props} />
@@ -160,19 +124,17 @@ export default function RootLayout() {
   const [loaded, error] = useFonts(fontAssets);
   return (
     <SafeAreaProvider>
-      <ChildSafetyProvider>
-        <LanguageProvider>
-          <GameProvider>
-            <SoundProvider>
-              <AudienceShell
-                fontsReady={loaded || !!error}
-                introDone={introDone}
-                finishIntro={finishIntro}
-              />
-            </SoundProvider>
-          </GameProvider>
-        </LanguageProvider>
-      </ChildSafetyProvider>
+      <LanguageProvider>
+        <GameProvider>
+          <SoundProvider>
+            <AudienceShell
+              fontsReady={loaded || !!error}
+              introDone={introDone}
+              finishIntro={finishIntro}
+            />
+          </SoundProvider>
+        </GameProvider>
+      </LanguageProvider>
     </SafeAreaProvider>
   );
 }

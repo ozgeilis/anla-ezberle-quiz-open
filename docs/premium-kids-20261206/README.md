@@ -1,5 +1,7 @@
 # Premium UI + separate children's learning area — review draft
 
+> **7 Aralık 2026 — son mağaza kapsamı kararı:** Sahibi çocuk bölümünü bu mağaza güncellemesinden erteledi. Soru bankası ve ekran kaynakları korunur; yetişkin-only runtime entegrasyonu ve yeni turkuaz logo [güncel yayın notunda](../visual-reset-20261207/ADULT-STORE-RELEASE-20261207.md) açıklanır. Aşağıdaki çocuk bölümü ilerleme raporları tarihî geliştirme kanıtıdır; bu mağaza paketinde erişilebilir olduğu anlamına gelmez.
+
 Base: `main` / `84fbe5b`. Branch: `feat/premium-kids-20261206`.
 Target audience for the separate section: **7–12**, selected by the owner.
 

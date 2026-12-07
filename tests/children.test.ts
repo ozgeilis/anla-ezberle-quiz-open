@@ -2,7 +2,9 @@ import { childSourceLabel } from "../src/features/children/source-label";
 import { checkChildReviewEvidence } from "../scripts/fixtures/children-review";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { resolve, dirname, sep } from "node:path";
+import ts from "typescript";
 import {
   childQuestions,
   playableChildQuestions,
@@ -134,7 +136,7 @@ test("accepted adult bank bytes, IDs, option keys and 3000 entries remain untouc
     "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
   );
 });
-test("child shell is outside ad/Auth/push/social providers and does not import their APIs", () => {
+test("deferred child sources remain isolated and no adult runtime module imports them", () => {
   const child = readFileSync(
     "src/features/children/ChildrenScreen.tsx",
     "utf8",
@@ -143,12 +145,33 @@ test("child shell is outside ad/Auth/push/social providers and does not import t
     child,
     /useAds|useOnlineAuth|supabase|AdBanner|Linking|fetch\(/,
   );
-  const root = readFileSync("src/app/_layout.tsx", "utf8");
-  assert.match(
-    root,
-    /if \(safety.active\)[\s\S]*?<ChildrenScreen \/>[\s\S]*?<AdultProviders>/,
+  const childRoots = ["src/features/children", "src/content/children"].map(
+    (p) => resolve(p) + sep,
   );
-  assert.match(root, /!safety.ready/);
+  for (const relative of readdirSync("src", { recursive: true })) {
+    const file = resolve("src", String(relative));
+    if (
+      !/\.tsx?$/.test(file) ||
+      childRoots.some((root) => file.startsWith(root))
+    )
+      continue;
+    const imports = ts.preProcessFile(
+      readFileSync(file, "utf8"),
+      true,
+      true,
+    ).importedFiles;
+    for (const dependency of imports) {
+      const target = dependency.fileName.startsWith("@/")
+        ? resolve("src", dependency.fileName.slice(2))
+        : dependency.fileName.startsWith(".")
+          ? resolve(dirname(file), dependency.fileName)
+          : "";
+      assert.ok(
+        !childRoots.some((root) => (target + sep).startsWith(root)),
+        `${relative} exposes deferred child code: ${dependency.fileName}`,
+      );
+    }
+  }
 });
 
 test("reviewed wording, sources and answer identities cannot change under an old comparison claim", () => {

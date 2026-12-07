@@ -57,7 +57,7 @@ export function internalBuildIssues(config: InternalEasConfig): string[] {
     ADMOB_IOS_APP_ID: "ca-app-pub-9642662711398587~9145573216",
     ADMOB_IOS_BANNER_ID: "ca-app-pub-9642662711398587/3318531464",
     ADMOB_IOS_INTERSTITIAL_ID: "ca-app-pub-9642662711398587/2611295311",
-    RELEASE_APP_VERSION: "0.1.3",
+    RELEASE_APP_VERSION: "0.1.4",
   };
   if (
     iosProduction &&
@@ -151,7 +151,7 @@ export function internalBuildIssues(config: InternalEasConfig): string[] {
       (qa &&
         (profile.autoIncrement !== false ||
           profile.environment !== "production")) ||
-      (!qa && profile.env?.RELEASE_APP_VERSION !== "0.1.3") ||
+      (!qa && profile.env?.RELEASE_APP_VERSION !== "0.1.4") ||
       profile.env?.ADS_MODE !== (qa ? "test" : "live") ||
       profile.env?.ANDROID_BUILD_TARGET !== (qa ? "qa" : "production") ||
       profile.env?.EXPO_PUBLIC_CONTENT_CHANNEL !== "production" ||

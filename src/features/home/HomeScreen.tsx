@@ -1,5 +1,4 @@
 import { HomeTopics } from "./HomeTopics";
-import { ChildrenEntryCard } from "../children/ChildrenEntryCard";
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useState } from "react";
 import { ScrollView, View, useWindowDimensions } from "react-native";
@@ -84,7 +83,6 @@ export function HomeScreen() {
             label={t("home.social")}
             onPress={() => router.push("/live")}
           />
-          <ChildrenEntryCard />
           <View style={{ gap: 8 }}>
             <Txt size={18} weight="semibold" accessibilityRole="header">
               {t("home.progress")}
