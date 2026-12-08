@@ -1,6 +1,6 @@
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useRef, useState } from "react";
-import { AppState, Platform, View } from "react-native";
+import { AppState, Platform, useWindowDimensions, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 import { QuestionClock } from "../../domain/game/question-clock";
 import { Txt, useReducedMotion } from "../../components/ui";
@@ -22,6 +22,9 @@ export function QuestionCountdown({
     { play } = useSound();
   const theme = useTheme(),
     reduced = useReducedMotion();
+  const { fontScale } = useWindowDimensions();
+  // Grow the ring with its text; bound both lines to the ring's inner width.
+  const diameter = 88 * Math.min(1.4, Math.max(1, fontScale));
   useEffect(() => {
     if (stopped) return;
     const update = () => {
@@ -63,15 +66,16 @@ export function QuestionCountdown({
           : t("quiz.timer.remaining", { seconds })
       }
       style={{
-        width: 88,
-        height: 88,
+        width: diameter,
+        height: diameter,
+        flexShrink: 0,
         alignItems: "center",
         justifyContent: "center",
       }}
     >
       <Svg
-        width={88}
-        height={88}
+        width={diameter}
+        height={diameter}
         viewBox="0 0 88 88"
         accessible={Platform.OS === "web" ? undefined : false}
         aria-hidden
@@ -102,13 +106,31 @@ export function QuestionCountdown({
       </Svg>
       <View
         pointerEvents="none"
-        style={{ position: "absolute", alignItems: "center", gap: 1 }}
+        style={{
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          left: diameter * 0.14,
+          right: diameter * 0.14,
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 1,
+        }}
       >
         <Txt
           size={9}
           weight="semibold"
           color={theme.muted}
-          style={{ lineHeight: 13 }}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.75}
+          maxFontSizeMultiplier={1.4}
+          style={{
+            width: "100%",
+            textAlign: "center",
+            lineHeight: 13,
+            includeFontPadding: false,
+          }}
         >
           {stopped ? t("quiz.timer.locked") : t("quiz.timer.title")}
         </Txt>
@@ -118,7 +140,16 @@ export function QuestionCountdown({
           weight="semibold"
           color={ink}
           tabular
-          style={{ lineHeight: 31 }}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.75}
+          maxFontSizeMultiplier={1.4}
+          style={{
+            width: "100%",
+            textAlign: "center",
+            lineHeight: 31,
+            includeFontPadding: false,
+          }}
         >
           00:{String(seconds).padStart(2, "0")}
         </Txt>

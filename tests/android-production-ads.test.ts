@@ -71,7 +71,7 @@ test("QA cannot emit live units; production cannot force test geography; Alpha s
   assert.equal(alpha.roundEndPlacement, false);
   assert.equal(alpha.underAgeOfConsent, false);
 });
-test("only the Android release placement attempts every saved round, never Results or a running quiz", () => {
+test("Android release placement attempts every second saved round, never Results or a running quiz", () => {
   const base = {
     platform: "android",
     roundEndPlacement: true,
@@ -88,7 +88,10 @@ test("only the Android release placement attempts every saved round, never Resul
     monotonicElapsedMs: 0,
   };
   for (let completedRounds = 1; completedRounds <= 5; completedRounds++)
-    assert.equal(canOfferInterstitial({ ...base, completedRounds }), true);
+    assert.equal(
+      canOfferInterstitial({ ...base, completedRounds }),
+      completedRounds % 2 === 0,
+    );
   for (const change of [
     { ready: false },
     { playing: true },
@@ -99,7 +102,7 @@ test("only the Android release placement attempts every saved round, never Resul
     { roundEndPlacement: false },
   ])
     assert.equal(
-      canOfferInterstitial({ ...base, completedRounds: 5, ...change }),
+      canOfferInterstitial({ ...base, completedRounds: 6, ...change }),
       false,
     );
   assert.equal(

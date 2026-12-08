@@ -208,7 +208,7 @@ for (const platform of ["ios", "android"] as const)
       );
       // Wait for the real persistence / completion promise chain, not wall time.
       for (let i = 0; i < 12; i++) await flush();
-      if (platform === "ios" && (round + 1) % 2 !== 0) {
+      if ((round + 1) % 2 !== 0) {
         await done;
         assert.deepEqual(events.slice(eventOffset), ["saved", "results"]);
         assert.equal(driver.requests[adCount]!.stats().shows, 0);
@@ -222,6 +222,7 @@ for (const platform of ["ios", "android"] as const)
           () => {
             legacy++;
           },
+          platform === "android",
         );
         leaveResults(
           platform,
@@ -230,6 +231,7 @@ for (const platform of ["ios", "android"] as const)
           () => {
             legacy++;
           },
+          platform === "android",
         );
         assert.equal(legacy, 0);
         continue;
@@ -294,7 +296,7 @@ for (const platform of ["ios", "android"] as const)
       path = "/";
       adCount++;
     }
-    assert.equal(adCount, platform === "ios" ? 2 : 5);
+    assert.equal(adCount, 2);
     assert.equal(driver.requests.length, adCount + 1);
     assert.equal(parseData(serialized).games.length, 5);
     assert.equal(new Set(data.games.flatMap((g) => g.questionIds)).size, 50);

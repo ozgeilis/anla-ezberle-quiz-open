@@ -151,7 +151,7 @@ export function internalBuildIssues(config: InternalEasConfig): string[] {
       (qa &&
         (profile.autoIncrement !== false ||
           profile.environment !== "production")) ||
-      (!qa && profile.env?.RELEASE_APP_VERSION !== "0.1.4") ||
+      (!qa && profile.env?.RELEASE_APP_VERSION !== "0.1.5") ||
       profile.env?.ADS_MODE !== (qa ? "test" : "live") ||
       profile.env?.ANDROID_BUILD_TARGET !== (qa ? "qa" : "production") ||
       profile.env?.EXPO_PUBLIC_CONTENT_CHANNEL !== "production" ||
