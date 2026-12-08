@@ -1,0 +1,43 @@
+/** Shared product copy. No game keys or stored identities change. */
+export const premiumMessages = {
+  tr: {
+    "premium.eyebrow": "BİLGİYLE YOLA ÇIK",
+    "premium.headline": "Bilgine güven.",
+    "premium.detail": "Bir tur oyna. Yeni bir şey öğren.",
+    "premium.explore": "Keşfet ve yarış",
+    "premium.categories": "Kategoriler",
+    "premium.topic.quran_dualar": "Kur’an",
+    "premium.topic.siyer_sahabe": "Siyer",
+    "premium.topic.fikih": "İbadet",
+    "premium.topic.tarih_medeniyet": "Tarih",
+    "premium.all": "Tümünü gör",
+    "premium.social.title": "Bilgiyi paylaş. Birlikte yarış.",
+    "premium.social.eyebrow": "ARKADAŞLARINLA OYNA",
+    "premium.welcome": "Bugün ne keşfedelim?",
+    "premium.kids": "Çocuklar İçin",
+    "premium.kids.detail":
+      "Küçük adımlar, güzel bilgiler. Çocuklara özel öğrenme alanı.",
+    "premium.kids.open": "Çocuk bölümünü aç",
+    "premium.kids.badge": "ÖĞRENME ALANI",
+  },
+  en: {
+    "premium.eyebrow": "SET OUT WITH KNOWLEDGE",
+    "premium.headline": "Trust your knowledge.",
+    "premium.detail": "Play a round. Learn something new.",
+    "premium.explore": "Explore and compete",
+    "premium.categories": "Categories",
+    "premium.topic.quran_dualar": "Qur’an",
+    "premium.topic.siyer_sahabe": "Seerah",
+    "premium.topic.fikih": "Worship",
+    "premium.topic.tarih_medeniyet": "History",
+    "premium.all": "View all",
+    "premium.social.title": "Share knowledge. Play together.",
+    "premium.social.eyebrow": "PLAY WITH FRIENDS",
+    "premium.welcome": "What shall we discover today?",
+    "premium.kids": "For Children",
+    "premium.kids.detail":
+      "Small steps, meaningful discoveries. A learning space for children.",
+    "premium.kids.open": "Open the children's section",
+    "premium.kids.badge": "LEARNING SPACE",
+  },
+} as const;

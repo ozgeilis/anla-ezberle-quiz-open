@@ -95,7 +95,7 @@ try {
       await open(p, "/settings");
       let s = await state(p);
       assert.equal(s.starts.length, 0, "No autoplay before gesture");
-      await btn(p, "Ses").click();
+      await p.getByRole("button", { name: /^Ses, (Açık|Kapalı)$/ }).click();
       await p
         .getByRole("switch", { name: "Ses Efektleri", exact: true })
         .waitFor();
@@ -190,7 +190,7 @@ try {
         await btn(p, "Turdan ayrıl").click();
         await p.goto(origin + "/settings", { waitUntil: "networkidle" });
         await p.waitForFunction(() => window.__soundProbe.decoded === 11);
-        await btn(p, "Ses").click();
+        await p.getByRole("button", { name: /^Ses, (Açık|Kapalı)$/ }).click();
         await p
           .getByRole("switch", { name: "Ses Efektleri", exact: true })
           .click();

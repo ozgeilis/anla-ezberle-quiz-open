@@ -1,0 +1,235 @@
+{
+  "date": "2026-12-07",
+  "ownerApproval": "onaylıyorum tüm ekranları düzenle",
+  "designCheckpoint": {
+    "date": "2026-12-07",
+    "base": "83441d8fe151479cf3d8772673c1586824372f3a",
+    "mode": "design-only approval package",
+    "runtimeEdited": false,
+    "nativeBuildCreated": false,
+    "storeOrBackendAction": false,
+    "newScreensAre": "static HTML/CSS design mockups rendered with real TTF fonts and generated PNG artwork; not native acceptance",
+    "beforeScreensAre": "current PR source rendered as React Native Web, local guest prototype",
+    "sampleIdentity": "Deniz Kaya and @denizquiz are fictional; no real profile was renamed",
+    "questionExample": {
+      "existingId": "quran-002",
+      "existingQuestion": "Mushaf sıralamasında ilk sure hangisidir?",
+      "canonicalOptions": [
+        "Nâs",
+        "İhlâs",
+        "Fâtiha",
+        "Kevser"
+      ],
+      "correctOptionId": "o3",
+      "bankEdited": false
+    },
+    "protectedFiles": [
+      {
+        "file": "src/content/questions/questions-v74.ts",
+        "sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c"
+      },
+      {
+        "file": "src/features/ads/runtime.native.tsx",
+        "sha256": "30d03d4e1225b25d344374414e009160c8f550111c762976e76cb8573ad7923f"
+      },
+      {
+        "file": "src/storage/GameProvider.tsx",
+        "sha256": "bf93682ac13e4bfb44caf33e78223cf97e6d60e1ae986bb72db8aa8e02ae4811"
+      },
+      {
+        "file": "src/features/children/ChildrenScreen.tsx",
+        "sha256": "306844f86a395a07602a83780d85dbd20af21121423ffa04f6fe902b3d7046f9"
+      },
+      {
+        "file": "assets/images/brand-mark.png",
+        "sha256": "9011adcc266a7501c6521dbd9f5b630e43c52c459e9dd0e581c37f52acb0b08e"
+      },
+      {
+        "file": "src/features/home/HomeScreen.tsx",
+        "sha256": "72cc584c417555f3c35a6417304e60106a374c5eca3cb28e2a3de8dd6af55c3b"
+      },
+      {
+        "file": "src/features/profile/ProfileScreen.tsx",
+        "sha256": "81ed4a4a2dccb5c2934b95a7d389393f651c6be7637dc60c1c75d230e0808269"
+      },
+      {
+        "file": "src/features/quiz/QuizScreen.tsx",
+        "sha256": "cca15db176aa0a71442baad8c7d6801c785475b6460c0d832c6146678b298841"
+      }
+    ],
+    "fontGlyphProof": "FONT-CHECK.json",
+    "generatedSourcePngs": 8,
+    "notGenerated": [
+      "daily quiz illustration",
+      "separate progression scene",
+      "result success family"
+    ],
+    "productionAssetAcceptance": "not complete: draft images and briefs only; separate density exports/alpha cleanup/compression/native checks after design approval",
+    "equalSizedBeforeAndAfter": [
+      {
+        "file": "before/home.jpg",
+        "pixels": [
+          390,
+          844
+        ],
+        "sha256": "1a56f042004fbe2e174601e6e521835397f0e2d599a6df035a47b3b9668c4dfb"
+      },
+      {
+        "file": "mockups/after-home.jpg",
+        "pixels": [
+          390,
+          844
+        ],
+        "sha256": "1ae950233bd8b63af5f68d4aff7a610a1b149ba5565e79311933e52bdb46b7c7"
+      },
+      {
+        "file": "before/quiz.jpg",
+        "pixels": [
+          390,
+          844
+        ],
+        "sha256": "2228887f7f81b01bc768e811926c0362bb8030eca23aa407bac135149808e6cd"
+      },
+      {
+        "file": "mockups/after-quiz.jpg",
+        "pixels": [
+          390,
+          844
+        ],
+        "sha256": "7e60e2192bc7bb44e0866178699262a607575364ce3991dba4e08e1f552b3a78"
+      },
+      {
+        "file": "before/profile.jpg",
+        "pixels": [
+          390,
+          844
+        ],
+        "sha256": "6e73d24fc87aed0f15d9e3f3eb676f6c23c9e7824addf641aa555f93b8eab1f6"
+      },
+      {
+        "file": "mockups/after-profile.jpg",
+        "pixels": [
+          390,
+          844
+        ],
+        "sha256": "3456dfbecc812737df6ee54b1c33d7153a918af448c06f39f9a7e1a2b1e655a4"
+      }
+    ],
+    "sourceProtectionCheck": "passed; hashes unchanged",
+    "approvedLogoBytesUnchanged": true,
+    "sourcePngAlpha": [
+      {
+        "file": "approved-logo.png",
+        "rgba8Scan": "not applicable"
+      },
+      {
+        "file": "badges.png",
+        "size": [
+          2172,
+          724
+        ],
+        "alphaMinimum": 0,
+        "alphaMaximum": 255,
+        "actualTransparentPixels": true,
+        "actualOpaquePixels": true
+      },
+      {
+        "file": "children.png",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaMinimum": 0,
+        "alphaMaximum": 254,
+        "actualTransparentPixels": true,
+        "actualOpaquePixels": false
+      },
+      {
+        "file": "fikih.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "alphaMinimum": 0,
+        "alphaMaximum": 255,
+        "actualTransparentPixels": true,
+        "actualOpaquePixels": true
+      },
+      {
+        "file": "hero.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "alphaMinimum": 0,
+        "alphaMaximum": 255,
+        "actualTransparentPixels": true,
+        "actualOpaquePixels": true
+      },
+      {
+        "file": "history.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "alphaMinimum": 0,
+        "alphaMaximum": 255,
+        "actualTransparentPixels": true,
+        "actualOpaquePixels": true
+      },
+      {
+        "file": "quran.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "alphaMinimum": 0,
+        "alphaMaximum": 255,
+        "actualTransparentPixels": true,
+        "actualOpaquePixels": true
+      },
+      {
+        "file": "siyer.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "alphaMinimum": 0,
+        "alphaMaximum": 255,
+        "actualTransparentPixels": true,
+        "actualOpaquePixels": true
+      },
+      {
+        "file": "social.png",
+        "size": [
+          1536,
+          1024
+        ],
+        "alphaMinimum": 0,
+        "alphaMaximum": 254,
+        "actualTransparentPixels": true,
+        "actualOpaquePixels": false
+      }
+    ],
+    "browserCaptureScope": {
+      "completed": "three individual before/after captures, font-comparison and answer-state board",
+      "notCompleted": "three final combined JPEGs and art-direction JPEG; local browser access became unavailable",
+      "delivery": "REVIEW.html self-contained and Markdown side-by-side pairs; static HTML boards, no fabricated screenshot",
+      "staleFirstComparison": "mockups/comparison-home-first-attempt.jpg is historical only"
+    },
+    "runtimeTestsRepeated": false,
+    "runtimeReason": "design-only docs and assets; no runtime changes",
+    "assetSourceIndex": "ART-SOURCES.json uses generated basenames and project paths, no local absolute paths",
+    "designApproval": "pending owner visual approval; no app integration",
+    "runtimeGitDiff": "empty",
+    "deliveryScope": "docs/visual-reset-20261207 only; local draft, no new branch/PR or remote publication"
+  },
+  "implementation": {
+    "runtimeEdited": true,
+    "sameBranch": "feat/premium-kids-20261206",
+    "nativeBuildCreated": false,
+    "storeOrBackendAction": false,
+    "browserAcceptance": "pending access",
+    "physicalAcceptance": "not performed for this revision"
+  }
+}

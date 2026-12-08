@@ -10,7 +10,7 @@ import { useFocusEffect } from "expo-router";
 import { dateKey } from "../../domain/game/engine";
 import { progress } from "../../domain/scoring/progress";
 import { useGameLibrary } from "../../storage/GameProvider";
-import { useTheme } from "../../theme/tokens";
+import { premiumPalette, useTheme } from "../../theme/tokens";
 import { profileSummary } from "./summary";
 import { PlayerIdentityCard } from "./PlayerIdentityCard";
 import { PlayerStatsGrid } from "./PlayerStatsGrid";
@@ -39,12 +39,12 @@ export function ProfileScreen() {
   );
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: t.background }}
+      style={{ flex: 1, backgroundColor: premiumPalette(t.dark).canvas }}
       contentContainerStyle={{
         width: "100%",
         maxWidth: 760,
         alignSelf: "center",
-        padding: 16,
+        padding: 24,
         paddingBottom: 24,
         gap: 24,
       }}

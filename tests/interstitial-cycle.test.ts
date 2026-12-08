@@ -6,7 +6,10 @@ import {
   INTERSTITIAL_LOAD_TIMEOUT_MS,
   INTERSTITIAL_OPEN_TIMEOUT_MS,
 } from "../src/features/ads/interstitialCycle";
-import { defaultAdPreferences } from "../src/features/ads/adPolicy";
+import {
+  defaultAdPreferences,
+  nextRoundMayShowInterstitial,
+} from "../src/features/ads/adPolicy";
 import {
   answerQuestion,
   advanceQuestion,
@@ -110,6 +113,7 @@ for (const platform of ["ios", "android"] as const)
           (path === "/quiz" &&
             completedId !== null &&
             isSavedCompletedRound(completedId, snapshot()))),
+      () => nextRoundMayShowInterstitial(platform, true, data.games.length),
     );
     t.after(() => ad.dispose());
     const roundEnd = createRoundEndAdBreak(),
@@ -144,8 +148,10 @@ for (const platform of ["ios", "android"] as const)
     let adCount = 0;
     for (let round = 0; round < 5; round++) {
       const eventOffset = events.length;
-      driver.requests[adCount]!.emit("loaded");
-      assert.equal(ready, true);
+      ad.load();
+      const pendingAd = driver.requests[adCount];
+      pendingAd?.emit("loaded");
+      assert.equal(ready, (round + 1) % 2 === 0);
       path = "/quiz";
       let at = 1_800_000_000_000 + round * 1_000_000;
       session = createSession("mixed", undefined, at, {
@@ -208,10 +214,15 @@ for (const platform of ["ios", "android"] as const)
       );
       // Wait for the real persistence / completion promise chain, not wall time.
       for (let i = 0; i < 12; i++) await flush();
-      if (platform === "ios" && (round + 1) % 2 !== 0) {
+      if ((round + 1) % 2 !== 0) {
         await done;
         assert.deepEqual(events.slice(eventOffset), ["saved", "results"]);
-        assert.equal(driver.requests[adCount]!.stats().shows, 0);
+        assert.equal(pendingAd?.stats().shows ?? 0, 0);
+        assert.equal(
+          driver.requests.length,
+          adCount,
+          "No request before a non-advertising round",
+        );
         let legacy = 0;
         leaveResults(
           platform,
@@ -222,6 +233,7 @@ for (const platform of ["ios", "android"] as const)
           () => {
             legacy++;
           },
+          platform === "android",
         );
         leaveResults(
           platform,
@@ -230,8 +242,15 @@ for (const platform of ["ios", "android"] as const)
           () => {
             legacy++;
           },
+          platform === "android",
         );
         assert.equal(legacy, 0);
+        ad.load();
+        assert.equal(
+          driver.requests.length,
+          adCount + 1,
+          "After the odd round, preload for the next eligible round",
+        );
         continue;
       }
       assert.deepEqual(events.slice(eventOffset), ["saved", "ad"]);
@@ -260,10 +279,9 @@ for (const platform of ["ios", "android"] as const)
       });
       assert.equal(
         driver.requests.length,
-        adCount + 2,
-        "CLOSE preloads the next creative without a restart",
+        adCount + 1,
+        "CLOSE skips the next preload when the upcoming round cannot advertise",
       );
-      assert.equal(driver.requests[adCount + 1]!.stats().loads, 1);
       await roundEnd(id, ports);
       current.emit("closed");
       let home = 0,
@@ -294,7 +312,7 @@ for (const platform of ["ios", "android"] as const)
       path = "/";
       adCount++;
     }
-    assert.equal(adCount, platform === "ios" ? 2 : 5);
+    assert.equal(adCount, 2);
     assert.equal(driver.requests.length, adCount + 1);
     assert.equal(parseData(serialized).games.length, 5);
     assert.equal(new Set(data.games.flatMap((g) => g.questionIds)).size, 50);

@@ -78,7 +78,7 @@ export async function loadAdsRuntime(): Promise<AdsRuntime> {
       return { ...authorized, formPresented };
     },
     initialize,
-    interstitial(onReady, canLoad = () => true) {
+    interstitial(onReady, canLoad = () => true, wantsAd = () => true) {
       const events = {
         loaded: sdk.AdEventType.LOADED,
         opened: sdk.AdEventType.OPENED,
@@ -98,7 +98,7 @@ export async function loadAdsRuntime(): Promise<AdsRuntime> {
         };
       };
       return adConfig.roundEndPlacement
-        ? createInterstitialCycle(createPort, onReady, canLoad)
+        ? createInterstitialCycle(createPort, onReady, canLoad, wantsAd)
         : createInterstitial(createPort(), onReady);
     },
     Banner,

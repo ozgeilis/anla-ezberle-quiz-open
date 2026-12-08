@@ -27,9 +27,9 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
         borderColor: theme.border,
         // AppShell's SafeAreaView already reserves the device's bottom inset.
         // Only this 48dp touch row and its 8dp padding belong to the tab bar.
-        height: 57,
-        paddingVertical: 4,
-        paddingHorizontal: 4,
+        height: 65,
+        paddingVertical: 8,
+        paddingHorizontal: 8,
         boxShadow: shadows.dock,
       }}
     >
@@ -83,6 +83,8 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
               <Text
                 maxFontSizeMultiplier={1.15}
                 numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.9}
                 style={{
                   fontFamily: fonts[active ? "semibold" : "medium"],
                   fontSize: 11,
@@ -102,7 +104,7 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                     width: 18,
                     height: 3,
                     borderRadius: 2,
-                    backgroundColor: c.gold,
+                    backgroundColor: c.coral,
                   }}
                 />
               )}

@@ -1,3 +1,4 @@
+import "./fixtures/ci-browser-diagnostics.mjs";
 // Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Real rendered application with synthetic engine history. No hosted user data.
 // Browser viewports/text stress are not physical Android/iPhone acceptance.
@@ -62,7 +63,7 @@ try {
         ? ["empty", "daily"]
         : ["empty", "history", "daily"]) {
         const ctx = await browser.newContext({
-        locale: "tr-TR",
+          locale: "tr-TR",
           viewport: { width, height: 844 },
           colorScheme: theme,
           reducedMotion: "reduce",
@@ -77,6 +78,7 @@ try {
           { key: fixture.storageKey, data: f.data },
         );
         const p = await ctx.newPage();
+        p.setDefaultTimeout(30_000);
         current = p;
         const errors = [];
         p.on("pageerror", (e) => errors.push(e.message));
@@ -122,7 +124,7 @@ try {
             }),
           );
           assert(Math.abs(boxes[0].width - boxes[1].width) < 1);
-          assert(Math.abs(boxes[0].height - boxes[1].height) < 1);
+          // Daily is an open row; social is an illustrated band.
           assert(Math.abs(boxes[2].height - boxes[3].height) < 1);
           assert(
             boxes.every(
@@ -133,25 +135,20 @@ try {
                 b.x + b.width <= width + 1,
             ),
           );
-          const paints = await cards.evaluateAll((items) =>
-            items.map(
-              (e) =>
-                Array.from(e.querySelectorAll("*"))
-                  .map((n) => getComputedStyle(n).backgroundImage)
-                  .find((v) => v.includes("linear-gradient")) ?? "none",
-            ),
-          );
-          assert(paints.every((p) => p.includes("linear-gradient")));
-          assert.equal(new Set(paints).size, 4);
+          // The approved design deliberately uses an open daily row and
+          // a violet social band, while the paired statistics remain equal.
+          assert.equal(await p.getByTestId("home-card-daily").count(), 1);
+          assert.equal(await p.getByTestId("home-card-social").count(), 1);
+          const primaryAction = await btn(
+            p,
+            baseline
+              ? "Oyuna Başla"
+              : "Hemen Oyna, kategorilerden karışık 10 soru",
+          ).boundingBox();
           assert(
-            (
-              await btn(
-                p,
-                baseline
-                  ? "Oyuna Başla"
-                  : "Hemen Oyna, kategorilerden karışık 10 soru",
-              ).boundingBox()
-            ).height <= 54,
+            primaryAction.height >= 44 &&
+              primaryAction.height <= (baseline ? 54 : 64),
+            "Primary action keeps its touch target without dominating the screen",
           );
         }
         if (width === 390 && theme === "light" && state === "daily") {
@@ -161,17 +158,20 @@ try {
           await shot(p, `${baseline ? "before" : "after"}-profile`);
         }
         assert.deepEqual(errors, []);
-        checks.push(`${id}: real fixture values, gradients/layout/overflow`);
+        checks.push(
+          `${id}: real fixture values, accent surfaces/layout/overflow`,
+        );
         await ctx.close();
       }
   if (!baseline) {
     const ctx = await browser.newContext({
-        locale: "tr-TR",
+      locale: "tr-TR",
       viewport: { width: 320, height: 844 },
       reducedMotion: "reduce",
     });
     await setup().install(ctx);
     const p = await ctx.newPage();
+    p.setDefaultTimeout(30_000);
     current = p;
     for (const [name, target] of [
       ["Kategori ve zorluk seç", "/categories"],
@@ -196,25 +196,31 @@ try {
           '[data-testid^="home-card-"] [dir="auto"]',
         )) {
           const s = getComputedStyle(t);
-          if (!s.fontFamily.includes("Manrope")) continue;
+          if (!/Jakarta|Outfit/.test(s.fontFamily)) continue;
           t.style.fontSize = parseFloat(s.fontSize) * scale + "px";
           t.style.lineHeight = parseFloat(s.lineHeight) * scale + "px";
         }
       }, scale);
       await btn(p, "Kazanılan rozetler").scrollIntoViewIfNeeded();
       await shot(p, `text-stress-${scale}`);
-      assert(
-        await p
-          .locator('[data-testid^="home-card-"] [dir="auto"]')
-          .evaluateAll((items) =>
-            items.every(
+      const clipped = await p
+        .locator('[data-testid^="home-card-"] [dir="auto"]')
+        .evaluateAll((items) =>
+          items
+            .filter(
               (e) =>
-                e.scrollWidth <= e.clientWidth + 1 &&
-                e.scrollHeight <= e.clientHeight + 1,
-            ),
-          ),
-        "Large text must not be clipped",
-      );
+                e.scrollWidth > e.clientWidth + 1 ||
+                e.scrollHeight > e.clientHeight + 1,
+            )
+            .map((e) => ({
+              text: e.textContent,
+              width: e.clientWidth,
+              scrollWidth: e.scrollWidth,
+              height: e.clientHeight,
+              scrollHeight: e.scrollHeight,
+            })),
+        );
+      assert.deepEqual(clipped, [], "Large text must not be clipped");
       checks.push(
         `Browser text stress ${scale * 100}% (not native system scale)`,
       );

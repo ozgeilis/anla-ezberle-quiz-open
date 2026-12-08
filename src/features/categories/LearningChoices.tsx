@@ -1,20 +1,18 @@
 import { useLanguage } from "../../localization/LanguageProvider";
-import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import { type PlayCategoryId } from "../../domain/game/play-categories";
 import { View, useWindowDimensions } from "react-native";
-import { CategoryArtwork, type CategoryArtworkId } from "./CategoryArtwork";
+import { type CategoryArtworkId } from "./CategoryArtwork";
+import { CategoryArtwork } from "./CategoryArtwork";
 import { Icon, Tap, Txt, s } from "../../components/ui";
 import { Difficulty } from "../../content/questions";
-import { colors as c, radius, shadows, useTheme } from "../../theme/tokens";
-import { topicVisuals } from "./category-visuals";
+import { radius, shadows, useTheme } from "../../theme/tokens";
 import { visibleCategoryOptions } from "./learning-options";
 
 function PaintedCategory({
   title,
   subtitle,
   illustration,
-  colors,
   footer,
   selected = false,
   onPress,
@@ -22,7 +20,6 @@ function PaintedCategory({
   title: string;
   subtitle: string;
   illustration: CategoryArtworkId;
-  colors: readonly [string, string, string];
   footer?: string;
   selected?: boolean;
   onPress: () => void;
@@ -38,50 +35,62 @@ function PaintedCategory({
       selected={selected}
       onPress={onPress}
       style={{
-        borderRadius: 16,
+        borderRadius: 22,
         overflow: "hidden",
-        borderColor: selected ? c.gold : theme.border,
+        borderColor: selected ? theme.accent : theme.border,
         borderWidth: selected ? 2 : 1,
         boxShadow: shadows.card,
       }}
     >
-      <LinearGradient
-        colors={colors}
-        style={{ flex: 1, padding: 8, paddingTop: 8, gap: 4 }}
+      <View
+        style={{
+          flex: 1,
+          padding: 14,
+          gap: 10,
+          backgroundColor: selected ? theme.mintSurface : theme.card,
+        }}
       >
         <CategoryArtwork id={illustration} />
         <Txt
           testID={`category-title-${illustration}`}
           size={width < 360 ? 14 : 16}
           weight="semibold"
-          color={c.white}
+          color={theme.text}
           style={{
             minHeight: fontScale > 1.3 ? undefined : width < 360 ? 60 : 44,
           }}
         >
           {title}
         </Txt>
-        <View style={{ position: "absolute", top: 8, right: 8 }}>
+        <Txt size={12} color={theme.muted}>
+          {subtitle}
+        </Txt>
+        {footer && (
+          <Txt size={11} color={theme.accent}>
+            {footer}
+          </Txt>
+        )}
+        <View style={{ position: "absolute", top: 14, right: 14 }}>
           <View
             style={{
               width: 26,
               height: 26,
               borderRadius: 13,
-              backgroundColor: selected ? c.gold : "rgba(0,48,56,.7)",
+              backgroundColor: selected ? theme.primary : theme.card,
               alignItems: "center",
               justifyContent: "center",
               borderWidth: 1,
-              borderColor: selected ? c.gold : "#FFE09B88",
+              borderColor: selected ? theme.primary : theme.border,
             }}
           >
             <Icon
               name={selected ? "check" : "chevron-right"}
-              color={selected ? c.deepTeal : c.white}
+              color={selected ? theme.onPrimary : theme.accent}
               size={16}
             />
           </View>
         </View>
-      </LinearGradient>
+      </View>
     </Tap>
   );
 }
@@ -119,7 +128,6 @@ export function LearningChoices({
               title={t(`category.${topic.id}.title`)}
               subtitle={t(`category.${topic.id}.subtitle`)}
               illustration={topic.artwork}
-              colors={topicVisuals[topic.artwork].colors}
               selected={selected === topic.id}
               onPress={() => onSelect(topic.id)}
               footer={topic.exhausted ? t("category.exhausted") : undefined}
@@ -136,23 +144,23 @@ export function LearningChoices({
           minHeight: 56,
           padding: 12,
           borderRadius: radius.md,
-          backgroundColor: selectedMixed ? theme.goldSurface : theme.card,
+          backgroundColor: selectedMixed ? theme.mintSurface : theme.card,
           boxShadow: selectedMixed ? shadows.categorySelected : shadows.card,
           borderWidth: 1,
-          borderColor: selectedMixed ? c.mustard : theme.border,
+          borderColor: selectedMixed ? theme.accent : theme.border,
         }}
       >
         <View style={[s.row, { gap: 12 }]}>
           <Icon
             name="shuffle"
             size={20}
-            color={selectedMixed ? theme.goldInk : theme.accent}
+            color={selectedMixed ? theme.accent : theme.accent}
           />
           <View style={{ flex: 1 }}>
             <Txt
               size={16}
               weight="heavy"
-              color={selectedMixed ? theme.goldInk : theme.text}
+              color={selectedMixed ? theme.accent : theme.text}
             >
               {t("category.mixed")}
             </Txt>
@@ -162,7 +170,7 @@ export function LearningChoices({
           </View>
           <Icon
             name={selectedMixed ? "check-circle" : "chevron-right"}
-            color={selectedMixed ? theme.goldInk : theme.muted}
+            color={selectedMixed ? theme.accent : theme.muted}
             size={22}
           />
         </View>

@@ -1,3 +1,4 @@
+import { HomeTopics } from "./HomeTopics";
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useState } from "react";
 import { ScrollView, View, useWindowDimensions } from "react-native";
@@ -6,7 +7,7 @@ import { Button, Dialog, TextAction, Txt } from "../../components/ui";
 import { useAchievements } from "../achievements/AchievementProvider";
 import { dateKey, stats } from "../../domain/game/engine";
 import { useGameLibrary } from "../../storage/GameProvider";
-import { useTheme } from "../../theme/tokens";
+import { premiumPalette, useTheme } from "../../theme/tokens";
 import { HomeActionCard, HomeBrandCard } from "./HomeActionCard";
 import { HomeTopBar } from "./HomeTopBar";
 import { AdBanner } from "../ads/AdBanner";
@@ -30,14 +31,15 @@ export function HomeScreen() {
     <>
       <ScrollView
         testID="compact-home"
-        style={{ flex: 1, backgroundColor: theme.background }}
+        style={{ flex: 1, backgroundColor: premiumPalette(theme.dark).canvas }}
         contentContainerStyle={{
           width: "100%",
           maxWidth: 760,
           alignSelf: "center",
-          padding: 16,
+          paddingHorizontal: 24,
+          paddingTop: 12,
           paddingBottom: 24,
-          gap: 20,
+          gap: 8,
         }}
       >
         <HomeTopBar />
@@ -53,40 +55,34 @@ export function HomeScreen() {
           onChoose={() => router.push("/categories")}
         />
         <View style={{ gap: 20 }}>
-          <View
-            style={{
-              flexDirection: fontScale > 1.3 ? "column" : "row",
-              gap: 12,
+          <HomeActionCard
+            id="daily"
+            title={t("home.daily")}
+            icon="calendar"
+            description={
+              daily
+                ? t("home.daily.completed", { score: stats(daily).score })
+                : t("home.daily.start")
+            }
+            label={daily ? t("home.daily.review") : t("home.daily.label")}
+            onPress={() => {
+              if (daily)
+                router.push({
+                  pathname: "/ranking",
+                  params: { section: "personal" },
+                });
+              else if (start("daily")) router.push("/quiz");
             }}
-          >
-            <HomeActionCard
-              id="daily"
-              title={t("home.daily")}
-              icon="calendar"
-              description={
-                daily
-                  ? t("home.daily.completed", { score: stats(daily).score })
-                  : t("home.daily.start")
-              }
-              label={daily ? t("home.daily.review") : t("home.daily.label")}
-              onPress={() => {
-                if (daily)
-                  router.push({
-                    pathname: "/ranking",
-                    params: { section: "personal" },
-                  });
-                else if (start("daily")) router.push("/quiz");
-              }}
-            />
-            <HomeActionCard
-              id="social"
-              title={t("home.social")}
-              icon="users"
-              description={t("home.social.detail")}
-              label={t("home.social")}
-              onPress={() => router.push("/live")}
-            />
-          </View>
+          />
+          <HomeTopics />
+          <HomeActionCard
+            id="social"
+            title={t("home.social")}
+            icon="users"
+            description={t("premium.social.title")}
+            label={t("home.social")}
+            onPress={() => router.push("/live")}
+          />
           <View style={{ gap: 8 }}>
             <Txt size={18} weight="semibold" accessibilityRole="header">
               {t("home.progress")}

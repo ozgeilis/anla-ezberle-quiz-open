@@ -1,13 +1,10 @@
-import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
-import { Image, View } from "react-native";
-import { Icon, Tap, TextAction, Txt } from "../../components/ui";
+import { View, useWindowDimensions } from "react-native";
+import { GameIllustration } from "../../components/game/GameIllustration";
+import { Icon, Tap, Txt } from "../../components/ui";
 import type { IconName } from "../../components/ui/primitives";
-import { brandColors, useTheme } from "../../theme/tokens";
-
-const brandMark = require("../../../assets/images/brand-mark.png");
-
-/** One card system for every home tile: surface, icon tile, title, value. */
+import { useLanguage } from "../../localization/LanguageProvider";
+import { useTheme } from "../../theme/tokens";
 export function HomeActionCard({
   id,
   title,
@@ -25,64 +22,89 @@ export function HomeActionCard({
   description?: string;
   onPress: () => void;
 }) {
-  const t = useTheme();
+  const theme = useTheme();
+  const social = id === "social",
+    daily = id === "daily";
   return (
     <Tap fill label={label} onPress={onPress}>
       <View
         testID={`home-card-${id}`}
         style={{
           flex: 1,
-          minHeight: 120,
-          padding: 14,
-          gap: 10,
-          borderRadius: 16,
-          borderWidth: 1,
-          borderColor: t.border,
-          backgroundColor: t.card,
+          minHeight: daily ? 72 : social ? 104 : 116,
+          padding: daily ? 4 : 16,
+          borderRadius: 20,
+          gap: 6,
+          overflow: "hidden",
+          backgroundColor: social
+            ? theme.violetSurface
+            : daily
+              ? "transparent"
+              : theme.card,
+          borderWidth: daily ? 0 : 1,
+          borderColor: theme.border,
         }}
       >
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <View
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: 10,
-              backgroundColor: t.mintSurface,
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <Icon name={icon} size={19} color={t.accent} />
+        {daily || social ? (
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+            {daily && <GameIllustration name="daily" size={48} />}
+            <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
+              <Txt
+                size={social ? 18 : 14}
+                weight="semibold"
+                face={social ? "display" : "body"}
+              >
+                {title}
+              </Txt>
+              {description && (
+                <Txt size={12} color={theme.muted}>
+                  {description}
+                </Txt>
+              )}
+            </View>
+            {social ? (
+              <GameIllustration
+                name="social"
+                size={108}
+                style={{ height: 78, marginRight: -10 }}
+              />
+            ) : (
+              <Icon name="arrow-right" color={theme.accent} size={16} />
+            )}
           </View>
-          <Icon name="chevron-right" size={18} color={t.muted} />
-        </View>
-        <View style={{ flexGrow: 1, justifyContent: "flex-end", gap: 2 }}>
-          <Txt size={15} weight="semibold">
-            {title}
-          </Txt>
-          {value !== undefined && (
-            <Txt size={24} weight="semibold" tabular numberOfLines={1}>
-              {value}
-            </Txt>
-          )}
-          {description && (
-            <Txt size={13} color={t.muted}>
-              {description}
-            </Txt>
-          )}
-        </View>
+        ) : (
+          <>
+            <View
+              style={{ flexDirection: "row", gap: 6, alignItems: "center" }}
+            >
+              <Icon name={icon} size={15} color={theme.accent} />
+              <Txt size={12} color={theme.muted} style={{ flex: 1 }}>
+                {title}
+              </Txt>
+              <Icon name="arrow-up-right" size={14} color={theme.muted} />
+            </View>
+            {value !== undefined && (
+              <Txt
+                size={28}
+                face="display"
+                weight="semibold"
+                style={{ lineHeight: 42 }}
+                tabular
+              >
+                {value}
+              </Txt>
+            )}
+            {description && (
+              <Txt size={13} color={theme.muted}>
+                {description}
+              </Txt>
+            )}
+          </>
+        )}
       </View>
     </Tap>
   );
 }
-
-/** Brand header with the single primary game action. */
 export function HomeBrandCard({
   onPlay,
   onChoose,
@@ -90,73 +112,111 @@ export function HomeBrandCard({
   onPlay: () => void;
   onChoose: () => void;
 }) {
-  const { t } = useLanguage();
+  const { t } = useLanguage(),
+    theme = useTheme();
+  const { width, fontScale } = useWindowDimensions();
+  const narrow = width < 360 || fontScale > 1.25;
   return (
-    <View
-      testID="home-brand"
-      style={{
-        borderRadius: 20,
-        padding: 16,
-        paddingBottom: 4,
-        gap: 14,
-        backgroundColor: brandColors.deepGreen,
-      }}
-    >
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <Image
-          source={brandMark}
-          accessibilityIgnoresInvertColors
-          accessible={false}
-          style={{ width: 48, height: 48, borderRadius: 12 }}
-        />
-        <View style={{ flex: 1, minWidth: 0 }}>
+    <View testID="home-brand" style={{ gap: 10 }}>
+      <View
+        style={{
+          flexDirection: narrow ? "column" : "row",
+          alignItems: narrow ? "stretch" : "center",
+          minHeight: narrow ? 0 : 202,
+          gap: narrow ? 4 : 0,
+        }}
+      >
+        <View
+          style={{
+            flex: narrow ? undefined : 1,
+            minWidth: 0,
+            gap: 10,
+            zIndex: 1,
+          }}
+        >
           <Txt
-            size={20}
-            weight="semibold"
-            color={brandColors.surface}
-            accessibilityRole="header"
+            size={10}
+            weight="bold"
+            color={theme.accent}
+            style={{ letterSpacing: 1.2 }}
           >
-            {t("app.title")}
+            {t("premium.eyebrow")}
           </Txt>
-          <Txt size={13} color={brandColors.softGold}>
-            {t("app.slogan")}
+          <Txt
+            size={34}
+            face="display"
+            weight="semibold"
+            accessibilityRole="header"
+            style={{ lineHeight: 39, letterSpacing: -0.9 }}
+          >
+            {t("premium.headline")}
+          </Txt>
+          <Txt
+            size={13}
+            color={theme.muted}
+            style={{ maxWidth: narrow ? undefined : 180 }}
+          >
+            {t("premium.detail")}
           </Txt>
         </View>
+        <GameIllustration
+          name="hero"
+          size={narrow ? 160 : 206}
+          style={{
+            alignSelf: "center",
+            marginRight: narrow ? 0 : -14,
+            marginLeft: narrow ? 0 : -12,
+          }}
+        />
       </View>
       <HomePlayButton onPress={onPlay} />
-      <TextAction
-        title={t("home.choose")}
-        color={brandColors.softGold}
+      <Tap
+        label={t("home.choose")}
         onPress={onChoose}
-      />
+        style={{
+          minHeight: 44,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Txt size={12} weight="semibold" color={theme.accent}>
+          {t("home.choose")} →
+        </Txt>
+      </Tap>
     </View>
   );
 }
-
 export function HomePlayButton({ onPress }: { onPress: () => void }) {
-  const { t } = useLanguage();
+  const { t } = useLanguage(),
+    theme = useTheme();
   return (
     <Tap
       label={t("home.play.label")}
       onPress={onPress}
       style={{
-        minHeight: 52,
-        width: "100%",
-        maxWidth: 480,
-        alignSelf: "center",
-        borderRadius: 14,
-        paddingHorizontal: 16,
-        backgroundColor: brandColors.gold,
+        minHeight: 56,
+        paddingVertical: 12,
+        paddingHorizontal: 18,
+        borderRadius: 16,
+        backgroundColor: theme.primary,
+        borderBottomWidth: 4,
+        borderBottomColor: theme.dark ? "#629B9E" : "#04424A",
         flexDirection: "row",
         alignItems: "center",
-        justifyContent: "center",
-        gap: 10,
+        gap: 12,
       }}
     >
-      <Icon name="play" size={18} color={brandColors.dark} />
-      <Txt size={16} weight="semibold" color={brandColors.dark}>
+      <Icon name="play" size={18} color={theme.onPrimary} />
+      <Txt
+        size={18}
+        face="display"
+        weight="semibold"
+        color={theme.onPrimary}
+        style={{ flex: 1, minWidth: 0 }}
+      >
         {t("home.play")}
       </Txt>
+      <Icon name="arrow-right" size={19} color={theme.onPrimary} />
     </Tap>
   );
 }

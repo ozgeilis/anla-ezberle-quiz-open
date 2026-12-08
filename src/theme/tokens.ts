@@ -7,24 +7,27 @@ export {
   themePalette,
   homePalette,
   difficultyPalette,
+  premiumPalette,
 } from "./palette";
 export type { ThemePalette } from "./palette";
-/** Manrope ships real 400–800 weight files with full Turkish (Latin Ext-A) glyphs. */
+/** Shared Turkish/English body typography; display roles use Outfit. */
 export const fonts = {
-  regular: "Manrope_400Regular",
-  medium: "Manrope_500Medium",
-  semibold: "Manrope_600SemiBold",
-  bold: "Manrope_700Bold",
-  /** Legacy "heavy" maps to 700: the premium scale tops out at bold, and
-   * the 800 file is no longer bundled. */
-  heavy: "Manrope_700Bold",
+  regular: "Jakarta_400",
+  medium: "Jakarta_500",
+  semibold: "Jakarta_600",
+  bold: "Jakarta_700",
+  heavy: "Jakarta_700",
+} as const;
+export const displayFonts = {
+  semibold: "Outfit_600",
+  bold: "Outfit_700",
 } as const;
 export const radius = {
   sm: 10,
-  md: 14,
-  card: 16,
-  lg: 18,
-  modal: 22,
+  md: 16,
+  card: 22,
+  lg: 20,
+  modal: 26,
   pill: 999,
 };
 /** 4-pt spacing scale. */
@@ -39,21 +42,21 @@ export const space = {
 };
 /** [fontSize, lineHeight] pairs; Txt picks the line height for these sizes. */
 export const typography = {
-  display: [34, 40],
-  hero: [28, 34],
-  page: [26, 32],
-  question: [21, 29],
+  display: [34, 44],
+  hero: [28, 36],
+  page: [26, 34],
+  question: [21, 30],
   section: [18, 24],
-  card: [16, 22],
+  card: [16, 24],
   body: [15, 22],
   small: [14, 20],
-  description: [13, 18],
-  label: [12, 16],
+  description: [13, 20],
+  label: [12, 18],
   navigation: [11, 14],
 } as const;
 /** Semantic type roles (size, weight) for the premium scale. */
 export const type = {
-  pageTitle: { size: 28, weight: "semibold" },
+  pageTitle: { size: 26, weight: "semibold" },
   sectionTitle: { size: 18, weight: "semibold" },
   question: { size: 21, weight: "medium" },
   body: { size: 15, weight: "regular" },
@@ -72,13 +75,13 @@ export const typeScale = {
   score: 36,
 };
 export const shadows = {
-  card: "0px 1px 2px rgba(7, 61, 53, 0.06)",
-  answer: "0px 1px 2px rgba(7, 61, 53, 0.06)",
-  button: "0px 2px 6px rgba(5, 44, 39, 0.14)",
-  goldButton: "0px 2px 6px rgba(5, 44, 39, 0.14)",
+  card: "none",
+  answer: "none",
+  button: "0px 4px 12px rgba(5, 44, 39, 0.16)",
+  goldButton: "0px 4px 12px rgba(5, 44, 39, 0.16)",
   reward: "0px 4px 16px rgba(5, 44, 39, 0.10)",
-  selected: `0px 0px 0px 2px ${brandColors.gold}`,
-  categorySelected: `0px 0px 0px 2px ${brandColors.gold}`,
+  selected: `0px 0px 0px 2px ${brandColors.green}`,
+  categorySelected: `0px 0px 0px 2px ${brandColors.green}`,
   dock: "0px -1px 0px rgba(7, 61, 53, 0.06)",
 } as const;
 /** Gradients are reserved for the brand header and primary CTA only. */
@@ -91,13 +94,13 @@ export const gradients = {
   warm: [colors.cream, colors.paleGold],
   daily: [brandColors.green, brandColors.deepGreen, brandColors.dark],
 } as const;
-/** Legacy game-card fills now resolve to one quiet brand family. */
+/** Accent families used for game surfaces; emerald and gold remain the brand core. */
 export const colorCardPalettes = {
   green: [brandColors.green, brandColors.deepGreen, brandColors.deepGreen],
-  blue: [brandColors.deepGreen, brandColors.dark, brandColors.dark],
+  blue: ["#267A94", "#17566E", "#113E53"],
   gold: [brandColors.softGold, brandColors.gold, brandColors.gold],
-  purple: [brandColors.green, brandColors.deepGreen, brandColors.dark],
-  coral: [brandColors.softGold, brandColors.gold, brandColors.gold],
+  purple: ["#64549B", "#443574", "#302657"],
+  coral: ["#DC7654", "#BC573E", "#93402F"],
 } as const;
 export function useTheme() {
   const { profile } = useGameDisplay();

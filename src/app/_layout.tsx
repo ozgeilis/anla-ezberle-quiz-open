@@ -18,10 +18,7 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
-import { Manrope_400Regular } from "@expo-google-fonts/manrope/400Regular";
-import { Manrope_500Medium } from "@expo-google-fonts/manrope/500Medium";
-import { Manrope_600SemiBold } from "@expo-google-fonts/manrope/600SemiBold";
-import { Manrope_700Bold } from "@expo-google-fonts/manrope/700Bold";
+import { fontAssets } from "../branding/font-assets";
 import { GameProvider, useGameDisplay } from "../storage/GameProvider";
 import { DuelProvider } from "../storage/DuelProvider";
 import { colors as c, useTheme } from "../theme/tokens";
@@ -93,37 +90,48 @@ function AppShell({
     </AdProvider>
   );
 }
+function AdultProviders({ children }: React.PropsWithChildren) {
+  return (
+    <OnlineProvider>
+      <PushProvider>
+        <InboxProvider>
+          <SocialIdentityProvider>
+            <AchievementProvider>
+              <DuelProvider>{children}</DuelProvider>
+            </AchievementProvider>
+          </SocialIdentityProvider>
+        </InboxProvider>
+      </PushProvider>
+    </OnlineProvider>
+  );
+}
+// Child learning is deferred from this store release. Its source/history remain
+// intact, but no child provider, screen or catalogue enters the app import graph.
+function AudienceShell(props: Parameters<typeof AppShell>[0]) {
+  const { ready } = useGameDisplay();
+  const { ready: languageReady } = useLanguage();
+  if (!ready || !languageReady || !props.fontsReady || !props.introDone)
+    return <StudioIntro onDone={props.finishIntro} />;
+  return (
+    <AdultProviders>
+      <AppShell {...props} />
+    </AdultProviders>
+  );
+}
 export default function RootLayout() {
   const [introDone, setIntroDone] = useState(false);
   const finishIntro = useCallback(() => setIntroDone(true), []);
-  const [loaded, error] = useFonts({
-    Manrope_400Regular,
-    Manrope_500Medium,
-    Manrope_600SemiBold,
-    Manrope_700Bold,
-  });
+  const [loaded, error] = useFonts(fontAssets);
   return (
     <SafeAreaProvider>
       <LanguageProvider>
         <GameProvider>
           <SoundProvider>
-            <OnlineProvider>
-              <PushProvider>
-                <InboxProvider>
-                  <SocialIdentityProvider>
-                    <AchievementProvider>
-                      <DuelProvider>
-                        <AppShell
-                          fontsReady={loaded || !!error}
-                          introDone={introDone}
-                          finishIntro={finishIntro}
-                        />
-                      </DuelProvider>
-                    </AchievementProvider>
-                  </SocialIdentityProvider>
-                </InboxProvider>
-              </PushProvider>
-            </OnlineProvider>
+            <AudienceShell
+              fontsReady={loaded || !!error}
+              introDone={introDone}
+              finishIntro={finishIntro}
+            />
           </SoundProvider>
         </GameProvider>
       </LanguageProvider>

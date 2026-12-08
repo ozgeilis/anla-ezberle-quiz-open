@@ -1,17 +1,18 @@
 {
-  "source": "assets/branding/islami-quiz-logo.png",
-  "sourceSha256": "2cd7ffd67f3173fc049ec545ecb8764259d39dadad02f0f682893320b27cbd2a",
+  "source": "assets/branding/islami-quiz-logo-ui-20261207.png",
+  "sourceSha256": "f9e2643366abbe1ca69b5f556900cdf7a8c7aee445d1334e9fee2b28913a8032",
   "sourceSize": [1254, 1254],
   "sourceCrop": [0, 0, 1254, 1254],
   "iconArtworkHeight": 1024,
-  "adaptiveArtworkHeight": 502,
-  "backgroundColor": "#FFFFFF",
+  "adaptiveArtworkHeight": 440,
+  "backgroundColor": "#075E68",
   "outputs": {
     "icon": "assets/images/icon.png",
     "adaptiveForeground": "assets/images/adaptive-foreground.png",
     "splash": "assets/images/splash-mark.png",
     "favicon": "assets/images/favicon.png",
     "playStore": "store/google-play/icon-512.png",
-    "playStoreAlias": "assets/store/play-store-icon-512.png"
+    "playStoreAlias": "assets/store/play-store-icon-512.png",
+    "brandMark": "assets/images/brand-mark.png"
   }
 }

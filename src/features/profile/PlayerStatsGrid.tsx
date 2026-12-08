@@ -3,7 +3,7 @@ import { localizedSubjectTitle } from "../../localization/subject-presentation";
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
 import { Txt } from "../../components/ui";
-import { useTheme } from "../../theme/tokens";
+import { premiumPalette, useTheme } from "../../theme/tokens";
 import { profileSummary } from "./summary";
 import { StatGlyph, type StatIcon } from "./StatGlyph";
 
@@ -24,6 +24,7 @@ export function PlayerStatsGrid({
 }) {
   const { t: tr, language, locale } = useLanguage();
   const t = useTheme();
+  const paint = premiumPalette(t.dark);
   const { fontScale, width } = useWindowDimensions();
   const number = (n: number) =>
     new Intl.NumberFormat(
@@ -97,10 +98,10 @@ export function PlayerStatsGrid({
       <View
         testID="profile-stats"
         style={{
-          backgroundColor: t.card,
-          borderColor: t.border,
-          borderWidth: 1,
-          borderRadius: 16,
+          backgroundColor: "transparent",
+          borderColor: paint.edge,
+          borderWidth: 0,
+          borderRadius: 0,
           flexDirection: "row",
           flexWrap: "wrap",
           overflow: "hidden",
@@ -112,7 +113,7 @@ export function PlayerStatsGrid({
           // leaving an empty grid slot.
           const full =
             single || cell.wide || (halves % 2 === 1 && half === halves - 1);
-          const column = full ? 0 : half % 2;
+
           return (
             <View
               key={cell.key}
@@ -121,19 +122,32 @@ export function PlayerStatsGrid({
               testID={`profile-stat-${cell.key}`}
               style={{
                 width: full ? "100%" : "50%",
-                padding: 14,
+                paddingVertical: 16,
+                paddingHorizontal: 4,
                 gap: 6,
-                borderTopWidth: (single ? index > 0 : cell.wide || half >= 2)
-                  ? 1
-                  : 0,
-                borderLeftWidth: column === 1 ? 1 : 0,
-                borderColor: t.border,
+                borderBottomWidth: 1,
+                borderColor: paint.edge,
               }}
             >
               <View
                 style={{ flexDirection: "row", alignItems: "center", gap: 6 }}
               >
-                <StatGlyph name={cell.icon} color={t.accent} size={16} />
+                <View
+                  style={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: 9,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    backgroundColor: paint.inset,
+                  }}
+                >
+                  <StatGlyph
+                    name={cell.icon}
+                    color={index % 2 === 0 ? t.accent : paint.goldInk}
+                    size={15}
+                  />
+                </View>
                 <Txt
                   size={12}
                   weight="medium"
@@ -144,8 +158,10 @@ export function PlayerStatsGrid({
                 </Txt>
               </View>
               <Txt
-                size={cell.wide ? 17 : 24}
-                weight="semibold"
+                size={cell.wide ? 17 : 32}
+                face={cell.wide ? "body" : "display"}
+                weight="bold"
+                style={{ lineHeight: cell.wide ? 24 : 44 }}
                 tabular={!cell.wide}
                 numberOfLines={cell.wide ? 2 : 1}
                 adjustsFontSizeToFit={!cell.wide}
