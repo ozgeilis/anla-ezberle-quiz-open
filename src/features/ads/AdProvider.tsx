@@ -15,7 +15,11 @@ import {
   createRoundEndAdBreak,
   isSavedCompletedRound,
 } from "./roundCompletion";
-import { canOfferInterstitial, type AdPreferences } from "./adPolicy";
+import {
+  canOfferInterstitial,
+  nextRoundMayShowInterstitial,
+  type AdPreferences,
+} from "./adPolicy";
 import { loadAdsRuntime } from "./runtime";
 import type { AdsRuntime, FullscreenAd } from "./runtime.types";
 import { useAdPreferences } from "./useAdPreferences";
@@ -36,6 +40,10 @@ interface AdContextValue {
   completeRound(resultId: string): Promise<void>;
 }
 const Context = createContext<AdContextValue | null>(null);
+// transition() runs from a press handler, never during render.
+const wallClock = () => Date.now();
+const elapsedSince = (start: number | null) =>
+  start === null ? Infinity : performance.now() - start;
 export function AdProvider({ children }: React.PropsWithChildren) {
   const path = usePathname();
   const { session, data, result, getSnapshot } = useGame();
@@ -75,9 +83,19 @@ export function AdProvider({ children }: React.PropsWithChildren) {
   useEffect(() => {
     alive.current = true;
     const lifecycleGeneration = generation.current;
+    // An authorized ad session survives backgrounding (held ads expire after
+    // 55 minutes). Discarding it and re-running consent on every return made
+    // each foreground cost a new request that was rarely shown. UMP is still
+    // refreshed on every cold launch, and loads/shows stay foreground-only.
     const subscription = AppState.addEventListener("change", (state) => {
       setForeground(state === "active");
-      if (adConfig.requiresTrackingAuthorization && state === "background") {
+      // An interrupted permission/initialization flow must still fail closed
+      // and retry on Home. Only a completed consent decision keeps its cache.
+      if (
+        adConfig.requiresTrackingAuthorization &&
+        state === "background" &&
+        !current.current.ready
+      ) {
         invalidate();
         refreshed.current = false;
       }
@@ -162,13 +180,19 @@ export function AdProvider({ children }: React.PropsWithChildren) {
           alive.current &&
           revision === generation.current.value &&
           current.current.foreground &&
-          (Platform.OS !== "ios" || AppState.currentState === "active") &&
+          AppState.currentState === "active" &&
           !getSnapshot().session &&
           (["/", "/results"].includes(current.current.path) ||
             (adConfig.roundEndPlacement &&
               current.current.path === "/quiz" &&
               completedRound.current !== null &&
               isSavedCompletedRound(completedRound.current, getSnapshot()))),
+        () =>
+          nextRoundMayShowInterstitial(
+            Platform.OS,
+            adConfig.roundEndPlacement,
+            getSnapshot().data.games.length,
+          ),
       );
       // Do not rely on a React state/route change to start an iOS preload:
       // revalidation can finish with the same rendered ready/path values.
@@ -242,11 +266,8 @@ export function AdProvider({ children }: React.PropsWithChildren) {
         playing: !!session,
         busy,
         preferences,
-        now: Date.now(),
-        monotonicElapsedMs:
-          cooldownStart.current === null
-            ? Infinity
-            : performance.now() - cooldownStart.current,
+        now: wallClock(),
+        monotonicElapsedMs: elapsedSince(cooldownStart.current),
       })
     )
       return finishTransition(action);
