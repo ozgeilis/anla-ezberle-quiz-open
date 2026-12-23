@@ -463,7 +463,7 @@ try {
       assert.equal(
         Number(
           sql(
-            `select count(*) from quiz_private.player_profiles where id='${userId}' and username is null and discoverable and leaderboard_opt_in;`,
+            `select count(*) from quiz_private.player_profiles where id='${userId}' and username ~ '^oyuncu_[0-9]{6}$' and discoverable and leaderboard_opt_in;`,
           ),
         ),
         1,
