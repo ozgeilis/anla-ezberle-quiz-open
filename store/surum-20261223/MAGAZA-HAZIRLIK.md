@@ -35,8 +35,8 @@ Bu klasördeki hiçbir şey mağazaya gönderilmedi. Gönderim, imzalı derleme 
 > could not change the result.
 > Friends, duels, live rooms and rankings need a verified account; use the
 > reviewer account in the private sign-in fields. New accounts receive a
-> neutral automatic username and appear in the ranking by default. Visibility
-> can be turned off in Profile > Profile Details.
+> neutral automatic username and appear in the ranking by default. To opt out,
+> turn off "Let others find me in player searches" in Profile Details.
 
 ## Yayından önce bitmesi gerekenler
 
@@ -44,9 +44,9 @@ Bu klasördeki hiçbir şey mağazaya gönderilmedi. Gönderim, imzalı derleme 
 2. **Ödüllü reklam birimleri:** AdMob'da iOS ve Android için birer tane açılıp
    `ADMOB_IOS_REWARDED_ID` ve `ADMOB_ANDROID_REWARDED_ID` olarak girilmeli.
    Girilmezse son şans reklamı üretimde çalışmaz.
-3. **Gizlilik metni:** Sıralamanın varsayılan açık olduğu ve kullanıcı adının
-   otomatik verildiği açıkça yazılmalı. Google Play Veri Güvenliği ve App Store
-   gizlilik yanıtları buna göre yeniden kontrol edilmeli.
+3. **Gizlilik metni:** Varsayılan sıralama, otomatik kullanıcı adı ve ödüllü
+   reklam metne eklendi. Web'deki gizlilik sayfası yayına alınmalı; Google Play
+   Veri Güvenliği ve App Store gizlilik yanıtları buna göre kontrol edilmeli.
 4. **Gerçek cihaz denemesi:** iPhone 11 ve bir Android telefon.
 5. **Sürüm numarası:** App Store'da 0.1.4 yayında (23 Aralık'ta görüldü).
    Google Play'deki son sürüm derlemeden önce panelden doğrulanmalı.
