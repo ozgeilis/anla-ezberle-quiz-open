@@ -27,9 +27,9 @@ const curve: Record<Kind, number>[] = [
   { everyday: 5, easy: 4, medium: 1, hard: 0 },
   { everyday: 5, easy: 3, medium: 2, hard: 0 },
   { everyday: 5, easy: 2, medium: 3, hard: 0 },
-  { everyday: 0, easy: 4, medium: 5, hard: 1 },
-  { everyday: 0, easy: 3, medium: 5, hard: 2 },
-  { everyday: 0, easy: 2, medium: 6, hard: 2 },
+  { everyday: 3, easy: 2, medium: 4, hard: 1 },
+  { everyday: 2, easy: 2, medium: 4, hard: 2 },
+  { everyday: 1, easy: 2, medium: 5, hard: 2 },
   { everyday: 0, easy: 1, medium: 6, hard: 3 },
   { everyday: 0, easy: 1, medium: 5, hard: 4 },
 ];

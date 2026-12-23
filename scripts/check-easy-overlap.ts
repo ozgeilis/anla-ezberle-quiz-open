@@ -58,3 +58,20 @@ for (const e of easy) {
           `${e.id} REV ${e.tr[0]} [${a}] <> ${b.q.id} ${b.q.question} [${b.a}]`,
         );
 }
+
+// Two easy questions about one fact.
+const own = easy.map((e) => ({
+  e,
+  a: fold(e.tr[2 + e.correct]!).trim(),
+  w: words(e.tr[0]!),
+}));
+own.forEach((x, i) =>
+  own.slice(i + 1).forEach((y) => {
+    const n =
+      [...x.w].filter((k) => y.w.has(k)).length / Math.min(x.w.size, y.w.size);
+    if (x.a === y.a && n >= 0.34)
+      console.log(
+        `${y.e.id} SELF ${y.e.tr[0]} [${y.a}] <> ${x.e.id} ${x.e.tr[0]}`,
+      );
+  }),
+);

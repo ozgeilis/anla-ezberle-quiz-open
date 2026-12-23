@@ -63,6 +63,6 @@ Geri dönüş: [ROLLBACK-RANKING-DEFAULTS.sql](ROLLBACK-RANKING-DEFAULTS.sql).
 
 ## Kolay sorular ve 100 bölüm planı (23 Aralık 2026)
 
-- `docs/easy/questions.txt`: 305 yeni kolay soru (TR/EN), 3.000 soruluk bankanın dışında, `reviewStatus: draft`. Hedef 1.000. `pnpm exec tsx scripts/build-easy-questions.ts` JSON'u üretir; `scripts/check-easy-overlap.ts` bankayla çakışmayı listeler; aynı bilgi `same-as.txt` ile bağlanır.
+- `docs/easy/questions.txt`: 586 yeni kolay soru (TR/EN), 3.000 soruluk bankanın dışında, `reviewStatus: draft`. Hedef 1.000. `pnpm exec tsx scripts/build-easy-questions.ts` JSON'u üretir; `scripts/check-easy-overlap.ts` bankayla çakışmayı listeler; aynı bilgi `same-as.txt` ile bağlanır.
 - `scripts/plan-journey-difficulty.ts` 100 bölümü dizer: 1–50 arasında en az yarısı yeni kolay içerik, zor soru yok; 51'den sonra zor soru 1'den 4'e çıkar.
 - Harita kilidi `StageUnlock.tsx`: yalnız bölüm ilk kez geçildiğinde, bir kez oynar.

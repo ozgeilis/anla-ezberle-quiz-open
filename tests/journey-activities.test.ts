@@ -301,7 +301,7 @@ test("each game alone runs at least twenty rounds without a single repeat", () =
 });
 
 test("easy questions are complete in Turkish and English and hide no hint", () => {
-  assert(easyQuestions.length >= 300);
+  assert(easyQuestions.length >= 580);
   assert.equal(
     new Set(easyQuestions.map((q) => q.question)).size,
     easyQuestions.length,
