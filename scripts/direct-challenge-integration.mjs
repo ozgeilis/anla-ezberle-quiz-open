@@ -463,7 +463,7 @@ try {
       assert.equal(
         Number(
           sql(
-            `select count(*) from quiz_private.player_profiles where id='${userId}' and username is null and not discoverable;`,
+            `select count(*) from quiz_private.player_profiles where id='${userId}' and username is null and discoverable and leaderboard_opt_in;`,
           ),
         ),
         1,
@@ -473,7 +473,7 @@ try {
       );
       await rpc({ id: userId }, "account_bootstrap", {}, 403);
       pass(
-        "verified public enrollment is gated and idempotent; anonymous and revoked accounts cannot enroll",
+        "verified public enrollment is gated and idempotent with owner-requested visible/ranked defaults; anonymous and revoked accounts cannot enroll",
       );
     } finally {
       sql(`delete from auth.users where id in('${userId}','${anonymousId}');`);

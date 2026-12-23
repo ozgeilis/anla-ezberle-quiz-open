@@ -1,0 +1,69 @@
+import React from "react";
+import { View } from "react-native";
+import { useRouter } from "expo-router";
+import { Button, Icon, Txt } from "../../components/ui";
+import { useLanguage } from "../../localization/LanguageProvider";
+import { useTheme } from "../../theme/tokens";
+import type { LeaderboardResult } from "../online/types";
+import { rankingReadiness } from "./readiness";
+export function RankingReadiness({
+  self,
+  scope,
+}: {
+  self: LeaderboardResult["self"];
+  scope: "global" | "friends";
+}) {
+  const { t } = useLanguage(),
+    theme = useTheme(),
+    router = useRouter(),
+    checks = rankingReadiness(self, scope);
+  if (Object.values(checks).every(Boolean)) return null;
+  return (
+    <View
+      testID="ranking-readiness"
+      style={{
+        padding: 18,
+        borderRadius: 22,
+        backgroundColor: theme.violetSurface,
+        gap: 12,
+      }}
+    >
+      <Txt size={18} weight="bold">
+        {t("ranking.join.title")}
+      </Txt>
+      <Txt size={13} color={theme.muted}>
+        {t("journey.rankingDetail")}
+      </Txt>
+      {(Object.keys(checks) as (keyof typeof checks)[]).map((key) => (
+        <View
+          key={key}
+          style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
+        >
+          <Icon
+            name={checks[key] ? "check-circle" : "circle"}
+            size={18}
+            color={checks[key] ? theme.success : theme.muted}
+          />
+          <Txt size={13} style={{ flex: 1 }}>
+            {t(`ranking.join.${key}`)}
+          </Txt>
+        </View>
+      ))}
+      {(!checks.username || !checks.visibility) && (
+        <Button
+          title={t("ranking.join.profile")}
+          variant="outline"
+          icon="user"
+          onPress={() => router.push("/settings/profile")}
+        />
+      )}
+      {!checks.verifiedGame && (
+        <Button
+          title={t("journey.online")}
+          icon="users"
+          onPress={() => router.push("/live")}
+        />
+      )}
+    </View>
+  );
+}

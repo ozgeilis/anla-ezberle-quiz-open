@@ -312,7 +312,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
       <View
         style={[
           styles.progressDeck,
-          { backgroundColor: theme.mintSurface, borderColor: theme.border },
+          { backgroundColor: theme.background, borderColor: theme.border },
         ]}
       >
         <View
@@ -396,7 +396,10 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
         <View
           style={[
             styles.question,
-            { backgroundColor: "transparent", borderColor: "transparent" },
+            {
+              backgroundColor: theme.violetSurface,
+              borderColor: "transparent",
+            },
           ]}
         >
           <Txt
@@ -417,7 +420,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             const wrong = !demo && !!chosen && chosen.option === i && !correct;
             const demoSelected = demo && chosen?.option === i;
             const background = correct
-              ? theme.success
+              ? theme.successSurface
               : wrong
                 ? theme.dangerSurface
                 : paint.paper;
@@ -428,11 +431,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                 : demoSelected
                   ? theme.accent
                   : paint.edge;
-            const textColor = correct
-              ? theme.dark
-                ? c.navy
-                : c.white
-              : theme.text;
+            const textColor = correct ? theme.success : theme.text;
             const markInk = theme.dark ? c.navy : c.white;
             return (
               <Tap

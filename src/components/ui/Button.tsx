@@ -29,7 +29,8 @@ export function Button({
   onPress: () => unknown;
   icon?: IconName;
   trailing?: IconName;
-  variant?: "orange" | "mustard" | "green" | "blue" | "outline" | "danger";
+  variant?:
+    "orange" | "mustard" | "green" | "blue" | "outline" | "danger" | "coral";
   compact?: boolean;
   fill?: boolean;
   disabled?: boolean;
@@ -71,20 +72,24 @@ export function Button({
   // Existing action semantics retained; one solid turquoise primary family.
   const fill_ = disabled
     ? theme.panel
-    : goldAction
-      ? brandColors.gold
-      : variant === "danger"
-        ? brandColors.danger
-        : theme.primary;
+    : variant === "coral"
+      ? "#FF8C74"
+      : goldAction
+        ? brandColors.gold
+        : variant === "danger"
+          ? brandColors.danger
+          : theme.primary;
   const textColor = disabled
     ? theme.muted
-    : variant === "outline"
-      ? theme.text
-      : goldAction
-        ? brandColors.dark
-        : variant === "danger"
-          ? c.white
-          : theme.onPrimary;
+    : variant === "coral"
+      ? "#222D3E"
+      : variant === "outline"
+        ? theme.text
+        : goldAction
+          ? brandColors.dark
+          : variant === "danger"
+            ? c.white
+            : theme.onPrimary;
   const content = (
     <View
       style={[

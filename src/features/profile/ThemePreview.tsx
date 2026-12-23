@@ -1,7 +1,7 @@
 import React from "react";
 import { Image, Text, View } from "react-native";
 import { Avatar } from "../../components/game/Artwork";
-import { gameArt } from "../../components/game/GameIllustration";
+import { journeyArt } from "../journey/JourneyArt";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { useGame } from "../../storage/GameProvider";
 import { usePlayerIdentity } from "../online/SocialIdentityProvider";
@@ -66,16 +66,16 @@ export function ThemePreview({
               fontSize: compact ? 9 : 22,
             }}
           >
-            {t("premium.headline")}
+            {t("journey.begin")}
           </Text>
           {!compact && (
             <Text style={[caption, { color: palette.muted }]}>
-              {t("premium.detail")}
+              {t("journey.of", { stage: 1, total: 100 })}
             </Text>
           )}
         </View>
         <Image
-          source={gameArt.hero}
+          source={journeyArt.hero}
           resizeMode="contain"
           style={{ width: compact ? 40 : 112, height: compact ? 50 : 126 }}
         />
@@ -84,19 +84,16 @@ export function ThemePreview({
         style={{
           minHeight: compact ? 14 : 34,
           borderRadius: compact ? 4 : 10,
-          backgroundColor: palette.primary,
+          backgroundColor: "#FF8C74",
           alignItems: "center",
           justifyContent: "center",
           padding: 4,
         }}
       >
         <Text
-          style={[
-            caption,
-            { fontFamily: fonts.semibold, color: palette.onPrimary },
-          ]}
+          style={[caption, { fontFamily: fonts.semibold, color: "#222D3E" }]}
         >
-          {t("home.play")}
+          {t("journey.continue")}
         </Text>
       </View>
       {!compact && (

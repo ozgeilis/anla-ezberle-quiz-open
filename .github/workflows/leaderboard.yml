@@ -2,13 +2,14 @@ name: Dogrulanmis siralama kabulü
 on:
   workflow_dispatch:
   pull_request:
-    branches: [main, feat/ios-store-readiness-20261101]
+    branches: [main, feat/ios-store-readiness-20261101, feat/premium-kids-20261206]
     paths:
       - "src/features/ranking/**"
       - "src/features/online/**"
       - "src/app/(tabs)/**"
       - "supabase/**"
       - "tests/sql/leaderboard.sql"
+      - "tests/sql/leaderboard-defaults.sql"
       - "scripts/leaderboard-*.mjs"
       - "scripts/fixtures/leaderboard-http.mjs"
       - ".github/workflows/leaderboard.yml"
@@ -48,6 +49,8 @@ jobs:
           pnpm preview > /tmp/ranking-preview.log 2>&1 &
           sleep 3
           node scripts/leaderboard-smoke.mjs
+      - name: Journey, persisted progress and both themes
+        run: pnpm exec tsx scripts/journey-smoke.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -81,6 +84,10 @@ jobs:
       - run: deno check --config supabase/functions/account-delete/deno.json supabase/functions/account-delete/index.ts
       - name: Fresh ephemeral local Supabase (never a hosted target)
         run: supabase start --exclude studio,storage-api,imgproxy,postgres-meta,logflare,vector,supavisor,edge-runtime
+      - name: Default-open rankings and privacy rollback checks
+        run: |
+          node scripts/ranking-defaults-rollback-ci.mjs | docker exec -i supabase_db_anla-ezberle-quiz-dev-local psql -U postgres -d postgres -v ON_ERROR_STOP=1
+          docker exec -i supabase_db_anla-ezberle-quiz-dev-local psql -U postgres -d postgres -v ON_ERROR_STOP=1 < tests/sql/leaderboard-defaults.sql
       - name: Rollback-only SQL acceptance
         run: docker exec -i supabase_db_anla-ezberle-quiz-dev-local psql -U postgres -d postgres -v ON_ERROR_STOP=1 < tests/sql/leaderboard.sql
       - name: Rollback-only Google hook and reauthentication SQL

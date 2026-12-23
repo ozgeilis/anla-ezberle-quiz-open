@@ -1,74 +1,45 @@
 {
-  "source": "assets/branding/islami-quiz-logo-ui-20261207.png",
-  "sourceSha256": "f9e2643366abbe1ca69b5f556900cdf7a8c7aee445d1334e9fee2b28913a8032",
-  "sourceSize": [
-    1254,
-    1254
-  ],
-  "sourceCrop": [
-    0,
-    0,
-    1254,
-    1254
-  ],
+  "source": "assets/branding/islami-quiz-logo-light-turquoise-20261223.png",
+  "sourceSha256": "a0c8ea3fdf05f0e23fb3b1529c62964de3d4c161fba99f2a5beac20f8be2a881",
+  "sourceSize": [1254, 1254],
+  "sourceCrop": [0, 0, 1254, 1254],
   "operations": "Approved full source rectangle, proportional Lanczos resize, centre on configured background; no redraw/recolour/background removal",
   "adaptiveSafeCircleDiameter": "66/108 of 1024 px; coloured pixels verified by --check",
   "outputs": {
     "assets/images/icon.png": {
-      "size": [
-        1024,
-        1024
-      ],
+      "size": [1024, 1024],
       "mode": "RGB",
-      "sha256": "43d07e72a1a991335fe8b5eb32bb47baad358388231a82669828e45055d5961e"
+      "sha256": "6e7f2834f6e2f738d85f543cd47c9758a4c07abba7034cafadc0be9f510a60be"
     },
     "assets/images/adaptive-foreground.png": {
-      "size": [
-        1024,
-        1024
-      ],
+      "size": [1024, 1024],
       "mode": "RGBA",
-      "sha256": "d24916cf51359bd0c9f3f87ce70f893d3a2ab48a8787b489f563992d27663862"
+      "sha256": "8bc4a019a214e5e711e5dd8494c2e05d8b51161bf12a05dc1fb3176d19e5ed65"
     },
     "assets/images/splash-mark.png": {
-      "size": [
-        1024,
-        1024
-      ],
+      "size": [1024, 1024],
       "mode": "RGB",
-      "sha256": "43d07e72a1a991335fe8b5eb32bb47baad358388231a82669828e45055d5961e"
+      "sha256": "6e7f2834f6e2f738d85f543cd47c9758a4c07abba7034cafadc0be9f510a60be"
     },
     "assets/images/favicon.png": {
-      "size": [
-        64,
-        64
-      ],
+      "size": [64, 64],
       "mode": "RGB",
-      "sha256": "a3bd668d213e170c8bd396e0c017922f299cefdd890b854ea745abb27edda6ea"
+      "sha256": "e153a9c0f74c52770a24db1b05921523574f218422714f9fbd570c394f00acb3"
     },
     "assets/images/brand-mark.png": {
-      "size": [
-        128,
-        128
-      ],
+      "size": [128, 128],
       "mode": "RGB",
-      "sha256": "46ae93c961b2a2c61c0a2922ac641a4b4293bdd2f5e4182d87c182da38b17041"
+      "sha256": "148278b6ff8190f3f72f86be5f96b930806f345d7ab789da1e9fd472b842f0f6"
     },
     "store/google-play/icon-512.png": {
-      "size": [
-        512,
-        512
-      ],
+      "size": [512, 512],
       "mode": "RGBA",
-      "sha256": "9b03349b050aa7fdcec86ea12b3d8cb2ba33ebc7e641e7c337ce26e8e7172efa"
+      "sha256": "b78e40ae9ccebd11cae38eb99d4ddcf1148006901111b082cdaf61e19954cb12"
     },
     "assets/store/play-store-icon-512.png": {
-      "size": [
-        512,
-        512
-      ],
+      "size": [512, 512],
       "mode": "RGBA",
-      "sha256": "9b03349b050aa7fdcec86ea12b3d8cb2ba33ebc7e641e7c337ce26e8e7172efa"
+      "sha256": "b78e40ae9ccebd11cae38eb99d4ddcf1148006901111b082cdaf61e19954cb12"
     }
   }
 }

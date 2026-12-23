@@ -1,3 +1,6 @@
+import { JourneyArt } from "../journey/JourneyArt";
+import { JourneyResult } from "../journey/JourneyResult";
+import { journeyStars } from "../../domain/journey/progress";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { localizedResultPresentation } from "../../localization/result-presentation";
 import React, { useEffect, useRef, useState } from "react";
@@ -26,6 +29,7 @@ export function ResultExperience({
   xp,
   isRecord,
   onHome,
+  journeyStage,
   children,
 }: React.PropsWithChildren<{
   correct: number;
@@ -37,6 +41,7 @@ export function ResultExperience({
   xp: number;
   isRecord: boolean;
   onHome: () => void;
+  journeyStage?: number;
 }>) {
   const { language, locale, t } = useLanguage();
   const outcome = localizedResultPresentation(correct, total, language),
@@ -167,16 +172,20 @@ export function ResultExperience({
               ],
             }}
           >
-            <Image
-              testID={`result-art-${outcome.tier}`}
-              source={resultArtwork[outcome.tier]}
-              accessibilityLabel={outcome.label}
-              resizeMode="contain"
-              style={{
-                width: 176,
-                height: 176,
-              }}
-            />
+            {journeyStage ? (
+              <JourneyArt style={{ width: 260, height: 170 }} />
+            ) : (
+              <Image
+                testID={`result-art-${outcome.tier}`}
+                source={resultArtwork[outcome.tier]}
+                accessibilityLabel={outcome.label}
+                resizeMode="contain"
+                style={{
+                  width: 176,
+                  height: 176,
+                }}
+              />
+            )}
           </Animated.View>
           <Txt
             accessibilityRole="header"
@@ -185,16 +194,32 @@ export function ResultExperience({
             color={theme.text}
             style={{ textAlign: "center", marginTop: 5 }}
           >
-            {outcome.title}
+            {journeyStage
+              ? t(
+                  journeyStars(correct)
+                    ? "journey.completeTitle"
+                    : "journey.tryTitle",
+                  { stage: journeyStage },
+                )
+              : outcome.title}
           </Txt>
           <Txt
             size={15}
             color={theme.muted}
             style={{ textAlign: "center", maxWidth: 350, marginTop: 5 }}
           >
-            {outcome.message}
+            {journeyStage
+              ? t(
+                  journeyStars(correct)
+                    ? "journey.starsRule"
+                    : "journey.tryDetail",
+                )
+              : outcome.message}
           </Txt>
         </View>
+        {journeyStage && (
+          <JourneyResult stage={journeyStage} correct={correct} />
+        )}
         <View style={{ gap: 10 }}>
           <View
             style={[

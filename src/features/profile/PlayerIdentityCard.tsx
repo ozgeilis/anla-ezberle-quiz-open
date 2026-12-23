@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 import { Avatar } from "../../components/game/Artwork";
 import { Tap, Txt } from "../../components/ui";
 import type { progress } from "../../domain/scoring/progress";
-import { brandColors, useTheme } from "../../theme/tokens";
+import { useTheme } from "../../theme/tokens";
 import { visibleDisplayName, visibleHandle } from "./identity-display";
 
 /** Compact identity: avatar, name, optional handle, level and a quiet XP bar. */
@@ -37,7 +37,7 @@ export function PlayerIdentityCard({
     : `${n(p.levelXp)} / ${n(p.requiredXp)} XP`;
   return (
     <View testID="profile-identity" style={{ gap: 20, alignItems: "stretch" }}>
-      <View style={{ alignItems: "center", gap: 10 }}>
+      <View style={{ alignItems: "center", gap: 10, paddingVertical: 12 }}>
         <Tap
           label={tr("profile.editAvatar")}
           onPress={() => router.push("/settings/profile")}
@@ -133,7 +133,7 @@ export function PlayerIdentityCard({
             style={{
               height: "100%",
               width: `${Math.max(0, Math.min(100, p.levelPercent))}%`,
-              backgroundColor: brandColors.gold,
+              backgroundColor: theme.accent,
               borderRadius: 4,
             }}
           />

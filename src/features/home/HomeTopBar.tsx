@@ -1,3 +1,4 @@
+import { progress } from "../../domain/scoring/progress";
 import React from "react";
 import { Image, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -18,6 +19,7 @@ export function HomeTopBar() {
     theme = useTheme();
   const { displayName } = usePlayerIdentity(),
     { data } = useGameLibrary();
+  const p = progress(data.games);
   return (
     <View style={{ gap: 10 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
@@ -50,15 +52,36 @@ export function HomeTopBar() {
           minHeight: 44,
         }}
       >
-        <Avatar variant={data.profile.avatar} size={28} />
+        <Avatar variant={data.profile.avatar} size={44} />
         <View style={{ flex: 1, minWidth: 0 }}>
-          <Txt size={13} color={theme.muted}>
+          <Txt size={17} color={theme.text}>
             {t("player.hello")},{" "}
-            <Txt size={13} weight="semibold">
+            <Txt size={17} weight="bold">
               {visibleDisplayName(displayName, t("social.player"))}
             </Txt>
             {"."}
           </Txt>
+          <Txt size={12} color={theme.muted}>
+            {t("player.level", { level: p.level })} · {p.levelXp} /{" "}
+            {p.requiredXp} XP
+          </Txt>
+          <View
+            style={{
+              height: 5,
+              marginTop: 5,
+              borderRadius: 4,
+              backgroundColor: theme.track,
+            }}
+          >
+            <View
+              style={{
+                height: 5,
+                borderRadius: 4,
+                backgroundColor: theme.accent,
+                width: `${p.levelPercent}%`,
+              }}
+            />
+          </View>
         </View>
       </Tap>
     </View>

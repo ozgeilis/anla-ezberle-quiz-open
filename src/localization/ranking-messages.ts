@@ -9,7 +9,7 @@ export const rankingMessages = {
     "ranking.subtitle": "Bilginle yüksel, arkadaşlarınla yarış!",
     "ranking.hero.eyebrow": "BİLGİNİN YILDIZLARI",
     "ranking.hero.title": "Her turda biraz daha ileri.",
-    "ranking.hero.detail": "Gerçek sonuçlar · İsteğe bağlı katılım",
+    "ranking.hero.detail": "Gerçek oyuncular · Doğrulanmış sonuçlar",
     "ranking.personal.detail":
       "Bu cihazdaki ilerlemen. İnternet olmadan da burada; çevrimiçi sıralamaya aktarılmaz.",
     "ranking.gate.unconfigured": "Çevrimiçi servis yapılandırılmamış",
@@ -32,7 +32,7 @@ export const rankingMessages = {
     "ranking.participation.off": "Katılım kapalı · Kişisel rekorların korunur",
     "ranking.participation.label": "Sıralamaya katıl",
     "ranking.participation.detail":
-      "İzin verdiğinde kabul edilmiş arkadaşların seni sıralamada görebilir. Genel listede görünmek için oyuncu aramasında bulunma da açık olmalı.",
+      "Sıralama ve profil görünürlüğü varsayılan olarak açıktır. Avatarın, kullanıcı adın ve doğrulanmış oyun sonuçların listelenir. İstersen katılımını bu anahtardan, görünürlüğünü profil ayarlarından kapatabilirsin.",
     "ranking.usernamePrivacy": "Kullanıcı Adı ve Gizlilik",
     "ranking.loading.preference": "Katılım tercihin kaydediliyor…",
     "ranking.loading.more": "Sonraki oyuncular yükleniyor…",
@@ -109,7 +109,7 @@ export const rankingMessages = {
       "Participation disabled · Your personal records are preserved",
     "ranking.participation.label": "Join the rankings",
     "ranking.participation.detail":
-      "When you opt in, accepted friends can see you in the rankings. Discoverability in player searches must also be enabled to appear in the global list.",
+      "Rankings and profile discovery are on by default. Your avatar, username and verified game results are listed. You can turn participation off here and discovery off in profile settings.",
     "ranking.usernamePrivacy": "Username and Privacy",
     "ranking.loading.preference": "Saving your participation preference…",
     "ranking.loading.more": "Loading more players…",

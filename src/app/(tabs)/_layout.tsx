@@ -35,15 +35,9 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
     >
       {tr.tabs.map((tab, index) => {
         const label = t(
-          (
-            [
-              "nav.home",
-              "nav.categories",
-              "nav.ranking",
-              "nav.badges",
-              "nav.profile",
-            ] as const
-          )[index]!,
+          (["nav.home", "journey.nav", "nav.ranking", "nav.profile"] as const)[
+            index
+          ]!,
         );
         const name = tab.href === "/" ? "index" : tab.href.slice(1);
         const route = state.routes.find((r) => r.name === name);
@@ -132,9 +126,10 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen name="index" />
-      <Tabs.Screen name="categories" />
+      <Tabs.Screen name="journey" />
+      <Tabs.Screen name="categories" options={{ href: null }} />
       <Tabs.Screen name="ranking" />
-      <Tabs.Screen name="achievements" />
+      <Tabs.Screen name="achievements" options={{ href: null }} />
       <Tabs.Screen name="profile" />
     </Tabs>
   );
