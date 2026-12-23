@@ -30,7 +30,9 @@ const texts = {
     login: "Sign in",
   },
 };
-const exact = (text: string) => text.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
+/** Android labels may end with a hair space, hence the optional last sign. */
+const literal = (text: string) => text.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
+const exact = (text: string) => `${literal(text)}.?`;
 const y = (value: string) => JSON.stringify(value);
 const first = (kind: StageActivity, from: number) => {
   for (let n = from; n <= 40; n++) if (stageActivity(n) === kind) return n;
@@ -88,15 +90,16 @@ for (const language of ["tr", "en"] as const) {
     });
   flow("main", [
     go("/online"),
+    // The visible label comes first, the field with the same name second.
     wait(t.email),
-    tap(t.email, "\n    index: 0"),
+    tap(t.email, "\n    index: 1"),
     `- inputText: "ornek@example.invalid"`,
-    tap(t.password, "\n    index: 0"),
+    tap(t.password, "\n    index: 1"),
     `- inputText: "Ornek_Sunucu_1!"`,
-    // The keyboard can cover the button.
-    platform === "android" ? "- hideKeyboard" : "- pressKey: Enter",
-    `- scrollUntilVisible:\n    element: ${y(exact(t.login))}\n    timeout: 15000\n    centerElement: true`,
-    tap(exact(t.login)),
+    // Back would leave the screen on Android, where no keyboard is shown.
+    ...(platform === "ios" ? ["- pressKey: Enter"] : []),
+    // The heading above the form has the same words as the button.
+    tap(exact(t.login), "\n    index: 1"),
     `- runFlow:\n    when:\n      visible: "Not Now|Şimdi Değil"\n    commands:\n      - tapOn: "Not Now|Şimdi Değil"`,
     "- waitForAnimationToEnd:\n    timeout: 6000",
     shot("giris-sonrasi"),
@@ -145,7 +148,7 @@ for (const language of ["tr", "en"] as const) {
       wait(exact(question)),
       tap(`[A-D]\\. ${exact(answer)}.*`),
     ]),
-    `- extendedWaitUntil:\n    visible: "10 / 10"\n    timeout: 25000`,
+    `- extendedWaitUntil:\n    visible: "10 / 10.?"\n    timeout: 25000`,
     "- waitForAnimationToEnd:\n    timeout: 5000",
     still("04-sonuc"),
   ]);

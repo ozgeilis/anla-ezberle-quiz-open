@@ -47,7 +47,7 @@ state() {
 for lang in ${LANGS:-tr en}; do
   out="$raw/$set/$lang"; mkdir -p "$out/seri"
   language $lang; theme light
-  for pair in main:main quiz:quiz match:match word:word result:result dark:main; do
+  for pair in ${FLOWS:-main:main quiz:quiz match:match word:word result:result dark:main}; do
     name=${pair%%:*}
     state "${pair##*:}"
     [ "$name" = dark ] && theme dark
