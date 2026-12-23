@@ -398,11 +398,21 @@ test("UMP unknown/rejected/basic-storage refusal never authorize requests", asyn
     true,
   );
 });
-test("web runtime has no native SDK import and no reward API exists", () => {
+test("web runtime has no native SDK import; the rewarded ad is only ever started by the player", () => {
   const web = readFileSync("src/features/ads/runtime.web.tsx", "utf8");
   assert.equal(web.includes("react-native-google-mobile-ads"), false);
   const runtime = readFileSync("src/features/ads/runtime.native.tsx", "utf8");
-  assert.equal(runtime.includes("RewardedAd"), false);
+  // Owner decision, 23 Dec 2026: one optional rewarded ad for a last question.
+  const provider = readFileSync("src/features/ads/AdProvider.tsx", "utf8");
+  assert.match(
+    provider,
+    /adConfig\.mode === "live" && !adConfig\.rewardedUnitId/,
+    "a live build never falls back to a sample rewarded unit",
+  );
+  assert.equal(provider.match(/showReward/g)?.length, 3);
+  const card = readFileSync("src/features/journey/LastChanceCard.tsx", "utf8");
+  assert.match(card, /onPress=\{open\}/);
+  assert.equal(card.match(/ads\.showReward\(\)/g)?.length, 1);
   assert.equal(runtime.includes("sdk.TestIds.INTERSTITIAL"), true);
 });
 

@@ -4,6 +4,7 @@ import {
   type JourneyRef,
 } from "../journey/catalog";
 import { journeyProgress } from "../journey/progress";
+import type { JourneyRescue } from "../journey/rescue";
 import {
   CURRENT_TIMING_VERSION,
   questionLimitMs,
@@ -80,6 +81,8 @@ export interface GameRecord extends Omit<
   "cursor" | "questionOpenedAt"
 > {
   completedAt: number;
+  /** Optional last question of a narrowly missed journey stage. Never adds XP. */
+  rescue?: JourneyRescue;
 }
 export function shuffle<T>(items: readonly T[], random = Math.random): T[] {
   const copy = [...items];

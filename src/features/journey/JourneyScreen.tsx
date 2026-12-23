@@ -20,6 +20,8 @@ import {
 import { useLanguage } from "../../localization/LanguageProvider";
 import { useGameLibrary } from "../../storage/GameProvider";
 import { useTheme } from "../../theme/tokens";
+import { stageActivity } from "../../domain/journey/activities";
+import { activityLook } from "./ActivityAnswer";
 import { CompassGlyph, JourneyStar, SummitGlyph } from "./JourneyIcons";
 import { JourneyNode } from "./JourneyNode";
 import { JourneyScene } from "./JourneyScene";
@@ -70,6 +72,7 @@ export function JourneyScreen() {
     setSelected(Math.min(p.unlocked, (value - 1) * CHAPTER_SIZE + 1));
   };
   const lastOpen = Math.ceil(p.unlocked / CHAPTER_SIZE);
+  const activity = stageActivity(selected);
   const selectedStars = p.best[selected] ?? 0;
   const pillInk = theme.dark ? "#DAD3FF" : "#4A3AA8";
   const clear = theme.dark ? "rgba(21,33,56,0)" : "rgba(248,249,254,0)";
@@ -210,6 +213,7 @@ export function JourneyScreen() {
                         status: t(`journey.${state}`),
                         stars,
                       })}
+                      activity={stageActivity(stage)}
                       onPress={() => setSelected(stage)}
                     />
                   </View>
@@ -251,10 +255,21 @@ export function JourneyScreen() {
               borderRadius: 17,
               alignItems: "center",
               justifyContent: "center",
-              backgroundColor: theme.panel,
+              backgroundColor:
+                activity === "quiz"
+                  ? theme.panel
+                  : activityLook[activity].color,
             }}
           >
-            <SummitGlyph size={42} />
+            {activity === "quiz" ? (
+              <SummitGlyph size={42} />
+            ) : (
+              <Icon
+                name={activityLook[activity].icon}
+                size={27}
+                color="#FFFFFF"
+              />
+            )}
           </View>
         )}
         <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
@@ -270,21 +285,33 @@ export function JourneyScreen() {
               ? t("journey.finished")
               : t("journey.stage", { stage: selected })}
           </Txt>
-          <View
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-            style={{ flexDirection: "row", gap: 2, marginLeft: -2 }}
-          >
-            {[1, 2, 3].map((n) => (
-              <JourneyStar
-                key={n}
-                size={19}
-                earned={n <= selectedStars}
-                outline="transparent"
-                empty={theme.dark ? "#4A5C78" : "#D9DEEA"}
-              />
-            ))}
-          </View>
+          {activity !== "quiz" && !selectedStars ? (
+            <Txt
+              size={14}
+              weight="bold"
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              color={theme.dark ? theme.muted : activityLook[activity].color}
+            >
+              {t(`activity.${activity}`)}
+            </Txt>
+          ) : (
+            <View
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+              style={{ flexDirection: "row", gap: 2, marginLeft: -2 }}
+            >
+              {[1, 2, 3].map((n) => (
+                <JourneyStar
+                  key={n}
+                  size={19}
+                  earned={n <= selectedStars}
+                  outline="transparent"
+                  empty={theme.dark ? "#4A5C78" : "#D9DEEA"}
+                />
+              ))}
+            </View>
+          )}
         </View>
         <Button
           title={t("journey.start")}

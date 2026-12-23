@@ -30,6 +30,9 @@ function resolveAdBuild(env) {
         ? {
             banner: env.ADMOB_IOS_BANNER_ID,
             interstitial: env.ADMOB_IOS_INTERSTITIAL_ID,
+            ...(env.ADMOB_IOS_REWARDED_ID
+              ? { rewarded: env.ADMOB_IOS_REWARDED_ID }
+              : {}),
           }
         : null;
     if (mode === "live") {
@@ -93,6 +96,9 @@ function resolveAdBuild(env) {
       : {
           banner: env.ADMOB_ANDROID_BANNER_ID,
           interstitial: env.ADMOB_ANDROID_INTERSTITIAL_ID,
+          ...(env.ADMOB_ANDROID_REWARDED_ID
+            ? { rewarded: env.ADMOB_ANDROID_REWARDED_ID }
+            : {}),
         };
     if (units) {
       for (const id of Object.values(units))

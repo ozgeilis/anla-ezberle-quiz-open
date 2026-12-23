@@ -6,8 +6,24 @@ import { Linking, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Button, Card, Chip, Page, Tap, Txt } from "../../components/ui";
 import { gameQuestion } from "../../content/questions/registry";
+import type { GameRecord } from "../../domain/game/engine";
+import {
+  questionActivity,
+  stageActivity,
+  type ActivityQuestion,
+} from "../../domain/journey/activities";
 import { useGame } from "../../storage/GameProvider";
 import { colors as c, useTheme } from "../../theme/tokens";
+function trueFalse(game: GameRecord, id: string, question: ActivityQuestion) {
+  return (
+    !!game.journey &&
+    questionActivity(
+      stageActivity(game.journey.stage),
+      game.questionIds.indexOf(id),
+      question,
+    ) === "truefalse"
+  );
+}
 export default function Review() {
   const { language, t } = useLanguage();
   const router = useRouter();
@@ -62,13 +78,16 @@ export default function Review() {
               <Txt size={18} weight="heavy">
                 {q.text}
               </Txt>
-              <Txt color={c.danger}>
-                {answer.timedOut
-                  ? t("quiz.feedback.timeout")
-                  : t("result.review.answer", {
-                      answer: q.options[answer.option] ?? "",
-                    })}
-              </Txt>
+              {/* A true/false reply is not one of the four options. */}
+              {!trueFalse(result!, answer.questionId, q) && (
+                <Txt color={c.danger}>
+                  {answer.timedOut
+                    ? t("quiz.feedback.timeout")
+                    : t("result.review.answer", {
+                        answer: q.options[answer.option] ?? "",
+                      })}
+                </Txt>
+              )}
               <Txt
                 color={theme.dark ? c.tealLight : c.successInk}
                 weight="bold"

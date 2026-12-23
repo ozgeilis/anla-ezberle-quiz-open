@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Animated, Easing, View } from "react-native";
 import { Txt, useReducedMotion } from "../../components/ui";
-import { journeyStars } from "../../domain/journey/progress";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { useTheme } from "../../theme/tokens";
 import { JourneyStar } from "./JourneyIcons";
@@ -131,14 +130,15 @@ function RisingStar({
 export function JourneyResult({
   stage,
   correct,
+  stars,
 }: {
   stage: number;
   correct: number;
+  stars: number;
 }) {
   const { t } = useLanguage(),
     theme = useTheme(),
-    reduced = useReducedMotion(),
-    stars = journeyStars(correct);
+    reduced = useReducedMotion();
   return (
     <View
       testID="journey-result"

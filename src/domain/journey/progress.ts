@@ -1,3 +1,4 @@
+import { questionById } from "../../content/questions";
 import type { GameRecord } from "../game/engine";
 import { gameQuestion } from "../../content/questions/registry";
 import {
@@ -8,6 +9,20 @@ import {
 
 export function journeyStars(correct: number) {
   return correct === 10 ? 3 : correct >= 8 ? 2 : correct >= 6 ? 1 : 0;
+}
+export function journeyCorrect(game: GameRecord) {
+  return game.answers.filter(
+    (a) => gameQuestion(game, a.questionId)?.correct === a.option,
+  ).length;
+}
+/** A passed last question earns the first star, never more. */
+export function journeyGameStars(game: GameRecord) {
+  const rescued =
+    !!game.rescue &&
+    game.rescue.optionId !== null &&
+    questionById.get(game.rescue.questionId)?.correctOptionId ===
+      game.rescue.optionId;
+  return Math.max(journeyStars(journeyCorrect(game)), rescued ? 1 : 0);
 }
 /** Derived only from successfully saved rounds; no second XP or progress store. */
 export function journeyProgress(games: readonly GameRecord[]) {
@@ -20,12 +35,9 @@ export function journeyProgress(games: readonly GameRecord[]) {
       game.answers.length !== 10
     )
       continue;
-    const correct = game.answers.filter(
-      (a) => gameQuestion(game, a.questionId)?.correct === a.option,
-    ).length;
     best[game.journey.stage] = Math.max(
       best[game.journey.stage] ?? 0,
-      journeyStars(correct),
+      journeyGameStars(game),
     );
   }
   let unlocked = 1;

@@ -3,6 +3,8 @@ import React from "react";
 import { View } from "react-native";
 import { Icon, Tap, Txt } from "../../components/ui";
 import { useTheme } from "../../theme/tokens";
+import type { StageActivity } from "../../domain/journey/activities";
+import { activityLook } from "./ActivityAnswer";
 import { JourneyStar, LockGlyph } from "./JourneyIcons";
 
 const SLATE = "#34405A";
@@ -13,6 +15,7 @@ export function JourneyNode({
   stars,
   selected,
   size: base,
+  activity,
   label,
   hint,
   hintShift = 0,
@@ -23,6 +26,7 @@ export function JourneyNode({
   stars: number;
   selected: boolean;
   size: number;
+  activity: StageActivity;
   label: string;
   hint: string;
   /** Moves the callout away from the neighbouring stop; the pointer stays put. */
@@ -82,6 +86,30 @@ export function JourneyNode({
           {locked && <LockGlyph size={Math.round(size * 0.23)} color={SLATE} />}
         </LinearGradient>
       </Tap>
+      {activity !== "quiz" && (
+        <View
+          pointerEvents="none"
+          style={{
+            position: "absolute",
+            left: -base * 0.14,
+            top: -base * 0.1,
+            width: base * 0.44,
+            height: base * 0.44,
+            borderRadius: base,
+            borderWidth: 2,
+            borderColor: "#FFFFFF",
+            backgroundColor: activityLook[activity].color,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Icon
+            name={activityLook[activity].icon}
+            size={Math.round(base * 0.23)}
+            color="#FFFFFF"
+          />
+        </View>
+      )}
       {state === "completed" && (
         <>
           <View

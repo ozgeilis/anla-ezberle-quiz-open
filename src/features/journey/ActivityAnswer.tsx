@@ -1,0 +1,397 @@
+import React, { useMemo, useState } from "react";
+import { Animated, View } from "react-native";
+import { Icon, Tap, Txt, useReducedMotion } from "../../components/ui";
+import type { IconName } from "../../components/ui/primitives";
+import {
+  blankSentence,
+  letterPuzzle,
+  trueFalseAnswer,
+  trueFalseOption,
+  type Activity,
+  type ActivityQuestion,
+  type StageActivity,
+} from "../../domain/journey/activities";
+import type { Language } from "../../localization/language";
+import { useLanguage } from "../../localization/LanguageProvider";
+import { homeTile } from "../../theme/palette";
+import { useTheme } from "../../theme/tokens";
+import { useSound } from "../audio/SoundProvider";
+
+/** One look per activity, shared by the map, the sheet and the question. */
+export const activityLook: Record<
+  StageActivity,
+  { icon: IconName; color: string }
+> = {
+  quiz: { icon: "help-circle", color: "#00827D" },
+  word: { icon: "grid", color: "#6A48F0" },
+  blank: { icon: "edit-3", color: "#E8402E" },
+  truefalse: { icon: "check-square", color: "#2F62D9" },
+  mixed: { icon: "award", color: "#D98200" },
+};
+const TRIES = 3;
+export function ActivityAnswer({
+  activity,
+  question,
+  language,
+  chosen,
+  disabled,
+  onAnswer,
+}: {
+  activity: Exclude<Activity, "quiz">;
+  question: ActivityQuestion;
+  language: Language;
+  chosen?: number;
+  disabled: boolean;
+  onAnswer: (option: number) => void;
+}) {
+  if (activity === "word")
+    return (
+      <LetterPuzzle {...{ question, language, chosen, disabled, onAnswer }} />
+    );
+  if (activity === "blank")
+    return <FillBlank {...{ question, chosen, disabled, onAnswer }} />;
+  return <TrueFalse {...{ question, chosen, disabled, onAnswer }} />;
+}
+type Props = Omit<
+  React.ComponentProps<typeof ActivityAnswer>,
+  "activity" | "language"
+>;
+function LetterPuzzle({
+  question,
+  language,
+  chosen,
+  disabled,
+  onAnswer,
+}: Props & { language: Language }) {
+  const { t } = useLanguage(),
+    { play } = useSound(),
+    theme = useTheme(),
+    reduced = useReducedMotion();
+  const { answer, tiles } = useMemo(
+    () => letterPuzzle(question, language),
+    [question, language],
+  );
+  const [picked, setPicked] = useState<number[]>([]),
+    [tries, setTries] = useState(TRIES);
+  const [shake] = useState(() => new Animated.Value(0));
+  const done = chosen !== undefined;
+  const solved = done && chosen === question.correct;
+  const violet = homeTile("violet", theme.dark);
+  const slots = answer.map((letter, i) =>
+    done || i === 0 ? letter : (tiles[picked[i - 1] ?? -1] ?? ""),
+  );
+  const pick = (tile: number) => {
+    const next = [...picked, tile];
+    setPicked(next);
+    if (next.length < answer.length - 1) return;
+    if (next.every((at, i) => tiles[at] === answer[i + 1]))
+      return onAnswer(question.correct);
+    const left = tries - 1;
+    setTries(left);
+    if (!left) return onAnswer((question.correct + 1) % 4);
+    play("wrong");
+    const reset = () => setPicked([]);
+    if (reduced) return reset();
+    shake.setValue(0);
+    Animated.timing(shake, {
+      toValue: 1,
+      duration: 380,
+      useNativeDriver: false,
+    }).start(reset);
+  };
+  return (
+    <View testID="activity-word" style={{ gap: 18, alignItems: "center" }}>
+      <Animated.View
+        accessible
+        accessibilityLabel={t("activity.word.slots", {
+          letters: slots.map((l) => l || "_").join(" "),
+        })}
+        style={{
+          alignSelf: "stretch",
+          flexDirection: "row",
+          justifyContent: "center",
+          gap: 6,
+          transform: [
+            {
+              translateX: shake.interpolate({
+                inputRange: [0, 0.2, 0.4, 0.6, 0.8, 1],
+                outputRange: [0, -9, 9, -6, 6, 0],
+              }),
+            },
+          ],
+        }}
+      >
+        {slots.map((letter, i) => (
+          <View
+            key={i}
+            style={{
+              flex: 1,
+              maxWidth: 46,
+              height: 54,
+              borderRadius: 14,
+              alignItems: "center",
+              justifyContent: "center",
+              borderWidth: 2,
+              borderColor: done
+                ? solved
+                  ? theme.success
+                  : theme.danger
+                : letter
+                  ? violet.edge
+                  : theme.border,
+              backgroundColor: done
+                ? solved
+                  ? theme.successSurface
+                  : theme.dangerSurface
+                : letter
+                  ? violet.fill
+                  : theme.card,
+            }}
+          >
+            <Txt
+              face="display"
+              size={24}
+              weight="bold"
+              maxFontSizeMultiplier={1.1}
+            >
+              {letter}
+            </Txt>
+          </View>
+        ))}
+      </Animated.View>
+      <View
+        style={{
+          flexDirection: "row",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          gap: 10,
+          maxWidth: 340,
+        }}
+      >
+        {tiles.map((letter, i) => {
+          const used = picked.includes(i);
+          return (
+            <Tap
+              key={i}
+              label={t("activity.word.letter", { letter })}
+              disabled={done || disabled || used}
+              onPress={() => pick(i)}
+              style={{
+                width: 58,
+                height: 58,
+                borderRadius: 18,
+                alignItems: "center",
+                justifyContent: "center",
+                opacity: used || done ? 0.28 : 1,
+                backgroundColor: "#6A48F0",
+                borderBottomWidth: 4,
+                borderColor: "#4527BE",
+              }}
+            >
+              <Txt
+                face="display"
+                size={25}
+                weight="bold"
+                color="#FFFFFF"
+                maxFontSizeMultiplier={1.1}
+              >
+                {letter}
+              </Txt>
+            </Tap>
+          );
+        })}
+      </View>
+      {!done && (
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 16 }}>
+          <View
+            accessible
+            accessibilityLabel={t("activity.word.tries", { count: tries })}
+            style={{ flexDirection: "row", gap: 6 }}
+          >
+            {Array.from({ length: TRIES }, (_, i) => (
+              <View
+                key={i}
+                style={{
+                  width: 12,
+                  height: 12,
+                  borderRadius: 6,
+                  backgroundColor: i < tries ? "#F0533F" : theme.track,
+                }}
+              />
+            ))}
+          </View>
+          <Tap
+            label={t("activity.word.undo")}
+            disabled={!picked.length || disabled}
+            onPress={() => setPicked(picked.slice(0, -1))}
+            style={{
+              width: 48,
+              height: 44,
+              borderRadius: 16,
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: theme.panel,
+            }}
+          >
+            <Icon name="delete" size={22} color={theme.text} />
+          </Tap>
+        </View>
+      )}
+      {done && !solved && (
+        <Txt size={15} weight="bold" color={theme.success}>
+          {t("activity.correct", {
+            answer: question.options[question.correct] ?? "",
+          })}
+        </Txt>
+      )}
+    </View>
+  );
+}
+function FillBlank({ question, chosen, disabled, onAnswer }: Props) {
+  const theme = useTheme(),
+    { t } = useLanguage();
+  const sentence = blankSentence(question);
+  if (!sentence) return null;
+  const done = chosen !== undefined,
+    solved = chosen === question.correct;
+  const shown = done ? question.options[question.correct] : null;
+  return (
+    <View testID="activity-blank" style={{ gap: 18 }}>
+      <Txt
+        size={19}
+        weight="medium"
+        accessibilityLabel={`${sentence.before} ${shown ?? t("activity.blank.gap")} ${sentence.after}`}
+        style={{ lineHeight: 34 }}
+      >
+        {sentence.before}
+        <Txt
+          size={19}
+          weight="bold"
+          color={done ? (solved ? theme.success : theme.danger) : theme.accent}
+          style={{ lineHeight: 34, textDecorationLine: "underline" }}
+        >
+          {shown ? ` ${shown} ` : "               "}
+        </Txt>
+        {sentence.after}
+      </Txt>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+        {question.options.map((option, i) => {
+          const right = done && i === question.correct,
+            wrong = done && chosen === i && !right;
+          const tile = homeTile("coral", theme.dark);
+          return (
+            <Tap
+              key={i}
+              label={`${"ABCD"[i]}. ${option}`}
+              disabled={done || disabled}
+              sound={false}
+              onPress={() => onAnswer(i)}
+              style={{
+                opacity: done && !right && !wrong ? 0.45 : 1,
+                minHeight: 52,
+                paddingHorizontal: 18,
+                paddingVertical: 12,
+                borderRadius: 18,
+                borderWidth: 2,
+                justifyContent: "center",
+                borderColor: right
+                  ? theme.success
+                  : wrong
+                    ? theme.danger
+                    : tile.edge,
+                backgroundColor: right
+                  ? theme.successSurface
+                  : wrong
+                    ? theme.dangerSurface
+                    : tile.fill,
+              }}
+            >
+              <Txt
+                size={17}
+                weight="bold"
+                color={right || wrong ? theme.text : tile.ink}
+              >
+                {option}
+              </Txt>
+            </Tap>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+function TrueFalse({ question, chosen, disabled, onAnswer }: Props) {
+  const theme = useTheme(),
+    { t } = useLanguage();
+  const option = trueFalseOption(question),
+    truth = option === question.correct,
+    done = chosen !== undefined;
+  const blue = homeTile("blue", theme.dark);
+  return (
+    <View testID="activity-truefalse" style={{ gap: 16 }}>
+      <View
+        style={{
+          padding: 20,
+          borderRadius: 24,
+          borderWidth: 2,
+          borderColor: blue.edge,
+          backgroundColor: blue.fill,
+          alignItems: "center",
+        }}
+      >
+        <Txt
+          face="display"
+          size={22}
+          weight="bold"
+          color={blue.ink}
+          style={{ textAlign: "center" }}
+        >
+          {question.options[option]}
+        </Txt>
+      </View>
+      <View style={{ flexDirection: "row", gap: 12 }}>
+        {([true, false] as const).map((value) => {
+          const right = value === truth;
+          return (
+            <Tap
+              fill
+              key={String(value)}
+              label={t(value ? "activity.true" : "activity.false")}
+              disabled={done || disabled}
+              sound={false}
+              onPress={() => onAnswer(trueFalseAnswer(question, value))}
+              style={{
+                minHeight: 92,
+                borderRadius: 24,
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 6,
+                opacity: done && !right ? 0.35 : 1,
+                backgroundColor: value ? "#0A9A63" : "#E8402E",
+                borderBottomWidth: 5,
+                borderColor: value ? "#067046" : "#B22A1B",
+              }}
+            >
+              <Icon name={value ? "check" : "x"} size={30} color="#FFFFFF" />
+              <Txt size={18} weight="bold" color="#FFFFFF">
+                {t(value ? "activity.true" : "activity.false")}
+              </Txt>
+            </Tap>
+          );
+        })}
+      </View>
+      {done && !truth && (
+        <Txt
+          size={16}
+          weight="bold"
+          color={theme.success}
+          style={{ textAlign: "center" }}
+        >
+          {t("activity.correct", {
+            answer: question.options[question.correct] ?? "",
+          })}
+        </Txt>
+      )}
+    </View>
+  );
+}

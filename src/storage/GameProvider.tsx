@@ -32,6 +32,7 @@ import {
   Mode,
   Session,
 } from "../domain/game/engine";
+import { canRescue, rescueQuestion } from "../domain/journey/rescue";
 import {
   appendGame,
   emptyData,
@@ -73,6 +74,8 @@ interface GameContext {
   abandon: () => void;
   finish: () => Promise<void>;
   saveResult: () => Promise<void>;
+  /** Records the single last question of the shown journey result. */
+  rescueResult: (optionId: string | null) => Promise<boolean>;
   updateShowcase: (ids: string[]) => Promise<boolean>;
   updateProfile: (profile: Partial<Profile>) => Promise<boolean>;
   retryRead: () => Promise<void>;
@@ -317,6 +320,27 @@ export function GameProvider({ children }: React.PropsWithChildren) {
     await commit((current) => appendGame(current, completed));
     setSaving(false);
   };
+  const rescueResult = async (optionId: string | null) => {
+    const current = resultRef.current;
+    if (!current || !canRescue(current)) return false;
+    const question = rescueQuestion(current, CONTENT_CHANNEL);
+    if (!question) return false;
+    const updated: GameRecord = {
+      ...current,
+      rescue: { questionId: question.id, optionId, at: Date.now() },
+    };
+    const saved = await commit((data) => ({
+      ...data,
+      games: data.games.map((g) =>
+        g.id === updated.id && !g.rescue ? updated : g,
+      ),
+    }));
+    if (saved && resultRef.current?.id === updated.id) {
+      resultRef.current = updated;
+      setResult(updated);
+    }
+    return saved;
+  };
   const updateProfile = (profile: Partial<Profile>) =>
     commit((current) => ({
       ...current,
@@ -351,6 +375,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
             abandon,
             finish,
             saveResult,
+            rescueResult,
             getSnapshot,
             updateProfile,
             updateShowcase: (showcase) =>

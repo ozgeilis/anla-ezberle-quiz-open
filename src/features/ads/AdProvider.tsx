@@ -38,6 +38,10 @@ interface AdContextValue {
   openPrivacyOptions(): Promise<void>;
   transition(resultId: string, navigate: () => void): void;
   completeRound(resultId: string): Promise<void>;
+  /** A rewarded ad is loaded and may be offered on the current result. */
+  rewardReady: boolean;
+  prepareReward(): void;
+  showReward(): Promise<"earned" | "dismissed" | "unavailable">;
 }
 const Context = createContext<AdContextValue | null>(null);
 // transition() runs from a press handler, never during render.
@@ -59,6 +63,8 @@ export function AdProvider({ children }: React.PropsWithChildren) {
   const [privacyOptionsRequired, setPrivacyRequired] = useState(false);
   const [adReady, setAdReady] = useState(false);
   const adReadyRef = useRef(false);
+  const [rewardReady, setRewardReady] = useState(false);
+  const reward = useRef<FullscreenAd | null>(null);
   const completedRound = useRef<string | null>(null);
   const roundEnd = useRef(createRoundEndAdBreak());
   const [readyRuntime, setReadyRuntime] = useState<AdsRuntime | null>(null);
@@ -105,6 +111,7 @@ export function AdProvider({ children }: React.PropsWithChildren) {
       lifecycleGeneration.value++;
       subscription.remove();
       full.current?.dispose();
+      reward.current?.dispose();
       setInterrupted(false);
     };
   }, [setInterrupted]);
@@ -119,6 +126,9 @@ export function AdProvider({ children }: React.PropsWithChildren) {
     setAdReady(false);
     full.current?.dispose();
     full.current = null;
+    reward.current?.dispose();
+    reward.current = null;
+    setRewardReady(false);
   }
   async function consent(interactive: boolean, privacy = false) {
     const blocked = consentBlockMessage(
@@ -335,6 +345,35 @@ export function AdProvider({ children }: React.PropsWithChildren) {
       }
     }
   }
+  // Requested only once a player can actually be offered the last question.
+  function prepareReward() {
+    if (
+      reward.current ||
+      !runtime.current ||
+      !current.current.ready ||
+      !current.current.foreground ||
+      (adConfig.mode === "live" && !adConfig.rewardedUnitId)
+    )
+      return;
+    reward.current = runtime.current.rewarded(setRewardReady);
+    reward.current.load();
+  }
+  async function showReward() {
+    const ad = reward.current;
+    if (!ad || !rewardReady || lock.current) return "unavailable" as const;
+    lock.current = true;
+    setBusy(true);
+    setInterrupted(true);
+    try {
+      return (await ad.show()) ? ("earned" as const) : ("dismissed" as const);
+    } finally {
+      ad.dispose();
+      if (reward.current === ad) reward.current = null;
+      setInterrupted(false);
+      lock.current = false;
+      if (alive.current) setBusy(false);
+    }
+  }
   return (
     <Context.Provider
       value={{
@@ -353,6 +392,9 @@ export function AdProvider({ children }: React.PropsWithChildren) {
         openPrivacyOptions: () => consent(true, true),
         transition,
         completeRound,
+        rewardReady,
+        prepareReward,
+        showReward,
       }}
     >
       {children}

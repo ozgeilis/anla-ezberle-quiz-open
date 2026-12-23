@@ -1,4 +1,7 @@
-import { journeyStars, journeyProgress } from "../../domain/journey/progress";
+import {
+  journeyGameStars,
+  journeyProgress,
+} from "../../domain/journey/progress";
 import { useLanguage } from "../../localization/LanguageProvider";
 import {
   localizedPlayerTitle,
@@ -10,6 +13,8 @@ import React, { useEffect, useState } from "react";
 import { Platform, Share, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Button, Chip, Dialog, TextAction, Txt } from "../../components/ui";
+import { canRescue } from "../../domain/journey/rescue";
+import { LastChanceCard } from "../journey/LastChanceCard";
 import { LevelUpCard } from "../results/LevelUpCard";
 import { ResultExperience } from "../results/ResultExperience";
 import { formatTime, stats } from "../../domain/game/engine";
@@ -136,6 +141,7 @@ export function ResultsScreen() {
       <ResultExperience
         key={result.id}
         journeyStage={result.journey?.stage}
+        journeyStars={result.journey ? journeyGameStars(result) : 0}
         correct={summary.correct}
         total={total}
         wrong={summary.wrong}
@@ -146,6 +152,9 @@ export function ResultsScreen() {
         isRecord={isRecord}
         onHome={home}
       >
+        {result.journey && saved && !saving && canRescue(result) && (
+          <LastChanceCard />
+        )}
         {levelUp && (
           <LevelUpCard
             level={progress(data.games).level}
@@ -172,7 +181,7 @@ export function ResultsScreen() {
         )}
         {result.journey &&
           saved &&
-          journeyStars(summary.correct) > 0 &&
+          journeyGameStars(result) > 0 &&
           result.journey.stage < 100 && (
             <Button
               title={t("journey.next")}
@@ -193,7 +202,8 @@ export function ResultsScreen() {
         <Button
           title={t(result.journey ? "journey.retry" : "result.replay")}
           variant={
-            result.journey && journeyStars(summary.correct) > 0
+            result.journey &&
+            (journeyGameStars(result) > 0 || canRescue(result))
               ? "outline"
               : "mustard"
           }

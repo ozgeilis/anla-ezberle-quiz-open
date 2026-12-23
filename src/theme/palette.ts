@@ -21,7 +21,7 @@ export const brandColors = {
   divider: "#C8D0E3",
   /** Text-safe gold for light surfaces (≥4.5:1 on white). */
   goldInk: "#6B4700",
-  success: "#12654F",
+  success: "#0A6B4A",
   successDark: "#8FD9BB",
   danger: "#BC3228",
   dangerDark: "#FFB2A7",
@@ -96,8 +96,8 @@ export function themePalette(dark: boolean) {
     primary: dark ? "#7FDEE0" : brandColors.deepGreen,
     onPrimary: dark ? brandColors.dark : brandColors.surface,
     /** Answer feedback surfaces. */
-    successSurface: dark ? "#173F2C" : "#E5F2EA",
-    dangerSurface: dark ? "#45231F" : "#F8E7E4",
+    successSurface: dark ? "#0F4A35" : "#CDF5E1",
+    dangerSurface: dark ? "#55251F" : "#FFDDD7",
     track: dark ? "#4C6088" : "#D5DCEB",
   };
 }

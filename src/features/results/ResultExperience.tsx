@@ -1,6 +1,6 @@
 import { JourneyArt } from "../journey/JourneyArt";
 import { JourneyResult } from "../journey/JourneyResult";
-import { journeyStars } from "../../domain/journey/progress";
+import { RESCUE_MIN_CORRECT } from "../../domain/journey/rescue";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { localizedResultPresentation } from "../../localization/result-presentation";
 import React, { useEffect, useRef, useState } from "react";
@@ -31,6 +31,7 @@ export function ResultExperience({
   isRecord,
   onHome,
   journeyStage,
+  journeyStars = 0,
   children,
 }: React.PropsWithChildren<{
   correct: number;
@@ -43,6 +44,7 @@ export function ResultExperience({
   isRecord: boolean;
   onHome: () => void;
   journeyStage?: number;
+  journeyStars?: number;
 }>) {
   const { language, locale, t } = useLanguage();
   const outcome = localizedResultPresentation(correct, total, language),
@@ -160,34 +162,36 @@ export function ResultExperience({
               ))}
             </View>
           )}
-          <Animated.View
-            style={{
-              opacity: entrance,
-              transform: [
-                {
-                  scale: entrance.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [0.88, 1],
-                  }),
-                },
-              ],
-            }}
-          >
-            {journeyStage ? (
-              <JourneyArt style={{ width: 270, height: 180 }} />
-            ) : (
-              <Image
-                testID={`result-art-${outcome.tier}`}
-                source={resultArtwork[outcome.tier]}
-                accessibilityLabel={outcome.label}
-                resizeMode="contain"
-                style={{
-                  width: 176,
-                  height: 176,
-                }}
-              />
-            )}
-          </Animated.View>
+          {!(journeyStage && !journeyStars) && (
+            <Animated.View
+              style={{
+                opacity: entrance,
+                transform: [
+                  {
+                    scale: entrance.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [0.88, 1],
+                    }),
+                  },
+                ],
+              }}
+            >
+              {journeyStage ? (
+                <JourneyArt style={{ width: 270, height: 180 }} />
+              ) : (
+                <Image
+                  testID={`result-art-${outcome.tier}`}
+                  source={resultArtwork[outcome.tier]}
+                  accessibilityLabel={outcome.label}
+                  resizeMode="contain"
+                  style={{
+                    width: 176,
+                    height: 176,
+                  }}
+                />
+              )}
+            </Animated.View>
+          )}
           <Txt
             accessibilityRole="header"
             size={30}
@@ -197,15 +201,15 @@ export function ResultExperience({
             style={{ textAlign: "center", marginTop: 5 }}
           >
             {journeyStage
-              ? t(
-                  journeyStars(correct)
-                    ? "journey.completeTitle"
-                    : "journey.tryTitle",
-                  { stage: journeyStage },
-                )
+              ? t(journeyStars ? "journey.completeTitle" : "journey.tryTitle", {
+                  stage: journeyStage,
+                })
               : outcome.title}
           </Txt>
-          {!(journeyStage && journeyStars(correct)) && (
+          {!(
+            journeyStage &&
+            (journeyStars > 0 || correct >= RESCUE_MIN_CORRECT)
+          ) && (
             <Txt
               size={15}
               color={theme.muted}
@@ -216,7 +220,11 @@ export function ResultExperience({
           )}
         </View>
         {journeyStage && (
-          <JourneyResult stage={journeyStage} correct={correct} />
+          <JourneyResult
+            stage={journeyStage}
+            correct={correct}
+            stars={journeyStars}
+          />
         )}
         <View style={{ gap: 10 }}>
           <View

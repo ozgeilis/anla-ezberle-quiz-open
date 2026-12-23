@@ -9,7 +9,7 @@ import {
   belongsToPlayCategory,
   isPlayCategory,
 } from "../domain/game/play-categories";
-import { categories } from "../content/questions";
+import { categories, questionById } from "../content/questions";
 import {
   gameQuestion,
   knownQuestion,
@@ -144,6 +144,26 @@ export function validRecord(value: unknown): value is GameRecord {
       !matchesJourneyManifest(g.journey, g.questionIds as string[]))
   )
     return false;
+  if (g.rescue !== undefined) {
+    const rescue = g.rescue;
+    if (
+      g.journey === undefined ||
+      !object(rescue) ||
+      typeof rescue.questionId !== "string" ||
+      g.questionIds.includes(rescue.questionId) ||
+      !timestamp(rescue.at)
+    )
+      return false;
+    const asked = questionById.get(rescue.questionId);
+    if (
+      !asked ||
+      !(
+        rescue.optionId === null ||
+        asked.options.some((o) => o.id === rescue.optionId)
+      )
+    )
+      return false;
+  }
   const learningTopic = g.learningTopic;
   if (
     g.quickPlay === true &&

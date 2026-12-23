@@ -46,10 +46,13 @@ Geri dönüş: [ROLLBACK-RANKING-DEFAULTS.sql](ROLLBACK-RANKING-DEFAULTS.sql).
 4. Kullanıcı isterse mevcut veriyi silmeden tek QA güncellemesi ve dar fiziksel kabul; ayrı imza/paket kapıları korunur.
 5. #37/#38 bağımlılıklarını ve main farkını yeniden değerlendir. Onaysız merge veya mağaza paketi yok.
 
-## Görsel düzeltme dilimi (b8457a7 üzerine, inceleme bekliyor)
+## Görsel ve oyun dilimi (b8457a7 üzerine, inceleme bekliyor)
 
-- Yolculuk haritası kullanıcının 01 paftasına göre yeniden kuruldu: bir bölümün 10 durağı tek sahnede, kıvrılan yol, yıldız/onay/kilit durumları. Geometri `src/domain/journey/trail.ts`.
-- `landscape-vivid.jpg`, mevcut `landscape.png` kaynağından renk/keskinlik işlemiyle türetildi; yeni görsel üretilmedi. Kaynak PNG korunur.
-- Kural/tanıtım satırları kaldırıldı. Sıralama katılım anahtarı ve gizlilik metni listenin altında korunur.
-- Podyum taşması ve eşit olmayan sekmeler: `Tap` için eksik `fill`. Kabul betiğine panel sınırı kontrolü eklendi.
-- Oyun kuralları, manifest, kayıt, XP, reklam, Supabase değişmedi. Fiziksel cihaz testi yapılmadı.
+- Harita, sıralama, sonuç ve ana sayfa kullanıcının 01/02 paftalarına göre yeniden kuruldu. Yazı ailesi Figtree (OFL); Jakarta yalnız bilimsel harfler için kalır.
+- `landscape-vivid.jpg`, mevcut `landscape.png` kaynağından renk/keskinlik işlemiyle türetildi; yeni görsel üretilmedi.
+- 40 etkinlik bölümü: her onlukta 3 boşluk doldurma, 5 doğru/yanlış, 7 harf bulmacası, 10 karma final. Hepsi aynı soru kimliği, cevap anahtarı ve kaynaklı açıklamadan türetilir; yeni soru metni yazılmadı. `src/domain/journey/activities.ts`
+- `journey-v1.json` henüz yayımlanmadığı için `scripts/arrange-journey-activities.ts` ile yeniden dizildi. Yayımdan sonra değiştirilmez; yeni sürüm açılır.
+- Son hak: 3–5 doğruda, tur başına bir kez, bölümün türünde tek soru. Doğruysa 1 yıldız; XP eklemez. Kayıt `GameRecord.rescue`.
+- Ödüllü reklam isteğe bağlıdır. Canlı birim `ADMOB_IOS_REWARDED_ID` / `ADMOB_ANDROID_REWARDED_ID` verilmezse veya reklam hazır değilse hak ücretsiz açılır. Gerçek ödüllü reklam cihazda denenmedi.
+- Kabul: `scripts/journey-activities-smoke.mts`, `tests/journey-activities.test.ts`.
+- Supabase değişmedi. Fiziksel cihaz testi yapılmadı. Arapça henüz başlamadı.
