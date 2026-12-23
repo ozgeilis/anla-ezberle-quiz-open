@@ -94,6 +94,7 @@ jobs:
           one play-telefon 1080x1956 420
           one play-tablet-7 1080x1920 288
           one play-tablet-10 1440x2560 288
+          grep -c . "$RUNNER_TEMP/sunucu.log"; tail -5 "$RUNNER_TEMP/sunucu.log"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
