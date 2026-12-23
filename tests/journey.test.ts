@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import manifest from "../src/content/journey-v1.json";
-import { questions, questionById } from "../src/content/questions";
+import { puzzleKind } from "../src/content/puzzles";
+import { journeyQuestion } from "../src/content/puzzles/lookup";
+import { questions } from "../src/content/questions";
 import { gameQuestion } from "../src/content/questions/registry";
 import { localizedGameQuestion } from "../src/localization/questions/game-presentation";
 import {
@@ -54,19 +56,20 @@ function complete(
   }
   return finishSession(s);
 }
-test("100 immutable stages use 1,000 distinct approved existing IDs and independent concepts", () => {
+test("100 stages plan 940 approved bank questions and 60 puzzles, all distinct and independent", () => {
   assert.equal(questions.length, 3000);
   assert.equal(manifest.version, 1);
   assert.equal(manifest.stages.length, 100);
   const all = manifest.stages.flatMap((s) => s.questionIds);
   assert.equal(new Set(all).size, 1000);
+  assert.equal(all.filter(puzzleKind).length, 60);
   for (const [i, s] of manifest.stages.entries()) {
     assert.equal(s.id, i + 1);
     assert.equal(s.chapter, Math.floor(i / 10) + 1);
     assert.equal(s.questionIds.length, 10);
     const keys = s.questionIds.flatMap((id) => {
-      const q = questionById.get(id)!;
-      assert.equal(q.reviewStatus, "approved");
+      const q = journeyQuestion(id)!;
+      if (!puzzleKind(id)) assert.equal(q.reviewStatus, "approved");
       return selectionConceptKeys(q);
     });
     assert.equal(keys.length, new Set(keys).size);
@@ -120,13 +123,15 @@ test("replay never downgrades stars, double completion is idempotent, and invali
     before = appendGame(emptyData(), best),
     raw = JSON.stringify(before);
   assert.equal(appendGame(before, best).games.length, 1);
+  // A replayed stage asks ten new questions instead of the same ten.
   const replay = complete(1, before.games, 0),
     after = appendGame(before, replay);
+  assert(!replay.questionIds.some((id) => best.questionIds.includes(id)));
   assert.equal(journeyProgress(after.games).best[1], 3);
   assert.equal(progress(after.games).xp, progress(before.games).xp);
   assert.equal(JSON.stringify(before), raw);
   assert.equal(
-    validRecord({ ...best, journey: { version: 1, stage: 2 } }),
+    validRecord({ ...best, journey: { version: 1, stage: 101 } }),
     false,
   );
   assert.equal(
@@ -146,12 +151,14 @@ test("old solo history and XP are byte-preserved when the first journey result i
   const data = appendGame(emptyData(), prior),
     bytes = JSON.stringify(data.games[0]),
     earned = progress(data.games).xp;
-  const next = appendGame(data, complete(1, data.games));
+  const first = complete(1, data.games);
+  assert(!first.questionIds.some((id) => prior.questionIds.includes(id)));
+  const next = appendGame(data, first);
   assert.equal(JSON.stringify(next.games[0]), bytes);
   assert.equal(
     progress(next.games).xp,
-    earned,
-    "repeat facts do not gain new XP from the journey UI",
+    earned + 100,
+    "ten new facts earn the ordinary ten XP each",
   );
   assert.equal(journeyProgress(next.games).unlocked, 2);
   assert.equal(parseData(JSON.stringify(next)).games.length, 2);

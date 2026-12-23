@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import manifest from "../src/content/journey-v1.json";
-import { questionById } from "../src/content/questions";
+import { journeyQuestion } from "../src/content/puzzles/lookup";
+import { selectionConceptKeys } from "../src/domain/game/concepts";
+import { puzzles } from "../src/content/puzzles";
 import {
   answerQuestion,
   advanceQuestion,
@@ -11,6 +13,10 @@ import {
 } from "../src/domain/game/engine";
 import { gameQuestion } from "../src/content/questions/registry";
 import {
+  arrange,
+  freeActivities,
+  matchPairs,
+  orderItems,
   blankSentence,
   letterPuzzle,
   questionActivity,
@@ -48,11 +54,18 @@ function play(correct: number) {
   return finishSession(s);
 }
 test("every activity keeps the sourced answer key in Turkish and English", () => {
-  const served = { word: 0, blank: 0, truefalse: 0, quiz: 0 };
+  const served = {
+    word: 0,
+    blank: 0,
+    truefalse: 0,
+    quiz: 0,
+    order: 0,
+    match: 0,
+  };
   for (const stage of manifest.stages)
     for (const [index, id] of stage.questionIds.entries())
       for (const language of ["tr", "en"] as const) {
-        const q = localizeQuestion(questionById.get(id)!, language, 74);
+        const q = localizeQuestion(journeyQuestion(id)!, language, 74);
         const view = {
           id,
           options: q.options.map((o) => o.text),
@@ -83,14 +96,14 @@ test("every activity keeps the sourced answer key in Turkish and English", () =>
           assert.notEqual(trueFalseAnswer(view, !truth), view.correct);
         }
       }
-  for (const count of Object.values(served)) assert(count >= 150, `${count}`);
+  for (const count of Object.values(served)) assert(count >= 60, `${count}`);
 });
 test("letter and fill-in stages are mostly their own activity", () => {
   for (const stage of manifest.stages) {
     const wanted = stageActivity(stage.id);
     if (wanted !== "word" && wanted !== "blank") continue;
     const own = stage.questionIds.filter((id, i) => {
-      const q = questionById.get(id)!;
+      const q = journeyQuestion(id)!;
       return (
         questionActivity(wanted, i, {
           id,
@@ -113,9 +126,9 @@ test("a last chance needs three to five correct, happens once and never adds XP"
     [false, true, true, false],
   );
   const missed = play(5),
-    question = rescueQuestion(missed)!;
+    question = rescueQuestion(missed, [missed])!;
   assert(!missed.questionIds.includes(question.id));
-  assert.equal(rescueQuestion(missed)!.id, question.id);
+  assert.equal(rescueQuestion(missed, [missed])!.id, question.id);
   const record = (optionId: string | null): GameRecord => ({
     ...missed,
     rescue: { questionId: question.id, optionId, at: at + 400_000 },
@@ -173,4 +186,113 @@ test("only an earned rewarded ad opens the paid chance", async () => {
     skipped = b.ad.show();
   b.on.closed!();
   assert.equal(await skipped, false);
+});
+
+test("puzzles have one right answer in every language", () => {
+  assert.equal(new Set(puzzles.map((p) => p.id)).size, puzzles.length);
+  for (const puzzle of puzzles)
+    for (const language of ["tr", "en", "ar"] as const) {
+      const local = puzzle.locales[language];
+      assert.equal(new Set(local.options).size, 4, puzzle.id);
+      const view = { id: puzzle.id, correct: 0, ...local };
+      if (puzzle.kind === "order") {
+        const numbers = [...local.explanation.matchAll(/\((\d+)\)/g)].map((m) =>
+          Number(m[1]),
+        );
+        assert(
+          numbers.every((n, i) => !i || n > numbers[i - 1]!),
+          local.explanation,
+        );
+      }
+      if (puzzle.kind === "order")
+        assert.equal(new Set(orderItems(view)).size, 4, puzzle.id);
+      else {
+        const pairs = matchPairs(view);
+        for (const side of [0, 1])
+          assert.equal(new Set(pairs.map((p) => p[side])).size, 4, puzzle.id);
+      }
+    }
+  for (const key of ["a", "b", "c", "d", "e", "f"])
+    assert.notDeepEqual(arrange(4, key), [0, 1, 2, 3]);
+});
+test("no question or fact returns while anything new is left, in any mix of modes", () => {
+  const history: GameRecord[] = [];
+  const ids = new Set<string>(),
+    facts = new Set<string>();
+  let now = Date.parse("2026-12-24T09:00:00Z"),
+    stage = 1;
+  for (let round = 0; round < 60; round++) {
+    const kind = round % 6;
+    const options =
+      kind === 0 || kind === 3
+        ? { journeyStage: stage }
+        : kind === 1
+          ? { quickPlay: true }
+          : kind === 4
+            ? { activity: freeActivities[Math.floor(round / 6) % 4]! }
+            : {};
+    let s = createSession(kind === 5 ? "daily" : "mixed", undefined, now, {
+      ...options,
+      timed: true,
+      history: [...history],
+    });
+    for (const id of s.questionIds) {
+      assert(!ids.has(id), `round ${round}: ${id} came back`);
+      ids.add(id);
+      for (const key of selectionConceptKeys(journeyQuestion(id)!)) {
+        if (key.startsWith("template:")) continue;
+        assert(!facts.has(key), `round ${round}: ${key} came back`);
+        facts.add(key);
+      }
+    }
+    // Every other journey attempt fails, so the same stage is played again.
+    const pass = kind !== 0;
+    for (let i = 0; i < 10; i++) {
+      const q = gameQuestion(s, s.questionIds[i]!)!;
+      s = answerQuestion(s, pass ? q.correct : (q.correct + 1) % 4, now + 900);
+      if (i < 9) s = advanceQuestion(s, (now += 50_000));
+    }
+    const game = finishSession(s);
+    assert(validRecord(game), `round ${round}`);
+    history.push(game);
+    if (kind === 3) stage++;
+    now += (24 * 3600_000) / 6;
+  }
+  assert.equal(ids.size, 600);
+});
+test("quick play keeps going after the bank is used up, without recent repeats", () => {
+  const history: GameRecord[] = [];
+  let now = Date.parse("2026-12-24T09:00:00Z");
+  for (let round = 0; round < 330; round++) {
+    let s = createSession("mixed", undefined, now, {
+      quickPlay: true,
+      history: [...history],
+    });
+    const recent = new Set(history.slice(-20).flatMap((g) => g.questionIds));
+    assert(!s.questionIds.some((id) => recent.has(id)), `round ${round}`);
+    for (let i = 0; i < 10; i++) {
+      s = answerQuestion(s, 0, now + 1);
+      if (i < 9) s = advanceQuestion(s, ++now);
+    }
+    history.push(finishSession(s));
+    now += 60_000;
+  }
+});
+
+test("each game alone runs at least twenty rounds without a single repeat", () => {
+  for (const activity of freeActivities) {
+    const history: GameRecord[] = [],
+      ids = new Set<string>();
+    for (let round = 0; round < 20; round++) {
+      const s = createSession("mixed", undefined, at + round * 1e6, {
+        activity,
+        history: [...history],
+      });
+      for (const id of s.questionIds) {
+        assert(!ids.has(id), `${activity} round ${round}: ${id}`);
+        ids.add(id);
+      }
+      history.push({ ...s, completedAt: s.startedAt } as GameRecord);
+    }
+  }
 });

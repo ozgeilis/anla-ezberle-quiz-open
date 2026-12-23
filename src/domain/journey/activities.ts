@@ -1,19 +1,31 @@
+import { puzzleKind } from "../../content/puzzles";
 import type { Language } from "../../localization/language";
 /** Presentations of the same sourced question; grading never changes. */
-export type Activity = "quiz" | "word" | "blank" | "truefalse";
-export type StageActivity = Activity | "mixed";
+export type Activity =
+  "quiz" | "word" | "blank" | "truefalse" | "order" | "match";
+export type StageActivity =
+  Exclude<Activity, "order" | "match"> | "puzzle" | "mixed";
+/** Activities that can be played on their own, outside the journey. */
+export const freeActivities = ["word", "blank", "truefalse", "puzzle"] as const;
+export type FreeActivity = (typeof freeActivities)[number];
 export interface ActivityQuestion {
   id: string;
   options: readonly string[];
   correct: number;
   explanation: string;
 }
-/** Every ten stages: 3 fill-in, 5 true/false, 7 letter puzzle, 10 mixed final. */
+/** Every ten stages: 3 fill-in, 5 true/false, 7 letters, 9 match and order, 10 final. */
 export function stageActivity(stage: number): StageActivity {
   return (
-    ({ 3: "blank", 5: "truefalse", 7: "word", 0: "mixed" } as const)[
-      (stage % 10) as 0 | 3 | 5 | 7
-    ] ?? "quiz"
+    (
+      {
+        3: "blank",
+        5: "truefalse",
+        7: "word",
+        9: "puzzle",
+        0: "mixed",
+      } as const
+    )[(stage % 10) as 0 | 3 | 5 | 7 | 9] ?? "quiz"
   );
 }
 const LETTERS = /^\p{L}{3,9}$/u;
@@ -51,17 +63,42 @@ export function hashText(text: string) {
 }
 /** Falls back to four options whenever a question cannot carry the activity. */
 export function questionActivity(
-  stage: StageActivity,
+  stage: StageActivity | Activity,
   index: number,
   q: ActivityQuestion,
 ): Activity {
+  const puzzle = puzzleKind(q.id);
+  if (puzzle) return puzzle;
   const wanted =
     stage === "mixed"
       ? (["quiz", "truefalse", "word", "blank"] as const)[index % 4]!
-      : stage;
+      : stage === "puzzle"
+        ? "word"
+        : stage;
   if (wanted === "word" && !wordEligible(q)) return "quiz";
   if (wanted === "blank" && !blankSentence(q)) return "quiz";
   return wanted;
+}
+const ORDER_SPLIT = /\s[→←]\s/u;
+/** Items of an ordering puzzle, first to last, read from its answer text. */
+export const orderItems = (q: ActivityQuestion) =>
+  (q.options[q.correct] ?? "").split(ORDER_SPLIT);
+export const matchPairs = (q: ActivityQuestion) =>
+  (q.options[q.correct] ?? "")
+    .split(" · ")
+    .map((pair) => pair.split(" = ") as [string, string]);
+/** A stable arrangement that is never already solved. */
+export function arrange(count: number, key: string) {
+  const list = Array.from({ length: count }, (_, i) => i);
+  let seed = hashText(key);
+  for (let i = count - 1; i > 0; i--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const j = Math.floor((seed / 4294967296) * (i + 1));
+    [list[i], list[j]] = [list[j]!, list[i]!];
+  }
+  return list.every((value, i) => value === i)
+    ? [...list.slice(1), list[0]!]
+    : list;
 }
 /** The statement under test: the real answer or a stable wrong option. */
 export function trueFalseOption(q: ActivityQuestion) {

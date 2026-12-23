@@ -16,9 +16,9 @@ import { useGame } from "../../storage/GameProvider";
 import { colors as c, useTheme } from "../../theme/tokens";
 function trueFalse(game: GameRecord, id: string, question: ActivityQuestion) {
   return (
-    !!game.journey &&
+    (!!game.journey || !!game.activity) &&
     questionActivity(
-      stageActivity(game.journey.stage),
+      game.journey ? stageActivity(game.journey.stage) : game.activity!,
       game.questionIds.indexOf(id),
       question,
     ) === "truefalse"

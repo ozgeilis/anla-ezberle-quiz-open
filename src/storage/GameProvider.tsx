@@ -32,13 +32,15 @@ import {
   Mode,
   Session,
 } from "../domain/game/engine";
-import { canRescue, rescueQuestion } from "../domain/journey/rescue";
+import type { FreeActivity } from "../domain/journey/activities";
+import { canRescue } from "../domain/journey/rescue";
 import {
   appendGame,
   emptyData,
   parseData,
   Profile,
   STORAGE_KEY,
+  validRecord,
   StoredData,
 } from "./schema";
 
@@ -62,6 +64,7 @@ interface GameContext {
       allowReplay?: boolean;
       quickPlay?: boolean;
       journeyStage?: number;
+      activity?: FreeActivity;
     },
   ) => boolean;
   startError: string | null;
@@ -75,7 +78,10 @@ interface GameContext {
   finish: () => Promise<void>;
   saveResult: () => Promise<void>;
   /** Records the single last question of the shown journey result. */
-  rescueResult: (optionId: string | null) => Promise<boolean>;
+  rescueResult: (
+    questionId: string,
+    optionId: string | null,
+  ) => Promise<boolean>;
   updateShowcase: (ids: string[]) => Promise<boolean>;
   updateProfile: (profile: Partial<Profile>) => Promise<boolean>;
   retryRead: () => Promise<void>;
@@ -177,7 +183,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
           value.questionOpenedAt,
           undefined,
           0,
-          questionLimitMs(value.timingVersion),
+          questionLimitMs(value.timingVersion, value.questionIds[value.cursor]),
         );
         setQuestionClock(clockRef.current);
       }
@@ -200,6 +206,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
         allowReplay?: boolean;
         quickPlay?: boolean;
         journeyStage?: number;
+        activity?: FreeActivity;
       },
     ) => {
       if (!ready || sessionRef.current) return false;
@@ -230,6 +237,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
           allowReplay: options?.allowReplay,
           quickPlay: options?.quickPlay,
           journeyStage: options?.journeyStage,
+          activity: options?.activity,
         });
         if (resultRef.current) roundLanguages.forget(resultRef.current.id);
         roundLanguages.bind(created.id, language);
@@ -320,15 +328,14 @@ export function GameProvider({ children }: React.PropsWithChildren) {
     await commit((current) => appendGame(current, completed));
     setSaving(false);
   };
-  const rescueResult = async (optionId: string | null) => {
+  const rescueResult = async (questionId: string, optionId: string | null) => {
     const current = resultRef.current;
     if (!current || !canRescue(current)) return false;
-    const question = rescueQuestion(current, CONTENT_CHANNEL);
-    if (!question) return false;
     const updated: GameRecord = {
       ...current,
-      rescue: { questionId: question.id, optionId, at: Date.now() },
+      rescue: { questionId, optionId, at: Date.now() },
     };
+    if (!validRecord(updated)) return false;
     const saved = await commit((data) => ({
       ...data,
       games: data.games.map((g) =>

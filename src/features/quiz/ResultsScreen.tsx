@@ -97,21 +97,11 @@ export function ResultsScreen() {
         playCategory: result.playCategory,
         quickPlay: result.quickPlay,
         journeyStage: result.journey?.stage,
+        activity: result.activity,
       },
     );
     if (started) router.replace("/quiz");
-    else
-      router.replace({
-        pathname: "/categories",
-        params: {
-          ...(result.playCategory ? { playCategory: result.playCategory } : {}),
-          ...(result.learningTopic
-            ? { topic: result.learningTopic }
-            : { category: result.focus ?? "mixed" }),
-          ...(result.stage ? { stage: result.stage } : {}),
-          ...(result.difficulty ? { difficulty: result.difficulty } : {}),
-        },
-      });
+    else router.replace("/");
   };
   const exit = (navigate: () => void) =>
     leaveResults(

@@ -1,4 +1,4 @@
-import { questionById } from "../../content/questions";
+import { journeyQuestion } from "../../content/puzzles/lookup";
 import type { GameRecord } from "../game/engine";
 import { gameQuestion } from "../../content/questions/registry";
 import {
@@ -20,7 +20,7 @@ export function journeyGameStars(game: GameRecord) {
   const rescued =
     !!game.rescue &&
     game.rescue.optionId !== null &&
-    questionById.get(game.rescue.questionId)?.correctOptionId ===
+    journeyQuestion(game.rescue.questionId)?.correctOptionId ===
       game.rescue.optionId;
   return Math.max(journeyStars(journeyCorrect(game)), rescued ? 1 : 0);
 }

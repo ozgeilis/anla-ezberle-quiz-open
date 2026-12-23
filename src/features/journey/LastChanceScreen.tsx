@@ -34,12 +34,10 @@ function LastQuestion({ game }: { game: GameRecord }) {
     theme = useTheme(),
     router = useRouter(),
     { play } = useSound(),
-    { rescueResult, questionLanguage } = useGame();
-  const [clock] = useState(
-    () => new QuestionClock(Date.now(), undefined, 0, questionLimitMs(2)),
-  );
+    { rescueResult, questionLanguage, data } = useGame();
+  const [history] = useState(() => data.games);
   const question = useMemo(() => {
-    const canonical = rescueQuestion(game, CONTENT_CHANNEL)!;
+    const canonical = rescueQuestion(game, history, CONTENT_CHANNEL)!;
     const local = localizeQuestion(canonical, questionLanguage, 74);
     const shift = hashText(game.id) % 4;
     const options = local.options.map(
@@ -53,7 +51,16 @@ function LastQuestion({ game }: { game: GameRecord }) {
       correct: options.findIndex((o) => o.id === canonical.correctOptionId),
       explanation: local.explanation,
     };
-  }, [game, questionLanguage]);
+  }, [game, history, questionLanguage]);
+  const [clock] = useState(
+    () =>
+      new QuestionClock(
+        Date.now(),
+        undefined,
+        0,
+        questionLimitMs(2, question.id),
+      ),
+  );
   const activity = questionActivity(
     rescueActivity(game.journey!.stage),
     0,
@@ -64,7 +71,9 @@ function LastQuestion({ game }: { game: GameRecord }) {
   const [saved, setSaved] = useState<boolean | null>(null);
   const save = async (option: number) => {
     setSaved(null);
-    setSaved(await rescueResult(question.optionIds[option] ?? null));
+    setSaved(
+      await rescueResult(question.id, question.optionIds[option] ?? null),
+    );
   };
   const answer = (option: number) => {
     if (chosen !== undefined) return;

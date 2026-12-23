@@ -7,6 +7,8 @@ import { sourceAuditConceptKey } from "../../content/questions/source-audit-conc
 function computeConceptKeys(
   q: Pick<Question, "id" | "question" | "conceptGroup" | "categoryId">,
 ): string[] {
+  // Puzzles share a prompt; only the authored fact set identifies them.
+  if (q.id.startsWith("pz-")) return [`concept:${q.id}`];
   const prompt = q.question.normalize("NFKC").toLocaleLowerCase("tr-TR");
   const normalizedText = prompt.replace(/[\s\p{P}\p{S}]+/gu, " ").trim();
   const keys = [`concept:${q.conceptGroup}`, `text:${normalizedText}`];

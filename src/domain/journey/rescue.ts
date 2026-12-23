@@ -1,8 +1,11 @@
 import {
   playableQuestions,
-  questionById,
+  type Question,
   type ContentChannel,
 } from "../../content/questions";
+import { puzzles } from "../../content/puzzles";
+import { journeyQuestion } from "../../content/puzzles/lookup";
+import { unseenQuestionPool } from "../game/history";
 import type { GameRecord } from "../game/engine";
 import {
   hashText,
@@ -32,16 +35,23 @@ export function canRescue(game: GameRecord) {
 /** The last question keeps the activity of its stage; the finale uses letters. */
 export function rescueActivity(stage: number): Activity {
   const activity = stageActivity(stage);
+  if (activity === "puzzle") return "match";
   return activity === "mixed" ? "word" : activity;
 }
-/** Stable per attempt and never one of the ten questions just played. */
-export function rescueQuestion(game: GameRecord, channel?: ContentChannel) {
+/** Stable per attempt, and new to the player while anything new is left. */
+export function rescueQuestion(
+  game: GameRecord,
+  history: readonly GameRecord[],
+  channel?: ContentChannel,
+) {
   if (!game.journey) return undefined;
   const activity = rescueActivity(game.journey.stage);
   const levels = new Set(
-    game.questionIds.map((id) => questionById.get(id)?.difficulty),
+    game.questionIds.map((id) => journeyQuestion(id)?.difficulty),
   );
-  const pool = playableQuestions(channel).filter(
+  const bank: readonly Question[] =
+    activity === "match" ? puzzles : playableQuestions(channel);
+  const all = bank.filter(
     (q) =>
       levels.has(q.difficulty) &&
       !game.questionIds.includes(q.id) &&
@@ -52,5 +62,7 @@ export function rescueQuestion(game: GameRecord, channel?: ContentChannel) {
         explanation: q.explanation,
       }) === activity,
   );
+  const unseen = unseenQuestionPool(all, history);
+  const pool = unseen.length ? unseen : all;
   return pool[hashText(`rescue:${game.id}`) % pool.length];
 }

@@ -19,7 +19,14 @@ import {
 import { selectionConceptKeys } from "./concepts";
 import { quickPlayCounts } from "./quick-play";
 import { rewardSummary } from "../scoring/rewards";
-import { unseenQuestionPool } from "./history";
+import {
+  recentlyUnseenPool,
+  seenQuestions,
+  unseenQuestionPool,
+} from "./history";
+import { activityPool, freshJourneyQuestions } from "../journey/fresh";
+import { freeActivities, type FreeActivity } from "../journey/activities";
+import { puzzles } from "../../content/puzzles";
 import {
   PLAY_CATEGORY_VERSION,
   type PlayCategoryVersion,
@@ -56,6 +63,8 @@ export interface Answer {
 }
 export interface Session extends GameContent {
   journey?: JourneyRef;
+  /** A round of one activity, open to the whole bank. */
+  activity?: FreeActivity;
   quickPlay?: true;
   timingVersion?: TimingVersion;
   questionOpenedAt?: number;
@@ -445,6 +454,71 @@ export function selectStageQuestions(
 }
 
 let sequence = 0;
+function canFillQuickPlay(pool: readonly Question[], counts: DifficultyCounts) {
+  try {
+    selectQuickPlayQuestions(pool, counts, [], () => 0.5);
+    return true;
+  } catch {
+    return false;
+  }
+}
+function activityQuestions(
+  activity: FreeActivity,
+  available: readonly Question[],
+  history: readonly GameRecord[],
+  random: () => number,
+) {
+  const draw = (fitting: readonly Question[], size: number) => {
+    const pick = (pool: readonly Question[]) =>
+      independentQuestions(shuffle(pool, random), undefined, size);
+    const chosen =
+      pick(unseenQuestionPool(fitting, history)) ??
+      pick(recentlyUnseenPool(fitting, history, (p) => pick(p) !== null));
+    if (!chosen) throw new Error("Bu oyun türü şu anda başlatılamıyor.");
+    return chosen;
+  };
+  if (activity !== "puzzle") return draw(activityPool(activity, available), 10);
+  // Three short letter puzzles between seven longer ones.
+  const long = draw(puzzles, 7),
+    short = draw(activityPool("word", available), 3);
+  return [
+    ...long.slice(0, 2),
+    short[0]!,
+    ...long.slice(2, 4),
+    short[1]!,
+    ...long.slice(4, 6),
+    short[2]!,
+    long[6]!,
+  ];
+}
+/** Same shared daily set, with only this player's repeats swapped out. */
+function withoutRepeats(
+  chosen: readonly Question[],
+  pool: readonly Question[],
+  history: readonly GameRecord[],
+  random: () => number,
+) {
+  const seen = seenQuestions(history);
+  const result = [...chosen];
+  chosen.forEach((q, i) => {
+    if (!seen(q)) return;
+    const others = new Set(
+      result.flatMap((o, j) => (j === i ? [] : selectionConceptKeys(o))),
+    );
+    const next = shuffle(
+      pool.filter(
+        (o) =>
+          o.categoryId === q.categoryId &&
+          o.difficulty === q.difficulty &&
+          !seen(o) &&
+          selectionConceptKeys(o).every((k) => !others.has(k)),
+      ),
+      random,
+    )[0];
+    if (next) result[i] = next;
+  });
+  return result;
+}
 export function assessFreshRound(
   pool: readonly Question[],
   options: { difficulty?: Difficulty; stage?: GameStage },
@@ -493,6 +567,7 @@ export function createSession(
     allowReplay?: boolean;
     quickPlay?: boolean;
     journeyStage?: number;
+    activity?: FreeActivity;
   } = {},
 ): Session {
   if (
@@ -566,6 +641,19 @@ export function createSession(
       options.journeyStage > journeyProgress(options.history ?? []).unlocked)
   )
     throw new Error("Bu yolculuk aşaması henüz açılamıyor.");
+  if (
+    options.activity !== undefined &&
+    (!freeActivities.includes(options.activity) ||
+      mode !== "mixed" ||
+      focus ||
+      options.quickPlay ||
+      options.stage ||
+      options.difficulty ||
+      options.learningTopic ||
+      options.playCategory ||
+      options.journeyStage !== undefined)
+  )
+    throw new Error("Bu oyun türü şu anda başlatılamıyor.");
   const available = playableQuestions(options.channel);
   const subjectQuestions = options.playCategory
     ? categoryPool(available, options.playCategory)
@@ -575,37 +663,35 @@ export function createSession(
   const quickCounts = options.quickPlay
     ? quickPlayCounts(rewardSummary(options.history ?? []))
     : undefined;
-  const status = journey
-    ? { exhausted: false }
-    : quickCounts
-      ? {
-          exhausted: (() => {
-            try {
-              selectQuickPlayQuestions(
-                unseenQuestionPool(subjectQuestions, options.history ?? []),
-                quickCounts,
-                [],
-                () => 0.5,
-              );
-              return false;
-            } catch {
-              return true;
-            }
-          })(),
-        }
-      : !key && options.history?.length
-        ? assessFreshRound(subjectQuestions, options, options.history)
-        : { exhausted: false };
-  if (quickCounts && status.exhausted && !options.allowReplay)
-    throw new Error(
-      "Bu seviyede dört kategoriden yeterli bağımsız yeni soru kalmadı. Kategori ve zorluk seçerek devam edebilirsin.",
-    );
-  if (!key && status.exhausted && !options.allowReplay)
+  const status =
+    journey || options.activity
+      ? { exhausted: false }
+      : quickCounts
+        ? {
+            exhausted: !canFillQuickPlay(
+              unseenQuestionPool(subjectQuestions, options.history ?? []),
+              quickCounts,
+            ),
+          }
+        : !key && options.history?.length
+          ? assessFreshRound(subjectQuestions, options, options.history)
+          : { exhausted: false };
+  if (!key && !quickCounts && status.exhausted && !options.allowReplay)
     throw new NewQuestionsExhaustedError();
-  const replay = !key && status.exhausted && options.allowReplay === true;
-  const allQuestions =
-    key || replay
-      ? subjectQuestions
+  // Quick Play never stops: once everything is new to nobody, the questions
+  // of the most recent rounds stay out for as long as the bank allows.
+  const replay =
+    !key &&
+    status.exhausted &&
+    (options.allowReplay === true || quickCounts !== undefined);
+  const allQuestions = key
+    ? subjectQuestions
+    : replay
+      ? recentlyUnseenPool(subjectQuestions, options.history ?? [], (p) =>
+          quickCounts
+            ? canFillQuickPlay(p, quickCounts)
+            : assessFreshRound(p, options).canStart,
+        )
       : unseenQuestionPool(subjectQuestions, options.history ?? []);
   // Preserve the fixed daily selection and legacy focus quotas. Mixed rounds
   // may use any ten fresh independent facts when old broad quotas are exhausted.
@@ -626,41 +712,49 @@ export function createSession(
     }
   };
   const pool = journey
-    ? journey.questionIds.map((id) => {
-        const question = available.find((q) => q.id === id);
-        if (!question)
-          throw new Error(
-            "Yolculuk sorusu bu içerik kanalında kullanılamıyor.",
-          );
-        return question;
-      })
-    : quickCounts
-      ? selectQuickPlayQuestions(
-          allQuestions,
-          quickCounts,
-          options.recentIds,
+    ? freshJourneyQuestions(journey, available, options.history ?? [])
+    : options.activity
+      ? activityQuestions(
+          options.activity,
+          available,
+          options.history ?? [],
           random,
         )
-      : options.stage
-        ? selectStageQuestions(
+      : quickCounts
+        ? selectQuickPlayQuestions(
             allQuestions,
-            options.stage,
+            quickCounts,
             options.recentIds,
             random,
           )
-        : options.difficulty
-          ? selectDifficultyQuestions(
+        : options.stage
+          ? selectStageQuestions(
               allQuestions,
-              options.difficulty,
+              options.stage,
               options.recentIds,
               random,
-              mode === "focus" ? focus : undefined,
             )
-          : mixedSelection();
+          : options.difficulty
+            ? selectDifficultyQuestions(
+                allQuestions,
+                options.difficulty,
+                options.recentIds,
+                random,
+                mode === "focus" ? focus : undefined,
+              )
+            : key
+              ? withoutRepeats(
+                  mixedSelection(),
+                  available,
+                  options.history ?? [],
+                  random,
+                )
+              : mixedSelection();
   return {
     ...(journey
       ? { journey: { version: JOURNEY_VERSION, stage: journey.id } }
       : {}),
+    ...(options.activity ? { activity: options.activity } : {}),
     ...(options.quickPlay ? { quickPlay: true as const } : {}),
     ...(options.playCategory
       ? {
@@ -716,7 +810,7 @@ export function answerQuestion(
     session.timingVersion !== undefined &&
     now >=
       (session.questionOpenedAt ?? Infinity) +
-        questionLimitMs(session.timingVersion)
+        questionLimitMs(session.timingVersion, id)
   )
     return expireQuestion(session, now);
   if (
@@ -749,7 +843,7 @@ export function expireQuestion(session: Session, now = Date.now()): Session {
     session.timingVersion === undefined ||
     !id ||
     openedAt === undefined ||
-    now < openedAt + questionLimitMs(session.timingVersion) ||
+    now < openedAt + questionLimitMs(session.timingVersion, id) ||
     session.answers.some((a) => a.questionId === id)
   )
     return session;
@@ -763,7 +857,7 @@ export function expireQuestion(session: Session, now = Date.now()): Session {
         timedOut: true,
         openedAt,
         at: Math.max(
-          openedAt + questionLimitMs(session.timingVersion),
+          openedAt + questionLimitMs(session.timingVersion, id),
           session.answers.at(-1)?.at ?? 0,
         ),
       },

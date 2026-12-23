@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join } from "node:path";
-import { questionById } from "../src/content/questions";
+import { journeyQuestion } from "../src/content/puzzles/lookup";
 import { gameQuestion } from "../src/content/questions/registry";
 import {
   advanceQuestion,
@@ -14,9 +14,13 @@ import {
 } from "../src/domain/game/engine";
 import {
   letterPuzzle,
+  matchPairs,
+  orderItems,
   questionActivity,
   stageActivity,
 } from "../src/domain/journey/activities";
+import { playableQuestions } from "../src/content/questions";
+import { freshJourneyQuestions } from "../src/domain/journey/fresh";
 import { journeyStage } from "../src/domain/journey/catalog";
 import { rescueQuestion } from "../src/domain/journey/rescue";
 import { localizeQuestion } from "../src/localization/questions/catalog";
@@ -56,8 +60,10 @@ for (const [stage, misses] of [
   [3, 0],
   [5, 0],
   [7, 5],
+  [9, 0],
   [10, 0],
 ] as const) {
+  const saved = progressTo(stage);
   const context = await browser.newContext({
     locale: "tr-TR",
     viewport: { width: 390, height: 844 },
@@ -68,7 +74,7 @@ for (const [stage, misses] of [
     ([key, value]: string[]) => {
       if (!localStorage.getItem(key!)) localStorage.setItem(key!, value!);
     },
-    [STORAGE_KEY, progressTo(stage)],
+    [STORAGE_KEY, saved],
   );
   const page = await context.newPage(),
     errors: string[] = [];
@@ -79,7 +85,7 @@ for (const [stage, misses] of [
   await page.screenshot({ path: join(root, `map-${stage}.png`) });
   await page.getByRole("button", { name: "Başla", exact: true }).click();
   const reply = async (id: string, kind: string, right: boolean) => {
-    const q = localizeQuestion(questionById.get(id)!, "tr", 74);
+    const q = localizeQuestion(journeyQuestion(id)!, "tr", 74);
     const view = {
       id,
       options: q.options.map((o) => o.text),
@@ -108,6 +114,16 @@ for (const [stage, misses] of [
         }
         if (!right && attempt < 2) await page.waitForTimeout(550);
       }
+    } else if (kind === "order") {
+      for (const item of orderItems(view))
+        await page.getByRole("button", { name: item, exact: true }).click();
+    } else if (kind === "match") {
+      const box = page.getByTestId("activity-match");
+      for (const [n, [a, b]] of matchPairs(view).entries()) {
+        if (n === 2) await page.screenshot({ path: join(root, "match.png") });
+        await box.getByRole("button", { name: a, exact: true }).first().click();
+        await box.getByRole("button", { name: b, exact: true }).last().click();
+      }
     } else if (kind === "truefalse") {
       // The app shuffles options; read the statement that is actually shown.
       const shown = await page.getByTestId("activity-truefalse").innerText();
@@ -129,15 +145,25 @@ for (const [stage, misses] of [
         .click();
     }
   };
-  for (const [i, id] of journeyStage(stage)!.questionIds.entries()) {
-    const q = localizeQuestion(questionById.get(id)!, "tr", 74);
+  const planned = freshJourneyQuestions(
+    journeyStage(stage)!,
+    playableQuestions("prototype"),
+    JSON.parse(saved).games,
+  );
+  for (const [i, { id }] of planned.entries()) {
+    const q = localizeQuestion(journeyQuestion(id)!, "tr", 74);
     const kind = questionActivity(stageActivity(stage), i, {
       id,
       options: q.options.map((o) => o.text),
       correct: q.options.findIndex((o) => o.id === q.correctOptionId),
       explanation: q.explanation,
     });
+    await page
+      .getByText(`Soru ${i + 1} / 10`, { exact: true })
+      .waitFor({ timeout: 60_000 });
     await page.getByText(q.question, { exact: true }).waitFor();
+    if (kind === "order" && i === 2)
+      await page.screenshot({ path: join(root, "order.png") });
     if (i === 1)
       await page.screenshot({ path: join(root, `play-${stage}.png`) });
     await reply(id, kind, i >= misses);
@@ -148,15 +174,16 @@ for (const [stage, misses] of [
   if (misses) {
     await page.waitForTimeout(700);
     await page.screenshot({ path: join(root, "last-chance-offer.png") });
-    const stored = async () =>
+    const storedGames = async () =>
       JSON.parse(
         await page.evaluate(
           (k: string) => localStorage.getItem(k)!,
           STORAGE_KEY,
         ),
-      ).games.at(-1);
+      ).games;
+    const stored = async () => (await storedGames()).at(-1);
     const game = await stored();
-    const asked = rescueQuestion(game, "prototype")!;
+    const asked = rescueQuestion(game, await storedGames(), "prototype")!;
     await page.getByRole("button", { name: "Son Hakkını Kullan" }).click();
     await page.getByTestId("last-chance").waitFor();
     await page.screenshot({ path: join(root, "last-chance.png") });
@@ -183,4 +210,25 @@ for (const [stage, misses] of [
   console.log(`stage ${stage} ${stageActivity(stage)}: ok`);
   await context.close();
 }
+// Every home game opens a round of its own with no subject to choose.
+const context = await browser.newContext({
+  locale: "tr-TR",
+  viewport: { width: 390, height: 844 },
+});
+await setup().install(context);
+const page = await context.newPage();
+for (const name of [
+  "Harf Bulmacası",
+  "Boşluk Doldurma",
+  "Doğru / Yanlış",
+  "Eşleştir ve Sırala",
+]) {
+  await page.goto(origin, { waitUntil: "networkidle" });
+  await page.getByRole("button", { name, exact: true }).click();
+  await page.getByText(name, { exact: true }).last().waitFor();
+  await page.getByText("Soru 1 / 10", { exact: true }).waitFor();
+}
+assert.equal(await page.getByText("Kategoriler", { exact: true }).count(), 0);
+console.log("home games: ok");
+await context.close();
 await browser.close();

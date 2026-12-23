@@ -1,0 +1,7 @@
+import { questionById } from "../questions";
+import type { Question } from "../questions/model";
+import { puzzleById } from ".";
+/** Bank questions and journey puzzles share one ID space. */
+export function journeyQuestion(id: string): Question | undefined {
+  return questionById.get(id) ?? puzzleById.get(id);
+}

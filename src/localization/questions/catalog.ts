@@ -151,6 +151,7 @@ import quran from "./en-sample-quran.json";
 import prophets from "./en-sample-prophets.json";
 import history from "./en-sample-history.json";
 import general from "./en-sample-general.json";
+import { puzzleById } from "../../content/puzzles";
 import type { Language } from "../language";
 import type { Question } from "../../content/questions/model";
 import type { OnlineQuestion } from "../../features/online/types";
@@ -411,6 +412,19 @@ export function localizeQuestion(
   allowDraft = false,
 ): Question {
   if (language === "tr") return source;
+  const puzzle = puzzleById.get(source.id);
+  if (puzzle) {
+    const local = puzzle.locales[language];
+    return {
+      ...puzzle,
+      question: local.question,
+      explanation: local.explanation,
+      options: puzzle.options.map((option, i) => ({
+        ...option,
+        text: local.options[i]!,
+      })) as unknown as Question["options"],
+    };
+  }
   const value = translation(source, bankVersion, allowDraft);
   return {
     ...source,

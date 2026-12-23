@@ -1,3 +1,4 @@
+import { journeyQuestion } from "../../content/puzzles/lookup";
 import manifest from "../../content/journey-v1.json";
 export const JOURNEY_VERSION = 1 as const;
 export const JOURNEY_SIZE = 100;
@@ -17,14 +18,17 @@ export function validJourneyRef(value: unknown): value is JourneyRef {
     !!journeyStage(ref.stage)
   );
 }
+const stageQuestions = new Set(manifest.stages.flatMap((s) => s.questionIds));
+export const isStageQuestion = (id: string) => stageQuestions.has(id);
+/** Repeats are swapped for new questions, so only the shape is fixed. */
 export function matchesJourneyManifest(
   ref: JourneyRef,
   ids: readonly string[],
 ) {
-  const stage = journeyStage(ref.stage);
   return (
-    !!stage &&
+    !!journeyStage(ref.stage) &&
     ids.length === 10 &&
-    stage.questionIds.every((id, i) => ids[i] === id)
+    new Set(ids).size === 10 &&
+    ids.every((id) => !!journeyQuestion(id))
   );
 }

@@ -1,4 +1,4 @@
-import { HomeTopics } from "./HomeTopics";
+import { HomeGames } from "./HomeGames";
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useState } from "react";
 import { ScrollView, View, useWindowDimensions } from "react-native";
@@ -93,7 +93,7 @@ export function HomeScreen() {
               onPress={() => router.push("/live")}
             />
           </View>
-          <HomeTopics />
+          <HomeGames />
           <View style={{ gap: 8 }}>
             <Txt size={18} weight="semibold" accessibilityRole="header">
               {t("home.progress")}

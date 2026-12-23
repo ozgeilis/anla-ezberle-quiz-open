@@ -285,7 +285,9 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
   const journey = demo ? undefined : session.journey;
   const activity = journey
     ? questionActivity(stageActivity(journey.stage), session.cursor, question)
-    : "quiz";
+    : !demo && session.activity
+      ? questionActivity(session.activity, session.cursor, question)
+      : "quiz";
   const score =
     session.answers.filter(
       (a) => gameQuestion(session, a.questionId)?.correct === a.option,
@@ -311,7 +313,9 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
               ? t("quiz.demo.player", { slot: role === "a" ? "A" : "B" })
               : journey
                 ? `${t("journey.stage", { stage: journey.stage })} · ${t(`activity.${stageActivity(journey.stage)}`)}`
-                : t("quiz.subtitle")}
+                : session.activity
+                  ? t(`activity.${session.activity}`)
+                  : t("quiz.subtitle")}
           </Txt>
           <IconButton
             name="x"

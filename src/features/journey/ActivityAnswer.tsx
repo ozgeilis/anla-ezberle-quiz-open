@@ -4,7 +4,10 @@ import { Icon, Tap, Txt, useReducedMotion } from "../../components/ui";
 import type { IconName } from "../../components/ui/primitives";
 import {
   blankSentence,
+  arrange,
   letterPuzzle,
+  matchPairs,
+  orderItems,
   trueFalseAnswer,
   trueFalseOption,
   type Activity,
@@ -26,6 +29,7 @@ export const activityLook: Record<
   word: { icon: "grid", color: "#6A48F0" },
   blank: { icon: "edit-3", color: "#E8402E" },
   truefalse: { icon: "check-square", color: "#2F62D9" },
+  puzzle: { icon: "link", color: "#0A8F5B" },
   mixed: { icon: "award", color: "#D98200" },
 };
 const TRIES = 3;
@@ -50,6 +54,10 @@ export function ActivityAnswer({
     );
   if (activity === "blank")
     return <FillBlank {...{ question, chosen, disabled, onAnswer }} />;
+  if (activity === "order")
+    return <OrderItems {...{ question, chosen, disabled, onAnswer }} />;
+  if (activity === "match")
+    return <MatchPairs {...{ question, chosen, disabled, onAnswer }} />;
   return <TrueFalse {...{ question, chosen, disabled, onAnswer }} />;
 }
 type Props = Omit<
@@ -392,6 +400,272 @@ function TrueFalse({ question, chosen, disabled, onAnswer }: Props) {
           })}
         </Txt>
       )}
+    </View>
+  );
+}
+
+/** Remaining tries, shared by the puzzles that allow a slip. */
+function Tries({ count }: { count: number }) {
+  const { t } = useLanguage(),
+    theme = useTheme();
+  return (
+    <View
+      accessible
+      accessibilityLabel={t("activity.word.tries", { count })}
+      style={{ flexDirection: "row", justifyContent: "center", gap: 6 }}
+    >
+      {Array.from({ length: TRIES }, (_, i) => (
+        <View
+          key={i}
+          style={{
+            width: 12,
+            height: 12,
+            borderRadius: 6,
+            backgroundColor: i < count ? "#F0533F" : theme.track,
+          }}
+        />
+      ))}
+    </View>
+  );
+}
+/** Tap the items in turn; a right tap settles into its numbered place. */
+function OrderItems({ question, chosen, disabled, onAnswer }: Props) {
+  const theme = useTheme(),
+    { t } = useLanguage(),
+    { play } = useSound();
+  const items = useMemo(() => orderItems(question), [question]);
+  const shown = useMemo(
+    () => arrange(items.length, `order:${question.id}`),
+    [items, question.id],
+  );
+  const [placed, setPlaced] = useState(0),
+    [tries, setTries] = useState(TRIES),
+    [slip, setSlip] = useState<number | null>(null);
+  const done = chosen !== undefined;
+  const settled = done ? items.length : placed;
+  const tap = (item: number) => {
+    if (item === placed) {
+      setSlip(null);
+      setPlaced(placed + 1);
+      if (placed + 1 === items.length) onAnswer(question.correct);
+      else play("select");
+      return;
+    }
+    const left = tries - 1;
+    setTries(left);
+    setSlip(item);
+    if (left) play("wrong");
+    else onAnswer((question.correct + 1) % 4);
+  };
+  const green = homeTile("teal", theme.dark),
+    red = homeTile("coral", theme.dark);
+  return (
+    <View testID="activity-order" style={{ gap: 14 }}>
+      <View style={{ gap: 8 }}>
+        {items.map((item, i) => (
+          <View
+            key={i}
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 12,
+              minHeight: 50,
+              paddingHorizontal: 12,
+              paddingVertical: 8,
+              borderRadius: 16,
+              borderWidth: 2,
+              borderStyle: i < settled ? "solid" : "dashed",
+              borderColor: i < settled ? green.edge : theme.border,
+              backgroundColor: i < settled ? green.fill : "transparent",
+            }}
+          >
+            <View
+              style={{
+                width: 28,
+                height: 28,
+                borderRadius: 14,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: i < settled ? "#0A8F5B" : theme.panel,
+              }}
+            >
+              <Txt
+                size={15}
+                weight="bold"
+                maxFontSizeMultiplier={1.2}
+                color={i < settled ? "#FFFFFF" : theme.muted}
+              >
+                {i + 1}
+              </Txt>
+            </View>
+            <Txt
+              size={16}
+              weight="bold"
+              color={green.ink}
+              accessibilityLabel={
+                i < settled ? item : t("activity.place", { position: i + 1 })
+              }
+              style={{ flex: 1 }}
+            >
+              {i < settled ? item : ""}
+            </Txt>
+          </View>
+        ))}
+      </View>
+      {!done && (
+        <>
+          <View
+            style={{
+              flexDirection: "row",
+              flexWrap: "wrap",
+              justifyContent: "center",
+              gap: 10,
+            }}
+          >
+            {shown
+              .filter((item) => item >= placed)
+              .map((item) => (
+                <Tap
+                  key={item}
+                  label={items[item]!}
+                  disabled={disabled}
+                  sound={false}
+                  onPress={() => tap(item)}
+                  style={{
+                    minHeight: 50,
+                    paddingHorizontal: 16,
+                    paddingVertical: 11,
+                    borderRadius: 18,
+                    borderBottomWidth: 4,
+                    justifyContent: "center",
+                    borderColor: slip === item ? red.edge : "#067046",
+                    backgroundColor: slip === item ? red.fill : "#0A8F5B",
+                  }}
+                >
+                  <Txt
+                    size={16}
+                    weight="bold"
+                    color={slip === item ? red.ink : "#FFFFFF"}
+                    style={{ textAlign: "center" }}
+                  >
+                    {items[item]}
+                  </Txt>
+                </Tap>
+              ))}
+          </View>
+          <Tries count={tries} />
+        </>
+      )}
+    </View>
+  );
+}
+const pairTones = ["teal", "violet", "gold", "blue"] as const;
+/** Pick one side, then the other; a found pair takes a colour of its own. */
+function MatchPairs({ question, chosen, disabled, onAnswer }: Props) {
+  const theme = useTheme(),
+    { t } = useLanguage(),
+    { play } = useSound();
+  const pairs = useMemo(() => matchPairs(question), [question]);
+  const sides = useMemo(
+    () =>
+      [
+        arrange(pairs.length, `left:${question.id}`),
+        arrange(pairs.length, `right:${question.id}`),
+      ] as const,
+    [pairs, question.id],
+  );
+  const [found, setFound] = useState<number[]>([]),
+    [tries, setTries] = useState(TRIES),
+    [picked, setPicked] = useState<{ side: 0 | 1; pair: number } | null>(null),
+    [slip, setSlip] = useState<number | null>(null);
+  const done = chosen !== undefined;
+  const tap = (side: 0 | 1, pair: number) => {
+    setSlip(null);
+    if (!picked || picked.side === side) {
+      setPicked({ side, pair });
+      play("select");
+      return;
+    }
+    setPicked(null);
+    if (picked.pair === pair) {
+      const next = [...found, pair];
+      setFound(next);
+      if (next.length === pairs.length) onAnswer(question.correct);
+      else play("correct");
+      return;
+    }
+    const left = tries - 1;
+    setTries(left);
+    setSlip(pair * 2 + side);
+    if (left) play("wrong");
+    else onAnswer((question.correct + 1) % 4);
+  };
+  const red = homeTile("coral", theme.dark);
+  return (
+    <View testID="activity-match" style={{ gap: 16 }}>
+      <View style={{ flexDirection: "row", gap: 10 }}>
+        {([0, 1] as const).map((side) => (
+          <View key={side} style={{ flex: side ? 1.35 : 1, gap: 10 }}>
+            {(done ? pairs.map((_, i) => i) : sides[side]).map((pair) => {
+              const matched = done || found.includes(pair),
+                active = picked?.side === side && picked.pair === pair,
+                wrong = slip === pair * 2 + side;
+              const tone = homeTile(pairTones[pair % 4]!, theme.dark);
+              const text = pairs[pair]![side];
+              return (
+                <Tap
+                  key={pair}
+                  label={
+                    active ? t("activity.match.chosen", { item: text }) : text
+                  }
+                  selected={active}
+                  disabled={matched || disabled}
+                  sound={false}
+                  onPress={() => tap(side, pair)}
+                  style={{
+                    opacity: 1,
+                    height: 72,
+                    paddingHorizontal: 9,
+                    paddingVertical: 6,
+                    borderRadius: 18,
+                    borderWidth: active ? 3 : 2,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderColor: matched
+                      ? tone.edge
+                      : wrong
+                        ? red.edge
+                        : active
+                          ? theme.accent
+                          : theme.border,
+                    backgroundColor: matched
+                      ? tone.fill
+                      : wrong
+                        ? red.fill
+                        : active
+                          ? theme.mintSurface
+                          : theme.card,
+                  }}
+                >
+                  <Txt
+                    size={side ? 14 : 15}
+                    weight="bold"
+                    color={matched ? tone.ink : wrong ? red.ink : theme.text}
+                    numberOfLines={3}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                    maxFontSizeMultiplier={1.2}
+                    style={{ textAlign: "center" }}
+                  >
+                    {text}
+                  </Txt>
+                </Tap>
+              );
+            })}
+          </View>
+        ))}
+      </View>
+      {!done && <Tries count={tries} />}
     </View>
   );
 }

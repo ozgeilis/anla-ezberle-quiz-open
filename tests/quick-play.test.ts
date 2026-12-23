@@ -205,14 +205,14 @@ test("quick selector fails closed on a missing category, duplicates or exhaustio
   const exhausted = [
     { ...history[0]!, questionIds: questions.map((q) => q.id) },
   ];
-  assert.throws(
-    () =>
-      createSession("mixed", undefined, at, {
-        quickPlay: true,
-        history: exhausted,
-      }),
-    /yeni soru kalmadı/,
-  );
+  // Owner decision, 23 Dec 2026: a finished bank never blocks Quick Play. The
+  // round is marked as a replay, so it earns no XP twice.
+  const again = createSession("mixed", undefined, at, {
+    quickPlay: true,
+    history: exhausted,
+  });
+  assert.equal(again.replay, true);
+  assert.equal(new Set(again.questionIds).size, 10);
 });
 
 test("final targeted review retains 3000 IDs and all reviewed keys; only evidence-backed options and difficulty are refined", () => {
