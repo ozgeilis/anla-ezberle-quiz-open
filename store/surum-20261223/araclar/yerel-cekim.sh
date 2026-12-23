@@ -44,10 +44,10 @@ state() {
     adb -s "$device" shell "mkdir -p $db; rm -f $db/RKStorage*; sqlite3 $db/RKStorage < /data/local/tmp/durum.sql; sqlite3 $db/RKStorage 'PRAGMA user_version=1'; chown -R $owner:$owner $db; restorecon -R $db"
   fi
 }
-for lang in tr en; do
+for lang in ${LANGS:-tr en}; do
   out="$raw/$set/$lang"; mkdir -p "$out/seri"
   language $lang; theme light
-  for pair in main:main quiz:quiz match:match word:word result:result dark:main; do
+  for pair in ${FLOWS:-main:main quiz:quiz match:match word:word result:result dark:main}; do
     name=${pair%%:*}
     state "${pair##*:}"
     [ "$name" = dark ] && theme dark

@@ -1,11 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import {
-  ActivityIndicator,
-  Platform,
-  StyleProp,
-  View,
-  ViewStyle,
-} from "react-native";
+import { ActivityIndicator, StyleProp, View, ViewStyle } from "react-native";
 import {
   brandColors,
   colors as c,
@@ -164,9 +158,7 @@ export function Button({
         color={textColor}
         style={{ flexShrink: 1, textAlign: "center" }}
       >
-        {/* Android rounds the label's width down on some densities and drops
-            the last word; a trailing hair space leaves room for it. */}
-        {Platform.OS === "android" ? `${title}\u200A` : title}
+        {title}
       </Txt>
       {trailing && <Icon name={trailing} color={textColor} size={20} />}
     </View>
