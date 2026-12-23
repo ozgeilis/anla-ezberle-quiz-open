@@ -1,4 +1,4 @@
-name: Magaza ekran goruntuleri (iPhone ve iPad)
+name: Magaza ekran goruntuleri (xcode-27)
 # Real simulator and emulator captures with fictional progress and a local
 # stand-in service. No secrets, no live service, no signing, no store upload.
 on:
@@ -35,10 +35,10 @@ jobs:
         with:
           persist-credentials: false
       - id: app
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: sim-app
-          key: sim-${{ github.ref_name }}-${{ hashFiles('src/**', 'assets/**', 'app.config.ts', 'app.json', 'pnpm-lock.yaml', 'plugins/**', 'modules/**', 'config/**') }}
+          key: sim-${{ runner.arch }}-${{ hashFiles('src/**', 'assets/**', 'app.config.ts', 'app.json', 'pnpm-lock.yaml', 'plugins/**', 'modules/**', 'config/**') }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
@@ -69,7 +69,12 @@ jobs:
             ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= \
             > "$RUNNER_TEMP/xcodebuild.log" 2>&1 || { grep -E "error|\*\*" "$RUNNER_TEMP/xcodebuild.log" | tail -40; tail -40 "$RUNNER_TEMP/xcodebuild.log"; exit 1; }
           ls -d "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/*.app
-          mkdir -p sim-app && cp -R "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/*.app sim-app/
+          mkdir -p ../sim-app && cp -R "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/*.app ../sim-app/
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.app.outputs.cache-hit != 'true'
+        with:
+          path: sim-app
+          key: ${{ steps.app.outputs.cache-primary-key }}
       - name: Prepare captures
         run: |
           curl -fsSL https://get.maestro.mobile.dev | bash > /dev/null
@@ -79,7 +84,7 @@ jobs:
       - name: Captures iphone-6.9
         if: ${{ !cancelled() }}
         run: |
-          TYPE=$(xcrun simctl list devicetypes | grep -E "iPhone [0-9]+ Pro Max" | grep -oE "com\.apple\.[A-Za-z0-9.-]+" | tail -1)
+          TYPE=$(xcrun simctl list devicetypes | grep -E "iPhone [0-9]+ Pro Max" | grep -oE "com\.apple\.[A-Za-z0-9.-]+" | sort -V | tail -1)
           ID=$(xcrun simctl create "Magaza iphone-6.9" "$TYPE"); echo "$TYPE $ID"
           xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b > /dev/null
           xcrun simctl install "$ID" sim-app/*.app
@@ -95,7 +100,7 @@ jobs:
       - name: Captures ipad-13
         if: ${{ !cancelled() }}
         run: |
-          TYPE=$(xcrun simctl list devicetypes | grep -E "iPad Pro 13" | grep -oE "com\.apple\.[A-Za-z0-9.-]+" | tail -1)
+          TYPE=$(xcrun simctl list devicetypes | grep -E "iPad Pro 13" | grep -oE "com\.apple\.[A-Za-z0-9.-]+" | sort -V | tail -1)
           ID=$(xcrun simctl create "Magaza ipad-13" "$TYPE"); echo "$TYPE $ID"
           xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b > /dev/null
           xcrun simctl install "$ID" sim-app/*.app
