@@ -13,11 +13,15 @@ jobs:
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
-      RUN_ID: "51385882162"
-      NAME: ios-ham
+      # run:artifact pairs
+      ITEMS: "51385882162:ios-ham 51411259031:android-ham"
     steps:
       - run: |
-          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$NAME" --dir ham
-          cd ham && git init -q -b "gecici/$NAME" && git add -A
-          git -c user.name=ci -c user.email=ci@example.invalid commit -qm "Raw store captures from run $RUN_ID"
-          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "gecici/$NAME"
+          for item in $ITEMS; do
+            RUN_ID=${item%%:*} NAME=${item##*:}
+            gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$NAME" --dir "ham-$NAME"
+            find "ham-$NAME" -type f ! -name "*.png" -delete
+            (cd "ham-$NAME" && git init -q -b "gecici/$NAME" && git add -A \
+              && git -c user.name=ci -c user.email=ci@example.invalid commit -qm "Raw store captures from run $RUN_ID" \
+              && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "gecici/$NAME")
+          done
