@@ -51,4 +51,4 @@ Bu klasördeki hiçbir şey mağazaya gönderilmedi. Gönderim, imzalı derleme 
 5. **Sürüm numarası:** App Store'da 0.1.4 yayında (23 Aralık'ta görüldü).
    Google Play'deki son sürüm derlemeden önce panelden doğrulanmalı.
 6. **AB satıcı doğrulaması:** 2 Kasım'da gönderildi, Apple incelemesinde.
-   Bitene kadar 27 AB ülkesinde satış kapalı. Sürüm göndermeye engel değildir.
+   Bitene kadar 27 AB ülkesinde satış kapalı.
