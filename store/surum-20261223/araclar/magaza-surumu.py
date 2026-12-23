@@ -11,9 +11,9 @@ import datetime, hashlib, json, os, plistlib, shlex, shutil, subprocess, sys, ti
 import urllib.request, zipfile
 
 VERSION, IOS_BUILD = "0.2.0", "31"
-COMMIT = "@COMMIT@"
-SOURCE_HASH = "@SOURCE_HASH@"  # config/android-release-source.js
-EMULATOR_APK = "@EMULATOR_APK@"  # Ayni kaynaktan, Android emulatorunde denenen paket
+COMMIT = "a1a4cfb8d4daed2ee89dd2a8dde464b0bf5af1aa"
+SOURCE_HASH = "918473ede80be6cc53be20e7487eab316cd64d17a65d1d6c660635208b616eab"  # config/android-release-source.js
+EMULATOR_APK = "47c9ca2bbe6493e14f634450c842daf8734cad0f0be8b5d3548e67635f3018a0"  # Ayni kaynaktan, Android emulatorunde denenen paket
 REPO = "https://github.com/ozgeilis/anla-ezberle-quiz-open.git"
 BRANCH = "fix/journey-ui-polish-20261223"
 PACKAGE, TEAM = "com.kovynelstudio.anlaezberle", "W7CRC43SHP"
@@ -137,7 +137,7 @@ def android():
         need(who.returncode == 0, "Expo hesabına giriş yapılmamış. Şunu çalıştırıp giriş yap, sonra bu komutu yinele:\n"
              f"  node '{EAS}' login")
         print("\n  İslami Quiz 0.2.0 için gerçek reklamlı BİR Android mağaza paketi üretilecek.")
-        print("  Bu kod Android emülatöründe denendi; gerçek bir Android telefonda denenmedi.")
+        print("  Bu kod Android emülatöründe reklamsız denendi (gezinme, bölüm, sonuç).\n  Reklamlar ve gerçek bir Android telefon bu sürümde denenmedi.")
         ask("Android mağaza paketinin üretilmesini onaylıyor musun?")
         gate = SRC / "config/android-production-approval.json"
         original = gate.read_bytes()
@@ -148,6 +148,7 @@ def android():
             approved=True, packageId=PACKAGE, acceptedApkSha256=EMULATOR_APK, acceptedSourceCommit=COMMIT,
             reviewedSourceSha256=SOURCE_HASH, emulatorAccepted=True, physicalDeviceAccepted=False,
             scope="One Android 0.2.0 production AAB; no Play upload or review submission",
+            acceptanceScope="GitHub emulator run 51446933466: navigation, stage and result flows with ads off; no ad or physical Android test",
             approvalState="Owner approved this build at the prompt; gate restored after the request")
         step("Bulutta üretim başlatılıyor")
         try:
