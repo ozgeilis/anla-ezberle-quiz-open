@@ -22,10 +22,10 @@ const manifest = JSON.parse(readFileSync(path, "utf8")) as {
 type Kind = "everyday" | "easy" | "medium" | "hard";
 /** Ten questions per stage, for each group of ten stages. */
 const curve: Record<Kind, number>[] = [
-  { everyday: 6, easy: 4, medium: 0, hard: 0 },
-  { everyday: 5, easy: 5, medium: 0, hard: 0 },
-  { everyday: 5, easy: 4, medium: 1, hard: 0 },
-  { everyday: 5, easy: 3, medium: 2, hard: 0 },
+  { everyday: 8, easy: 2, medium: 0, hard: 0 },
+  { everyday: 8, easy: 2, medium: 0, hard: 0 },
+  { everyday: 7, easy: 2, medium: 1, hard: 0 },
+  { everyday: 6, easy: 2, medium: 2, hard: 0 },
   { everyday: 5, easy: 2, medium: 3, hard: 0 },
   { everyday: 3, easy: 2, medium: 4, hard: 1 },
   { everyday: 2, easy: 2, medium: 4, hard: 2 },
@@ -101,6 +101,23 @@ const take = (stage: number, kind: Kind, count: number, activity: string) => {
 };
 const quota = (stage: number) => curve[Math.ceil(stage / 10) - 1]!;
 const kinds: Kind[] = ["everyday", "easy", "medium", "hard"];
+/** The very first round: things nearly everyone knows. */
+const welcome = [
+  "ez-0190",
+  "ez-0097",
+  "ez-0001",
+  "ez-0014",
+  "ez-0201",
+  "ez-0018",
+  "ez-0096",
+  "ez-0080",
+];
+for (const id of welcome) {
+  const q = pools.everyday.find((o) => o.id === id)!;
+  pools.everyday.splice(pools.everyday.indexOf(q), 1);
+  chosen.set(1, [...(chosen.get(1) ?? []), q]);
+  factKeys(q).forEach((k) => placed.add(k));
+}
 // Letters and gaps are the scarcest shapes, so their stages choose first.
 const order = ["word", "puzzle", "blank", "truefalse", "mixed", "quiz"];
 const stages = [...manifest.stages].sort(
@@ -113,7 +130,15 @@ for (const stage of stages) {
   const activity = stageActivity(stage.id);
   const share = quota(stage.id);
   if (activity !== "puzzle") {
-    for (const kind of kinds) take(stage.id, kind, share[kind], activity);
+    for (const kind of kinds)
+      take(
+        stage.id,
+        kind,
+        // The welcome questions are already in place.
+        share[kind] -
+          (stage.id === 1 && kind === "everyday" ? welcome.length : 0),
+        activity,
+      );
     continue;
   }
   // Four letter puzzles between six match/order ones.

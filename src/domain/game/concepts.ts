@@ -20,6 +20,14 @@ function computeConceptKeys(
     ].includes(q.id)
   )
     keys.push("template:passage-isra-26-27");
+  // Series that would feel repetitive side by side: one of each per round.
+  if (q.id.startsWith("ez-")) {
+    if (prompt.startsWith("arapça “")) keys.push("template:arabic-word");
+    if (prompt.includes("başkenti neresidir"))
+      keys.push("template:capital-city");
+    if (prompt.endsWith("sûresinin adı ne anlama gelir?"))
+      keys.push("template:surah-name");
+  }
   const meaningKey = v72MeaningFactKey(q.id);
   if (meaningKey) keys.push(meaningKey);
   const sourceAuditKey = sourceAuditConceptKey(q.id);

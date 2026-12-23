@@ -301,7 +301,7 @@ test("each game alone runs at least twenty rounds without a single repeat", () =
 });
 
 test("easy questions are complete in Turkish and English and hide no hint", () => {
-  assert(easyQuestions.length >= 580);
+  assert(easyQuestions.length >= 1000);
   assert.equal(
     new Set(easyQuestions.map((q) => q.question)).size,
     easyQuestions.length,
@@ -337,4 +337,13 @@ test("the road between two stops starts and ends on them", () => {
     assert.deepEqual(road[0], trailStops[n - 1]);
     assert.deepEqual(road.at(-1), trailStops[n]);
   }
+});
+
+test("a released easy question is never removed: saved games point to it", () => {
+  // IDs 1–591 reached test phones on 23 December; only these were never used.
+  const unused = new Set([111, 540, 566, 573, 525]);
+  const ids = new Set(easyQuestions.map((q) => q.id));
+  for (let n = 1; n <= 591; n++)
+    if (!unused.has(n))
+      assert(ids.has(`ez-${String(n).padStart(4, "0")}`), `${n}`);
 });

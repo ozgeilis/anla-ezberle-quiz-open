@@ -1545,7 +1545,7 @@
   "concept": "ez-0071",
   "correct": 3,
   "tr": [
-   "Adı “kalem” anlamına gelen sûre hangisidir?",
+   "Adını ilk âyetinde anılan yazı aracından alan sûre hangisidir?",
    "Kalem sûresi, adını ilk âyetinde üzerine yemin edilen yazı aracından alır.",
    "Zilzâl",
    "Nahl",
@@ -4186,7 +4186,7 @@
   "correct": 3,
   "tr": [
    "Kur'an'a göre müminler birbirinin nesidir?",
-   "Kur'an'da müminlerin Kardeş olduğu bildirilir.",
+   "Kur'an'da müminlerin birbirinin Kardeşi olduğu bildirilir.",
    "Komşusu",
    "Müşterisi",
    "Rakibi",
@@ -6165,7 +6165,7 @@
   "concept": "ez-0282",
   "correct": 3,
   "tr": [
-   "İstanbul'un fethinden sonra Osmanlı Devleti'nin başkenti neresi oldu?",
+   "1453'teki fetihten sonra Osmanlı Devleti'nin başkenti neresi oldu?",
    "İstanbul, fetihten sonra devletin başkenti oldu.",
    "Şam",
    "Mekke",
@@ -12061,16 +12061,16 @@
   "concept": "ez-0552",
   "correct": 3,
   "tr": [
-   "“Biz sana Kevser'i verdik” hangi sûrenin ilk âyetidir?",
-   "Kevser sûresi bu müjdeyle başlar.",
+   "Hz. Peygamber'e verilen bol hayrı müjdeleyen kısa sûre hangisidir?",
+   "Kevser sûresi üç âyetlik bir müjdedir.",
    "Zilzâl",
    "Lokmân",
    "Tevbe",
    "Kevser"
   ],
   "en": [
-   "Which surah begins “We have given you al-Kawthar”?",
-   "Al-Kawthar opens with this good news.",
+   "Which short surah tells the Prophet of the abundant good given to him?",
+   "Al-Kawthar brings this good news in three verses.",
    "Az-Zalzalah",
    "Luqman",
    "At-Tawbah",
@@ -12889,6 +12889,9136 @@
    "Two sultans",
    "Two mosques",
    "Two cities"
+  ]
+ },
+ {
+  "id": "ez-0592",
+  "category": "quran",
+  "concept": "ez-0592",
+  "correct": 3,
+  "tr": [
+   "Arapça “kitâb” kelimesi ne anlama gelir?",
+   "Kitap, Arapça “kitâb” kelimesinin karşılığıdır.",
+   "Erkek kardeş",
+   "Baba",
+   "Anne",
+   "Kitap"
+  ],
+  "en": [
+   "What does the Arabic word “kitab” mean?",
+   "Book is the meaning of the Arabic word “kitab”.",
+   "Brother",
+   "Father",
+   "Mother",
+   "Book"
+  ]
+ },
+ {
+  "id": "ez-0593",
+  "category": "quran",
+  "concept": "ez-0593",
+  "correct": 2,
+  "tr": [
+   "Arapça “beyt” kelimesi ne anlama gelir?",
+   "Ev, Arapça “beyt” kelimesinin karşılığıdır.",
+   "Dil",
+   "Göz",
+   "Ev",
+   "Baş"
+  ],
+  "en": [
+   "What does the Arabic word “bayt” mean?",
+   "House is the meaning of the Arabic word “bayt”.",
+   "Tongue",
+   "Eye",
+   "House",
+   "Head"
+  ]
+ },
+ {
+  "id": "ez-0594",
+  "category": "quran",
+  "concept": "ez-0594",
+  "correct": 1,
+  "tr": [
+   "Arapça “bâb” kelimesi ne anlama gelir?",
+   "Kapı, Arapça “bâb” kelimesinin karşılığıdır.",
+   "Ateş",
+   "Kapı",
+   "Dağ",
+   "Su"
+  ],
+  "en": [
+   "What does the Arabic word “bab” mean?",
+   "Door is the meaning of the Arabic word “bab”.",
+   "Fire",
+   "Door",
+   "Mountain",
+   "Water"
+  ]
+ },
+ {
+  "id": "ez-0595",
+  "category": "quran",
+  "concept": "ez-0595",
+  "correct": 0,
+  "tr": [
+   "Arapça “semâ” kelimesi ne anlama gelir?",
+   "Gökyüzü, Arapça “semâ” kelimesinin karşılığıdır.",
+   "Gökyüzü",
+   "Ağaç",
+   "Çocuk",
+   "Baba"
+  ],
+  "en": [
+   "What does the Arabic word “sama” mean?",
+   "Sky is the meaning of the Arabic word “sama”.",
+   "Sky",
+   "Tree",
+   "Child",
+   "Father"
+  ]
+ },
+ {
+  "id": "ez-0596",
+  "category": "quran",
+  "concept": "ez-0596",
+  "correct": 3,
+  "tr": [
+   "Arapça “arz” kelimesi ne anlama gelir?",
+   "Yeryüzü, Arapça “arz” kelimesinin karşılığıdır.",
+   "El",
+   "Yıl",
+   "Gün",
+   "Yeryüzü"
+  ],
+  "en": [
+   "What does the Arabic word “ard” mean?",
+   "Earth is the meaning of the Arabic word “ard”.",
+   "Hand",
+   "Year",
+   "Day",
+   "Earth"
+  ]
+ },
+ {
+  "id": "ez-0597",
+  "category": "quran",
+  "concept": "ez-0597",
+  "correct": 2,
+  "tr": [
+   "Arapça “bahr” kelimesi ne anlama gelir?",
+   "Deniz, Arapça “bahr” kelimesinin karşılığıdır.",
+   "Erkek kardeş",
+   "Baba",
+   "Deniz",
+   "Kalp"
+  ],
+  "en": [
+   "What does the Arabic word “bahr” mean?",
+   "Sea is the meaning of the Arabic word “bahr”.",
+   "Brother",
+   "Father",
+   "Sea",
+   "Heart"
+  ]
+ },
+ {
+  "id": "ez-0598",
+  "category": "quran",
+  "concept": "ez-0598",
+  "correct": 1,
+  "tr": [
+   "Arapça “cebel” kelimesi ne anlama gelir?",
+   "Dağ, Arapça “cebel” kelimesinin karşılığıdır.",
+   "Çocuk",
+   "Dağ",
+   "Gökyüzü",
+   "Ağaç"
+  ],
+  "en": [
+   "What does the Arabic word “jabal” mean?",
+   "Mountain is the meaning of the Arabic word “jabal”.",
+   "Child",
+   "Mountain",
+   "Sky",
+   "Tree"
+  ]
+ },
+ {
+  "id": "ez-0599",
+  "category": "quran",
+  "concept": "ez-0599",
+  "correct": 0,
+  "tr": [
+   "Arapça “mâ'” kelimesi ne anlama gelir?",
+   "Su, Arapça “mâ'” kelimesinin karşılığıdır.",
+   "Su",
+   "Ağaç",
+   "Çocuk",
+   "Dağ"
+  ],
+  "en": [
+   "What does the Arabic word “ma” mean?",
+   "Water is the meaning of the Arabic word “ma”.",
+   "Water",
+   "Tree",
+   "Child",
+   "Mountain"
+  ]
+ },
+ {
+  "id": "ez-0600",
+  "category": "quran",
+  "concept": "ez-0600",
+  "correct": 1,
+  "tr": [
+   "Arapça “nâr” kelimesi ne anlama gelir?",
+   "Ateş, Arapça “nâr” kelimesinin karşılığıdır.",
+   "Dil",
+   "Ateş",
+   "El",
+   "Baş"
+  ],
+  "en": [
+   "What does the Arabic word “nar” mean?",
+   "Fire is the meaning of the Arabic word “nar”.",
+   "Tongue",
+   "Fire",
+   "Hand",
+   "Head"
+  ]
+ },
+ {
+  "id": "ez-0601",
+  "category": "quran",
+  "concept": "ez-0601",
+  "correct": 0,
+  "tr": [
+   "Arapça “şecer” kelimesi ne anlama gelir?",
+   "Ağaç, Arapça “şecer” kelimesinin karşılığıdır.",
+   "Ağaç",
+   "Yıl",
+   "Gün",
+   "Baba"
+  ],
+  "en": [
+   "What does the Arabic word “shajar” mean?",
+   "Tree is the meaning of the Arabic word “shajar”.",
+   "Tree",
+   "Year",
+   "Day",
+   "Father"
+  ]
+ },
+ {
+  "id": "ez-0602",
+  "category": "quran",
+  "concept": "ez-0602",
+  "correct": 3,
+  "tr": [
+   "Arapça “veled” kelimesi ne anlama gelir?",
+   "Çocuk, Arapça “veled” kelimesinin karşılığıdır.",
+   "Dil",
+   "Göz",
+   "El",
+   "Çocuk"
+  ],
+  "en": [
+   "What does the Arabic word “walad” mean?",
+   "Child is the meaning of the Arabic word “walad”.",
+   "Tongue",
+   "Eye",
+   "Hand",
+   "Child"
+  ]
+ },
+ {
+  "id": "ez-0603",
+  "category": "quran",
+  "concept": "ez-0603",
+  "correct": 2,
+  "tr": [
+   "Arapça “ümm” kelimesi ne anlama gelir?",
+   "Anne, Arapça “ümm” kelimesinin karşılığıdır.",
+   "Gün",
+   "Kalp",
+   "Anne",
+   "Yıl"
+  ],
+  "en": [
+   "What does the Arabic word “umm” mean?",
+   "Mother is the meaning of the Arabic word “umm”.",
+   "Day",
+   "Heart",
+   "Mother",
+   "Year"
+  ]
+ },
+ {
+  "id": "ez-0604",
+  "category": "quran",
+  "concept": "ez-0604",
+  "correct": 1,
+  "tr": [
+   "Arapça “eb” kelimesi ne anlama gelir?",
+   "Baba, Arapça “eb” kelimesinin karşılığıdır.",
+   "Ağaç",
+   "Baba",
+   "Gökyüzü",
+   "Ateş"
+  ],
+  "en": [
+   "What does the Arabic word “ab” mean?",
+   "Father is the meaning of the Arabic word “ab”.",
+   "Tree",
+   "Father",
+   "Sky",
+   "Fire"
+  ]
+ },
+ {
+  "id": "ez-0605",
+  "category": "quran",
+  "concept": "ez-0605",
+  "correct": 2,
+  "tr": [
+   "Arapça “ah” kelimesi ne anlama gelir?",
+   "Erkek kardeş, Arapça “ah” kelimesinin karşılığıdır.",
+   "Ağaç",
+   "Dağ",
+   "Erkek kardeş",
+   "Ateş"
+  ],
+  "en": [
+   "What does the Arabic word “akh” mean?",
+   "Brother is the meaning of the Arabic word “akh”.",
+   "Tree",
+   "Mountain",
+   "Brother",
+   "Fire"
+  ]
+ },
+ {
+  "id": "ez-0606",
+  "category": "quran",
+  "concept": "ez-0606",
+  "correct": 3,
+  "tr": [
+   "Arapça “kalb” kelimesi ne anlama gelir?",
+   "Kalp, Arapça “kalb” kelimesinin karşılığıdır.",
+   "Çocuk",
+   "Yıl",
+   "Gün",
+   "Kalp"
+  ],
+  "en": [
+   "What does the Arabic word “qalb” mean?",
+   "Heart is the meaning of the Arabic word “qalb”.",
+   "Child",
+   "Year",
+   "Day",
+   "Heart"
+  ]
+ },
+ {
+  "id": "ez-0607",
+  "category": "quran",
+  "concept": "ez-0607",
+  "correct": 2,
+  "tr": [
+   "Arapça “yed” kelimesi ne anlama gelir?",
+   "El, Arapça “yed” kelimesinin karşılığıdır.",
+   "Deniz",
+   "Dağ",
+   "El",
+   "Yeryüzü"
+  ],
+  "en": [
+   "What does the Arabic word “yad” mean?",
+   "Hand is the meaning of the Arabic word “yad”.",
+   "Sea",
+   "Mountain",
+   "Hand",
+   "Earth"
+  ]
+ },
+ {
+  "id": "ez-0608",
+  "category": "quran",
+  "concept": "ez-0608",
+  "correct": 1,
+  "tr": [
+   "Arapça “ayn” kelimesi ne anlama gelir?",
+   "Göz, Arapça “ayn” kelimesinin karşılığıdır.",
+   "Su",
+   "Göz",
+   "Deniz",
+   "Dağ"
+  ],
+  "en": [
+   "What does the Arabic word “ayn” mean?",
+   "Eye is the meaning of the Arabic word “ayn”.",
+   "Water",
+   "Eye",
+   "Sea",
+   "Mountain"
+  ]
+ },
+ {
+  "id": "ez-0609",
+  "category": "quran",
+  "concept": "ez-0609",
+  "correct": 0,
+  "tr": [
+   "Arapça “lisân” kelimesi ne anlama gelir?",
+   "Dil, Arapça “lisân” kelimesinin karşılığıdır.",
+   "Dil",
+   "Ateş",
+   "Ağaç",
+   "Kapı"
+  ],
+  "en": [
+   "What does the Arabic word “lisan” mean?",
+   "Tongue is the meaning of the Arabic word “lisan”.",
+   "Tongue",
+   "Fire",
+   "Tree",
+   "Door"
+  ]
+ },
+ {
+  "id": "ez-0610",
+  "category": "quran",
+  "concept": "ez-0610",
+  "correct": 2,
+  "tr": [
+   "Arapça “re's” kelimesi ne anlama gelir?",
+   "Baş, Arapça “re's” kelimesinin karşılığıdır.",
+   "Gündüz",
+   "Barış",
+   "Baş",
+   "Yol"
+  ],
+  "en": [
+   "What does the Arabic word “ra's” mean?",
+   "Head is the meaning of the Arabic word “ra's”.",
+   "Daytime",
+   "Peace",
+   "Head",
+   "Path"
+  ]
+ },
+ {
+  "id": "ez-0611",
+  "category": "quran",
+  "concept": "ez-0611",
+  "correct": 3,
+  "tr": [
+   "Arapça “yevm” kelimesi ne anlama gelir?",
+   "Gün, Arapça “yevm” kelimesinin karşılığıdır.",
+   "Ev",
+   "Ateş",
+   "Ağaç",
+   "Gün"
+  ],
+  "en": [
+   "What does the Arabic word “yawm” mean?",
+   "Day is the meaning of the Arabic word “yawm”.",
+   "House",
+   "Fire",
+   "Tree",
+   "Day"
+  ]
+ },
+ {
+  "id": "ez-0612",
+  "category": "quran",
+  "concept": "ez-0612",
+  "correct": 0,
+  "tr": [
+   "Arapça “sene” kelimesi ne anlama gelir?",
+   "Yıl, Arapça “sene” kelimesinin karşılığıdır.",
+   "Yıl",
+   "Gün",
+   "Baş",
+   "El"
+  ],
+  "en": [
+   "What does the Arabic word “sana” mean?",
+   "Year is the meaning of the Arabic word “sana”.",
+   "Year",
+   "Day",
+   "Head",
+   "Hand"
+  ]
+ },
+ {
+  "id": "ez-0613",
+  "category": "quran",
+  "concept": "ez-0613",
+  "correct": 1,
+  "tr": [
+   "Arapça “selâm” kelimesi ne anlama gelir?",
+   "Barış, Arapça “selâm” kelimesinin karşılığıdır.",
+   "Ağaç",
+   "Barış",
+   "Gökyüzü",
+   "Ateş"
+  ],
+  "en": [
+   "What does the Arabic word “salam” mean?",
+   "Peace is the meaning of the Arabic word “salam”.",
+   "Tree",
+   "Peace",
+   "Sky",
+   "Fire"
+  ]
+ },
+ {
+  "id": "ez-0614",
+  "category": "quran",
+  "concept": "ez-0614",
+  "correct": 2,
+  "tr": [
+   "Arapça “ilim” kelimesi ne anlama gelir?",
+   "Bilgi, Arapça “ilim” kelimesinin karşılığıdır.",
+   "Baş",
+   "Erkek kardeş",
+   "Bilgi",
+   "Gün"
+  ],
+  "en": [
+   "What does the Arabic word “ilm” mean?",
+   "Knowledge is the meaning of the Arabic word “ilm”.",
+   "Head",
+   "Brother",
+   "Knowledge",
+   "Day"
+  ]
+ },
+ {
+  "id": "ez-0615",
+  "category": "quran",
+  "concept": "ez-0615",
+  "correct": 3,
+  "tr": [
+   "Arapça “sırât” kelimesi ne anlama gelir?",
+   "Yol, Arapça “sırât” kelimesinin karşılığıdır.",
+   "Erkek kardeş",
+   "Baba",
+   "Anne",
+   "Yol"
+  ],
+  "en": [
+   "What does the Arabic word “sirat” mean?",
+   "Path is the meaning of the Arabic word “sirat”.",
+   "Brother",
+   "Father",
+   "Mother",
+   "Path"
+  ]
+ },
+ {
+  "id": "ez-0616",
+  "category": "quran",
+  "concept": "ez-0616",
+  "correct": 0,
+  "tr": [
+   "Arapça “nehâr” kelimesi ne anlama gelir?",
+   "Gündüz, Arapça “nehâr” kelimesinin karşılığıdır.",
+   "Gündüz",
+   "Yıl",
+   "Barış",
+   "Bilgi"
+  ],
+  "en": [
+   "What does the Arabic word “nahar” mean?",
+   "Daytime is the meaning of the Arabic word “nahar”.",
+   "Daytime",
+   "Year",
+   "Peace",
+   "Knowledge"
+  ]
+ },
+ {
+  "id": "ez-0617",
+  "category": "quran",
+  "concept": "ez-0617",
+  "correct": 1,
+  "tr": [
+   "Arapça “hubz” kelimesi ne anlama gelir?",
+   "Ekmek, Arapça “hubz” kelimesinin karşılığıdır.",
+   "Ağaç",
+   "Ekmek",
+   "Su",
+   "Ateş"
+  ],
+  "en": [
+   "What does the Arabic word “khubz” mean?",
+   "Bread is the meaning of the Arabic word “khubz”.",
+   "Tree",
+   "Bread",
+   "Water",
+   "Fire"
+  ]
+ },
+ {
+  "id": "ez-0618",
+  "category": "quran",
+  "concept": "ez-0618",
+  "correct": 2,
+  "tr": [
+   "Arapça “leben” kelimesi ne anlama gelir?",
+   "Süt, Arapça “leben” kelimesinin karşılığıdır.",
+   "Ağaç",
+   "Yeryüzü",
+   "Süt",
+   "Ateş"
+  ],
+  "en": [
+   "What does the Arabic word “laban” mean?",
+   "Milk is the meaning of the Arabic word “laban”.",
+   "Tree",
+   "Earth",
+   "Milk",
+   "Fire"
+  ]
+ },
+ {
+  "id": "ez-0619",
+  "category": "quran",
+  "concept": "ez-0619",
+  "correct": 3,
+  "tr": [
+   "Arapça “asel” kelimesi ne anlama gelir?",
+   "Bal, Arapça “asel” kelimesinin karşılığıdır.",
+   "Ateş",
+   "Ağaç",
+   "Dağ",
+   "Bal"
+  ],
+  "en": [
+   "What does the Arabic word “asal” mean?",
+   "Honey is the meaning of the Arabic word “asal”.",
+   "Fire",
+   "Tree",
+   "Mountain",
+   "Honey"
+  ]
+ },
+ {
+  "id": "ez-0620",
+  "category": "quran",
+  "concept": "ez-0620",
+  "correct": 3,
+  "tr": [
+   "Arapça “vâhid” hangi sayıdır?",
+   "Arapça “vâhid” kelimesi 1 sayısını anlatır.",
+   "4",
+   "3",
+   "2",
+   "1"
+  ],
+  "en": [
+   "Which number is “wahid” in Arabic?",
+   "The Arabic word “wahid” is the number 1.",
+   "4",
+   "3",
+   "2",
+   "1"
+  ]
+ },
+ {
+  "id": "ez-0621",
+  "category": "quran",
+  "concept": "ez-0621",
+  "correct": 2,
+  "tr": [
+   "Arapça “isneyn” hangi sayıdır?",
+   "Arapça “isneyn” kelimesi 2 sayısını anlatır.",
+   "4",
+   "1",
+   "2",
+   "3"
+  ],
+  "en": [
+   "Which number is “ithnayn” in Arabic?",
+   "The Arabic word “ithnayn” is the number 2.",
+   "4",
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "ez-0622",
+  "category": "quran",
+  "concept": "ez-0622",
+  "correct": 1,
+  "tr": [
+   "Arapça “selâse” hangi sayıdır?",
+   "Arapça “selâse” kelimesi 3 sayısını anlatır.",
+   "4",
+   "3",
+   "2",
+   "5"
+  ],
+  "en": [
+   "Which number is “thalatha” in Arabic?",
+   "The Arabic word “thalatha” is the number 3.",
+   "4",
+   "3",
+   "2",
+   "5"
+  ]
+ },
+ {
+  "id": "ez-0623",
+  "category": "quran",
+  "concept": "ez-0623",
+  "correct": 0,
+  "tr": [
+   "Arapça “erbaa” hangi sayıdır?",
+   "Arapça “erbaa” kelimesi 4 sayısını anlatır.",
+   "4",
+   "5",
+   "6",
+   "3"
+  ],
+  "en": [
+   "Which number is “arba'a” in Arabic?",
+   "The Arabic word “arba'a” is the number 4.",
+   "4",
+   "5",
+   "6",
+   "3"
+  ]
+ },
+ {
+  "id": "ez-0624",
+  "category": "quran",
+  "concept": "ez-0624",
+  "correct": 3,
+  "tr": [
+   "Arapça “hamse” hangi sayıdır?",
+   "Arapça “hamse” kelimesi 5 sayısını anlatır.",
+   "4",
+   "7",
+   "6",
+   "5"
+  ],
+  "en": [
+   "Which number is “khamsa” in Arabic?",
+   "The Arabic word “khamsa” is the number 5.",
+   "4",
+   "7",
+   "6",
+   "5"
+  ]
+ },
+ {
+  "id": "ez-0625",
+  "category": "quran",
+  "concept": "ez-0625",
+  "correct": 2,
+  "tr": [
+   "Arapça “sitte” hangi sayıdır?",
+   "Arapça “sitte” kelimesi 6 sayısını anlatır.",
+   "8",
+   "5",
+   "6",
+   "7"
+  ],
+  "en": [
+   "Which number is “sitta” in Arabic?",
+   "The Arabic word “sitta” is the number 6.",
+   "8",
+   "5",
+   "6",
+   "7"
+  ]
+ },
+ {
+  "id": "ez-0626",
+  "category": "quran",
+  "concept": "ez-0626",
+  "correct": 1,
+  "tr": [
+   "Arapça “seb'a” hangi sayıdır?",
+   "Arapça “seb'a” kelimesi 7 sayısını anlatır.",
+   "8",
+   "7",
+   "6",
+   "9"
+  ],
+  "en": [
+   "Which number is “sab'a” in Arabic?",
+   "The Arabic word “sab'a” is the number 7.",
+   "8",
+   "7",
+   "6",
+   "9"
+  ]
+ },
+ {
+  "id": "ez-0627",
+  "category": "quran",
+  "concept": "ez-0627",
+  "correct": 0,
+  "tr": [
+   "Arapça “semâniye” hangi sayıdır?",
+   "Arapça “semâniye” kelimesi 8 sayısını anlatır.",
+   "8",
+   "9",
+   "10",
+   "7"
+  ],
+  "en": [
+   "Which number is “thamaniya” in Arabic?",
+   "The Arabic word “thamaniya” is the number 8.",
+   "8",
+   "9",
+   "10",
+   "7"
+  ]
+ },
+ {
+  "id": "ez-0628",
+  "category": "quran",
+  "concept": "ez-0628",
+  "correct": 3,
+  "tr": [
+   "Arapça “tis'a” hangi sayıdır?",
+   "Arapça “tis'a” kelimesi 9 sayısını anlatır.",
+   "8",
+   "11",
+   "10",
+   "9"
+  ],
+  "en": [
+   "Which number is “tis'a” in Arabic?",
+   "The Arabic word “tis'a” is the number 9.",
+   "8",
+   "11",
+   "10",
+   "9"
+  ]
+ },
+ {
+  "id": "ez-0629",
+  "category": "quran",
+  "concept": "ez-0629",
+  "correct": 2,
+  "tr": [
+   "Arapça “aşere” hangi sayıdır?",
+   "Arapça “aşere” kelimesi 10 sayısını anlatır.",
+   "12",
+   "9",
+   "10",
+   "11"
+  ],
+  "en": [
+   "Which number is “ashara” in Arabic?",
+   "The Arabic word “ashara” is the number 10.",
+   "12",
+   "9",
+   "10",
+   "11"
+  ]
+ },
+ {
+  "id": "ez-0630",
+  "category": "history",
+  "concept": "ez-0630",
+  "correct": 0,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Endonezya. Başkenti neresidir?",
+   "Cakarta, bu ülkenin başkentidir.",
+   "Cakarta",
+   "Taşkent",
+   "Bakü",
+   "Aşkabat"
+  ],
+  "en": [
+   "What is the capital of Indonesia, a country with a Muslim majority?",
+   "Jakarta is the capital of Indonesia.",
+   "Jakarta",
+   "Tashkent",
+   "Baku",
+   "Ashgabat"
+  ]
+ },
+ {
+  "id": "ez-0631",
+  "category": "history",
+  "concept": "ez-0631",
+  "correct": 1,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Malezya. Başkenti neresidir?",
+   "Kuala Lumpur, bu ülkenin başkentidir.",
+   "Astana",
+   "Kuala Lumpur",
+   "Bakü",
+   "Aşkabat"
+  ],
+  "en": [
+   "What is the capital of Malaysia, a country with a Muslim majority?",
+   "Kuala Lumpur is the capital of Malaysia.",
+   "Astana",
+   "Kuala Lumpur",
+   "Baku",
+   "Ashgabat"
+  ]
+ },
+ {
+  "id": "ez-0632",
+  "category": "history",
+  "concept": "ez-0632",
+  "correct": 2,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Suriye. Başkenti neresidir?",
+   "Şam, bu ülkenin başkentidir.",
+   "Astana",
+   "Taşkent",
+   "Şam",
+   "Aşkabat"
+  ],
+  "en": [
+   "What is the capital of Syria, a country with a Muslim majority?",
+   "Damascus is the capital of Syria.",
+   "Astana",
+   "Tashkent",
+   "Damascus",
+   "Ashgabat"
+  ]
+ },
+ {
+  "id": "ez-0633",
+  "category": "history",
+  "concept": "ez-0633",
+  "correct": 3,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Ürdün. Başkenti neresidir?",
+   "Amman, bu ülkenin başkentidir.",
+   "Bişkek",
+   "Dakar",
+   "Tiran",
+   "Amman"
+  ],
+  "en": [
+   "What is the capital of Jordan, a country with a Muslim majority?",
+   "Amman is the capital of Jordan.",
+   "Bishkek",
+   "Dakar",
+   "Tirana",
+   "Amman"
+  ]
+ },
+ {
+  "id": "ez-0634",
+  "category": "history",
+  "concept": "ez-0634",
+  "correct": 0,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Lübnan. Başkenti neresidir?",
+   "Beyrut, bu ülkenin başkentidir.",
+   "Beyrut",
+   "Duşanbe",
+   "Bişkek",
+   "Dakka"
+  ],
+  "en": [
+   "What is the capital of Lebanon, a country with a Muslim majority?",
+   "Beirut is the capital of Lebanon.",
+   "Beirut",
+   "Dushanbe",
+   "Bishkek",
+   "Dhaka"
+  ]
+ },
+ {
+  "id": "ez-0635",
+  "category": "history",
+  "concept": "ez-0635",
+  "correct": 1,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Katar. Başkenti neresidir?",
+   "Doha, bu ülkenin başkentidir.",
+   "Mogadişu",
+   "Doha",
+   "Dakka",
+   "Kâbil"
+  ],
+  "en": [
+   "What is the capital of Qatar, a country with a Muslim majority?",
+   "Doha is the capital of Qatar.",
+   "Mogadishu",
+   "Doha",
+   "Dhaka",
+   "Kabul"
+  ]
+ },
+ {
+  "id": "ez-0636",
+  "category": "history",
+  "concept": "ez-0636",
+  "correct": 2,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Birleşik Arap Emirlikleri. Başkenti neresidir?",
+   "Abu Dabi, bu ülkenin başkentidir.",
+   "Kâbil",
+   "Duşanbe",
+   "Abu Dabi",
+   "Dakka"
+  ],
+  "en": [
+   "What is the capital of the United Arab Emirates, a country with a Muslim majority?",
+   "Abu Dhabi is the capital of the United Arab Emirates.",
+   "Kabul",
+   "Dushanbe",
+   "Abu Dhabi",
+   "Dhaka"
+  ]
+ },
+ {
+  "id": "ez-0637",
+  "category": "history",
+  "concept": "ez-0637",
+  "correct": 3,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Umman. Başkenti neresidir?",
+   "Maskat, bu ülkenin başkentidir.",
+   "Amman",
+   "Cakarta",
+   "Kuala Lumpur",
+   "Maskat"
+  ],
+  "en": [
+   "What is the capital of Oman, a country with a Muslim majority?",
+   "Muscat is the capital of Oman.",
+   "Amman",
+   "Jakarta",
+   "Kuala Lumpur",
+   "Muscat"
+  ]
+ },
+ {
+  "id": "ez-0638",
+  "category": "history",
+  "concept": "ez-0638",
+  "correct": 0,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Yemen. Başkenti neresidir?",
+   "San'a, bu ülkenin başkentidir.",
+   "San'a",
+   "Dakar",
+   "Tiran",
+   "Taşkent"
+  ],
+  "en": [
+   "What is the capital of Yemen, a country with a Muslim majority?",
+   "Sanaa is the capital of Yemen.",
+   "Sanaa",
+   "Dakar",
+   "Tirana",
+   "Tashkent"
+  ]
+ },
+ {
+  "id": "ez-0639",
+  "category": "history",
+  "concept": "ez-0639",
+  "correct": 1,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Libya. Başkenti neresidir?",
+   "Trablus, bu ülkenin başkentidir.",
+   "Mogadişu",
+   "Trablus",
+   "San'a",
+   "Hartum"
+  ],
+  "en": [
+   "What is the capital of Libya, a country with a Muslim majority?",
+   "Tripoli is the capital of Libya.",
+   "Mogadishu",
+   "Tripoli",
+   "Sanaa",
+   "Khartoum"
+  ]
+ },
+ {
+  "id": "ez-0640",
+  "category": "history",
+  "concept": "ez-0640",
+  "correct": 1,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Sudan. Başkenti neresidir?",
+   "Hartum, bu ülkenin başkentidir.",
+   "Trablus",
+   "Hartum",
+   "Mogadişu",
+   "San'a"
+  ],
+  "en": [
+   "What is the capital of Sudan, a country with a Muslim majority?",
+   "Khartoum is the capital of Sudan.",
+   "Tripoli",
+   "Khartoum",
+   "Mogadishu",
+   "Sanaa"
+  ]
+ },
+ {
+  "id": "ez-0641",
+  "category": "history",
+  "concept": "ez-0641",
+  "correct": 0,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Azerbaycan. Başkenti neresidir?",
+   "Bakü, bu ülkenin başkentidir.",
+   "Bakü",
+   "Abu Dabi",
+   "Maskat",
+   "Beyrut"
+  ],
+  "en": [
+   "What is the capital of Azerbaijan, a country with a Muslim majority?",
+   "Baku is the capital of Azerbaijan.",
+   "Baku",
+   "Abu Dhabi",
+   "Muscat",
+   "Beirut"
+  ]
+ },
+ {
+  "id": "ez-0642",
+  "category": "history",
+  "concept": "ez-0642",
+  "correct": 3,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Özbekistan. Başkenti neresidir?",
+   "Taşkent, bu ülkenin başkentidir.",
+   "Cakarta",
+   "Kuala Lumpur",
+   "Mogadişu",
+   "Taşkent"
+  ],
+  "en": [
+   "What is the capital of Uzbekistan, a country with a Muslim majority?",
+   "Tashkent is the capital of Uzbekistan.",
+   "Jakarta",
+   "Kuala Lumpur",
+   "Mogadishu",
+   "Tashkent"
+  ]
+ },
+ {
+  "id": "ez-0643",
+  "category": "history",
+  "concept": "ez-0643",
+  "correct": 2,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Kazakistan. Başkenti neresidir?",
+   "Astana, bu ülkenin başkentidir.",
+   "Kâbil",
+   "Duşanbe",
+   "Astana",
+   "Dakka"
+  ],
+  "en": [
+   "What is the capital of Kazakhstan, a country with a Muslim majority?",
+   "Astana is the capital of Kazakhstan.",
+   "Kabul",
+   "Dushanbe",
+   "Astana",
+   "Dhaka"
+  ]
+ },
+ {
+  "id": "ez-0644",
+  "category": "history",
+  "concept": "ez-0644",
+  "correct": 1,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Türkmenistan. Başkenti neresidir?",
+   "Aşkabat, bu ülkenin başkentidir.",
+   "Maskat",
+   "Aşkabat",
+   "Doha",
+   "Abu Dabi"
+  ],
+  "en": [
+   "What is the capital of Turkmenistan, a country with a Muslim majority?",
+   "Ashgabat is the capital of Turkmenistan.",
+   "Muscat",
+   "Ashgabat",
+   "Doha",
+   "Abu Dhabi"
+  ]
+ },
+ {
+  "id": "ez-0645",
+  "category": "history",
+  "concept": "ez-0645",
+  "correct": 0,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Kırgızistan. Başkenti neresidir?",
+   "Bişkek, bu ülkenin başkentidir.",
+   "Bişkek",
+   "Mogadişu",
+   "San'a",
+   "Trablus"
+  ],
+  "en": [
+   "What is the capital of Kyrgyzstan, a country with a Muslim majority?",
+   "Bishkek is the capital of Kyrgyzstan.",
+   "Bishkek",
+   "Mogadishu",
+   "Sanaa",
+   "Tripoli"
+  ]
+ },
+ {
+  "id": "ez-0646",
+  "category": "history",
+  "concept": "ez-0646",
+  "correct": 3,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Tacikistan. Başkenti neresidir?",
+   "Duşanbe, bu ülkenin başkentidir.",
+   "Maskat",
+   "Beyrut",
+   "Doha",
+   "Duşanbe"
+  ],
+  "en": [
+   "What is the capital of Tajikistan, a country with a Muslim majority?",
+   "Dushanbe is the capital of Tajikistan.",
+   "Muscat",
+   "Beirut",
+   "Doha",
+   "Dushanbe"
+  ]
+ },
+ {
+  "id": "ez-0647",
+  "category": "history",
+  "concept": "ez-0647",
+  "correct": 2,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Afganistan. Başkenti neresidir?",
+   "Kâbil, bu ülkenin başkentidir.",
+   "Taşkent",
+   "Bakü",
+   "Kâbil",
+   "Astana"
+  ],
+  "en": [
+   "What is the capital of Afghanistan, a country with a Muslim majority?",
+   "Kabul is the capital of Afghanistan.",
+   "Tashkent",
+   "Baku",
+   "Kabul",
+   "Astana"
+  ]
+ },
+ {
+  "id": "ez-0648",
+  "category": "history",
+  "concept": "ez-0648",
+  "correct": 1,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Bangladeş. Başkenti neresidir?",
+   "Dakka, bu ülkenin başkentidir.",
+   "Trablus",
+   "Dakka",
+   "Amman",
+   "San'a"
+  ],
+  "en": [
+   "What is the capital of Bangladesh, a country with a Muslim majority?",
+   "Dhaka is the capital of Bangladesh.",
+   "Tripoli",
+   "Dhaka",
+   "Amman",
+   "Sanaa"
+  ]
+ },
+ {
+  "id": "ez-0650",
+  "category": "history",
+  "concept": "ez-0650",
+  "correct": 2,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Senegal. Başkenti neresidir?",
+   "Dakar, bu ülkenin başkentidir.",
+   "Dakka",
+   "Astana",
+   "Dakar",
+   "Tiran"
+  ],
+  "en": [
+   "What is the capital of Senegal, a country with a Muslim majority?",
+   "Dakar is the capital of Senegal.",
+   "Dhaka",
+   "Astana",
+   "Dakar",
+   "Tirana"
+  ]
+ },
+ {
+  "id": "ez-0651",
+  "category": "history",
+  "concept": "ez-0651",
+  "correct": 3,
+  "tr": [
+   "Halkının çoğu Müslüman olan ülkelerden biri: Somali. Başkenti neresidir?",
+   "Mogadişu, bu ülkenin başkentidir.",
+   "Doha",
+   "San'a",
+   "Trablus",
+   "Mogadişu"
+  ],
+  "en": [
+   "What is the capital of Somalia, a country with a Muslim majority?",
+   "Mogadishu is the capital of Somalia.",
+   "Doha",
+   "Sanaa",
+   "Tripoli",
+   "Mogadishu"
+  ]
+ },
+ {
+  "id": "ez-0652",
+  "category": "prophets",
+  "concept": "ez-0652",
+  "correct": 0,
+  "tr": [
+   "Hangisi bir peygamber değildir?",
+   "Hâtem-i Tâî cömertliğiyle ünlü bir Arap şairidir.",
+   "Hâtem-i Tâî",
+   "Hz. Nûh",
+   "Hz. Lût",
+   "Hz. Hûd"
+  ],
+  "en": [
+   "Which of these is not a prophet?",
+   "Hatim al-Tai was an Arab poet famed for generosity.",
+   "Hatim al-Tai",
+   "Noah",
+   "Lot",
+   "Hud"
+  ]
+ },
+ {
+  "id": "ez-0653",
+  "category": "prophets",
+  "concept": "ez-0653",
+  "correct": 1,
+  "tr": [
+   "Bunlardan hangisi peygamberlerden biri değildir?",
+   "Kârûn zenginliğiyle övünen bir kişiydi.",
+   "Hz. Eyyûb",
+   "Kârûn",
+   "Hz. Şuayb",
+   "Hz. İdrîs"
+  ],
+  "en": [
+   "Which of these men was not a prophet?",
+   "Qarun was a man who boasted of his wealth.",
+   "Job",
+   "Qarun",
+   "Shu'ayb",
+   "Idris"
+  ]
+ },
+ {
+  "id": "ez-0654",
+  "category": "general",
+  "concept": "ez-0654",
+  "correct": 2,
+  "tr": [
+   "Hangisi bir melek değildir?",
+   "Firavun Mısır hükümdarıydı.",
+   "Mîkâil",
+   "İsrâfil",
+   "Firavun",
+   "Cebrâil"
+  ],
+  "en": [
+   "Which of these is not an angel?",
+   "Pharaoh was the ruler of Egypt.",
+   "Mikail",
+   "Israfil",
+   "Pharaoh",
+   "Jibril"
+  ]
+ },
+ {
+  "id": "ez-0655",
+  "category": "general",
+  "concept": "ez-0655",
+  "correct": 3,
+  "tr": [
+   "Hangisi bir hicrî ay değildir?",
+   "Nisan miladî takvimin bir ayıdır.",
+   "Şâban",
+   "Safer",
+   "Muharrem",
+   "Nisan"
+  ],
+  "en": [
+   "Which of these is not a Hijri month?",
+   "April belongs to the Gregorian calendar.",
+   "Sha'ban",
+   "Safar",
+   "Muharram",
+   "April"
+  ]
+ },
+ {
+  "id": "ez-0656",
+  "category": "general",
+  "concept": "ez-0656",
+  "correct": 0,
+  "tr": [
+   "Bunlardan hangisi hicrî takvimin aylarından değildir?",
+   "Ekim miladî takvimin bir ayıdır.",
+   "Ekim",
+   "Receb",
+   "Şevval",
+   "Zilhicce"
+  ],
+  "en": [
+   "Which of these months is not in the Hijri calendar?",
+   "October belongs to the Gregorian calendar.",
+   "October",
+   "Rajab",
+   "Shawwal",
+   "Dhu al-Hijjah"
+  ]
+ },
+ {
+  "id": "ez-0657",
+  "category": "history",
+  "concept": "ez-0657",
+  "correct": 1,
+  "tr": [
+   "Hangisi dört halifeden biri değildir?",
+   "Muâviye Emevî Devleti'nin kurucusudur.",
+   "Hz. Ömer",
+   "Muâviye",
+   "Hz. Ali",
+   "Hz. Osman"
+  ],
+  "en": [
+   "Which of these is not one of the four Rightly Guided Caliphs?",
+   "Mu'awiya founded the Umayyad state.",
+   "Umar",
+   "Mu'awiya",
+   "Ali",
+   "Uthman"
+  ]
+ },
+ {
+  "id": "ez-0658",
+  "category": "quran",
+  "concept": "ez-0658",
+  "correct": 2,
+  "tr": [
+   "Bunlardan hangisi bir sûrenin adı değildir?",
+   "Medine bir şehir adıdır.",
+   "Nisâ",
+   "Kehf",
+   "Medine",
+   "Bakara"
+  ],
+  "en": [
+   "Which of these does not name a surah?",
+   "Medina is the name of a city.",
+   "An-Nisa",
+   "Al-Kahf",
+   "Medina",
+   "Al-Baqarah"
+  ]
+ },
+ {
+  "id": "ez-0659",
+  "category": "quran",
+  "concept": "ez-0659",
+  "correct": 3,
+  "tr": [
+   "Hangisi Kur'an'da bir sûrenin adı olarak geçmez?",
+   "Ramazan bir ay adıdır.",
+   "Nasr",
+   "Kevser",
+   "Fîl",
+   "Ramazan"
+  ],
+  "en": [
+   "Which of these names no surah of the Qur'an?",
+   "Ramadan is the name of a month.",
+   "An-Nasr",
+   "Al-Kawthar",
+   "Al-Fil",
+   "Ramadan"
+  ]
+ },
+ {
+  "id": "ez-0660",
+  "category": "quran",
+  "concept": "ez-0660",
+  "correct": 3,
+  "tr": [
+   "Bunlardan hangisi ilahî bir kitap değildir?",
+   "Safahat Mehmed Âkif'in şiir kitabıdır.",
+   "Kur'an",
+   "Zebûr",
+   "Tevrat",
+   "Safahat"
+  ],
+  "en": [
+   "Which of these books was not sent to a prophet?",
+   "Safahat is a book of poems by Mehmed Akif.",
+   "Qur'an",
+   "Zabur",
+   "Torah",
+   "Safahat"
+  ]
+ },
+ {
+  "id": "ez-0661",
+  "category": "general",
+  "concept": "ez-0661",
+  "correct": 2,
+  "tr": [
+   "Hangisi bir caminin bölümü değildir?",
+   "Ahır hayvanların barındığı yerdir.",
+   "Minber",
+   "Şerefe",
+   "Ahır",
+   "Mihrap"
+  ],
+  "en": [
+   "Which of these is not a part of a mosque?",
+   "Stable is a place where animals are kept.",
+   "Minbar",
+   "Balcony",
+   "Stable",
+   "Mihrab"
+  ]
+ },
+ {
+  "id": "ez-0662",
+  "category": "general",
+  "concept": "ez-0662",
+  "correct": 1,
+  "tr": [
+   "Hangisi bir namazın bölümü değildir?",
+   "Tavaf Kâbe'nin çevresinde dönmektir.",
+   "Kıyam",
+   "Tavaf",
+   "Secde",
+   "Rükû"
+  ],
+  "en": [
+   "Which of these is not a part of the prayer?",
+   "Tawaf is walking around the Kaaba.",
+   "Qiyam",
+   "Tawaf",
+   "Sujud",
+   "Ruku"
+  ]
+ },
+ {
+  "id": "ez-0663",
+  "category": "general",
+  "concept": "ez-0663",
+  "correct": 0,
+  "tr": [
+   "Hangisi bir kandil gecesi değildir?",
+   "Arife bayramdan önceki gündür.",
+   "Arife",
+   "Regaib",
+   "Berat",
+   "Miraç"
+  ],
+  "en": [
+   "Which of these is not one of the holy nights?",
+   "The day before Eid is simply the eve of the festival.",
+   "The day before Eid",
+   "Raghaib",
+   "Bara'ah",
+   "Mi'raj"
+  ]
+ },
+ {
+  "id": "ez-0664",
+  "category": "general",
+  "concept": "ez-0664",
+  "correct": 3,
+  "tr": [
+   "Hangisi bir hac ile ilgili bir yer değildir?",
+   "Kapadokya Türkiye'de bir bölgedir.",
+   "Müzdelife",
+   "Arafat",
+   "Mina",
+   "Kapadokya"
+  ],
+  "en": [
+   "Which of these is not a place of the Hajj?",
+   "Cappadocia is a region of Türkiye.",
+   "Muzdalifah",
+   "Arafat",
+   "Mina",
+   "Cappadocia"
+  ]
+ },
+ {
+  "id": "ez-0665",
+  "category": "history",
+  "concept": "ez-0665",
+  "correct": 2,
+  "tr": [
+   "Hangisi bir Osmanlı padişahı değildir?",
+   "Alparslan Büyük Selçuklu sultanıdır.",
+   "Fatih Sultan Mehmed",
+   "Yavuz Sultan Selim",
+   "Alparslan",
+   "Orhan Gazi"
+  ],
+  "en": [
+   "Which of these is not an Ottoman sultan?",
+   "Alp Arslan was a Great Seljuk sultan.",
+   "Mehmed the Conqueror",
+   "Selim I",
+   "Alp Arslan",
+   "Orhan Gazi"
+  ]
+ },
+ {
+  "id": "ez-0666",
+  "category": "history",
+  "concept": "ez-0666",
+  "correct": 1,
+  "tr": [
+   "Hangisi bir geleneksel sanat değildir?",
+   "Fotoğraf 19. yüzyılda ortaya çıkmıştır.",
+   "Hat",
+   "Fotoğraf",
+   "Tezhip",
+   "Ebru"
+  ],
+  "en": [
+   "Which of these is not a traditional book or paper art?",
+   "Photography only appeared in the 19th century.",
+   "Calligraphy",
+   "Photography",
+   "Illumination",
+   "Marbling"
+  ]
+ },
+ {
+  "id": "ez-0667",
+  "category": "prophets",
+  "concept": "ez-0667",
+  "correct": 0,
+  "tr": [
+   "Hangisi bir sahâbî değildir?",
+   "Fatih Sultan Mehmed 15. yüzyılda yaşamıştır.",
+   "Fatih Sultan Mehmed",
+   "Bilâl-i Habeşî",
+   "Ebû Hüreyre",
+   "Hâlid b. Velîd"
+  ],
+  "en": [
+   "Which of these is not a Companion of the Prophet?",
+   "Mehmed the Conqueror lived in the 15th century.",
+   "Mehmed the Conqueror",
+   "Bilal al-Habashi",
+   "Abu Hurayra",
+   "Khalid ibn al-Walid"
+  ]
+ },
+ {
+  "id": "ez-0668",
+  "category": "prophets",
+  "concept": "ez-0668",
+  "correct": 3,
+  "tr": [
+   "Bunlardan hangisi sahâbîlerden biri değildir?",
+   "İbn Sînâ yaklaşık dört yüzyıl sonra yaşamıştır.",
+   "Zeyd b. Sâbit",
+   "Hz. Hamza",
+   "Selmân-ı Fârisî",
+   "İbn Sînâ"
+  ],
+  "en": [
+   "Which of these men did not live in the time of the Prophet?",
+   "Ibn Sina lived about four centuries later.",
+   "Zayd ibn Thabit",
+   "Hamza",
+   "Salman al-Farisi",
+   "Ibn Sina"
+  ]
+ },
+ {
+  "id": "ez-0669",
+  "category": "general",
+  "concept": "ez-0669",
+  "correct": 2,
+  "tr": [
+   "Hangisi bir güzel huy değildir?",
+   "Kibir dinimizde yerilen bir huydur.",
+   "Vefa",
+   "Cömertlik",
+   "Kibir",
+   "Sabır"
+  ],
+  "en": [
+   "Which of these is not a good quality?",
+   "Arrogance is blamed in Islam.",
+   "Loyalty",
+   "Generosity",
+   "Arrogance",
+   "Patience"
+  ]
+ },
+ {
+  "id": "ez-0670",
+  "category": "general",
+  "concept": "ez-0670",
+  "correct": 0,
+  "tr": [
+   "Hangisi bir kötü huy değildir?",
+   "Tevazu dinimizde övülen bir huydur.",
+   "Tevazu",
+   "Haset",
+   "Cimrilik",
+   "Yalancılık"
+  ],
+  "en": [
+   "Which of these is not a bad quality?",
+   "Humility is praised in Islam.",
+   "Humility",
+   "Envy",
+   "Stinginess",
+   "Lying"
+  ]
+ },
+ {
+  "id": "ez-0671",
+  "category": "history",
+  "concept": "ez-0671",
+  "correct": 1,
+  "tr": [
+   "Hangisi bir Müslüman bilgin değildir?",
+   "Newton İngiliz bir bilim insanıdır.",
+   "Bîrûnî",
+   "Newton",
+   "İbn Sînâ",
+   "Hârizmî"
+  ],
+  "en": [
+   "Which of these is not a Muslim scholar?",
+   "Newton was an English scientist.",
+   "Al-Biruni",
+   "Newton",
+   "Ibn Sina",
+   "Al-Khwarizmi"
+  ]
+ },
+ {
+  "id": "ez-0672",
+  "category": "history",
+  "concept": "ez-0672",
+  "correct": 2,
+  "tr": [
+   "Hangisi bir İstanbul'daki cami değildir?",
+   "Selimiye Camii Edirne'dedir.",
+   "Sultanahmet Camii",
+   "Eyüpsultan Camii",
+   "Selimiye Camii",
+   "Süleymaniye Camii"
+  ],
+  "en": [
+   "Which of these is not a mosque in Istanbul?",
+   "Selimiye Mosque stands in Edirne.",
+   "Blue Mosque",
+   "Eyüpsultan Mosque",
+   "Selimiye Mosque",
+   "Süleymaniye Mosque"
+  ]
+ },
+ {
+  "id": "ez-0673",
+  "category": "prophets",
+  "concept": "ez-0673",
+  "correct": 3,
+  "tr": [
+   "Hangisi bir peygamberdir?",
+   "Hz. Yûnus Kur'an'da kıssası anlatılan bir peygamberdir.",
+   "Câlût",
+   "Kârûn",
+   "Lokmân",
+   "Hz. Yûnus"
+  ],
+  "en": [
+   "Which of these is a prophet?",
+   "Jonah is a prophet whose story is told in the Qur'an.",
+   "Goliath",
+   "Qarun",
+   "Luqman",
+   "Jonah"
+  ]
+ },
+ {
+  "id": "ez-0674",
+  "category": "general",
+  "concept": "ez-0674",
+  "correct": 0,
+  "tr": [
+   "Hangisi bir hicrî aydır?",
+   "Safer hicrî yılın ikinci ayıdır.",
+   "Safer",
+   "Mart",
+   "Temmuz",
+   "Aralık"
+  ],
+  "en": [
+   "Which of these is a Hijri month?",
+   "Safar is the second month of the Hijri year.",
+   "Safar",
+   "March",
+   "July",
+   "December"
+  ]
+ },
+ {
+  "id": "ez-0675",
+  "category": "quran",
+  "concept": "ez-0675",
+  "correct": 1,
+  "tr": [
+   "Hangisi bir sûre adıdır?",
+   "Fetih Kur'an'ın 48. sûresidir.",
+   "Hicret",
+   "Fetih",
+   "Kâbe",
+   "Ezan"
+  ],
+  "en": [
+   "Which of these is the name of a surah?",
+   "Al-Fath is the 48th surah of the Qur'an.",
+   "Hijra",
+   "Al-Fath",
+   "Kaaba",
+   "Adhan"
+  ]
+ },
+ {
+  "id": "ez-0676",
+  "category": "general",
+  "concept": "ez-0676",
+  "correct": 2,
+  "tr": [
+   "Hangisi bir melektir?",
+   "Mîkâil dört büyük melekten biridir.",
+   "Hızır",
+   "Nemrud",
+   "Mîkâil",
+   "Lokmân"
+  ],
+  "en": [
+   "Which of these is an angel?",
+   "Mikail is one of the four great angels.",
+   "Khidr",
+   "Nimrod",
+   "Mikail",
+   "Luqman"
+  ]
+ },
+ {
+  "id": "ez-0678",
+  "category": "prophets",
+  "concept": "ez-0678",
+  "correct": 0,
+  "tr": [
+   "Hangisi hicretle ilgilidir?",
+   "Sevr Mağarası hicret sırasında sığınılan yerdir.",
+   "Sevr Mağarası",
+   "Nil Nehri",
+   "Cûdî Dağı",
+   "Elhamra"
+  ],
+  "en": [
+   "Which of these is linked with the Hijra?",
+   "Cave of Thawr was the refuge during the Hijra.",
+   "Cave of Thawr",
+   "The Nile",
+   "Mount Judi",
+   "The Alhambra"
+  ]
+ },
+ {
+  "id": "ez-0679",
+  "category": "prophets",
+  "concept": "ez-0679",
+  "correct": 1,
+  "tr": [
+   "Hangisi Hz. Mûsâ ile ilgilidir?",
+   "Asâ Hz. Mûsâ'nın mucizelerinden biridir.",
+   "Gemi",
+   "Asâ",
+   "Kuyu ve gömlek",
+   "Balina"
+  ],
+  "en": [
+   "Which of these is linked with Moses?",
+   "Staff was one of the signs of Moses.",
+   "Ark",
+   "Staff",
+   "Well and shirt",
+   "Whale"
+  ]
+ },
+ {
+  "id": "ez-0680",
+  "category": "prophets",
+  "concept": "ez-0680",
+  "correct": 1,
+  "tr": [
+   "Hangisi Hz. Süleyman ile ilgilidir?",
+   "Hüdhüd kuşu Hz. Süleyman'a haber getirmiştir.",
+   "Tufan",
+   "Hüdhüd kuşu",
+   "Beşik",
+   "Buzağı heykeli"
+  ],
+  "en": [
+   "Which of these is linked with Solomon?",
+   "The hoopoe brought news to Solomon.",
+   "The flood",
+   "The hoopoe",
+   "The cradle",
+   "The calf statue"
+  ]
+ },
+ {
+  "id": "ez-0681",
+  "category": "prophets",
+  "concept": "ez-0681",
+  "correct": 0,
+  "tr": [
+   "Hangisi Hz. Yûsuf ile ilgilidir?",
+   "Gömlek kıssada üç ayrı yerde geçer.",
+   "Gömlek",
+   "Asâ",
+   "Gemi",
+   "Balta"
+  ],
+  "en": [
+   "Which of these is linked with Joseph?",
+   "Shirt appears at three points in his story.",
+   "Shirt",
+   "Staff",
+   "Ark",
+   "Axe"
+  ]
+ },
+ {
+  "id": "ez-0682",
+  "category": "prophets",
+  "concept": "ez-0682",
+  "correct": 3,
+  "tr": [
+   "Hangisi Hz. Nûh ile ilgilidir?",
+   "Gemi tufanda inananları taşımıştır.",
+   "Saray",
+   "Asâ",
+   "Kuyu",
+   "Gemi"
+  ],
+  "en": [
+   "Which of these is linked with Noah?",
+   "Ark carried the believers through the flood.",
+   "Palace",
+   "Staff",
+   "Well",
+   "Ark"
+  ]
+ },
+ {
+  "id": "ez-0683",
+  "category": "general",
+  "concept": "ez-0683",
+  "correct": 2,
+  "tr": [
+   "Hangisi bir ibadettir?",
+   "Oruç Ramazan ayında yerine getirilir.",
+   "Yolculuk planı",
+   "Spor",
+   "Oruç",
+   "Alışveriş"
+  ],
+  "en": [
+   "Which of these is an act of worship?",
+   "Fasting is performed in Ramadan.",
+   "Planning a trip",
+   "Sport",
+   "Fasting",
+   "Shopping"
+  ]
+ },
+ {
+  "id": "ez-0684",
+  "category": "history",
+  "concept": "ez-0684",
+  "correct": 1,
+  "tr": [
+   "Hangisi bir Osmanlı eseridir?",
+   "Süleymaniye Camii Kanûnî döneminde yapılmıştır.",
+   "Elhamra",
+   "Süleymaniye Camii",
+   "Kubbetü's-sahre",
+   "Tac Mahal"
+  ],
+  "en": [
+   "Which of these is an Ottoman building?",
+   "Süleymaniye Mosque was built in the time of Suleiman.",
+   "Alhambra",
+   "Süleymaniye Mosque",
+   "Dome of the Rock",
+   "Taj Mahal"
+  ]
+ },
+ {
+  "id": "ez-0685",
+  "category": "general",
+  "concept": "ez-0685",
+  "correct": 0,
+  "tr": [
+   "Ezan okunurken ne yapmak öğütlenir?",
+   "Ezanı Dinleyip tekrarlamak hadislerde öğütlenir.",
+   "Dinleyip tekrarlamak",
+   "Yüksek sesle konuşmak",
+   "Müzik açmak",
+   "Uyumak"
+  ],
+  "en": [
+   "What is recommended while the adhan is given?",
+   "Listening and repeating its words is recommended.",
+   "Listening and repeating",
+   "Talking loudly",
+   "Playing music",
+   "Sleeping"
+  ]
+ },
+ {
+  "id": "ez-0686",
+  "category": "general",
+  "concept": "ez-0686",
+  "correct": 3,
+  "tr": [
+   "Camide cemaat yer bulamayınca nereye oturur?",
+   "Kimseyi rahatsız etmeden Boş bulduğu yere oturur.",
+   "Şerefeye",
+   "Minbere",
+   "İmamın önüne",
+   "Boş bulduğu yere"
+  ],
+  "en": [
+   "Where should a latecomer sit in the mosque?",
+   "A latecomer sits In an empty place without disturbing anyone.",
+   "On the balcony",
+   "On the minbar",
+   "In front of the imam",
+   "In an empty place"
+  ]
+ },
+ {
+  "id": "ez-0687",
+  "category": "general",
+  "concept": "ez-0687",
+  "correct": 2,
+  "tr": [
+   "Cuma günü camiye gitmeden önce ne yapmak güzel görülür?",
+   "Cuma günü Yıkanıp temiz giyinmek sünnettir.",
+   "Hiç konuşmamak",
+   "Uykusuz kalmak",
+   "Yıkanıp temiz giyinmek",
+   "Oruç bozmak"
+  ],
+  "en": [
+   "What is recommended before going to Friday prayer?",
+   "Bathing and dressing cleanly is a sunnah on Friday.",
+   "Staying silent",
+   "Losing sleep",
+   "Bathing and dressing cleanly",
+   "Breaking a fast"
+  ]
+ },
+ {
+  "id": "ez-0688",
+  "category": "general",
+  "concept": "ez-0688",
+  "correct": 1,
+  "tr": [
+   "Hutbe okunurken cemaat ne yapmalıdır?",
+   "Hutbeyi Sessizce dinlemeli, konuşmamalıdır.",
+   "Sohbet etmeli",
+   "Sessizce dinlemeli",
+   "Yemek yemeli",
+   "Telefonla konuşmalı"
+  ],
+  "en": [
+   "What should people do during the Friday sermon?",
+   "They should Listen in silence.",
+   "Chat",
+   "Listen in silence",
+   "Eat",
+   "Talk on the phone"
+  ]
+ },
+ {
+  "id": "ez-0689",
+  "category": "general",
+  "concept": "ez-0689",
+  "correct": 0,
+  "tr": [
+   "İmamın arkasında namaz kılmaya ne ad verilir?",
+   "Cemaatle namaz, bir imama uyarak kılınır.",
+   "Cemaatle namaz",
+   "Nafile",
+   "Kasr",
+   "Vitir"
+  ],
+  "en": [
+   "What is praying behind an imam called?",
+   "Congregational prayer is led by an imam.",
+   "Congregational prayer",
+   "Nafl",
+   "Qasr",
+   "Witr"
+  ]
+ },
+ {
+  "id": "ez-0690",
+  "category": "general",
+  "concept": "ez-0690",
+  "correct": 2,
+  "tr": [
+   "Farz dışında isteğe bağlı yapılan ibadete ne denir?",
+   "Nafile, zorunlu olmayan ek ibadettir.",
+   "Haram",
+   "Kazâ",
+   "Nafile",
+   "Farz"
+  ],
+  "en": [
+   "What is extra, voluntary worship called?",
+   "Nafl is worship beyond what is required.",
+   "Haram",
+   "Qada",
+   "Nafl",
+   "Fard"
+  ]
+ },
+ {
+  "id": "ez-0692",
+  "category": "general",
+  "concept": "ez-0692",
+  "correct": 0,
+  "tr": [
+   "Yatsıdan sonra kılınan ve tek rekâtla biten namaz hangisidir?",
+   "Vitir, tek anlamına gelir ve yatsıdan sonra kılınır.",
+   "Vitir",
+   "Bayram",
+   "Cenaze",
+   "Cuma"
+  ],
+  "en": [
+   "Which prayer with an odd number of rak'ahs follows Isha?",
+   "Witr means odd and is performed after Isha.",
+   "Witr",
+   "Eid",
+   "Funeral",
+   "Friday"
+  ]
+ },
+ {
+  "id": "ez-0694",
+  "category": "general",
+  "concept": "ez-0694",
+  "correct": 2,
+  "tr": [
+   "Sevinçli bir haber alınca yapılan secdeye ne denir?",
+   "Şükür secdesi, nimete teşekkür için yapılır.",
+   "Farz secde",
+   "Vitir secdesi",
+   "Şükür secdesi",
+   "Sehiv secdesi"
+  ],
+  "en": [
+   "What is the prostration made on hearing good news?",
+   "The Prostration of thanks shows gratitude.",
+   "Required prostration",
+   "Witr prostration",
+   "Prostration of thanks",
+   "Prostration of forgetfulness"
+  ]
+ },
+ {
+  "id": "ez-0696",
+  "category": "general",
+  "concept": "ez-0696",
+  "correct": 0,
+  "tr": [
+   "Abdestte kollar nereye kadar yıkanır?",
+   "Kollar Dirseklerle birlikte yıkanır.",
+   "Dirseklerle birlikte",
+   "Bileğe kadar",
+   "Omuza kadar",
+   "Parmak ucuna kadar"
+  ],
+  "en": [
+   "How far are the arms washed in wudu?",
+   "The arms are washed Including the elbows.",
+   "Including the elbows",
+   "To the wrist",
+   "To the shoulder",
+   "To the fingertips"
+  ]
+ },
+ {
+  "id": "ez-0697",
+  "category": "general",
+  "concept": "ez-0697",
+  "correct": 1,
+  "tr": [
+   "Abdestte ayaklar nereye kadar yıkanır?",
+   "Ayaklar Topuklarla birlikte yıkanır.",
+   "Dize kadar",
+   "Topuklarla birlikte",
+   "Bele kadar",
+   "Yalnız parmaklar"
+  ],
+  "en": [
+   "How far are the feet washed in wudu?",
+   "The feet are washed Including the ankles.",
+   "To the knees",
+   "Including the ankles",
+   "To the waist",
+   "Only the toes"
+  ]
+ },
+ {
+  "id": "ez-0698",
+  "category": "general",
+  "concept": "ez-0698",
+  "correct": 2,
+  "tr": [
+   "Abdest alırken ağza su almaya ne denir?",
+   "Mazmaza, ağzı su ile çalkalamaktır.",
+   "Mesh",
+   "Kıraat",
+   "Mazmaza",
+   "İstinşak"
+  ],
+  "en": [
+   "What is rinsing the mouth during wudu called?",
+   "Madmadah is rinsing the mouth with water.",
+   "Mash",
+   "Qiraah",
+   "Madmadah",
+   "Istinshaq"
+  ]
+ },
+ {
+  "id": "ez-0699",
+  "category": "general",
+  "concept": "ez-0699",
+  "correct": 3,
+  "tr": [
+   "Uyumak abdesti nasıl etkiler?",
+   "Derin uyku abdesti Bozar.",
+   "Değiştirmez",
+   "Uzatır",
+   "Güçlendirir",
+   "Bozar"
+  ],
+  "en": [
+   "How does deep sleep affect wudu?",
+   "Deep sleep breaks wudu.",
+   "It has no effect",
+   "It extends it",
+   "It strengthens it",
+   "It breaks it"
+  ]
+ },
+ {
+  "id": "ez-0700",
+  "category": "general",
+  "concept": "ez-0700",
+  "correct": 0,
+  "tr": [
+   "Oruca başlamadan önce kalpten geçirilen karara ne denir?",
+   "Niyet, ibadeti Allah için yapmayı istemektir.",
+   "Niyet",
+   "Selam",
+   "Tekbir",
+   "Hutbe"
+  ],
+  "en": [
+   "What is the decision of the heart before fasting called?",
+   "Intention is deciding to worship for Allah.",
+   "Intention",
+   "Salam",
+   "Takbir",
+   "Khutbah"
+  ]
+ },
+ {
+  "id": "ez-0701",
+  "category": "general",
+  "concept": "ez-0701",
+  "correct": 1,
+  "tr": [
+   "“Ameller niyetlere göredir” sözü nedir?",
+   "Bu ünlü söz bir Hadis olarak aktarılır.",
+   "Atasözü",
+   "Hadis",
+   "Şiir",
+   "Ferman"
+  ],
+  "en": [
+   "What kind of text is “Actions are judged by intentions”?",
+   "It is A hadith reported from the Prophet.",
+   "A proverb",
+   "A hadith",
+   "A poem",
+   "A decree"
+  ]
+ },
+ {
+  "id": "ez-0702",
+  "category": "general",
+  "concept": "ez-0702",
+  "correct": 2,
+  "tr": [
+   "Oruç tutmak için kimlerin zorunluluğu yoktur?",
+   "Küçük çocukların oruç tutma zorunluluğu yoktur.",
+   "Gençlerin",
+   "Öğretmenlerin",
+   "Küçük çocukların",
+   "Sağlıklı yetişkinlerin"
+  ],
+  "en": [
+   "Who is not required to fast?",
+   "Small children are not required to fast.",
+   "Young adults",
+   "Teachers",
+   "Small children",
+   "Healthy adults"
+  ]
+ },
+ {
+  "id": "ez-0703",
+  "category": "general",
+  "concept": "ez-0703",
+  "correct": 3,
+  "tr": [
+   "Yolculuktaki kişi Ramazan orucunu ne yapabilir?",
+   "Yolcu orucunu Erteleyebilir, sonra tutar.",
+   "Unutabilir",
+   "Satabilir",
+   "Yarıya bölebilir",
+   "Erteleyebilir"
+  ],
+  "en": [
+   "What may a traveller do with a Ramadan fast?",
+   "A traveller may Postpone it and fast later.",
+   "Forget it",
+   "Sell it",
+   "Split it in half",
+   "Postpone it"
+  ]
+ },
+ {
+  "id": "ez-0704",
+  "category": "general",
+  "concept": "ez-0704",
+  "correct": 0,
+  "tr": [
+   "Ramazan'da camilerde karşılıklı Kur'an okuma geleneği neyle sonuçlanır?",
+   "Her gün bir cüz okunarak ay sonunda Hatimle tamamlanır.",
+   "Hatimle",
+   "Hutbeyle",
+   "Kurbanla",
+   "Hicretle"
+  ],
+  "en": [
+   "What does reciting one juz a day in Ramadan lead to?",
+   "A juz a day gives A full reading by the end of the month.",
+   "A full reading",
+   "A sermon",
+   "A sacrifice",
+   "A journey"
+  ]
+ },
+ {
+  "id": "ez-0705",
+  "category": "general",
+  "concept": "ez-0705",
+  "correct": 1,
+  "tr": [
+   "Zekât verebilmek için gereken en az mal miktarına ne denir?",
+   "Nisap, zekât için belirlenen zenginlik ölçüsüdür.",
+   "Mehir",
+   "Nisap",
+   "Fitre",
+   "Fidye"
+  ],
+  "en": [
+   "What is the minimum wealth that makes zakat due called?",
+   "Nisab is the threshold of wealth for zakat.",
+   "Mahr",
+   "Nisab",
+   "Fitre",
+   "Fidyah"
+  ]
+ },
+ {
+  "id": "ez-0706",
+  "category": "general",
+  "concept": "ez-0706",
+  "correct": 2,
+  "tr": [
+   "Bir malın zekâtı ne sıklıkta verilir?",
+   "Para ve altının zekâtı Yılda bir verilir.",
+   "Her gün",
+   "On yılda bir",
+   "Yılda bir",
+   "Haftada bir"
+  ],
+  "en": [
+   "How often is zakat paid on savings?",
+   "Zakat on savings is paid Once a year.",
+   "Every day",
+   "Every ten years",
+   "Once a year",
+   "Once a week"
+  ]
+ },
+ {
+  "id": "ez-0707",
+  "category": "general",
+  "concept": "ez-0707",
+  "correct": 3,
+  "tr": [
+   "İnsanın öldükten sonra da sevabı süren hayra ne denir?",
+   "Sadaka-i câriye, çeşme ve okul gibi kalıcı iyiliktir.",
+   "Mehir",
+   "Diyet",
+   "Fidye",
+   "Sadaka-i câriye"
+  ],
+  "en": [
+   "What is lasting charity that goes on after death called?",
+   "Sadaqah jariyah is lasting good, such as a well or a school.",
+   "Mahr",
+   "Diyah",
+   "Fidyah",
+   "Sadaqah jariyah"
+  ]
+ },
+ {
+  "id": "ez-0708",
+  "category": "general",
+  "concept": "ez-0708",
+  "correct": 0,
+  "tr": [
+   "Hangisi sadaka-i câriyeye örnektir?",
+   "Çeşme yaptırmak, yararı süren bir hayırdır.",
+   "Çeşme yaptırmak",
+   "Yemek yemek",
+   "Uyumak",
+   "Alışveriş yapmak"
+  ],
+  "en": [
+   "Which is an example of lasting charity?",
+   "Building a fountain keeps helping people.",
+   "Building a fountain",
+   "Eating a meal",
+   "Sleeping",
+   "Shopping"
+  ]
+ },
+ {
+  "id": "ez-0709",
+  "category": "general",
+  "concept": "ez-0709",
+  "correct": 1,
+  "tr": [
+   "Umre ziyaretinde hangisi yapılmaz?",
+   "Arafat vakfesi yalnız hacda yapılır.",
+   "Tavaf",
+   "Arafat vakfesi",
+   "İhrama girmek",
+   "Sa'y"
+  ],
+  "en": [
+   "Which of these is not part of the Umrah?",
+   "Standing at Arafat belongs only to the Hajj.",
+   "Tawaf",
+   "Standing at Arafat",
+   "Entering ihram",
+   "Sa'y"
+  ]
+ },
+ {
+  "id": "ez-0710",
+  "category": "general",
+  "concept": "ez-0710",
+  "correct": 3,
+  "tr": [
+   "Hacda taş atma neyi simgeler?",
+   "Şeytan taşlama Kötülüğe karşı durmayı simgeler.",
+   "Yarışmayı",
+   "Yağmur istemeyi",
+   "Bina yapmayı",
+   "Kötülüğe karşı durmayı"
+  ],
+  "en": [
+   "What does the stoning ritual symbolize?",
+   "The ritual symbolizes Rejecting evil.",
+   "Competing",
+   "Asking for rain",
+   "Building a house",
+   "Rejecting evil"
+  ]
+ },
+ {
+  "id": "ez-0711",
+  "category": "general",
+  "concept": "ez-0711",
+  "correct": 2,
+  "tr": [
+   "İhramlı kişi hangisini yapmaz?",
+   "İhramdayken Avlanmak yasaktır.",
+   "Yürümek",
+   "Su içmek",
+   "Avlanmak",
+   "Dua etmek"
+  ],
+  "en": [
+   "Which of these is not allowed in ihram?",
+   "Hunting is forbidden in ihram.",
+   "Walking",
+   "Drinking water",
+   "Hunting",
+   "Praying"
+  ]
+ },
+ {
+  "id": "ez-0712",
+  "category": "general",
+  "concept": "ez-0712",
+  "correct": 1,
+  "tr": [
+   "Hacıların hepsinin benzer örtüler giymesi neyi hatırlatır?",
+   "Benzer örtüler insanların Eşitliğini hatırlatır.",
+   "Zenginliği",
+   "Eşitliği",
+   "Modayı",
+   "Rekabeti"
+  ],
+  "en": [
+   "What does the similar clothing of pilgrims remind people of?",
+   "It reminds people of Equality before Allah.",
+   "Wealth",
+   "Equality",
+   "Fashion",
+   "Rivalry"
+  ]
+ },
+ {
+  "id": "ez-0713",
+  "category": "general",
+  "concept": "ez-0713",
+  "correct": 0,
+  "tr": [
+   "Hangi duyguyla yapılan ibadet değerini yitirir?",
+   "Gösteriş için yapılan ibadet değerini yitirir.",
+   "Gösteriş",
+   "Sevgi",
+   "Saygı",
+   "Umut"
+  ],
+  "en": [
+   "Which motive spoils an act of worship?",
+   "Showing off takes away the worth of worship.",
+   "Showing off",
+   "Love",
+   "Respect",
+   "Hope"
+  ]
+ },
+ {
+  "id": "ez-0714",
+  "category": "general",
+  "concept": "ez-0714",
+  "correct": 3,
+  "tr": [
+   "İbadeti yalnız Allah için yapmaya ne denir?",
+   "İhlâs, içtenlik ve samimiyet demektir.",
+   "Kibir",
+   "Haset",
+   "Riya",
+   "İhlâs"
+  ],
+  "en": [
+   "What is worshipping purely for Allah called?",
+   "Sincerity is worshipping purely for Allah.",
+   "Arrogance",
+   "Envy",
+   "Showing off",
+   "Sincerity"
+  ]
+ },
+ {
+  "id": "ez-0715",
+  "category": "general",
+  "concept": "ez-0715",
+  "correct": 2,
+  "tr": [
+   "Utanma duygusu ve edep anlamına gelen kelime hangisidir?",
+   "Hayâ, hadiste imandan bir bölüm olarak anılır.",
+   "İsraf",
+   "Öfke",
+   "Hayâ",
+   "Haset"
+  ],
+  "en": [
+   "Which quality means modesty and a sense of shame?",
+   "Haya is called a part of faith in hadith.",
+   "Waste",
+   "Anger",
+   "Haya",
+   "Envy"
+  ]
+ },
+ {
+  "id": "ez-0718",
+  "category": "general",
+  "concept": "ez-0718",
+  "correct": 3,
+  "tr": [
+   "Gereğinden fazlasını isteyip doymamaya ne denir?",
+   "Hırs, bir türlü doymayan istektir.",
+   "Şükür",
+   "Tevazu",
+   "Kanaat",
+   "Hırs"
+  ],
+  "en": [
+   "What is never being satisfied and always wanting more called?",
+   "Greed is a desire that is never satisfied.",
+   "Gratitude",
+   "Humility",
+   "Contentment",
+   "Greed"
+  ]
+ },
+ {
+  "id": "ez-0720",
+  "category": "general",
+  "concept": "ez-0720",
+  "correct": 2,
+  "tr": [
+   "Allah'ın yarattıkları üzerinde derin düşünmeye ne denir?",
+   "Tefekkür, evrene ibretle bakıp düşünmektir.",
+   "Teyemmüm",
+   "Tavaf",
+   "Tefekkür",
+   "Tecessüs"
+  ],
+  "en": [
+   "What is reflecting deeply on creation called?",
+   "Reflection means thinking deeply about creation.",
+   "Tayammum",
+   "Tawaf",
+   "Reflection",
+   "Spying"
+  ]
+ },
+ {
+  "id": "ez-0721",
+  "category": "general",
+  "concept": "ez-0721",
+  "correct": 3,
+  "tr": [
+   "İnsanların arasını bozmak için söz taşımaya ne denir?",
+   "Koğuculuk, laf taşıyıp ara bozmaktır.",
+   "Sabır",
+   "Vefa",
+   "Cömertlik",
+   "Koğuculuk"
+  ],
+  "en": [
+   "What is carrying tales to cause trouble called?",
+   "Talebearing is carrying tales to cause trouble.",
+   "Patience",
+   "Loyalty",
+   "Generosity",
+   "Talebearing"
+  ]
+ },
+ {
+  "id": "ez-0722",
+  "category": "general",
+  "concept": "ez-0722",
+  "correct": 0,
+  "tr": [
+   "Başkasının hakkını yemek dinde nasıl adlandırılır?",
+   "Kul hakkı, sahibi affetmedikçe kalkmaz.",
+   "Kul hakkı",
+   "Sünnet",
+   "Nafile",
+   "Mubah"
+  ],
+  "en": [
+   "What is a wrong done to another person's rights called in Turkish?",
+   "Kul hakkı must be settled with the person wronged.",
+   "Kul hakkı",
+   "Sünnet",
+   "Nafile",
+   "Mubah"
+  ]
+ },
+ {
+  "id": "ez-0723",
+  "category": "general",
+  "concept": "ez-0723",
+  "correct": 1,
+  "tr": [
+   "Terazide eksik tartmak nasıl bir davranıştır?",
+   "Eksik tartmak müşteriye Haksızlık etmektir.",
+   "Yardım",
+   "Haksızlık",
+   "Şaka",
+   "İbadet"
+  ],
+  "en": [
+   "What is giving short weight on the scales?",
+   "Giving short weight is Injustice to the buyer.",
+   "Help",
+   "Injustice",
+   "A joke",
+   "Worship"
+  ]
+ },
+ {
+  "id": "ez-0724",
+  "category": "general",
+  "concept": "ez-0724",
+  "correct": 2,
+  "tr": [
+   "İşçinin ücreti hadise göre ne zaman verilmelidir?",
+   "Hadiste işçiye ücretinin Teri kurumadan verilmesi istenir.",
+   "Hiç verilmez",
+   "İşten önce geri alınır",
+   "Teri kurumadan",
+   "Bir yıl sonra"
+  ],
+  "en": [
+   "When should a worker be paid according to a hadith?",
+   "The hadith says Before the sweat dries.",
+   "Never",
+   "Only on request",
+   "Before the sweat dries",
+   "After a year"
+  ]
+ },
+ {
+  "id": "ez-0725",
+  "category": "general",
+  "concept": "ez-0725",
+  "correct": 3,
+  "tr": [
+   "“Komşu hakkı” neyi anlatır?",
+   "Komşu hakkı, Komşuya iyi davranmayı gerektirir.",
+   "Komşuyu gözetlemeyi",
+   "Komşuyla yarışmayı",
+   "Komşudan uzak durmayı",
+   "Komşuya iyi davranmayı"
+  ],
+  "en": [
+   "What does “the right of the neighbour” ask for?",
+   "It asks for Treating neighbours well.",
+   "Watching neighbours",
+   "Competing with neighbours",
+   "Avoiding neighbours",
+   "Treating neighbours well"
+  ]
+ },
+ {
+  "id": "ez-0726",
+  "category": "general",
+  "concept": "ez-0726",
+  "correct": 0,
+  "tr": [
+   "Yaşlı birine otobüste yer vermek hangi güzel huyu gösterir?",
+   "Büyüklere yer vermek Saygı göstergesidir.",
+   "Saygı",
+   "Kibir",
+   "İsraf",
+   "Haset"
+  ],
+  "en": [
+   "Which good quality does giving your seat to an elder show?",
+   "Giving up a seat shows Respect.",
+   "Respect",
+   "Arrogance",
+   "Waste",
+   "Envy"
+  ]
+ },
+ {
+  "id": "ez-0727",
+  "category": "general",
+  "concept": "ez-0727",
+  "correct": 1,
+  "tr": [
+   "Yanlış yaptığını fark eden kişi ne yapmalıdır?",
+   "Yanlış yapan kişi Özür dilemeli ve hatasını düzeltmelidir.",
+   "Saklamalı",
+   "Özür dilemeli",
+   "Kızmalı",
+   "Başkasını suçlamalı"
+  ],
+  "en": [
+   "What should someone do after realizing a mistake?",
+   "One should Apologize and put the mistake right.",
+   "Hide it",
+   "Apologize",
+   "Get angry",
+   "Blame others"
+  ]
+ },
+ {
+  "id": "ez-0728",
+  "category": "general",
+  "concept": "ez-0728",
+  "correct": 2,
+  "tr": [
+   "Sır olarak söylenen bir söz nasıl korunur?",
+   "Sır bir emanettir ve Kimseye anlatmayarak korunur.",
+   "Yazıp asarak",
+   "Satarak",
+   "Kimseye anlatmayarak",
+   "Herkese yayarak"
+  ],
+  "en": [
+   "How is a secret kept?",
+   "A secret is a trust, kept By telling no one.",
+   "By posting it",
+   "By selling it",
+   "By telling no one",
+   "By telling everyone"
+  ]
+ },
+ {
+  "id": "ez-0729",
+  "category": "general",
+  "concept": "ez-0729",
+  "correct": 3,
+  "tr": [
+   "Hayvanlara eziyet etmek dinde nasıl görülür?",
+   "Hayvanlara eziyet etmek Yasaktır.",
+   "Zorunludur",
+   "Serbesttir",
+   "Övülür",
+   "Yasaktır"
+  ],
+  "en": [
+   "How is cruelty to animals seen in Islam?",
+   "Cruelty to animals is Forbidden.",
+   "Required",
+   "Allowed",
+   "Praised",
+   "Forbidden"
+  ]
+ },
+ {
+  "id": "ez-0730",
+  "category": "general",
+  "concept": "ez-0730",
+  "correct": 1,
+  "tr": [
+   "Çevreyi temiz tutmak neyin gereğidir?",
+   "Çevre temizliği İmanın ve ahlakın bir gereğidir.",
+   "Zenginliğin",
+   "İmanın ve ahlakın",
+   "Ticaretin",
+   "Modanın"
+  ],
+  "en": [
+   "What does keeping surroundings clean belong to?",
+   "Cleanliness belongs to Faith and good character.",
+   "Wealth",
+   "Faith and good character",
+   "Trade",
+   "Fashion"
+  ]
+ },
+ {
+  "id": "ez-0731",
+  "category": "general",
+  "concept": "ez-0731",
+  "correct": 0,
+  "tr": [
+   "Selamlaşmanın insanlar arasındaki etkisi hadiste nasıl anlatılır?",
+   "Hadise göre selamı yaymak Sevgiyi artırır.",
+   "Sevgiyi artırır",
+   "Zamanı uzatır",
+   "Uykuyu getirir",
+   "Öfkeyi büyütür"
+  ],
+  "en": [
+   "What does spreading greetings do according to a hadith?",
+   "Of greetings the hadith says It increases love.",
+   "It increases love",
+   "It wastes time",
+   "It brings sleep",
+   "It feeds anger"
+  ]
+ },
+ {
+  "id": "ez-0732",
+  "category": "general",
+  "concept": "ez-0732",
+  "correct": 3,
+  "tr": [
+   "Bir topluluğa sonradan gelen kişi önce ne yapar?",
+   "Topluluğa gelen kişi önce Selam verir.",
+   "Geri döner",
+   "Oturup susar",
+   "Soru sorar",
+   "Selam verir"
+  ],
+  "en": [
+   "What does a person joining a gathering do first?",
+   "The newcomer first Greets everyone.",
+   "Turns back",
+   "Sits silently",
+   "Asks questions",
+   "Greets everyone"
+  ]
+ },
+ {
+  "id": "ez-0733",
+  "category": "general",
+  "concept": "ez-0733",
+  "correct": 2,
+  "tr": [
+   "Esnerken ağzı kapatmak nasıl bir davranıştır?",
+   "Esnerken ağzı kapatmak Edepli bir davranıştır.",
+   "Yasak",
+   "Gereksiz",
+   "Edepli",
+   "Kaba"
+  ],
+  "en": [
+   "What is covering the mouth while yawning?",
+   "Covering the mouth is Good manners.",
+   "Forbidden",
+   "Pointless",
+   "Good manners",
+   "Rudeness"
+  ]
+ },
+ {
+  "id": "ez-0734",
+  "category": "general",
+  "concept": "ez-0734",
+  "correct": 1,
+  "tr": [
+   "Yemeğe hangi tarafından başlamak öğütlenir?",
+   "Hadiste yemeği herkesin kendi Önünden yemesi öğütlenir.",
+   "Ortasından",
+   "Önünden",
+   "Başkasının önünden",
+   "Karşı taraftan"
+  ],
+  "en": [
+   "From where should one eat on a shared plate?",
+   "One eats from The side nearest you.",
+   "The middle",
+   "The side nearest you",
+   "In front of others",
+   "The far side"
+  ]
+ },
+ {
+  "id": "ez-0735",
+  "category": "general",
+  "concept": "ez-0735",
+  "correct": 0,
+  "tr": [
+   "Su içerken ne yapmak öğütlenir?",
+   "Suyu Dinlene dinlene içmek hadislerde öğütlenir.",
+   "Dinlene dinlene içmek",
+   "Tek yudumda bitirmek",
+   "Koşarak içmek",
+   "Hep ayakta içmek"
+  ],
+  "en": [
+   "How is it recommended to drink water?",
+   "Drinking In several sips is recommended.",
+   "In several sips",
+   "In one gulp",
+   "While running",
+   "Always standing"
+  ]
+ },
+ {
+  "id": "ez-0736",
+  "category": "general",
+  "concept": "ez-0736",
+  "correct": 3,
+  "tr": [
+   "İslam'da çocuklar arasında nasıl davranılmalıdır?",
+   "Hz. Peygamber çocuklar arasında Adaletli olmayı öğütlemiştir.",
+   "Yalnız küçüğü kollayarak",
+   "Yalnız büyüğü kollayarak",
+   "Ayrım yaparak",
+   "Adaletli"
+  ],
+  "en": [
+   "How should parents act among their children?",
+   "The Prophet advised acting Fairly among children.",
+   "Only for the youngest",
+   "Only for the eldest",
+   "With favouritism",
+   "Fairly"
+  ]
+ },
+ {
+  "id": "ez-0737",
+  "category": "general",
+  "concept": "ez-0737",
+  "correct": 2,
+  "tr": [
+   "Kız çocuklarına değer vermek konusunda Hz. Peygamber ne yapmıştır?",
+   "Hz. Peygamber kızlarını Sevip onurlandırmıştır.",
+   "Görmezden gelmiştir",
+   "Uzaklaştırmıştır",
+   "Sevip onurlandırmıştır",
+   "Geri çevirmiştir"
+  ],
+  "en": [
+   "How did the Prophet treat his daughters?",
+   "He treated them With love and honour.",
+   "By ignoring them",
+   "By sending them off",
+   "With love and honour",
+   "By turning them away"
+  ]
+ },
+ {
+  "id": "ez-0738",
+  "category": "general",
+  "concept": "ez-0738",
+  "correct": 1,
+  "tr": [
+   "Müslümanların kutsal günü olarak bilinen gün hangisidir?",
+   "Cuma, Müslümanların toplu ibadet günüdür.",
+   "Salı",
+   "Cuma",
+   "Perşembe",
+   "Çarşamba"
+  ],
+  "en": [
+   "Which day of the week is special for Muslims?",
+   "Friday is the day of congregational prayer.",
+   "Tuesday",
+   "Friday",
+   "Thursday",
+   "Wednesday"
+  ]
+ },
+ {
+  "id": "ez-0739",
+  "category": "general",
+  "concept": "ez-0739",
+  "correct": 0,
+  "tr": [
+   "Kâbe'ye saygı için söylenen “muazzama” ne demektir?",
+   "Kâbe-i Muazzama sözündeki kelime Yüce, ulu demektir.",
+   "Yüce, ulu",
+   "Küçük",
+   "Eski",
+   "Uzak"
+  ],
+  "en": [
+   "What does “Muazzama” in “Kaaba al-Mu'azzama” mean?",
+   "The word means Honoured and great.",
+   "Honoured and great",
+   "Small",
+   "Old",
+   "Distant"
+  ]
+ },
+ {
+  "id": "ez-0740",
+  "category": "general",
+  "concept": "ez-0740",
+  "correct": 0,
+  "tr": [
+   "“Mescid” kelimesi hangi eylemden gelir?",
+   "Mescid, Secde etmek fiilinden gelir.",
+   "Secde etmek",
+   "Yazmak",
+   "Okumak",
+   "Yürümek"
+  ],
+  "en": [
+   "From which action does the word “masjid” come?",
+   "Masjid comes from Prostrating.",
+   "Prostrating",
+   "Writing",
+   "Reading",
+   "Walking"
+  ]
+ },
+ {
+  "id": "ez-0741",
+  "category": "general",
+  "concept": "ez-0741",
+  "correct": 1,
+  "tr": [
+   "“Cami” kelimesi ne anlama gelir?",
+   "Cami, insanları bir araya Toplayan yer demektir.",
+   "Ayıran",
+   "Toplayan",
+   "Yükselen",
+   "Bekleyen"
+  ],
+  "en": [
+   "What does the Turkish and Arabic word “cami/jami” mean?",
+   "The word means Gathering, a place that brings people together.",
+   "Separating",
+   "Gathering",
+   "Rising",
+   "Waiting"
+  ]
+ },
+ {
+  "id": "ez-0742",
+  "category": "general",
+  "concept": "ez-0742",
+  "correct": 2,
+  "tr": [
+   "“Ramazan” hangi tür bir kelimedir?",
+   "Ramazan, hicrî takvimde bir Ay adıdır.",
+   "Peygamber adı",
+   "Melek adı",
+   "Ay adı",
+   "Şehir adı"
+  ],
+  "en": [
+   "What is “Ramadan” the name of?",
+   "Ramadan is the name of A month.",
+   "A prophet",
+   "An angel",
+   "A month",
+   "A city"
+  ]
+ },
+ {
+  "id": "ez-0743",
+  "category": "general",
+  "concept": "ez-0743",
+  "correct": 3,
+  "tr": [
+   "“Hafız” kelimesinin kök anlamı nedir?",
+   "Hafız, Kur'an'ı ezberinde Koruyan kişidir.",
+   "Gezen",
+   "Satan",
+   "Yazan",
+   "Koruyan"
+  ],
+  "en": [
+   "What is the root meaning of “hafiz”?",
+   "A hafiz is a Guardian of the Qur'an in memory.",
+   "Traveller",
+   "Seller",
+   "Writer",
+   "Guardian"
+  ]
+ },
+ {
+  "id": "ez-0744",
+  "category": "general",
+  "concept": "ez-0744",
+  "correct": 0,
+  "tr": [
+   "“Mümin” kelimesi hangi kelimeyle aynı köktendir?",
+   "Mümin ve İman aynı kökten gelir.",
+   "İman",
+   "Kitap",
+   "Sefer",
+   "Deniz"
+  ],
+  "en": [
+   "Which word shares a root with “mu'min”?",
+   "Mu'min and Iman come from the same root.",
+   "Iman",
+   "Kitab",
+   "Safar",
+   "Bahr"
+  ]
+ },
+ {
+  "id": "ez-0745",
+  "category": "general",
+  "concept": "ez-0745",
+  "correct": 1,
+  "tr": [
+   "“Tekbir” hangi cümleyi söylemektir?",
+   "Allahu ekber demeye tekbir getirmek denir.",
+   "Âmin",
+   "Allahu ekber",
+   "Selâmün aleyküm",
+   "Estağfirullah"
+  ],
+  "en": [
+   "Which words are called the takbir?",
+   "Allahu akbar is called the takbir.",
+   "Amin",
+   "Allahu akbar",
+   "Assalamu alaikum",
+   "Astaghfirullah"
+  ]
+ },
+ {
+  "id": "ez-0746",
+  "category": "general",
+  "concept": "ez-0746",
+  "correct": 2,
+  "tr": [
+   "“Hamdele” hangi sözü anlatır?",
+   "Elhamdülillah demeye hamdele adı verilir.",
+   "Bismillah",
+   "İnşallah",
+   "Elhamdülillah",
+   "Allahu ekber"
+  ],
+  "en": [
+   "Which words are called the hamdala?",
+   "Alhamdulillah is called the hamdala.",
+   "Bismillah",
+   "Inshallah",
+   "Alhamdulillah",
+   "Allahu akbar"
+  ]
+ },
+ {
+  "id": "ez-0747",
+  "category": "general",
+  "concept": "ez-0747",
+  "correct": 3,
+  "tr": [
+   "“İstiğfar” hangi sözle yapılır?",
+   "Estağfirullah demek istiğfar etmektir.",
+   "Âmin",
+   "Maşallah",
+   "Selâmün aleyküm",
+   "Estağfirullah"
+  ],
+  "en": [
+   "With which words is istighfar made?",
+   "Astaghfirullah is the phrase of istighfar.",
+   "Amin",
+   "Mashallah",
+   "Assalamu alaikum",
+   "Astaghfirullah"
+  ]
+ },
+ {
+  "id": "ez-0749",
+  "category": "quran",
+  "concept": "ez-0749",
+  "correct": 1,
+  "tr": [
+   "Kur'an'ın ilk inen sûresi olarak bilinen Alak sûresinin ilk âyetleri nerede inmiştir?",
+   "İlk âyetler Hira'da inmiştir.",
+   "Medine'de",
+   "Hira'da",
+   "Tâif'te",
+   "Kudüs'te"
+  ],
+  "en": [
+   "Where were the first verses of the Qur'an revealed?",
+   "The first verses came At Hira.",
+   "In Medina",
+   "At Hira",
+   "In Ta'if",
+   "In Jerusalem"
+  ]
+ },
+ {
+  "id": "ez-0750",
+  "category": "quran",
+  "concept": "ez-0750",
+  "correct": 3,
+  "tr": [
+   "Kur'an'ı ilk ezberleyen kişi kimdir?",
+   "Hz. Muhammed gelen âyetleri hemen ezberlerdi.",
+   "Hz. Âdem",
+   "Hz. Îsâ",
+   "Hz. Mûsâ",
+   "Hz. Muhammed"
+  ],
+  "en": [
+   "Who was the first to memorize the Qur'an?",
+   "Muhammad memorized the verses as they came.",
+   "Adam",
+   "Jesus",
+   "Moses",
+   "Muhammad"
+  ]
+ },
+ {
+  "id": "ez-0751",
+  "category": "quran",
+  "concept": "ez-0751",
+  "correct": 2,
+  "tr": [
+   "Gelen âyetleri yazan sahâbîlere ne denir?",
+   "Vahiy kâtibi, inen âyetleri yazan kişidir.",
+   "Hattat",
+   "Kadı",
+   "Vahiy kâtibi",
+   "Müezzin"
+  ],
+  "en": [
+   "What were those who wrote down the verses called?",
+   "Scribes of revelation wrote down the verses.",
+   "Calligraphers",
+   "Judges",
+   "Scribes of revelation",
+   "Muezzins"
+  ]
+ },
+ {
+  "id": "ez-0752",
+  "category": "quran",
+  "concept": "ez-0752",
+  "correct": 1,
+  "tr": [
+   "İlk dönemlerde âyetler hangisine yazılmıştır?",
+   "Âyetler Deri ve kemiklere, yassı taşlara yazılıyordu.",
+   "Plastiğe",
+   "Deri ve kemiklere",
+   "Betona",
+   "Cama"
+  ],
+  "en": [
+   "On what were verses first written?",
+   "Verses were written on Leather and bones, and flat stones.",
+   "Plastic",
+   "Leather and bones",
+   "Concrete",
+   "Glass"
+  ]
+ },
+ {
+  "id": "ez-0753",
+  "category": "quran",
+  "concept": "ez-0753",
+  "correct": 0,
+  "tr": [
+   "Kur'an sûreleri hangi sırayla yazılır?",
+   "Mushaf Fâtiha'dan Nâs'a doğru sıralanır.",
+   "Fâtiha'dan Nâs'a",
+   "Nâs'tan Fâtiha'ya",
+   "Harf sırasıyla",
+   "Rastgele"
+  ],
+  "en": [
+   "In what order is the Qur'an arranged?",
+   "It runs From al-Fatihah to an-Nas.",
+   "From al-Fatihah to an-Nas",
+   "From an-Nas to al-Fatihah",
+   "Alphabetically",
+   "At random"
+  ]
+ },
+ {
+  "id": "ez-0754",
+  "category": "quran",
+  "concept": "ez-0754",
+  "correct": 3,
+  "tr": [
+   "Mushaf hangi yöne doğru okunur?",
+   "Arapça yazı Sağdan sola okunur.",
+   "Ortadan dışa",
+   "Aşağıdan yukarı",
+   "Soldan sağa",
+   "Sağdan sola"
+  ],
+  "en": [
+   "In which direction is the Arabic Qur'an read?",
+   "Arabic is read Right to left.",
+   "Centre outward",
+   "Bottom to top",
+   "Left to right",
+   "Right to left"
+  ]
+ },
+ {
+  "id": "ez-0755",
+  "category": "quran",
+  "concept": "ez-0755",
+  "correct": 2,
+  "tr": [
+   "Kur'an harflerinin üstündeki ve altındaki okuma işaretlerine ne denir?",
+   "Hareke, harfin nasıl okunacağını gösterir.",
+   "Meal",
+   "Hatim",
+   "Hareke",
+   "Cüz"
+  ],
+  "en": [
+   "What are the small vowel marks on Arabic letters called?",
+   "Harakat show how a letter is read.",
+   "Meal",
+   "Hatim",
+   "Harakat",
+   "Juz"
+  ]
+ },
+ {
+  "id": "ez-0756",
+  "category": "quran",
+  "concept": "ez-0756",
+  "correct": 1,
+  "tr": [
+   "Arap alfabesinin ilk harfi hangisidir?",
+   "Elif, Arap alfabesinin ilk harfidir.",
+   "Be",
+   "Elif",
+   "Dal",
+   "Cim"
+  ],
+  "en": [
+   "What is the first letter of the Arabic alphabet?",
+   "Alif is the first letter of the Arabic alphabet.",
+   "Ba",
+   "Alif",
+   "Dal",
+   "Jim"
+  ]
+ },
+ {
+  "id": "ez-0757",
+  "category": "quran",
+  "concept": "ez-0757",
+  "correct": 0,
+  "tr": [
+   "Arap alfabesinin ikinci harfi hangisidir?",
+   "Be, eliften sonra gelir.",
+   "Be",
+   "Elif",
+   "Nun",
+   "Mim"
+  ],
+  "en": [
+   "What is the second letter of the Arabic alphabet?",
+   "Ba comes right after alif.",
+   "Ba",
+   "Alif",
+   "Nun",
+   "Mim"
+  ]
+ },
+ {
+  "id": "ez-0758",
+  "category": "quran",
+  "concept": "ez-0758",
+  "correct": 3,
+  "tr": [
+   "Arap alfabesinde kaç harf vardır?",
+   "Arap alfabesinde 28 harf vardır.",
+   "40",
+   "33",
+   "21",
+   "28"
+  ],
+  "en": [
+   "How many letters does the Arabic alphabet have?",
+   "The Arabic alphabet has 28 letters.",
+   "40",
+   "33",
+   "21",
+   "28"
+  ]
+ },
+ {
+  "id": "ez-0759",
+  "category": "quran",
+  "concept": "ez-0759",
+  "correct": 2,
+  "tr": [
+   "Kur'an okumayı öğrenmek için çocuklara okutulan ilk kitaba Türkçede ne denir?",
+   "Elifbâ, Arap harflerini öğreten kitaptır.",
+   "Safahat",
+   "Seyahatnâme",
+   "Elifbâ",
+   "Mesnevî"
+  ],
+  "en": [
+   "What is the first reader for Arabic letters called in Turkish?",
+   "An Elifba teaches the Arabic letters.",
+   "Safahat",
+   "Seyahatname",
+   "Elifba",
+   "Masnavi"
+  ]
+ },
+ {
+  "id": "ez-0760",
+  "category": "quran",
+  "concept": "ez-0760",
+  "correct": 2,
+  "tr": [
+   "“Elif, lâm, mîm” ile başlayan sûre hangisidir?",
+   "Bakara sûresi bu harflerle başlar.",
+   "Meryem",
+   "Tîn",
+   "Bakara",
+   "Tevbe"
+  ],
+  "en": [
+   "Which surah begins with “Alif, Lam, Mim”?",
+   "Al-Baqarah opens with these letters.",
+   "Maryam",
+   "At-Tin",
+   "Al-Baqarah",
+   "At-Tawbah"
+  ]
+ },
+ {
+  "id": "ez-0761",
+  "category": "quran",
+  "concept": "ez-0761",
+  "correct": 3,
+  "tr": [
+   "Kur'an'da adı en çok geçen peygamber kimdir?",
+   "Hz. Mûsâ'nın adı Kur'an'da yüzden fazla geçer.",
+   "Hz. Yûsuf",
+   "Hz. Eyyûb",
+   "Hz. Yûnus",
+   "Hz. Mûsâ"
+  ],
+  "en": [
+   "Which prophet is mentioned most often by name in the Qur'an?",
+   "Moses is named more than a hundred times.",
+   "Joseph",
+   "Job",
+   "Jonah",
+   "Moses"
+  ]
+ },
+ {
+  "id": "ez-0762",
+  "category": "quran",
+  "concept": "ez-0762",
+  "correct": 0,
+  "tr": [
+   "“Halîlullah” (Allah'ın dostu) diye anılan peygamber kimdir?",
+   "Hz. İbrâhim, Halîlullah diye anılır.",
+   "Hz. İbrâhim",
+   "Hz. Sâlih",
+   "Hz. Îsâ",
+   "Hz. Lût"
+  ],
+  "en": [
+   "Which prophet is called the friend of Allah?",
+   "Abraham is known as Khalilullah.",
+   "Abraham",
+   "Salih",
+   "Jesus",
+   "Lot"
+  ]
+ },
+ {
+  "id": "ez-0763",
+  "category": "quran",
+  "concept": "ez-0763",
+  "correct": 1,
+  "tr": [
+   "“Kelîmullah” (Allah'ın konuştuğu) diye anılan peygamber kimdir?",
+   "Hz. Mûsâ, Tûr'da Allah ile konuşmuştur.",
+   "Hz. Lût",
+   "Hz. Mûsâ",
+   "Hz. Sâlih",
+   "Hz. Îsâ"
+  ],
+  "en": [
+   "Which prophet is known as the one to whom Allah spoke?",
+   "Moses is called Kalimullah.",
+   "Lot",
+   "Moses",
+   "Salih",
+   "Jesus"
+  ]
+ },
+ {
+  "id": "ez-0764",
+  "category": "quran",
+  "concept": "ez-0764",
+  "correct": 2,
+  "tr": [
+   "Kur'an'a göre gece ne için yaratılmıştır?",
+   "Kur'an'da gecenin Dinlenmek için yaratıldığı bildirilir.",
+   "Korkmak için",
+   "Yolculuk için",
+   "Dinlenmek için",
+   "Yarışmak için"
+  ],
+  "en": [
+   "What is the night made for according to the Qur'an?",
+   "The Qur'an says the night was made For rest.",
+   "For fear",
+   "For travel",
+   "For rest",
+   "For racing"
+  ]
+ },
+ {
+  "id": "ez-0765",
+  "category": "quran",
+  "concept": "ez-0765",
+  "correct": 3,
+  "tr": [
+   "Kur'an'a göre gündüz ne için elverişlidir?",
+   "Gündüz Çalışmak için aydınlık kılınmıştır.",
+   "Susmak için",
+   "Saklanmak için",
+   "Uyumak için",
+   "Çalışmak için"
+  ],
+  "en": [
+   "What is the daytime made for according to the Qur'an?",
+   "The day was made bright For work.",
+   "For silence",
+   "For hiding",
+   "For sleep",
+   "For work"
+  ]
+ },
+ {
+  "id": "ez-0766",
+  "category": "quran",
+  "concept": "ez-0766",
+  "correct": 0,
+  "tr": [
+   "Kur'an'da yıldızların insanlara hangi faydası anılır?",
+   "Yıldızlar karanlıkta Yol bulmak için bir işarettir.",
+   "Yol bulmak",
+   "Isınmak",
+   "Yemek pişirmek",
+   "Yüzmek"
+  ],
+  "en": [
+   "What benefit of the stars does the Qur'an mention?",
+   "The stars help in Finding the way.",
+   "Finding the way",
+   "Keeping warm",
+   "Cooking",
+   "Swimming"
+  ]
+ },
+ {
+  "id": "ez-0767",
+  "category": "quran",
+  "concept": "ez-0767",
+  "correct": 1,
+  "tr": [
+   "Kur'an'da yağmurun hangi etkisinden söz edilir?",
+   "Yağmurun ölü Toprağı canlandırması sıkça anlatılır.",
+   "Taşları eritmesi",
+   "Toprağı canlandırması",
+   "Rüzgârı durdurması",
+   "Denizi kurutması"
+  ],
+  "en": [
+   "What effect of rain does the Qur'an often mention?",
+   "Rain is described as Bringing the earth to life.",
+   "Melting stones",
+   "Bringing the earth to life",
+   "Stopping the wind",
+   "Drying the sea"
+  ]
+ },
+ {
+  "id": "ez-0769",
+  "category": "quran",
+  "concept": "ez-0769",
+  "correct": 3,
+  "tr": [
+   "Kur'an'da güzel söz neye benzetilir?",
+   "Güzel söz, kökü sağlam Köklü bir ağaca benzetilir.",
+   "Kırık bir dala",
+   "Boş bir kaba",
+   "Kuru bir taşa",
+   "Köklü bir ağaca"
+  ],
+  "en": [
+   "To what is a good word compared in the Qur'an?",
+   "A good word is like A firmly rooted tree.",
+   "A broken branch",
+   "An empty bowl",
+   "A dry stone",
+   "A firmly rooted tree"
+  ]
+ },
+ {
+  "id": "ez-0770",
+  "category": "quran",
+  "concept": "ez-0770",
+  "correct": 1,
+  "tr": [
+   "Kur'an'da infak edenin malı neye benzetilir?",
+   "Allah yolunda harcanan mal Yedi başak veren tohuma benzetilir.",
+   "Kuru yaprağa",
+   "Yedi başak veren tohuma",
+   "Sönen ateşe",
+   "Eriyen buza"
+  ],
+  "en": [
+   "To what is wealth spent for Allah compared?",
+   "It is like A seed that grows seven ears.",
+   "A dry leaf",
+   "A seed that grows seven ears",
+   "A dying fire",
+   "Melting ice"
+  ]
+ },
+ {
+  "id": "ez-0771",
+  "category": "quran",
+  "concept": "ez-0771",
+  "correct": 0,
+  "tr": [
+   "Kur'an'a göre bilenlerle bilmeyenler nasıldır?",
+   "Zümer sûresine göre bilenlerle bilmeyenler Bir olmaz.",
+   "Bir olmaz",
+   "Aynıdır",
+   "Yarışır",
+   "Ayrılamaz"
+  ],
+  "en": [
+   "What does the Qur'an say of those who know and those who do not?",
+   "The Qur'an says They are not equal.",
+   "They are not equal",
+   "They are the same",
+   "They compete",
+   "They never meet"
+  ]
+ },
+ {
+  "id": "ez-0772",
+  "category": "quran",
+  "concept": "ez-0772",
+  "correct": 3,
+  "tr": [
+   "Kur'an'a göre kim bir canı kurtarırsa neye denk iş yapmış olur?",
+   "Bir can kurtarmak Bütün insanları kurtarmaya denk sayılır.",
+   "Bir kitap yazmaya",
+   "Bir gün oruca",
+   "Bir ağaç dikmeye",
+   "Bütün insanları kurtarmaya"
+  ],
+  "en": [
+   "Saving one life is like what according to the Qur'an?",
+   "Saving one life is like Saving all humanity.",
+   "Writing a book",
+   "Fasting a day",
+   "Planting a tree",
+   "Saving all humanity"
+  ]
+ },
+ {
+  "id": "ez-0773",
+  "category": "quran",
+  "concept": "ez-0773",
+  "correct": 2,
+  "tr": [
+   "Kur'an'a göre zorlukla birlikte ne vardır?",
+   "İnşirâh sûresinde zorlukla beraber bir Kolaylık olduğu bildirilir.",
+   "Karanlık",
+   "Yalnızlık",
+   "Kolaylık",
+   "Korku"
+  ],
+  "en": [
+   "What comes with hardship according to the Qur'an?",
+   "The Qur'an says that with hardship comes Ease.",
+   "Darkness",
+   "Loneliness",
+   "Ease",
+   "Fear"
+  ]
+ },
+ {
+  "id": "ez-0775",
+  "category": "quran",
+  "concept": "ez-0775",
+  "correct": 0,
+  "tr": [
+   "Kur'an'a göre Allah insana neyden daha yakındır?",
+   "Allah insana Şah damarından daha yakındır.",
+   "Şah damarından",
+   "Komşusundan",
+   "Gölgesinden",
+   "Evinden"
+  ],
+  "en": [
+   "Allah is nearer to a person than what, says the Qur'an?",
+   "He is nearer than The jugular vein.",
+   "The jugular vein",
+   "The neighbour",
+   "The shadow",
+   "The house"
+  ]
+ },
+ {
+  "id": "ez-0776",
+  "category": "quran",
+  "concept": "ez-0776",
+  "correct": 3,
+  "tr": [
+   "Kur'an'a göre anne babasına dua eden kişi ne ister?",
+   "Duada Onlara merhamet edilmesini istemek öğretilir.",
+   "Onların yarışmasını",
+   "Onların gitmesini",
+   "Onların susmasını",
+   "Onlara merhamet edilmesini"
+  ],
+  "en": [
+   "What does the Qur'an teach people to ask for their parents?",
+   "The prayer asks for Mercy for them.",
+   "Wealth from them",
+   "Distance from them",
+   "Silence from them",
+   "Mercy for them"
+  ]
+ },
+ {
+  "id": "ez-0777",
+  "category": "quran",
+  "concept": "ez-0777",
+  "correct": 2,
+  "tr": [
+   "“Rabbim, ilmimi artır” duası hangi konudadır?",
+   "Bu dua Allah'tan Bilgi istemeyi öğretir.",
+   "Yolculuk",
+   "Uyku",
+   "Bilgi",
+   "Yemek"
+  ],
+  "en": [
+   "What does the prayer “My Lord, increase me” ask for?",
+   "The prayer asks for more Knowledge.",
+   "Travel",
+   "Sleep",
+   "Knowledge",
+   "Food"
+  ]
+ },
+ {
+  "id": "ez-0778",
+  "category": "quran",
+  "concept": "ez-0778",
+  "correct": 1,
+  "tr": [
+   "“Rabbenâ âtinâ” duasında dünya ve âhiret için ne istenir?",
+   "Bu duada dünyada ve âhirette İyilik istenir.",
+   "Altın",
+   "İyilik",
+   "Saray",
+   "Şöhret"
+  ],
+  "en": [
+   "What does the prayer “Rabbana atina” ask for in both worlds?",
+   "It asks for Good in this world and the next.",
+   "Gold",
+   "Good",
+   "A palace",
+   "Fame"
+  ]
+ },
+ {
+  "id": "ez-0779",
+  "category": "quran",
+  "concept": "ez-0779",
+  "correct": 0,
+  "tr": [
+   "Nazar ve kötülüklerden korunmak için okunan son iki sûre hangileridir?",
+   "Felak ve Nâs, Allah'a sığınmayı öğretir.",
+   "Felak ve Nâs",
+   "Fîl ve Kureyş",
+   "Asr ve Tekâsür",
+   "Mâûn ve Kevser"
+  ],
+  "en": [
+   "Which last two surahs are recited for protection?",
+   "Al-Falaq and an-Nas teach seeking refuge in Allah.",
+   "Al-Falaq and an-Nas",
+   "Al-Fil and Quraysh",
+   "Al-Asr and at-Takathur",
+   "Al-Ma'un and al-Kawthar"
+  ]
+ },
+ {
+  "id": "ez-0780",
+  "category": "prophets",
+  "concept": "ez-0780",
+  "correct": 0,
+  "tr": [
+   "Hz. Âdem ile eşi ilk olarak nerede yaşadı?",
+   "Hz. Âdem ile eşi önce Cennette yaşadı.",
+   "Cennette",
+   "Mısır'da",
+   "Kudüs'te",
+   "Yemen'de"
+  ],
+  "en": [
+   "Where did Adam and his wife first live?",
+   "Adam and his wife first lived In the Garden.",
+   "In the Garden",
+   "In Egypt",
+   "In Jerusalem",
+   "In Yemen"
+  ]
+ },
+ {
+  "id": "ez-0781",
+  "category": "prophets",
+  "concept": "ez-0781",
+  "correct": 1,
+  "tr": [
+   "Hz. Âdem ile eşi yasak ağaca yaklaşınca ne yaptılar?",
+   "Hatalarını anlayıp Tövbe ettiler.",
+   "Kaçtılar",
+   "Tövbe ettiler",
+   "Uyudular",
+   "Gülüp geçtiler"
+  ],
+  "en": [
+   "What did Adam and his wife do after their mistake?",
+   "They understood their mistake and They repented.",
+   "They fled",
+   "They repented",
+   "They slept",
+   "They laughed"
+  ]
+ },
+ {
+  "id": "ez-0782",
+  "category": "prophets",
+  "concept": "ez-0782",
+  "correct": 2,
+  "tr": [
+   "Hz. Âdem'e ilk olarak ne öğretildi?",
+   "Allah Hz. Âdem'e Varlıkların isimlerini öğretti.",
+   "Yazı yazmak",
+   "Ata binmek",
+   "Varlıkların isimleri",
+   "Gemi yapmak"
+  ],
+  "en": [
+   "What was Adam taught first according to the Qur'an?",
+   "Allah taught Adam The names of things.",
+   "Writing",
+   "Riding",
+   "The names of things",
+   "Shipbuilding"
+  ]
+ },
+ {
+  "id": "ez-0783",
+  "category": "prophets",
+  "concept": "ez-0783",
+  "correct": 3,
+  "tr": [
+   "Hz. Nûh kavmini neye çağırdı?",
+   "Hz. Nûh halkını Yalnız Allah'a kulluğa çağırdı.",
+   "Göçe",
+   "Ticarete",
+   "Savaşa",
+   "Yalnız Allah'a kulluğa"
+  ],
+  "en": [
+   "To what did Noah call his people?",
+   "Noah called them to Worshipping Allah alone.",
+   "Migration",
+   "Trade",
+   "War",
+   "Worshipping Allah alone"
+  ]
+ },
+ {
+  "id": "ez-0784",
+  "category": "prophets",
+  "concept": "ez-0784",
+  "correct": 0,
+  "tr": [
+   "Hz. Nûh gemiyi nerede yaptı?",
+   "Hz. Nûh gemiyi Karada yaptığı için alay edildi.",
+   "Karada",
+   "Limanda",
+   "Adada",
+   "Buz üstünde"
+  ],
+  "en": [
+   "Where did Noah build his ark?",
+   "He built it On dry land and was mocked for it.",
+   "On dry land",
+   "In a harbour",
+   "On an island",
+   "On ice"
+  ]
+ },
+ {
+  "id": "ez-0785",
+  "category": "prophets",
+  "concept": "ez-0785",
+  "correct": 1,
+  "tr": [
+   "Hz. Nûh kavmini ne kadar süre uyardı?",
+   "Kur'an'a göre Hz. Nûh kavmini Yüzyıllarca uyardı.",
+   "Bir hafta",
+   "Yüzyıllarca",
+   "Bir yıl",
+   "Bir ay"
+  ],
+  "en": [
+   "For how long did Noah warn his people?",
+   "According to the Qur'an he warned them For centuries.",
+   "For a week",
+   "For centuries",
+   "For a year",
+   "For a month"
+  ]
+ },
+ {
+  "id": "ez-0786",
+  "category": "prophets",
+  "concept": "ez-0786",
+  "correct": 2,
+  "tr": [
+   "Hz. İbrâhim'in halkı neye tapıyordu?",
+   "Hz. İbrâhim'in halkı elleriyle yaptıkları Putlara tapıyordu.",
+   "Ağaçlara",
+   "Nehirlere",
+   "Putlara",
+   "Kitaplara"
+  ],
+  "en": [
+   "What did Abraham's people worship?",
+   "They worshipped Idols that they had made.",
+   "Trees",
+   "Rivers",
+   "Idols",
+   "Books"
+  ]
+ },
+ {
+  "id": "ez-0787",
+  "category": "prophets",
+  "concept": "ibrahim-stars-moon-sun",
+  "correct": 3,
+  "tr": [
+   "Hz. İbrâhim gökyüzünde hangilerine bakarak düşündü?",
+   "Hz. İbrâhim batan Yıldız, ay ve güneşe bakıp düşündü.",
+   "Gökkuşağına",
+   "Bulutlara",
+   "Kuşlara",
+   "Yıldız, ay ve güneşe"
+  ],
+  "en": [
+   "What in the sky made Abraham reflect?",
+   "He watched the Star, moon and sun set and reflected.",
+   "A rainbow",
+   "Clouds",
+   "Birds",
+   "Star, moon and sun"
+  ]
+ },
+ {
+  "id": "ez-0788",
+  "category": "prophets",
+  "concept": "ez-0788",
+  "correct": 0,
+  "tr": [
+   "Hz. İbrâhim'i ateşe attıran hükümdar olarak kim bilinir?",
+   "Nemrud, Hz. İbrâhim'in karşısındaki hükümdardır.",
+   "Nemrud",
+   "Firavun",
+   "Ebrehe",
+   "Câlût"
+  ],
+  "en": [
+   "Which king is known for having Abraham thrown into the fire?",
+   "Nimrod was the king who opposed Abraham.",
+   "Nimrod",
+   "Pharaoh",
+   "Abraha",
+   "Goliath"
+  ]
+ },
+ {
+  "id": "ez-0789",
+  "category": "prophets",
+  "concept": "ez-0789",
+  "correct": 1,
+  "tr": [
+   "Hz. İbrâhim'e gelen misafirler aslında kimlerdi?",
+   "Misafirler, oğul müjdesi getiren Melekler idi.",
+   "Askerler",
+   "Melekler",
+   "Çobanlar",
+   "Tüccarlar"
+  ],
+  "en": [
+   "Who were Abraham's guests in reality?",
+   "The guests were Angels bringing good news.",
+   "Soldiers",
+   "Angels",
+   "Shepherds",
+   "Merchants"
+  ]
+ },
+ {
+  "id": "ez-0790",
+  "category": "prophets",
+  "concept": "ez-0790",
+  "correct": 3,
+  "tr": [
+   "Hz. Lût hangi peygamberin yeğeniydi?",
+   "Hz. İbrâhim ile aynı dönemde yaşamışlardır.",
+   "Hz. Mûsâ",
+   "Hz. Eyyûb",
+   "Hz. Yûnus",
+   "Hz. İbrâhim"
+  ],
+  "en": [
+   "Which prophet was the uncle of Lot?",
+   "Abraham lived at the same time as Lot.",
+   "Moses",
+   "Job",
+   "Jonah",
+   "Abraham"
+  ]
+ },
+ {
+  "id": "ez-0791",
+  "category": "prophets",
+  "concept": "ez-0791",
+  "correct": 3,
+  "tr": [
+   "Hz. İsmâil, babasının rüyası karşısında nasıl davrandı?",
+   "Hz. İsmâil babasının sözünü Sabırla kabul etti.",
+   "Kaçtı",
+   "Kızdı",
+   "Saklandı",
+   "Sabırla kabul etti"
+  ],
+  "en": [
+   "How did Abraham's son respond to his father's dream?",
+   "He accepted patiently and trusted in Allah.",
+   "He ran away",
+   "He got angry",
+   "He hid",
+   "He accepted patiently"
+  ]
+ },
+ {
+  "id": "ez-0792",
+  "category": "prophets",
+  "concept": "yaqub-israel",
+  "correct": 1,
+  "tr": [
+   "Hz. Yâkub'un diğer adı nedir?",
+   "İsrâil, Hz. Yâkub'un diğer adıdır.",
+   "Zünnûn",
+   "İsrâil",
+   "Halîl",
+   "Mesîh"
+  ],
+  "en": [
+   "What is the other name of Jacob?",
+   "Israel is the other name of Jacob.",
+   "Dhu al-Nun",
+   "Israel",
+   "Khalil",
+   "Messiah"
+  ]
+ },
+ {
+  "id": "ez-0794",
+  "category": "prophets",
+  "concept": "ez-0794",
+  "correct": 3,
+  "tr": [
+   "Hz. Yûsuf zindana neden girdi?",
+   "Hz. Yûsuf suçsuz olduğu hâlde İftira yüzünden zindana girdi.",
+   "Borç yüzünden",
+   "Savaş yüzünden",
+   "Hırsızlık yüzünden",
+   "İftira yüzünden"
+  ],
+  "en": [
+   "Why was Joseph put in prison?",
+   "He was innocent; it was A false accusation.",
+   "Debt",
+   "War",
+   "Theft",
+   "A false accusation"
+  ]
+ },
+ {
+  "id": "ez-0795",
+  "category": "prophets",
+  "concept": "ez-0795",
+  "correct": 2,
+  "tr": [
+   "Hz. Yûsuf kardeşlerine sonunda nasıl davrandı?",
+   "Hz. Yûsuf kardeşlerini Affetti.",
+   "Sürdü",
+   "Hapsetti",
+   "Affetti",
+   "Cezalandırdı"
+  ],
+  "en": [
+   "How did Joseph finally treat his brothers?",
+   "In the end He forgave them.",
+   "He exiled them",
+   "He jailed them",
+   "He forgave them",
+   "He punished them"
+  ]
+ },
+ {
+  "id": "ez-0797",
+  "category": "prophets",
+  "concept": "ez-0797",
+  "correct": 0,
+  "tr": [
+   "Hz. Mûsâ'yı nehirden kim buldurup saraya aldı?",
+   "Sandığı Firavun'un ailesi buldu.",
+   "Firavun'un ailesi",
+   "Bir balıkçı",
+   "Bir tüccar",
+   "Bir çoban"
+  ],
+  "en": [
+   "Who found Moses in the river and took him in?",
+   "Pharaoh's household found the chest.",
+   "Pharaoh's household",
+   "A fisherman",
+   "A merchant",
+   "A shepherd"
+  ]
+ },
+ {
+  "id": "ez-0798",
+  "category": "prophets",
+  "concept": "ez-0798",
+  "correct": 3,
+  "tr": [
+   "Hz. Mûsâ'yı bebekken uzaktan izleyen kimdi?",
+   "Ablası, nehirdeki sandığı uzaktan izledi.",
+   "Komşusu",
+   "Öğretmeni",
+   "Dayısı",
+   "Ablası"
+  ],
+  "en": [
+   "Who followed the infant Moses along the river?",
+   "His sister watched the chest from afar.",
+   "His neighbour",
+   "His teacher",
+   "His uncle",
+   "His sister"
+  ]
+ },
+ {
+  "id": "ez-0799",
+  "category": "prophets",
+  "concept": "ez-0799",
+  "correct": 2,
+  "tr": [
+   "Hz. Mûsâ sihirbazlarla karşılaşınca asâsı ne yaptı?",
+   "Asâ yılana dönüşüp Onların büyüsünü yuttu.",
+   "Çiçek açtı",
+   "Kayboldu",
+   "Onların büyüsünü yuttu",
+   "Kırıldı"
+  ],
+  "en": [
+   "What did the staff of Moses do before the magicians?",
+   "It became a serpent and It swallowed their magic.",
+   "It bloomed",
+   "It vanished",
+   "It swallowed their magic",
+   "It broke"
+  ]
+ },
+ {
+  "id": "ez-0800",
+  "category": "prophets",
+  "concept": "ez-0800",
+  "correct": 3,
+  "tr": [
+   "Firavun'un sihirbazları mucizeyi görünce ne yaptı?",
+   "Sihirbazlar gerçeği anlayıp İman ettiler.",
+   "Uyudular",
+   "Güldüler",
+   "Kaçtılar",
+   "İman ettiler"
+  ],
+  "en": [
+   "What did Pharaoh's magicians do after seeing the miracle?",
+   "The magicians saw the truth and They believed.",
+   "They slept",
+   "They laughed",
+   "They fled",
+   "They believed"
+  ]
+ },
+ {
+  "id": "ez-0801",
+  "category": "prophets",
+  "concept": "ez-0801",
+  "correct": 2,
+  "tr": [
+   "Hz. Mûsâ'nın elinin mucizesi neydi?",
+   "Hz. Mûsâ elini koynundan çıkarınca Bembeyaz parlaması bir mucizeydi.",
+   "Büyümesi",
+   "Görünmez olması",
+   "Bembeyaz parlaması",
+   "Altına dönmesi"
+  ],
+  "en": [
+   "What was the miracle of Moses' hand?",
+   "When he drew it out, It shone white.",
+   "It grew larger",
+   "It became invisible",
+   "It shone white",
+   "It turned to gold"
+  ]
+ },
+ {
+  "id": "ez-0803",
+  "category": "prophets",
+  "concept": "ez-0803",
+  "correct": 0,
+  "tr": [
+   "Hz. Mûsâ'nın yol arkadaşlığı yaptığı bilge kul hangi adla bilinir?",
+   "Hızır, Kehf sûresindeki yolculukta anılan bilge kuldur.",
+   "Hızır",
+   "Lokmân",
+   "Zülkarneyn",
+   "Tâlût"
+  ],
+  "en": [
+   "By what name is the wise man who travelled with Moses known?",
+   "Khidr is the wise servant of the journey in Surah al-Kahf.",
+   "Khidr",
+   "Luqman",
+   "Dhu al-Qarnayn",
+   "Talut"
+  ]
+ },
+ {
+  "id": "ez-0804",
+  "category": "prophets",
+  "concept": "ez-0804",
+  "correct": 3,
+  "tr": [
+   "Hz. Dâvûd hangi özelliğiyle de tanınır?",
+   "Hz. Dâvûd, Zebûr'u okuyuşundaki Güzel sesiyle tanınır.",
+   "Hızlı koşmasıyla",
+   "Gemiciliğiyle",
+   "Uzun boyuyla",
+   "Güzel sesiyle"
+  ],
+  "en": [
+   "For what is David also known?",
+   "David is known for His beautiful voice.",
+   "His speed",
+   "His sailing",
+   "His height",
+   "His beautiful voice"
+  ]
+ },
+ {
+  "id": "ez-0805",
+  "category": "prophets",
+  "concept": "ez-0805",
+  "correct": 2,
+  "tr": [
+   "Hz. Süleyman'ın hizmetinde kuşlar ve insanlardan başka kimler vardı?",
+   "Cinler, Hz. Süleyman için yapılar ve eşyalar yapardı.",
+   "Balıklar",
+   "Heykeller",
+   "Cinler",
+   "Devler"
+  ],
+  "en": [
+   "Who else served Solomon besides people and birds?",
+   "Jinn made buildings and objects for him.",
+   "Fish",
+   "Statues",
+   "Jinn",
+   "Giants"
+  ]
+ },
+ {
+  "id": "ez-0806",
+  "category": "prophets",
+  "concept": "ez-0806",
+  "correct": 1,
+  "tr": [
+   "Hz. Eyyûb hastalığından nasıl kurtuldu?",
+   "Hz. Eyyûb, Allah'ın çıkardığı pınarda yıkanıp iyileşti.",
+   "Uzun uykuyla",
+   "Yıkandığı pınarın suyuyla",
+   "Yolculukla",
+   "Bir tüccarın ilacıyla"
+  ],
+  "en": [
+   "How was Job healed?",
+   "Allah healed him with Water from a spring.",
+   "A long sleep",
+   "Water from a spring",
+   "A journey",
+   "A merchant's medicine"
+  ]
+ },
+ {
+  "id": "ez-0807",
+  "category": "prophets",
+  "concept": "ez-0807",
+  "correct": 0,
+  "tr": [
+   "Hz. Yûnus kavminden ayrılıp neye bindi?",
+   "Hz. Yûnus dolu bir Gemiye bindi.",
+   "Gemiye",
+   "Deveye",
+   "Ata",
+   "Kağnıya"
+  ],
+  "en": [
+   "What did Jonah board when he left his people?",
+   "Jonah boarded A ship full of people.",
+   "A ship",
+   "A camel",
+   "A horse",
+   "A cart"
+  ]
+ },
+ {
+  "id": "ez-0808",
+  "category": "prophets",
+  "concept": "q61-article-meryem",
+  "correct": 3,
+  "tr": [
+   "Hz. Zekeriyyâ kimin bakımını üstlenmişti?",
+   "Hz. Zekeriyyâ, Hz. Meryem'in bakımını üstlenmişti.",
+   "Hz. Süleyman'ın",
+   "Hz. Mûsâ'nın",
+   "Hz. Yûsuf'un",
+   "Hz. Meryem'in"
+  ],
+  "en": [
+   "Whose care did Zechariah take on?",
+   "Zechariah took on Mary's care.",
+   "Solomon's",
+   "Moses'",
+   "Joseph's",
+   "Mary's"
+  ]
+ },
+ {
+  "id": "ez-0809",
+  "category": "prophets",
+  "concept": "ez-0809",
+  "correct": 2,
+  "tr": [
+   "Hz. Meryem kendisine gelen rızkın kimden olduğunu söylerdi?",
+   "Hz. Meryem rızkın Allah'tan geldiğini söylerdi.",
+   "Kraldan",
+   "Tüccardan",
+   "Allah'tan",
+   "Komşudan"
+  ],
+  "en": [
+   "From whom did Mary say her provision came?",
+   "Mary said that it came From Allah.",
+   "From the king",
+   "From a merchant",
+   "From Allah",
+   "From a neighbour"
+  ]
+ },
+ {
+  "id": "ez-0810",
+  "category": "prophets",
+  "concept": "ez-0810",
+  "correct": 0,
+  "tr": [
+   "Hz. Îsâ bebekken hangi mucizeyi gösterdi?",
+   "Hz. Îsâ daha bebekken Beşikte konuştu.",
+   "Beşikte konuştu",
+   "Denizi yardı",
+   "Gemi yaptı",
+   "Ateşten çıktı"
+  ],
+  "en": [
+   "Which miracle did Jesus show as a baby?",
+   "As a baby He spoke in the cradle.",
+   "He spoke in the cradle",
+   "He parted the sea",
+   "He built an ark",
+   "He came out of a fire"
+  ]
+ },
+ {
+  "id": "ez-0811",
+  "category": "prophets",
+  "concept": "ez-0811",
+  "correct": 1,
+  "tr": [
+   "“Mesîh” unvanıyla anılan peygamber kimdir?",
+   "Hz. Îsâ, Kur'an'da Mesîh diye de anılır.",
+   "Hz. Lût",
+   "Hz. Îsâ",
+   "Hz. Sâlih",
+   "Hz. Yûnus"
+  ],
+  "en": [
+   "Which prophet is called the Messiah in the Qur'an?",
+   "Jesus is called the Messiah in the Qur'an.",
+   "Lot",
+   "Jesus",
+   "Salih",
+   "Jonah"
+  ]
+ },
+ {
+  "id": "ez-0814",
+  "category": "prophets",
+  "concept": "ez-0814",
+  "correct": 0,
+  "tr": [
+   "Hz. Peygamber'in annesi ve babası vefat edince ona ilk kim baktı?",
+   "Abdülmuttalib, torununu çok severdi.",
+   "Abdülmuttalib",
+   "Ebû Leheb",
+   "Hamza",
+   "Abdullah"
+  ],
+  "en": [
+   "Who first cared for the Prophet after both parents had died?",
+   "Abd al-Muttalib loved his grandson dearly.",
+   "Abd al-Muttalib",
+   "Abu Lahab",
+   "Hamza",
+   "Abdullah"
+  ]
+ },
+ {
+  "id": "ez-0815",
+  "category": "prophets",
+  "concept": "ez-0815",
+  "correct": 1,
+  "tr": [
+   "Hz. Peygamber'in halkı arasındaki en belirgin özelliği neydi?",
+   "Hz. Peygamber gençliğinden beri Dürüstlüğü ile tanınırdı.",
+   "Zenginliği",
+   "Dürüstlüğü",
+   "Avcılığı",
+   "Şairliği"
+  ],
+  "en": [
+   "For what was the Prophet best known among his people?",
+   "From his youth he was known for His honesty.",
+   "His wealth",
+   "His honesty",
+   "His hunting",
+   "His poetry"
+  ]
+ },
+ {
+  "id": "ez-0816",
+  "category": "prophets",
+  "concept": "ez-0816",
+  "correct": 2,
+  "tr": [
+   "Hz. Peygamber okuma yazma öğrenmiş miydi?",
+   "Hz. Peygamber okuma yazma öğrenmemişti; Kur'an ona ümmî der.",
+   "Evet, sarayda",
+   "Evet, kervanda",
+   "Hayır, ümmî idi",
+   "Evet, okulda"
+  ],
+  "en": [
+   "Had the Prophet been taught to read and write?",
+   "The Qur'an calls him the unlettered Prophet.",
+   "Yes, in a palace",
+   "Yes, in a caravan",
+   "No, he was unlettered",
+   "Yes, at school"
+  ]
+ },
+ {
+  "id": "ez-0818",
+  "category": "prophets",
+  "concept": "ez-0818",
+  "correct": 0,
+  "tr": [
+   "Hz. Peygamber'in tebliğine Mekke'nin önderleri nasıl karşılık verdi?",
+   "Mekke'nin önderlerinin çoğu Karşı çıktılar.",
+   "Karşı çıktılar",
+   "Hemen inandılar",
+   "İlgilenmediler",
+   "Ödül verdiler"
+  ],
+  "en": [
+   "How did most leaders of Mecca respond to the Prophet's message?",
+   "They opposed it and made life hard for believers.",
+   "They opposed it",
+   "They believed at once",
+   "They ignored it",
+   "They rewarded him"
+  ]
+ },
+ {
+  "id": "ez-0819",
+  "category": "prophets",
+  "concept": "ez-0819",
+  "correct": 1,
+  "tr": [
+   "Müslümanlar Mekke'de boykot yıllarında ne yaşadı?",
+   "Boykot yıllarında Açlık ve yalnızlık çektiler.",
+   "Bolluk",
+   "Açlık ve yalnızlık",
+   "Zafer",
+   "Uzun bir şenlik"
+  ],
+  "en": [
+   "What did the Muslims suffer in the years of boycott?",
+   "In those years they suffered Hunger and isolation.",
+   "Plenty",
+   "Hunger and isolation",
+   "Victory",
+   "A long festival"
+  ]
+ },
+ {
+  "id": "ez-0820",
+  "category": "prophets",
+  "concept": "ez-0820",
+  "correct": 1,
+  "tr": [
+   "Mekkelilerin hicrette Hz. Peygamber'i bulana vaat ettiği ödül neydi?",
+   "Onu bulana yüz Deve vaat edilmişti.",
+   "Ev",
+   "Deve",
+   "Bahçe",
+   "Gemi"
+  ],
+  "en": [
+   "What reward was offered for capturing the Prophet during the Hijra?",
+   "A hundred Camels were promised.",
+   "A house",
+   "Camels",
+   "A garden",
+   "A ship"
+  ]
+ },
+ {
+  "id": "ez-0821",
+  "category": "prophets",
+  "concept": "ez-0821",
+  "correct": 0,
+  "tr": [
+   "Hz. Peygamber hicrette Medine'ye nasıl gitti?",
+   "Hz. Peygamber Medine'ye Deveyle gitti.",
+   "Deveyle",
+   "Gemiyle",
+   "Trenle",
+   "Arabayla"
+  ],
+  "en": [
+   "How did the Prophet travel to Medina?",
+   "He travelled to Medina By camel.",
+   "By camel",
+   "By ship",
+   "By train",
+   "By carriage"
+  ]
+ },
+ {
+  "id": "ez-0822",
+  "category": "prophets",
+  "concept": "ez-0822",
+  "correct": 3,
+  "tr": [
+   "Medine'de Hz. Peygamber'in evi neredeydi?",
+   "Hz. Peygamber'in odaları Mescidin bitişiğinde idi.",
+   "Şehrin dışında",
+   "Çarşının içinde",
+   "Dağın tepesinde",
+   "Mescidin bitişiğinde"
+  ],
+  "en": [
+   "Where was the Prophet's home in Medina?",
+   "His rooms were Beside the mosque.",
+   "Outside the city",
+   "In the market",
+   "On a hilltop",
+   "Beside the mosque"
+  ]
+ },
+ {
+  "id": "ez-0823",
+  "category": "prophets",
+  "concept": "ez-0823",
+  "correct": 2,
+  "tr": [
+   "Mescid-i Nebevî'nin yapımında kimler çalıştı?",
+   "Mescidin yapımında Hz. Peygamber ve sahâbîler birlikte taş taşıdı.",
+   "Ücretli askerler",
+   "Yalnız çocuklar",
+   "Hz. Peygamber ve sahâbîler",
+   "Romalı ustalar"
+  ],
+  "en": [
+   "Who worked on building the Prophet's Mosque?",
+   "The Prophet and his Companions carried bricks together.",
+   "Hired soldiers",
+   "Only children",
+   "The Prophet and his Companions",
+   "Roman masons"
+  ]
+ },
+ {
+  "id": "ez-0824",
+  "category": "prophets",
+  "concept": "ez-0824",
+  "correct": 1,
+  "tr": [
+   "Mescid-i Nebevî'nin ilk hâlinde çatı neyle örtülmüştü?",
+   "İlk mescidin çatısı Hurma dallarıyla örtülmüştü.",
+   "Kurşunla",
+   "Hurma dallarıyla",
+   "Kiremitle",
+   "Camla"
+  ],
+  "en": [
+   "What covered the roof of the first Prophet's Mosque?",
+   "The first roof was made of Palm branches.",
+   "Lead",
+   "Palm branches",
+   "Tiles",
+   "Glass"
+  ]
+ },
+ {
+  "id": "ez-0825",
+  "category": "prophets",
+  "concept": "ez-0825",
+  "correct": 0,
+  "tr": [
+   "Hz. Peygamber hutbe okurken önceleri neye dayanırdı?",
+   "Minber yapılmadan önce Hurma kütüğüne dayanırdı.",
+   "Hurma kütüğüne",
+   "Demir direğe",
+   "Kapıya",
+   "Kılıca"
+  ],
+  "en": [
+   "On what did the Prophet lean before a minbar was made?",
+   "Before the minbar he leaned on A palm trunk.",
+   "A palm trunk",
+   "An iron post",
+   "A door",
+   "A sword"
+  ]
+ },
+ {
+  "id": "ez-0826",
+  "category": "prophets",
+  "concept": "ez-0826",
+  "correct": 3,
+  "tr": [
+   "Bedir Savaşı'nı kim kazandı?",
+   "Bedir Savaşı'nı sayıca az olan Müslümanlar kazandı.",
+   "İranlılar",
+   "Bizanslılar",
+   "Mekkeliler",
+   "Müslümanlar"
+  ],
+  "en": [
+   "Who won the Battle of Badr?",
+   "The Muslims won although they were fewer.",
+   "The Persians",
+   "The Byzantines",
+   "The Meccans",
+   "The Muslims"
+  ]
+ },
+ {
+  "id": "ez-0827",
+  "category": "prophets",
+  "concept": "ez-0827",
+  "correct": 2,
+  "tr": [
+   "Bedir'de Müslümanların sayısı yaklaşık kaçtı?",
+   "Bedir'de yaklaşık 300 Müslüman vardı.",
+   "10000",
+   "50",
+   "300",
+   "3000"
+  ],
+  "en": [
+   "About how many Muslims fought at Badr?",
+   "There were about 300 Muslims at Badr.",
+   "10000",
+   "50",
+   "300",
+   "3000"
+  ]
+ },
+ {
+  "id": "ez-0828",
+  "category": "prophets",
+  "concept": "ez-0828",
+  "correct": 1,
+  "tr": [
+   "Bedir esirlerinden okuma yazma bilenler nasıl serbest kaldı?",
+   "Esirler okuma yazmayı Çocuklara öğreterek serbest kaldılar.",
+   "Koşu kazanarak",
+   "Çocuklara öğreterek",
+   "Kuyu kazarak",
+   "Şiir yazarak"
+  ],
+  "en": [
+   "How could literate captives of Badr earn their freedom?",
+   "They could go free By teaching children to read.",
+   "By winning a race",
+   "By teaching children",
+   "By digging a well",
+   "By writing poems"
+  ]
+ },
+ {
+  "id": "ez-0829",
+  "category": "prophets",
+  "concept": "ez-0829",
+  "correct": 0,
+  "tr": [
+   "Uhud'da okçular neden önemliydi?",
+   "Okçular tepede durup Geçidi koruyorlardı.",
+   "Geçidi koruyorlardı",
+   "Yemek yapıyorlardı",
+   "Yol yapıyorlardı",
+   "Mektup yazıyorlardı"
+  ],
+  "en": [
+   "Why were the archers important at Uhud?",
+   "From the hill They guarded the pass.",
+   "They guarded the pass",
+   "They cooked",
+   "They built roads",
+   "They wrote letters"
+  ]
+ },
+ {
+  "id": "ez-0830",
+  "category": "prophets",
+  "concept": "ez-0830",
+  "correct": 2,
+  "tr": [
+   "Hz. Peygamber hükümdarlara İslam'ı nasıl duyurdu?",
+   "Hz. Peygamber komşu hükümdarlara Mektuplarla çağrıda bulundu.",
+   "Gazeteyle",
+   "Güvercinle",
+   "Mektuplarla",
+   "Telgrafla"
+  ],
+  "en": [
+   "How did the Prophet invite rulers to Islam?",
+   "He invited neighbouring rulers By letters.",
+   "By newspaper",
+   "By pigeon",
+   "By letters",
+   "By telegraph"
+  ]
+ },
+ {
+  "id": "ez-0831",
+  "category": "prophets",
+  "concept": "ez-0831",
+  "correct": 3,
+  "tr": [
+   "Hz. Peygamber'in mührü olarak kullandığı eşya neydi?",
+   "Hz. Peygamber'in Yüzük biçimindeki mührü mektuplara basılırdı.",
+   "Asâ",
+   "Kolye",
+   "Kemer",
+   "Yüzük"
+  ],
+  "en": [
+   "What did the Prophet use as his seal?",
+   "His seal was A ring used to stamp letters.",
+   "A staff",
+   "A necklace",
+   "A belt",
+   "A ring"
+  ]
+ },
+ {
+  "id": "ez-0832",
+  "category": "prophets",
+  "concept": "ez-0832",
+  "correct": 0,
+  "tr": [
+   "Hz. Peygamber'in mühründe hangi söz yazılıydı?",
+   "Mühürde Muhammed Allah'ın elçisi anlamındaki söz vardı.",
+   "Muhammed Allah'ın elçisi",
+   "Allah birdir",
+   "Sabır güzeldir",
+   "Bismillah"
+  ],
+  "en": [
+   "What was written on the Prophet's seal?",
+   "The seal read Muhammad, Messenger of Allah.",
+   "Muhammad, Messenger of Allah",
+   "Allah is One",
+   "Patience is beautiful",
+   "Bismillah"
+  ]
+ },
+ {
+  "id": "ez-0833",
+  "category": "prophets",
+  "concept": "ez-0833",
+  "correct": 1,
+  "tr": [
+   "Hz. Peygamber çocuklarla karşılaşınca ne yapardı?",
+   "Hz. Peygamber çocuklara Selam verir, şakalaşırdı.",
+   "Görmezden gelirdi",
+   "Selam verir, şakalaşırdı",
+   "Uzaklaşırdı",
+   "Azarlardı"
+  ],
+  "en": [
+   "What did the Prophet do when he met children?",
+   "He greeted and joked with them.",
+   "He ignored them",
+   "He greeted and joked with them",
+   "He walked away",
+   "He scolded them"
+  ]
+ },
+ {
+  "id": "ez-0834",
+  "category": "prophets",
+  "concept": "ez-0834",
+  "correct": 2,
+  "tr": [
+   "Hz. Peygamber namazda torunları sırtına çıkınca ne yaptı?",
+   "Secdeyi uzatıp İnmelerini bekledi.",
+   "Namazı bıraktı",
+   "Onları kovdu",
+   "İnmelerini bekledi",
+   "Kızdı"
+  ],
+  "en": [
+   "What did the Prophet do when his grandsons climbed on his back in prayer?",
+   "He made the prostration longer: He waited for them.",
+   "He stopped praying",
+   "He sent them away",
+   "He waited for them",
+   "He got angry"
+  ]
+ },
+ {
+  "id": "ez-0835",
+  "category": "prophets",
+  "concept": "ez-0835",
+  "correct": 3,
+  "tr": [
+   "Hz. Peygamber evde nasıl davranırdı?",
+   "Hz. Peygamber Ev işlerine yardım ederdi, elbisesini yamardı.",
+   "Kimseye karışmazdı",
+   "Sürekli uyurdu",
+   "Hiç konuşmazdı",
+   "Ev işlerine yardım ederdi"
+  ],
+  "en": [
+   "How did the Prophet act at home?",
+   "At home He helped with housework.",
+   "He kept away",
+   "He always slept",
+   "He never spoke",
+   "He helped with housework"
+  ]
+ },
+ {
+  "id": "ez-0836",
+  "category": "prophets",
+  "concept": "ez-0836",
+  "correct": 0,
+  "tr": [
+   "Hz. Peygamber kendisine kötülük yapanlara çoğu zaman nasıl davrandı?",
+   "Hz. Peygamber kendisine yapılan kötülükleri çoğu zaman Bağışladı.",
+   "Bağışladı",
+   "Lanet okudu",
+   "Mallarını aldı",
+   "Alay etti"
+  ],
+  "en": [
+   "How did the Prophet usually treat those who wronged him?",
+   "Most of the time He forgave.",
+   "He forgave",
+   "He cursed",
+   "He took their goods",
+   "He mocked"
+  ]
+ },
+ {
+  "id": "ez-0837",
+  "category": "prophets",
+  "concept": "ez-0837",
+  "correct": 1,
+  "tr": [
+   "Hz. Peygamber Tâif'te taşlandığında ne istedi?",
+   "Hz. Peygamber beddua etmeyip Halkın iyiliğini istedi.",
+   "Şehrin yıkılmasını",
+   "Halkın iyiliğini",
+   "Asker",
+   "Altın"
+  ],
+  "en": [
+   "What did the Prophet wish for after being stoned at Ta'if?",
+   "He did not curse them but wished Good for its people.",
+   "The city's ruin",
+   "Good for its people",
+   "Soldiers",
+   "Gold"
+  ]
+ },
+ {
+  "id": "ez-0838",
+  "category": "prophets",
+  "concept": "ez-0838",
+  "correct": 2,
+  "tr": [
+   "Hz. Peygamber'in Vedâ Hutbesi'nde kadın hakları için öğüdü neydi?",
+   "Hutbede kadınlar için Haklarını gözetin denmiştir.",
+   "Onları çalıştırmayın",
+   "Onları gizleyin",
+   "Haklarını gözetin",
+   "Onlarla konuşmayın"
+  ],
+  "en": [
+   "What did the Farewell Sermon advise about women?",
+   "The sermon advised: Respect their rights.",
+   "Do not let them work",
+   "Hide them",
+   "Respect their rights",
+   "Do not speak to them"
+  ]
+ },
+ {
+  "id": "ez-0839",
+  "category": "prophets",
+  "concept": "ez-0839",
+  "correct": 3,
+  "tr": [
+   "Vedâ Hutbesi'ne göre Arap'ın Arap olmayana üstünlüğü var mıdır?",
+   "Hutbeye göre ırk üstünlüğü Yoktur.",
+   "Bazen vardır",
+   "Azdır",
+   "Çoktur",
+   "Yoktur"
+  ],
+  "en": [
+   "According to the Farewell Sermon, is an Arab superior to a non-Arab?",
+   "The sermon rejects superiority by race.",
+   "Sometimes",
+   "A little",
+   "Very much",
+   "Not at all"
+  ]
+ },
+ {
+  "id": "ez-0841",
+  "category": "prophets",
+  "concept": "ez-0841",
+  "correct": 2,
+  "tr": [
+   "Hz. Peygamber hangi yılda vefat etmiştir?",
+   "Hz. Peygamber 632 yılında vefat etti.",
+   "610",
+   "750",
+   "632",
+   "571"
+  ],
+  "en": [
+   "In which year did the Prophet pass away?",
+   "The Prophet passed away in 632.",
+   "610",
+   "750",
+   "632",
+   "571"
+  ]
+ },
+ {
+  "id": "ez-0842",
+  "category": "prophets",
+  "concept": "ez-0842",
+  "correct": 1,
+  "tr": [
+   "Hz. Peygamber'in doğum yılı olarak genellikle hangisi verilir?",
+   "Doğum yılı olarak genellikle 571 verilir.",
+   "632",
+   "571",
+   "500",
+   "610"
+  ],
+  "en": [
+   "Which year is usually given for the Prophet's birth?",
+   "His birth is usually dated to 571.",
+   "632",
+   "571",
+   "500",
+   "610"
+  ]
+ },
+ {
+  "id": "ez-0844",
+  "category": "prophets",
+  "concept": "ez-0844",
+  "correct": 3,
+  "tr": [
+   "İlk vahiy hangi milâdî yılda gelmiştir?",
+   "İlk vahiy 610 yılında geldi.",
+   "632",
+   "622",
+   "571",
+   "610"
+  ],
+  "en": [
+   "In which year did the first revelation come?",
+   "The first revelation came in 610.",
+   "632",
+   "622",
+   "571",
+   "610"
+  ]
+ },
+ {
+  "id": "ez-0845",
+  "category": "prophets",
+  "concept": "ez-0845",
+  "correct": 2,
+  "tr": [
+   "Sahâbîlerden sonraki nesle ne ad verilir?",
+   "Tâbiîn, sahâbîleri gören Müslümanlardır.",
+   "Havâriler",
+   "Muhacir",
+   "Tâbiîn",
+   "Ensar"
+  ],
+  "en": [
+   "What is the generation after the Companions called?",
+   "The Tabi'un are those who met the Companions.",
+   "Disciples",
+   "Muhajirun",
+   "Tabi'un",
+   "Ansar"
+  ]
+ },
+ {
+  "id": "ez-0846",
+  "category": "prophets",
+  "concept": "ez-0846",
+  "correct": 1,
+  "tr": [
+   "Hz. Peygamber'in “ilmin kapısı” dediği rivayet edilen sahâbî kimdir?",
+   "Hz. Ali, bilgisiyle tanınan bir sahâbîdir.",
+   "Hz. Osman",
+   "Hz. Ali",
+   "Hz. Ebû Bekir",
+   "Hz. Ömer"
+  ],
+  "en": [
+   "Which Companion is described as “the gate of knowledge”?",
+   "Ali was known for his knowledge.",
+   "Uthman",
+   "Ali",
+   "Abu Bakr",
+   "Umar"
+  ]
+ },
+ {
+  "id": "ez-0847",
+  "category": "prophets",
+  "concept": "ez-0847",
+  "correct": 0,
+  "tr": [
+   "Cömertliğiyle ordunun ihtiyaçlarını karşılayan zengin halife kimdir?",
+   "Hz. Osman, Rûme kuyusunu da halk için satın almıştır.",
+   "Hz. Osman",
+   "Hz. Ali",
+   "Hz. Ebû Bekir",
+   "Hz. Ömer"
+  ],
+  "en": [
+   "Which wealthy caliph was known for equipping an army from his own means?",
+   "Uthman also bought a well for the people.",
+   "Uthman",
+   "Ali",
+   "Abu Bakr",
+   "Umar"
+  ]
+ },
+ {
+  "id": "ez-0848",
+  "category": "prophets",
+  "concept": "ez-0848",
+  "correct": 3,
+  "tr": [
+   "Geceleri şehri dolaşıp halkın durumuna bakan halife kimdir?",
+   "Hz. Ömer, geceleri Medine sokaklarını dolaşırdı.",
+   "Hz. Ali",
+   "Hz. Ebû Bekir",
+   "Hz. Osman",
+   "Hz. Ömer"
+  ],
+  "en": [
+   "Which caliph walked the streets at night to check on people?",
+   "Umar walked the streets of Medina at night.",
+   "Ali",
+   "Abu Bakr",
+   "Uthman",
+   "Umar"
+  ]
+ },
+ {
+  "id": "ez-0849",
+  "category": "prophets",
+  "concept": "ez-0849",
+  "correct": 2,
+  "tr": [
+   "İslam'dan önce köle olan ve özgürlüğüne kavuşan müezzin sahâbî kimdir?",
+   "Bilâl-i Habeşî, işkenceye rağmen “Ehad” demekten vazgeçmedi.",
+   "Ebû Eyyûb el-Ensârî",
+   "Hâlid b. Velîd",
+   "Bilâl-i Habeşî",
+   "Selmân-ı Fârisî"
+  ],
+  "en": [
+   "Which Companion had been a slave before being freed and calling the adhan?",
+   "Bilal al-Habashi kept saying “One” despite torture.",
+   "Abu Ayyub al-Ansari",
+   "Khalid ibn al-Walid",
+   "Bilal al-Habashi",
+   "Salman al-Farisi"
+  ]
+ },
+ {
+  "id": "ez-0850",
+  "category": "prophets",
+  "concept": "ez-0850",
+  "correct": 0,
+  "tr": [
+   "İran'dan yola çıkıp gerçeği arayan sahâbî kimdir?",
+   "Selmân-ı Fârisî, uzun yolculuklardan sonra Medine'ye ulaştı.",
+   "Selmân-ı Fârisî",
+   "Hâlid b. Velîd",
+   "Ebû Hüreyre",
+   "Bilâl-i Habeşî"
+  ],
+  "en": [
+   "Which Companion set out from Persia in search of the truth?",
+   "Salman al-Farisi reached Medina after long travels.",
+   "Salman al-Farisi",
+   "Khalid ibn al-Walid",
+   "Abu Hurayra",
+   "Bilal al-Habashi"
+  ]
+ },
+ {
+  "id": "ez-0851",
+  "category": "prophets",
+  "concept": "ez-0851",
+  "correct": 1,
+  "tr": [
+   "“Kedicik babası” anlamındaki lakabıyla tanınan sahâbî kimdir?",
+   "Ebû Hüreyre bu lakabı kedi sevgisinden aldı.",
+   "Hâlid b. Velîd",
+   "Ebû Hüreyre",
+   "Selmân-ı Fârisî",
+   "Ebû Eyyûb el-Ensârî"
+  ],
+  "en": [
+   "Which Companion's nickname means “father of the kitten”?",
+   "Abu Hurayra got his nickname from his love of cats.",
+   "Khalid ibn al-Walid",
+   "Abu Hurayra",
+   "Salman al-Farisi",
+   "Abu Ayyub al-Ansari"
+  ]
+ },
+ {
+  "id": "ez-0852",
+  "category": "history",
+  "concept": "ez-0852",
+  "correct": 2,
+  "tr": [
+   "Osmanlı Devleti'nin son padişahı kimdir?",
+   "Vahdeddin, 1922 yılına kadar tahtta kaldı.",
+   "Fatih Sultan Mehmed",
+   "Yavuz Sultan Selim",
+   "Vahdeddin",
+   "Osman Gazi"
+  ],
+  "en": [
+   "Who was the last Ottoman sultan?",
+   "Mehmed VI, known as Vahdeddin, reigned until 1922.",
+   "Mehmed the Conqueror",
+   "Selim I",
+   "Mehmed VI",
+   "Osman Gazi"
+  ]
+ },
+ {
+  "id": "ez-0853",
+  "category": "history",
+  "concept": "ez-0853",
+  "correct": 3,
+  "tr": [
+   "Osmanlı Devleti yaklaşık kaç yıl yaşamıştır?",
+   "Osmanlı Devleti yaklaşık 600 yıl yaşamıştır.",
+   "1000",
+   "250",
+   "100",
+   "600"
+  ],
+  "en": [
+   "About how many years did the Ottoman state last?",
+   "The Ottoman state lasted about 600 years.",
+   "1000",
+   "250",
+   "100",
+   "600"
+  ]
+ },
+ {
+  "id": "ez-0854",
+  "category": "history",
+  "concept": "ez-0854",
+  "correct": 0,
+  "tr": [
+   "Fatih Sultan Mehmed'in babası kimdir?",
+   "II. Murad, tahtı oğluna bırakmıştır.",
+   "II. Murad",
+   "Osman Gazi",
+   "Orhan Gazi",
+   "Yavuz Sultan Selim"
+  ],
+  "en": [
+   "Who was the father of Mehmed the Conqueror?",
+   "Murad II left the throne to his son.",
+   "Murad II",
+   "Osman Gazi",
+   "Orhan Gazi",
+   "Selim I"
+  ]
+ },
+ {
+  "id": "ez-0855",
+  "category": "history",
+  "concept": "ez-0855",
+  "correct": 1,
+  "tr": [
+   "Kanûnî Sultan Süleyman'ın babası kimdir?",
+   "Yavuz Sultan Selim'den sonra tahta oğlu geçti.",
+   "Orhan Gazi",
+   "Yavuz Sultan Selim",
+   "Osman Gazi",
+   "Kanûnî Sultan Süleyman"
+  ],
+  "en": [
+   "Who was the father of Suleiman the Magnificent?",
+   "Selim I was succeeded by his son.",
+   "Orhan Gazi",
+   "Selim I",
+   "Osman Gazi",
+   "Suleiman the Magnificent"
+  ]
+ },
+ {
+  "id": "ez-0856",
+  "category": "history",
+  "concept": "ez-0856",
+  "correct": 2,
+  "tr": [
+   "“Kanûnî” lakabı neyle ilgilidir?",
+   "Kanûnî, Kanunlarla düzen kuran anlamında kullanılır.",
+   "Denizle",
+   "Avla",
+   "Kanunlarla",
+   "Şiirle"
+  ],
+  "en": [
+   "What does Suleiman's Turkish title “Kanuni” refer to?",
+   "Kanuni means the one of Laws, the Lawgiver.",
+   "The sea",
+   "Hunting",
+   "Laws",
+   "Poetry"
+  ]
+ },
+ {
+  "id": "ez-0857",
+  "category": "history",
+  "concept": "ez-0857",
+  "correct": 3,
+  "tr": [
+   "Barbaros Hayreddin Paşa neyle ünlüdür?",
+   "Barbaros Hayreddin Paşa, Denizcilikle ün kazanmış kaptan-ı deryadır.",
+   "Tıpla",
+   "Hatla",
+   "Mimarlıkla",
+   "Denizcilikle"
+  ],
+  "en": [
+   "For what is Barbarossa Hayreddin Pasha famous?",
+   "He won fame through Seafaring as the Ottoman grand admiral.",
+   "Medicine",
+   "Calligraphy",
+   "Architecture",
+   "Seafaring"
+  ]
+ },
+ {
+  "id": "ez-0858",
+  "category": "history",
+  "concept": "ez-0858",
+  "correct": 0,
+  "tr": [
+   "Osmanlı donanmasının başındaki komutana ne denir?",
+   "Kaptan-ı deryâ, donanmanın en üst komutanıdır.",
+   "Kaptan-ı deryâ",
+   "Sadrazam",
+   "Kadı",
+   "Müftü"
+  ],
+  "en": [
+   "What was the commander of the Ottoman fleet called?",
+   "The Kapudan Pasha led the Ottoman fleet.",
+   "Kapudan Pasha",
+   "Grand Vizier",
+   "Qadi",
+   "Mufti"
+  ]
+ },
+ {
+  "id": "ez-0859",
+  "category": "history",
+  "concept": "ez-0859",
+  "correct": 1,
+  "tr": [
+   "Osmanlı bayrağında ve bugünkü Türk bayrağında hangi iki şekil vardır?",
+   "Türk bayrağında Ay ve yıldız bulunur.",
+   "Güneş ve ay",
+   "Ay ve yıldız",
+   "Ağaç ve kuş",
+   "Kılıç ve kalkan"
+  ],
+  "en": [
+   "Which two shapes are on the Turkish flag?",
+   "The Turkish flag bears a Crescent and star.",
+   "Sun and moon",
+   "Crescent and star",
+   "Tree and bird",
+   "Sword and shield"
+  ]
+ },
+ {
+  "id": "ez-0860",
+  "category": "history",
+  "concept": "ez-0860",
+  "correct": 1,
+  "tr": [
+   "Camilerin tepesindeki metal süse ne denir?",
+   "Alem, kubbe ve minarelerin ucundaki süstür.",
+   "Kürsü",
+   "Alem",
+   "Tuğra",
+   "Rahle"
+  ],
+  "en": [
+   "What is the metal ornament on top of a dome or minaret called in Turkish?",
+   "An Alem crowns domes and minarets.",
+   "Kürsü",
+   "Alem",
+   "Tuğra",
+   "Rahle"
+  ]
+ },
+ {
+  "id": "ez-0862",
+  "category": "history",
+  "concept": "ez-0862",
+  "correct": 3,
+  "tr": [
+   "Süleymaniye Camii hangi padişah için yapılmıştır?",
+   "Kanûnî Sultan Süleyman, camiyi Mimar Sinan'a yaptırdı.",
+   "Orhan Gazi",
+   "Fatih Sultan Mehmed",
+   "Osman Gazi",
+   "Kanûnî Sultan Süleyman"
+  ],
+  "en": [
+   "For which sultan was the Süleymaniye Mosque built?",
+   "Suleiman the Magnificent had Mimar Sinan build it.",
+   "Orhan Gazi",
+   "Mehmed the Conqueror",
+   "Osman Gazi",
+   "Suleiman the Magnificent"
+  ]
+ },
+ {
+  "id": "ez-0863",
+  "category": "history",
+  "concept": "ez-0863",
+  "correct": 2,
+  "tr": [
+   "Sultanahmet Camii neden “Mavi Cami” diye de anılır?",
+   "Camiye yabancılar Mavi çinileri nedeniyle bu adı vermiştir.",
+   "Denize yakınlığı nedeniyle",
+   "Mavi minareleri nedeniyle",
+   "Mavi çinileri nedeniyle",
+   "Mavi halıları nedeniyle"
+  ],
+  "en": [
+   "Why is the Sultanahmet Mosque called the Blue Mosque?",
+   "It got the name For its blue tiles.",
+   "For being near the sea",
+   "For its blue minarets",
+   "For its blue tiles",
+   "For its blue carpets"
+  ]
+ },
+ {
+  "id": "ez-0864",
+  "category": "history",
+  "concept": "ez-0864",
+  "correct": 1,
+  "tr": [
+   "Topkapı Sarayı'nda sergilenen kutsal eşyalara ne ad verilir?",
+   "Kutsal Emanetler arasında Hırka-i Saâdet de bulunur.",
+   "Hazine Sandığı",
+   "Kutsal Emanetler",
+   "Mehter Takımı",
+   "Mahya Takımı"
+  ],
+  "en": [
+   "What are the holy objects shown at Topkapı Palace called?",
+   "The Sacred Relics include the Prophet's mantle.",
+   "Treasure Chest",
+   "Sacred Relics",
+   "Mehter Set",
+   "Mahya Set"
+  ]
+ },
+ {
+  "id": "ez-0865",
+  "category": "history",
+  "concept": "ez-0865",
+  "correct": 0,
+  "tr": [
+   "Hırka-i Saâdet kime ait hırkadır?",
+   "Hırka-i Saâdet, Hz. Muhammed'e ait kabul edilen hırkadır.",
+   "Hz. Muhammed'e",
+   "Hz. Mûsâ'ya",
+   "Fatih'e",
+   "Mevlânâ'ya"
+  ],
+  "en": [
+   "To whom did the holy mantle at Topkapı belong?",
+   "It is held to have belonged to The Prophet Muhammad.",
+   "The Prophet Muhammad",
+   "Moses",
+   "Mehmed the Conqueror",
+   "Rumi"
+  ]
+ },
+ {
+  "id": "ez-0867",
+  "category": "history",
+  "concept": "ez-0867",
+  "correct": 2,
+  "tr": [
+   "Hat sanatında kullanılan siyah yazı sıvısına ne denir?",
+   "Mürekkep, eskiden kandil isinden yapılırdı.",
+   "Reçine",
+   "Zeytinyağı",
+   "Mürekkep",
+   "Sirke"
+  ],
+  "en": [
+   "What is the black writing liquid of calligraphy called?",
+   "Ink used to be made from lamp soot.",
+   "Resin",
+   "Olive oil",
+   "Ink",
+   "Vinegar"
+  ]
+ },
+ {
+  "id": "ez-0868",
+  "category": "history",
+  "concept": "v74-ebru-water-paper-decoration",
+  "correct": 1,
+  "tr": [
+   "Ebru yapılırken desen neyin yüzeyinde oluşur?",
+   "Ebruda desen yoğunlaştırılmış Suyun yüzeyinde oluşur.",
+   "Tahtanın",
+   "Suyun",
+   "Demirin",
+   "Taşın"
+  ],
+  "en": [
+   "On the surface of what do marbling patterns form?",
+   "The patterns form on thickened Water.",
+   "Wood",
+   "Water",
+   "Iron",
+   "Stone"
+  ]
+ },
+ {
+  "id": "ez-0869",
+  "category": "history",
+  "concept": "ez-0869",
+  "correct": 0,
+  "tr": [
+   "Çini hangi malzemeden yapılır?",
+   "Çini Pişmiş topraktan yapılıp sırlanır.",
+   "Pişmiş topraktan",
+   "Ahşaptan",
+   "Kâğıttan",
+   "Camdan"
+  ],
+  "en": [
+   "From which material are traditional tiles made?",
+   "They are made of Fired clay and then glazed.",
+   "Fired clay",
+   "Wood",
+   "Paper",
+   "Glass"
+  ]
+ },
+ {
+  "id": "ez-0870",
+  "category": "history",
+  "concept": "ez-0870",
+  "correct": 2,
+  "tr": [
+   "Ahşap parçaların çivisiz birleştirilmesiyle yapılan süslemeye ne denir?",
+   "Kündekârî, kapı ve minberlerde görülen bir ahşap işçiliğidir.",
+   "Minyatür",
+   "Tuğra",
+   "Kündekârî",
+   "Ebru"
+  ],
+  "en": [
+   "What is the art of joining wood pieces without nails called?",
+   "Kündekari is seen on doors and minbars.",
+   "Miniature",
+   "Tughra",
+   "Kündekari",
+   "Marbling"
+  ]
+ },
+ {
+  "id": "ez-0871",
+  "category": "history",
+  "concept": "ez-0871",
+  "correct": 3,
+  "tr": [
+   "Ahşaba sedef kakma sanatında ne kullanılır?",
+   "Sedef, Deniz kabuğu içindeki parlak tabakadır.",
+   "Kum",
+   "Balmumu",
+   "Pamuk",
+   "Deniz kabuğu"
+  ],
+  "en": [
+   "What is used in mother-of-pearl inlay?",
+   "Mother-of-pearl comes from Seashell.",
+   "Sand",
+   "Beeswax",
+   "Cotton",
+   "Seashell"
+  ]
+ },
+ {
+  "id": "ez-0872",
+  "category": "history",
+  "concept": "ez-0872",
+  "correct": 0,
+  "tr": [
+   "Osmanlı evlerinde dışarıyı görmek için kullanılan ahşap kafesli çıkmaya ne denir?",
+   "Cumba, sokağa doğru çıkan kapalı balkondur.",
+   "Cumba",
+   "Kubbe",
+   "Minber",
+   "Avlu"
+  ],
+  "en": [
+   "What is the enclosed wooden bay window of Ottoman houses called?",
+   "A Cumba juts out over the street.",
+   "Cumba",
+   "Dome",
+   "Minbar",
+   "Courtyard"
+  ]
+ },
+ {
+  "id": "ez-0873",
+  "category": "history",
+  "concept": "ez-0873",
+  "correct": 1,
+  "tr": [
+   "Sokaklardaki halka açık su yapılarına ne denir?",
+   "Çeşme yaptırmak Osmanlı'da yaygın bir hayırdı.",
+   "Minare",
+   "Çeşme",
+   "Kale",
+   "Medrese"
+  ],
+  "en": [
+   "What were the public water taps on Ottoman streets?",
+   "Fountains were a common work of charity.",
+   "Minarets",
+   "Fountains",
+   "Castles",
+   "Madrasas"
+  ]
+ },
+ {
+  "id": "ez-0874",
+  "category": "history",
+  "concept": "ez-0874",
+  "correct": 2,
+  "tr": [
+   "Eski dönemde evlerde ve camilerde aydınlatma için ne kullanılırdı?",
+   "Kandil, zeytinyağı yakılan küçük lambadır.",
+   "Fener direği",
+   "El feneri",
+   "Kandil",
+   "Ampul"
+  ],
+  "en": [
+   "What lit homes and mosques in the past?",
+   "Oil lamps burned olive oil.",
+   "Street lights",
+   "Torches with batteries",
+   "Oil lamps",
+   "Light bulbs"
+  ]
+ },
+ {
+  "id": "ez-0875",
+  "category": "history",
+  "concept": "ez-0875",
+  "correct": 3,
+  "tr": [
+   "Türk kahvesinin yanında geleneksel olarak ne ikram edilir?",
+   "Kahvenin yanında Lokum ikram edilir.",
+   "Turşu",
+   "Çorba",
+   "Peynir",
+   "Lokum"
+  ],
+  "en": [
+   "What is traditionally served with Turkish coffee?",
+   "Turkish delight is served beside the coffee.",
+   "Pickles",
+   "Soup",
+   "Cheese",
+   "Turkish delight"
+  ]
+ },
+ {
+  "id": "ez-0876",
+  "category": "history",
+  "concept": "ez-0876",
+  "correct": 0,
+  "tr": [
+   "Ramazan akşamlarında iftar vaktini haber veren gelenek hangisidir?",
+   "Birçok şehirde iftar Top atışı ile duyurulur.",
+   "Top atışı",
+   "Zurna",
+   "Çan",
+   "Düdük"
+  ],
+  "en": [
+   "Which tradition announces iftar in many Turkish cities?",
+   "Cannon fire announces the time of iftar.",
+   "Cannon fire",
+   "A shawm",
+   "A bell",
+   "A whistle"
+  ]
+ },
+ {
+  "id": "ez-0877",
+  "category": "history",
+  "concept": "ez-0877",
+  "correct": 1,
+  "tr": [
+   "Çocukların ilk kez kısa süreli tuttuğu oruca Türkçede ne denir?",
+   "Tekne orucu, çocukların yarım gün tuttuğu alıştırma orucudur.",
+   "Adak orucu",
+   "Tekne orucu",
+   "Kefaret orucu",
+   "Kazâ orucu"
+  ],
+  "en": [
+   "What is a child's half-day practice fast called in Türkiye?",
+   "Tekne orucu is a half-day practice fast for children.",
+   "Adak orucu",
+   "Tekne orucu",
+   "Kefaret orucu",
+   "Kazâ orucu"
+  ]
+ },
+ {
+  "id": "ez-0878",
+  "category": "history",
+  "concept": "ez-0878",
+  "correct": 2,
+  "tr": [
+   "Çocuğun okumaya başlaması için yapılan eski törene ne denir?",
+   "Âmin alayında çocuklar ilahilerle okula götürülürdü.",
+   "Cülûs",
+   "Mahya",
+   "Âmin alayı",
+   "Mehter"
+  ],
+  "en": [
+   "What was the old parade for a child starting school called?",
+   "In the Amin parade children walked to school with hymns.",
+   "Cülus",
+   "Mahya",
+   "Amin parade",
+   "Mehter"
+  ]
+ },
+ {
+  "id": "ez-0879",
+  "category": "history",
+  "concept": "ez-0879",
+  "correct": 3,
+  "tr": [
+   "Bayramda çocuklara el öpünce verilen küçük paraya ne denir?",
+   "Bayram harçlığı çocukları sevindiren bir gelenektir.",
+   "Mehir",
+   "Zekât",
+   "Fitre",
+   "Bayram harçlığı"
+  ],
+  "en": [
+   "What do children receive from elders at Eid in Türkiye?",
+   "Eid money is a custom that delights children.",
+   "Mahr",
+   "Zakat",
+   "Fitre",
+   "Eid money"
+  ]
+ },
+ {
+  "id": "ez-0881",
+  "category": "history",
+  "concept": "ez-0881",
+  "correct": 2,
+  "tr": [
+   "Hz. Peygamber'i öven şiirlere ne denir?",
+   "Naat, Hz. Peygamber'i övmek için yazılır.",
+   "Ninni",
+   "Destan",
+   "Naat",
+   "Ferman"
+  ],
+  "en": [
+   "What is a poem in praise of the Prophet called?",
+   "A Na't is written in praise of the Prophet.",
+   "Lullaby",
+   "Epic",
+   "Na't",
+   "Decree"
+  ]
+ },
+ {
+  "id": "ez-0882",
+  "category": "history",
+  "concept": "ez-0882",
+  "correct": 1,
+  "tr": [
+   "Kasîde-i Bürde kimi över?",
+   "Kasîde-i Bürde, Hz. Muhammed'i öven ünlü bir şiirdir.",
+   "Fatih'i",
+   "Hz. Muhammed'i",
+   "Hârizmî'yi",
+   "Mimar Sinan'ı"
+  ],
+  "en": [
+   "Whom does the Burda poem praise?",
+   "The famous Burda poem praises The Prophet Muhammad.",
+   "Mehmed the Conqueror",
+   "The Prophet Muhammad",
+   "Al-Khwarizmi",
+   "Mimar Sinan"
+  ]
+ },
+ {
+  "id": "ez-0884",
+  "category": "history",
+  "concept": "ez-0884",
+  "correct": 3,
+  "tr": [
+   "Hârizmî'nin adından gelen bilgisayar terimi hangisidir?",
+   "Algoritma kelimesi Hârizmî'nin adından türemiştir.",
+   "Yazıcı",
+   "Klavye",
+   "Ekran",
+   "Algoritma"
+  ],
+  "en": [
+   "Which computing term comes from al-Khwarizmi's name?",
+   "The word Algorithm comes from his name.",
+   "Printer",
+   "Keyboard",
+   "Screen",
+   "Algorithm"
+  ]
+ },
+ {
+  "id": "ez-0885",
+  "category": "history",
+  "concept": "farabi-title",
+  "correct": 2,
+  "tr": [
+   "Fârâbî hangi alanda ünlüdür?",
+   "Fârâbî, Felsefe alanında “ikinci öğretmen” diye anılır.",
+   "Mimarlık",
+   "Hat",
+   "Felsefe",
+   "Denizcilik"
+  ],
+  "en": [
+   "For which field is al-Farabi famous?",
+   "In Philosophy he was called the second teacher.",
+   "Architecture",
+   "Calligraphy",
+   "Philosophy",
+   "Seafaring"
+  ]
+ },
+ {
+  "id": "ez-0888",
+  "category": "history",
+  "concept": "sahihayn-collections",
+  "correct": 3,
+  "tr": [
+   "Buhârî ve Müslim hangi alandaki eserleriyle ünlüdür?",
+   "Buhârî ve Müslim, Hadis kitaplarıyla tanınır.",
+   "Mimarlık",
+   "Astronomi",
+   "Tıp",
+   "Hadis"
+  ],
+  "en": [
+   "For works in which field are al-Bukhari and Muslim famous?",
+   "They are famous for their collections of Hadith.",
+   "Architecture",
+   "Astronomy",
+   "Medicine",
+   "Hadith"
+  ]
+ },
+ {
+  "id": "ez-0889",
+  "category": "history",
+  "concept": "ez-0889",
+  "correct": 2,
+  "tr": [
+   "İmam Mâturîdî hangi alandaki görüşleriyle tanınır?",
+   "İmam Mâturîdî, İnanç konularındaki açıklamalarıyla tanınır.",
+   "Müzik",
+   "Denizcilik",
+   "İnanç",
+   "Tıp"
+  ],
+  "en": [
+   "For his teachings on what is Imam al-Maturidi known?",
+   "He is known for explaining matters of Belief.",
+   "Music",
+   "Seafaring",
+   "Belief",
+   "Medicine"
+  ]
+ },
+ {
+  "id": "ez-0890",
+  "category": "history",
+  "concept": "ez-0890",
+  "correct": 0,
+  "tr": [
+   "Râbia el-Adeviyye neyle tanınır?",
+   "Râbia el-Adeviyye, sözlerindeki Allah sevgisiyle tanınır.",
+   "Allah sevgisiyle",
+   "Savaşlarıyla",
+   "Resimleriyle",
+   "Ticaretiyle"
+  ],
+  "en": [
+   "For what is Rabia al-Adawiyya known?",
+   "Her sayings are full of Love of Allah.",
+   "Love of Allah",
+   "Battles",
+   "Paintings",
+   "Trade"
+  ]
+ },
+ {
+  "id": "ez-0891",
+  "category": "history",
+  "concept": "v74-qarawiyyin-founder-fatima-fihri",
+  "correct": 1,
+  "tr": [
+   "Fâtıma el-Fihriyye neyi kurmuştur?",
+   "Fâtıma el-Fihriyye, Fas'ta Karaviyyîn Camii ve Medresesi'ni kurdu.",
+   "Topkapı Sarayı'nı",
+   "Karaviyyîn Camii ve Medresesi'ni",
+   "Tac Mahal'i",
+   "Elhamra'yı"
+  ],
+  "en": [
+   "What did Fatima al-Fihri found?",
+   "In Morocco she founded Al-Qarawiyyin mosque and school.",
+   "Topkapı Palace",
+   "Al-Qarawiyyin mosque and school",
+   "The Taj Mahal",
+   "The Alhambra"
+  ]
+ },
+ {
+  "id": "ez-0892",
+  "category": "history",
+  "concept": "ez-0892",
+  "correct": 2,
+  "tr": [
+   "Karaviyyîn hangi ülkededir?",
+   "Fas'ın Fes şehrindeki kurum dünyanın en eskilerindendir.",
+   "Ürdün",
+   "Hindistan",
+   "Fas",
+   "Endonezya"
+  ],
+  "en": [
+   "In which country is al-Qarawiyyin?",
+   "Morocco is home to this very old place of learning, in Fez.",
+   "Jordan",
+   "India",
+   "Morocco",
+   "Indonesia"
+  ]
+ },
+ {
+  "id": "ez-0893",
+  "category": "history",
+  "concept": "ez-0893",
+  "correct": 3,
+  "tr": [
+   "Kerbelâ bugün hangi ülkededir?",
+   "Irak'taki Kerbelâ, Hz. Hüseyin'in kabrinin bulunduğu yerdir.",
+   "Endonezya",
+   "Hindistan",
+   "Mısır",
+   "Irak"
+  ],
+  "en": [
+   "In which country is Karbala?",
+   "Iraq is home to Karbala, where Husayn is buried.",
+   "Indonesia",
+   "India",
+   "Egypt",
+   "Iraq"
+  ]
+ },
+ {
+  "id": "ez-0894",
+  "category": "history",
+  "concept": "ez-0894",
+  "correct": 0,
+  "tr": [
+   "Nil Nehri'nin geçtiği, piramitleriyle ünlü ülke hangisidir?",
+   "Mısır, Hz. Mûsâ ve Hz. Yûsuf kıssalarının geçtiği ülkedir.",
+   "Mısır",
+   "Özbekistan",
+   "Endonezya",
+   "Hindistan"
+  ],
+  "en": [
+   "Which country on the Nile is famous for its pyramids?",
+   "Egypt is the land of the stories of Moses and Joseph.",
+   "Egypt",
+   "Uzbekistan",
+   "Indonesia",
+   "India"
+  ]
+ },
+ {
+  "id": "ez-0895",
+  "category": "history",
+  "concept": "ez-0895",
+  "correct": 1,
+  "tr": [
+   "Petra antik kenti hangi ülkededir?",
+   "Ürdün'deki Petra kayalara oyulmuş bir şehirdir.",
+   "Fas",
+   "Ürdün",
+   "Özbekistan",
+   "Endonezya"
+  ],
+  "en": [
+   "In which country is the ancient city of Petra?",
+   "Jordan is home to Petra, a city carved in rock.",
+   "Morocco",
+   "Jordan",
+   "Uzbekistan",
+   "Indonesia"
+  ]
+ },
+ {
+  "id": "ez-0896",
+  "category": "history",
+  "concept": "ez-0896",
+  "correct": 2,
+  "tr": [
+   "Kudüs hangi üç dinin kutsal şehridir?",
+   "Kudüs, İslam, Hristiyanlık, Yahudilik için kutsaldır.",
+   "Yalnız İslam",
+   "Hinduizm, Yahudilik, Budizm",
+   "İslam, Hristiyanlık, Yahudilik",
+   "Budizm, Hinduizm, İslam"
+  ],
+  "en": [
+   "For which three religions is Jerusalem holy?",
+   "Jerusalem is holy to Islam, Christianity, Judaism.",
+   "Only Islam",
+   "Hinduism, Judaism, Buddhism",
+   "Islam, Christianity, Judaism",
+   "Buddhism, Hinduism, Islam"
+  ]
+ },
+ {
+  "id": "ez-0897",
+  "category": "history",
+  "concept": "ez-0897",
+  "correct": 3,
+  "tr": [
+   "Dünyadaki en büyük mescid hangisidir?",
+   "Mescid-i Harâm milyonlarca hacıyı ağırlar.",
+   "Kubâ Mescidi",
+   "Ulu Cami",
+   "Selimiye Camii",
+   "Mescid-i Harâm"
+  ],
+  "en": [
+   "Which is the largest mosque in the world?",
+   "Al-Masjid al-Haram hosts millions of pilgrims.",
+   "Quba Mosque",
+   "Grand Mosque of Bursa",
+   "Selimiye Mosque",
+   "Al-Masjid al-Haram"
+  ]
+ },
+ {
+  "id": "ez-0898",
+  "category": "history",
+  "concept": "ez-0898",
+  "correct": 0,
+  "tr": [
+   "Mescid-i Harâm'ın yanındaki çok yüksek yapının üzerinde ne vardır?",
+   "Kulenin tepesinde Dev bir saat bulunur.",
+   "Dev bir saat",
+   "Dev bir ayna",
+   "Rüzgâr gülü",
+   "Fener"
+  ],
+  "en": [
+   "What is at the top of the very tall tower beside the Grand Mosque of Mecca?",
+   "The tower carries A giant clock.",
+   "A giant clock",
+   "A giant mirror",
+   "A windmill",
+   "A lighthouse"
+  ]
+ },
+ {
+  "id": "ez-0899",
+  "category": "history",
+  "concept": "ez-0899",
+  "correct": 1,
+  "tr": [
+   "İslam İşbirliği Teşkilatı neyi bir araya getirir?",
+   "İslam İşbirliği Teşkilatı Müslüman ülkeleri bir araya getirir.",
+   "Futbol takımlarını",
+   "Müslüman ülkeleri",
+   "Müzeleri",
+   "Üniversiteleri"
+  ],
+  "en": [
+   "What does the Organisation of Islamic Cooperation bring together?",
+   "The organisation brings together Muslim countries.",
+   "Football teams",
+   "Muslim countries",
+   "Museums",
+   "Universities"
+  ]
+ },
+ {
+  "id": "ez-0900",
+  "category": "history",
+  "concept": "ez-0900",
+  "correct": 2,
+  "tr": [
+   "Türkiye'de din hizmetlerini yürüten kurum hangisidir?",
+   "Diyanet İşleri Başkanlığı 1924 yılında kuruldu.",
+   "Kızılay",
+   "Yeşilay",
+   "Diyanet İşleri Başkanlığı",
+   "Tarım Bakanlığı"
+  ],
+  "en": [
+   "Which institution runs religious services in Türkiye?",
+   "The Presidency of Religious Affairs was founded in 1924.",
+   "Red Crescent",
+   "Green Crescent",
+   "Presidency of Religious Affairs",
+   "Ministry of Agriculture"
+  ]
+ },
+ {
+  "id": "ez-0901",
+  "category": "history",
+  "concept": "ez-0901",
+  "correct": 3,
+  "tr": [
+   "Kızılay'ın sembolü hangisidir?",
+   "Kızılay'ın sembolü Kırmızı hilâl biçimidir.",
+   "Sarı kubbe",
+   "Mavi güneş",
+   "Yeşil yıldız",
+   "Kırmızı hilâl"
+  ],
+  "en": [
+   "What is the symbol of the Red Crescent?",
+   "Its symbol is A red crescent.",
+   "A yellow dome",
+   "A blue sun",
+   "A green star",
+   "A red crescent"
+  ]
+ },
+ {
+  "id": "ez-0902",
+  "category": "history",
+  "concept": "ez-0902",
+  "correct": 0,
+  "tr": [
+   "Anadolu'nun kapılarını Türklere açtığı söylenen savaş hangisidir?",
+   "Malazgirt, 1071 yılında yapılan savaştır.",
+   "Malazgirt",
+   "Hendek",
+   "Huneyn",
+   "Bedir"
+  ],
+  "en": [
+   "Which battle is said to have opened Anatolia to the Turks?",
+   "Manzikert was fought in 1071.",
+   "Manzikert",
+   "The Trench",
+   "Hunayn",
+   "Badr"
+  ]
+ },
+ {
+  "id": "ez-0903",
+  "category": "history",
+  "concept": "ez-0903",
+  "correct": 1,
+  "tr": [
+   "Bursa Ulu Camii'nin kubbe sayısı kaçtır?",
+   "Bursa Ulu Camii 20 kubbelidir.",
+   "1",
+   "20",
+   "50",
+   "6"
+  ],
+  "en": [
+   "How many domes does the Grand Mosque of Bursa have?",
+   "The Grand Mosque of Bursa has 20 domes.",
+   "1",
+   "20",
+   "50",
+   "6"
+  ]
+ },
+ {
+  "id": "ez-0904",
+  "category": "history",
+  "concept": "ez-0904",
+  "correct": 2,
+  "tr": [
+   "Bursa Ulu Camii'nin içinde dikkat çeken su yapısı hangisidir?",
+   "Caminin tam ortasında bir Şadırvan bulunur.",
+   "Hamam",
+   "Havuzlu bahçe",
+   "Şadırvan",
+   "Sarnıç"
+  ],
+  "en": [
+   "Which water feature stands inside the Grand Mosque of Bursa?",
+   "An Ablution fountain stands in the middle of the mosque.",
+   "Bathhouse",
+   "Garden pool",
+   "Ablution fountain",
+   "Cistern"
+  ]
+ },
+ {
+  "id": "ez-0905",
+  "category": "history",
+  "concept": "ez-0905",
+  "correct": 3,
+  "tr": [
+   "Divriği Ulu Camii neyiyle ünlüdür?",
+   "Divriği Ulu Camii Taş işlemeli kapılarıyla UNESCO listesindedir.",
+   "Yüksek minaresiyle",
+   "Mavi çinileriyle",
+   "Altın kubbesiyle",
+   "Taş işlemeli kapılarıyla"
+  ],
+  "en": [
+   "For what is the Great Mosque of Divriği famous?",
+   "It is on the UNESCO list for Its carved stone portals.",
+   "Its tall minaret",
+   "Its blue tiles",
+   "Its golden dome",
+   "Its carved stone portals"
+  ]
+ },
+ {
+  "id": "ez-0906",
+  "category": "general",
+  "concept": "ez-0906",
+  "correct": 0,
+  "tr": [
+   "Allah'ın varlığının başlangıcı var mıdır?",
+   "Allah ezelîdir, varlığının başlangıcı Yoktur.",
+   "Yoktur",
+   "Bin yıldır",
+   "İnsanla başlar",
+   "Bilinen bir gündür"
+  ],
+  "en": [
+   "Does Allah's existence have a beginning?",
+   "Allah is eternal: It has none.",
+   "It has none",
+   "A thousand years ago",
+   "It began with humans",
+   "On a known day"
+  ]
+ },
+ {
+  "id": "ez-0907",
+  "category": "general",
+  "concept": "ez-0907",
+  "correct": 1,
+  "tr": [
+   "Allah'ın varlığının sonu var mıdır?",
+   "Allah bâkîdir, varlığının Sonu yoktur.",
+   "Bir gün biter",
+   "Sonu yoktur",
+   "İnsanla biter",
+   "Dünya ile biter"
+  ],
+  "en": [
+   "Does Allah's existence have an end?",
+   "Allah is everlasting: There is no end.",
+   "It ends one day",
+   "There is no end",
+   "It ends with humans",
+   "It ends with the world"
+  ]
+ },
+ {
+  "id": "ez-0908",
+  "category": "general",
+  "concept": "ez-0908",
+  "correct": 2,
+  "tr": [
+   "Allah uyur mu?",
+   "Âyetel-kürsî'de Hayır, O'nu uyku tutmaz anlamında bildirilir.",
+   "Evet, yılda bir",
+   "Evet, kısa süre",
+   "Hayır, O'nu uyku tutmaz",
+   "Evet, geceleri"
+  ],
+  "en": [
+   "Does Allah sleep?",
+   "The Throne Verse tells us: No, sleep does not touch Him.",
+   "Yes, once a year",
+   "Yes, briefly",
+   "No, sleep does not touch Him",
+   "Yes, at night"
+  ]
+ },
+ {
+  "id": "ez-0909",
+  "category": "general",
+  "concept": "ez-0909",
+  "correct": 3,
+  "tr": [
+   "Allah'ı gözlerimizle görebilir miyiz?",
+   "Allah'ı Dünyada göremeyiz ama O bizi görür.",
+   "Gece görürüz",
+   "Dağa çıkınca görürüz",
+   "Her sabah görürüz",
+   "Dünyada göremeyiz"
+  ],
+  "en": [
+   "Can we see Allah with our eyes?",
+   "We see Him Not in this world, yet He sees us.",
+   "At night",
+   "From a mountain",
+   "Every morning",
+   "Not in this world"
+  ]
+ },
+ {
+  "id": "ez-0910",
+  "category": "general",
+  "concept": "ez-0910",
+  "correct": 1,
+  "tr": [
+   "Evrendeki düzen neyi düşündürür?",
+   "Evrendeki düzen Bir yaratıcının varlığını düşündürür.",
+   "Her şeyin rastgele olduğunu",
+   "Bir yaratıcının varlığını",
+   "Dünyanın düz olduğunu",
+   "Zamanın durduğunu"
+  ],
+  "en": [
+   "What does the order of the universe point to for believers?",
+   "For believers it points to The existence of a Creator.",
+   "Pure chance",
+   "The existence of a Creator",
+   "A flat Earth",
+   "Time standing still"
+  ]
+ },
+ {
+  "id": "ez-0911",
+  "category": "general",
+  "concept": "ez-0911",
+  "correct": 0,
+  "tr": [
+   "Her şeyin Allah'ın bilgisi ve ölçüsüyle olduğuna inanmaya ne denir?",
+   "Kadere iman, iman esaslarından biridir.",
+   "Kadere iman",
+   "Meleklere iman",
+   "Kitaplara iman",
+   "Peygamberlere iman"
+  ],
+  "en": [
+   "What is believing that all happens within Allah's knowledge and measure called?",
+   "Belief in destiny is an article of faith.",
+   "Belief in destiny",
+   "Belief in angels",
+   "Belief in the books",
+   "Belief in the prophets"
+  ]
+ },
+ {
+  "id": "ez-0912",
+  "category": "general",
+  "concept": "ez-0912",
+  "correct": 3,
+  "tr": [
+   "Peygamberlerin gösterdiği olağanüstü olaylara ne denir?",
+   "Mucize, Allah'ın izniyle peygamberlerin gösterdiği olaydır.",
+   "Masal",
+   "Rüya",
+   "Sihir",
+   "Mucize"
+  ],
+  "en": [
+   "What are the extraordinary signs shown by prophets called?",
+   "Miracles happen by Allah's permission.",
+   "Tales",
+   "Dreams",
+   "Magic",
+   "Miracles"
+  ]
+ },
+ {
+  "id": "ez-0913",
+  "category": "general",
+  "concept": "ez-0913",
+  "correct": 2,
+  "tr": [
+   "Hz. Peygamber'in en büyük mucizesi hangisidir?",
+   "Kur'an, Hz. Peygamber'in kalıcı mucizesidir.",
+   "İncil",
+   "Zebûr",
+   "Kur'an",
+   "Tevrat"
+  ],
+  "en": [
+   "What is the greatest miracle of the Prophet Muhammad?",
+   "The Qur'an is his lasting miracle.",
+   "Gospel",
+   "Zabur",
+   "Qur'an",
+   "Torah"
+  ]
+ },
+ {
+  "id": "ez-0914",
+  "category": "general",
+  "concept": "ez-0914",
+  "correct": 1,
+  "tr": [
+   "Peygamberlerin Allah'ın mesajını insanlara ulaştırmasına ne denir?",
+   "Tebliğ, mesajı eksiksiz ulaştırmaktır.",
+   "Ticaret",
+   "Tebliğ",
+   "Teravih",
+   "Tavaf"
+  ],
+  "en": [
+   "What is a prophet's conveying of Allah's message called?",
+   "Tabligh is conveying the message in full.",
+   "Trade",
+   "Tabligh",
+   "Tarawih",
+   "Tawaf"
+  ]
+ },
+ {
+  "id": "ez-0915",
+  "category": "general",
+  "concept": "ez-0915",
+  "correct": 0,
+  "tr": [
+   "Peygamberlerin her zaman doğru söylemesine ne denir?",
+   "Sıdk, doğruluk demektir ve peygamberlerin özelliğidir.",
+   "Sıdk",
+   "Riya",
+   "Haset",
+   "Gaflet"
+  ],
+  "en": [
+   "What is the prophets' quality of always telling the truth called?",
+   "Sidq means truthfulness.",
+   "Sidq",
+   "Riya",
+   "Hasad",
+   "Ghaflah"
+  ]
+ },
+ {
+  "id": "ez-0916",
+  "category": "general",
+  "concept": "ez-0916",
+  "correct": 3,
+  "tr": [
+   "Peygamberlerin güvenilir olma özelliğine ne denir?",
+   "Emanet, güvenilir olmak demektir.",
+   "Kasr",
+   "Nisap",
+   "Tebliğ",
+   "Emanet"
+  ],
+  "en": [
+   "What is the prophets' quality of being trustworthy called?",
+   "Amanah means being trustworthy.",
+   "Qasr",
+   "Nisab",
+   "Tabligh",
+   "Amanah"
+  ]
+ },
+ {
+  "id": "ez-0917",
+  "category": "general",
+  "concept": "ez-0917",
+  "correct": 2,
+  "tr": [
+   "Dünya hayatının sona ereceği güne ne denir?",
+   "Kıyamet, dünya hayatının sonudur.",
+   "Kandil",
+   "Cuma",
+   "Kıyamet",
+   "Arife"
+  ],
+  "en": [
+   "What is the day when worldly life ends called?",
+   "The Day of Resurrection ends worldly life.",
+   "Holy night",
+   "Friday",
+   "Day of Resurrection",
+   "Eve of Eid"
+  ]
+ },
+ {
+  "id": "ez-0918",
+  "category": "general",
+  "concept": "ez-0918",
+  "correct": 1,
+  "tr": [
+   "Ölümle yeniden diriliş arasındaki döneme ne denir?",
+   "Berzah, kabir hayatının geçtiği dönemdir.",
+   "Mahşer",
+   "Berzah",
+   "Cennet",
+   "Mîzan"
+  ],
+  "en": [
+   "What is the time between death and resurrection called?",
+   "Barzakh lies between death and resurrection.",
+   "Mahshar",
+   "Barzakh",
+   "Paradise",
+   "Mizan"
+  ]
+ },
+ {
+  "id": "ez-0919",
+  "category": "general",
+  "concept": "ez-0919",
+  "correct": 0,
+  "tr": [
+   "Cennetin kapısında bekleyen meleğin adı olarak hangisi bilinir?",
+   "Rıdvân, cennetin bekçisi olarak bilinir.",
+   "Rıdvân",
+   "Mâlik",
+   "Münker",
+   "Hârût"
+  ],
+  "en": [
+   "Which name is given to the angel who guards Paradise?",
+   "Ridwan is known as the keeper of Paradise.",
+   "Ridwan",
+   "Malik",
+   "Munkar",
+   "Harut"
+  ]
+ },
+ {
+  "id": "ez-0920",
+  "category": "general",
+  "concept": "ez-0920",
+  "correct": 0,
+  "tr": [
+   "Cehennemin bekçisi olan meleğin adı nedir?",
+   "Mâlik, Kur'an'da adı geçen cehennem bekçisidir.",
+   "Mâlik",
+   "Rıdvân",
+   "Cebrâil",
+   "Nekir"
+  ],
+  "en": [
+   "What is the name of the angel who guards Hell?",
+   "Malik is named in the Qur'an as the keeper of Hell.",
+   "Malik",
+   "Ridwan",
+   "Jibril",
+   "Nakir"
+  ]
+ },
+ {
+  "id": "ez-0921",
+  "category": "general",
+  "concept": "ez-0921",
+  "correct": 1,
+  "tr": [
+   "Cennette Hz. Peygamber'e verilen ırmağın veya havuzun adı nedir?",
+   "Kevser, Hz. Peygamber'e verilen bol hayır ve ırmaktır.",
+   "Zemzem",
+   "Kevser",
+   "Nil",
+   "Fırat"
+  ],
+  "en": [
+   "What is the river given to the Prophet in Paradise called?",
+   "Kawthar is the river of abundant good.",
+   "Zamzam",
+   "Kawthar",
+   "Nile",
+   "Euphrates"
+  ]
+ },
+ {
+  "id": "ez-0922",
+  "category": "general",
+  "concept": "ez-0922",
+  "correct": 2,
+  "tr": [
+   "Ramazan'da cennetin kapılarıyla ilgili hadiste ne bildirilir?",
+   "Ramazan gelince cennetin kapıları Açılır.",
+   "Kaybolur",
+   "Kilitlenir",
+   "Açılır",
+   "Kapanır"
+  ],
+  "en": [
+   "What does a hadith say happens to the gates of Paradise in Ramadan?",
+   "When Ramadan comes They open.",
+   "They vanish",
+   "They are locked",
+   "They open",
+   "They close"
+  ]
+ },
+ {
+  "id": "ez-0923",
+  "category": "general",
+  "concept": "ez-0923",
+  "correct": 3,
+  "tr": [
+   "Oruçluların gireceği cennet kapısının adı nedir?",
+   "Reyyân, oruç tutanlara ayrılan kapıdır.",
+   "Kevser",
+   "Mîzan",
+   "Rıdvân",
+   "Reyyân"
+  ],
+  "en": [
+   "What is the gate of Paradise for those who fast called?",
+   "Rayyan is the gate for those who fast.",
+   "Kawthar",
+   "Mizan",
+   "Ridwan",
+   "Rayyan"
+  ]
+ },
+ {
+  "id": "ez-0924",
+  "category": "general",
+  "concept": "ez-0924",
+  "correct": 0,
+  "tr": [
+   "Üç büyük mescid hangi şehirlerdedir?",
+   "En faziletli üç mescid Mekke, Medine, Kudüs şehirlerindedir.",
+   "Mekke, Medine, Kudüs",
+   "Şam, Bağdat, Kahire",
+   "İstanbul, Bursa, Edirne",
+   "Konya, Şam, Mekke"
+  ],
+  "en": [
+   "In which cities are the three holiest mosques?",
+   "They are in Mecca, Medina, Jerusalem.",
+   "Mecca, Medina, Jerusalem",
+   "Damascus, Baghdad, Cairo",
+   "Istanbul, Bursa, Edirne",
+   "Konya, Damascus, Mecca"
+  ]
+ },
+ {
+  "id": "ez-0925",
+  "category": "general",
+  "concept": "ez-0925",
+  "correct": 1,
+  "tr": [
+   "Yeni ay görülünce ne yapmak güzel bir âdettir?",
+   "Yeni ay görülünce Dua etmek sünnettir.",
+   "Yolculuğa çıkmak",
+   "Dua etmek",
+   "Koşmak",
+   "Susmak"
+  ],
+  "en": [
+   "What is recommended on seeing the new moon?",
+   "Making a prayer on seeing the new moon is a sunnah.",
+   "Setting out on a trip",
+   "Making a prayer",
+   "Running",
+   "Keeping silent"
+  ]
+ },
+ {
+  "id": "ez-0926",
+  "category": "general",
+  "concept": "ez-0926",
+  "correct": 2,
+  "tr": [
+   "Evden çıkarken hangi sözle Allah'a güvenilir?",
+   "Evden çıkarken Bismillah, tevekkeltü alallah denir.",
+   "Âmin",
+   "Kunut",
+   "Bismillah, tevekkeltü alallah",
+   "Allahu ekber"
+  ],
+  "en": [
+   "Which words of trust are said when leaving home?",
+   "One says Bismillah, tawakkaltu ala Allah.",
+   "Amin",
+   "Qunut",
+   "Bismillah, tawakkaltu ala Allah",
+   "Allahu akbar"
+  ]
+ },
+ {
+  "id": "ez-0927",
+  "category": "general",
+  "concept": "ez-0927",
+  "correct": 3,
+  "tr": [
+   "Uyumadan önce hangi sûreleri okumak öğütlenir?",
+   "Hz. Peygamber yatmadan önce İhlâs, Felak ve Nâs okurdu.",
+   "Yalnız Kehf",
+   "Yalnız Yûsuf",
+   "Yalnız Bakara",
+   "İhlâs, Felak ve Nâs"
+  ],
+  "en": [
+   "Which surahs is it recommended to recite before sleep?",
+   "The Prophet recited Al-Ikhlas, al-Falaq and an-Nas before sleep.",
+   "Only al-Kahf",
+   "Only Yusuf",
+   "Only al-Baqarah",
+   "Al-Ikhlas, al-Falaq and an-Nas"
+  ]
+ },
+ {
+  "id": "ez-0928",
+  "category": "general",
+  "concept": "ez-0928",
+  "correct": 0,
+  "tr": [
+   "Cuma günü okunması öğütlenen sûre hangisidir?",
+   "Kehf sûresini cuma günü okumak öğütlenmiştir.",
+   "Kehf",
+   "Lokmân",
+   "Tevbe",
+   "Meryem"
+  ],
+  "en": [
+   "Which surah is recommended to be read on Fridays?",
+   "Al-Kahf is recommended on Fridays.",
+   "Al-Kahf",
+   "Luqman",
+   "At-Tawbah",
+   "Maryam"
+  ]
+ },
+ {
+  "id": "ez-0929",
+  "category": "general",
+  "concept": "ez-0929",
+  "correct": 1,
+  "tr": [
+   "Sabah ve akşam yapılan dualara ne denir?",
+   "Günlük ezkâr, sabah ve akşam okunan dualardır.",
+   "Fitre",
+   "Günlük ezkâr",
+   "Nisap",
+   "Mahya"
+  ],
+  "en": [
+   "What are the morning and evening remembrances called?",
+   "Daily adhkar are said in the morning and evening.",
+   "Fitre",
+   "Daily adhkar",
+   "Nisab",
+   "Mahya"
+  ]
+ },
+ {
+  "id": "ez-0930",
+  "category": "general",
+  "concept": "ez-0930",
+  "correct": 1,
+  "tr": [
+   "Düğünden sonra verilen yemeğe ne denir?",
+   "Velîme, evlilik sevincini paylaşmak için verilir.",
+   "Sahur",
+   "Velîme",
+   "Akika",
+   "İftar"
+  ],
+  "en": [
+   "What is the wedding feast called in Islam?",
+   "The Walimah shares the joy of a wedding.",
+   "Suhoor",
+   "Walimah",
+   "Aqiqah",
+   "Iftar"
+  ]
+ },
+ {
+  "id": "ez-0931",
+  "category": "general",
+  "concept": "ez-0931",
+  "correct": 2,
+  "tr": [
+   "Ölen kişinin yakınlarına iyi dilek sunmaya ne denir?",
+   "Taziye, acıyı paylaşmak için yapılan ziyarettir.",
+   "Telbiye",
+   "Teravih",
+   "Taziye",
+   "Tebrik"
+  ],
+  "en": [
+   "What is offering comfort to a bereaved family called?",
+   "Condolence shares the family's sorrow.",
+   "Talbiyah",
+   "Tarawih",
+   "Condolence",
+   "Congratulation"
+  ]
+ },
+ {
+  "id": "ez-0932",
+  "category": "general",
+  "concept": "ez-0932",
+  "correct": 1,
+  "tr": [
+   "Cenazenin sarıldığı beyaz beze ne denir?",
+   "Kefen, dikişsiz sade bir örtüdür.",
+   "İhram",
+   "Kefen",
+   "Kisve",
+   "Sarık"
+  ],
+  "en": [
+   "What is the plain white cloth used for burial called?",
+   "A Shroud is a plain cloth without stitching.",
+   "Ihram",
+   "Shroud",
+   "Kiswah",
+   "Turban"
+  ]
+ },
+ {
+  "id": "ez-0933",
+  "category": "general",
+  "concept": "ez-0933",
+  "correct": 0,
+  "tr": [
+   "İmamların başına giydiği beyaz sargıya ne denir?",
+   "Sarık, takkenin çevresine sarılan bezdir.",
+   "Sarık",
+   "Kefen",
+   "Kaftan",
+   "İhram"
+  ],
+  "en": [
+   "What is the white cloth wound around an imam's cap called?",
+   "A Turban is wound around the cap.",
+   "Turban",
+   "Shroud",
+   "Kaftan",
+   "Ihram"
+  ]
+ },
+ {
+  "id": "ez-0934",
+  "category": "general",
+  "concept": "ez-0934",
+  "correct": 3,
+  "tr": [
+   "Namazda başa takılan küçük başlığa ne denir?",
+   "Takke, namaz kılarken takılan küçük başlıktır.",
+   "Taç",
+   "Şapka",
+   "Kask",
+   "Takke"
+  ],
+  "en": [
+   "What is the small prayer cap called in Turkish?",
+   "A Takke is the small cap worn at prayer.",
+   "Taç",
+   "Şapka",
+   "Kask",
+   "Takke"
+  ]
+ },
+ {
+  "id": "ez-0935",
+  "category": "general",
+  "concept": "ez-0935",
+  "correct": 2,
+  "tr": [
+   "İmamların namaz kıldırırken giydiği uzun giysiye ne denir?",
+   "Cübbe, imamların üstüne giydiği uzun giysidir.",
+   "Pelerin",
+   "Yelek",
+   "Cübbe",
+   "Mont"
+  ],
+  "en": [
+   "What is the long robe worn by imams in Türkiye called?",
+   "A Cübbe is the long robe of the imam.",
+   "Pelerin",
+   "Yelek",
+   "Cübbe",
+   "Mont"
+  ]
+ },
+ {
+  "id": "ez-0936",
+  "category": "general",
+  "concept": "ez-0936",
+  "correct": 1,
+  "tr": [
+   "Güneşin tam doğduğu anda namaz kılınır mı?",
+   "Güneş doğarken namaz kılınmaz, bir süre beklenir.",
+   "Evet, zorunludur",
+   "Hayır, beklenir",
+   "Yalnız cuma günü",
+   "Yalnız çocuklar kılar"
+  ],
+  "en": [
+   "May one pray at the very moment of sunrise?",
+   "At the moment of sunrise one waits a while.",
+   "Yes, it is required",
+   "No, one waits",
+   "Only on Fridays",
+   "Only children"
+  ]
+ },
+ {
+  "id": "ez-0937",
+  "category": "general",
+  "concept": "ez-0937",
+  "correct": 0,
+  "tr": [
+   "Bayram namazı günün hangi vaktinde kılınır?",
+   "Bayram namazı Sabah, güneş doğduktan sonra kılınır.",
+   "Sabah, güneş doğduktan sonra",
+   "Öğle vakti",
+   "Akşam vakti",
+   "Gece yarısı"
+  ],
+  "en": [
+   "At what time of day is the Eid prayer held?",
+   "It is held In the morning after sunrise.",
+   "In the morning after sunrise",
+   "At noon",
+   "At sunset",
+   "At midnight"
+  ]
+ },
+ {
+  "id": "ez-0938",
+  "category": "general",
+  "concept": "ez-0938",
+  "correct": 3,
+  "tr": [
+   "Ramazan Bayramı hangi ayın ilk günüdür?",
+   "Şevval ayının birinci günü bayramdır.",
+   "Zilhicce",
+   "Şâban",
+   "Ramazan",
+   "Şevval"
+  ],
+  "en": [
+   "Of which month is Eid al-Fitr the first day?",
+   "Shawwal begins with Eid al-Fitr.",
+   "Dhu al-Hijjah",
+   "Sha'ban",
+   "Ramadan",
+   "Shawwal"
+  ]
+ },
+ {
+  "id": "ez-0939",
+  "category": "general",
+  "concept": "ez-0939",
+  "correct": 2,
+  "tr": [
+   "Bayram günü oruç tutulur mu?",
+   "Bayramın ilk günü oruç tutmak yasaktır, çünkü sevinç günüdür.",
+   "Yarım gün tutulur",
+   "Yalnız gece tutulur",
+   "Hayır, yasaktır",
+   "Evet, zorunludur"
+  ],
+  "en": [
+   "Does one fast on the day of Eid?",
+   "Fasting is forbidden on the day of Eid, a day of joy.",
+   "Half the day",
+   "Only at night",
+   "No, it is forbidden",
+   "Yes, it is required"
+  ]
+ },
+ {
+  "id": "ez-0940",
+  "category": "general",
+  "concept": "ez-0940",
+  "correct": 2,
+  "tr": [
+   "Kurban Bayramı hangi peygamberin kıssasını hatırlatır?",
+   "Hz. İbrâhim'in Allah'a bağlılığı bu bayramda hatırlanır.",
+   "Hz. Sâlih",
+   "Hz. Yûnus",
+   "Hz. İbrâhim",
+   "Hz. Lût"
+  ],
+  "en": [
+   "Whose story does Eid al-Adha recall?",
+   "Abraham and his devotion are remembered at this festival.",
+   "Salih",
+   "Jonah",
+   "Abraham",
+   "Lot"
+  ]
+ },
+ {
+  "id": "ez-0941",
+  "category": "general",
+  "concept": "ez-0941",
+  "correct": 3,
+  "tr": [
+   "Kurban Bayramı'nda koyundan başka hangisi kurban edilebilir?",
+   "Sığır, deve ve keçi de kurban edilebilir.",
+   "Ördek",
+   "Balık",
+   "Tavuk",
+   "Sığır"
+  ],
+  "en": [
+   "Besides sheep, which of these may be offered at Eid al-Adha?",
+   "Cattle, camels and goats may also be offered.",
+   "Duck",
+   "Fish",
+   "Chicken",
+   "Cattle"
+  ]
+ },
+ {
+  "id": "ez-0942",
+  "category": "general",
+  "concept": "ez-0942",
+  "correct": 0,
+  "tr": [
+   "Kur'an okunurken başlangıçta çekilen “Eûzü besmele”nin ikinci kısmı hangisidir?",
+   "Eûzüden sonra Bismillâhirrahmânirrahîm denir.",
+   "Bismillâhirrahmânirrahîm",
+   "Allahu ekber",
+   "Âmin",
+   "Elhamdülillah"
+  ],
+  "en": [
+   "What follows the “A'udhu” when beginning to recite the Qur'an?",
+   "After it comes Bismillahir Rahmanir Rahim.",
+   "Bismillahir Rahmanir Rahim",
+   "Allahu akbar",
+   "Amin",
+   "Alhamdulillah"
+  ]
+ },
+ {
+  "id": "ez-0943",
+  "category": "general",
+  "concept": "ez-0943",
+  "correct": 1,
+  "tr": [
+   "Fâtiha okunup bitince ne denir?",
+   "Âmin, duanın kabulü için söylenir.",
+   "Estağfirullah",
+   "Âmin",
+   "Maşallah",
+   "Selâmün aleyküm"
+  ],
+  "en": [
+   "What is said after reciting al-Fatihah in prayer?",
+   "Amin is said after al-Fatihah.",
+   "Astaghfirullah",
+   "Amin",
+   "Mashallah",
+   "Assalamu alaikum"
+  ]
+ },
+ {
+  "id": "ez-0944",
+  "category": "general",
+  "concept": "ez-0944",
+  "correct": 2,
+  "tr": [
+   "Namaz kaç selamla bitirilir?",
+   "Namaz sağa ve sola verilen 2 selamla biter.",
+   "5",
+   "7",
+   "2",
+   "4"
+  ],
+  "en": [
+   "With how many salams does the prayer usually end?",
+   "The prayer ends with 2 salams, right and left.",
+   "5",
+   "7",
+   "2",
+   "4"
+  ]
+ },
+ {
+  "id": "ez-0945",
+  "category": "general",
+  "concept": "ez-0945",
+  "correct": 3,
+  "tr": [
+   "Selam verirken önce hangi yana dönülür?",
+   "Namazda önce Sağa, sonra sola selam verilir.",
+   "Arkaya",
+   "Yukarı",
+   "Sola",
+   "Sağa"
+  ],
+  "en": [
+   "To which side is the first salam given?",
+   "The first salam is given To the right.",
+   "Backward",
+   "Upward",
+   "To the left",
+   "To the right"
+  ]
+ },
+ {
+  "id": "ez-0946",
+  "category": "general",
+  "concept": "ez-0946",
+  "correct": 0,
+  "tr": [
+   "Ayakta duramayan hasta namazını nasıl kılabilir?",
+   "Ayakta duramayan kişi namazını Oturarak kılabilir.",
+   "Oturarak",
+   "Hiç kılmaz",
+   "Koşarak",
+   "Yalnız gece"
+  ],
+  "en": [
+   "How may a sick person who cannot stand pray?",
+   "A person who cannot stand may pray Sitting.",
+   "Sitting",
+   "Not at all",
+   "Running",
+   "Only at night"
+  ]
+ },
+ {
+  "id": "ez-0947",
+  "category": "general",
+  "concept": "ez-0947",
+  "correct": 1,
+  "tr": [
+   "Yolculukta kıbleyi bulmak için bugün en kolay ne kullanılır?",
+   "Kıble yönü Pusula veya uygulama ile bulunabilir.",
+   "Termometre",
+   "Pusula veya uygulama",
+   "Cetvel",
+   "Terazi"
+  ],
+  "en": [
+   "What helps most easily in finding the Qibla when travelling?",
+   "The direction can be found with A compass or an app.",
+   "A thermometer",
+   "A compass or an app",
+   "A ruler",
+   "Scales"
+  ]
+ },
+ {
+  "id": "ez-0948",
+  "category": "general",
+  "concept": "ez-0948",
+  "correct": 2,
+  "tr": [
+   "Türkiye'den bakınca kıble yaklaşık hangi yöndedir?",
+   "Mekke, Türkiye'nin Güney tarafındadır.",
+   "Batı",
+   "Kuzeybatı",
+   "Güney",
+   "Kuzey"
+  ],
+  "en": [
+   "In roughly which direction is the Qibla from Türkiye?",
+   "Mecca lies to the South of Türkiye.",
+   "West",
+   "Northwest",
+   "South",
+   "North"
+  ]
+ },
+ {
+  "id": "ez-0950",
+  "category": "general",
+  "concept": "ez-0950",
+  "correct": 1,
+  "tr": [
+   "Ezanı minareden uzaklara duyurmak için bugün ne kullanılır?",
+   "Bugün ezan Hoparlör ile duyurulur.",
+   "Davul",
+   "Hoparlör",
+   "Düdük",
+   "Çan"
+  ],
+  "en": [
+   "What carries the adhan far from minarets today?",
+   "Today the adhan is carried by Loudspeakers.",
+   "Drums",
+   "Loudspeakers",
+   "Whistles",
+   "Bells"
+  ]
+ },
+ {
+  "id": "ez-0951",
+  "category": "general",
+  "concept": "ez-0951",
+  "correct": 0,
+  "tr": [
+   "Ezan hangi dilde okunur?",
+   "Ezan bütün dünyada Arapça okunur.",
+   "Arapça",
+   "İngilizce",
+   "Farsça",
+   "Latince"
+  ],
+  "en": [
+   "In which language is the adhan given?",
+   "The adhan is given in Arabic all over the world.",
+   "Arabic",
+   "English",
+   "Persian",
+   "Latin"
+  ]
+ },
+ {
+  "id": "ez-0952",
+  "category": "general",
+  "concept": "ez-0952",
+  "correct": 3,
+  "tr": [
+   "Kur'an-ı Kerim'deki “Kerim” sözcüğü ne anlatır?",
+   "Kerim, Değerli ve cömert demektir.",
+   "Küçük ve hafif",
+   "Eski ve gizli",
+   "Uzun ve ağır",
+   "Değerli ve cömert"
+  ],
+  "en": [
+   "What does “Karim” in “al-Qur'an al-Karim” mean?",
+   "Karim means Noble and generous.",
+   "Small and light",
+   "Old and hidden",
+   "Long and heavy",
+   "Noble and generous"
+  ]
+ },
+ {
+  "id": "ez-0953",
+  "category": "general",
+  "concept": "ez-0953",
+  "correct": 2,
+  "tr": [
+   "“Hazreti” (Hz.) sözü neden kullanılır?",
+   "Hazreti, büyüklere Saygı göstermek için söylenir.",
+   "Yaş belirtmek için",
+   "Şehir belirtmek için",
+   "Saygı göstermek için",
+   "Şaka yapmak için"
+  ],
+  "en": [
+   "Why is the title “Hazrat” used before some names?",
+   "It is used To show respect.",
+   "To show age",
+   "To name a city",
+   "To show respect",
+   "To joke"
+  ]
+ },
+ {
+  "id": "ez-0954",
+  "category": "general",
+  "concept": "ez-0954",
+  "correct": 1,
+  "tr": [
+   "Hz. Peygamber'in adı anılınca ne söylenir?",
+   "Adı anılınca Sallallahu aleyhi ve sellem denir.",
+   "Estağfirullah",
+   "Sallallahu aleyhi ve sellem",
+   "İnşallah",
+   "Maşallah"
+  ],
+  "en": [
+   "What do Muslims say when the Prophet's name is mentioned?",
+   "They say Peace and blessings be upon him.",
+   "Astaghfirullah",
+   "Peace and blessings be upon him",
+   "Inshallah",
+   "Mashallah"
+  ]
+ },
+ {
+  "id": "ez-0955",
+  "category": "general",
+  "concept": "ez-0955",
+  "correct": 0,
+  "tr": [
+   "Sahâbîlerin adından sonra hangi dilek söylenir?",
+   "Sahâbîler için Allah ondan razı olsun denir.",
+   "Allah ondan razı olsun",
+   "Geçmiş olsun",
+   "Afiyet olsun",
+   "Hayırlı olsun"
+  ],
+  "en": [
+   "Which wish follows a Companion's name?",
+   "For a Companion one says May Allah be pleased with him.",
+   "May Allah be pleased with him",
+   "Get well soon",
+   "Enjoy your meal",
+   "Good luck"
+  ]
+ },
+ {
+  "id": "ez-0956",
+  "category": "general",
+  "concept": "ez-0956",
+  "correct": 3,
+  "tr": [
+   "Vefat eden bir Müslüman için hangi dua edilir?",
+   "Vefat eden kişi için Allah rahmet eylesin denir.",
+   "Bayramın kutlu olsun",
+   "Hayırlı yolculuklar",
+   "Afiyet olsun",
+   "Allah rahmet eylesin"
+  ],
+  "en": [
+   "Which prayer is said for a Muslim who has died?",
+   "For the dead one says May Allah have mercy on them.",
+   "Happy Eid",
+   "Have a good trip",
+   "Enjoy your meal",
+   "May Allah have mercy on them"
+  ]
+ },
+ {
+  "id": "ez-0957",
+  "category": "general",
+  "concept": "ez-0957",
+  "correct": 2,
+  "tr": [
+   "Yeni bir işe başlayana hangi iyi dilek söylenir?",
+   "Yeni başlangıçlarda Hayırlı olsun denir.",
+   "Başın sağ olsun",
+   "Afiyet olsun",
+   "Hayırlı olsun",
+   "Geçmiş olsun"
+  ],
+  "en": [
+   "Which wish is offered to someone starting something new?",
+   "For new beginnings one says May it be blessed.",
+   "My condolences",
+   "Enjoy your meal",
+   "May it be blessed",
+   "Get well soon"
+  ]
+ },
+ {
+  "id": "ez-0958",
+  "category": "general",
+  "concept": "ez-0958",
+  "correct": 1,
+  "tr": [
+   "“Haram ay” denilen aylarda özellikle ne yasaktı?",
+   "Haram aylarda Savaşmak yasaktı.",
+   "Oruç tutmak",
+   "Savaşmak",
+   "Yolculuk etmek",
+   "Konuşmak"
+  ],
+  "en": [
+   "What was especially forbidden in the sacred months?",
+   "Fighting was forbidden in the sacred months.",
+   "Fasting",
+   "Fighting",
+   "Travelling",
+   "Speaking"
+  ]
+ },
+ {
+  "id": "ez-0959",
+  "category": "general",
+  "concept": "ez-0959",
+  "correct": 0,
+  "tr": [
+   "Haram ayların sayısı kaçtır?",
+   "Hicrî yılda 4 haram ay vardır.",
+   "4",
+   "2",
+   "6",
+   "10"
+  ],
+  "en": [
+   "How many sacred months are there in the Hijri year?",
+   "There are 4 sacred months.",
+   "4",
+   "2",
+   "6",
+   "10"
+  ]
+ },
+ {
+  "id": "ez-0960",
+  "category": "general",
+  "concept": "ez-0960",
+  "correct": 0,
+  "tr": [
+   "Hicrî yılın son ayı hangisidir?",
+   "Zilhicce, hicrî yılın on ikinci ayıdır.",
+   "Zilhicce",
+   "Şevval",
+   "Şâban",
+   "Ramazan"
+  ],
+  "en": [
+   "Which is the last month of the Hijri year?",
+   "Dhu al-Hijjah is the twelfth and last month.",
+   "Dhu al-Hijjah",
+   "Shawwal",
+   "Sha'ban",
+   "Ramadan"
+  ]
+ },
+ {
+  "id": "ez-0961",
+  "category": "general",
+  "concept": "ez-0961",
+  "correct": 1,
+  "tr": [
+   "Hicrî yıl milâdî yıldan yaklaşık kaç gün kısadır?",
+   "Hicrî yıl yaklaşık 11 gün daha kısadır.",
+   "1",
+   "11",
+   "60",
+   "30"
+  ],
+  "en": [
+   "By about how many days is the Hijri year shorter than the solar year?",
+   "The Hijri year is shorter by about 11 days.",
+   "1",
+   "11",
+   "60",
+   "30"
+  ]
+ },
+ {
+  "id": "ez-0962",
+  "category": "general",
+  "concept": "ez-0962",
+  "correct": 2,
+  "tr": [
+   "Hadise göre misafir kaç gün ağırlanır?",
+   "Hadiste misafirin 3 gün ağırlanacağı bildirilir.",
+   "30",
+   "40",
+   "3",
+   "7"
+  ],
+  "en": [
+   "For how many days is a guest entitled to be hosted, according to a hadith?",
+   "The hadith speaks of 3 days of hospitality.",
+   "30",
+   "40",
+   "3",
+   "7"
+  ]
+ },
+ {
+  "id": "ez-0963",
+  "category": "general",
+  "concept": "ez-0963",
+  "correct": 3,
+  "tr": [
+   "İnternette yalan haber yaymak dinen nasıl bir davranıştır?",
+   "Doğruluğu bilinmeyen haberi yaymak Yanlış bir davranıştır.",
+   "Zorunlu",
+   "Önerilen",
+   "Güzel",
+   "Yanlış"
+  ],
+  "en": [
+   "How does Islam view spreading false news online?",
+   "Spreading unchecked news is Wrong.",
+   "Required",
+   "Recommended",
+   "Good",
+   "Wrong"
+  ]
+ },
+ {
+  "id": "ez-0964",
+  "category": "general",
+  "concept": "ez-0964",
+  "correct": 0,
+  "tr": [
+   "Kur'an'a göre bir haber geldiğinde ne yapılmalıdır?",
+   "Hucurât sûresinde haberin Doğruluğu araştırılmalı denir.",
+   "Doğruluğu araştırılmalı",
+   "Hemen yayılmalı",
+   "Gülüp geçilmeli",
+   "Abartılmalı"
+  ],
+  "en": [
+   "What should be done with news according to the Qur'an?",
+   "The Qur'an advises to Check whether it is true.",
+   "Check whether it is true",
+   "Spread it at once",
+   "Laugh it off",
+   "Exaggerate it"
+  ]
+ },
+ {
+  "id": "ez-0965",
+  "category": "general",
+  "concept": "ez-0965",
+  "correct": 1,
+  "tr": [
+   "Kur'an insanlara birbirlerine lakap takma konusunda ne der?",
+   "Hucurât sûresinde Kötü lakap takmayın buyrulur.",
+   "Her gün lakap takın",
+   "Kötü lakap takmayın",
+   "Yalnız çocuklara takın",
+   "Yalnız dostlara takın"
+  ],
+  "en": [
+   "What does the Qur'an say about nicknames?",
+   "The Qur'an says Do not use hurtful ones.",
+   "Give one every day",
+   "Do not use hurtful ones",
+   "Only to children",
+   "Only to friends"
+  ]
+ },
+ {
+  "id": "ez-0966",
+  "category": "general",
+  "concept": "ez-0966",
+  "correct": 2,
+  "tr": [
+   "Ödünç alınan bir eşya için doğru olan nedir?",
+   "Ödünç alınanı Zamanında geri vermek gerekir.",
+   "Başkasına satmak",
+   "Unutmak",
+   "Zamanında geri vermek",
+   "Saklamak"
+  ],
+  "en": [
+   "What is right to do with something borrowed?",
+   "One should Return it on time.",
+   "Sell it",
+   "Forget it",
+   "Return it on time",
+   "Hide it"
+  ]
+ },
+ {
+  "id": "ez-0967",
+  "category": "general",
+  "concept": "ez-0967",
+  "correct": 3,
+  "tr": [
+   "Borç verip zor durumdakine süre tanımak nasıl bir davranıştır?",
+   "Zor durumdakine süre tanımak Sevap kazandıran bir davranıştır.",
+   "Boşuna",
+   "Ayıp",
+   "Yasak",
+   "Sevap kazandıran"
+  ],
+  "en": [
+   "How is giving a struggling debtor more time described?",
+   "Giving more time is Rewarded.",
+   "Useless",
+   "Shameful",
+   "Forbidden",
+   "Rewarded"
+  ]
+ },
+ {
+  "id": "ez-0968",
+  "category": "general",
+  "concept": "ez-0968",
+  "correct": 0,
+  "tr": [
+   "Faiz İslam'da nasıl değerlendirilir?",
+   "Kur'an'da faiz Yasak edilmiştir.",
+   "Yasak",
+   "Farz",
+   "Sünnet",
+   "Nafile"
+  ],
+  "en": [
+   "How is usury regarded in Islam?",
+   "The Qur'an declares usury Forbidden.",
+   "Forbidden",
+   "Obligatory",
+   "Sunnah",
+   "Voluntary"
+  ]
+ },
+ {
+  "id": "ez-0969",
+  "category": "general",
+  "concept": "ez-0969",
+  "correct": 1,
+  "tr": [
+   "Kumar İslam'da nasıl değerlendirilir?",
+   "Mâide sûresinde kumar Yasak edilmiştir.",
+   "Farz",
+   "Yasak",
+   "Müstehap",
+   "Sünnet"
+  ],
+  "en": [
+   "How is gambling regarded in Islam?",
+   "In Surah al-Ma'idah gambling is Forbidden.",
+   "Obligatory",
+   "Forbidden",
+   "Recommended",
+   "Sunnah"
+  ]
+ },
+ {
+  "id": "ez-0970",
+  "category": "general",
+  "concept": "ez-0970",
+  "correct": 3,
+  "tr": [
+   "Alışverişte malın kusurunu söylemek neden gerekir?",
+   "Malın kusurunu söylemek Dürüstlük için gereklidir.",
+   "Zaman geçsin diye",
+   "Oyun olsun diye",
+   "Fiyat artsın diye",
+   "Dürüstlük için"
+  ],
+  "en": [
+   "Why should a seller point out a fault in the goods?",
+   "A seller points out faults For honesty.",
+   "To pass time",
+   "For fun",
+   "To raise the price",
+   "For honesty"
+  ]
+ },
+ {
+  "id": "ez-0971",
+  "category": "general",
+  "concept": "ez-0971",
+  "correct": 2,
+  "tr": [
+   "Çocukların camiye gelmesi konusunda Hz. Peygamber'in tutumu nasıldı?",
+   "Hz. Peygamber camideki çocuklara Hoşgörülü davranırdı.",
+   "İlgisiz",
+   "Sert",
+   "Hoşgörülü",
+   "Yasaklayıcı"
+  ],
+  "en": [
+   "What was the Prophet's attitude to children in the mosque?",
+   "He was Kind and tolerant toward children.",
+   "Indifferent",
+   "Harsh",
+   "Kind and tolerant",
+   "Forbidding"
+  ]
+ },
+ {
+  "id": "ez-0972",
+  "category": "quran",
+  "concept": "ez-0972",
+  "correct": 1,
+  "tr": [
+   "Kur'an'da adı geçen meyvelerden biri hangisidir?",
+   "Üzüm, Kur'an'da nimet olarak birçok yerde anılır.",
+   "Kivi",
+   "Üzüm",
+   "Çilek",
+   "Ananas"
+  ],
+  "en": [
+   "Which of these fruits is often named in the Qur'an?",
+   "Grapes are mentioned many times as a blessing.",
+   "Kiwi",
+   "Grapes",
+   "Strawberry",
+   "Pineapple"
+  ]
+ },
+ {
+  "id": "ez-0973",
+  "category": "quran",
+  "concept": "ez-0973",
+  "correct": 0,
+  "tr": [
+   "Rahmân sûresinde hurmayla birlikte anılan cennet meyvesi hangisidir?",
+   "Nar, Rahmân sûresinde hurmayla birlikte anılır.",
+   "Nar",
+   "Elma",
+   "Zeytin",
+   "Üzüm"
+  ],
+  "en": [
+   "Which fruit is named with dates among the fruits of Paradise in Surah ar-Rahman?",
+   "Pomegranate is named there together with dates.",
+   "Pomegranate",
+   "Apple",
+   "Olive",
+   "Grape"
+  ]
+ },
+ {
+  "id": "ez-0974",
+  "category": "quran",
+  "concept": "ez-0974",
+  "correct": 3,
+  "tr": [
+   "Rahmân sûresinde sık sık tekrarlanan soru hangisidir?",
+   "Sûrede Rabbinizin hangi nimetini yalanlarsınız sorusu tekrarlanır.",
+   "Kim geldi",
+   "Nereye gidiyorsunuz",
+   "Saat kaç",
+   "Rabbinizin hangi nimetini yalanlarsınız"
+  ],
+  "en": [
+   "Which question is repeated in Surah ar-Rahman?",
+   "The surah repeats Which of your Lord's favours will you deny.",
+   "Who has come",
+   "Where are you going",
+   "What time is it",
+   "Which of your Lord's favours will you deny"
+  ]
+ },
+ {
+  "id": "ez-0975",
+  "category": "quran",
+  "concept": "ez-0975",
+  "correct": 2,
+  "tr": [
+   "Kur'an'da Kâbe hangi adla da anılır?",
+   "Beytullah, Allah'ın evi demektir.",
+   "Suffe",
+   "Sebil",
+   "Beytullah",
+   "Medrese"
+  ],
+  "en": [
+   "By what other name is the Kaaba known?",
+   "The Kaaba is called the House of Allah.",
+   "Suffah",
+   "Fountain",
+   "House of Allah",
+   "Madrasa"
+  ]
+ },
+ {
+  "id": "ez-0976",
+  "category": "quran",
+  "concept": "ez-0976",
+  "correct": 1,
+  "tr": [
+   "“Furkân” Kur'an'ın adlarından biridir. Ne anlama gelir?",
+   "Furkân, Doğruyu yanlıştan ayıran demektir.",
+   "Uzun kitap",
+   "Doğruyu yanlıştan ayıran",
+   "Gizli söz",
+   "Eski yazı"
+  ],
+  "en": [
+   "What does “al-Furqan”, a name of the Qur'an, mean?",
+   "Al-Furqan means That which tells right from wrong.",
+   "Long book",
+   "That which tells right from wrong",
+   "Secret word",
+   "Old writing"
+  ]
+ },
+ {
+  "id": "ez-0977",
+  "category": "quran",
+  "concept": "ez-0977",
+  "correct": 0,
+  "tr": [
+   "Kur'an kelimesi hangi eylemle ilgilidir?",
+   "Kur'an kelimesi Okumak eylemiyle ilgilidir.",
+   "Okumak",
+   "Koşmak",
+   "Yemek",
+   "Uyumak"
+  ],
+  "en": [
+   "With which action is the word “Qur'an” linked?",
+   "The word Qur'an is linked with Reciting.",
+   "Reciting",
+   "Running",
+   "Eating",
+   "Sleeping"
+  ]
+ },
+ {
+  "id": "ez-0978",
+  "category": "quran",
+  "concept": "ez-0978",
+  "correct": 3,
+  "tr": [
+   "Kur'an hangi millete gönderilmiştir?",
+   "Kur'an Bütün insanlara gönderilmiş bir rehberdir.",
+   "Yalnız krallara",
+   "Yalnız Türklere",
+   "Yalnız Araplara",
+   "Bütün insanlara"
+  ],
+  "en": [
+   "For whom was the Qur'an sent?",
+   "The Qur'an is guidance for All people.",
+   "Only kings",
+   "Only Turks",
+   "Only Arabs",
+   "All people"
+  ]
+ },
+ {
+  "id": "ez-0979",
+  "category": "quran",
+  "concept": "ez-0979",
+  "correct": 2,
+  "tr": [
+   "Kur'an'ın değiştirilmeden korunacağını kim bildirmiştir?",
+   "Hicr sûresinde Kur'an'ı koruyacağını Allah bildirir.",
+   "Bir şair",
+   "Bir tüccar",
+   "Allah",
+   "Bir kral"
+  ],
+  "en": [
+   "Who promised that the Qur'an would be preserved?",
+   "In Surah al-Hijr Allah promises to preserve it.",
+   "A poet",
+   "A merchant",
+   "Allah",
+   "A king"
+  ]
+ },
+ {
+  "id": "ez-0980",
+  "category": "quran",
+  "concept": "ez-0980",
+  "correct": 2,
+  "tr": [
+   "Ramazan ayında her gün bir cüz okuyan kişi ay sonunda ne yapmış olur?",
+   "Otuz günde otuz cüz okuyan kişi Hatim yapmış olur.",
+   "Hutbe",
+   "Mahya",
+   "Hatim",
+   "Tefsir"
+  ],
+  "en": [
+   "What has someone completed who reads one juz a day for thirty days?",
+   "Thirty juz in thirty days make a Hatim.",
+   "Khutbah",
+   "Mahya",
+   "Hatim",
+   "Tafsir"
+  ]
+ },
+ {
+  "id": "ez-0981",
+  "category": "quran",
+  "concept": "ez-0981",
+  "correct": 3,
+  "tr": [
+   "Kur'an'daki kıssaların amacı nedir?",
+   "Kıssalar İnsanlara ders vermek için anlatılır.",
+   "Korkutmak",
+   "Zaman geçirmek",
+   "Uyutmak",
+   "İnsanlara ders vermek"
+  ],
+  "en": [
+   "What is the purpose of the stories in the Qur'an?",
+   "The stories are told To teach people.",
+   "To frighten",
+   "To pass time",
+   "To send them to sleep",
+   "To teach people"
+  ]
+ },
+ {
+  "id": "ez-0982",
+  "category": "quran",
+  "concept": "ez-0982",
+  "correct": 0,
+  "tr": [
+   "Hz. Yâkub oğullarına neyi yitirmemeyi öğütledi?",
+   "Hz. Yâkub, Allah'tan Umut kesmemeyi öğretti.",
+   "Umut",
+   "Altın",
+   "Öfke",
+   "Korku"
+  ],
+  "en": [
+   "What did Jacob teach his sons never to lose?",
+   "Jacob taught them never to lose Hope in Allah.",
+   "Hope",
+   "Gold",
+   "Anger",
+   "Fear"
+  ]
+ },
+ {
+  "id": "ez-0983",
+  "category": "quran",
+  "concept": "ez-0983",
+  "correct": 1,
+  "tr": [
+   "Lokman oğluna ilk olarak neyi öğütledi?",
+   "Lokman önce Allah'a ortak koşmamayı öğütledi.",
+   "Zengin olmayı",
+   "Allah'a ortak koşmamayı",
+   "Çok konuşmayı",
+   "Uzağa gitmeyi"
+  ],
+  "en": [
+   "What did Luqman advise his son first?",
+   "He first advised Not to associate others with Allah.",
+   "To get rich",
+   "Not to associate others with Allah",
+   "To talk a lot",
+   "To travel far"
+  ]
+ },
+ {
+  "id": "ez-0984",
+  "category": "quran",
+  "concept": "ez-0984",
+  "correct": 2,
+  "tr": [
+   "Lokman oğluna sesini nasıl kullanmasını öğütledi?",
+   "Lokman sesini Alçak tutmasını öğütledi.",
+   "Hiç konuşmamasını",
+   "Şarkı söylemesini",
+   "Alçak tutmasını",
+   "Hep bağırmasını"
+  ],
+  "en": [
+   "How did Luqman tell his son to use his voice?",
+   "Luqman told him To keep it low.",
+   "Never to speak",
+   "To sing",
+   "To keep it low",
+   "To shout always"
+  ]
+ },
+ {
+  "id": "ez-0985",
+  "category": "quran",
+  "concept": "ez-0985",
+  "correct": 3,
+  "tr": [
+   "Lokman oğluna nasıl yürümesini öğütledi?",
+   "Lokman, yeryüzünde Böbürlenmeden yürümeyi öğütledi.",
+   "Zıplayarak",
+   "Geri geri",
+   "Koşarak",
+   "Böbürlenmeden"
+  ],
+  "en": [
+   "How did Luqman tell his son to walk?",
+   "He told him to walk Without arrogance.",
+   "Hopping",
+   "Backwards",
+   "Running",
+   "Without arrogance"
+  ]
+ },
+ {
+  "id": "ez-0986",
+  "category": "prophets",
+  "concept": "ez-0986",
+  "correct": 0,
+  "tr": [
+   "Hz. Peygamber'in dedesi, o doğunca ona hangi adı verdi?",
+   "Muhammed adını dedesi Abdülmuttalib vermiştir.",
+   "Muhammed",
+   "Zeyd",
+   "Ömer",
+   "Abdullah"
+  ],
+  "en": [
+   "Which name did the Prophet's grandfather give him at birth?",
+   "Muhammad is the name chosen by Abd al-Muttalib.",
+   "Muhammad",
+   "Zayd",
+   "Umar",
+   "Abdullah"
+  ]
+ },
+ {
+  "id": "ez-0987",
+  "category": "prophets",
+  "concept": "ez-0987",
+  "correct": 1,
+  "tr": [
+   "Hz. Peygamber'in torunlarının babası kimdir?",
+   "Hz. Ali, Hasan ile Hüseyin'in babasıdır.",
+   "Hz. Osman",
+   "Hz. Ali",
+   "Hz. Ebû Bekir",
+   "Hz. Ömer"
+  ],
+  "en": [
+   "Who was the father of Hasan and Husayn?",
+   "Ali was the father of Hasan and Husayn.",
+   "Uthman",
+   "Ali",
+   "Abu Bakr",
+   "Umar"
+  ]
+ },
+ {
+  "id": "ez-0988",
+  "category": "prophets",
+  "concept": "ez-0988",
+  "correct": 2,
+  "tr": [
+   "Hz. Peygamber'in müezzini Bilâl hangi ülkeden gelen bir aileye mensuptu?",
+   "Habeşî lakabı Habeşistan kökenini gösterir.",
+   "Hindistan",
+   "Çin",
+   "Habeşistan",
+   "Yunanistan"
+  ],
+  "en": [
+   "From which land did the family of Bilal, the muezzin, come?",
+   "His title al-Habashi points to Abyssinia.",
+   "India",
+   "China",
+   "Abyssinia",
+   "Greece"
+  ]
+ },
+ {
+  "id": "ez-0989",
+  "category": "prophets",
+  "concept": "ez-0989",
+  "correct": 3,
+  "tr": [
+   "Hicrette Müslümanlar Medine'ye neden göç etti?",
+   "Müslümanlar Mekke'deki Baskıdan kurtulmak için göç etti.",
+   "Avlanmak için",
+   "Tatil için",
+   "Altın aramak için",
+   "Baskıdan kurtulmak için"
+  ],
+  "en": [
+   "Why did the Muslims migrate to Medina?",
+   "They migrated To escape persecution in Mecca.",
+   "To hunt",
+   "For a holiday",
+   "To look for gold",
+   "To escape persecution"
+  ]
+ },
+ {
+  "id": "ez-0990",
+  "category": "prophets",
+  "concept": "ez-0990",
+  "correct": 1,
+  "tr": [
+   "Medine'deki ilk iş olarak Hz. Peygamber neyi yaptırdı?",
+   "Medine'de ilk olarak bir Mescid yaptırıldı.",
+   "Kale",
+   "Mescid",
+   "Köprü",
+   "Saray"
+  ],
+  "en": [
+   "What did the Prophet have built first in Medina?",
+   "The first building was A mosque.",
+   "A castle",
+   "A mosque",
+   "A bridge",
+   "A palace"
+  ]
+ },
+ {
+  "id": "ez-0991",
+  "category": "prophets",
+  "concept": "ez-0991",
+  "correct": 0,
+  "tr": [
+   "Hz. Peygamber Mekke'ye fetih günü nasıl girdi?",
+   "Hz. Peygamber Mekke'ye Alçak gönüllülükle, başını eğerek girdi.",
+   "Alçak gönüllülükle",
+   "Gururla",
+   "Gizlice",
+   "Kaçarak"
+  ],
+  "en": [
+   "How did the Prophet enter Mecca on the day of its conquest?",
+   "He entered Mecca With humility, his head bowed.",
+   "With humility",
+   "With pride",
+   "In secret",
+   "In flight"
+  ]
+ },
+ {
+  "id": "ez-0992",
+  "category": "prophets",
+  "concept": "ez-0992",
+  "correct": 3,
+  "tr": [
+   "Hz. Peygamber'in vefatından sonra Müslümanların liderine ne ad verildi?",
+   "Halife, ardından gelen ve onun yerine geçen kişi demektir.",
+   "Kisrâ",
+   "Kayser",
+   "Kral",
+   "Halife"
+  ],
+  "en": [
+   "What was the leader of the Muslims after the Prophet called?",
+   "Caliph means the one who comes after.",
+   "Khosrow",
+   "Caesar",
+   "King",
+   "Caliph"
+  ]
+ },
+ {
+  "id": "ez-0993",
+  "category": "prophets",
+  "concept": "ez-0993",
+  "correct": 2,
+  "tr": [
+   "Hz. Peygamber'in en sevdiği yiyeceklerden biri hangisidir?",
+   "Hz. Peygamber'in tatlıyı ve Bal yemeyi sevdiği aktarılır.",
+   "Patates",
+   "Mısır gevreği",
+   "Bal",
+   "Makarna"
+  ],
+  "en": [
+   "Which food is the Prophet reported to have liked?",
+   "He is reported to have liked sweet things and Honey.",
+   "Potatoes",
+   "Cornflakes",
+   "Honey",
+   "Pasta"
+  ]
+ },
+ {
+  "id": "ez-0994",
+  "category": "prophets",
+  "concept": "ez-0994",
+  "correct": 1,
+  "tr": [
+   "Hz. Peygamber'in koku konusundaki alışkanlığı neydi?",
+   "Hz. Peygamber Güzel koku sürünürdü.",
+   "Hiç koku sürmezdi",
+   "Güzel koku sürünürdü",
+   "Kokuyu yasaklardı",
+   "Yalnız kışın sürerdi"
+  ],
+  "en": [
+   "What was the Prophet's habit about fragrance?",
+   "It is reported that He liked to use perfume.",
+   "He never used it",
+   "He liked to use perfume",
+   "He banned it",
+   "Only in winter"
+  ]
+ },
+ {
+  "id": "ez-0995",
+  "category": "prophets",
+  "concept": "ez-0995",
+  "correct": 1,
+  "tr": [
+   "Hz. Peygamber'in yatağı nasıldı?",
+   "Yatağı Sade ve lifle dolu bir minderdi.",
+   "Mermerden",
+   "Sade ve lifle dolu",
+   "Altın işlemeli",
+   "İpek örtülü"
+  ],
+  "en": [
+   "What was the Prophet's bed like?",
+   "His bed was Simple and filled with fibre.",
+   "Made of marble",
+   "Simple and filled with fibre",
+   "Worked with gold",
+   "Covered in silk"
+  ]
+ },
+ {
+  "id": "ez-0996",
+  "category": "prophets",
+  "concept": "ez-0996",
+  "correct": 3,
+  "tr": [
+   "Hz. Peygamber'in “en hayırlınız” dediği kişi kime iyi davranandır?",
+   "Hadiste en hayırlı kişi Ailesine iyi davranan olarak anılır.",
+   "Yalnız yabancılara",
+   "Yalnız zenginlere",
+   "Yalnız krallara",
+   "Ailesine"
+  ],
+  "en": [
+   "According to a hadith, the best people are best to whom?",
+   "The best people are best to Their family.",
+   "Only strangers",
+   "Only the rich",
+   "Only kings",
+   "Their family"
+  ]
+ },
+ {
+  "id": "ez-0997",
+  "category": "history",
+  "concept": "ez-0997",
+  "correct": 2,
+  "tr": [
+   "Osmanlı'da ilk medresenin açıldığı şehir hangisidir?",
+   "İlk Osmanlı medresesi İznik'te Orhan Gazi döneminde açıldı.",
+   "İzmir",
+   "Trabzon",
+   "İznik",
+   "Ankara"
+  ],
+  "en": [
+   "In which town was the first Ottoman madrasa opened?",
+   "The first Ottoman madrasa opened in İznik under Orhan Gazi.",
+   "İzmir",
+   "Trabzon",
+   "İznik",
+   "Ankara"
+  ]
+ },
+ {
+  "id": "ez-0998",
+  "category": "history",
+  "concept": "ez-0998",
+  "correct": 1,
+  "tr": [
+   "Osmanlı döneminde gökyüzünü incelemek için İstanbul'da rasathâne kuran âlim kimdir?",
+   "Takıyyüddin, rasathâneyi 16. yüzyılda kurdu.",
+   "Mimar Sinan",
+   "Takıyyüddin",
+   "Evliya Çelebi",
+   "Itrî"
+  ],
+  "en": [
+   "Which scholar founded an observatory in Ottoman Istanbul?",
+   "Taqi al-Din founded it in the 16th century.",
+   "Mimar Sinan",
+   "Taqi al-Din",
+   "Evliya Celebi",
+   "Itri"
+  ]
+ },
+ {
+  "id": "ez-0999",
+  "category": "history",
+  "concept": "ez-0999",
+  "correct": 0,
+  "tr": [
+   "Galata Kulesi'nden uçtuğu anlatılan kişi kimdir?",
+   "Hezârfen Ahmed Çelebi'nin uçuşunu Evliya Çelebi anlatır.",
+   "Hezârfen Ahmed Çelebi",
+   "Pîrî Reis",
+   "Mimar Sinan",
+   "Nasreddin Hoca"
+  ],
+  "en": [
+   "Who is said to have flown from the Galata Tower?",
+   "The flight of Hezarfen Ahmed Çelebi is told by Evliya Celebi.",
+   "Hezarfen Ahmed Çelebi",
+   "Piri Reis",
+   "Mimar Sinan",
+   "Nasreddin Hodja"
+  ]
+ },
+ {
+  "id": "ez-1000",
+  "category": "history",
+  "concept": "ez-1000",
+  "correct": 0,
+  "tr": [
+   "Yunus Emre şiirlerini hangi dilde yazmıştır?",
+   "Yunus Emre şiirlerini sade bir Türkçe ile söyledi.",
+   "Türkçe",
+   "Latince",
+   "Farsça",
+   "Yunanca"
+  ],
+  "en": [
+   "In which language did Yunus Emre compose his poems?",
+   "Yunus Emre composed his poems in plain Turkish.",
+   "Turkish",
+   "Latin",
+   "Persian",
+   "Greek"
+  ]
+ },
+ {
+  "id": "ez-1001",
+  "category": "history",
+  "concept": "v74-masnavi-language-persian",
+  "correct": 1,
+  "tr": [
+   "Mevlânâ eserlerinin çoğunu hangi dilde yazmıştır?",
+   "Mesnevî Farsça yazılmıştır.",
+   "Latince",
+   "Farsça",
+   "Çince",
+   "Rusça"
+  ],
+  "en": [
+   "In which language did Rumi write most of his works?",
+   "The Masnavi was written in Persian.",
+   "Latin",
+   "Persian",
+   "Chinese",
+   "Russian"
+  ]
+ },
+ {
+  "id": "ez-1002",
+  "category": "history",
+  "concept": "ez-1002",
+  "correct": 2,
+  "tr": [
+   "Nasreddin Hoca'nın türbesi hangi ilçededir?",
+   "Akşehir, Konya'nın bir ilçesidir.",
+   "Safranbolu",
+   "Ürgüp",
+   "Akşehir",
+   "Beypazarı"
+  ],
+  "en": [
+   "In which town is Nasreddin Hodja's tomb?",
+   "Akşehir is a town in Konya province.",
+   "Safranbolu",
+   "Ürgüp",
+   "Akşehir",
+   "Beypazarı"
+  ]
+ },
+ {
+  "id": "ez-1003",
+  "category": "history",
+  "concept": "ez-1003",
+  "correct": 3,
+  "tr": [
+   "Nasreddin Hoca göle neyi maya olarak çalmıştır?",
+   "Nasreddin Hoca “ya tutarsa” diyerek göle Yoğurt çalmıştır.",
+   "Tuz",
+   "Un",
+   "Bal",
+   "Yoğurt"
+  ],
+  "en": [
+   "What did Nasreddin Hodja stir into the lake in a famous joke?",
+   "He stirred Yoghurt into the lake, saying “what if it works?”",
+   "Salt",
+   "Flour",
+   "Honey",
+   "Yoghurt"
+  ]
+ },
+ {
+  "id": "ez-1004",
+  "category": "history",
+  "concept": "ez-1004",
+  "correct": 0,
+  "tr": [
+   "İslam ülkelerinde pazarlara ve kapalı çarşılara tarihte ne ad verilmiştir?",
+   "Bedesten, değerli malların satıldığı kapalı çarşıdır.",
+   "Bedesten",
+   "Rasathâne",
+   "Medrese",
+   "Türbe"
+  ],
+  "en": [
+   "What was a covered market for valuable goods called in Ottoman cities?",
+   "A Bedesten was a covered market for valuable goods.",
+   "Bedesten",
+   "Observatory",
+   "Madrasa",
+   "Tomb"
+  ]
+ },
+ {
+  "id": "ez-1005",
+  "category": "history",
+  "concept": "ez-1005",
+  "correct": 1,
+  "tr": [
+   "Ünlü bir kişinin mezarı üzerine yapılan anıt yapıya ne denir?",
+   "Türbe, mezarın üzerine yapılan yapıdır.",
+   "Hamam",
+   "Türbe",
+   "Sebil",
+   "Çeşme"
+  ],
+  "en": [
+   "What is a building raised over the grave of a notable person called?",
+   "A Tomb is raised over the grave.",
+   "Bathhouse",
+   "Tomb",
+   "Sebil",
+   "Fountain"
+  ]
+ },
+ {
+  "id": "ez-1006",
+  "category": "history",
+  "concept": "ez-1006",
+  "correct": 2,
+  "tr": [
+   "Kâğıdın İslam dünyasında yayılmasında önemli olan şehir hangisidir?",
+   "Semerkant, kâğıt üretimiyle ün kazanmıştır.",
+   "Londra",
+   "Roma",
+   "Semerkant",
+   "Paris"
+  ],
+  "en": [
+   "Which city was important in spreading paper-making in the Islamic world?",
+   "Samarkand became famous for making paper.",
+   "London",
+   "Rome",
+   "Samarkand",
+   "Paris"
+  ]
+ },
+ {
+  "id": "ez-1007",
+  "category": "history",
+  "concept": "ez-1007",
+  "correct": 3,
+  "tr": [
+   "Müslüman tüccarların Çin'den Akdeniz'e uzanan yolu hangi adla bilinir?",
+   "İpek Yolu üzerinde kervansaraylar yapılmıştır.",
+   "Kral Kapısı",
+   "Tuz Nehri",
+   "Altın Yol",
+   "İpek Yolu"
+  ],
+  "en": [
+   "By what name is the trade route from China to the Mediterranean known?",
+   "Caravanserais were built along the Silk Road.",
+   "King's Gate",
+   "Salt River",
+   "Golden Road",
+   "Silk Road"
+  ]
+ },
+ {
+  "id": "ez-1008",
+  "category": "history",
+  "concept": "ez-1008",
+  "correct": 0,
+  "tr": [
+   "Selçuklular döneminde yolcular kervansarayda ilk üç gün ne kadar ücret öderdi?",
+   "Vakıf sayesinde yolcu ilk üç gün Ücret ödemezdi.",
+   "Ücret ödemezdi",
+   "Bir altın",
+   "On altın",
+   "Bir deve"
+  ],
+  "en": [
+   "How much did travellers pay for the first three days in a Seljuk caravanserai?",
+   "Thanks to endowments they paid Nothing for three days.",
+   "Nothing",
+   "One gold coin",
+   "Ten gold coins",
+   "One camel"
+  ]
+ },
+ {
+  "id": "ez-1009",
+  "category": "history",
+  "concept": "ez-1009",
+  "correct": 1,
+  "tr": [
+   "Osmanlı döneminde hastalara müzikle de tedavi uygulanan şifahane hangi şehirdedir?",
+   "Edirne'deki II. Bayezid Külliyesi bugün sağlık müzesidir.",
+   "Konya",
+   "Edirne",
+   "Kudüs",
+   "Şam"
+  ],
+  "en": [
+   "In which city was the Ottoman hospital known for treating patients with music?",
+   "Edirne is home to the Bayezid II complex, now a health museum.",
+   "Konya",
+   "Edirne",
+   "Jerusalem",
+   "Damascus"
+  ]
+ },
+ {
+  "id": "ez-1010",
+  "category": "history",
+  "concept": "ez-1010",
+  "correct": 3,
+  "tr": [
+   "İstanbul'daki Kapalıçarşı'nın yapımı hangi padişah döneminde başladı?",
+   "Fatih Sultan Mehmed çarşının çekirdeğini oluşturan bedesteni yaptırdı.",
+   "Orhan Gazi",
+   "Osman Gazi",
+   "Kanûnî Sultan Süleyman",
+   "Fatih Sultan Mehmed"
+  ],
+  "en": [
+   "Under which sultan did building of Istanbul's Grand Bazaar begin?",
+   "Mehmed the Conqueror had its first covered market built.",
+   "Orhan Gazi",
+   "Osman Gazi",
+   "Suleiman the Magnificent",
+   "Mehmed the Conqueror"
+  ]
+ },
+ {
+  "id": "ez-1011",
+  "category": "history",
+  "concept": "ez-1011",
+  "correct": 2,
+  "tr": [
+   "İstiklâl Marşı hangi yıl kabul edildi?",
+   "İstiklâl Marşı 1921 yılında kabul edildi.",
+   "1071",
+   "1800",
+   "1921",
+   "1453"
+  ],
+  "en": [
+   "In which year was the Turkish national anthem adopted?",
+   "The anthem was adopted in 1921.",
+   "1071",
+   "1800",
+   "1921",
+   "1453"
+  ]
+ },
+ {
+  "id": "ez-1012",
+  "category": "history",
+  "concept": "ez-1012",
+  "correct": 1,
+  "tr": [
+   "Mehmed Âkif, İstiklâl Marşı için verilen ödülü ne yaptı?",
+   "Mehmed Âkif ödülü bir hayır kurumuna Bağışladı.",
+   "Sakladı",
+   "Bağışladı",
+   "Geri istedi",
+   "Altın aldı"
+  ],
+  "en": [
+   "What did Mehmed Akif do with the prize for the national anthem?",
+   "He donated it to charity.",
+   "He hid it",
+   "He donated it",
+   "He asked for more",
+   "He bought gold"
+  ]
+ },
+ {
+  "id": "ez-1013",
+  "category": "history",
+  "concept": "ez-1013",
+  "correct": 0,
+  "tr": [
+   "Çanakkale'de ağır top mermisini sırtladığı anlatılan er kimdir?",
+   "Seyit Onbaşı'nın kahramanlığı Çanakkale'nin simgelerindendir.",
+   "Seyit Onbaşı",
+   "Pîrî Reis",
+   "Mimar Sinan",
+   "Evliya Çelebi"
+  ],
+  "en": [
+   "Which soldier is said to have lifted a huge shell at Gallipoli?",
+   "Corporal Seyit became a symbol of Gallipoli.",
+   "Corporal Seyit",
+   "Piri Reis",
+   "Mimar Sinan",
+   "Evliya Celebi"
+  ]
+ },
+ {
+  "id": "ez-1014",
+  "category": "history",
+  "concept": "ez-1014",
+  "correct": 3,
+  "tr": [
+   "Osmanlı'da saray ve konaklarda konukların ağırlandığı bölüme ne denir?",
+   "Selâmlık, misafirlerin kabul edildiği bölümdür.",
+   "Kiler",
+   "Mutfak",
+   "Ahır",
+   "Selâmlık"
+  ],
+  "en": [
+   "What was the guest section of an Ottoman house called?",
+   "The Selamlık was where guests were received.",
+   "Pantry",
+   "Kitchen",
+   "Stable",
+   "Selamlık"
+  ]
+ },
+ {
+  "id": "ez-1015",
+  "category": "history",
+  "concept": "ez-1015",
+  "correct": 2,
+  "tr": [
+   "Osmanlı'da ulaşım ve haber için atla yolculuk eden görevliye ne denir?",
+   "Ulak, önemli haberleri atla taşırdı.",
+   "Hattat",
+   "Vaiz",
+   "Ulak",
+   "Kadı"
+  ],
+  "en": [
+   "What was the mounted messenger of the Ottomans called?",
+   "An Ulak carried important news on horseback.",
+   "Calligrapher",
+   "Preacher",
+   "Ulak",
+   "Qadi"
+  ]
+ },
+ {
+  "id": "ez-1016",
+  "category": "history",
+  "concept": "ez-1016",
+  "correct": 1,
+  "tr": [
+   "İslam bilginlerinin geliştirdiği “sıfır”lı sayı sistemi bugün hangi adla anılır?",
+   "Bugün kullandığımız rakamlara Hint-Arap rakamları denir.",
+   "Roma rakamları",
+   "Hint-Arap rakamları",
+   "Mors kodu",
+   "Mısır yazısı"
+  ],
+  "en": [
+   "What are the digits we use today called?",
+   "Our digits are called Hindu-Arabic numerals.",
+   "Roman numerals",
+   "Hindu-Arabic numerals",
+   "Morse code",
+   "Egyptian script"
+  ]
+ },
+ {
+  "id": "ez-1017",
+  "category": "history",
+  "concept": "ez-1017",
+  "correct": 0,
+  "tr": [
+   "Şeker, pamuk ve portakal gibi ürünler Avrupa'ya büyük ölçüde nereden yayıldı?",
+   "Bu ürünler Avrupa'ya büyük ölçüde Endülüs ve İslam dünyasından yayıldı.",
+   "Endülüs ve İslam dünyasından",
+   "Kutuplardan",
+   "Avustralya'dan",
+   "Adalardan"
+  ],
+  "en": [
+   "From where did crops such as sugar cane and cotton largely spread to Europe?",
+   "They spread largely from Al-Andalus and the Islamic world.",
+   "Al-Andalus and the Islamic world",
+   "The poles",
+   "Australia",
+   "Small islands"
+  ]
+ },
+ {
+  "id": "ez-1018",
+  "category": "history",
+  "concept": "ez-1018",
+  "correct": 3,
+  "tr": [
+   "Afrika'daki Timbuktu şehri tarihte neyle ünlüydü?",
+   "Mali'deki Timbuktu, Kitapları ve medreseleriyle ünlüydü.",
+   "Kanallarıyla",
+   "Limanlarıyla",
+   "Buz saraylarıyla",
+   "Kitapları ve medreseleriyle"
+  ],
+  "en": [
+   "For what was the African city of Timbuktu famous?",
+   "Timbuktu in Mali was famous for Its books and schools.",
+   "Its canals",
+   "Its harbours",
+   "Its ice palaces",
+   "Its books and schools"
+  ]
+ },
+ {
+  "id": "ez-1019",
+  "category": "history",
+  "concept": "ez-1019",
+  "correct": 2,
+  "tr": [
+   "Mali Kralı Mansa Mûsâ hangi yolculuğuyla ünlüdür?",
+   "Mansa Mûsâ, 1324'teki Hac yolculuğu ile ünlendi.",
+   "Kutup yolculuğu",
+   "Dünya turu",
+   "Hac yolculuğu",
+   "Ay yolculuğu"
+  ],
+  "en": [
+   "For which journey is King Mansa Musa of Mali famous?",
+   "His Pilgrimage to Mecca took place in 1324.",
+   "A polar trip",
+   "A world tour",
+   "Pilgrimage to Mecca",
+   "A trip to the moon"
+  ]
+ },
+ {
+  "id": "ez-1020",
+  "category": "history",
+  "concept": "ez-1020",
+  "correct": 2,
+  "tr": [
+   "Dünyanın en yüksek minarelerinden birine sahip II. Hasan Camii hangi ülkededir?",
+   "Fas'ın Kazablanka şehrinde, deniz kıyısındadır.",
+   "Mısır",
+   "Irak",
+   "Fas",
+   "Hindistan"
+  ],
+  "en": [
+   "In which country is the seaside Hassan II Mosque?",
+   "Morocco is home to the mosque, on the shore at Casablanca.",
+   "Egypt",
+   "Iraq",
+   "Morocco",
+   "India"
+  ]
+ },
+ {
+  "id": "ez-1021",
+  "category": "history",
+  "concept": "ez-1021",
+  "correct": 3,
+  "tr": [
+   "Şeyh Zâyid Camii hangi şehirdedir?",
+   "Abu Dabi'deki cami beyaz mermeriyle tanınır.",
+   "Beyrut",
+   "Doha",
+   "Mogadişu",
+   "Abu Dabi"
+  ],
+  "en": [
+   "In which city is the Sheikh Zayed Mosque?",
+   "Abu Dhabi is home to this white marble mosque.",
+   "Beirut",
+   "Doha",
+   "Mogadishu",
+   "Abu Dhabi"
+  ]
+ },
+ {
+  "id": "ez-1022",
+  "category": "history",
+  "concept": "ez-1022",
+  "correct": 0,
+  "tr": [
+   "Faysal Camii hangi şehirdedir?",
+   "İslâmâbâd'daki cami çadıra benzeyen biçimiyle tanınır.",
+   "İslâmâbâd",
+   "Kahire",
+   "Şam",
+   "Bağdat"
+  ],
+  "en": [
+   "In which city is the tent-shaped Faisal Mosque?",
+   "Islamabad is home to the mosque shaped like a desert tent.",
+   "Islamabad",
+   "Cairo",
+   "Damascus",
+   "Baghdad"
+  ]
+ },
+ {
+  "id": "ez-1023",
+  "category": "history",
+  "concept": "ez-1023",
+  "correct": 1,
+  "tr": [
+   "İstiklâl Camii, Güneydoğu Asya'nın en büyük camilerinden biridir. Hangi şehirdedir?",
+   "Cakarta'daki caminin mimarı Endonezyalıdır.",
+   "Astana",
+   "Cakarta",
+   "Bakü",
+   "Aşkabat"
+  ],
+  "en": [
+   "In which city is the huge Istiqlal Mosque?",
+   "Jakarta is home to this mosque, one of the largest in Southeast Asia.",
+   "Astana",
+   "Jakarta",
+   "Baku",
+   "Ashgabat"
+  ]
+ },
+ {
+  "id": "ez-1025",
+  "category": "general",
+  "concept": "ez-1025",
+  "correct": 3,
+  "tr": [
+   "Güneş doğduktan sonra öğleden önce kılınan nafile namaza ne denir?",
+   "Kuşluk namazına duhâ namazı da denir.",
+   "Cenaze",
+   "Teravih",
+   "Yatsı",
+   "Kuşluk"
+  ],
+  "en": [
+   "Which voluntary prayer is performed between sunrise and noon?",
+   "Duha is the voluntary forenoon prayer.",
+   "Funeral",
+   "Tarawih",
+   "Isha",
+   "Duha"
+  ]
+ },
+ {
+  "id": "ez-1026",
+  "category": "general",
+  "concept": "ez-1026",
+  "correct": 0,
+  "tr": [
+   "Pazartesi ve perşembe günleri tutulması öğütlenen ibadet hangisidir?",
+   "Hz. Peygamber bu günlerde Nafile oruç tutardı.",
+   "Nafile oruç",
+   "Hac",
+   "Zekât",
+   "Kurban"
+  ],
+  "en": [
+   "Which worship is recommended on Mondays and Thursdays?",
+   "The Prophet kept Voluntary fasting on these days.",
+   "Voluntary fasting",
+   "Hajj",
+   "Zakat",
+   "Sacrifice"
+  ]
+ },
+ {
+  "id": "ez-1027",
+  "category": "general",
+  "concept": "ez-1027",
+  "correct": 1,
+  "tr": [
+   "Şevval ayında kaç gün oruç tutmak öğütlenir?",
+   "Hadiste Şevval ayında 6 gün oruç öğütlenir.",
+   "1",
+   "6",
+   "30",
+   "15"
+  ],
+  "en": [
+   "How many days of fasting are recommended in Shawwal?",
+   "A hadith recommends 6 days of fasting in Shawwal.",
+   "1",
+   "6",
+   "30",
+   "15"
+  ]
+ },
+ {
+  "id": "ez-1028",
+  "category": "prophets",
+  "concept": "ez-1028",
+  "correct": 2,
+  "tr": [
+   "Hz. Peygamber'in Mekke döneminde gizlice tebliğde bulunduğu süre yaklaşık kaç yıldır?",
+   "İlk davet yaklaşık 3 yıl gizli yürütüldü.",
+   "23",
+   "40",
+   "3",
+   "10"
+  ],
+  "en": [
+   "For about how many years did the Prophet call people in private?",
+   "The first call was made in private for about 3 years.",
+   "23",
+   "40",
+   "3",
+   "10"
+  ]
+ },
+ {
+  "id": "ez-1029",
+  "category": "prophets",
+  "concept": "ez-1029",
+  "correct": 3,
+  "tr": [
+   "Hz. Peygamber Medine'de yaklaşık kaç yıl yaşadı?",
+   "Hz. Peygamber Medine'de yaklaşık 10 yıl yaşadı.",
+   "40",
+   "25",
+   "3",
+   "10"
+  ],
+  "en": [
+   "For about how many years did the Prophet live in Medina?",
+   "He lived in Medina for about 10 years.",
+   "40",
+   "25",
+   "3",
+   "10"
+  ]
+ },
+ {
+  "id": "ez-1030",
+  "category": "prophets",
+  "concept": "ez-1030",
+  "correct": 1,
+  "tr": [
+   "Peygamberlik geldikten sonra Hz. Peygamber Mekke'de yaklaşık kaç yıl kaldı?",
+   "Hicrete kadar Mekke'de yaklaşık 13 yıl tebliğde bulundu.",
+   "5",
+   "13",
+   "40",
+   "30"
+  ],
+  "en": [
+   "For about how many years did the Prophet preach in Mecca?",
+   "He preached in Mecca for about 13 years.",
+   "5",
+   "13",
+   "40",
+   "30"
+  ]
+ },
+ {
+  "id": "ez-1032",
+  "category": "history",
+  "concept": "ez-1032",
+  "correct": 3,
+  "tr": [
+   "Kudüs hangi halife döneminde Müslümanların yönetimine geçti?",
+   "Hz. Ömer, şehir halkına güvence veren bir belge yazdırdı.",
+   "Hz. Ali",
+   "Hz. Ebû Bekir",
+   "Hz. Osman",
+   "Hz. Ömer"
+  ],
+  "en": [
+   "Under which caliph did Jerusalem come under Muslim rule?",
+   "Umar gave the people of the city a written guarantee.",
+   "Ali",
+   "Abu Bakr",
+   "Uthman",
+   "Umar"
+  ]
+ },
+ {
+  "id": "ez-1033",
+  "category": "history",
+  "concept": "ez-1033",
+  "correct": 2,
+  "tr": [
+   "Endülüs'e geçen komutanın adını taşıyan boğaz hangisidir?",
+   "Cebelitârık, Târık'ın dağı demektir.",
+   "İstanbul",
+   "Hürmüz",
+   "Cebelitârık",
+   "Çanakkale"
+  ],
+  "en": [
+   "Which strait is named after the commander who crossed to al-Andalus?",
+   "Gibraltar comes from Jabal Tariq, the mountain of Tariq.",
+   "Bosphorus",
+   "Hormuz",
+   "Gibraltar",
+   "Dardanelles"
+  ]
+ },
+ {
+  "id": "ez-1034",
+  "category": "quran",
+  "concept": "ez-1034",
+  "correct": 1,
+  "tr": [
+   "Kur'an'da “hayırda yarışın” sözü insanları neye çağırır?",
+   "Bu çağrı insanları İyilik yapmaya yöneltir.",
+   "Koşu yarışına",
+   "İyilik yapmaya",
+   "Tartışmaya",
+   "Zengin olmaya"
+  ],
+  "en": [
+   "To what does the Qur'an's “race one another in good” call people?",
+   "The call leads people to Doing good.",
+   "A running race",
+   "Doing good",
+   "Arguing",
+   "Getting rich"
   ]
  }
 ]
