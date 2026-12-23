@@ -15,6 +15,7 @@ import { useInbox } from "../online/InboxProvider";
 import { onlineMessage, onlineRequest } from "../online/client";
 import {
   achievements,
+  albumBadges,
   BadgeState,
   SocialAchievements,
 } from "../../domain/achievements/evaluate";
@@ -102,7 +103,7 @@ export function AchievementProvider({ children }: React.PropsWithChildren) {
     };
   }, [refresh]);
   const badges = useMemo(
-    () => achievements(data.games, social),
+    () => albumBadges(achievements(data.games, social)),
     [data.games, social],
   );
   useEffect(() => {

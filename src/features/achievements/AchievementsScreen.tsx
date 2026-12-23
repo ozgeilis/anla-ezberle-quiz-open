@@ -14,6 +14,7 @@ import { SettingsButton } from "../../components/ui/SettingsButton";
 import { ProgressMeter } from "../../components/ui/visuals";
 import { useGame } from "../../storage/GameProvider";
 import { GameIllustration } from "../../components/game/GameIllustration";
+import { homeTile } from "../../theme/palette";
 import { premiumPalette, useTheme } from "../../theme/tokens";
 import { useAchievements } from "./AchievementProvider";
 import { BadgeCard } from "./BadgeCard";
@@ -25,7 +26,8 @@ export function AchievementsScreen() {
   const { data, updateShowcase } = useGame(),
     { badges, error, refresh } = useAchievements(),
     t = useTheme();
-  const paint = premiumPalette(t.dark);
+  const paint = premiumPalette(t.dark),
+    violet = homeTile("violet", t.dark);
   const { badge: badgeId } = useLocalSearchParams<{ badge?: string }>();
   const { fontScale, width } = useWindowDimensions();
   const [selected, setSelected] = useState<string | null>(null),
@@ -40,6 +42,8 @@ export function AchievementsScreen() {
   const visible = [...badges].sort(
     (a, b) =>
       Number(b.earned) - Number(a.earned) ||
+      // Sets that have not opened yet wait at the end of the album.
+      Number(a.group === "seasonal") - Number(b.group === "seasonal") ||
       Number(b.fraction > 0) - Number(a.fraction > 0),
   );
   const columns = fontScale > 1.5 ? 1 : width >= 760 ? 3 : 2;
@@ -92,8 +96,9 @@ export function AchievementsScreen() {
             >
               <BackButton />
               <Txt
-                size={26}
-                weight="semibold"
+                size={28}
+                face="display"
+                weight="bold"
                 accessibilityRole="header"
                 style={{ flex: 1 }}
               >
@@ -106,8 +111,9 @@ export function AchievementsScreen() {
                 gap: 18,
                 padding: 22,
                 borderRadius: 24,
-                borderWidth: 1,
-                borderColor: paint.stageEdge,
+                borderWidth: 2,
+                borderColor: violet.edge,
+                backgroundColor: violet.fill,
                 overflow: "hidden",
                 marginBottom: 8,
               }}
@@ -117,9 +123,10 @@ export function AchievementsScreen() {
               >
                 <GameIllustration name="progress" size={62} />
                 <Txt
-                  size={18}
-                  weight="semibold"
-                  color={paint.ink}
+                  size={20}
+                  face="display"
+                  weight="bold"
+                  color={violet.ink}
                   style={{ flex: 1 }}
                 >
                   {tr("badges.count", {
@@ -127,7 +134,7 @@ export function AchievementsScreen() {
                     total: badges.length,
                   })}
                 </Txt>
-                <Txt size={13} weight="semibold" color={paint.goldInk}>
+                <Txt size={18} weight="heavy" color={violet.ink}>
                   {new Intl.NumberFormat(locale, {
                     style: "percent",
                     maximumFractionDigits: 0,
@@ -182,7 +189,7 @@ export function AchievementsScreen() {
           onClose={closeDetail}
         >
           <View style={{ alignItems: "center", gap: 12 }}>
-            <BadgeArt badge={badge} earned={badge.earned} size={104} />
+            <BadgeArt badge={badge} earned={badge.earned} size={132} />
             <Txt size={14} style={{ textAlign: "center" }}>
               {badgeCopy(badge, language).description}
             </Txt>

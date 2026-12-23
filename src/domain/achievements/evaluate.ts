@@ -2,7 +2,14 @@ import { visitedSubjectCount } from "../game/play-categories";
 import { GameRecord, stats } from "../game/engine";
 import { progress } from "../scoring/progress";
 import { uniqueRounds, creditedRounds } from "../scoring/rewards";
-import { badgeCatalog, BadgeDefinition, Metric } from "./catalog";
+import { questBonus, QUEST_BONUS_XP, questDay } from "../scoring/quests";
+import { journeyProgress } from "../journey/progress";
+import {
+  badgeCatalog,
+  BadgeDefinition,
+  isRetiredBadge,
+  Metric,
+} from "./catalog";
 export type AchievementMetrics = Record<Metric, number>;
 export interface SocialAchievements {
   earned: string[];
@@ -38,13 +45,56 @@ const metrics = (games: readonly GameRecord[]): AchievementMetrics => ({
   liveWins: 0,
   livePerfect: 0,
   liveFriends: 0,
+  stages: 0,
+  stars: 0,
+  flawless: 0,
+  questDays: 0,
+  streak: 0,
+  word: 0,
+  blank: 0,
+  truefalse: 0,
+  puzzle: 0,
 });
+/** The longest run ever played, so a missed day never takes an award back. */
+export function longestStreak(games: readonly GameRecord[]) {
+  const days = [...new Set(games.map((g) => questDay(g.completedAt)))].sort(
+    (a, b) => a - b,
+  );
+  let best = 0,
+    run = 0;
+  days.forEach((day, i) => {
+    run = i && day === days[i - 1]! + 1 ? run + 1 : 1;
+    best = Math.max(best, run);
+  });
+  return best;
+}
+function journeyMetrics(
+  games: readonly GameRecord[],
+  rounds: readonly GameRecord[],
+): AchievementMetrics {
+  const road = journeyProgress(games);
+  const played = (activity: GameRecord["activity"]) =>
+    rounds.filter((g) => g.activity === activity).length;
+  return {
+    ...metrics(rounds),
+    stages: road.completed,
+    stars: road.stars,
+    flawless: Object.values(road.best).filter((stars) => stars === 3).length,
+    questDays: questBonus(games) / QUEST_BONUS_XP,
+    streak: longestStreak(games),
+    word: played("word"),
+    blank: played("blank"),
+    truefalse: played("truefalse"),
+    puzzle: played("puzzle"),
+  };
+}
 export function achievements(
   games: readonly GameRecord[],
   social?: SocialAchievements,
 ): BadgeState[] {
   const rounds = uniqueRounds(games),
     general = metrics(rounds),
+    journey = journeyMetrics(games, rounds),
     oldProgress = progress(games),
     legacy = oldProgress.badges;
   const credited = creditedRounds(games);
@@ -66,7 +116,9 @@ export function achievements(
         ? topics.get(b.subject!)!
         : b.group === "social"
           ? { ...general, ...social?.metrics }
-          : general;
+          : b.group === "journey"
+            ? journey
+            : general;
     const old = legacy.find((x) => x.id === b.id);
     const goals = b.requirements.map((r) => ({
       label: r.metric,
@@ -112,14 +164,17 @@ export function achievements(
     };
   });
 }
+/** The album: everything still attainable, plus retired awards already held. */
+export const albumBadges = (badges: readonly BadgeState[]) =>
+  badges.filter((b) => b.earned || !isRetiredBadge(b));
 export function nextAchievement(badges: readonly BadgeState[]) {
   return (
     badges
-      .filter((b) => b.available && !b.earned)
+      .filter((b) => b.available && !b.earned && !isRetiredBadge(b))
       .sort(
         (a, b) =>
           b.fraction - a.fraction ||
-          Number(a.group !== "general") - Number(b.group !== "general"),
+          Number(a.group === "social") - Number(b.group === "social"),
       )[0] ?? null
   );
 }
