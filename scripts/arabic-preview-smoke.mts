@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join } from "node:path";
-import { questionById } from "../src/content/questions";
+import { journeyQuestion } from "../src/content/puzzles/lookup";
 import { journeyStage } from "../src/domain/journey/catalog";
 import { localizeQuestion } from "../src/localization/questions/catalog";
 import { STORAGE_KEY } from "../src/storage/schema";
@@ -44,7 +44,7 @@ await page.waitForTimeout(600);
 await fits("map");
 await page.getByRole("button", { name: "ابدأ", exact: true }).click();
 for (const [i, id] of journeyStage(1)!.questionIds.entries()) {
-  const q = localizeQuestion(questionById.get(id)!, "ar", 74);
+  const q = localizeQuestion(journeyQuestion(id)!, "ar", 74);
   await page.getByText(q.question, { exact: true }).waitFor();
   if (i === 1) await fits("question");
   const answer = q.options.find((o) => o.id === q.correctOptionId)!.text;

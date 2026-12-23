@@ -22,6 +22,8 @@ export const displayFonts = {
   semibold: "Figtree_700",
   bold: "Figtree_800",
 } as const;
+/** Rounded lettering kept for the player's own name. */
+export const nameFont = "Baloo_800";
 export const arabicFonts = {
   regular: "Cairo_500",
   medium: "Cairo_600",

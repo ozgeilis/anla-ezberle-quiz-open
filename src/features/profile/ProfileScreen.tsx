@@ -47,14 +47,15 @@ export function ProfileScreen() {
         alignSelf: "center",
         padding: 24,
         paddingBottom: 24,
-        gap: 24,
+        gap: 22,
       }}
     >
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <BackButton />
         <Txt
-          size={26}
-          weight="semibold"
+          size={28}
+          face="display"
+          weight="bold"
           accessibilityRole="header"
           numberOfLines={1}
           style={{ flex: 1 }}

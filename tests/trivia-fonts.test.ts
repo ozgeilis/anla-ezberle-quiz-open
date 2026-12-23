@@ -6,8 +6,8 @@ import { needsBodyGlyphs } from "../src/theme/font-family";
 import manifest from "../docs/visual-reset-20261207/STATIC-FONT-EXPORTS.json";
 
 test("bundled static fonts have unique native identities and retained glyph evidence", () => {
-  assert.equal(manifest.length, 10);
-  assert.equal(new Set(manifest.map((f) => f.postScriptName)).size, 10);
+  assert.equal(manifest.length, 11);
+  assert.equal(new Set(manifest.map((f) => f.postScriptName)).size, 11);
   for (const font of manifest) {
     assert.equal(
       createHash("sha256").update(readFileSync(font.file)).digest("hex"),

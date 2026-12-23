@@ -3,7 +3,8 @@ import { localizedSubjectTitle } from "../../localization/subject-presentation";
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
 import { Txt } from "../../components/ui";
-import { premiumPalette, useTheme } from "../../theme/tokens";
+import { homeTile } from "../../theme/palette";
+import { useTheme } from "../../theme/tokens";
 import { profileSummary } from "./summary";
 import { StatGlyph, type StatIcon } from "./StatGlyph";
 
@@ -16,7 +17,18 @@ interface Cell {
   wide?: boolean;
 }
 
-/** One surface, two columns, only statistics that actually exist on device. */
+/** Each statistic keeps its own colour. */
+const looks: Record<
+  string,
+  { tone: Parameters<typeof homeTile>[0]; color: string }
+> = {
+  games: { tone: "blue", color: "#2F62D9" },
+  accuracy: { tone: "teal", color: "#00827D" },
+  score: { tone: "gold", color: "#C77700" },
+  streak: { tone: "coral", color: "#E8432E" },
+  favorite: { tone: "violet", color: "#6A45E8" },
+};
+/** Coloured tiles, two columns, only statistics that actually exist on device. */
 export function PlayerStatsGrid({
   summary: s,
 }: {
@@ -24,7 +36,6 @@ export function PlayerStatsGrid({
 }) {
   const { t: tr, language, locale } = useLanguage();
   const t = useTheme();
-  const paint = premiumPalette(t.dark);
   const { fontScale, width } = useWindowDimensions();
   const number = (n: number) =>
     new Intl.NumberFormat(
@@ -87,24 +98,15 @@ export function PlayerStatsGrid({
   const halves = cells.filter((c) => !c.wide).length;
   return (
     <View style={{ gap: 10 }}>
-      <View style={{ gap: 2 }}>
-        <Txt size={18} weight="semibold" accessibilityRole="header">
-          {tr("profile.stats")}
-        </Txt>
-        <Txt size={13} color={t.muted}>
-          {tr("profile.stats.scope")}
-        </Txt>
-      </View>
+      <Txt size={21} face="display" weight="bold" accessibilityRole="header">
+        {tr("profile.stats")}
+      </Txt>
       <View
         testID="profile-stats"
         style={{
-          backgroundColor: "transparent",
-          borderColor: paint.edge,
-          borderWidth: 0,
-          borderRadius: 0,
           flexDirection: "row",
           flexWrap: "wrap",
-          overflow: "hidden",
+          gap: 10,
         }}
       >
         {cells.map((cell, index) => {
@@ -113,7 +115,8 @@ export function PlayerStatsGrid({
           // leaving an empty grid slot.
           const full =
             single || cell.wide || (halves % 2 === 1 && half === halves - 1);
-
+          const look = looks[cell.key]!,
+            tile = homeTile(look.tone, t.dark);
           return (
             <View
               key={cell.key}
@@ -121,37 +124,36 @@ export function PlayerStatsGrid({
               accessibilityLabel={cell.label || `${cell.title}: ${cell.value}`}
               testID={`profile-stat-${cell.key}`}
               style={{
-                width: full ? "100%" : "50%",
-                paddingVertical: 16,
-                paddingHorizontal: 4,
-                gap: 6,
-                borderBottomWidth: 1,
-                borderColor: paint.edge,
+                flexGrow: 1,
+                flexBasis: full ? "100%" : "40%",
+                minWidth: 0,
+                padding: 14,
+                gap: 8,
+                borderRadius: 22,
+                borderWidth: 2,
+                borderColor: tile.edge,
+                backgroundColor: tile.fill,
               }}
             >
               <View
-                style={{ flexDirection: "row", alignItems: "center", gap: 6 }}
+                style={{ flexDirection: "row", alignItems: "center", gap: 10 }}
               >
                 <View
                   style={{
-                    width: 28,
-                    height: 28,
-                    borderRadius: 9,
+                    width: 40,
+                    height: 40,
+                    borderRadius: 14,
                     alignItems: "center",
                     justifyContent: "center",
-                    backgroundColor: paint.inset,
+                    backgroundColor: look.color,
                   }}
                 >
-                  <StatGlyph
-                    name={cell.icon}
-                    color={index % 2 === 0 ? t.accent : paint.goldInk}
-                    size={15}
-                  />
+                  <StatGlyph name={cell.icon} color="#FFFFFF" size={21} />
                 </View>
                 <Txt
-                  size={12}
-                  weight="medium"
-                  color={t.muted}
+                  size={13}
+                  weight="bold"
+                  color={tile.ink}
                   style={{ flexShrink: 1 }}
                 >
                   {cell.title}
@@ -160,8 +162,9 @@ export function PlayerStatsGrid({
               <Txt
                 size={cell.wide ? 17 : 32}
                 face={cell.wide ? "body" : "display"}
-                weight="bold"
-                style={{ lineHeight: cell.wide ? 24 : 44 }}
+                weight="heavy"
+                color={tile.ink}
+                style={{ lineHeight: cell.wide ? 24 : 40 }}
                 tabular={!cell.wide}
                 numberOfLines={cell.wide ? 2 : 1}
                 adjustsFontSizeToFit={!cell.wide}

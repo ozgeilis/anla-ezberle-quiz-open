@@ -5,6 +5,7 @@ import { Button, Icon, Txt } from "../../components/ui";
 import { useGameLibrary } from "../../storage/GameProvider";
 import { journeyProgress } from "../../domain/journey/progress";
 import { useLanguage } from "../../localization/LanguageProvider";
+import { homeTile } from "../../theme/palette";
 import { useTheme } from "../../theme/tokens";
 import { JourneyArt } from "./JourneyArt";
 export function JourneySummary({ hero = false }: { hero?: boolean }) {
@@ -12,6 +13,7 @@ export function JourneySummary({ hero = false }: { hero?: boolean }) {
     { t } = useLanguage(),
     theme = useTheme(),
     router = useRouter();
+  const tile = homeTile("teal", theme.dark);
   const p = useMemo(() => journeyProgress(data.games), [data.games]);
   return (
     <View
@@ -19,12 +21,15 @@ export function JourneySummary({ hero = false }: { hero?: boolean }) {
       style={{
         gap: 12,
         padding: hero ? 0 : 18,
-        borderRadius: 24,
-        backgroundColor: hero ? "transparent" : theme.violetSurface,
+        borderRadius: 26,
+        borderWidth: hero ? 0 : 2,
+        borderColor: tile.edge,
+        backgroundColor: hero ? "transparent" : tile.fill,
       }}
     >
       <Txt
-        size={hero ? 26 : 20}
+        size={hero ? 26 : 21}
+        color={hero ? undefined : tile.ink}
         face="display"
         weight="bold"
         accessibilityRole="header"
@@ -33,7 +38,7 @@ export function JourneySummary({ hero = false }: { hero?: boolean }) {
           ? t(p.completed ? "journey.hero" : "journey.begin")
           : t("journey.profile")}
       </Txt>
-      <Txt size={14} color={theme.accent} weight="semibold">
+      <Txt size={14} color={hero ? theme.accent : tile.ink} weight="bold">
         {hero
           ? t("journey.of", { stage: p.unlocked, total: 100 })
           : t("journey.summary", { completed: p.completed })}
@@ -46,11 +51,15 @@ export function JourneySummary({ hero = false }: { hero?: boolean }) {
           accessibilityRole="progressbar"
           accessibilityLabel={t("journey.profile")}
           accessibilityValue={{ min: 0, max: 100, now: p.completed }}
-          style={{ height: 8, backgroundColor: theme.track, borderRadius: 8 }}
+          style={{
+            height: 12,
+            backgroundColor: theme.dark ? "rgba(255,255,255,0.18)" : "#FFFFFF",
+            borderRadius: 8,
+          }}
         >
           <View
             style={{
-              height: 8,
+              height: 12,
               width: `${p.completed}%`,
               backgroundColor: theme.accent,
               borderRadius: 8,
@@ -66,8 +75,8 @@ export function JourneySummary({ hero = false }: { hero?: boolean }) {
       />
       {!hero && (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-          <Icon name="star" size={16} color={theme.goldInk} />
-          <Txt size={12} color={theme.muted}>
+          <Icon name="star" size={18} color={theme.goldInk} />
+          <Txt size={14} weight="bold" color={tile.ink}>
             {t("journey.stars", { stars: p.stars })}
           </Txt>
         </View>
