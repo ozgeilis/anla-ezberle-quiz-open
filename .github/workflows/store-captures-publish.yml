@@ -13,8 +13,8 @@ jobs:
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
-      RUN_ID: "51402956457"
-      NAME: android-ham
+      RUN_ID: "51385882162"
+      NAME: ios-ham
     steps:
       - run: |
           gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$NAME" --dir ham
