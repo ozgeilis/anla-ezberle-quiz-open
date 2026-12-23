@@ -3,7 +3,7 @@ import { useLanguage } from "../../localization/LanguageProvider";
 import { presentSocialText } from "../../localization/social-presentation";
 import { getLevelFromXp } from "../../domain/scoring/levels";
 import React, { useEffect, useState } from "react";
-import { ScrollView, View, Switch } from "react-native";
+import { ScrollView, View } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { Avatar } from "../../components/game/Artwork";
 import { Button, Card, Dialog, Icon, Tap, Txt } from "../../components/ui";
@@ -205,7 +205,7 @@ function OnlineRanking({
 }) {
   const { t: tr, language, locale } = useLanguage();
   const router = useRouter();
-  const { value, status, error, load, preference, busy } = useLeaderboard(
+  const { value, status, error, load, join, busy } = useLeaderboard(
       actor,
       scope,
     ),
@@ -218,7 +218,14 @@ function OnlineRanking({
   }, [self, onOwn]);
   return (
     <View style={{ gap: 14 }}>
-      {value && <RankingReadiness self={value.self} scope={scope} />}
+      {value && (
+        <RankingReadiness
+          self={value.self}
+          scope={scope}
+          busy={busy}
+          onJoin={() => void join()}
+        />
+      )}
       {value && (
         <Podium
           entries={value.entries.filter((e) => e.rank <= 3)}
@@ -256,11 +263,6 @@ function OnlineRanking({
       )}
       {value && (
         <>
-          {!value.self.optIn && (
-            <Txt size={12} color={t.muted}>
-              {tr("ranking.optedOut")}
-            </Txt>
-          )}
           {value.entries.length === 0 && !busy && !error && (
             <Card style={{ gap: 14, alignItems: "center", padding: 24 }}>
               <Icon
@@ -342,36 +344,6 @@ function OnlineRanking({
             </Tap>
           </View>
         </>
-      )}
-      {value && (
-        <Card style={{ gap: 10 }}>
-          <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
-            <View style={{ flex: 1 }}>
-              <Txt weight="heavy">{tr("ranking.participation")}</Txt>
-              <Txt size={12} color={t.muted}>
-                {value.self.optIn
-                  ? tr("ranking.participation.on")
-                  : tr("ranking.participation.off")}
-              </Txt>
-            </View>
-            <Switch
-              accessibilityLabel={tr("ranking.participation.label")}
-              disabled={busy}
-              value={value.self.optIn}
-              onValueChange={(v) => void preference(v)}
-            />
-          </View>
-          <Txt size={12} color={t.muted}>
-            {tr("ranking.participation.detail")}
-          </Txt>
-          {(!value.self.username || !value.self.discoverable) && (
-            <Button
-              title={tr("ranking.usernamePrivacy")}
-              variant="outline"
-              onPress={() => router.push("/settings/profile")}
-            />
-          )}
-        </Card>
       )}
       {!!player && (
         <Dialog

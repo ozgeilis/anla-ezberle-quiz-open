@@ -32,7 +32,14 @@ export function Button({
   icon?: IconName;
   trailing?: IconName;
   variant?:
-    "orange" | "mustard" | "green" | "blue" | "outline" | "danger" | "coral";
+    | "orange"
+    | "mustard"
+    | "green"
+    | "blue"
+    | "outline"
+    | "danger"
+    | "coral"
+    | "violet";
   compact?: boolean;
   fill?: boolean;
   disabled?: boolean;
@@ -76,14 +83,19 @@ export function Button({
     ? theme.panel
     : variant === "coral"
       ? "#FF7557"
-      : goldAction
-        ? brandColors.gold
-        : variant === "danger"
-          ? brandColors.danger
-          : theme.primary;
+      : variant === "violet"
+        ? "#6A45E8"
+        : goldAction
+          ? brandColors.gold
+          : variant === "danger"
+            ? brandColors.danger
+            : theme.primary;
   const textColor = disabled
     ? theme.muted
-    : variant === "coral" || variant === "green" || variant === "blue"
+    : variant === "coral" ||
+        variant === "violet" ||
+        variant === "green" ||
+        variant === "blue"
       ? c.white
       : variant === "outline"
         ? theme.text
@@ -96,11 +108,13 @@ export function Button({
     ? null
     : variant === "coral"
       ? actionGradients.coral
-      : goldAction
-        ? actionGradients.sun
-        : variant === "green" || variant === "blue"
-          ? actionGradients.teal
-          : null;
+      : variant === "violet"
+        ? actionGradients.violet
+        : goldAction
+          ? actionGradients.sun
+          : variant === "green" || variant === "blue"
+            ? actionGradients.teal
+            : null;
   const content = (
     <View
       style={[

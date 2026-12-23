@@ -117,23 +117,22 @@ try {
         .getByText("@test_1", { exact: true })
         .waitFor();
       await button(p, "Pencereyi kapat").click();
+      // Nobody is asked to opt in; an account left out joins with one tap.
+      assert.equal(await p.getByRole("switch").count(), 0);
+      assert.equal(await button(p, "Sıralamaya katıl").count(), 0);
+      f.state.optIn = false;
+      await button(p, "Sıralamayı yenile").click();
+      await button(p, "Sıralamaya katıl").waitFor();
+      assert.equal(await p.getByTestId("ranking-own").count(), 0);
       f.state.failPreference = true;
-      await p.getByRole("switch", { name: "Sıralamaya katıl" }).click();
+      await button(p, "Sıralamaya katıl").click();
       await p.getByRole("alert").waitFor();
-      assert.equal(
-        await p.getByRole("switch", { name: "Sıralamaya katıl" }).isChecked(),
-        true,
-      );
       assert.equal(f.state.preferenceWrites, 1);
       f.state.failPreference = false;
-      await p.getByRole("switch", { name: "Sıralamaya katıl" }).click();
-      await p
-        .getByText("Katılım kapalı · Kişisel rekorların korunur", {
-          exact: true,
-        })
-        .waitFor();
-      assert.equal(await p.getByTestId("ranking-own").count(), 0);
-      await shot(p, `${mode}-${width}-opt-out`);
+      await button(p, "Sıralamaya katıl").click();
+      await p.getByTestId("ranking-own").waitFor();
+      assert.equal(await button(p, "Sıralamaya katıl").count(), 0);
+      await shot(p, `${mode}-${width}-joined`);
       await p.getByRole("tab", { name: "Arkadaşlarım", exact: true }).click();
       await p
         .getByText("Henüz sıralamada arkadaşın yok.", { exact: true })

@@ -79,7 +79,8 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
       void load();
     }, [load]),
   );
-  const preference = async (enabled: boolean) => {
+  /** Everyone takes part by default; this only repairs an account left out. */
+  const join = async () => {
     if (lock.current) return;
     lock.current = true;
     setStatus("saving");
@@ -87,13 +88,13 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
     try {
       const saved = await onlineRequest<{ saved: boolean; optIn: boolean }>(
         "leaderboard_settings",
-        { enabled },
+        { enabled: true },
         actor,
       );
-      if (saved.saved !== true || saved.optIn !== enabled)
-        throw Error("Unacknowledged preference");
+      if (saved.saved !== true || saved.optIn !== true)
+        throw Error("Unacknowledged participation");
       if (!alive.current) return;
-      // Server-acknowledged privacy change; hide old ranks until refreshed, never renumber locally.
+      // Server-acknowledged change; hide old ranks until refreshed, never renumber locally.
       setValue((old) =>
         old
           ? {
@@ -119,7 +120,7 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
     status,
     error,
     load,
-    preference,
+    join,
     busy: ["loading", "refreshing", "more", "saving"].includes(status),
   };
 }

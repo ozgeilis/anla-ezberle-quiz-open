@@ -191,9 +191,9 @@ export function SettingsFrame({
           <Icon name="chevron-left" color={t.accent} />
         </Tap>
         <Txt
-          size={26}
+          size={28}
           face="display"
-          weight="semibold"
+          weight="bold"
           accessibilityRole="header"
           numberOfLines={2}
           style={{ flex: 1 }}

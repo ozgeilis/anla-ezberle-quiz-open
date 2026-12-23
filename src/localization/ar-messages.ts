@@ -37,7 +37,6 @@ export const arabicMessages: Partial<Record<MessageKey, string>> = {
   "rescue.error": "تعذّر حفظ الإجابة الأخيرة. حاول مجددًا.",
   "ranking.join.title": "انضم إلى الترتيب",
   "ranking.join.username": "اختر اسم مستخدم",
-  "ranking.join.participation": "فعّل المشاركة في الترتيب",
   "ranking.join.visibility": "فعّل ظهور ملفك في القائمة العامة",
   "ranking.join.verifiedGame": "أكمل جولة عبر الإنترنت",
   "ranking.join.profile": "اسم المستخدم والظهور",
@@ -247,13 +246,8 @@ export const arabicMessages: Partial<Record<MessageKey, string>> = {
   "ranking.gate.signInDetail": "سجّل الدخول إلى حسابك لعرض الترتيب.",
   "ranking.gate.signInButton": "تسجيل الدخول",
   "ranking.gate.verifyButton": "وثّق بريدي",
-  "ranking.participation": "مشاركتي في الترتيب",
-  "ranking.participation.on": "المشاركة مفعّلة",
-  "ranking.participation.off": "المشاركة متوقفة · أرقامك الشخصية محفوظة",
-  "ranking.participation.label": "انضم إلى الترتيب",
   "ranking.participation.detail":
-    "المشاركة وظهور الملف مفعّلان مبدئيًا. يظهر في القائمة رمزك واسم المستخدم ونتائجك الموثقة. يمكنك إيقاف المشاركة هنا وإيقاف الظهور من إعدادات الملف.",
-  "ranking.usernamePrivacy": "اسم المستخدم والخصوصية",
+    "يظهر في الترتيب كل من يلعب عبر الإنترنت: رمزك واسمك الظاهر واسم المستخدم ونتائجك الموثقة. إن لم ترغب في الظهور في الترتيب العام فأوقف خيار ظهورك في البحث من تفاصيل الملف، ويبقى أصدقاؤك المقبولون يرونك.",
   "ranking.loading.preference": "جارٍ حفظ تفضيل المشاركة…",
   "ranking.loading.more": "جارٍ تحميل المزيد من اللاعبين…",
   "ranking.loading.refresh": "جارٍ تحديث الترتيب…",
@@ -266,8 +260,6 @@ export const arabicMessages: Partial<Record<MessageKey, string>> = {
   "ranking.refresh": "تحديث",
   "ranking.ownRank": "ترتيبك · {rank}",
   "ranking.ownSummary": "{xp} نقطة موثقة · {games} مباراة",
-  "ranking.optedOut":
-    "مشاركتك متوقفة. ما زال بإمكانك تصفح القوائم وعرض أرقامك.",
   "ranking.empty.friends": "لا يوجد أصدقاء لك في الترتيب بعد.",
   "ranking.empty.global": "بانتظار أول النتائج.",
   "ranking.empty.friendsDetail":

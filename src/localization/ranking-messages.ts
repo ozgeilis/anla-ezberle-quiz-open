@@ -27,14 +27,9 @@ export const rankingMessages = {
     "ranking.gate.verifyButton": "E-postamı Doğrula",
     "ranking.rules":
       "Doğrulanmış düello XP’si ve canlı oda XP’si sayılır. Yerel antrenmanlar dahil değildir. Eşitlikte tamamlanan maç sayısı, sonra sabit oyuncu kimliği kullanılır.",
-    "ranking.participation": "Sıralamaya katılımım",
-    "ranking.participation.on": "Katılım açık",
-    "ranking.participation.off": "Katılım kapalı · Kişisel rekorların korunur",
-    "ranking.participation.label": "Sıralamaya katıl",
     "ranking.participation.detail":
-      "Sıralama ve profil görünürlüğü varsayılan olarak açıktır. Avatarın, kullanıcı adın ve doğrulanmış oyun sonuçların listelenir. İstersen katılımını bu anahtardan, görünürlüğünü profil ayarlarından kapatabilirsin.",
-    "ranking.usernamePrivacy": "Kullanıcı Adı ve Gizlilik",
-    "ranking.loading.preference": "Katılım tercihin kaydediliyor…",
+      "Çevrimiçi oynayan herkes sıralamada yer alır. Avatarın, görünen adın, kullanıcı adın ve doğrulanmış oyun sonuçların listelenir. Genel sıralamada görünmek istemezsen Profil Detayları’ndaki “Oyuncu aramada bulunabilirim” seçeneğini kapatabilirsin; kabul ettiğin arkadaşların seni görmeye devam eder.",
+    "ranking.loading.preference": "Sıralamaya katılıyorsun…",
     "ranking.loading.more": "Sonraki oyuncular yükleniyor…",
     "ranking.loading.refresh": "Sıralama yenileniyor…",
     "ranking.loading.first": "Sıralama yükleniyor…",
@@ -46,14 +41,12 @@ export const rankingMessages = {
     "ranking.refresh": "Yenile",
     "ranking.ownRank": "Senin Sıran · {rank}",
     "ranking.ownSummary": "{xp} doğrulanmış XP · {games} maç",
-    "ranking.optedOut":
-      "Katılımın kapalı. Listeleri inceleyebilir, kişisel rekorlarını görmeye devam edebilirsin.",
     "ranking.empty.friends": "Henüz sıralamada arkadaşın yok.",
     "ranking.empty.global": "İlk sıralama sonuçları bekleniyor.",
     "ranking.empty.friendsDetail":
-      "Arkadaş ekleyerek birlikte yarışabilirsin. Yalnız katılım izni veren ve doğrulanmış sonuçları olan kabul edilmiş arkadaşların listelenir.",
+      "Arkadaş ekleyerek birlikte yarışabilirsin. Çevrimiçi yarışma tamamlayan arkadaşların burada listelenir.",
     "ranking.empty.globalDetail":
-      "Katılım izni veren oyuncular çevrimiçi yarışma tamamladığında gerçek sonuçları burada görünür.",
+      "Oyuncular çevrimiçi yarışma tamamladıkça gerçek sonuçları burada görünür.",
     "ranking.findFriends": "Arkadaş Bul",
     "ranking.loading": "Yükleniyor…",
     "ranking.more": "Daha Fazla",
@@ -86,7 +79,7 @@ export const rankingMessages = {
     "ranking.subtitle": "Rise through knowledge and compete with friends!",
     "ranking.hero.eyebrow": "STARS OF KNOWLEDGE",
     "ranking.hero.title": "A little further with every round.",
-    "ranking.hero.detail": "Real results · Optional participation",
+    "ranking.hero.detail": "Real players · Verified results",
     "ranking.personal.detail":
       "Your progress on this device. It is available offline and is not uploaded to the online rankings.",
     "ranking.gate.unconfigured": "Online services are not configured",
@@ -103,15 +96,9 @@ export const rankingMessages = {
     "ranking.gate.verifyButton": "Verify My Email",
     "ranking.rules":
       "Verified duel and live-room XP count; local practice does not. Ties use the completed-match count, followed by the stable player ID.",
-    "ranking.participation": "My ranking participation",
-    "ranking.participation.on": "Participation enabled",
-    "ranking.participation.off":
-      "Participation disabled · Your personal records are preserved",
-    "ranking.participation.label": "Join the rankings",
     "ranking.participation.detail":
-      "Rankings and profile discovery are on by default. Your avatar, username and verified game results are listed. You can turn participation off here and discovery off in profile settings.",
-    "ranking.usernamePrivacy": "Username and Privacy",
-    "ranking.loading.preference": "Saving your participation preference…",
+      "Everyone who plays online appears in the rankings. Your avatar, display name, username and verified game results are listed. To stay out of the global ranking, turn off “Let others find me in player searches” in Profile Details; friends you accepted will still see you.",
+    "ranking.loading.preference": "Joining the rankings…",
     "ranking.loading.more": "Loading more players…",
     "ranking.loading.refresh": "Refreshing rankings…",
     "ranking.loading.first": "Loading rankings…",
@@ -123,14 +110,12 @@ export const rankingMessages = {
     "ranking.refresh": "Refresh",
     "ranking.ownRank": "Your Rank · {rank}",
     "ranking.ownSummary": "{xp} verified XP · {games} matches",
-    "ranking.optedOut":
-      "Your participation is disabled. You can still browse the lists and view your personal records.",
     "ranking.empty.friends": "You have no friends in the rankings yet.",
     "ranking.empty.global": "Waiting for the first ranking results.",
     "ranking.empty.friendsDetail":
-      "Add friends to compete together. Only accepted friends who opt in and have verified results are listed.",
+      "Add friends to compete together. Friends who complete online quizzes are listed here.",
     "ranking.empty.globalDetail":
-      "Real results appear here when players who opt in complete online quizzes.",
+      "Real results appear here as players complete online quizzes.",
     "ranking.findFriends": "Find Friends",
     "ranking.loading": "Loading…",
     "ranking.more": "Show More",

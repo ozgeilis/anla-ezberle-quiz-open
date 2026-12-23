@@ -1,17 +1,21 @@
 import { useLanguage } from "../../localization/LanguageProvider";
 import { presentSocialText } from "../../localization/social-presentation";
-import { getLevelFromXp } from "../../domain/scoring/levels";
 import { useInbox } from "./InboxProvider";
 import React, { useEffect, useRef, useState } from "react";
-import { Switch, TextInput, View } from "react-native";
+import { Switch, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Button, Card, Icon, Txt } from "../../components/ui";
+import { Button, Icon, Tap, Txt } from "../../components/ui";
 import { useTheme } from "../../theme/tokens";
 import { usePlayerIdentity } from "./SocialIdentityProvider";
 import { FeedbackDialog, Feedback } from "../../components/ui/FeedbackDialog";
 import { onlineConfigured, onlineMessage, onlineRequest } from "./client";
 import { useOnlineAuth } from "./OnlineProvider";
 import { usernameError } from "./usernames";
+import {
+  PanelInput,
+  ProfilePanel,
+  ShortcutTile,
+} from "../settings/ProfilePanel";
 
 export function SocialProfile() {
   const { session } = useOnlineAuth();
@@ -95,136 +99,154 @@ function AccountProfile() {
   };
   const validation = usernameError(username);
   return (
-    <Card style={{ gap: 14, marginBottom: 18 }}>
-      <Txt size={19} weight="heavy">
-        {tr("socialProfile.title")}
-      </Txt>
-      {!actor ? (
-        <>
-          <Txt color={theme.muted}>{tr("socialProfile.signIn")}</Txt>
-          <Button
-            title={tr("socialProfile.online")}
-            icon="log-in"
-            onPress={() => router.push("/online")}
-          />
-          {!onlineConfigured && (
-            <Txt size={12}>{tr("socialProfile.unconfigured")}</Txt>
-          )}
-        </>
-      ) : (
-        <>
-          {self?.profile.username && (
-            <Txt weight="heavy" color={theme.accent}>
-              @{self.profile.username}
-            </Txt>
-          )}
-          {self?.player && (
-            <Txt size={12}>
-              {tr("socialProfile.xp", {
-                xp: self.player.xp,
-                level: getLevelFromXp(self.player.xp),
-              })}
-            </Txt>
-          )}
-          <Txt size={12} color={theme.muted}>
-            {tr("socialProfile.usernameDetail")}
-          </Txt>
-          <TextInput
-            accessibilityLabel={tr("socialProfile.username")}
-            autoCapitalize="none"
-            autoCorrect={false}
-            maxLength={20}
-            value={username}
-            onChangeText={(value) => {
-              setUsername(value);
-              setNotice("");
-            }}
-            placeholder={tr("socialProfile.placeholder")}
-            placeholderTextColor={theme.muted}
-            style={{
-              minHeight: 52,
-              borderWidth: 1,
-              borderColor: theme.border,
-              borderRadius: 14,
-              padding: 14,
-              color: theme.text,
-              backgroundColor: theme.background,
-              fontSize: 16,
-            }}
-          />
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            {availability === "available" && (
-              <Icon name="check-circle" color={theme.accent} size={21} />
-            )}
-            <Txt
-              accessibilityLiveRegion="polite"
-              size={13}
-              color={availability === "available" ? theme.accent : theme.muted}
-              style={{ flex: 1 }}
+    <View style={{ gap: 20 }}>
+      <ProfilePanel
+        tone="blue"
+        icon="at-sign"
+        title={tr("socialProfile.title")}
+        action={
+          !!actor && (
+            <Tap
+              label={tr("socialProfile.refresh")}
+              disabled={busy}
+              onPress={() => {
+                void identity
+                  .refresh()
+                  .catch((e) => setNotice(onlineMessage(e)));
+              }}
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: 22,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: "#2F62D9",
+              }}
             >
-              {presentSocialText(
-                language,
-                validation ??
-                  {
-                    idle: "",
-                    checking: "Uygunluk kontrol ediliyor…",
-                    available: "Kullanıcı adı uygun ✓",
-                    taken: "Bu kullanıcı adı alınmış.",
-                    error:
-                      "Uygunluk kontrol edilemedi. Bağlantını kontrol et ve yeniden dene.",
-                  }[availability],
+              <Icon name="refresh-cw" size={19} color="#FFFFFF" />
+            </Tap>
+          )
+        }
+      >
+        {!actor ? (
+          <>
+            <Txt color={theme.text}>{tr("socialProfile.signIn")}</Txt>
+            <Button
+              title={tr("socialProfile.online")}
+              icon="log-in"
+              onPress={() => router.push("/online")}
+            />
+            {!onlineConfigured && (
+              <Txt size={12}>{tr("socialProfile.unconfigured")}</Txt>
+            )}
+          </>
+        ) : (
+          <>
+            <PanelInput
+              tone="blue"
+              prefix="@"
+              accessibilityLabel={tr("socialProfile.username")}
+              autoCapitalize="none"
+              autoCorrect={false}
+              maxLength={20}
+              value={username}
+              onChangeText={(value) => {
+                setUsername(value);
+                setNotice("");
+              }}
+              placeholder={tr("socialProfile.placeholder")}
+            />
+            <View
+              style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
+            >
+              {availability === "available" && (
+                <Icon name="check-circle" color={theme.accent} size={20} />
               )}
-            </Txt>
-          </View>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-            <View style={{ flex: 1 }}>
-              <Txt weight="bold">{tr("socialProfile.discoverable")}</Txt>
-              <Txt size={12} color={theme.muted}>
-                {tr("socialProfile.visible")}
+              <Txt
+                accessibilityLiveRegion="polite"
+                size={14}
+                weight="semibold"
+                color={availability === "available" ? theme.accent : theme.text}
+                style={{ flex: 1 }}
+              >
+                {presentSocialText(
+                  language,
+                  validation ??
+                    {
+                      idle: "",
+                      checking: "Uygunluk kontrol ediliyor…",
+                      available: "Kullanıcı adı uygun ✓",
+                      taken: "Bu kullanıcı adı alınmış.",
+                      error:
+                        "Uygunluk kontrol edilemedi. Bağlantını kontrol et ve yeniden dene.",
+                    }[availability],
+                )}
               </Txt>
             </View>
-            <Switch
-              accessibilityLabel={tr("socialProfile.discoverable")}
-              value={discoverable}
-              onValueChange={setDiscoverable}
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 12,
+                padding: 14,
+                borderRadius: 18,
+                backgroundColor: theme.dark
+                  ? "rgba(255,255,255,0.08)"
+                  : "rgba(255,255,255,0.75)",
+              }}
+            >
+              <View style={{ flex: 1, gap: 2 }}>
+                <Txt size={15} weight="bold">
+                  {tr("socialProfile.discoverable")}
+                </Txt>
+                <Txt size={13} color={theme.muted}>
+                  {tr("socialProfile.visible")}
+                </Txt>
+              </View>
+              <Switch
+                accessibilityLabel={tr("socialProfile.discoverable")}
+                value={discoverable}
+                onValueChange={setDiscoverable}
+                trackColor={{ true: "#2F62D9", false: "#A9B3C9" }}
+                thumbColor="#FFFFFF"
+              />
+            </View>
+            <Button
+              title={tr(busy ? "socialProfile.saving" : "socialProfile.save")}
+              icon="check"
+              variant="violet"
+              disabled={
+                !self || busy || availability !== "available" || !!validation
+              }
+              onPress={() => void save()}
             />
-          </View>
-          <Button
-            title={tr(busy ? "socialProfile.saving" : "socialProfile.save")}
-            icon="check"
-            disabled={
-              !self || busy || availability !== "available" || !!validation
-            }
-            onPress={() => void save()}
-          />
-          <Button
-            variant="outline"
-            title={tr("socialProfile.refresh")}
-            onPress={() => {
-              void identity.refresh().catch((e) => setNotice(onlineMessage(e)));
-            }}
-            disabled={busy}
-          />
-          <Button
-            title={tr("players.blocked")}
-            variant="outline"
-            onPress={() => router.push("/online/blocked")}
-          />
-          <Button
-            variant="orange"
-            title={tr("socialProfile.players")}
+          </>
+        )}
+      </ProfilePanel>
+      {!!actor && (
+        <View style={{ flexDirection: "row", gap: 10 }}>
+          <ShortcutTile
+            tone="coral"
             icon="users"
+            title={tr("socialProfile.tile.players")}
+            label={tr("socialProfile.players")}
             onPress={() => router.push("/online/players")}
           />
-        </>
-      )}
-      {!!actor && (
-        <Button
-          title={tr("socialProfile.inbox")}
-          icon="bell"
-          variant="outline"
-          onPress={() => router.push("/online/inbox")}
-        />
+          <ShortcutTile
+            tone="gold"
+            icon="bell"
+            title={tr("socialProfile.tile.inbox")}
+            label={tr("socialProfile.inbox")}
+            onPress={() => router.push("/online/inbox")}
+          />
+          <ShortcutTile
+            tone="violet"
+            icon="slash"
+            title={tr("socialProfile.tile.blocked")}
+            label={tr("players.blocked")}
+            onPress={() => router.push("/online/blocked")}
+          />
+        </View>
       )}
       {!!actor && !inbox.ready && (
         <Txt accessibilityLiveRegion="polite">
@@ -256,6 +278,6 @@ function AccountProfile() {
           {presentSocialText(language, notice)}
         </Txt>
       )}
-    </Card>
+    </View>
   );
 }

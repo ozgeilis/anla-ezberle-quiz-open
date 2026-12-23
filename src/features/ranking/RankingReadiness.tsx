@@ -9,9 +9,13 @@ import { rankingReadiness } from "./readiness";
 export function RankingReadiness({
   self,
   scope,
+  busy,
+  onJoin,
 }: {
   self: LeaderboardResult["self"];
   scope: "global" | "friends";
+  busy: boolean;
+  onJoin: () => void;
 }) {
   const { t } = useLanguage(),
     theme = useTheme(),
@@ -34,7 +38,7 @@ export function RankingReadiness({
       <Txt size={13} color={theme.muted}>
         {t("journey.rankingDetail")}
       </Txt>
-      {(Object.keys(checks) as (keyof typeof checks)[]).map((key) => (
+      {(["username", "visibility", "verifiedGame"] as const).map((key) => (
         <View
           key={key}
           style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
@@ -49,6 +53,14 @@ export function RankingReadiness({
           </Txt>
         </View>
       ))}
+      {!checks.participation && (
+        <Button
+          title={t("ranking.join.title")}
+          icon="award"
+          disabled={busy}
+          onPress={onJoin}
+        />
+      )}
       {(!checks.username || !checks.visibility) && (
         <Button
           title={t("ranking.join.profile")}
