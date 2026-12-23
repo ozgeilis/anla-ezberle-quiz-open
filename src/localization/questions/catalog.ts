@@ -147,6 +147,7 @@ import historyBatch001 from "./en-batch-history-001.json";
 import prophetsBatch001 from "./en-batch-prophets-001.json";
 import quranBatch001 from "./en-batch-quran-001.json";
 import arabicBatch001 from "./ar-batch-001.json";
+import arabicBatch002 from "./ar-batch-002.json";
 import readiness from "../readiness.json";
 import quran from "./en-sample-quran.json";
 import prophets from "./en-sample-prophets.json";
@@ -333,7 +334,7 @@ export const englishTranslations: readonly QuestionTranslation[] = [
   ...prophetsBatch002,
 ];
 /** Drafts awaiting an Arabic-speaking reviewer; never part of a release count. */
-export const arabicTranslations = [...arabicBatch001];
+export const arabicTranslations = [...arabicBatch001, ...arabicBatch002];
 const arabicById = new Map(arabicTranslations.map((row) => [row.id, row]));
 const byId = new Map(englishTranslations.map((row) => [row.id, row]));
 /** Agent source/meaning review is distinct from native and store release acceptance. */

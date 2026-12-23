@@ -112,9 +112,10 @@ export default function TabLayout() {
     >
       <Tabs.Screen name="index" />
       <Tabs.Screen name="journey" />
-      <Tabs.Screen name="categories" options={{ href: null }} />
+      <Tabs.Screen name="categories" />
       <Tabs.Screen name="ranking" />
-      <Tabs.Screen name="achievements" options={{ href: null }} />
+      {/* The bar above lists its own tabs; href: null would block the route. */}
+      <Tabs.Screen name="achievements" />
       <Tabs.Screen name="profile" />
     </Tabs>
   );

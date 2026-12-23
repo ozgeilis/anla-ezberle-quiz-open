@@ -5,13 +5,6 @@ import { mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { journeyQuestion } from "../src/content/puzzles/lookup";
-import { gameQuestion } from "../src/content/questions/registry";
-import {
-  advanceQuestion,
-  answerQuestion,
-  createSession,
-  finishSession,
-} from "../src/domain/game/engine";
 import {
   letterPuzzle,
   matchPairs,
@@ -24,7 +17,8 @@ import { freshJourneyQuestions } from "../src/domain/journey/fresh";
 import { journeyStage } from "../src/domain/journey/catalog";
 import { rescueQuestion } from "../src/domain/journey/rescue";
 import { localizeQuestion } from "../src/localization/questions/catalog";
-import { appendGame, emptyData, STORAGE_KEY } from "../src/storage/schema";
+import { STORAGE_KEY } from "../src/storage/schema";
+import { progressTo } from "./fixtures/journey-progress";
 import { setup } from "./fixtures/leaderboard-http.mjs";
 const { chromium } = createRequire(import.meta.url)(
   join(process.env.RUNNER_TEMP!, "visual-node/node_modules/playwright"),
@@ -32,29 +26,6 @@ const { chromium } = createRequire(import.meta.url)(
 const origin = process.env.SETTINGS_ORIGIN ?? "http://127.0.0.1:8117";
 const root = "artifacts/leaderboard-ui/activities";
 await mkdir(root, { recursive: true });
-/** Real engine records for every stage before the one under test. */
-function progressTo(stage: number) {
-  let data = emptyData(),
-    now = Date.now() - 200 * 600_000;
-  for (let n = 1; n < stage; n++) {
-    let s = createSession("mixed", undefined, now, {
-      journeyStage: n,
-      history: data.games,
-      timed: true,
-    });
-    for (let i = 0; i < 10; i++) {
-      s = answerQuestion(
-        s,
-        gameQuestion(s, s.questionIds[i]!)!.correct,
-        now + 900,
-      );
-      if (i < 9) s = advanceQuestion(s, (now += 25_000));
-    }
-    data = appendGame(data, finishSession(s));
-    now += 60_000;
-  }
-  return JSON.stringify(data);
-}
 const browser = await chromium.launch();
 for (const [stage, misses] of [
   [3, 0],
@@ -231,4 +202,14 @@ for (const name of [
 assert.equal(await page.getByText("Kategoriler", { exact: true }).count(), 0);
 console.log("home games: ok");
 await context.close();
+{
+  const context = await browser.newContext({ locale: "tr-TR" });
+  await setup().install(context);
+  const page = await context.newPage();
+  await page.goto(origin, { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: /rozet/i }).first().click();
+  await page.waitForURL(origin + "/achievements");
+  console.log("badge card: ok");
+  await context.close();
+}
 await browser.close();

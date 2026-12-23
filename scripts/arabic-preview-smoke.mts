@@ -7,6 +7,8 @@ import { join } from "node:path";
 import { questionById } from "../src/content/questions";
 import { journeyStage } from "../src/domain/journey/catalog";
 import { localizeQuestion } from "../src/localization/questions/catalog";
+import { STORAGE_KEY } from "../src/storage/schema";
+import { progressTo } from "./fixtures/journey-progress";
 import { setup } from "./fixtures/leaderboard-http.mjs";
 const { chromium } = createRequire(import.meta.url)(
   join(process.env.RUNNER_TEMP!, "visual-node/node_modules/playwright"),
@@ -65,5 +67,32 @@ await fits("puzzle");
 await page.goto(origin + "/ranking", { waitUntil: "networkidle" });
 await page.getByRole("tab", { name: "العام", exact: true }).waitFor();
 await fits("ranking");
+// Later stages and the player's own screens, with real earlier records.
+for (const stage of [3, 5, 7]) {
+  await page.evaluate(
+    ([key, value]: string[]) => localStorage.setItem(key!, value!),
+    [STORAGE_KEY, progressTo(stage)],
+  );
+  await page.goto(origin + "/journey", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "ابدأ", exact: true }).click();
+  await page.getByText("السؤال 1 / 10", { exact: true }).waitFor();
+  await page.waitForTimeout(400);
+  await fits(`stage-${stage}`);
+}
+for (const path of ["profile", "achievements", "settings/theme"]) {
+  await page.goto(`${origin}/${path}`, { waitUntil: "networkidle" });
+  await page.getByText("Kovynel Studio").waitFor({ state: "detached" });
+  await page.waitForTimeout(700);
+  assert.equal(new URL(page.url()).pathname, `/${path}`);
+  const name = path.replace("/", "-");
+  await fits(name);
+  // Names and brands stay Latin; whole English sentences must not.
+  const english = (await page.locator("body").innerText())
+    .split("\n")
+    .filter((line: string) =>
+      /[A-Za-z]{3,} [A-Za-z]{2,} [A-Za-z]{2,}/.test(line),
+    );
+  if (english.length) console.log(name, english);
+}
 console.log("Arabic preview: ok");
 await browser.close();

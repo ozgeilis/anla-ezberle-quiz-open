@@ -3,7 +3,7 @@ import { useLanguage } from "../../localization/LanguageProvider";
 import { needsBodyGlyphs } from "../../theme/font-family";
 import Feather from "@expo/vector-icons/Feather";
 import React, { ComponentProps, useEffect, useState } from "react";
-import { AccessibilityInfo, Text, TextProps } from "react-native";
+import { AccessibilityInfo, Platform, Text, TextProps } from "react-native";
 import { useGameDisplay } from "../../storage/GameProvider";
 import {
   colors as c,
@@ -88,6 +88,11 @@ export function Txt({
             Math.ceil(size * 1.4),
         },
         tabular && { fontVariant: ["tabular-nums"] as const },
+        // Number-only texts would otherwise fall to the wrong edge. Native RTL
+        // already mirrors "left"; the web does not.
+        isRightToLeft(language) && {
+          textAlign: Platform.OS === "web" ? "right" : "left",
+        },
         style,
       ]}
     >

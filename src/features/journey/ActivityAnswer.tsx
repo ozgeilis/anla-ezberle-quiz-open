@@ -276,9 +276,12 @@ function FillBlank({ question, chosen, disabled, onAnswer }: Props) {
           size={19}
           weight="bold"
           color={done ? (solved ? theme.success : theme.danger) : theme.accent}
-          style={{ lineHeight: 34, textDecorationLine: "underline" }}
+          style={{ lineHeight: 34 }}
         >
-          {shown ? ` ${shown} ` : "               "}
+          {
+            // Underscores stay on the line; trailing spaces hang off its edge.
+            shown ?? "_______"
+          }
         </Txt>
         {sentence.after}
       </Txt>
