@@ -96,7 +96,13 @@ export function Txt({
         style,
       ]}
     >
-      {children}
+      {/* Android rounds a text box down on some densities and then drops the
+          last word; a trailing hair space leaves room for it. */}
+      {Platform.OS === "android" &&
+      typeof children === "string" &&
+      children.includes(" ")
+        ? `${children}\u200A`
+        : children}
     </Text>
   );
 }
