@@ -114,7 +114,7 @@ export function JourneyScreen() {
           map.current?.scrollTo({
             y: Math.max(
               0,
-              (yAt(Math.min(9, Math.max(0, p.unlocked - base - 1))) - 240) *
+              (yAt(Math.min(9, Math.max(0, selected - base - 1))) - 240) *
                 scale,
             ),
             animated: false,

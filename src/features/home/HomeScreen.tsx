@@ -47,6 +47,7 @@ export function HomeScreen() {
         <JourneySummary hero />
         <Button
           title={t("journey.quick")}
+          accessibilityLabel={t("home.play.label")}
           icon="play"
           variant="outline"
           onPress={() => {
@@ -60,6 +61,7 @@ export function HomeScreen() {
         />
         <Button
           title={t("nav.categories")}
+          accessibilityLabel={t("home.choose")}
           icon="grid"
           variant="outline"
           onPress={() => router.push("/categories")}
