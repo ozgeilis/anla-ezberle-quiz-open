@@ -21,6 +21,7 @@ env:
   MAESTRO_CLI_NO_ANALYTICS: "1"
   MAESTRO_DRIVER_STARTUP_TIMEOUT: "240000"
   TOOLS: store/surum-20261223/araclar
+  FLOWS: main:main result:result
 jobs:
   android:
     if: ${{ github.event.repository.private == false }}
