@@ -8,7 +8,7 @@ Magazaya yukleme, incelemeye gonderme veya yayinlama YAPMAZ.
 """
 from pathlib import Path
 import datetime, hashlib, json, os, plistlib, shlex, shutil, subprocess, sys, time
-import urllib.request, zipfile
+import zipfile
 
 VERSION, IOS_BUILD = "0.2.0", "31"
 COMMIT = "a1a4cfb8d4daed2ee89dd2a8dde464b0bf5af1aa"
@@ -188,14 +188,15 @@ def android():
     if not aab.exists():
         step("Paket indiriliyor")
         part = OUT / "indirme.partial"
-        with urllib.request.urlopen(build["artifacts"]["buildUrl"], timeout=60) as r, part.open("wb") as f:
-            shutil.copyfileobj(r, f)
+        fetch(build["artifacts"], build_id, part, env)
         shutil.move(part, aab)
     step("Paket doğrulanıyor")
     with zipfile.ZipFile(aab) as z:
         need(z.testzip() is None, "İndirilen dosya bozuk.")
         config, js = json.loads(z.read("base/assets/app.config")), z.read("base/assets/index.android.bundle")
     ads = config["extra"]["ads"]
+    if config["version"] != VERSION:
+        aab.unlink()
     need(config["version"] == VERSION and ads["mode"] == "live" and ads["androidUnits"] == ANDROID_UNITS,
          "Paketteki sürüm veya reklam birimleri beklenenden farklı.")
     bundle_checks(js)
@@ -203,6 +204,33 @@ def android():
         cert = text([JDK / "keytool", "-printcert", "-jarfile", aab]).replace(":", "").lower()
         need(UPLOAD_KEY in cert, "Paket beklenen yükleme anahtarıyla imzalanmamış.")
     print(f"\nTAMAM: Android paketi hazır: {aab}\n  Sürüm {VERSION} ({code}). Google Play'e henüz yüklenmedi.")
+
+
+def fetch(artifacts, build_id, part, env):
+    """Uc yol denenir: curl, Expo araci, tarayicidan indirilmis dosya."""
+    urls = [u for u in dict.fromkeys((artifacts.get("applicationArchiveUrl"), artifacts.get("buildUrl"))) if u]
+    for url in urls:
+        part.unlink(missing_ok=True)
+        code = subprocess.run(["curl", "-fL", "--retry", "2", "--progress-bar", "-o", str(part), url]).returncode
+        if code == 0 and zipfile.is_zipfile(part):
+            return
+    print("  Doğrudan indirme olmadı, Expo aracı deneniyor.", flush=True)
+    r = subprocess.run(["node", str(EAS), "build:download", "--build-id", build_id, "--json", "--non-interactive"],
+                       cwd=SRC, env=env, capture_output=True, text=True)
+    try:
+        found = Path(json.loads(r.stdout)["path"])
+    except (ValueError, KeyError):
+        found = None
+    if found and found.is_file() and zipfile.is_zipfile(found):
+        shutil.copyfile(found, part)
+        return
+    for found in sorted((HOME / "Downloads").glob("*.aab"), key=lambda p: p.stat().st_mtime, reverse=True):
+        if zipfile.is_zipfile(found):
+            print(f"  İndirilenler klasöründeki dosya kullanılıyor: {found.name}")
+            shutil.copyfile(found, part)
+            return
+    stop("Paket indirilemedi. Şu sayfada 'Download' düğmesine bas, dosya İndirilenler'e inince bu komutu yinele:\n"
+         f"  https://expo.dev/accounts/ozgeilis/projects/anla-ezberle-quiz/builds/{build_id}")
 
 
 def bundle_checks(js):
