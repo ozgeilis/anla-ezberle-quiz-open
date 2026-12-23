@@ -57,7 +57,8 @@ export function internalBuildIssues(config: InternalEasConfig): string[] {
     ADMOB_IOS_APP_ID: "ca-app-pub-9642662711398587~9145573216",
     ADMOB_IOS_BANNER_ID: "ca-app-pub-9642662711398587/3318531464",
     ADMOB_IOS_INTERSTITIAL_ID: "ca-app-pub-9642662711398587/2611295311",
-    RELEASE_APP_VERSION: "0.1.4",
+    ADMOB_IOS_REWARDED_ID: "ca-app-pub-9642662711398587/9831494534",
+    RELEASE_APP_VERSION: "0.2.0",
   };
   if (
     iosProduction &&
@@ -134,6 +135,7 @@ export function internalBuildIssues(config: InternalEasConfig): string[] {
       "ADMOB_ANDROID_APP_ID",
       "ADMOB_ANDROID_BANNER_ID",
       "ADMOB_ANDROID_INTERSTITIAL_ID",
+      "ADMOB_ANDROID_REWARDED_ID",
       "EXPO_PUBLIC_CONTENT_CHANNEL",
       ...(qa ? [] : ["RELEASE_APP_VERSION"]),
     ];
@@ -151,7 +153,7 @@ export function internalBuildIssues(config: InternalEasConfig): string[] {
       (qa &&
         (profile.autoIncrement !== false ||
           profile.environment !== "production")) ||
-      (!qa && profile.env?.RELEASE_APP_VERSION !== "0.1.6") ||
+      (!qa && profile.env?.RELEASE_APP_VERSION !== "0.2.0") ||
       profile.env?.ADS_MODE !== (qa ? "test" : "live") ||
       profile.env?.ANDROID_BUILD_TARGET !== (qa ? "qa" : "production") ||
       profile.env?.EXPO_PUBLIC_CONTENT_CHANNEL !== "production" ||
@@ -161,6 +163,8 @@ export function internalBuildIssues(config: InternalEasConfig): string[] {
         "ca-app-pub-9642662711398587/6077280493" ||
       profile.env?.ADMOB_ANDROID_INTERSTITIAL_ID !==
         "ca-app-pub-9642662711398587/8188438512" ||
+      profile.env?.ADMOB_ANDROID_REWARDED_ID !==
+        "ca-app-pub-9642662711398587/1645882756" ||
       Object.keys(profile.env ?? {}).some((key) => !keys.includes(key))
     )
       issues.push(
