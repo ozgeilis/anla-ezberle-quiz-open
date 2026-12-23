@@ -14,7 +14,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       # run:artifact pairs
-      ITEMS: "51385882162:ios-ham 51411259031:android-ham"
+      ITEMS: "51418830935:android-ham"
     steps:
       - run: |
           for item in $ITEMS; do
