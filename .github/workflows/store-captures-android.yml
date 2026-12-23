@@ -21,7 +21,7 @@ env:
   MAESTRO_CLI_NO_ANALYTICS: "1"
   MAESTRO_DRIVER_STARTUP_TIMEOUT: "240000"
   TOOLS: store/surum-20261223/araclar
-  FLOWS: main:main result:result dark:main
+  FLOWS: main:main result:result
 jobs:
   android:
     if: ${{ github.event.repository.private == false }}
@@ -82,6 +82,7 @@ jobs:
           adb shell cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural || true
           adb shell settings put secure show_ime_with_hard_keyboard 0
           adb install android/app/build/outputs/apk/release/app-release.apk
+          echo "APK $(sha256sum android/app/build/outputs/apk/release/app-release.apk | cut -d' ' -f1) KAYNAK $(node -p 'require("./config/android-release-source.js").androidReleaseSourceHash()')"
           adb shell settings put global sysui_demo_allowed 1
           demo() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" > /dev/null; }
           one() {
@@ -93,8 +94,6 @@ jobs:
           }
           adb shell monkey -p com.kovynelstudio.anlaezberle 1 > /dev/null; sleep 20
           one play-telefon 1080x1956 380
-          one play-tablet-7 1080x1920 288
-          one play-tablet-10 1440x2560 288
           grep -c . "$RUNNER_TEMP/sunucu.log"; tail -5 "$RUNNER_TEMP/sunucu.log"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
