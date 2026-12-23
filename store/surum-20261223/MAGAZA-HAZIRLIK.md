@@ -38,17 +38,29 @@ Bu klasördeki hiçbir şey mağazaya gönderilmedi. Gönderim, imzalı derleme 
 > neutral automatic username and appear in the ranking by default. To opt out,
 > turn off "Let others find me in player searches" in Profile Details.
 
+## Soru denetimi (24 Aralık 2026)
+
+- 1.001 kolay sorunun Türkçesi ve İngilizcesi ile 169 bulmaca satırı tek tek okundu.
+  Yanlış cevap anahtarı bulunmadı.
+- 114 sûrenin âyet sayıları ayrı bir listeyle karşılaştırıldı; hepsi eşleşti (toplam 6.236).
+- Tartışmaya açık veya tarihli bilgiler TDV İslâm Ansiklopedisi ve Diyanet Din İşleri
+  Yüksek Kurulu sayfalarından örnek olarak doğrulandı; her soru için kaynak açılmadı.
+- Düzeltilenler: birbirine karışabilecek 6 seçenek, belirsiz veya bozuk soru cümleleri,
+  açıklamalardaki yanlış büyük harfler, "Fas" yerine "Fes" (şehir).
+- Bu bir uzman veya din görevlisi onayı değildir.
+
 ## Yayından önce bitmesi gerekenler
 
-1. **Dini içerik incelemesi:** 1.001 kolay soru ve 223 bulmaca hâlâ taslak.
-2. **Ödüllü reklam birimleri:** AdMob'da iOS ve Android için birer tane açılıp
-   `ADMOB_IOS_REWARDED_ID` ve `ADMOB_ANDROID_REWARDED_ID` olarak girilmeli.
-   Girilmezse son şans reklamı üretimde çalışmaz.
-3. **Gizlilik metni:** Varsayılan sıralama, otomatik kullanıcı adı ve ödüllü
-   reklam metne eklendi. Web'deki gizlilik sayfası yayına alınmalı; Google Play
-   Veri Güvenliği ve App Store gizlilik yanıtları buna göre kontrol edilmeli.
-4. **Gerçek cihaz denemesi:** iPhone 11 ve bir Android telefon.
-5. **Sürüm numarası:** App Store'da 0.1.4 yayında (23 Aralık'ta görüldü).
-   Google Play'deki son sürüm derlemeden önce panelden doğrulanmalı.
-6. **AB satıcı doğrulaması:** 2 Kasım'da gönderildi, Apple incelemesinde.
+1. **Paketler:** `araclar/magaza-surumu.py` Mac'te çalıştırılır (Android bulutta, iOS yerelde).
+2. **Gizlilik sayfası:** Uygulamadaki yeni paragraflar web sayfasında da yayımlanmalı;
+   Google Play Veri Güvenliği ve App Store gizlilik yanıtları buna göre kontrol edilmeli.
+3. **Gerçek cihaz denemesi:** iPhone 11'de son kod. Android yalnız emülatörde denendi.
+4. **AB satıcı doğrulaması:** 2 Kasım'da gönderildi, Apple incelemesinde.
    Bitene kadar 27 AB ülkesinde satış kapalı.
+5. **Google Play satıcı beyanı:** Şubat 2027'ye kadar hesap sahibi yapmalı.
+
+## Sürümler
+
+- Yeni sürüm: 0.2.0 (iki mağaza). iOS derleme 31, Android sürüm kodu 11'den büyük.
+- Yayında: App Store 0.1.4, Google Play 0.1.6 (11).
+- Ödüllü reklam birimleri: Android `/1645882756`, iOS `/9831494534`.
