@@ -91,7 +91,10 @@ for (const language of ["tr", "en"] as const) {
     tap(t.password, "\n    index: 0"),
     `- inputText: "Ornek_Sunucu_1!"`,
     "- pressKey: Enter",
-    `- runFlow:\n    when:\n      visible: ${y(exact(t.login))}\n    commands:\n      - tapOn:\n          text: ${y(exact(t.login))}\n          index: 0\n          optional: true`,
+    // The keyboard can cover the button.
+    ...(platform === "android" ? ["- hideKeyboard"] : []),
+    `- scrollUntilVisible:\n    element: ${y(exact(t.login))}\n    timeout: 15000\n    centerElement: true`,
+    tap(exact(t.login)),
     `- runFlow:\n    when:\n      visible: "Not Now|Şimdi Değil"\n    commands:\n      - tapOn: "Not Now|Şimdi Değil"`,
     "- waitForAnimationToEnd:\n    timeout: 6000",
     shot("giris-sonrasi"),
@@ -120,10 +123,13 @@ for (const language of ["tr", "en"] as const) {
   const pairs = questions(stages.match)[0]!
     .answer.split(" · ")
     .map((pair) => pair.split(" = "));
+  // Rows near the top: the last row can sit below the edge of a short phone.
+  const shownPairs = pairs.filter(([a]) => /h[aâ]li[kq]|rezz|razz/i.test(a!));
+  if (shownPairs.length !== 2) throw Error("Match question changed");
   flow("match", [
     ...begin,
-    wait(exact(pairs[0]![0]!)),
-    ...pairs.slice(0, 2).flatMap(([a, b]) => [tap(exact(a!)), tap(exact(b!))]),
+    wait(exact(shownPairs[0]![0]!)),
+    ...shownPairs.flatMap(([a, b]) => [tap(exact(a!)), tap(exact(b!))]),
     shot("03-eslestirme"),
   ]);
   flow("word", [
