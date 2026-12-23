@@ -7,11 +7,13 @@ import React, {
   useState,
 } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { AppState, Platform } from "react-native";
+import { AppState, I18nManager, Platform } from "react-native";
 import { getLocales } from "expo-localization";
 import {
   deviceLanguage,
+  arabicEnabled,
   formatLocale,
+  isRightToLeft,
   LANGUAGE_STORAGE_KEY,
   type Language,
 } from "./language";
@@ -75,9 +77,16 @@ export function LanguageProvider({ children }: React.PropsWithChildren) {
     return () => sub.remove();
   }, [manual]);
   useEffect(() => {
+    if (Platform.OS === "web" || !arabicEnabled) return;
+    // Native layout direction is fixed at launch. A phone set to Arabic opens
+    // right to left at once; a manual switch settles at the next launch.
+    I18nManager.allowRTL(true);
+    I18nManager.forceRTL(isRightToLeft(language));
+  }, [language]);
+  useEffect(() => {
     if (Platform.OS === "web") {
       document.documentElement.lang = language;
-      document.documentElement.dir = "ltr";
+      document.documentElement.dir = isRightToLeft(language) ? "rtl" : "ltr";
       document.title = translate(language, "app.title");
     }
   }, [language]);

@@ -3,6 +3,7 @@ import React from "react";
 import { View, useWindowDimensions } from "react-native";
 import { GameIllustration } from "../../components/game/GameIllustration";
 import { Button, Icon, Tap, Txt } from "../../components/ui";
+import { serverLanguage } from "../../localization/language";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { childTopics, type ChildTopic } from "../../content/children/model";
 import { playableChildQuestions } from "../../content/children/catalog";
@@ -36,7 +37,7 @@ export function ChildrenCatalogue({
   start: () => void;
 }) {
   const { language, selectLanguage } = useLanguage();
-  const copy = childCopy[language];
+  const copy = childCopy[serverLanguage(language)];
   const { fontScale } = useWindowDimensions();
   return (
     <>

@@ -52,7 +52,11 @@ Geri dönüş: [ROLLBACK-RANKING-DEFAULTS.sql](ROLLBACK-RANKING-DEFAULTS.sql).
 - `landscape-vivid.jpg`, mevcut `landscape.png` kaynağından renk/keskinlik işlemiyle türetildi; yeni görsel üretilmedi.
 - 40 etkinlik bölümü: her onlukta 3 boşluk doldurma, 5 doğru/yanlış, 7 harf bulmacası, 10 karma final. Hepsi aynı soru kimliği, cevap anahtarı ve kaynaklı açıklamadan türetilir; yeni soru metni yazılmadı. `src/domain/journey/activities.ts`
 - `journey-v1.json` henüz yayımlanmadığı için `scripts/arrange-journey-activities.ts` ile yeniden dizildi. Yayımdan sonra değiştirilmez; yeni sürüm açılır.
+- Eşleştir ve Sırala: `src/content/puzzles`, 159 bulmaca, üç dilde. Kaynak maddeleri tek tek işlenmedi; `reviewStatus: draft`. **Yayından önce editör incelemesi gerekir.** Sûre sırası ve âyet sayıları iki bağımsız veri setiyle karşılaştırıldı.
+- Tekrar yok: Hemen Oyna, yolculuk, günlük, dört ayrı oyun ve son hak, oyuncunun geçmişindeki soru ve bilgileri dışarıda bırakır. Yinelenen bölüm yeni sorularla gelir. Çevrimiçi oda/düello soruları sunucudan seçilir; bu değişiklik onları kapsamaz.
+- Ana sayfada kategori yerine dört oyun var. `/categories` yolu eski bağlantılar için durur, arayüzden açılmaz.
+- Arapça yalnız `EXPO_PUBLIC_ARABIC=preview` derlemesinde görünür. Normal derlemede Arapça telefon İngilizce açılır. Durum: oyun arayüzü ve bütün bulmacalar + 30 soru (bölüm 1–3). Sayfalar `docs/arabic`, üretim `scripts/build-arabic-batch.ts`.
 - Son hak: 3–5 doğruda, tur başına bir kez, bölümün türünde tek soru. Doğruysa 1 yıldız; XP eklemez. Kayıt `GameRecord.rescue`.
 - Ödüllü reklam isteğe bağlıdır. Canlı birim `ADMOB_IOS_REWARDED_ID` / `ADMOB_ANDROID_REWARDED_ID` verilmezse veya reklam hazır değilse hak ücretsiz açılır. Gerçek ödüllü reklam cihazda denenmedi.
 - Kabul: `scripts/journey-activities-smoke.mts`, `tests/journey-activities.test.ts`.
-- Supabase değişmedi. Fiziksel cihaz testi yapılmadı. Arapça henüz başlamadı.
+- Supabase değişmedi. Fiziksel cihaz testi yapılmadı.

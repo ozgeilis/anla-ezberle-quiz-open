@@ -23,14 +23,14 @@ import { useSound } from "../audio/SoundProvider";
 /** One look per activity, shared by the map, the sheet and the question. */
 export const activityLook: Record<
   StageActivity,
-  { icon: IconName; color: string }
+  { icon: IconName; color: string; light: string }
 > = {
-  quiz: { icon: "help-circle", color: "#00827D" },
-  word: { icon: "grid", color: "#6A48F0" },
-  blank: { icon: "edit-3", color: "#E8402E" },
-  truefalse: { icon: "check-square", color: "#2F62D9" },
-  puzzle: { icon: "link", color: "#0A8F5B" },
-  mixed: { icon: "award", color: "#D98200" },
+  quiz: { icon: "help-circle", color: "#00827D", light: "#08A396" },
+  word: { icon: "grid", color: "#6A48F0", light: "#8361FF" },
+  blank: { icon: "edit-3", color: "#E8402E", light: "#F8644C" },
+  truefalse: { icon: "check-square", color: "#2F62D9", light: "#4A80F2" },
+  puzzle: { icon: "link", color: "#0A8F5B", light: "#13AB70" },
+  mixed: { icon: "award", color: "#B86800", light: "#D98200" },
 };
 const TRIES = 3;
 export function ActivityAnswer({

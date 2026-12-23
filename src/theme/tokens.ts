@@ -22,6 +22,13 @@ export const displayFonts = {
   semibold: "Figtree_700",
   bold: "Figtree_800",
 } as const;
+export const arabicFonts = {
+  regular: "Cairo_500",
+  medium: "Cairo_600",
+  semibold: "Cairo_700",
+  bold: "Cairo_800",
+  heavy: "Cairo_800",
+} as const;
 /** Covers scholarly transliteration glyphs that the interface family lacks. */
 export const scholarlyFonts = {
   regular: "Jakarta_500",

@@ -58,5 +58,45 @@
     "turkishGlyphs": true,
     "transliterationGlyphs": true,
     "variableAxis": false
+  },
+  {
+    "file": "assets/fonts/trivia/cairo-500.ttf",
+    "weight": 500,
+    "bytes": 94644,
+    "sha256": "64c7cab8e2cf003c3fc4edca1820e7e1b0ee667373cf8500060bca97262a2b65",
+    "postScriptName": "Cairo-Medium",
+    "turkishGlyphs": true,
+    "transliterationGlyphs": false,
+    "variableAxis": false
+  },
+  {
+    "file": "assets/fonts/trivia/cairo-600.ttf",
+    "weight": 600,
+    "bytes": 94688,
+    "sha256": "3fe2e182a88a5d64a96b289fd1c518bdc9b14ec91525a03990c35e91f7863a2a",
+    "postScriptName": "Cairo-SemiBold",
+    "turkishGlyphs": true,
+    "transliterationGlyphs": false,
+    "variableAxis": false
+  },
+  {
+    "file": "assets/fonts/trivia/cairo-700.ttf",
+    "weight": 700,
+    "bytes": 94652,
+    "sha256": "a0e58d71b85b15902ea87914d8e31a6d22da48ac2db70213dcfd1a7dad3f198a",
+    "postScriptName": "Cairo-Bold",
+    "turkishGlyphs": true,
+    "transliterationGlyphs": false,
+    "variableAxis": false
+  },
+  {
+    "file": "assets/fonts/trivia/cairo-800.ttf",
+    "weight": 800,
+    "bytes": 94708,
+    "sha256": "67526b4f18bb9bb568e81135df9eec813a15cc1252ae784ea505236e75a5b56e",
+    "postScriptName": "Cairo-ExtraBold",
+    "turkishGlyphs": true,
+    "transliterationGlyphs": false,
+    "variableAxis": false
   }
 ]

@@ -2,6 +2,7 @@ import { childPalette } from "../../theme/palette";
 import React from "react";
 import { View } from "react-native";
 import { Button, Tap, Txt } from "../../components/ui";
+import { serverLanguage } from "../../localization/language";
 import { useLanguage } from "../../localization/LanguageProvider";
 import type { ChildQuestion } from "../../content/children/model";
 import type { ChildRound } from "./round";
@@ -21,7 +22,7 @@ export function ChildRoundView({
   next: () => Promise<void>;
 }) {
   const { language } = useLanguage();
-  const copy = childCopy[language];
+  const copy = childCopy[serverLanguage(language)];
   const text = question.text[round.language];
   return (
     <>

@@ -124,6 +124,7 @@ export function Podium({
     <View
       testID="ranking-podium"
       style={{
+        direction: "ltr",
         flexDirection: stacked ? "column" : "row",
         alignItems: stacked ? "stretch" : "flex-end",
         justifyContent: "center",

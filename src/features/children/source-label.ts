@@ -1,5 +1,5 @@
-import type { Language } from "../../localization/language";
 import type { ChildQuestion } from "../../content/children/model";
+type Language = "tr" | "en";
 const encyclopediaTitles: Record<string, Record<Language, string>> = {
   "https://islamansiklopedisi.org.tr/adalet": { tr: "Adâlet", en: "Justice" },
   "https://islamansiklopedisi.org.tr/ali--esma-i-husna": {

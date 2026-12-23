@@ -1,3 +1,5 @@
+import { isRightToLeft } from "../../localization/language";
+import { useLanguage } from "../../localization/LanguageProvider";
 import { needsBodyGlyphs } from "../../theme/font-family";
 import Feather from "@expo/vector-icons/Feather";
 import React, { ComponentProps, useEffect, useState } from "react";
@@ -8,6 +10,7 @@ import {
   fonts,
   displayFonts,
   scholarlyFonts,
+  arabicFonts,
   typography,
   useTheme,
 } from "../../theme/tokens";
@@ -21,11 +24,15 @@ export function Icon({
   size?: number;
   color?: string;
 }) {
+  const { language } = useLanguage();
+  const mirrored =
+    isRightToLeft(language) && /^(arrow|chevron)-(left|right)$/.test(name);
   return (
     <Feather
       name={name}
       size={size}
       color={color}
+      style={mirrored ? { transform: [{ scaleX: -1 }] } : undefined}
       accessible={false}
       aria-hidden={true}
       accessibilityElementsHidden
@@ -51,6 +58,7 @@ export function Txt({
   /** Equal-width digits for scores, counters and statistics. */
   tabular?: boolean;
 }) {
+  const { language } = useLanguage();
   const theme = useTheme();
   return (
     <Text
@@ -60,15 +68,19 @@ export function Txt({
       maxFontSizeMultiplier={maxFontSizeMultiplier ?? (size >= 22 ? 1.4 : 2)}
       style={[
         {
-          fontFamily: needsBodyGlyphs(children)
-            ? scholarlyFonts[weight]
-            : face === "display" ||
-                (face !== "body" &&
-                  (size >= 24 || props.accessibilityRole === "header"))
-              ? displayFonts[
-                  weight === "bold" || weight === "heavy" ? "bold" : "semibold"
-                ]
-              : fonts[weight],
+          fontFamily: isRightToLeft(language)
+            ? arabicFonts[weight]
+            : needsBodyGlyphs(children)
+              ? scholarlyFonts[weight]
+              : face === "display" ||
+                  (face !== "body" &&
+                    (size >= 24 || props.accessibilityRole === "header"))
+                ? displayFonts[
+                    weight === "bold" || weight === "heavy"
+                      ? "bold"
+                      : "semibold"
+                  ]
+                : fonts[weight],
           fontSize: size,
           color: color ?? theme.text,
           lineHeight:

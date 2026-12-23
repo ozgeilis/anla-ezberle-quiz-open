@@ -6,6 +6,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { BackHandler, ScrollView, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Button, Icon, Tap, Txt } from "../../components/ui";
+import { serverLanguage } from "../../localization/language";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { type ChildTopic } from "../../content/children/model";
 import { playableChildQuestions } from "../../content/children/catalog";
@@ -24,7 +25,7 @@ const { ink, muted, edge } = childPalette;
 /** Offline-only learning. This component is mounted outside ALL ad/Auth/social/push providers. */
 export function ChildrenScreen() {
   const { language } = useLanguage();
-  const copy = childCopy[language];
+  const copy = childCopy[serverLanguage(language)];
   const safety = useChildSafety();
   const [topic, setTopic] = useState<ChildTopic | null>(null);
   const [round, setRound] = useState<ChildRound | null>(null);
@@ -73,7 +74,7 @@ export function ChildrenScreen() {
     : playableChildQuestions;
   const start = () => {
     if (pool.length < 10 || !loaded || saveError) return;
-    setRound(createChildRound(pool, language));
+    setRound(createChildRound(pool, serverLanguage(language)));
     setResult(null);
     setChosen(null);
     scroll.current?.scrollTo({ y: 0, animated: false });
@@ -260,7 +261,9 @@ export function ChildrenScreen() {
                   <Txt color={muted} size={11}>
                     {Array.from(
                       new Set(
-                        q.sources.map((s) => childSourceLabel(s, language)),
+                        q.sources.map((s) =>
+                          childSourceLabel(s, serverLanguage(language)),
+                        ),
                       ),
                     ).join(" · ")}
                   </Txt>

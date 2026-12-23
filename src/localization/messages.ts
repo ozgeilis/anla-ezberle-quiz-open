@@ -1,3 +1,5 @@
+import { arabicMessages } from "./ar-messages";
+import type { Language } from "./language";
 import { journeyMessages } from "./journey-messages";
 import { premiumMessages } from "./premium-messages";
 import { demoMessages } from "./demo-messages";
@@ -266,11 +268,15 @@ export const messages = {
 } as const;
 export type MessageKey = keyof typeof messages.tr;
 export function translate(
-  language: keyof typeof messages,
+  language: Language,
   key: MessageKey,
   values: Readonly<Record<string, string | number>> = {},
 ): string {
-  return messages[language][key].replace(/\{(\w+)\}/g, (token, name: string) =>
+  const text =
+    language === "ar"
+      ? (arabicMessages[key] ?? messages.en[key])
+      : messages[language][key];
+  return text.replace(/\{(\w+)\}/g, (token, name: string) =>
     Object.hasOwn(values, name) ? String(values[name]) : token,
   );
 }

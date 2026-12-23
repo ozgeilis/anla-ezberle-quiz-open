@@ -21,6 +21,7 @@ import { useLanguage } from "../../localization/LanguageProvider";
 import { useGameLibrary } from "../../storage/GameProvider";
 import { useTheme } from "../../theme/tokens";
 import { stageActivity } from "../../domain/journey/activities";
+import { ActivityPill } from "./ActivityPill";
 import { activityLook } from "./ActivityAnswer";
 import { CompassGlyph, JourneyStar, SummitGlyph } from "./JourneyIcons";
 import { JourneyNode } from "./JourneyNode";
@@ -174,6 +175,7 @@ export function JourneyScreen() {
             style={{
               width: view.width,
               height: sceneHeight,
+              direction: "ltr",
               overflow: "hidden",
             }}
           >
@@ -286,15 +288,11 @@ export function JourneyScreen() {
               : t("journey.stage", { stage: selected })}
           </Txt>
           {activity !== "quiz" && !selectedStars ? (
-            <Txt
-              size={14}
-              weight="bold"
-              numberOfLines={1}
-              adjustsFontSizeToFit
-              color={theme.dark ? theme.muted : activityLook[activity].color}
-            >
-              {t(`activity.${activity}`)}
-            </Txt>
+            <ActivityPill
+              small
+              activity={activity}
+              label={t(`activity.${activity}`)}
+            />
           ) : (
             <View
               accessibilityElementsHidden

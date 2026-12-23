@@ -2,7 +2,7 @@ import { deletionMessages } from "./deletion-messages";
 import { presentAuthText } from "./auth-presentation";
 import { translate } from "./messages";
 import type { Language } from "./language";
-const confirmationWords = { tr: "SİL", en: "DELETE" } as const;
+const confirmationWords = { tr: "SİL", en: "DELETE", ar: "DELETE" } as const;
 /** Exact UI confirmation; never used as the server's identity proof. */
 export function deletionConfirmationWord(language: Language) {
   return confirmationWords[language];

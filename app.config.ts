@@ -7,6 +7,10 @@ import iosSkAdNetworkItems from "./config/ios-skadnetwork.json";
 export default function ({ config }: ConfigContext): ExpoConfig {
   const ads = resolveAdBuild(process.env);
   const ios = resolveIosBuild(process.env, config.ios?.bundleIdentifier);
+  const locales =
+    process.env.EXPO_PUBLIC_ARABIC === "preview"
+      ? ["tr", "en", "ar"]
+      : ["tr", "en"];
   const releaseVersion = process.env.RELEASE_APP_VERSION;
   if (
     releaseVersion &&
@@ -89,7 +93,10 @@ export default function ({ config }: ConfigContext): ExpoConfig {
     plugins: [
       [
         "expo-localization",
-        { supportedLocales: { ios: ["tr", "en"], android: ["tr", "en"] } },
+        {
+          supportedLocales: { ios: locales, android: locales },
+          ...(locales.includes("ar") ? { supportsRTL: true } : {}),
+        },
       ],
       ...(config.plugins ?? []).map((plugin) => {
         if (!Array.isArray(plugin)) return plugin;

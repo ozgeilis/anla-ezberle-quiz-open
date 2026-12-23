@@ -126,7 +126,9 @@ export function letterPuzzle(
   language: Language,
 ): LetterPuzzle {
   const answer = [...upper(q.options[q.correct] ?? "", language)];
-  const pool = language === "tr" ? "AEİILNRKSMTU" : "AEIOLNRKSMTU";
+  const pool = { tr: "AEİILNRKSMTU", en: "AEIOLNRKSMTU", ar: "ابترسلمنويهد" }[
+    language
+  ];
   let seed = hashText(`word:${q.id}`);
   const next = (limit: number) => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;

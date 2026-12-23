@@ -146,6 +146,7 @@ import generalBatch001 from "./en-batch-general-001.json";
 import historyBatch001 from "./en-batch-history-001.json";
 import prophetsBatch001 from "./en-batch-prophets-001.json";
 import quranBatch001 from "./en-batch-quran-001.json";
+import arabicBatch001 from "./ar-batch-001.json";
 import readiness from "../readiness.json";
 import quran from "./en-sample-quran.json";
 import prophets from "./en-sample-prophets.json";
@@ -331,6 +332,9 @@ export const englishTranslations: readonly QuestionTranslation[] = [
   ...prophetsBatch001,
   ...prophetsBatch002,
 ];
+/** Drafts awaiting an Arabic-speaking reviewer; never part of a release count. */
+export const arabicTranslations = [...arabicBatch001];
+const arabicById = new Map(arabicTranslations.map((row) => [row.id, row]));
 const byId = new Map(englishTranslations.map((row) => [row.id, row]));
 /** Agent source/meaning review is distinct from native and store release acceptance. */
 export function isEnglishContentReviewed(row: QuestionTranslation) {
@@ -425,7 +429,12 @@ export function localizeQuestion(
       })) as unknown as Question["options"],
     };
   }
-  const value = translation(source, bankVersion, allowDraft);
+  const arabic = language === "ar" ? arabicById.get(source.id) : undefined;
+  // Arabic builds are previews: an untranslated question stays in English.
+  const value =
+    arabic && bankVersion === 74 && arabic.questionVersion === source.version
+      ? arabic
+      : translation(source, bankVersion, allowDraft);
   return {
     ...source,
     question: value.question,

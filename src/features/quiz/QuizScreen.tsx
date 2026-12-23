@@ -41,6 +41,7 @@ import {
   questionActivity,
   stageActivity,
 } from "../../domain/journey/activities";
+import { ActivityPill } from "../journey/ActivityPill";
 import { ActivityAnswer } from "../journey/ActivityAnswer";
 import { useDuel } from "../../storage/DuelProvider";
 import { useGame } from "../../storage/GameProvider";
@@ -302,21 +303,26 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             label={t("quiz.leave.label")}
             onPress={() => setLeave(true)}
           />
-          <Txt
-            size={15}
-            color={paint.onStage}
-            weight="semibold"
-            numberOfLines={1}
-            style={{ flex: 1, textAlign: "center" }}
-          >
-            {demo
-              ? t("quiz.demo.player", { slot: role === "a" ? "A" : "B" })
-              : journey
-                ? `${t("journey.stage", { stage: journey.stage })} · ${t(`activity.${stageActivity(journey.stage)}`)}`
-                : session.activity
-                  ? t(`activity.${session.activity}`)
-                  : t("quiz.subtitle")}
-          </Txt>
+          <View style={{ flex: 1, minWidth: 0, paddingHorizontal: 4 }}>
+            <ActivityPill
+              activity={
+                journey
+                  ? stageActivity(journey.stage)
+                  : (!demo && session.activity) || "quiz"
+              }
+              label={
+                demo
+                  ? t("quiz.demo.player", { slot: role === "a" ? "A" : "B" })
+                  : journey
+                    ? stageActivity(journey.stage) === "quiz"
+                      ? t("journey.stage", { stage: journey.stage })
+                      : `${t("journey.stage", { stage: journey.stage })} · ${t(`activity.${stageActivity(journey.stage)}`)}`
+                    : session.activity
+                      ? t(`activity.${session.activity}`)
+                      : t("quiz.subtitle")
+              }
+            />
+          </View>
           <IconButton
             name="x"
             label={t("quiz.leave.open")}
