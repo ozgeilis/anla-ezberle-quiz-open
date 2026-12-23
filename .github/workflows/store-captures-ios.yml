@@ -1,10 +1,10 @@
-name: Magaza ekran goruntuleri (iPhone ve iPad)
+name: Magaza ekran goruntuleri (iPhone ve iPad, macOS 26)
 # Real simulator and emulator captures with fictional progress and a local
 # stand-in service. No secrets, no live service, no signing, no store upload.
 on:
   workflow_dispatch:
   push:
-    branches: [ci/store-captures-ios-20261223]
+    branches: [ci/store-captures-ios26-20261223]
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -24,7 +24,7 @@ env:
 jobs:
   build:
     if: ${{ github.event.repository.private == false }}
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 60
     env:
       IOS_BUILD_TARGET: device
@@ -53,6 +53,7 @@ jobs:
       - name: Tools on this machine
         if: steps.app.outputs.cache-hit != 'true'
         run: |
+          ls -d /Applications/Xcode*.app
           xcodebuild -version
           xcrun simctl list devicetypes | grep -E "Pro Max|iPad Pro 13" || true
           xcrun simctl list runtimes
@@ -75,7 +76,7 @@ jobs:
           mkdir -p sim-app && cp -R "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/*.app sim-app/
   capture:
     needs: build
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 60
     strategy:
       fail-fast: false
