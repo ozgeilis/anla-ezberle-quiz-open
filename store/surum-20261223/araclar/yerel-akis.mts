@@ -75,6 +75,9 @@ for (const language of ["tr", "en"] as const) {
   const wait = (text: string, ms = 25_000) =>
     `- extendedWaitUntil:\n    visible: ${y(text)}\n    timeout: ${ms}`;
   const shot = (id: string) => `- takeScreenshot: ${y(id)}`;
+  /** Lets scroll indicators fade before a still screen is captured. */
+  const still = (id: string) =>
+    `- evalScript: "${"${"}var t = Date.now(); while (Date.now() - t < 2500) {}${"}"}"\n${shot(id)}`;
   const begin = [go("/journey"), wait(exact(t.start)), tap(exact(t.start))];
   const questions = (stage: number) =>
     journeyStage(stage)!.questionIds.map((id) => {
@@ -90,9 +93,8 @@ for (const language of ["tr", "en"] as const) {
     `- inputText: "ornek@example.invalid"`,
     tap(t.password, "\n    index: 0"),
     `- inputText: "Ornek_Sunucu_1!"`,
-    "- pressKey: Enter",
     // The keyboard can cover the button.
-    ...(platform === "android" ? ["- hideKeyboard"] : []),
+    platform === "android" ? "- hideKeyboard" : "- pressKey: Enter",
     `- scrollUntilVisible:\n    element: ${y(exact(t.login))}\n    timeout: 15000\n    centerElement: true`,
     tap(exact(t.login)),
     `- runFlow:\n    when:\n      visible: "Not Now|Şimdi Değil"\n    commands:\n      - tapOn: "Not Now|Şimdi Değil"`,
@@ -100,17 +102,17 @@ for (const language of ["tr", "en"] as const) {
     shot("giris-sonrasi"),
     go("/journey"),
     wait(exact(t.start)),
-    shot("01-yolculuk"),
+    still("01-yolculuk"),
     go("/"),
-    shot("05-ana-sayfa"),
+    still("05-ana-sayfa"),
     go("/achievements"),
-    shot("06-rozetler"),
+    still("06-rozetler"),
     go("/ranking"),
     wait("Yusuf Kaya.*"),
-    shot("07-siralama"),
+    still("07-siralama"),
     go("/profile"),
     wait(".*elif_yolda.*"),
-    shot("08-profil"),
+    still("08-profil"),
   ]);
   const quiz = questions(stages.quiz)[0]!;
   // The answered state is short: the runner keeps a burst of real frames too.
@@ -145,8 +147,8 @@ for (const language of ["tr", "en"] as const) {
     ]),
     `- extendedWaitUntil:\n    visible: "10 / 10"\n    timeout: 25000`,
     "- waitForAnimationToEnd:\n    timeout: 5000",
-    shot("04-sonuc"),
+    still("04-sonuc"),
   ]);
-  flow("dark", [go("/"), shot("10-koyu-tema")]);
+  flow("dark", [go("/"), still("10-koyu-tema")]);
 }
 console.log(`Flows ready in ${out}`);

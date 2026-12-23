@@ -57,9 +57,10 @@ for lang in tr en; do
     fi
     (cd "$out" && maestro --device "$device" test --debug-output "$raw/gunluk/$set-$lang-$name" --flatten-debug-output "$flows/akis/$lang/$name.yaml") \
       || { failed=$((failed+1)); echo "FAILED $set $lang $name"; frame "$out/hata-$name.png"; }
+    find "$raw/gunluk/$set-$lang-$name" -path "*takeScreenshot*" -name "*.png" -exec cp {} "$out/" \;
     [ -n "$burst" ] && kill $burst
     # Only the last frames can show the answer reply.
-    [ "$name" = quiz ] && ls "$out"/seri/*.png | sort -r | tail -n +25 | xargs rm -f
+    [ "$name" = quiz ] && ls "$out"/seri/*.png | sort -r | tail -n +60 | xargs rm -f
   done
   theme light
 done
