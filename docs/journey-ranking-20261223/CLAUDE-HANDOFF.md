@@ -12,7 +12,7 @@ Mevcut logo deseni korunarak açık turkuaz kaynak/export eklendi; tek config ka
 
 Sıralama için canlı doğru proje `mqyuihiobkomjfipxehj` Frankfurt. Salt okunur kontrolde enabled=true, eligible global=0; skor projeksiyonu sağlam.
 Kullanıcı tüm kullanıcılarda katılım ve genel görünürlük varsayılan açık istedi.
-Hazır migration henüz canlıda uygulanmadı; mevcut flag'leri özel yedekle açar, sonraki açık kullanıcı seçimleri rollback'te korunur.
+Migration 23 Aralık 2026’da sahibinin onayıyla canlıya uygulandı (sürüm 20261223155453); mevcut flag'leri özel yedekle açar, sonraki açık kullanıcı seçimleri rollback'te korunur.
 Kullanıcıların avatar kullanması e-posta veya diğer özel alanların yayınlanmasına izin vermez; mevcut dar DTO, verified game/account/username ve RLS kapıları korunur.
 Global XP yalnız doğrulanmış çevrimiçi oyundan gelir; yerel yolculuk XP'sini istemciden güvenilir sunucu skoruna dönüştürme.
 

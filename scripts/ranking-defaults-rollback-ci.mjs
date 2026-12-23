@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 if (process.env.CI !== "true") throw Error("Disposable CI database only");
 const migration = readFileSync(
-  "supabase/migrations/20261223082414_default_open_player_rankings.sql",
+  "supabase/migrations/20261223155453_default_open_player_rankings.sql",
   "utf8",
 );
 const rollback = readFileSync(

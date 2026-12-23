@@ -1,9 +1,10 @@
--- Owner-requested default-open avatar rankings. This file is NOT applied to hosted DB automatically.
+-- Owner-requested default-open avatar rankings. Applied to the hosted database on 23 December 2026 with the owner's approval.
 -- Source scores/XP, access/auth gates, account identities and public DTO remain unchanged.
 BEGIN;
 SET LOCAL lock_timeout = '5s';
 SET LOCAL statement_timeout = '30s';
-LOCK TABLE quiz_private.player_profiles IN SHARE ROW EXCLUSIVE MODE;
+-- Taken once, up front: upgrading a weaker lock later deadlocked with live traffic.
+LOCK TABLE quiz_private.player_profiles IN ACCESS EXCLUSIVE MODE;
 
 CREATE TABLE quiz_private.ranking_defaults_backup_20261223 (
   player_id uuid PRIMARY KEY REFERENCES quiz_private.player_profiles(id) ON DELETE CASCADE,
