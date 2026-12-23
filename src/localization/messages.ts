@@ -123,7 +123,7 @@ export const messages = {
     "home.help.rules":
       "Her turda 10 soru var. Her soru için 20 saniye; doğru yanıt 100, yanlış veya cevapsız yanıt 0 puan. Açıklama sırasında sayaç durur.",
     "home.help.xp":
-      "Yeni soru setindeki her doğru cevap 10 yerel XP kazandırır. İlk seviye için 100 XP gerekir; sonraki seviyelerde hedef kademeli artar. Yalnız biten turlar kaydedilir.",
+      "Yeni soru setindeki her doğru cevap 10 yerel XP kazandırır. İlk seviye için 100 XP gerekir; sonraki seviyelerde hedef kademeli artar. Bugünün üç görevini bitirince 50 XP daha kazanırsın. Yalnız biten turlar kaydedilir.",
     "home.help.review":
       "Yanıtlarını sonuç ekranından açıklamalarıyla inceleyebilirsin.",
     "common.understood": "Anladım",
@@ -244,7 +244,7 @@ export const messages = {
     "home.help.rules":
       "Each round has 10 questions and each question has 20 seconds. A correct answer earns 100 points; a wrong or unanswered question earns 0. The timer pauses during the explanation.",
     "home.help.xp":
-      "Each correct answer in a new question set earns 10 local XP. The first level requires 100 XP, and the target gradually increases at later levels. Only completed rounds are saved.",
+      "Each correct answer in a new question set earns 10 local XP. The first level requires 100 XP, and the target gradually increases at later levels. Finishing today's three quests adds 50 XP. Only completed rounds are saved.",
     "home.help.review":
       "Review your answers and their explanations on the results screen.",
     "common.understood": "Got it",

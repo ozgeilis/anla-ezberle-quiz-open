@@ -1,3 +1,11 @@
+import {
+  dailyQuests,
+  questBonus,
+  questDay,
+  questGame,
+  questsDone,
+} from "../src/domain/scoring/quests";
+import { rewardSummary } from "../src/domain/scoring/rewards";
 import assert from "node:assert/strict";
 import test from "node:test";
 import manifest from "../src/content/journey-v1.json";
@@ -9,6 +17,7 @@ import {
   answerQuestion,
   advanceQuestion,
   createSession,
+  dateKey,
   finishSession,
   type GameRecord,
 } from "../src/domain/game/engine";
@@ -346,4 +355,52 @@ test("a released easy question is never removed: saved games point to it", () =>
   for (let n = 1; n <= 591; n++)
     if (!unused.has(n))
       assert(ids.has(`ez-${String(n).padStart(4, "0")}`), `${n}`);
+});
+
+test("daily quests count today's rounds only and pay fifty XP once a day", () => {
+  const noon = Date.parse("2027-01-04T09:00:00Z"),
+    day = questDay(noon);
+  const move = (game: GameRecord, id: string, time: number): GameRecord => ({
+    ...game,
+    id,
+    completedAt: time,
+  });
+  const passed = move(play(10), "stage", noon);
+  const round = (id: string, time: number): GameRecord => {
+    let s = createSession("mixed", undefined, time - 400_000, {
+      activity: questGame(day),
+      history: [passed],
+    });
+    for (let i = 0; i < 10; i++) {
+      s = answerQuestion(
+        s,
+        gameQuestion(s, s.questionIds[i]!)!.correct,
+        time - 400_000 + i * 1000,
+      );
+      if (i < 9) s = advanceQuestion(s, time - 400_000 + i * 1000);
+    }
+    return move(finishSession(s), id, time);
+  };
+  assert.deepEqual(
+    dailyQuests([], day).map((q) => q.value),
+    [0, 0, 0],
+  );
+  assert(!questsDone(dailyQuests([passed], day)));
+  const game = round("game", noon + 1000);
+  assert(questsDone(dailyQuests([passed, game], day)));
+  assert.equal(questBonus([passed, game]), 50);
+  assert.equal(questBonus([passed, game, round("more", noon + 5000)]), 50);
+  assert.equal(rewardSummary([passed, game]), 250);
+  // A game finished the next day belongs to the next day.
+  assert.equal(questBonus([passed, round("late", noon + 86_400_000)]), 0);
+  assert.equal(new Set([0, 1, 2, 3].map(questGame)).size, 4);
+});
+test("the quest day turns over at midnight in Istanbul", () => {
+  const before = Date.parse("2027-01-04T20:59:00Z"),
+    after = Date.parse("2027-01-04T21:00:00Z");
+  assert.equal(questDay(after), questDay(before) + 1);
+  assert.equal(
+    questDay(after),
+    questDay(Date.parse(`${dateKey(new Date(after))}T09:00:00Z`)),
+  );
 });

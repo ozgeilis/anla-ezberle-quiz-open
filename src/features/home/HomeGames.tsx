@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import React from "react";
-import { View, useWindowDimensions } from "react-native";
+import { View } from "react-native";
 import { Icon, Tap, Txt } from "../../components/ui";
 import { freeActivities } from "../../domain/journey/activities";
 import { useLanguage } from "../../localization/LanguageProvider";
@@ -14,31 +14,23 @@ const tones = {
   truefalse: "blue",
   puzzle: "teal",
 } as const;
-/** Four games that draw on the whole bank, with no subject to choose. */
+/** Four games that draw on the whole bank, free to play at any time. */
 export function HomeGames() {
   const { t } = useLanguage(),
     { start } = useGameLibrary(),
     router = useRouter(),
-    theme = useTheme(),
-    { fontScale } = useWindowDimensions();
+    theme = useTheme();
   return (
     <View style={{ gap: 12 }}>
       <Txt size={21} face="display" weight="bold" accessibilityRole="header">
         {t("home.games")}
       </Txt>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
+      <View style={{ flexDirection: "row", gap: 8 }}>
         {freeActivities.map((activity) => {
           const tile = homeTile(tones[activity], theme.dark),
             look = activityLook[activity];
           return (
-            <View
-              key={activity}
-              style={{
-                flexBasis: fontScale > 1.25 ? "100%" : "44%",
-                flexGrow: 1,
-                minWidth: 0,
-              }}
-            >
+            <View key={activity} style={{ flex: 1, minWidth: 0 }}>
               <Tap
                 label={t(`activity.${activity}`)}
                 onPress={() => {
@@ -50,12 +42,12 @@ export function HomeGames() {
                     router.push("/quiz");
                 }}
                 style={{
-                  minHeight: 128,
-                  padding: 14,
-                  gap: 12,
+                  flex: 1,
+                  paddingVertical: 12,
+                  paddingHorizontal: 4,
+                  gap: 8,
                   alignItems: "center",
-                  justifyContent: "center",
-                  borderRadius: 24,
+                  borderRadius: 20,
                   borderWidth: 1.5,
                   borderColor: tile.edge,
                   backgroundColor: tile.fill,
@@ -63,22 +55,23 @@ export function HomeGames() {
               >
                 <View
                   style={{
-                    width: 54,
-                    height: 54,
-                    borderRadius: 18,
+                    width: 46,
+                    height: 46,
+                    borderRadius: 16,
                     alignItems: "center",
                     justifyContent: "center",
                     backgroundColor: look.color,
                     boxShadow: "0px 4px 8px rgba(20, 24, 70, 0.22)",
                   }}
                 >
-                  <Icon name={look.icon} size={27} color="#FFFFFF" />
+                  <Icon name={look.icon} size={23} color="#FFFFFF" />
                 </View>
                 <Txt
-                  size={16}
+                  size={12}
                   weight="bold"
+                  maxFontSizeMultiplier={1.2}
                   color={tile.ink}
-                  style={{ textAlign: "center" }}
+                  style={{ textAlign: "center", lineHeight: 16 }}
                 >
                   {t(`activity.${activity}`)}
                 </Txt>

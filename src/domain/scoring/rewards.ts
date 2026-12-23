@@ -1,4 +1,5 @@
 import { GameRecord, stats } from "../game/engine";
+import { questBonus } from "./quests";
 // Question order, answer order, difficulty, topic and bank renumbering cannot
 // turn an identical ten-question set into a fresh reward opportunity.
 export const roundKey = (game: Pick<GameRecord, "questionIds">) =>
@@ -22,7 +23,7 @@ export function creditedRounds(games: readonly GameRecord[]) {
 export function rewardSummary(games: readonly GameRecord[]) {
   return creditedRounds(games).reduce(
     (sum, g) => sum + stats(g).correct * 10,
-    0,
+    questBonus(games),
   );
 }
 export function uniqueRounds(games: readonly GameRecord[]) {

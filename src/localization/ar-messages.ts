@@ -12,6 +12,11 @@ export const arabicMessages: Partial<Record<MessageKey, string>> = {
   "activity.place": "الموضع {position}",
   "activity.match.chosen": "اخترت {item}، اختر ما يناسبه",
   "home.games": "الألعاب",
+  "quests.title": "مهام اليوم",
+  "quests.bonus": "+{xp} XP",
+  "quests.stage": "اجتز {count} مرحلة في الرحلة",
+  "quests.game": "{game}: {count} إجابات صحيحة",
+  "quests.correct": "أجب {count} إجابة صحيحة",
   "activity.true": "صح",
   "activity.false": "خطأ",
   "activity.correct": "الإجابة الصحيحة: {answer}",
@@ -361,7 +366,7 @@ export const arabicMessages: Partial<Record<MessageKey, string>> = {
   "home.help.rules":
     "في كل جولة 10 أسئلة، ولكل سؤال 20 ثانية. الإجابة الصحيحة بمئة نقطة، والخاطئة أو المتروكة بلا نقاط.",
   "home.help.xp":
-    "كل إجابة صحيحة عن سؤال جديد تمنح 10 XP. يحتاج المستوى الأول إلى 100 XP ثم يزداد الهدف تدريجيًا. تُحفظ الجولات المكتملة فقط.",
+    "كل إجابة صحيحة عن سؤال جديد تمنح 10 XP. يحتاج المستوى الأول إلى 100 XP ثم يزداد الهدف تدريجيًا. وإتمام مهام اليوم الثلاث يضيف 50 XP. تُحفظ الجولات المكتملة فقط.",
   "home.help.review": "راجع إجاباتك وشروحها من شاشة النتيجة.",
   "common.understood": "فهمت",
   "common.retry": "حاول مجددًا",
