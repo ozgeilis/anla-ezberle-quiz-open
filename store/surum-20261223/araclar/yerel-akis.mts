@@ -1,0 +1,146 @@
+/**
+ * Demo state and Maestro flows for the native store captures.
+ *   pnpm exec tsx store/surum-20261223/araclar/yerel-akis.mts <out> <ios|android>
+ * Stage questions keep a fixed order, so every tap can be written in advance.
+ */
+import { mkdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { join } from "node:path";
+import { journeyQuestion } from "../../../src/content/puzzles/lookup";
+import {
+  stageActivity,
+  type StageActivity,
+} from "../../../src/domain/journey/activities";
+import { journeyStage } from "../../../src/domain/journey/catalog";
+import { localizeQuestion } from "../../../src/localization/questions/catalog";
+import { demoState } from "./ornek-durum.mts";
+const [out, platform] = process.argv.slice(2) as [string, string];
+const app = "com.kovynelstudio.anlaezberle";
+const texts = {
+  tr: {
+    start: "Başla",
+    email: "E-posta",
+    password: "Şifre",
+    login: "Giriş yap",
+  },
+  en: {
+    start: "Start",
+    email: "Email",
+    password: "Password",
+    login: "Sign in",
+  },
+};
+const exact = (text: string) => text.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
+const y = (value: string) => JSON.stringify(value);
+const first = (kind: StageActivity, from: number) => {
+  for (let n = from; n <= 40; n++) if (stageActivity(n) === kind) return n;
+  throw Error(kind);
+};
+const stages = {
+  main: 24,
+  quiz: first("quiz", 22),
+  match: first("puzzle", 9),
+  word: first("word", 7),
+  result: 2,
+};
+for (const [name, stage] of Object.entries(stages)) {
+  const { key, value } = demoState(stage, "Elif");
+  const folder = join(out, "durum", name, "RCTAsyncLocalStorage_V1");
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(join(folder, "manifest.json"), JSON.stringify({ [key]: null }));
+  writeFileSync(
+    join(folder, createHash("md5").update(key).digest("hex")),
+    value,
+  );
+  const quote = (text: string) => `'${text.replaceAll("'", "''")}'`;
+  writeFileSync(
+    join(out, "durum", name, "android.sql"),
+    `CREATE TABLE IF NOT EXISTS catalystLocalStorage (key TEXT PRIMARY KEY, value TEXT NOT NULL);\nINSERT OR REPLACE INTO catalystLocalStorage VALUES (${quote(key)}, ${quote(value)});\n`,
+  );
+}
+for (const language of ["tr", "en"] as const) {
+  const t = texts[language];
+  const folder = join(out, "akis", language);
+  mkdirSync(folder, { recursive: true });
+  const flow = (name: string, steps: string[]) =>
+    writeFileSync(
+      join(folder, `${name}.yaml`),
+      `appId: ${app}\n---\n- launchApp:\n    clearState: false\n    stopApp: true\n    permissions: { all: deny }\n- waitForAnimationToEnd:\n    timeout: 9000\n${steps.join("\n")}\n`,
+    );
+  // iOS asks before a link from outside opens the app.
+  const go = (path: string) =>
+    `- openLink: ${y(`anla-ezberle-quiz://${path}`)}\n${platform === "ios" ? `- runFlow:\n    when:\n      visible: "Open|Aç"\n    commands:\n      - tapOn: "Open|Aç"\n` : ""}- waitForAnimationToEnd:\n    timeout: 6000`;
+  const tap = (text: string, extra = "") =>
+    `- tapOn:\n    text: ${y(text)}\n    retryTapIfNoChange: false\n    waitToSettleTimeoutMs: 200${extra}`;
+  const wait = (text: string, ms = 25_000) =>
+    `- extendedWaitUntil:\n    visible: ${y(text)}\n    timeout: ${ms}`;
+  const shot = (id: string) => `- takeScreenshot: ${y(id)}`;
+  const begin = [go("/journey"), wait(exact(t.start)), tap(exact(t.start))];
+  const questions = (stage: number) =>
+    journeyStage(stage)!.questionIds.map((id) => {
+      const q = journeyQuestion(id)!;
+      const at = q.options.findIndex((o) => o.id === q.correctOptionId);
+      const local = localizeQuestion(q, language, 74);
+      return { question: local.question, answer: local.options[at]!.text };
+    });
+  flow("main", [
+    go("/online"),
+    wait(t.email),
+    tap(t.email, "\n    index: 0"),
+    `- inputText: "ornek@example.invalid"`,
+    tap(t.password, "\n    index: 0"),
+    `- inputText: "Ornek_Sunucu_1!"`,
+    "- pressKey: Enter",
+    `- runFlow:\n    when:\n      visible: ${y(exact(t.login))}\n    commands:\n      - tapOn:\n          text: ${y(exact(t.login))}\n          index: 0\n          optional: true`,
+    `- runFlow:\n    when:\n      visible: "Not Now|Şimdi Değil"\n    commands:\n      - tapOn: "Not Now|Şimdi Değil"`,
+    "- waitForAnimationToEnd:\n    timeout: 6000",
+    shot("giris-sonrasi"),
+    go("/journey"),
+    wait(exact(t.start)),
+    shot("01-yolculuk"),
+    go("/"),
+    shot("05-ana-sayfa"),
+    go("/achievements"),
+    shot("06-rozetler"),
+    go("/ranking"),
+    wait("Yusuf Kaya.*"),
+    shot("07-siralama"),
+    go("/profile"),
+    wait(".*elif_yolda.*"),
+    shot("08-profil"),
+  ]);
+  const quiz = questions(stages.quiz)[0]!;
+  // The answered state is short: the runner keeps a burst of real frames too.
+  flow("quiz", [
+    ...begin,
+    wait(exact(quiz.question)),
+    tap(`[A-D]\\. ${exact(quiz.answer)}.*`),
+    shot("02-soru"),
+  ]);
+  const pairs = questions(stages.match)[0]!
+    .answer.split(" · ")
+    .map((pair) => pair.split(" = "));
+  flow("match", [
+    ...begin,
+    wait(exact(pairs[0]![0]!)),
+    ...pairs.slice(0, 2).flatMap(([a, b]) => [tap(exact(a!)), tap(exact(b!))]),
+    shot("03-eslestirme"),
+  ]);
+  flow("word", [
+    ...begin,
+    wait(exact(questions(stages.word)[0]!.question)),
+    shot("09-harf"),
+  ]);
+  flow("result", [
+    ...begin,
+    ...questions(stages.result).flatMap(({ question, answer }) => [
+      wait(exact(question)),
+      tap(`[A-D]\\. ${exact(answer)}.*`),
+    ]),
+    `- extendedWaitUntil:\n    visible: "10 / 10"\n    timeout: 25000`,
+    "- waitForAnimationToEnd:\n    timeout: 5000",
+    shot("04-sonuc"),
+  ]);
+  flow("dark", [go("/"), shot("10-koyu-tema")]);
+}
+console.log(`Flows ready in ${out}`);
