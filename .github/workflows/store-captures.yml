@@ -1,0 +1,158 @@
+name: Magaza ekran goruntuleri
+# Real simulator and emulator captures with fictional progress and a local
+# stand-in service. No secrets, no live service, no signing, no store upload.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ci/store-captures-20261223]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  EXPO_NO_DOTENV: "1"
+  EXPO_NO_TELEMETRY: "1"
+  EXPO_PUBLIC_CONTENT_CHANNEL: production
+  EXPO_PUBLIC_SUPABASE_URL: http://127.0.0.1:55431
+  EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_fixture_only
+  ADS_MODE: "off"
+  IOS_ADS_MODE: "off"
+  MAESTRO_CLI_NO_ANALYTICS: "1"
+  MAESTRO_DRIVER_STARTUP_TIMEOUT: "240000"
+  TOOLS: store/surum-20261223/araclar
+jobs:
+  ios:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: xcode-27
+    timeout-minutes: 150
+    env:
+      IOS_BUILD_TARGET: device
+      IOS_REGISTERED_BUNDLE_ID: com.kovynelstudio.anlaezberle
+      IOS_APPLE_AUTH: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 11.25.0
+      - run: pnpm install --frozen-lockfile
+      - name: Tools on this machine
+        run: |
+          xcodebuild -version
+          xcrun simctl list devicetypes | grep -E "Pro Max|iPad Pro 13" || true
+          xcrun simctl list runtimes
+          java -version 2>&1 | head -1
+      - name: Native project
+        run: |
+          pnpm exec expo prebuild --platform ios --no-install
+          plutil -replace NSAppTransportSecurity -json '{"NSAllowsArbitraryLoads":true}' ios/*/Info.plist
+          cd ios && pod install
+      - name: Build for the simulator
+        run: |
+          cd ios
+          xcodebuild -workspace *.xcworkspace -scheme "$(basename *.xcworkspace .xcworkspace)" -configuration Release \
+            -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/dd" \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= \
+            > "$RUNNER_TEMP/xcodebuild.log" 2>&1 || { grep -E "error|\*\*" "$RUNNER_TEMP/xcodebuild.log" | tail -40; tail -40 "$RUNNER_TEMP/xcodebuild.log"; exit 1; }
+          ls -d "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/*.app
+      - name: Captures
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          export PATH="$HOME/.maestro/bin:$PATH"
+          pnpm exec tsx $TOOLS/yerel-akis.mts "$RUNNER_TEMP/akis" ios
+          nohup node $TOOLS/ornek-sunucu.mjs > "$RUNNER_TEMP/sunucu.log" 2>&1 &
+          APP=$(ls -d "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/*.app)
+          pick() { xcrun simctl list devicetypes | grep -E "$1" | grep -oE "com\.apple\.[A-Za-z0-9.-]+" | tail -1; }
+          one() {
+            local id; id=$(xcrun simctl create "Magaza $1" "$2")
+            xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b >/dev/null
+            xcrun simctl install "$id" "$APP"
+            xcrun simctl launch "$id" com.kovynelstudio.anlaezberle; sleep 15
+            $TOOLS/yerel-cekim.sh ios "$1" "$id" "$RUNNER_TEMP/akis" "$RUNNER_TEMP/ham"
+            xcrun simctl shutdown "$id"
+          }
+          one iphone-6.9 "$(pick 'iPhone [0-9]+ Pro Max')"
+          one ipad-13 "$(pick 'iPad Pro 13')"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ios-ham
+          path: ${{ runner.temp }}/ham
+          retention-days: 7
+  android:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 11.25.0
+      - run: pnpm install --frozen-lockfile
+      - name: Hardware acceleration and free disk space
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+      - name: Native project and build
+        env:
+          JAVA_OPTS: -Xmx4g
+        run: |
+          export JAVA_HOME=$JAVA_HOME_17_X64
+          pnpm exec expo prebuild --platform android --no-install
+          # The capture build talks to the stand-in service over plain HTTP.
+          sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml
+          cd android
+          ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --console=plain > "$RUNNER_TEMP/gradle.log" 2>&1 \
+            || { grep -nE "FAILED|error:|What went wrong" -A6 "$RUNNER_TEMP/gradle.log" | tail -60; exit 1; }
+          ls -la app/build/outputs/apk/release
+      - name: Captures
+        run: |
+          export JAVA_HOME=$JAVA_HOME_17_X64
+          export PATH="$HOME/.maestro/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          pnpm exec tsx $TOOLS/yerel-akis.mts "$RUNNER_TEMP/akis" android
+          nohup node $TOOLS/ornek-sunucu.mjs > "$RUNNER_TEMP/sunucu.log" 2>&1 &
+          yes | sdkmanager --install emulator platform-tools "system-images;android-35;google_apis;x86_64" > /dev/null
+          echo no | avdmanager create avd -n magaza -k "system-images;android-35;google_apis;x86_64" -d pixel_7 --force
+          printf 'hw.ramSize=4096\nhw.keyboard=yes\ndisk.dataPartition.size=6G\n' >> "${ANDROID_AVD_HOME:-$HOME/.android/avd}/magaza.avd/config.ini"
+          nohup emulator -avd magaza -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          timeout 400 adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done' || { tail -30 "$RUNNER_TEMP/emulator.log"; exit 1; }
+          adb root; sleep 5; adb wait-for-device
+          adb reverse tcp:55431 tcp:55431
+          for s in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $s 0; done
+          adb shell cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural || true
+          adb shell settings put secure show_ime_with_hard_keyboard 0
+          adb install app-release.apk 2>/dev/null || adb install android/app/build/outputs/apk/release/app-release.apk
+          adb shell settings put global sysui_demo_allowed 1
+          demo() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" > /dev/null; }
+          one() {
+            adb shell wm size "$2"; adb shell wm density "$3"; sleep 6
+            demo enter; demo clock -e hhmm 0941; demo battery -e level 100 -e plugged false
+            demo network -e wifi show -e level 4 -e fully true; demo network -e mobile show -e datatype none -e level 4 -e fully true
+            demo notifications -e visible false
+            $TOOLS/yerel-cekim.sh android "$1" emulator-5554 "$RUNNER_TEMP/akis" "$RUNNER_TEMP/ham"
+          }
+          adb shell monkey -p com.kovynelstudio.anlaezberle 1 > /dev/null; sleep 20
+          one play-telefon 1080x1956 420
+          one play-tablet-7 1080x1920 288
+          one play-tablet-10 1440x2560 288
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: android-ham
+          path: ${{ runner.temp }}/ham
+          retention-days: 7
