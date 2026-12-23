@@ -64,10 +64,10 @@ for (const language of ["tr", "en"] as const) {
   const t = texts[language];
   const folder = join(out, "akis", language);
   mkdirSync(folder, { recursive: true });
-  const flow = (name: string, steps: string[]) =>
+  const flow = (name: string, steps: string[], launch = true) =>
     writeFileSync(
       join(folder, `${name}.yaml`),
-      `appId: ${app}\n---\n- launchApp:\n    clearState: false\n    stopApp: true\n    permissions: { all: deny }\n- waitForAnimationToEnd:\n    timeout: 9000\n${steps.join("\n")}\n`,
+      `appId: ${app}\n---\n${launch ? "- launchApp:\n    clearState: false\n    stopApp: true\n    permissions: { all: deny }\n- waitForAnimationToEnd:\n    timeout: 9000\n" : ""}${steps.join("\n")}\n`,
     );
   // iOS asks before a link from outside opens the app.
   const go = (path: string) =>
@@ -88,19 +88,33 @@ for (const language of ["tr", "en"] as const) {
       const local = localizeQuestion(q, language, 74);
       return { question: local.question, answer: local.options[at]!.text };
     });
+  // The visible label comes first, the field with the same name second.
+  flow(
+    "giris",
+    [
+      tap(t.email, "\n    index: 1"),
+      `- inputText: "ornek@example.invalid"`,
+      tap(t.password, "\n    index: 1"),
+      `- inputText: "Ornek_Sunucu_1!"`,
+      // Back would leave the screen on Android, where no keyboard is shown.
+      ...(platform === "ios" ? ["- pressKey: Enter"] : []),
+      // The heading above the form has the same words as the button.
+      tap(exact(t.login), "\n    index: 1"),
+      `- runFlow:\n    when:\n      visible: "Not Now|Şimdi Değil"\n    commands:\n      - tapOn: "Not Now|Şimdi Değil"`,
+    ],
+    false,
+  );
+  // A slow machine shows the first "open in" question late; answer it once.
+  flow("isinma", [
+    go("/"),
+    `- tapOn:\n    text: "Open|Aç"\n    optional: true`,
+    "- waitForAnimationToEnd:\n    timeout: 5000",
+    `- tapOn:\n    text: "Open|Aç"\n    optional: true`,
+  ]);
   flow("main", [
     go("/online"),
-    // The visible label comes first, the field with the same name second.
-    wait(t.email),
-    tap(t.email, "\n    index: 1"),
-    `- inputText: "ornek@example.invalid"`,
-    tap(t.password, "\n    index: 1"),
-    `- inputText: "Ornek_Sunucu_1!"`,
-    // Back would leave the screen on Android, where no keyboard is shown.
-    ...(platform === "ios" ? ["- pressKey: Enter"] : []),
-    // The heading above the form has the same words as the button.
-    tap(exact(t.login), "\n    index: 1"),
-    `- runFlow:\n    when:\n      visible: "Not Now|Şimdi Değil"\n    commands:\n      - tapOn: "Not Now|Şimdi Değil"`,
+    // The session survives between sets, so the form may already be gone.
+    `- runFlow:\n    file: "giris.yaml"\n    when:\n      visible: ${y(t.email)}`,
     "- waitForAnimationToEnd:\n    timeout: 6000",
     shot("giris-sonrasi"),
     go("/journey"),

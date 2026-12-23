@@ -77,7 +77,6 @@ function Backdrop({ dark }: { dark: boolean }) {
       height="100%"
       viewBox="0 0 342 260"
       preserveAspectRatio="xMidYMax slice"
-      style={{ position: "absolute" }}
       aria-hidden
     >
       <Circle cx={171} cy={104} r={96} fill={dark ? "#3E3680" : "#FFF0B8"} />
@@ -137,7 +136,12 @@ export function Podium({
         backgroundColor: theme.dark ? "#241F52" : "#E9E3FF",
       }}
     >
-      <Backdrop dark={theme.dark} />
+      <View
+        pointerEvents="none"
+        style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }}
+      >
+        <Backdrop dark={theme.dark} />
+      </View>
       {shown.map((e) => {
         const place = (e.rank in metals ? e.rank : 3) as Place,
           metal = metals[place],
@@ -216,56 +220,57 @@ export function Podium({
           </Txt>
         );
         return (
-          <Tap
-            key={e.player.id}
-            fill={!stacked}
-            label={t("ranking.player.label", {
-              rank: e.rank,
-              name: e.player.name,
-              username: e.player.username,
-              xp: e.player.xp,
-            })}
-            onPress={() => onPlayer(e)}
-            style={
-              stacked
-                ? {
-                    flexDirection: "row",
+          // Each column keeps its own height, so every step stands on the floor.
+          <View key={e.player.id} style={stacked ? undefined : { flex: 1 }}>
+            <Tap
+              label={t("ranking.player.label", {
+                rank: e.rank,
+                name: e.player.name,
+                username: e.player.username,
+                xp: e.player.xp,
+              })}
+              onPress={() => onPlayer(e)}
+              style={
+                stacked
+                  ? {
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: 14,
+                      paddingBottom: 18,
+                    }
+                  : { alignItems: "center" }
+              }
+            >
+              {portrait}
+              {stacked ? (
+                <View style={{ flex: 1 }}>
+                  {name}
+                  {xp}
+                </View>
+              ) : (
+                <LinearGradient
+                  colors={metal.block}
+                  style={{
+                    alignSelf: "stretch",
+                    height: first ? 124 : place === 2 ? 98 : 88,
                     alignItems: "center",
-                    gap: 14,
-                    paddingBottom: 18,
-                  }
-                : { alignItems: "center" }
-            }
-          >
-            {portrait}
-            {stacked ? (
-              <View style={{ flex: 1 }}>
-                {name}
-                {xp}
-              </View>
-            ) : (
-              <LinearGradient
-                colors={metal.block}
-                style={{
-                  alignSelf: "stretch",
-                  height: first ? 124 : place === 2 ? 98 : 88,
-                  alignItems: "center",
-                  paddingTop: coin * 0.5 + 8,
-                  paddingHorizontal: 5,
-                  gap: 1,
-                  borderTopLeftRadius: 18,
-                  borderTopRightRadius: 18,
-                  borderTopWidth: 2.5,
-                  borderLeftWidth: 1.5,
-                  borderRightWidth: 1.5,
-                  borderColor: "#FFFFFF",
-                }}
-              >
-                {name}
-                {xp}
-              </LinearGradient>
-            )}
-          </Tap>
+                    paddingTop: coin * 0.5 + 8,
+                    paddingHorizontal: 5,
+                    gap: 1,
+                    borderTopLeftRadius: 18,
+                    borderTopRightRadius: 18,
+                    borderTopWidth: 2.5,
+                    borderLeftWidth: 1.5,
+                    borderRightWidth: 1.5,
+                    borderColor: "#FFFFFF",
+                  }}
+                >
+                  {name}
+                  {xp}
+                </LinearGradient>
+              )}
+            </Tap>
+          </View>
         );
       })}
     </View>
