@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import manifest from "../src/content/journey-v1.json";
+import { isEasyQuestion } from "../src/content/easy";
 import { puzzleKind } from "../src/content/puzzles";
 import { journeyQuestion } from "../src/content/puzzles/lookup";
 import { questions } from "../src/content/questions";
@@ -56,7 +57,7 @@ function complete(
   }
   return finishSession(s);
 }
-test("100 stages plan 940 approved bank questions and 60 puzzles, all distinct and independent", () => {
+test("100 distinct, independent stages start gently and grow harder", () => {
   assert.equal(questions.length, 3000);
   assert.equal(manifest.version, 1);
   assert.equal(manifest.stages.length, 100);
@@ -69,10 +70,24 @@ test("100 stages plan 940 approved bank questions and 60 puzzles, all distinct a
     assert.equal(s.questionIds.length, 10);
     const keys = s.questionIds.flatMap((id) => {
       const q = journeyQuestion(id)!;
-      if (!puzzleKind(id)) assert.equal(q.reviewStatus, "approved");
+      if (!puzzleKind(id) && !isEasyQuestion(id))
+        assert.equal(q.reviewStatus, "approved");
       return selectionConceptKeys(q);
     });
     assert.equal(keys.length, new Set(keys).size);
+    const level = (d: string) =>
+      s.questionIds.filter((id) => journeyQuestion(id)!.difficulty === d)
+        .length;
+    // New everyday questions and easy puzzles: at least half up to stage 50.
+    if (s.id <= 50) {
+      assert(
+        s.questionIds.filter((id) => isEasyQuestion(id) || puzzleKind(id))
+          .length >= 5,
+        `stage ${s.id}`,
+      );
+      assert.equal(level("hard"), 0, `stage ${s.id}`);
+    }
+    if (s.id <= 20) assert.equal(level("easy"), 10, `stage ${s.id}`);
   }
   assert.equal(journeyStage(0), undefined);
   assert.equal(journeyStage(101), undefined);

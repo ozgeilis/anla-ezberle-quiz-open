@@ -41,7 +41,7 @@ export const easyQuestions: readonly EasyQuestion[] = rows.map((row) => {
     reviewStatus: "draft",
     reviewNotes: "",
     updatedAt: "2026-12-23",
-    conceptGroup: row.id,
+    conceptGroup: row.concept!,
   };
 });
 export const easyById: ReadonlyMap<string, EasyQuestion> = new Map(

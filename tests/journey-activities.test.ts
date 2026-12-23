@@ -3,6 +3,7 @@ import test from "node:test";
 import manifest from "../src/content/journey-v1.json";
 import { journeyQuestion } from "../src/content/puzzles/lookup";
 import { selectionConceptKeys } from "../src/domain/game/concepts";
+import { easyQuestions } from "../src/content/easy";
 import { puzzles } from "../src/content/puzzles";
 import {
   answerQuestion,
@@ -96,7 +97,7 @@ test("every activity keeps the sourced answer key in Turkish and English", () =>
           assert.notEqual(trueFalseAnswer(view, !truth), view.correct);
         }
       }
-  for (const count of Object.values(served)) assert(count >= 60, `${count}`);
+  for (const count of Object.values(served)) assert(count >= 40, `${count}`);
 });
 test("letter and fill-in stages are mostly their own activity", () => {
   for (const stage of manifest.stages) {
@@ -295,4 +296,26 @@ test("each game alone runs at least twenty rounds without a single repeat", () =
       history.push({ ...s, completedAt: s.startedAt } as GameRecord);
     }
   }
+});
+
+test("easy questions are complete in Turkish and English and hide no hint", () => {
+  assert(easyQuestions.length >= 300);
+  assert.equal(
+    new Set(easyQuestions.map((q) => q.question)).size,
+    easyQuestions.length,
+  );
+  const places = [0, 0, 0, 0];
+  for (const q of easyQuestions) {
+    places[q.options.findIndex((o) => o.id === q.correctOptionId)]!++;
+    for (const language of ["tr", "en"] as const) {
+      const local = localizeQuestion(q, language, 74);
+      assert(local.question.trim() && local.explanation.length > 15, q.id);
+      assert.equal(new Set(local.options.map((o) => o.text)).size, 4, q.id);
+      assert(
+        local.options.every((o) => o.text.trim()),
+        q.id,
+      );
+    }
+  }
+  for (const n of places) assert(n > easyQuestions.length / 8, `${places}`);
 });

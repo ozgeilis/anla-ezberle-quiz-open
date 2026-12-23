@@ -37,8 +37,17 @@ const answer = (q: Question) =>
   q.options.find((o) => o.id === q.correctOptionId)!.text;
 const effort = (q: Question) =>
   q.question.length + q.options.reduce((sum, o) => sum + o.text.length, 0) / 2;
+/** Short ones first, with enough noise to mix the subjects. */
+const noise = (id: string) => {
+  let n = hashText(id);
+  n = Math.imul(n ^ (n >>> 15), 2246822507);
+  n = Math.imul(n ^ (n >>> 13), 3266489909);
+  return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+};
 const mixed = (list: readonly Question[]) =>
-  [...list].sort((a, b) => hashText(a.id) - hashText(b.id));
+  [...list].sort(
+    (a, b) => effort(a) + noise(a.id) * 60 - (effort(b) + noise(b.id) * 60),
+  );
 const bank = playableQuestions("production");
 // The shortest, plainest questions of each level come first.
 const byEffort = (level: string) =>
@@ -63,6 +72,10 @@ const fits = (q: Question, activity: string) =>
     };
     return activity === "word" ? wordEligible(view) : !!blankSentence(view);
   });
+/** Facts already placed anywhere on the journey. */
+const placed = new Set<string>();
+const factKeys = (q: Question) =>
+  selectionConceptKeys(q).filter((k) => !k.startsWith("template:"));
 const chosen = new Map<number, Question[]>();
 const take = (stage: number, kind: Kind, count: number, activity: string) => {
   const own = chosen.get(stage) ?? [];
@@ -73,6 +86,7 @@ const take = (stage: number, kind: Kind, count: number, activity: string) => {
     const ok = (q: Question, limit: number) =>
       own.filter((o) => o.categoryId === q.categoryId).length < limit &&
       !answers.has(answer(q)) &&
+      factKeys(q).every((k) => !placed.has(k)) &&
       selectionConceptKeys(q).every((k) => !keys.has(k));
     const pool = pools[kind];
     const next =
@@ -82,6 +96,7 @@ const take = (stage: number, kind: Kind, count: number, activity: string) => {
     assert(next, `${stage}: no ${kind} left`);
     pool.splice(pool.indexOf(next), 1);
     own.push(next);
+    factKeys(next).forEach((k) => placed.add(k));
   }
 };
 const quota = (stage: number) => curve[Math.ceil(stage / 10) - 1]!;
@@ -130,12 +145,25 @@ for (const stage of manifest.stages) {
     used.add(next.question);
     return next.id;
   };
-  const p = (["match", "order", "match", "match", "order", "match"] as const).map(
-    puzzle,
-  );
+  const p = (
+    (stage.id <= 50
+      ? ["match", "order", "match", "match", "order", "match"]
+      : ["match", "order", "match", "order", "match", "order"]) as (
+      "match" | "order"
+    )[]
+  ).map(puzzle);
   const w = own.map((q) => q.id);
   stage.questionIds = [
-    p[0]!, w[0]!, p[1]!, w[1]!, p[2]!, w[2]!, p[3]!, p[4]!, w[3]!, p[5]!,
+    p[0]!,
+    w[0]!,
+    p[1]!,
+    w[1]!,
+    p[2]!,
+    w[2]!,
+    p[3]!,
+    p[4]!,
+    w[3]!,
+    p[5]!,
   ];
 }
 const all = manifest.stages.flatMap((s) => s.questionIds);
@@ -145,7 +173,11 @@ const known = new Map([...bank, ...puzzles].map((q) => [q.id, q.difficulty]));
 for (let i = 0; i < 100; i += 10) {
   const count: Record<string, number> = {};
   for (const id of all.slice(i * 10, i * 10 + 100)) {
-    const key = id.startsWith("ez-") ? "everyday" : id.startsWith("pz-") ? `puzzle-${known.get(id)}` : known.get(id)!;
+    const key = id.startsWith("ez-")
+      ? "everyday"
+      : id.startsWith("pz-")
+        ? `puzzle-${known.get(id)}`
+        : known.get(id)!;
     count[key] = (count[key] ?? 0) + 1;
   }
   console.log(`${i + 1}-${i + 10}`, JSON.stringify(count));

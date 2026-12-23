@@ -4,6 +4,7 @@
 // its wrong options, and its English names, from the pool of the same kind.
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
+import { questionById } from "../src/content/questions";
 import { hashText } from "../src/domain/journey/activities";
 const read = (name: string) =>
   readFileSync(`docs/easy/${name}`, "utf8")
@@ -21,6 +22,9 @@ const shuffled = <T>(list: readonly T[], key: string) =>
     .map((value, i) => ({ value, rank: hashText(`${key}:${i}`) }))
     .sort((a, b) => a.rank - b.rank)
     .map((e) => e.value);
+const same = new Map(
+  read("same-as.txt").map((line) => line.split("=") as [string, string]),
+);
 const ids = new Set<string>();
 const rows = read("questions.txt").map((line) => {
   const cells = line.split("|");
@@ -53,6 +57,9 @@ const rows = read("questions.txt").map((line) => {
   return {
     id,
     category: categories[category as keyof typeof categories],
+    concept: same.has(id!)
+      ? questionById.get(same.get(id!)!)!.conceptGroup
+      : id,
     correct: order.indexOf(0),
     tr: [question, explanation, ...order.map((i) => tr[i])],
     en: [enQuestion, enExplanation, ...order.map((i) => en[i])],

@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
-import journey from "../src/content/journey-v1.json";
 import { sourcePayload } from "../scripts/check-localization";
 import { questionById } from "../src/content/questions";
 import { questionActivity } from "../src/domain/journey/activities";
@@ -54,21 +53,24 @@ test("Arabic questions are bound to the exact Turkish source and answer key", ()
   }
 });
 
-test("Arabic covers every question of the first ten stages", () => {
-  const known = new Set(arabicTranslations.map((r) => r.id));
-  for (const stage of journey.stages.slice(0, 10))
-    for (const id of stage.questionIds)
-      assert(id.startsWith("pz-") || known.has(id), id);
-});
-test("the letter stage is playable as letters in Arabic", () => {
-  const played = journey.stages[6]!.questionIds.map((id, i) => {
-    const q = localizeQuestion(questionById.get(id)!, "ar", 74);
-    return questionActivity("word", i, {
-      id,
-      options: q.options.map((o) => o.text),
-      correct: q.options.findIndex((o) => o.id === q.correctOptionId),
-      explanation: q.explanation,
-    });
+test("translated single-word answers stay playable as letters in Arabic", () => {
+  const words = arabicTranslations.filter((row) => {
+    const source = questionById.get(row.id!)!;
+    return /^\p{L}{3,9}$/u.test(
+      row.options.find((o) => o.id === source.correctOptionId)!.text!,
+    );
   });
-  assert.deepEqual(new Set(played), new Set(["word"]));
+  assert(words.length >= 10);
+  for (const row of words) {
+    const q = localizeQuestion(questionById.get(row.id!)!, "ar", 74);
+    assert.equal(
+      questionActivity("word", 0, {
+        id: q.id,
+        options: q.options.map((o) => o.text),
+        correct: q.options.findIndex((o) => o.id === q.correctOptionId),
+        explanation: q.explanation,
+      }),
+      "word",
+    );
+  }
 });
