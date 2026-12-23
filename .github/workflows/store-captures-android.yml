@@ -85,13 +85,13 @@ jobs:
           demo() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" > /dev/null; }
           one() {
             adb shell wm size "$2"; adb shell wm density "$3"; sleep 6
-            demo enter; demo clock -e hhmm 0941; demo battery -e level 100 -e plugged false
-            demo network -e wifi show -e level 4 -e fully true; demo network -e mobile show -e datatype none -e level 4 -e fully true
+            demo exit; sleep 1; demo enter; demo clock -e hhmm 0941; demo battery -e level 100 -e plugged false
+            demo network -e wifi show -e level 4 -e fully true; demo network -e mobile hide
             demo notifications -e visible false
             $TOOLS/yerel-cekim.sh android "$1" emulator-5554 "$RUNNER_TEMP/akis" "$RUNNER_TEMP/ham"
           }
           adb shell monkey -p com.kovynelstudio.anlaezberle 1 > /dev/null; sleep 20
-          one play-telefon 1080x1956 420
+          one play-telefon 1080x1956 380
           one play-tablet-7 1080x1920 288
           one play-tablet-10 1440x2560 288
           grep -c . "$RUNNER_TEMP/sunucu.log"; tail -5 "$RUNNER_TEMP/sunucu.log"
