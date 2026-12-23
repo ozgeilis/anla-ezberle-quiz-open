@@ -1,17 +1,17 @@
 import { StyleSheet } from "react-native";
-import { colors as c, radius, shadows, space } from "../../theme/tokens";
+import { radius, shadows, space } from "../../theme/tokens";
 export const s = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 8 },
   card: {
     borderRadius: radius.card,
     padding: space.lg,
-    borderWidth: 1,
+    borderWidth: 1.5,
     boxShadow: shadows.card,
   },
   button: {
-    minHeight: 48,
-    borderRadius: radius.lg,
-    borderWidth: 1,
+    minHeight: 54,
+    borderRadius: 27,
+    borderWidth: 1.5,
     overflow: "hidden",
     boxShadow: shadows.button,
     marginVertical: 0,
@@ -19,7 +19,7 @@ export const s = StyleSheet.create({
   buttonContent: {
     paddingHorizontal: space.lg,
     paddingVertical: space.sm,
-    minHeight: 46,
+    minHeight: 51,
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
@@ -40,7 +40,7 @@ export const s = StyleSheet.create({
     borderRadius: 20,
     paddingHorizontal: 10,
     paddingVertical: 5,
-    backgroundColor: c.paleGold,
+    backgroundColor: "#6A48F0",
   },
   backdrop: {
     flex: 1,

@@ -7,6 +7,7 @@ import {
   colors as c,
   fonts,
   displayFonts,
+  scholarlyFonts,
   typography,
   useTheme,
 } from "../../theme/tokens";
@@ -59,11 +60,11 @@ export function Txt({
       maxFontSizeMultiplier={maxFontSizeMultiplier ?? (size >= 22 ? 1.4 : 2)}
       style={[
         {
-          fontFamily:
-            !needsBodyGlyphs(children) &&
-            (face === "display" ||
-              (face !== "body" &&
-                (size >= 24 || props.accessibilityRole === "header")))
+          fontFamily: needsBodyGlyphs(children)
+            ? scholarlyFonts[weight]
+            : face === "display" ||
+                (face !== "body" &&
+                  (size >= 24 || props.accessibilityRole === "header"))
               ? displayFonts[
                   weight === "bold" || weight === "heavy" ? "bold" : "semibold"
                 ]

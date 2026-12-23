@@ -10,6 +10,7 @@ import React, { useEffect, useState } from "react";
 import { Platform, Share, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Button, Chip, Dialog, TextAction, Txt } from "../../components/ui";
+import { LevelUpCard } from "../results/LevelUpCard";
 import { ResultExperience } from "../results/ResultExperience";
 import { formatTime, stats } from "../../domain/game/engine";
 import { progress } from "../../domain/scoring/progress";
@@ -146,12 +147,10 @@ export function ResultsScreen() {
         onHome={home}
       >
         {levelUp && (
-          <Chip icon="star">
-            {t("result.levelUp", {
-              level: progress(data.games).level,
-              title: localizedPlayerTitle(progress(data.games).level, language),
-            })}
-          </Chip>
+          <LevelUpCard
+            level={progress(data.games).level}
+            title={localizedPlayerTitle(progress(data.games).level, language)}
+          />
         )}
         {result.stage && (
           <Chip icon="award">
@@ -193,8 +192,12 @@ export function ResultsScreen() {
           )}
         <Button
           title={t(result.journey ? "journey.retry" : "result.replay")}
-          variant="mustard"
-          icon="play"
+          variant={
+            result.journey && journeyStars(summary.correct) > 0
+              ? "outline"
+              : "mustard"
+          }
+          icon={result.journey ? "rotate-ccw" : "play"}
           disabled={saving || !saved}
           onPress={() => exit(replay)}
         />

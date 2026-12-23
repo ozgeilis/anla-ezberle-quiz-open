@@ -2,28 +2,28 @@
  * İslami Quiz brand palette. Keys are kept stable so every existing screen
  * resolves to the new brand values; legacy names map to their closest role.
  *
- * Emerald #007B81 / #007B81, deep teal #152138, warm gold #F3C754.
- * Light canvas #F8F9FE and dark card #24324B. Semantic foregrounds
+ * Emerald #00827D, deep navy #111C36, warm gold #FFC533.
+ * Light canvas #F8F9FE and dark card #22314F. Semantic foregrounds
  * remain contrast-tested; accent colour is never the only state indicator.
  */
 export const brandColors = {
-  deepGreen: "#007B81",
-  dark: "#152138",
-  green: "#007B81",
-  gold: "#F3C754",
+  deepGreen: "#00827D",
+  dark: "#111C36",
+  green: "#00827D",
+  gold: "#FFC533",
   softGold: "#F7E6AE",
   lightBg: "#F8F9FE",
   surface: "#FFFFFF",
-  darkSurface: "#24324B",
-  text: "#1C2940",
+  darkSurface: "#22314F",
+  text: "#101B33",
   /** Brand #697771 darkened slightly: the original is 4.3:1 on #F7F6F2 (fails AA). */
-  textMuted: "#59686D",
-  divider: "#DEE3EF",
+  textMuted: "#4A5670",
+  divider: "#C8D0E3",
   /** Text-safe gold for light surfaces (≥4.5:1 on white). */
-  goldInk: "#71521C",
+  goldInk: "#6B4700",
   success: "#12654F",
   successDark: "#8FD9BB",
-  danger: "#B2453C",
+  danger: "#BC3228",
   dangerDark: "#FFB2A7",
 } as const;
 
@@ -63,9 +63,9 @@ export const colors = {
   deepTeal: brandColors.deepGreen,
   softCoral: "#D99A8C",
   warmWhite: brandColors.surface,
-  softMint: "#E7F5F3",
-  softRose: "#F8ECE9",
-  softViolet: "#EFEDFF",
+  softMint: "#D8F2EE",
+  softRose: "#FFE5DD",
+  softViolet: "#E6E0FF",
   mustard: brandColors.gold,
   dailyRed: "#8E3B2E",
   dailyOrange: "#9A6424",
@@ -79,27 +79,49 @@ export function themePalette(dark: boolean) {
     card: dark ? brandColors.darkSurface : brandColors.surface,
     text: dark ? colors.nightText : brandColors.text,
     muted: dark ? colors.nightMuted : brandColors.textMuted,
-    border: dark ? "#3E4F68" : brandColors.divider,
+    border: dark ? "#4C6088" : brandColors.divider,
     /** Quiet inset surface (grouped rows, inputs, tracks). */
-    panel: dark ? "#1D2B43" : "#F0F1FA",
-    goldSurface: dark ? "#3B3927" : "#F5ECD5",
+    panel: dark ? "#1A2747" : "#EAEDF9",
+    goldSurface: dark ? "#46401F" : "#FFEFC4",
     goldInk: dark ? brandColors.softGold : brandColors.goldInk,
     goldBorder: dark ? "#8F7A49" : brandColors.gold,
     accent: dark ? colors.tealLight : brandColors.green,
-    mintSurface: dark ? "#1C3C48" : colors.softMint,
+    mintSurface: dark ? "#12454F" : colors.softMint,
     roseSurface: dark ? "#3A2A25" : colors.softRose,
-    violetSurface: dark ? "#302D4C" : colors.softViolet,
+    violetSurface: dark ? "#38326A" : colors.softViolet,
     success: dark ? brandColors.successDark : brandColors.success,
     danger: dark ? brandColors.dangerDark : brandColors.danger,
     pattern: dark ? colors.tealLight : brandColors.green,
     /** Primary action fill and its foreground. */
-    primary: dark ? "#A1DADF" : brandColors.deepGreen,
+    primary: dark ? "#7FDEE0" : brandColors.deepGreen,
     onPrimary: dark ? brandColors.dark : brandColors.surface,
     /** Answer feedback surfaces. */
     successSurface: dark ? "#173F2C" : "#E5F2EA",
     dangerSurface: dark ? "#45231F" : "#F8E7E4",
-    track: dark ? "#3E4F68" : "#E3E6E1",
+    track: dark ? "#4C6088" : "#D5DCEB",
   };
+}
+/** Vivid action fills. White bold labels sit on the darker middle of each. */
+export const actionGradients = {
+  teal: ["#08A99B", "#007C78"],
+  coral: ["#FF7A5C", "#E8402E"],
+  sun: ["#FFD450", "#FFAE17"],
+  violet: ["#7D5CFF", "#5231D6"],
+} as const;
+/** Saturated tiles for the home actions; ink stays AA on its own fill. */
+export function homeTile(
+  tone: "teal" | "coral" | "blue" | "violet" | "gold",
+  dark: boolean,
+) {
+  const tones = {
+    teal: ["#CFF1EC", "#2FA9A3", "#06474C", "#0F4650", "#3FA7A6", "#D5F7F3"],
+    coral: ["#FFDCCF", "#F58A6C", "#6B2312", "#55302F", "#D97A62", "#FFE3DA"],
+    blue: ["#D6E6FF", "#6A9BEA", "#17376F", "#213F70", "#6A9BEA", "#E0ECFF"],
+    violet: ["#E2DAFF", "#8E78E6", "#3A2A86", "#3B3473", "#8E78E6", "#EAE4FF"],
+    gold: ["#FFEBAF", "#EDB022", "#5A3B00", "#4D421B", "#D9A932", "#FFF0C4"],
+  }[tone];
+  const [fill, edge, ink] = dark ? tones.slice(3) : tones;
+  return { fill: fill!, edge: edge!, ink: ink! };
 }
 export type ThemePalette = ReturnType<typeof themePalette>;
 
@@ -114,13 +136,13 @@ export function homePalette(dark: boolean) {
     score: dark
       ? ([brandColors.darkSurface, brandColors.darkSurface] as const)
       : ([brandColors.surface, brandColors.surface] as const),
-    scoreBorder: dark ? "#3E4F68" : brandColors.divider,
+    scoreBorder: dark ? "#4C6088" : brandColors.divider,
     scoreInk: dark ? colors.nightText : brandColors.text,
     scoreIcon: dark ? colors.tealLight : brandColors.green,
     badges: dark
       ? ([brandColors.darkSurface, brandColors.darkSurface] as const)
       : ([brandColors.surface, brandColors.surface] as const),
-    badgeBorder: dark ? "#3E4F68" : brandColors.divider,
+    badgeBorder: dark ? "#4C6088" : brandColors.divider,
     badgeInk: dark ? colors.nightText : brandColors.text,
     badgeIcon: dark ? brandColors.softGold : brandColors.goldInk,
     nav: dark ? brandColors.darkSurface : brandColors.surface,

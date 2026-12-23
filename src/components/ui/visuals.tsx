@@ -129,7 +129,7 @@ export function IllustratedPanel({
       style={{
         borderRadius: radius.lg,
         overflow: "hidden",
-        borderWidth: 1,
+        borderWidth: 1.5,
         borderColor: c.teal,
         padding: compact ? 18 : 22,
         minHeight,

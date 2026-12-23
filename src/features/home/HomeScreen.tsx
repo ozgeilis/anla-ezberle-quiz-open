@@ -40,7 +40,7 @@ export function HomeScreen() {
           paddingHorizontal: 24,
           paddingTop: 12,
           paddingBottom: 24,
-          gap: 8,
+          gap: 12,
         }}
       >
         <HomeTopBar />
@@ -59,42 +59,41 @@ export function HomeScreen() {
               router.push("/quiz");
           }}
         />
-        <Button
-          title={t("nav.categories")}
-          accessibilityLabel={t("home.choose")}
-          icon="grid"
-          variant="outline"
-          onPress={() => router.push("/categories")}
-        />
-        <View style={{ gap: 20 }}>
-          <HomeActionCard
-            id="daily"
-            title={t("home.daily")}
-            icon="calendar"
-            description={
-              daily
-                ? t("home.daily.completed", { score: stats(daily).score })
-                : t("home.daily.start")
-            }
-            label={daily ? t("home.daily.review") : t("home.daily.label")}
-            onPress={() => {
-              if (daily)
-                router.push({
-                  pathname: "/ranking",
-                  params: { section: "personal" },
-                });
-              else if (start("daily")) router.push("/quiz");
+        <View style={{ gap: 22, marginTop: 10 }}>
+          <View
+            style={{
+              flexDirection: fontScale > 1.3 ? "column" : "row",
+              gap: 12,
             }}
-          />
+          >
+            <HomeActionCard
+              id="daily"
+              title={t("home.daily")}
+              icon="calendar"
+              description={
+                daily
+                  ? t("home.daily.completed", { score: stats(daily).score })
+                  : undefined
+              }
+              label={daily ? t("home.daily.review") : t("home.daily.label")}
+              onPress={() => {
+                if (daily)
+                  router.push({
+                    pathname: "/ranking",
+                    params: { section: "personal" },
+                  });
+                else if (start("daily")) router.push("/quiz");
+              }}
+            />
+            <HomeActionCard
+              id="social"
+              title={t("home.social")}
+              icon="users"
+              label={t("home.social")}
+              onPress={() => router.push("/live")}
+            />
+          </View>
           <HomeTopics />
-          <HomeActionCard
-            id="social"
-            title={t("home.social")}
-            icon="users"
-            description={t("premium.social.title")}
-            label={t("home.social")}
-            onPress={() => router.push("/live")}
-          />
           <View style={{ gap: 8 }}>
             <Txt size={18} weight="semibold" accessibilityRole="header">
               {t("home.progress")}

@@ -86,7 +86,7 @@ export function QuestionCountdown({
           r={38}
           fill={theme.card}
           stroke={theme.track}
-          strokeWidth={5}
+          strokeWidth={7}
         />
         <Circle
           cx={44}
@@ -94,7 +94,7 @@ export function QuestionCountdown({
           r={38}
           fill="none"
           stroke={ink}
-          strokeWidth={5}
+          strokeWidth={7}
           strokeLinecap="round"
           strokeDasharray={`${2 * Math.PI * 38}`}
           strokeDashoffset={
@@ -114,44 +114,28 @@ export function QuestionCountdown({
           right: diameter * 0.14,
           alignItems: "center",
           justifyContent: "center",
-          gap: 1,
         }}
       >
         <Txt
-          size={9}
-          weight="semibold"
-          color={theme.muted}
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.75}
-          maxFontSizeMultiplier={1.4}
-          style={{
-            width: "100%",
-            textAlign: "center",
-            lineHeight: 13,
-            includeFontPadding: false,
-          }}
-        >
-          {stopped ? t("quiz.timer.locked") : t("quiz.timer.title")}
-        </Txt>
-        <Txt
-          size={23}
+          size={30}
           face="display"
-          weight="semibold"
+          weight="bold"
           color={ink}
           tabular
           numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.75}
           maxFontSizeMultiplier={1.4}
-          style={{
-            width: "100%",
-            textAlign: "center",
-            lineHeight: 31,
-            includeFontPadding: false,
-          }}
+          style={{ lineHeight: 33, includeFontPadding: false }}
         >
-          00:{String(seconds).padStart(2, "0")}
+          {seconds}
+        </Txt>
+        <Txt
+          size={12}
+          weight="bold"
+          numberOfLines={1}
+          maxFontSizeMultiplier={1.4}
+          style={{ lineHeight: 14, includeFontPadding: false }}
+        >
+          {t("quiz.timer.unit")}
         </Txt>
       </View>
     </View>

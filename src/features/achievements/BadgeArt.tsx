@@ -4,6 +4,12 @@ import { Icon, Txt } from "../../components/ui";
 import { gameArt } from "../../components/game/GameIllustration";
 import type { BadgeDefinition } from "../../domain/achievements/catalog";
 import { useTheme } from "../../theme/tokens";
+/** Measured centres of the three pins, in units of the sheet height. */
+const pins = [
+  { center: 0.65, zoom: 0.88 },
+  { center: 1.691, zoom: 1.04 },
+  { center: 2.568, zoom: 1.04 },
+];
 /** Approved three-pin family mapped to existing catalogue groups; IDs/rules unchanged. */
 export function BadgeArt({
   badge,
@@ -27,6 +33,7 @@ export function BadgeArt({
             : badge.icon === "compass"
               ? 1
               : 2;
+  const pin = pins[index]!;
   return (
     <View
       accessible={false}
@@ -49,9 +56,10 @@ export function BadgeArt({
           accessible={false}
           style={{
             position: "absolute",
-            left: -index * size,
-            width: size * 3,
-            height: size,
+            left: size / 2 - pin.center * size * pin.zoom,
+            top: (size - size * pin.zoom) / 2,
+            width: size * 3 * pin.zoom,
+            height: size * pin.zoom,
           }}
         />
       </View>

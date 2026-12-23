@@ -5,13 +5,8 @@ import { Tabs } from "expo-router";
 import type { BottomTabBarProps } from "expo-router/js-tabs";
 import { tr } from "../../localization/tr";
 import { Icon, Tap } from "../../components/ui";
-import {
-  colors as c,
-  fonts,
-  homePalette,
-  shadows,
-  useTheme,
-} from "../../theme/tokens";
+import { TrailGlyph, TrophyGlyph } from "../../features/journey/JourneyIcons";
+import { fonts, homePalette, shadows, useTheme } from "../../theme/tokens";
 
 function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const theme = useTheme();
@@ -43,6 +38,7 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
         const route = state.routes.find((r) => r.name === name);
         if (!route) return null;
         const active = state.routes[state.index]?.key === route.key;
+        const ink = active ? theme.accent : theme.muted;
         return (
           <View key={route.key} style={{ flex: 1, minWidth: 0 }}>
             <Tap
@@ -69,18 +65,20 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                 backgroundColor: "transparent",
               }}
             >
-              <Icon
-                name={tab.icon}
-                size={20}
-                color={active ? theme.accent : theme.muted}
-              />
+              {name === "journey" ? (
+                <TrailGlyph size={22} color={ink} />
+              ) : name === "ranking" ? (
+                <TrophyGlyph size={22} color={ink} />
+              ) : (
+                <Icon name={tab.icon} size={21} color={ink} />
+              )}
               <Text
                 maxFontSizeMultiplier={1.15}
                 numberOfLines={1}
                 adjustsFontSizeToFit
                 minimumFontScale={0.9}
                 style={{
-                  fontFamily: fonts[active ? "semibold" : "medium"],
+                  fontFamily: fonts[active ? "bold" : "medium"],
                   fontSize: 11,
                   lineHeight: 14,
                   textAlign: "center",
@@ -89,19 +87,6 @@ function PremiumTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
               >
                 {label}
               </Text>
-              {active && (
-                <View
-                  pointerEvents="none"
-                  style={{
-                    position: "absolute",
-                    bottom: 0,
-                    width: 18,
-                    height: 3,
-                    borderRadius: 2,
-                    backgroundColor: c.coral,
-                  }}
-                />
-              )}
             </Tap>
           </View>
         );

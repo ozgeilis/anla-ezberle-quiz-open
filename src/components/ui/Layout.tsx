@@ -11,8 +11,8 @@ export function Chip({
 }: React.PropsWithChildren<{ icon?: IconName; style?: StyleProp<ViewStyle> }>) {
   return (
     <View style={[s.chip, style]}>
-      {icon && <Icon name={icon} color={c.darkGold} size={13} />}
-      <Txt size={12} weight="semibold" color={c.darkGold}>
+      {icon && <Icon name={icon} color="#FFD450" size={14} />}
+      <Txt size={13} weight="bold" color={c.white}>
         {children}
       </Txt>
     </View>

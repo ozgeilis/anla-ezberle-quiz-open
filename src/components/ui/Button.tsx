@@ -9,6 +9,8 @@ import {
 } from "../../theme/tokens";
 import { Tap } from "./Pressable";
 import { Icon, IconName, Txt } from "./primitives";
+import { LinearGradient } from "expo-linear-gradient";
+import { actionGradients } from "../../theme/palette";
 import { s } from "./styles";
 export function Button({
   title,
@@ -73,7 +75,7 @@ export function Button({
   const fill_ = disabled
     ? theme.panel
     : variant === "coral"
-      ? "#FF8C74"
+      ? "#FF7557"
       : goldAction
         ? brandColors.gold
         : variant === "danger"
@@ -81,8 +83,8 @@ export function Button({
           : theme.primary;
   const textColor = disabled
     ? theme.muted
-    : variant === "coral"
-      ? "#222D3E"
+    : variant === "coral" || variant === "green" || variant === "blue"
+      ? c.white
       : variant === "outline"
         ? theme.text
         : goldAction
@@ -90,6 +92,15 @@ export function Button({
           : variant === "danger"
             ? c.white
             : theme.onPrimary;
+  const gradient = disabled
+    ? null
+    : variant === "coral"
+      ? actionGradients.coral
+      : goldAction
+        ? actionGradients.sun
+        : variant === "green" || variant === "blue"
+          ? actionGradients.teal
+          : null;
   const content = (
     <View
       style={[
@@ -128,8 +139,8 @@ export function Button({
         ))
       )}
       <Txt
-        weight="semibold"
-        size={compact ? 13 : typeScale.action}
+        weight="bold"
+        size={compact ? 14 : typeScale.action}
         color={textColor}
         style={{ flexShrink: 1, textAlign: "center" }}
       >
@@ -169,6 +180,13 @@ export function Button({
         compact && { minHeight: 44, borderRadius: 16 },
       ]}
     >
+      {gradient && (
+        <LinearGradient
+          colors={gradient}
+          pointerEvents="none"
+          style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }}
+        />
+      )}
       {content}
     </Tap>
   );
@@ -194,7 +212,7 @@ export function IconButton({
         {
           backgroundColor: light ? "rgba(255,255,255,0.1)" : theme.card,
           borderColor: light ? "rgba(255,255,255,0.18)" : theme.border,
-          borderWidth: 1,
+          borderWidth: 1.5,
         },
       ]}
     >

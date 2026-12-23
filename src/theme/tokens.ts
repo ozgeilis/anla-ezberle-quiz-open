@@ -12,15 +12,23 @@ export {
 export type { ThemePalette } from "./palette";
 /** Shared Turkish/English body typography; display roles use Outfit. */
 export const fonts = {
-  regular: "Jakarta_400",
-  medium: "Jakarta_500",
-  semibold: "Jakarta_600",
-  bold: "Jakarta_700",
-  heavy: "Jakarta_700",
+  regular: "Figtree_500",
+  medium: "Figtree_600",
+  semibold: "Figtree_700",
+  bold: "Figtree_800",
+  heavy: "Figtree_800",
 } as const;
 export const displayFonts = {
-  semibold: "Outfit_600",
-  bold: "Outfit_700",
+  semibold: "Figtree_700",
+  bold: "Figtree_800",
+} as const;
+/** Covers scholarly transliteration glyphs that the interface family lacks. */
+export const scholarlyFonts = {
+  regular: "Jakarta_500",
+  medium: "Jakarta_500",
+  semibold: "Jakarta_700",
+  bold: "Jakarta_700",
+  heavy: "Jakarta_700",
 } as const;
 export const radius = {
   sm: 10,
@@ -69,7 +77,7 @@ export const typeScale = {
   caption: 12,
   body: 15,
   option: 16,
-  action: 16,
+  action: 18,
   section: 18,
   question: 21,
   score: 36,
@@ -77,8 +85,8 @@ export const typeScale = {
 export const shadows = {
   card: "none",
   answer: "none",
-  button: "0px 4px 12px rgba(5, 44, 39, 0.16)",
-  goldButton: "0px 4px 12px rgba(5, 44, 39, 0.16)",
+  button: "0px 6px 14px rgba(3, 60, 70, 0.30)",
+  goldButton: "0px 5px 12px rgba(86, 56, 0, 0.24)",
   reward: "0px 4px 16px rgba(5, 44, 39, 0.10)",
   selected: `0px 0px 0px 2px ${brandColors.green}`,
   categorySelected: `0px 0px 0px 2px ${brandColors.green}`,

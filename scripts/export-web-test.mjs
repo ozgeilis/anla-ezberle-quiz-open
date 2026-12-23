@@ -108,12 +108,12 @@ if (result.status === 0) {
   };
   visit("dist/assets/node_modules");
   const expectedFonts = [
-    "plusjakartasans-400",
+    "figtree-500",
+    "figtree-600",
+    "figtree-700",
+    "figtree-800",
     "plusjakartasans-500",
-    "plusjakartasans-600",
     "plusjakartasans-700",
-    "outfit-600",
-    "outfit-700",
     "Feather",
   ];
   const fontPaths = [];
@@ -145,13 +145,13 @@ if (result.status === 0) {
     expectedFonts.some((font) => !exportedFonts.includes(font))
   )
     throw new Error(
-      "Expected six loaded Jakarta/Outfit fonts and Feather icons",
+      "Expected six loaded Figtree/Jakarta fonts and Feather icons",
     );
   writeFileSync("dist/web-assets.json", JSON.stringify(manifest));
   mkdirSync("dist/licenses", { recursive: true });
   for (const file of readdirSync("docs/licenses"))
     copyFileSync(join("docs/licenses", file), join("dist/licenses", file));
-  for (const family of ["outfit", "plusjakartasans"])
+  for (const family of ["figtree", "plusjakartasans"])
     copyFileSync(
       `assets/fonts/trivia/${family}-OFL.txt`,
       `dist/licenses/${family}-OFL.txt`,

@@ -1,27 +1,23 @@
 import { RankingReadiness } from "./RankingReadiness";
-import { GameIllustration } from "../../components/game/GameIllustration";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { presentSocialText } from "../../localization/social-presentation";
 import { getLevelFromXp } from "../../domain/scoring/levels";
-import React, { useState } from "react";
-import { View, Switch, useWindowDimensions } from "react-native";
+import React, { useEffect, useState } from "react";
+import { ScrollView, View, Switch } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { Avatar } from "../../components/game/Artwork";
-import {
-  Button,
-  Card,
-  Dialog,
-  Icon,
-  Page,
-  Tap,
-  Txt,
-} from "../../components/ui";
+import { Button, Card, Dialog, Icon, Tap, Txt } from "../../components/ui";
 import { SettingsButton } from "../../components/ui/SettingsButton";
 import { useTheme } from "../../theme/tokens";
 import { PublicAchievements } from "../achievements/PublicAchievements";
 import { onlineConfigured } from "../online/client";
 import { useOnlineAuth } from "../online/OnlineProvider";
-import type { LeaderboardEntry, SocialPlayer } from "../online/types";
+import type {
+  LeaderboardEntry,
+  LeaderboardResult,
+  SocialPlayer,
+} from "../online/types";
+import { Podium } from "./Podium";
 import { PersonalRecords } from "./PersonalRecords";
 import { useLeaderboard } from "./useLeaderboard";
 const sections = [
@@ -41,110 +37,125 @@ export function RankingScreen() {
         ? "friends"
         : "global";
   const auth = useOnlineAuth();
+  const [own, setOwn] = useState<LeaderboardResult["self"] | null>(null);
   return (
-    <Page
-      title={tr("ranking.title")}
-      right={<SettingsButton />}
-      subtitle={tr("ranking.subtitle")}
-    >
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          gap: 14,
-          paddingVertical: 4,
-          marginBottom: 16,
+    <View style={{ flex: 1, backgroundColor: theme.background }}>
+      <ScrollView
+        contentContainerStyle={{
+          width: "100%",
+          maxWidth: 760,
+          alignSelf: "center",
+          paddingHorizontal: 20,
+          paddingTop: 18,
+          paddingBottom: 24,
         }}
+        keyboardShouldPersistTaps="handled"
       >
-        <View style={{ flex: 1, gap: 8 }}>
-          <Txt size={22} face="display" weight="semibold">
-            {tr("ranking.hero.title")}
-          </Txt>
-          <Txt size={13} color={theme.muted}>
-            {tr("ranking.hero.detail")}
-          </Txt>
-        </View>
-        <GameIllustration name="progress" size={88} />
-      </View>
-      <View
-        accessibilityRole="tablist"
-        style={{
-          flexDirection: "row",
-          gap: 4,
-          padding: 4,
-          backgroundColor: theme.panel,
-          borderRadius: 18,
-          marginBottom: 18,
-        }}
-      >
-        {sections.map(([key, title]) => (
-          <Tap
-            key={key}
-            role="tab"
-            label={tr(title)}
-            selected={section === key}
-            onPress={() => router.setParams({ section: key })}
-            style={{
-              flex: 1,
-              minHeight: 48,
-              paddingHorizontal: 5,
-              paddingVertical: 9,
-              borderRadius: 14,
-              backgroundColor: section === key ? theme.card : "transparent",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 12,
+            marginBottom: 14,
+          }}
+        >
+          <Txt
+            face="display"
+            size={32}
+            weight="bold"
+            accessibilityRole="header"
+            style={{ flex: 1, lineHeight: 40 }}
           >
-            <Txt
-              size={13}
-              weight={section === key ? "semibold" : "medium"}
-              color={section === key ? theme.accent : theme.text}
-              style={{ textAlign: "center" }}
-            >
-              {tr(key === "personal" ? "ranking.section.personalShort" : title)}
-            </Txt>
-          </Tap>
-        ))}
-      </View>
-      {section === "personal" ? (
-        <>
-          <Txt size={13} color={theme.muted}>
-            {tr("ranking.personal.detail")}
+            {tr("ranking.title")}
           </Txt>
-          <PersonalRecords />
-        </>
-      ) : !onlineConfigured ? (
-        <Gate
-          title={tr("ranking.gate.unconfigured")}
-          text={tr("ranking.gate.local")}
-        />
-      ) : !auth.ready ? (
-        <Gate
-          title={tr("ranking.gate.checking")}
-          text={tr("ranking.gate.session")}
-        />
-      ) : !auth.session ? (
-        <Gate
-          title={
-            auth.needsVerification
-              ? tr("ranking.gate.verify")
-              : tr("ranking.gate.signIn")
-          }
-          text={
-            auth.needsVerification
-              ? tr("ranking.gate.verifyDetail")
-              : tr("ranking.gate.signInDetail")
-          }
-          action
-        />
-      ) : (
-        <OnlineRanking
-          key={`${auth.session.user.id}:${section}`}
-          actor={auth.session.user.id}
-          scope={section}
-        />
-      )}
-    </Page>
+          <SettingsButton />
+        </View>
+        <View
+          accessibilityRole="tablist"
+          style={{
+            flexDirection: "row",
+            gap: 4,
+            padding: 4,
+            backgroundColor: theme.dark ? theme.panel : "#E3E1FA",
+            borderRadius: 28,
+            marginBottom: 16,
+          }}
+        >
+          {sections.map(([key, title]) => (
+            <Tap
+              fill
+              key={key}
+              role="tab"
+              label={tr(title)}
+              selected={section === key}
+              onPress={() => router.setParams({ section: key })}
+              style={{
+                flex: 1,
+                minHeight: 48,
+                paddingHorizontal: 5,
+                paddingVertical: 9,
+                borderRadius: 24,
+                backgroundColor:
+                  section === key ? theme.primary : "transparent",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Txt
+                size={15}
+                weight={section === key ? "bold" : "semibold"}
+                color={section === key ? theme.onPrimary : theme.text}
+                style={{ textAlign: "center" }}
+              >
+                {tr(
+                  key === "personal" ? "ranking.section.personalShort" : title,
+                )}
+              </Txt>
+            </Tap>
+          ))}
+        </View>
+        {section === "personal" ? (
+          <>
+            <Txt size={13} color={theme.muted}>
+              {tr("ranking.personal.detail")}
+            </Txt>
+            <PersonalRecords />
+          </>
+        ) : !onlineConfigured ? (
+          <Gate
+            title={tr("ranking.gate.unconfigured")}
+            text={tr("ranking.gate.local")}
+          />
+        ) : !auth.ready ? (
+          <Gate
+            title={tr("ranking.gate.checking")}
+            text={tr("ranking.gate.session")}
+          />
+        ) : !auth.session ? (
+          <Gate
+            title={
+              auth.needsVerification
+                ? tr("ranking.gate.verify")
+                : tr("ranking.gate.signIn")
+            }
+            text={
+              auth.needsVerification
+                ? tr("ranking.gate.verifyDetail")
+                : tr("ranking.gate.signInDetail")
+            }
+            action
+          />
+        ) : (
+          <OnlineRanking
+            key={`${auth.session.user.id}:${section}`}
+            actor={auth.session.user.id}
+            scope={section}
+            onOwn={setOwn}
+          />
+        )}
+      </ScrollView>
+      {section === "global" && own?.entry && <OwnRank entry={own.entry} />}
+    </View>
   );
 }
 function Gate({
@@ -186,9 +197,11 @@ function Gate({
 function OnlineRanking({
   actor,
   scope,
+  onOwn,
 }: {
   actor: string;
   scope: "global" | "friends";
+  onOwn: (self: LeaderboardResult["self"] | null) => void;
 }) {
   const { t: tr, language, locale } = useLanguage();
   const router = useRouter();
@@ -198,47 +211,19 @@ function OnlineRanking({
     ),
     t = useTheme();
   const [player, setPlayer] = useState<SocialPlayer | null>(null);
+  const self = value?.self ?? null;
+  useEffect(() => {
+    onOwn(self);
+    return () => onOwn(null);
+  }, [self, onOwn]);
   return (
     <View style={{ gap: 14 }}>
-      <Txt size={12} color={t.muted}>
-        {tr("journey.rankingRule")}
-      </Txt>
       {value && <RankingReadiness self={value.self} scope={scope} />}
       {value && (
         <Podium
           entries={value.entries.filter((e) => e.rank <= 3)}
           onPlayer={setPlayer}
         />
-      )}
-      {value && (
-        <Card style={{ gap: 10 }}>
-          <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
-            <View style={{ flex: 1 }}>
-              <Txt weight="heavy">{tr("ranking.participation")}</Txt>
-              <Txt size={12} color={t.muted}>
-                {value.self.optIn
-                  ? tr("ranking.participation.on")
-                  : tr("ranking.participation.off")}
-              </Txt>
-            </View>
-            <Switch
-              accessibilityLabel={tr("ranking.participation.label")}
-              disabled={busy}
-              value={value.self.optIn}
-              onValueChange={(v) => void preference(v)}
-            />
-          </View>
-          <Txt size={12} color={t.muted}>
-            {tr("ranking.participation.detail")}
-          </Txt>
-          {(!value.self.username || !value.self.discoverable) && (
-            <Button
-              title={tr("ranking.usernamePrivacy")}
-              variant="outline"
-              onPress={() => router.push("/settings/profile")}
-            />
-          )}
-        </Card>
       )}
       {busy && (
         <Txt accessibilityLiveRegion="polite" color={t.muted}>
@@ -271,52 +256,6 @@ function OnlineRanking({
       )}
       {value && (
         <>
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 12,
-            }}
-          >
-            <Txt size={12} color={t.muted} style={{ flex: 1 }}>
-              {tr("ranking.updated")}{" "}
-              {new Date(value.asOf).toLocaleTimeString(locale, {
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
-            </Txt>
-            <Tap
-              label={tr("ranking.refresh.label")}
-              disabled={busy}
-              onPress={() => void load()}
-              style={{
-                minHeight: 44,
-                padding: 10,
-                flexDirection: "row",
-                gap: 6,
-                alignItems: "center",
-              }}
-            >
-              <Icon name="refresh-cw" size={16} color={t.accent} />
-              <Txt color={t.accent} size={12} weight="bold">
-                {tr("ranking.refresh")}
-              </Txt>
-            </Tap>
-          </View>
-          {scope === "global" && value.self.entry && (
-            <Card style={{ backgroundColor: t.mintSurface, gap: 5 }}>
-              <Txt weight="heavy" color={t.accent}>
-                {tr("ranking.ownRank", { rank: value.self.entry.rank })}
-              </Txt>
-              <Txt>
-                {tr("ranking.ownSummary", {
-                  xp: value.self.xp,
-                  games: value.self.games,
-                })}
-              </Txt>
-            </Card>
-          )}
           {!value.self.optIn && (
             <Txt size={12} color={t.muted}>
               {tr("ranking.optedOut")}
@@ -369,7 +308,70 @@ function OnlineRanking({
               onPress={() => void load(value.nextCursor)}
             />
           )}
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 12,
+            }}
+          >
+            <Txt size={12} color={t.muted} style={{ flex: 1 }}>
+              {tr("ranking.updated")}{" "}
+              {new Date(value.asOf).toLocaleTimeString(locale, {
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
+            </Txt>
+            <Tap
+              label={tr("ranking.refresh.label")}
+              disabled={busy}
+              onPress={() => void load()}
+              style={{
+                minHeight: 44,
+                padding: 10,
+                flexDirection: "row",
+                gap: 6,
+                alignItems: "center",
+              }}
+            >
+              <Icon name="refresh-cw" size={16} color={t.accent} />
+              <Txt color={t.accent} size={12} weight="bold">
+                {tr("ranking.refresh")}
+              </Txt>
+            </Tap>
+          </View>
         </>
+      )}
+      {value && (
+        <Card style={{ gap: 10 }}>
+          <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
+            <View style={{ flex: 1 }}>
+              <Txt weight="heavy">{tr("ranking.participation")}</Txt>
+              <Txt size={12} color={t.muted}>
+                {value.self.optIn
+                  ? tr("ranking.participation.on")
+                  : tr("ranking.participation.off")}
+              </Txt>
+            </View>
+            <Switch
+              accessibilityLabel={tr("ranking.participation.label")}
+              disabled={busy}
+              value={value.self.optIn}
+              onValueChange={(v) => void preference(v)}
+            />
+          </View>
+          <Txt size={12} color={t.muted}>
+            {tr("ranking.participation.detail")}
+          </Txt>
+          {(!value.self.username || !value.self.discoverable) && (
+            <Button
+              title={tr("ranking.usernamePrivacy")}
+              variant="outline"
+              onPress={() => router.push("/settings/profile")}
+            />
+          )}
+        </Card>
       )}
       {!!player && (
         <Dialog
@@ -396,114 +398,44 @@ function OnlineRanking({
     </View>
   );
 }
-/** Real ranked entries only: no invented places or decorative podium bars. */
-function Podium({
-  entries,
-  onPlayer,
-}: {
-  entries: LeaderboardEntry[];
-  onPlayer: (p: SocialPlayer) => void;
-}) {
-  const { t: tr, locale } = useLanguage(),
-    t = useTheme(),
-    { width, fontScale } = useWindowDimensions();
-  if (!entries.length) return null;
-  const stacked = width < 360 || fontScale > 1.35;
-  const order = [2, 1, 3];
-  const shown = [...entries].sort((a, b) =>
-    stacked ? a.rank - b.rank : order.indexOf(a.rank) - order.indexOf(b.rank),
-  );
+/** The player's own place stays in view, above the tab bar. */
+function OwnRank({ entry }: { entry: LeaderboardEntry }) {
+  const { t: tr, locale } = useLanguage();
+  const t = useTheme();
   return (
     <View
-      testID="ranking-podium"
+      testID="ranking-own"
+      accessible
+      accessibilityLabel={`${tr("ranking.ownRank", { rank: entry.rank })}, ${entry.player.xp} XP`}
       style={{
-        flexDirection: stacked ? "column" : "row",
-        alignItems: stacked ? "stretch" : "flex-end",
-        gap: 10,
-        paddingHorizontal: 8,
-        paddingTop: 16,
-        borderRadius: 24,
-        backgroundColor: t.violetSurface,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 12,
+        marginHorizontal: 16,
+        marginVertical: 10,
+        paddingHorizontal: 16,
+        minHeight: 64,
+        borderRadius: 20,
+        borderWidth: 2,
+        borderColor: "#16B3A5",
+        backgroundColor: t.dark ? "#0E4A53" : "#CFF6F0",
       }}
     >
-      {shown.map((e) => (
-        <Tap
-          key={e.player.id}
-          label={tr("ranking.player.label", {
-            rank: e.rank,
-            name: e.player.name,
-            username: e.player.username,
-            xp: e.player.xp,
-          })}
-          onPress={() => onPlayer(e.player)}
-          style={{
-            flex: 1,
-            minWidth: 0,
-            gap: 8,
-            alignItems: "center",
-            paddingTop: 8,
-          }}
-        >
-          <Avatar variant={e.player.avatar} size={e.rank === 1 ? 64 : 52} />
-          <View
-            style={{
-              paddingHorizontal: 10,
-              paddingVertical: 4,
-              borderRadius: 16,
-              backgroundColor: e.rank === 1 ? t.goldSurface : t.card,
-              flexDirection: "row",
-              gap: 4,
-              alignItems: "center",
-            }}
-          >
-            <Icon
-              name="award"
-              size={18}
-              color={e.rank === 1 ? t.goldInk : t.accent}
-            />
-            <Txt size={18} weight="bold">
-              {e.rank}
-            </Txt>
-          </View>
-          <View
-            style={{
-              minHeight: stacked
-                ? 60
-                : e.rank === 1
-                  ? 128
-                  : e.rank === 2
-                    ? 110
-                    : 94,
-              width: "100%",
-              alignItems: "center",
-              justifyContent: "flex-start",
-              gap: 3,
-              padding: 9,
-              borderTopLeftRadius: 18,
-              borderTopRightRadius: 18,
-              backgroundColor: t.card,
-            }}
-          >
-            <Txt
-              size={14}
-              weight="bold"
-              numberOfLines={2}
-              style={{ textAlign: "center" }}
-            >
-              {e.player.name}
-            </Txt>
-            <Txt size={11} color={t.muted} numberOfLines={1}>
-              @{e.player.username}
-            </Txt>
-            <Txt size={17} color={t.accent} weight="bold" tabular>
-              {e.player.xp.toLocaleString(locale)}
-            </Txt>
-            <Txt size={10} color={t.muted}>
-              XP
-            </Txt>
-          </View>
-        </Tap>
-      ))}
+      <Txt face="display" size={24} weight="bold" color={t.accent} tabular>
+        {entry.rank}
+      </Txt>
+      <Avatar variant={entry.player.avatar} size={42} />
+      <Txt
+        size={17}
+        weight="bold"
+        numberOfLines={1}
+        style={{ flex: 1, minWidth: 0 }}
+      >
+        {entry.player.name} · {tr("journey.you")}
+      </Txt>
+      <Txt size={17} weight="bold" tabular>
+        {entry.player.xp.toLocaleString(locale)} XP
+      </Txt>
     </View>
   );
 }
@@ -530,53 +462,38 @@ function RankRow({
       style={{
         flexDirection: "row",
         alignItems: "center",
-        gap: 10,
-        paddingHorizontal: 12,
-        paddingVertical: 14,
-        minHeight: 76,
-        borderRadius: own ? 16 : 0,
-        borderBottomWidth: 1,
-        borderColor: t.border,
-        backgroundColor: own ? t.mintSurface : "transparent",
+        gap: 12,
+        paddingHorizontal: 14,
+        paddingVertical: 9,
+        minHeight: 62,
+        borderRadius: 18,
+        borderWidth: own ? 2 : 1.5,
+        borderColor: own ? "#16B3A5" : t.border,
+        backgroundColor: own ? t.mintSurface : t.card,
+        boxShadow: "0px 2px 5px rgba(30, 30, 90, 0.07)",
       }}
     >
       <Txt
         face="display"
-        weight="semibold"
-        size={18}
-        color={own ? t.accent : t.muted}
+        weight="bold"
+        size={19}
         tabular
-        style={{ width: 28, textAlign: "center" }}
+        style={{ minWidth: 26, textAlign: "center" }}
       >
         {e.rank}
       </Txt>
-      <Avatar variant={e.player.avatar} size={36} />
-      <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
-        <Txt size={14} weight="semibold" numberOfLines={2}>
-          {e.player.name}
-        </Txt>
-        <Txt size={11} color={t.muted} numberOfLines={1}>
-          @{e.player.username} ·{" "}
-          {tr("player.level", { level: getLevelFromXp(e.player.xp) })}
-        </Txt>
-      </View>
-      <View style={{ alignItems: "flex-end", maxWidth: "32%" }}>
-        <Txt
-          size={18}
-          face="display"
-          weight="semibold"
-          color={t.accent}
-          tabular
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.7}
-        >
-          {e.player.xp.toLocaleString(locale)}
-        </Txt>
-        <Txt size={10} color={t.muted}>
-          XP
-        </Txt>
-      </View>
+      <Avatar variant={e.player.avatar} size={42} />
+      <Txt
+        size={16}
+        weight="bold"
+        numberOfLines={2}
+        style={{ flex: 1, minWidth: 0 }}
+      >
+        {e.player.name}
+      </Txt>
+      <Txt size={16} weight="semibold" tabular numberOfLines={1}>
+        {e.player.xp.toLocaleString(locale)} XP
+      </Txt>
     </Tap>
   );
 }

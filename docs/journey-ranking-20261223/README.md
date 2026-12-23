@@ -45,3 +45,11 @@ Geri dönüş: [ROLLBACK-RANKING-DEFAULTS.sql](ROLLBACK-RANKING-DEFAULTS.sql).
 3. Varsayılan sıralama açılımını somut planla onaya sun; web gizlilik açıklamasını da yayın planına dahil et.
 4. Kullanıcı isterse mevcut veriyi silmeden tek QA güncellemesi ve dar fiziksel kabul; ayrı imza/paket kapıları korunur.
 5. #37/#38 bağımlılıklarını ve main farkını yeniden değerlendir. Onaysız merge veya mağaza paketi yok.
+
+## Görsel düzeltme dilimi (b8457a7 üzerine, inceleme bekliyor)
+
+- Yolculuk haritası kullanıcının 01 paftasına göre yeniden kuruldu: bir bölümün 10 durağı tek sahnede, kıvrılan yol, yıldız/onay/kilit durumları. Geometri `src/domain/journey/trail.ts`.
+- `landscape-vivid.jpg`, mevcut `landscape.png` kaynağından renk/keskinlik işlemiyle türetildi; yeni görsel üretilmedi. Kaynak PNG korunur.
+- Kural/tanıtım satırları kaldırıldı. Sıralama katılım anahtarı ve gizlilik metni listenin altında korunur.
+- Podyum taşması ve eşit olmayan sekmeler: `Tap` için eksik `fill`. Kabul betiğine panel sınırı kontrolü eklendi.
+- Oyun kuralları, manifest, kayıt, XP, reklam, Supabase değişmedi. Fiziksel cihaz testi yapılmadı.

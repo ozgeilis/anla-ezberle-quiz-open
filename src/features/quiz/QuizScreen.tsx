@@ -406,7 +406,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             accessibilityRole="header"
             accessibilityLiveRegion="polite"
             size={21}
-            weight="semibold"
+            weight="bold"
             face="body"
             color={theme.text}
             style={{ lineHeight: 31, alignSelf: "stretch" }}
@@ -512,7 +512,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
               padding: 12,
               borderRadius: 14,
               backgroundColor: theme.card,
-              borderWidth: 1,
+              borderWidth: 1.5,
               borderColor: theme.border,
               flexDirection: "row",
               gap: 8,
@@ -600,7 +600,7 @@ const styles = StyleSheet.create({
     marginTop: 0,
     overflow: "hidden",
     borderRadius: 22,
-    borderWidth: 1,
+    borderWidth: 1.5,
     marginHorizontal: 16,
     marginBottom: 10,
   },
@@ -622,9 +622,9 @@ const styles = StyleSheet.create({
   },
   question: {
     minHeight: 160,
-    borderRadius: 0,
+    borderRadius: 24,
     borderWidth: 0,
-    paddingHorizontal: 8,
+    paddingHorizontal: 20,
     paddingVertical: 22,
     boxShadow: "none",
     justifyContent: "center",
@@ -653,7 +653,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 1,
+    borderWidth: 1.5,
     flexShrink: 0,
   },
   explanation: {
@@ -677,7 +677,7 @@ const styles = StyleSheet.create({
     backgroundColor: c.cream,
     borderRadius: radius.sm,
     padding: space.md,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: c.creamBorder,
   },
   dock: {

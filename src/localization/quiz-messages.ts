@@ -50,6 +50,7 @@ export const quizMessages = {
     "quiz.timer.stopped": "Sayaç durdu",
     "quiz.timer.remaining": "Kalan süre {seconds} saniye",
     "quiz.timer.locked": "KİLİTLENDİ",
+    "quiz.timer.unit": "sn",
     "quiz.timer.title": "KALAN SÜRE",
   },
   en: {
@@ -103,6 +104,7 @@ export const quizMessages = {
     "quiz.timer.stopped": "Timer stopped",
     "quiz.timer.remaining": "Time remaining: {seconds} seconds",
     "quiz.timer.locked": "LOCKED",
+    "quiz.timer.unit": "sec",
     "quiz.timer.title": "TIME LEFT",
   },
 } as const;

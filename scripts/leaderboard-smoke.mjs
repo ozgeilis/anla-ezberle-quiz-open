@@ -40,6 +40,15 @@ async function shot(p, name) {
     cards.every((r) => r.left >= 0 && r.right <= v.width),
     name + " clipped rank card",
   );
+  const podiumFits = await p.evaluate(() => {
+    const panel = document.querySelector('[data-testid="ranking-podium"]');
+    if (!panel) return true;
+    const right = panel.getBoundingClientRect().right;
+    return [...panel.children].every(
+      (e) => e.getBoundingClientRect().right <= right + 1,
+    );
+  });
+  assert(podiumFits, name + " podium column leaves its panel");
   await p.screenshot({ path: join(root, name + ".png") });
 }
 async function login(p, email = "player-a@example.invalid") {
@@ -53,7 +62,7 @@ try {
   for (const width of [320, 390, 430, 1024])
     for (const mode of ["light", "dark"]) {
       const context = await browser.newContext({
-        locale: "tr-TR",
+          locale: "tr-TR",
           viewport: { width, height: width > 600 ? 1000 : 844 },
           colorScheme: mode,
           reducedMotion: "reduce",
@@ -85,7 +94,10 @@ try {
       );
       await login(p);
       await p.goto(origin + "/ranking", { waitUntil: "networkidle" });
-      await p.getByText("Senin Sıran · 60", { exact: true }).waitFor();
+      await p
+        .getByTestId("ranking-own")
+        .getByText("60", { exact: true })
+        .waitFor();
       await shot(p, `${mode}-${width}-global`);
       assert.equal(
         await p.getByRole("button", { name: /XP, profilini aç$/ }).count(),
@@ -120,7 +132,7 @@ try {
           exact: true,
         })
         .waitFor();
-      assert.equal(await p.getByText(/Senin Sıran/).count(), 0);
+      assert.equal(await p.getByTestId("ranking-own").count(), 0);
       await shot(p, `${mode}-${width}-opt-out`);
       await p.getByRole("tab", { name: "Arkadaşlarım", exact: true }).click();
       await p

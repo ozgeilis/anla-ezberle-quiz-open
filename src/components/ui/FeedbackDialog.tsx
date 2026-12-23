@@ -70,7 +70,7 @@ export function FeedbackDialog({
             maxHeight: "85%",
             backgroundColor: theme.card,
             borderRadius: 28,
-            borderWidth: 1,
+            borderWidth: 1.5,
             borderColor: tone === "error" ? theme.danger : theme.goldBorder,
             boxShadow: shadows.button,
             overflow: "hidden",
@@ -97,7 +97,7 @@ export function FeedbackDialog({
                     : tone === "success"
                       ? theme.mintSurface
                       : theme.goldSurface,
-                borderWidth: 1,
+                borderWidth: 1.5,
                 borderColor: ink,
               }}
             >

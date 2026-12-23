@@ -19,7 +19,7 @@ test("bundled static fonts have unique native identities and retained glyph evid
   }
 });
 
-test("scholarly display strings use Jakarta rather than missing Outfit glyphs", () => {
+test("scholarly display strings use Jakarta rather than missing Figtree glyphs", () => {
   assert(needsBodyGlyphs("ṭā Waḍi'ah"));
   assert(needsBodyGlyphs("Ḥadīth and ʿumrah"));
   assert.equal(needsBodyGlyphs("İslami Quiz"), false);

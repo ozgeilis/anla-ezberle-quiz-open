@@ -2,7 +2,7 @@ import React from "react";
 import { Image, type StyleProp, type ImageStyle } from "react-native";
 export const journeyArt = {
   hero: require("../../../assets/art/journey/hero.png"),
-  landscape: require("../../../assets/art/journey/landscape.png"),
+  landscape: require("../../../assets/art/journey/landscape-vivid.jpg"),
 };
 export function JourneyArt({ style }: { style?: StyleProp<ImageStyle> }) {
   return (

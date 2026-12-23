@@ -4,6 +4,7 @@ import { GameIllustration } from "../../components/game/GameIllustration";
 import { Icon, Tap, Txt } from "../../components/ui";
 import type { IconName } from "../../components/ui/primitives";
 import { useLanguage } from "../../localization/LanguageProvider";
+import { homeTile } from "../../theme/palette";
 import { useTheme } from "../../theme/tokens";
 export function HomeActionCard({
   id,
@@ -23,83 +24,88 @@ export function HomeActionCard({
   onPress: () => void;
 }) {
   const theme = useTheme();
-  const social = id === "social",
-    daily = id === "daily";
+  if (id === "social" || id === "daily") {
+    const tile = homeTile(id === "daily" ? "gold" : "violet", theme.dark);
+    return (
+      <Tap fill label={label} onPress={onPress}>
+        <View
+          testID={`home-card-${id}`}
+          style={{
+            flex: 1,
+            minHeight: 148,
+            padding: 14,
+            gap: 8,
+            alignItems: "center",
+            justifyContent: "space-between",
+            borderRadius: 24,
+            borderWidth: 1.5,
+            borderColor: tile.edge,
+            backgroundColor: tile.fill,
+          }}
+        >
+          <GameIllustration
+            name={id}
+            size={id === "daily" ? 78 : 104}
+            style={{ height: 78 }}
+          />
+          <View style={{ alignItems: "center", gap: 2 }}>
+            <Txt
+              size={16}
+              face="display"
+              weight="bold"
+              color={tile.ink}
+              style={{ textAlign: "center" }}
+            >
+              {title}
+            </Txt>
+            {description && (
+              <Txt size={12} weight="semibold" color={tile.ink}>
+                {description}
+              </Txt>
+            )}
+          </View>
+        </View>
+      </Tap>
+    );
+  }
   return (
     <Tap fill label={label} onPress={onPress}>
       <View
         testID={`home-card-${id}`}
         style={{
           flex: 1,
-          minHeight: daily ? 72 : social ? 104 : 116,
-          padding: daily ? 4 : 16,
+          minHeight: 116,
+          padding: 16,
           borderRadius: 20,
           gap: 6,
           overflow: "hidden",
-          backgroundColor: social
-            ? theme.violetSurface
-            : daily
-              ? "transparent"
-              : theme.card,
-          borderWidth: daily ? 0 : 1,
+          backgroundColor: theme.card,
+          borderWidth: 1.5,
           borderColor: theme.border,
         }}
       >
-        {daily || social ? (
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-            {daily && <GameIllustration name="daily" size={48} />}
-            <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
-              <Txt
-                size={social ? 18 : 14}
-                weight="semibold"
-                face={social ? "display" : "body"}
-              >
-                {title}
-              </Txt>
-              {description && (
-                <Txt size={12} color={theme.muted}>
-                  {description}
-                </Txt>
-              )}
-            </View>
-            {social ? (
-              <GameIllustration
-                name="social"
-                size={108}
-                style={{ height: 78, marginRight: -10 }}
-              />
-            ) : (
-              <Icon name="arrow-right" color={theme.accent} size={16} />
-            )}
-          </View>
-        ) : (
-          <>
-            <View
-              style={{ flexDirection: "row", gap: 6, alignItems: "center" }}
-            >
-              <Icon name={icon} size={15} color={theme.accent} />
-              <Txt size={12} color={theme.muted} style={{ flex: 1 }}>
-                {title}
-              </Txt>
-              <Icon name="arrow-up-right" size={14} color={theme.muted} />
-            </View>
-            {value !== undefined && (
-              <Txt
-                size={28}
-                face="display"
-                weight="semibold"
-                style={{ lineHeight: 42 }}
-                tabular
-              >
-                {value}
-              </Txt>
-            )}
-            {description && (
-              <Txt size={13} color={theme.muted}>
-                {description}
-              </Txt>
-            )}
-          </>
+        <View style={{ flexDirection: "row", gap: 6, alignItems: "center" }}>
+          <Icon name={icon} size={15} color={theme.accent} />
+          <Txt size={12} color={theme.muted} style={{ flex: 1 }}>
+            {title}
+          </Txt>
+          <Icon name="arrow-up-right" size={14} color={theme.muted} />
+        </View>
+        {value !== undefined && (
+          <Txt
+            size={28}
+            face="display"
+            weight="semibold"
+            style={{ lineHeight: 42 }}
+            tabular
+          >
+            {value}
+          </Txt>
+        )}
+        {description && (
+          <Txt size={13} color={theme.muted}>
+            {description}
+          </Txt>
         )}
       </View>
     </Tap>

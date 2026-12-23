@@ -24,7 +24,7 @@ export function JourneySummary({ hero = false }: { hero?: boolean }) {
       }}
     >
       <Txt
-        size={hero ? 28 : 20}
+        size={hero ? 26 : 20}
         face="display"
         weight="bold"
         accessibilityRole="header"
