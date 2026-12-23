@@ -1,10 +1,10 @@
-name: Magaza ekran goruntuleri (iPhone ve iPad)
+name: Magaza ekran goruntuleri (macos-26-intel)
 # Real simulator and emulator captures with fictional progress and a local
 # stand-in service. No secrets, no live service, no signing, no store upload.
 on:
   workflow_dispatch:
   push:
-    branches: [ci/store-captures-ios-20261223]
+    branches: [ci/store-captures-iosintel-20261223]
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -24,7 +24,7 @@ env:
 jobs:
   ios:
     if: ${{ github.event.repository.private == false }}
-    runs-on: xcode-27
+    runs-on: macos-26-intel
     timeout-minutes: 240
     env:
       IOS_BUILD_TARGET: device
@@ -66,7 +66,7 @@ jobs:
           cd ios
           xcodebuild -workspace *.xcworkspace -scheme "$(basename *.xcworkspace .xcworkspace)" -configuration Release \
             -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/dd" \
-            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= \
+            ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= \
             > "$RUNNER_TEMP/xcodebuild.log" 2>&1 || { grep -E "error|\*\*" "$RUNNER_TEMP/xcodebuild.log" | tail -40; tail -40 "$RUNNER_TEMP/xcodebuild.log"; exit 1; }
           ls -d "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/*.app
           mkdir -p sim-app && cp -R "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/*.app sim-app/
