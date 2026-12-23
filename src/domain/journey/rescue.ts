@@ -3,6 +3,7 @@ import {
   type Question,
   type ContentChannel,
 } from "../../content/questions";
+import { withEasyQuestions } from "../../content/easy";
 import { puzzles } from "../../content/puzzles";
 import { journeyQuestion } from "../../content/puzzles/lookup";
 import { unseenQuestionPool } from "../game/history";
@@ -46,7 +47,9 @@ export function rescueQuestion(
     game.questionIds.map((id) => journeyQuestion(id)?.difficulty),
   );
   const bank: readonly Question[] =
-    activity === "match" ? puzzles : playableQuestions(channel);
+    activity === "match"
+      ? puzzles
+      : withEasyQuestions(playableQuestions(channel));
   const all = bank.filter(
     (q) =>
       levels.has(q.difficulty) &&

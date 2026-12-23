@@ -26,6 +26,7 @@ import {
 } from "./history";
 import { activityPool, freshJourneyQuestions } from "../journey/fresh";
 import { freeActivities, type FreeActivity } from "../journey/activities";
+import { withEasyQuestions } from "../../content/easy";
 import { puzzles } from "../../content/puzzles";
 import {
   PLAY_CATEGORY_VERSION,
@@ -477,7 +478,33 @@ function activityQuestions(
     if (!chosen) throw new Error("Bu oyun türü şu anda başlatılamıyor.");
     return chosen;
   };
-  if (activity !== "puzzle") return draw(activityPool(activity, available), 10);
+  if (activity !== "puzzle") {
+    // Six easy ones keep a casual game friendly; any level fills the rest.
+    const pool = activityPool(activity, available);
+    const easy = independentQuestions(
+      shuffle(
+        unseenQuestionPool(
+          pool.filter((q) => q.difficulty === "easy"),
+          history,
+        ),
+        random,
+      ),
+      undefined,
+      6,
+    );
+    const used = new Set((easy ?? []).flatMap(selectionConceptKeys));
+    const rest = independentQuestions(
+      shuffle(
+        unseenQuestionPool(pool, history).filter((q) =>
+          selectionConceptKeys(q).every((key) => !used.has(key)),
+        ),
+        random,
+      ),
+      undefined,
+      4,
+    );
+    return easy && rest ? shuffle([...easy, ...rest], random) : draw(pool, 10);
+  }
   // Three short letter puzzles between seven longer ones.
   const long = draw(puzzles, 7),
     short = draw(activityPool("word", available), 3);
@@ -712,11 +739,15 @@ export function createSession(
     }
   };
   const pool = journey
-    ? freshJourneyQuestions(journey, available, options.history ?? [])
+    ? freshJourneyQuestions(
+        journey,
+        withEasyQuestions(available),
+        options.history ?? [],
+      )
     : options.activity
       ? activityQuestions(
           options.activity,
-          available,
+          withEasyQuestions(available),
           options.history ?? [],
           random,
         )

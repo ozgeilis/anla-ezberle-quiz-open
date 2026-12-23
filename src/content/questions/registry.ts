@@ -1,3 +1,4 @@
+import { easyQuestions } from "../easy";
 import { puzzles } from "../puzzles";
 import { questionById as legacy } from "./archive/bank-v1";
 import { bankV2 } from "./archive/bank-v2";
@@ -171,8 +172,9 @@ function catalog(version: number): ReadonlyMap<string, Question> | undefined {
   const loaded = loadedCatalogs.get(version);
   if (loaded) return loaded;
   const index = new Map(snapshots[version]!.map((q) => [q.id, q]));
-  // Journey puzzles sit beside the current bank and never change its size.
-  if (version === 74) for (const p of puzzles) index.set(p.id, p);
+  // Journey puzzles and easy questions sit beside the current bank and never change its size.
+  if (version === 74)
+    for (const q of [...puzzles, ...easyQuestions]) index.set(q.id, q);
   loadedCatalogs.set(version, index);
   return index;
 }

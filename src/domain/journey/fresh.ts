@@ -1,4 +1,5 @@
 import type { Question } from "../../content/questions/model";
+import { isEasyQuestion } from "../../content/easy";
 import { puzzles, puzzleKind } from "../../content/puzzles";
 import { journeyQuestion } from "../../content/puzzles/lookup";
 import { selectionConceptKeys } from "../game/concepts";
@@ -50,7 +51,10 @@ export function freshJourneyQuestions(
       puzzleKind(q.id) ? true : activityOf(stage.id, i, o) === activity;
     // Spare questions first, so later stages keep their own.
     const spare = (o: Question) => !isStageQuestion(o.id);
+    // An everyday question is followed by another one while any is new.
+    const kin = (o: Question) => isEasyQuestion(o.id) === isEasyQuestion(q.id);
     const next =
+      pool.find((o) => spare(o) && kin(o) && same(o) && !seen(o) && fits(o)) ??
       pool.find((o) => spare(o) && same(o) && !seen(o) && fits(o)) ??
       pool.find((o) => same(o) && !seen(o) && fits(o)) ??
       pool.find((o) => !seen(o) && fits(o)) ??

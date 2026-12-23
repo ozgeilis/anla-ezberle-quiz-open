@@ -153,6 +153,7 @@ import quran from "./en-sample-quran.json";
 import prophets from "./en-sample-prophets.json";
 import history from "./en-sample-history.json";
 import general from "./en-sample-general.json";
+import { easyById } from "../../content/easy";
 import { puzzleById } from "../../content/puzzles";
 import type { Language } from "../language";
 import type { Question } from "../../content/questions/model";
@@ -430,6 +431,18 @@ export function localizeQuestion(
       })) as unknown as Question["options"],
     };
   }
+  // Not yet in Arabic: preview builds show these in English.
+  const easy = easyById.get(source.id);
+  if (easy)
+    return {
+      ...easy,
+      question: easy.en.question,
+      explanation: easy.en.explanation,
+      options: easy.options.map((option, i) => ({
+        ...option,
+        text: easy.en.options[i]!,
+      })) as unknown as Question["options"],
+    };
   const arabic = language === "ar" ? arabicById.get(source.id) : undefined;
   // Arabic builds are previews: an untranslated question stays in English.
   const value =
