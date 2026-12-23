@@ -74,6 +74,22 @@ try {
           .isDisabled(),
       );
       await shot(page, `${language}-${theme}-map`);
+      // One road: scrolling up reaches the last stop, one tap comes back.
+      await page.mouse.move(200, 480);
+      const summit = page.getByRole("button", {
+        name: t("journey.node", {
+          stage: 100,
+          status: t("journey.locked"),
+          stars: 0,
+        }),
+      });
+      for (let i = 0; i < 40 && !(await summit.count()); i++) {
+        await page.mouse.wheel(0, -400);
+        await page.waitForTimeout(60);
+      }
+      await summit.waitFor();
+      await button(t("journey.current")).click();
+      await button(t("journey.current")).waitFor({ state: "hidden" });
       await button(t("journey.start")).click();
       for (const [i, id] of journeyStage(1).questionIds.entries()) {
         const q = localizeQuestion(journeyQuestion(id), language, 74);
