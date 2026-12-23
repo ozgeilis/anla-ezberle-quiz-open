@@ -60,6 +60,7 @@ interface GameContext {
       playCategory?: PlayCategoryId;
       allowReplay?: boolean;
       quickPlay?: boolean;
+      journeyStage?: number;
     },
   ) => boolean;
   startError: string | null;
@@ -195,6 +196,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
         playCategory?: PlayCategoryId;
         allowReplay?: boolean;
         quickPlay?: boolean;
+        journeyStage?: number;
       },
     ) => {
       if (!ready || sessionRef.current) return false;
@@ -224,6 +226,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
           history: dataRef.current.games,
           allowReplay: options?.allowReplay,
           quickPlay: options?.quickPlay,
+          journeyStage: options?.journeyStage,
         });
         if (resultRef.current) roundLanguages.forget(resultRef.current.id);
         roundLanguages.bind(created.id, language);

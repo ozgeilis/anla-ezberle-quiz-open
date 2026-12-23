@@ -36,8 +36,8 @@ export const preferenceMessages = {
     "appearance.light.title": "Açık Tema",
     "appearance.dark.title": "Koyu Tema",
     "appearance.system.detail": "Telefonun tema ayarını takip et",
-    "appearance.light.detail": "Ferah krem ve zümrüt tonları",
-    "appearance.dark.detail": "Derin teal ve sıcak altın detaylar",
+    "appearance.light.detail": "Ferah beyaz, lavanta ve turkuaz",
+    "appearance.dark.detail": "Gece mavisi ve aydınlık turkuaz",
     "appearance.system.current":
       "Cihazına göre {theme} görünüm. Kaydet ile uygulanır.",
     "appearance.reduceMotion": "Hareketi azalt",
@@ -130,8 +130,8 @@ export const preferenceMessages = {
     "appearance.light.title": "Light Theme",
     "appearance.dark.title": "Dark Theme",
     "appearance.system.detail": "Follow your phone's theme setting",
-    "appearance.light.detail": "Fresh cream and emerald tones",
-    "appearance.dark.detail": "Deep teal with warm gold details",
+    "appearance.light.detail": "Airy white, lavender and turquoise",
+    "appearance.dark.detail": "Midnight blue and bright turquoise",
     "appearance.system.current":
       "A {theme} appearance based on your device. Applied when you save.",
     "appearance.reduceMotion": "Reduce motion",

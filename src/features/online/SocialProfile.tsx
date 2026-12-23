@@ -30,7 +30,7 @@ function AccountProfile() {
   const [usernameInput, setUsername] = useState<string | null>(null);
   const username = usernameInput ?? self?.profile.username ?? "";
   const [discoverableInput, setDiscoverable] = useState<boolean | null>(null);
-  const discoverable = discoverableInput ?? self?.profile.discoverable ?? false;
+  const discoverable = discoverableInput ?? self?.profile.discoverable ?? true;
   const [checkedUsername, setCheckedUsername] = useState("");
   const [availabilityState, setAvailability] = useState<
     "idle" | "checking" | "available" | "taken" | "error"

@@ -1,3 +1,4 @@
+import { JourneySummary } from "../journey/JourneySummary";
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useMemo, useState, useCallback } from "react";
 import { ScrollView, View } from "react-native";
@@ -70,6 +71,7 @@ export function ProfileScreen() {
         progress={p}
       />
       <PlayerStatsGrid summary={summary} />
+      <JourneySummary />
       <BadgeShowcase />
       <FriendsPreview />
     </ScrollView>

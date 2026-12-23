@@ -16,9 +16,11 @@
       "package": "com.kovynelstudio.anlaezberle",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-foreground.png",
-        "backgroundColor": "#075E68"
+        "backgroundColor": "#11A6AE"
       },
-      "permissions": ["android.permission.MODIFY_AUDIO_SETTINGS"],
+      "permissions": [
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",

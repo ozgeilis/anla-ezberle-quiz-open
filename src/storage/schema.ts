@@ -1,3 +1,7 @@
+import {
+  validJourneyRef,
+  matchesJourneyManifest,
+} from "../domain/journey/catalog";
 import { questionLimitMs } from "../domain/game/question-clock";
 import { isGameStage, stageDefinition } from "../domain/game/stages";
 import { isAvatarId } from "../domain/profile/avatars";
@@ -124,6 +128,20 @@ export function validRecord(value: unknown): value is GameRecord {
       (id) =>
         typeof id === "string" && knownQuestion(Number(g.bankVersion), id),
     )
+  )
+    return false;
+  if (
+    g.journey !== undefined &&
+    (!validJourneyRef(g.journey) ||
+      g.bankVersion !== 74 ||
+      g.mode !== "mixed" ||
+      g.focus !== undefined ||
+      g.difficulty !== undefined ||
+      g.stage !== undefined ||
+      g.quickPlay !== undefined ||
+      g.learningTopic !== undefined ||
+      g.playCategory !== undefined ||
+      !matchesJourneyManifest(g.journey, g.questionIds as string[]))
   )
     return false;
   const learningTopic = g.learningTopic;

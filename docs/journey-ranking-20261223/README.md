@@ -1,0 +1,47 @@
+# Yolculuk, sıralama ve iki tema — 23 Aralık 2026
+
+Taban: `feat/premium-kids-20261206` / `b78a175` (PR #37). Çalışma: `feat/journey-ranking-20261223`.
+Bu PR önce #37 üzerine incelenir; main, mağazalar, canlı backend veya Alpha değiştirilmez.
+
+## Uygulanan davranış
+
+- Ana sayfa, yarışma/sonuç, yolculuk, profil ve sıralama aynı açık/koyu semantik renk sistemini kullanır. Sistem teması, kayıtlı seçim, azaltılmış hareket, TR/EN korunur.
+- 100 aşama / 10 bölüm; değişmez v1 manifestinde mevcut onaylı v74 bankasından 1.000 farklı soru kimliği. Yeni soru oluşturulmadı; 3.000 yetişkin sorusu/çevirisi değiştirilmedi.
+- Her aşama 10 soru: 6–7 doğru 1 yıldız, 8–9 doğru 2, 10 doğru 3. Başarısız aşama sonraki aşamayı açmaz. En iyi yıldız korunur.
+- İlerleme ayrı kayıt/XP deposu oluşturmaz: başarıyla kaydedilen eski uyumlu GameRecord listesine eklenen isteğe bağlı journey alanından türetilir. Mevcut tekrar XP koruması sürer.
+- Sıralama gerçek sunucu sonucunu kullanır; sahte oyuncu/skor yok. Ekrana dönüşte yenilenir; ad, katılım, görünürlük ve doğrulanmış oyun eksikleri görünür.
+- Global sıralama sunucuda doğrulanmış **çevrimiçi** XP içindir. Yerel/çevrimdışı yolculuk XP'si sunucuya güvenilir puan olarak gönderilmez.
+- Tur sonu reklam, sonuç ekranından önce mevcut iki turda bir döngüyü kullanır. Banner/UMP/ATT/yaş/hesap silme/Auth iş mantığı değişmedi. Çocuk alanı bu mağaza kapsamı dışında kalır.
+- Yeni logo aynı deseni açık turkuaz zeminde korur; mevcut tek kaynak export sistemi iOS/Android/Play/in-app yollarını üretir.
+
+## Canlı sıralamada okunan durum
+
+23 Aralık: doğru Frankfurt projesinde yalnız SELECT ile kontrol edildi.
+Özellik bayrağı açık; 26 etkin profil, 4 katılım açık, 7 görünür/adlı profil, 13 doğrulanmış skor projeksiyonu; 51 oyun/3.010 çevrimiçi XP. Ledger/projeksiyon farkı 0.
+Mevcut tüm uygunluk koşulları birleşince global listede **0 oyuncu**: görünürlük/katılım engeli.
+Kullanıcı varsayılanları açık istedi. Hazır migration:
+`supabase/migrations/20261223082414_default_open_player_rankings.sql`.
+**Canlıya uygulanmadı.** Yeni varsayılanlar true; etkin mevcut profiller yedeklenerek açılır; kullanıcı sonradan kapatabilir.
+Yedek özel/RLS/revoked ve hesap silmede cascade olur. Geri dönüş sonraki kullanıcı seçimlerini ezmez.
+Canlı işlemden önce CI SQL sonucu, etkilenecek satır sayısı, SHA ve ayrı dar canlı onayı gerekir.
+Geri dönüş: [ROLLBACK-RANKING-DEFAULTS.sql](ROLLBACK-RANKING-DEFAULTS.sql).
+
+## Doğrulama
+
+- 66 hedefli test geçti: 100 gerçek engine aşaması, 1.000 TR/EN cevap anahtarı, eski kayıt/XP, tekrar ödülü, kilitler, beş tur ve iki reklam adayı, timeout/idempotency.
+- Tam yerel 585 testte 584 geçti; tek hata değişen gizlilik tarihi beklentisiydi. Beklenti yeni beyan tarihine güncellendi; ilgili test yeniden kontrol edilir.
+- TypeScript ve ESLint ilk kontrolleri geçti; son dosyalar için sonuçlar PR CI'da da izlenir.
+- Logo export ve bütünlük check geçti; native paket oluşturulmadı.
+- Yerel Chromium mobil 390×844 açık/koyu ana sayfa ve açık yolculuk görüldü. SVG accessible prop web uyarısı tespit edilip düzeltildi.
+- Yeni CI UI kabulü TR/EN × açık/koyu: gerçek 10 soruluk tur, 3 yıldız, sonraki aşama, yeniden açılışta kayıt, profil ve 320px yerleşim.
+- Bu Mac'te Docker/Postgres yok. SQL/Edge ve otomatik Chromium, PR'daki izole ephemeral CI işlerinde doğrulanır; canlıda test verisi oluşturulmaz.
+- **Yeni kaynak fiziksel iPhone/Android'de test edilmedi.** Önceki kaynak kabulünü bu kaynak için başarı saymayın.
+- Main merge, canlı migration, mağaza güncellemesi, IPA/AAB ve gerçek reklam gösterimi yapılmadı.
+
+## Devam sırası
+
+1. PR CI'da type/lint/content/unit, izole SQL/Edge ve Chromium sonuçlarını oku; başarısızlığı kapat.
+2. İki tema gerçek ekran görsellerini incele; konsept görsellerini uygulama ekranı diye sunma.
+3. Varsayılan sıralama açılımını somut planla onaya sun; web gizlilik açıklamasını da yayın planına dahil et.
+4. Kullanıcı isterse mevcut veriyi silmeden tek QA güncellemesi ve dar fiziksel kabul; ayrı imza/paket kapıları korunur.
+5. #37/#38 bağımlılıklarını ve main farkını yeniden değerlendir. Onaysız merge veya mağaza paketi yok.

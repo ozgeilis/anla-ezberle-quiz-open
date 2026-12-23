@@ -1,4 +1,10 @@
 import {
+  journeyStage,
+  JOURNEY_VERSION,
+  type JourneyRef,
+} from "../journey/catalog";
+import { journeyProgress } from "../journey/progress";
+import {
   CURRENT_TIMING_VERSION,
   questionLimitMs,
   type TimingVersion,
@@ -48,6 +54,7 @@ export interface Answer {
   openedAt?: number;
 }
 export interface Session extends GameContent {
+  journey?: JourneyRef;
   quickPlay?: true;
   timingVersion?: TimingVersion;
   questionOpenedAt?: number;
@@ -482,6 +489,7 @@ export function createSession(
     history?: readonly GameRecord[];
     allowReplay?: boolean;
     quickPlay?: boolean;
+    journeyStage?: number;
   } = {},
 ): Session {
   if (
@@ -538,6 +546,23 @@ export function createSession(
         ? "Çocuklar İçin hazırlanıyor: kaynak ve yaş uygunluğu incelemesi tamamlanmadı."
         : "Yarışma için tek bir geçerli kategori ve zorluk seç.",
     );
+  const journey =
+    options.journeyStage === undefined
+      ? undefined
+      : journeyStage(options.journeyStage);
+  if (
+    options.journeyStage !== undefined &&
+    (!journey ||
+      mode !== "mixed" ||
+      focus ||
+      options.quickPlay ||
+      options.stage ||
+      options.difficulty ||
+      options.learningTopic ||
+      options.playCategory ||
+      options.journeyStage > journeyProgress(options.history ?? []).unlocked)
+  )
+    throw new Error("Bu yolculuk aşaması henüz açılamıyor.");
   const available = playableQuestions(options.channel);
   const subjectQuestions = options.playCategory
     ? categoryPool(available, options.playCategory)
@@ -547,25 +572,27 @@ export function createSession(
   const quickCounts = options.quickPlay
     ? quickPlayCounts(rewardSummary(options.history ?? []))
     : undefined;
-  const status = quickCounts
-    ? {
-        exhausted: (() => {
-          try {
-            selectQuickPlayQuestions(
-              unseenQuestionPool(subjectQuestions, options.history ?? []),
-              quickCounts,
-              [],
-              () => 0.5,
-            );
-            return false;
-          } catch {
-            return true;
-          }
-        })(),
-      }
-    : !key && options.history?.length
-      ? assessFreshRound(subjectQuestions, options, options.history)
-      : { exhausted: false };
+  const status = journey
+    ? { exhausted: false }
+    : quickCounts
+      ? {
+          exhausted: (() => {
+            try {
+              selectQuickPlayQuestions(
+                unseenQuestionPool(subjectQuestions, options.history ?? []),
+                quickCounts,
+                [],
+                () => 0.5,
+              );
+              return false;
+            } catch {
+              return true;
+            }
+          })(),
+        }
+      : !key && options.history?.length
+        ? assessFreshRound(subjectQuestions, options, options.history)
+        : { exhausted: false };
   if (quickCounts && status.exhausted && !options.allowReplay)
     throw new Error(
       "Bu seviyede dört kategoriden yeterli bağımsız yeni soru kalmadı. Kategori ve zorluk seçerek devam edebilirsin.",
@@ -595,30 +622,42 @@ export function createSession(
       return fresh;
     }
   };
-  const pool = quickCounts
-    ? selectQuickPlayQuestions(
-        allQuestions,
-        quickCounts,
-        options.recentIds,
-        random,
-      )
-    : options.stage
-      ? selectStageQuestions(
+  const pool = journey
+    ? journey.questionIds.map((id) => {
+        const question = available.find((q) => q.id === id);
+        if (!question)
+          throw new Error(
+            "Yolculuk sorusu bu içerik kanalında kullanılamıyor.",
+          );
+        return question;
+      })
+    : quickCounts
+      ? selectQuickPlayQuestions(
           allQuestions,
-          options.stage,
+          quickCounts,
           options.recentIds,
           random,
         )
-      : options.difficulty
-        ? selectDifficultyQuestions(
+      : options.stage
+        ? selectStageQuestions(
             allQuestions,
-            options.difficulty,
+            options.stage,
             options.recentIds,
             random,
-            mode === "focus" ? focus : undefined,
           )
-        : mixedSelection();
+        : options.difficulty
+          ? selectDifficultyQuestions(
+              allQuestions,
+              options.difficulty,
+              options.recentIds,
+              random,
+              mode === "focus" ? focus : undefined,
+            )
+          : mixedSelection();
   return {
+    ...(journey
+      ? { journey: { version: JOURNEY_VERSION, stage: journey.id } }
+      : {}),
     ...(options.quickPlay ? { quickPlay: true as const } : {}),
     ...(options.playCategory
       ? {

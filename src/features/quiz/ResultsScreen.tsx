@@ -1,3 +1,4 @@
+import { journeyStars, journeyProgress } from "../../domain/journey/progress";
 import { useLanguage } from "../../localization/LanguageProvider";
 import {
   localizedPlayerTitle,
@@ -86,7 +87,11 @@ export function ResultsScreen() {
       result.difficulty,
       result.learningTopic,
       result.stage,
-      { playCategory: result.playCategory, quickPlay: result.quickPlay },
+      {
+        playCategory: result.playCategory,
+        quickPlay: result.quickPlay,
+        journeyStage: result.journey?.stage,
+      },
     );
     if (started) router.replace("/quiz");
     else
@@ -129,6 +134,7 @@ export function ResultsScreen() {
     <>
       <ResultExperience
         key={result.id}
+        journeyStage={result.journey?.stage}
         correct={summary.correct}
         total={total}
         wrong={summary.wrong}
@@ -153,7 +159,7 @@ export function ResultsScreen() {
           </Chip>
         )}
         {repeatedSet && (
-          <Txt size={13} color="#D9F3E9">
+          <Txt size={13} color={theme.muted}>
             {t("result.repeat")}
           </Txt>
         )}
@@ -165,8 +171,28 @@ export function ResultsScreen() {
             onPress={() => void saveResult()}
           />
         )}
+        {result.journey &&
+          saved &&
+          journeyStars(summary.correct) > 0 &&
+          result.journey.stage < 100 && (
+            <Button
+              title={t("journey.next")}
+              trailing="arrow-right"
+              disabled={saving}
+              onPress={() => {
+                const next = result.journey!.stage + 1;
+                if (
+                  next <= journeyProgress(data.games).unlocked &&
+                  start("mixed", undefined, undefined, undefined, undefined, {
+                    journeyStage: next,
+                  })
+                )
+                  router.replace("/quiz");
+              }}
+            />
+          )}
         <Button
-          title={t("result.replay")}
+          title={t(result.journey ? "journey.retry" : "result.replay")}
           variant="mustard"
           icon="play"
           disabled={saving || !saved}
@@ -181,7 +207,7 @@ export function ResultsScreen() {
         <Txt
           accessibilityLiveRegion="polite"
           size={13}
-          color="#D0E8DF"
+          color={theme.muted}
           style={{ textAlign: "center" }}
         >
           {saving
@@ -191,12 +217,12 @@ export function ResultsScreen() {
               : t("result.notSaved")}
         </Txt>
         <TextAction
-          color="#D9F3E9"
+          color={theme.muted}
           title={t("result.review")}
           onPress={() => router.push("/results/review")}
         />
         <TextAction
-          color="#D9F3E9"
+          color={theme.muted}
           title={t("result.more")}
           onPress={() => setOptionsOpen(true)}
         />

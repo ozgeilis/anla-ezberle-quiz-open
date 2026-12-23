@@ -535,7 +535,7 @@ test("every badge has English presentation without altering IDs, goals, eligibil
   );
 });
 
-test("privacy retains original paragraphs and retention limits with only the dated language disclosure added", async () => {
+test("privacy retains original paragraphs and retention limits with dated language and ranking disclosures", async () => {
   const { createHash } = await import("node:crypto");
   const { privacyMessages } =
     await import("../src/localization/privacy-messages");
@@ -549,8 +549,8 @@ test("privacy retains original paragraphs and retention limits with only the dat
     const k = key as keyof typeof privacyMessages.tr;
     // Keep the original snapshot intact; only the addendum's date changes.
     if (k === "privacy.updated") {
-      assert.equal(privacyMessages.tr[k], "Son güncelleme: 30 Kasım 2026");
-      assert.equal(privacyMessages.en[k], "Last updated: 30 November 2026");
+      assert.equal(privacyMessages.tr[k], "Son güncelleme: 23 Aralık 2026");
+      assert.equal(privacyMessages.en[k], "Last updated: 23 December 2026");
       continue;
     }
     assert.equal(

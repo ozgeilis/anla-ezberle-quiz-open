@@ -2,23 +2,23 @@
  * İslami Quiz brand palette. Keys are kept stable so every existing screen
  * resolves to the new brand values; legacy names map to their closest role.
  *
- * Emerald #075E68 / #075E68, deep teal #172D36, warm gold #F3C754.
- * Light canvas #F9F8F4 and dark card #243D47. Semantic foregrounds
+ * Emerald #007B81 / #007B81, deep teal #152138, warm gold #F3C754.
+ * Light canvas #F8F9FE and dark card #24324B. Semantic foregrounds
  * remain contrast-tested; accent colour is never the only state indicator.
  */
 export const brandColors = {
-  deepGreen: "#075E68",
-  dark: "#172D36",
-  green: "#075E68",
+  deepGreen: "#007B81",
+  dark: "#152138",
+  green: "#007B81",
   gold: "#F3C754",
   softGold: "#F7E6AE",
-  lightBg: "#F9F8F4",
+  lightBg: "#F8F9FE",
   surface: "#FFFFFF",
-  darkSurface: "#243D47",
-  text: "#202C34",
+  darkSurface: "#24324B",
+  text: "#1C2940",
   /** Brand #697771 darkened slightly: the original is 4.3:1 on #F7F6F2 (fails AA). */
   textMuted: "#59686D",
-  divider: "#E1E4DF",
+  divider: "#DEE3EF",
   /** Text-safe gold for light surfaces (≥4.5:1 on white). */
   goldInk: "#71521C",
   success: "#12654F",
@@ -55,7 +55,7 @@ export const colors = {
   nightSurface: brandColors.darkSurface,
   nightCard: "#164239",
   nightText: "#F3F1EA",
-  nightMuted: "#B7C7CC",
+  nightMuted: "#BCC7DC",
   sky: "#A9D6C8",
   sand: brandColors.softGold,
   bronze: "#A57A35",
@@ -63,9 +63,9 @@ export const colors = {
   deepTeal: brandColors.deepGreen,
   softCoral: "#D99A8C",
   warmWhite: brandColors.surface,
-  softMint: "#EAF2EE",
+  softMint: "#E7F5F3",
   softRose: "#F8ECE9",
-  softViolet: "#EEEDF3",
+  softViolet: "#EFEDFF",
   mustard: brandColors.gold,
   dailyRed: "#8E3B2E",
   dailyOrange: "#9A6424",
@@ -79,16 +79,16 @@ export function themePalette(dark: boolean) {
     card: dark ? brandColors.darkSurface : brandColors.surface,
     text: dark ? colors.nightText : brandColors.text,
     muted: dark ? colors.nightMuted : brandColors.textMuted,
-    border: dark ? "#3D5962" : brandColors.divider,
+    border: dark ? "#3E4F68" : brandColors.divider,
     /** Quiet inset surface (grouped rows, inputs, tracks). */
-    panel: dark ? "#1D343D" : "#EFEFEB",
+    panel: dark ? "#1D2B43" : "#F0F1FA",
     goldSurface: dark ? "#3B3927" : "#F5ECD5",
     goldInk: dark ? brandColors.softGold : brandColors.goldInk,
     goldBorder: dark ? "#8F7A49" : brandColors.gold,
     accent: dark ? colors.tealLight : brandColors.green,
-    mintSurface: dark ? "#24434B" : colors.softMint,
+    mintSurface: dark ? "#1C3C48" : colors.softMint,
     roseSurface: dark ? "#3A2A25" : colors.softRose,
-    violetSurface: dark ? "#2B3236" : colors.softViolet,
+    violetSurface: dark ? "#302D4C" : colors.softViolet,
     success: dark ? brandColors.successDark : brandColors.success,
     danger: dark ? brandColors.dangerDark : brandColors.danger,
     pattern: dark ? colors.tealLight : brandColors.green,
@@ -98,7 +98,7 @@ export function themePalette(dark: boolean) {
     /** Answer feedback surfaces. */
     successSurface: dark ? "#173F2C" : "#E5F2EA",
     dangerSurface: dark ? "#45231F" : "#F8E7E4",
-    track: dark ? "#3D5962" : "#E3E6E1",
+    track: dark ? "#3E4F68" : "#E3E6E1",
   };
 }
 export type ThemePalette = ReturnType<typeof themePalette>;
@@ -114,13 +114,13 @@ export function homePalette(dark: boolean) {
     score: dark
       ? ([brandColors.darkSurface, brandColors.darkSurface] as const)
       : ([brandColors.surface, brandColors.surface] as const),
-    scoreBorder: dark ? "#3D5962" : brandColors.divider,
+    scoreBorder: dark ? "#3E4F68" : brandColors.divider,
     scoreInk: dark ? colors.nightText : brandColors.text,
     scoreIcon: dark ? colors.tealLight : brandColors.green,
     badges: dark
       ? ([brandColors.darkSurface, brandColors.darkSurface] as const)
       : ([brandColors.surface, brandColors.surface] as const),
-    badgeBorder: dark ? "#3D5962" : brandColors.divider,
+    badgeBorder: dark ? "#3E4F68" : brandColors.divider,
     badgeInk: dark ? colors.nightText : brandColors.text,
     badgeIcon: dark ? brandColors.softGold : brandColors.goldInk,
     nav: dark ? brandColors.darkSurface : brandColors.surface,
@@ -135,7 +135,7 @@ export function difficultyPalette(
     easy: {
       gradient: dark
         ? (["#1B4A3C", "#1B4A3C"] as const)
-        : (["#EAF2EE", "#EAF2EE"] as const),
+        : (["#E7F5F3", "#E7F5F3"] as const),
       edge: dark ? "#4E8F78" : "#8DBCA9",
       ink: dark ? "#D3EDE2" : "#1D5B48",
       icon: dark ? "#8FD1B6" : brandColors.green,
@@ -200,7 +200,7 @@ export function premiumPalette(dark: boolean) {
     muted: p.muted,
     goldInk: p.goldInk,
     stage: dark
-      ? (["#243D47", "#243D47", "#243D47"] as const)
+      ? (["#24324B", "#24324B", "#24324B"] as const)
       : (["#E6F2EF", "#E6F2EF", "#E6F2EF"] as const),
     onStage: p.text,
     stageMuted: p.muted,

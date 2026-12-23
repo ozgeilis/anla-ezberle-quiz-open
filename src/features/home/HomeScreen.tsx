@@ -8,7 +8,8 @@ import { useAchievements } from "../achievements/AchievementProvider";
 import { dateKey, stats } from "../../domain/game/engine";
 import { useGameLibrary } from "../../storage/GameProvider";
 import { premiumPalette, useTheme } from "../../theme/tokens";
-import { HomeActionCard, HomeBrandCard } from "./HomeActionCard";
+import { HomeActionCard } from "./HomeActionCard";
+import { JourneySummary } from "../journey/JourneySummary";
 import { HomeTopBar } from "./HomeTopBar";
 import { AdBanner } from "../ads/AdBanner";
 
@@ -43,8 +44,12 @@ export function HomeScreen() {
         }}
       >
         <HomeTopBar />
-        <HomeBrandCard
-          onPlay={() => {
+        <JourneySummary hero />
+        <Button
+          title={t("journey.quick")}
+          icon="play"
+          variant="outline"
+          onPress={() => {
             if (
               start("mixed", undefined, undefined, undefined, undefined, {
                 quickPlay: true,
@@ -52,7 +57,12 @@ export function HomeScreen() {
             )
               router.push("/quiz");
           }}
-          onChoose={() => router.push("/categories")}
+        />
+        <Button
+          title={t("nav.categories")}
+          icon="grid"
+          variant="outline"
+          onPress={() => router.push("/categories")}
         />
         <View style={{ gap: 20 }}>
           <HomeActionCard

@@ -1,3 +1,4 @@
+import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState, Platform } from "react-native";
 import { onlineMessage, onlineRequest } from "../online/client";
@@ -59,7 +60,6 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
     [fetchList],
   );
   useEffect(() => {
-    void Promise.resolve().then(() => load());
     const foreground = AppState.addEventListener("change", (s) => {
       if (s === "active") void load();
     });
@@ -74,6 +74,11 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
         document.removeEventListener("visibilitychange", visible);
     };
   }, [load]);
+  useFocusEffect(
+    useCallback(() => {
+      void load();
+    }, [load]),
+  );
   const preference = async (enabled: boolean) => {
     if (lock.current) return;
     lock.current = true;
