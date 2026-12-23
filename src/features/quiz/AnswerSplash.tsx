@@ -1,6 +1,12 @@
 import { LinearGradient } from "expo-linear-gradient";
 import React, { useEffect, useState } from "react";
-import { Animated, Easing, Platform, View } from "react-native";
+import {
+  Animated,
+  Easing,
+  Platform,
+  View,
+  useWindowDimensions,
+} from "react-native";
 import {
   Icon,
   Txt,
@@ -51,6 +57,7 @@ export function AnswerSplash({
   inline?: boolean;
 }) {
   const look = looks[tone];
+  const narrow = useWindowDimensions().width < 360;
   const [rise] = useState(() => new Animated.Value(reduced ? 1 : 0)),
     [pop] = useState(() => new Animated.Value(reduced ? 1 : 0)),
     [burst] = useState(() => new Animated.Value(reduced ? 1 : 0));
@@ -121,23 +128,32 @@ export function AnswerSplash({
         },
       ]}
     >
+      {/* The colour sits behind: on iOS a gradient clips whatever it holds. */}
       <LinearGradient
         colors={look.fill}
         start={{ x: 0, y: 0 }}
         end={{ x: 0.4, y: 1 }}
         style={{
-          minHeight: 92,
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
           // The spring overshoots upwards; this keeps the bar below covered.
-          paddingBottom: inline ? 0 : 14,
-          marginBottom: inline ? 0 : -14,
+          bottom: inline ? 0 : -24,
           borderTopLeftRadius: 28,
           borderTopRightRadius: 28,
           borderBottomLeftRadius: inline ? 28 : 0,
           borderBottomRightRadius: inline ? 28 : 0,
-          paddingHorizontal: 20,
+        }}
+      />
+      <View
+        style={{
+          minHeight: 92,
+          paddingHorizontal: 18,
+          paddingVertical: 14,
           flexDirection: "row",
           alignItems: "center",
-          gap: 16,
+          gap: 14,
         }}
       >
         <Animated.View
@@ -255,13 +271,24 @@ export function AnswerSplash({
             transform: [{ translateX: jolt }],
           }}
         >
-          <Txt face="display" size={27} weight="bold" color="#FFFFFF">
+          <Txt
+            face="display"
+            size={narrow ? 21 : 27}
+            weight="bold"
+            color="#FFFFFF"
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+            maxFontSizeMultiplier={1.15}
+            style={{ lineHeight: 42 }}
+          >
             {title}
           </Txt>
         </Animated.View>
         {!!points && (
           <Animated.View
             style={{
+              flexShrink: 0,
               borderRadius: 999,
               paddingHorizontal: 14,
               paddingVertical: 7,
@@ -269,12 +296,19 @@ export function AnswerSplash({
               transform: [{ scale: pop }],
             }}
           >
-            <Txt size={16} weight="heavy" color="#4A2C00" tabular>
+            <Txt
+              size={narrow ? 14 : 16}
+              weight="heavy"
+              color="#4A2C00"
+              tabular
+              numberOfLines={1}
+              maxFontSizeMultiplier={1.1}
+            >
               {points}
             </Txt>
           </Animated.View>
         )}
-      </LinearGradient>
+      </View>
     </Animated.View>
   );
 }
