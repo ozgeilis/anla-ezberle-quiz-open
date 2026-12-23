@@ -98,7 +98,11 @@ test("every activity keeps the sourced answer key in Turkish and English", () =>
           }
         } else if (activity === "blank") {
           const { before, after } = blankSentence(view)!;
-          assert(q.explanation.includes(before + answer + after));
+          const filled = before + answer + after;
+          assert(
+            q.explanation.toLowerCase().includes(filled.toLowerCase()) ||
+              upper(q.explanation, language).includes(upper(filled, language)),
+          );
           view.options.forEach((o, i) => {
             if (i !== view.correct) assert(!(before + after).includes(o));
           });
@@ -109,6 +113,18 @@ test("every activity keeps the sourced answer key in Turkish and English", () =>
         }
       }
   for (const count of Object.values(served)) assert(count >= 40, `${count}`);
+});
+test("a fill-in finds the answer in lower case inside its sentence", () => {
+  const sentence = (options: string[], explanation: string) =>
+    blankSentence({ id: "x", options, correct: 0, explanation });
+  assert.deepEqual(
+    sentence(["İnsanlar", "Atlar"], "Nâs kelimesi insanlar demektir."),
+    { before: "Nâs kelimesi ", after: " demektir." },
+  );
+  assert.equal(
+    sentence(["Dağ", "Deniz"], "Dağ, sûrede geçen dağ demektir."),
+    null,
+  );
 });
 test("letter and fill-in stages are mostly their own activity", () => {
   for (const stage of manifest.stages) {

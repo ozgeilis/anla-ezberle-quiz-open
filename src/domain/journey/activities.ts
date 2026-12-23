@@ -32,6 +32,14 @@ const LETTERS = /^\p{L}{3,9}$/u;
 const isLetter = (value: string | undefined) => !!value && /\p{L}/u.test(value);
 export const wordEligible = (q: ActivityQuestion) =>
   LETTERS.test(q.options[q.correct] ?? "");
+/** An option as written, and as it reads inside a sentence (Turkish or English). */
+const spellings = (option: string) => {
+  const first = option.charAt(0),
+    rest = option.slice(1);
+  const lower =
+    first === "İ" ? ["i"] : first === "I" ? ["ı", "i"] : [first.toLowerCase()];
+  return [...new Set([option, ...lower.map((letter) => letter + rest)])];
+};
 /** A sourced explanation sentence that names the answer and no other option. */
 export function blankSentence(q: ActivityQuestion) {
   const answer = q.options[q.correct] ?? "";
@@ -40,12 +48,15 @@ export function blankSentence(q: ActivityQuestion) {
     if (sentence.length > 170 || sentence.length < answer.length + 15) continue;
     if (q.options.some((o, i) => i !== q.correct && sentence.includes(o)))
       continue;
-    const at = sentence.indexOf(answer);
+    const found = spellings(answer).flatMap((form) => {
+      const first = sentence.indexOf(form);
+      return first < 0 ? [] : [first, sentence.indexOf(form, first + 1)];
+    });
+    const at = Math.max(...found);
     if (
-      at < 0 ||
+      found.filter((index) => index >= 0).length !== 1 ||
       isLetter(sentence[at - 1]) ||
-      isLetter(sentence[at + answer.length]) ||
-      sentence.indexOf(answer, at + 1) >= 0
+      isLetter(sentence[at + answer.length])
     )
       continue;
     return {

@@ -590,7 +590,7 @@ export const puzzleFacts: readonly PuzzleFacts[] = [
   match(
     "places",
     "hard",
-    "Karaviyyîn Camii=Fas|Qarawiyyin Mosque=Fez|جامع القرويين=فاس",
+    "Karaviyyîn Camii=Fes|Qarawiyyin Mosque=Fez|جامع القرويين=فاس",
     "Zeytûne Camii=Tunus|Al-Zaytuna Mosque=Tunis|جامع الزيتونة=تونس",
     "Tac Mahal=Agra|Taj Mahal=Agra|تاج محل=أغرا",
     "Registan Meydanı=Semerkant|Registan Square=Samarkand|ساحة ريجستان=سمرقند",

@@ -235,7 +235,7 @@ test("new iOS production profile retains the full store gate and cannot reuse be
     EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_synthetic_build_test",
     IOS_REGISTERED_BUNDLE_ID: "com.kovynelstudio.anlaezberle",
     IOS_ADS_MODE: "live",
-    RELEASE_APP_VERSION: "0.1.4",
+    RELEASE_APP_VERSION: "0.2.0",
   };
   const accepted = {
     approved: true,
