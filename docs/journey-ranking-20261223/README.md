@@ -22,6 +22,7 @@ Mevcut tüm uygunluk koşulları birleşince global listede **0 oyuncu**: görü
 Kullanıcı varsayılanları açık istedi. Hazır migration:
 `supabase/migrations/20261223155453_default_open_player_rankings.sql`.
 **23 Aralık 2026’da sahibinin onayıyla canlıya uygulandı: 23 profil yedeklenip açıldı, global listede 8 oyuncu.** Yeni varsayılanlar true; etkin mevcut profiller yedeklenerek açılır; kullanıcı sonradan kapatabilir.
+Ardından `20261223155758_default_usernames.sql` (aynı gün, sahibinin onayıyla): adı olmayan 12 profile ve yeni hesaplara `oyuncu_123456` biçiminde kullanıcı adı verir; seçilmiş adlara dokunmaz. Global listede 13 oyuncu. 0 maçlı hesaplar bilinçli olarak listelenmez.
 Yedek özel/RLS/revoked ve hesap silmede cascade olur. Geri dönüş sonraki kullanıcı seçimlerini ezmez.
 Canlı işlemden önce CI SQL sonucu, etkilenecek satır sayısı, SHA ve ayrı dar canlı onayı gerekir.
 Geri dönüş: [ROLLBACK-RANKING-DEFAULTS.sql](ROLLBACK-RANKING-DEFAULTS.sql).
