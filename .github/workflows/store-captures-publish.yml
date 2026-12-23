@@ -1,0 +1,23 @@
+name: Magaza goruntulerini gecici dala aktar
+# Owner approved 2026-12-23: copies one capture artifact (fictional players
+# only) to a temporary branch of this repository. Never touches main.
+on:
+  push:
+    branches: [ci/store-captures-publish-20261223]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: "51389125508"
+      NAME: android-ham
+    steps:
+      - run: |
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$NAME" --dir ham
+          cd ham && git init -q -b "gecici/$NAME" && git add -A
+          git -c user.name=ci -c user.email=ci@example.invalid commit -qm "Raw store captures from run $RUN_ID"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "gecici/$NAME"
