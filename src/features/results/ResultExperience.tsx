@@ -1,6 +1,6 @@
 import { JourneyArt } from "../journey/JourneyArt";
 import { JourneyResult } from "../journey/JourneyResult";
-import { RESCUE_MIN_CORRECT } from "../../domain/journey/rescue";
+import { RESCUE_CORRECT } from "../../domain/journey/rescue";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { localizedResultPresentation } from "../../localization/result-presentation";
 import React, { useEffect, useRef, useState } from "react";
@@ -208,7 +208,7 @@ export function ResultExperience({
           </Txt>
           {!(
             journeyStage &&
-            (journeyStars > 0 || correct >= RESCUE_MIN_CORRECT)
+            (journeyStars > 0 || correct >= RESCUE_CORRECT)
           ) && (
             <Txt
               size={15}

@@ -56,7 +56,7 @@ Geri dönüş: [ROLLBACK-RANKING-DEFAULTS.sql](ROLLBACK-RANKING-DEFAULTS.sql).
 - Tekrar yok: Hemen Oyna, yolculuk, günlük, dört ayrı oyun ve son hak, oyuncunun geçmişindeki soru ve bilgileri dışarıda bırakır. Yinelenen bölüm yeni sorularla gelir. Çevrimiçi oda/düello soruları sunucudan seçilir; bu değişiklik onları kapsamaz.
 - Ana sayfada kategori yerine dört oyun var. `/categories` yolu eski bağlantılar için durur, arayüzden açılmaz.
 - Arapça yalnız `EXPO_PUBLIC_ARABIC=preview` derlemesinde görünür. Normal derlemede Arapça telefon İngilizce açılır. Durum: oyun arayüzü ve bütün bulmacalar + 30 soru (bölüm 1–3). Sayfalar `docs/arabic`, üretim `scripts/build-arabic-batch.ts`.
-- Son hak: 3–5 doğruda, tur başına bir kez, bölümün türünde tek soru. Doğruysa 1 yıldız; XP eklemez. Kayıt `GameRecord.rescue`.
+- Son hak: yalnız 5 doğruda (geçiş 6), tur başına bir kez, bölümün türünde tek soru. Doğruysa 1 yıldız; XP eklemez. Kayıt `GameRecord.rescue`.
 - Ödüllü reklam isteğe bağlıdır. Canlı birim `ADMOB_IOS_REWARDED_ID` / `ADMOB_ANDROID_REWARDED_ID` verilmezse veya reklam hazır değilse hak ücretsiz açılır. Gerçek ödüllü reklam cihazda denenmedi.
 - Kabul: `scripts/journey-activities-smoke.mts`, `tests/journey-activities.test.ts`.
 - Supabase değişmedi. Fiziksel cihaz testi yapılmadı.

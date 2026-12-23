@@ -1,7 +1,7 @@
 import { Redirect, useRouter } from "expo-router";
 import React, { useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
-import { Button, Tap, Txt } from "../../components/ui";
+import { Button, Tap, Txt, useReducedMotion } from "../../components/ui";
 import { CONTENT_CHANNEL } from "../../content/questions";
 import {
   QuestionClock,
@@ -19,6 +19,7 @@ import { localizeQuestion } from "../../localization/questions/catalog";
 import { useGame } from "../../storage/GameProvider";
 import { useTheme } from "../../theme/tokens";
 import { useSound } from "../audio/SoundProvider";
+import { AnswerMotion, AnswerSplash } from "../quiz/AnswerSplash";
 import { QuestionCountdown } from "../quiz/QuestionCountdown";
 import { ActivityAnswer } from "./ActivityAnswer";
 
@@ -34,6 +35,7 @@ function LastQuestion({ game }: { game: GameRecord }) {
     theme = useTheme(),
     router = useRouter(),
     { play } = useSound(),
+    reduced = useReducedMotion(),
     { rescueResult, questionLanguage, data } = useGame();
   const [history] = useState(() => data.games);
   const question = useMemo(() => {
@@ -140,48 +142,58 @@ function LastQuestion({ game }: { game: GameRecord }) {
             const right = chosen !== undefined && i === question.correct,
               wrong = chosen === i && !right;
             return (
-              <Tap
+              <AnswerMotion
                 key={i}
-                label={`${"ABCD"[i]}. ${option}`}
-                disabled={chosen !== undefined}
-                sound={false}
-                onPress={() => answer(i)}
-                style={{
-                  opacity: 1,
-                  minHeight: 58,
-                  padding: 16,
-                  borderRadius: 18,
-                  borderWidth: 2,
-                  justifyContent: "center",
-                  borderColor: right
-                    ? theme.success
-                    : wrong
-                      ? theme.danger
-                      : theme.border,
-                  backgroundColor: right
-                    ? theme.successSurface
-                    : wrong
-                      ? theme.dangerSurface
-                      : theme.card,
-                }}
+                tone={right ? "right" : wrong ? "wrong" : null}
               >
-                <Txt size={17} weight="medium">
-                  {option}
-                </Txt>
-              </Tap>
+                <Tap
+                  label={`${"ABCD"[i]}. ${option}`}
+                  disabled={chosen !== undefined}
+                  sound={false}
+                  onPress={() => answer(i)}
+                  style={{
+                    opacity: 1,
+                    minHeight: 58,
+                    padding: 16,
+                    borderRadius: 18,
+                    borderWidth: 2,
+                    justifyContent: "center",
+                    borderColor: right
+                      ? theme.success
+                      : wrong
+                        ? theme.danger
+                        : theme.border,
+                    backgroundColor: right
+                      ? theme.successSurface
+                      : wrong
+                        ? theme.dangerSurface
+                        : theme.card,
+                  }}
+                >
+                  <Txt size={17} weight="medium">
+                    {option}
+                  </Txt>
+                </Tap>
+              </AnswerMotion>
             );
           })}
         </View>
       )}
       {chosen !== undefined && (
         <View accessibilityLiveRegion="polite" style={{ gap: 14 }}>
-          <Txt
-            face="display"
-            size={21}
-            weight="bold"
-            color={won ? theme.success : theme.text}
-            style={{ textAlign: "center" }}
-          >
+          <AnswerSplash
+            inline
+            reduced={reduced}
+            tone={won ? "right" : chosen === -1 ? "timeout" : "wrong"}
+            title={t(
+              won
+                ? "quiz.feedback.correct"
+                : chosen === -1
+                  ? "quiz.feedback.timeout"
+                  : "quiz.feedback.wrong",
+            )}
+          />
+          <Txt size={17} weight="bold" style={{ textAlign: "center" }}>
             {t(
               saved === false
                 ? "rescue.error"

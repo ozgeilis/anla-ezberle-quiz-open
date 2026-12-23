@@ -39,9 +39,11 @@ import {
   TextAction,
   Txt,
   s,
+  useReducedMotion,
 } from "../../components/ui";
 import { GameIllustration } from "../../components/game/GameIllustration";
 import { Avatar, Cup, Medal } from "../../components/game/Artwork";
+import { AnswerSplash } from "../quiz/AnswerSplash";
 import { RoundResultBadge } from "../results/RoundResultBadge";
 import { Celebration } from "../../components/game/Celebration";
 import { colors as c, shadows, useTheme } from "../../theme/tokens";
@@ -210,6 +212,7 @@ function LiveController({
   const { session, ready: authReady } = useOnlineAuth(),
     inbox = useInbox(),
     { refresh: refreshAchievements } = useAchievements(),
+    reduced = useReducedMotion(),
     theme = useTheme(),
     { width } = useWindowDimensions();
   const actor = session?.user.id;
@@ -1095,18 +1098,38 @@ function LiveController({
                       );
                     })}
                   </View>
-                  <Txt
-                    accessibilityLiveRegion="polite"
-                    weight="bold"
-                    color={theme.accent}
-                  >
-                    {room.review
-                      ? room.answer
-                        ? room.answer.optionId === room.review.correctOptionId
-                          ? tr("live.answer.correct")
-                          : tr("live.answer.wrong")
-                        : tr("live.answer.empty")
-                      : room.answer
+                  {room.review ? (
+                    <AnswerSplash
+                      key={`${room.id}:${room.position}`}
+                      inline
+                      reduced={reduced}
+                      tone={
+                        !room.answer
+                          ? "timeout"
+                          : room.answer.optionId === room.review.correctOptionId
+                            ? "right"
+                            : "wrong"
+                      }
+                      title={tr(
+                        !room.answer
+                          ? "quiz.feedback.timeout"
+                          : room.answer.optionId === room.review.correctOptionId
+                            ? "quiz.feedback.correct"
+                            : "quiz.feedback.wrong",
+                      )}
+                      points={
+                        room.answer?.optionId === room.review.correctOptionId
+                          ? tr("quiz.feedback.points", { points: 100 })
+                          : undefined
+                      }
+                    />
+                  ) : (
+                    <Txt
+                      accessibilityLiveRegion="polite"
+                      weight="bold"
+                      color={theme.accent}
+                    >
+                      {room.answer
                         ? tr("live.answer.locked")
                         : live.pending
                           ? tr("live.answer.pending")
@@ -1115,7 +1138,8 @@ function LiveController({
                             : live.now >= Date.parse(room.deadline!)
                               ? tr("live.answer.timeout")
                               : tr("live.answer.choose")}
-                  </Txt>
+                    </Txt>
+                  )}
                   {!!live.pending && !room.answer && (
                     <Button
                       title={tr("live.answer.retry")}

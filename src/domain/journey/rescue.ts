@@ -15,8 +15,8 @@ import {
 } from "./activities";
 import { journeyCorrect } from "./progress";
 
-/** One last question can still pass a stage that was missed by a little. */
-export const RESCUE_MIN_CORRECT = 3;
+/** Six correct pass a stage, so one more question only helps after five. */
+export const RESCUE_CORRECT = 5;
 export interface JourneyRescue {
   questionId: string;
   /** Canonical option ID, or null when time ran out. */
@@ -24,12 +24,8 @@ export interface JourneyRescue {
   at: number;
 }
 export function canRescue(game: GameRecord) {
-  const correct = journeyCorrect(game);
   return (
-    !!game.journey &&
-    !game.rescue &&
-    correct >= RESCUE_MIN_CORRECT &&
-    correct < 6
+    !!game.journey && !game.rescue && journeyCorrect(game) === RESCUE_CORRECT
   );
 }
 /** The last question keeps the activity of its stage; the finale uses letters. */

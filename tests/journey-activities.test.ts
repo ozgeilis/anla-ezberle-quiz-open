@@ -120,10 +120,10 @@ test("Turkish capitals keep dotted and dotless i apart", () => {
   assert.equal(upper("ıhlamur iftar", "tr"), "IHLAMUR İFTAR");
   assert.equal(upper("ihram", "en"), "IHRAM");
 });
-test("a last chance needs three to five correct, happens once and never adds XP", () => {
+test("a last chance needs exactly five correct, happens once and never adds XP", () => {
   assert.deepEqual(
-    [2, 3, 5, 6].map((n) => canRescue(play(n))),
-    [false, true, true, false],
+    [3, 4, 5, 6].map((n) => canRescue(play(n))),
+    [false, false, true, false],
   );
   const missed = play(5),
     question = rescueQuestion(missed, [missed])!;
