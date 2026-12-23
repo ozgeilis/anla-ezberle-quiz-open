@@ -18,6 +18,8 @@ language() {
     xcrun simctl spawn "$device" defaults write -g AppleLanguages -array "$1"
     xcrun simctl spawn "$device" defaults write -g AppleLocale -string "$([ "$1" = tr ] && echo tr_TR || echo en_GB)"
     xcrun simctl spawn "$device" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
+    # iPad: full-screen apps, without the window handle in the corner.
+    xcrun simctl spawn "$device" defaults write com.apple.springboard SBChamoisWindowingEnabled -bool false
     xcrun simctl shutdown "$device"; xcrun simctl boot "$device"; xcrun simctl bootstatus "$device" -b >/dev/null
     xcrun simctl status_bar "$device" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 \
       --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
@@ -47,6 +49,7 @@ state() {
 for lang in ${LANGS:-tr en}; do
   out="$raw/$set/$lang"; mkdir -p "$out/seri"
   language $lang; theme light
+  [ "$platform" = ios ] && maestro --device "$device" test --debug-output "$raw/gunluk/$set-$lang-isinma" --flatten-debug-output "$flows/akis/$lang/isinma.yaml"
   for pair in ${FLOWS:-main:main quiz:quiz match:match word:word result:result dark:main}; do
     name=${pair%%:*}
     state "${pair##*:}"

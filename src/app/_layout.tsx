@@ -14,14 +14,18 @@ import { InboxBanner } from "../features/online/InboxBanner";
 import { OnlineProvider } from "../features/online/OnlineProvider";
 import React, { useCallback, useEffect, useState } from "react";
 import { Platform, View } from "react-native";
-import { Stack } from "expo-router";
+import { Stack, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import {
+  SafeAreaProvider,
+  SafeAreaView,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
 import { fontAssets } from "../branding/font-assets";
 import { GameProvider, useGameDisplay } from "../storage/GameProvider";
 import { DuelProvider } from "../storage/DuelProvider";
-import { colors as c, useTheme } from "../theme/tokens";
+import { colors as c, homePalette, useTheme } from "../theme/tokens";
 import { StorageNotice } from "../components/ui";
 
 import * as SplashScreen from "expo-splash-screen";
@@ -31,6 +35,28 @@ import { AdProvider } from "../features/ads/AdProvider";
 if (Platform.OS !== "web")
   void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
+/** Carries the tab bar's colour down behind the system home indicator. */
+function TabInset() {
+  const { bottom } = useSafeAreaInsets();
+  const theme = useTheme();
+  if ((useSegments() as string[])[0] !== "(tabs)" || !bottom) return null;
+  return (
+    <View
+      pointerEvents="none"
+      style={{
+        position: "absolute",
+        bottom: 0,
+        width: "100%",
+        maxWidth: SHELL_WIDTH,
+        alignSelf: "center",
+        height: bottom,
+        backgroundColor: homePalette(theme.dark).nav,
+      }}
+    />
+  );
+}
+/** Wide enough to fill the largest tablet held upright. */
+const SHELL_WIDTH = 1040;
 function AppShell({
   fontsReady,
   introDone,
@@ -66,7 +92,7 @@ function AppShell({
           style={{
             flex: 1,
             width: "100%",
-            maxWidth: 960,
+            maxWidth: SHELL_WIDTH,
             alignSelf: "center",
             backgroundColor: theme.background,
             boxShadow: "0px 0px 40px rgba(5,44,39,0.08)",
@@ -86,6 +112,7 @@ function AppShell({
             }}
           />
         </SafeAreaView>
+        <TabInset />
       </View>
     </AdProvider>
   );
