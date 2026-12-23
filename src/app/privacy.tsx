@@ -36,6 +36,7 @@ export default function PrivacyScreen() {
         <Txt weight="heavy">{t("privacy.visibility.title")}</Txt>
         <Txt>{t("privacy.visibility.body")}</Txt>
         <Txt>{t("ranking.participation.detail")}</Txt>
+        <Txt>{t("privacy.username.body")}</Txt>
         <Txt weight="heavy">{t("privacy.safety.title")}</Txt>
         <Txt>{t("privacy.safety.body")}</Txt>
         <Txt weight="heavy">{t("privacy.push.title")}</Txt>
@@ -46,6 +47,7 @@ export default function PrivacyScreen() {
         <Txt>{t("privacy.ads.iosSdk")}</Txt>
         <Txt>{t("privacy.ads.androidSdk")}</Txt>
         <Txt>{t("privacy.ads.iosPolicy")}</Txt>
+        <Txt>{t("privacy.ads.rewarded")}</Txt>
         <Txt weight="heavy">{t("privacy.deletion.title")}</Txt>
         <Txt>{t("privacy.deletion.method")}</Txt>
         <Txt>{t("privacy.deletion.apple")}</Txt>

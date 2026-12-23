@@ -51,6 +51,10 @@ export const privacyMessages = {
     "privacy.retention.providers":
       "Hesap verileri hesabın kullanım süresince tutulur ve doğrulanmış silme işlemi sırasında etkin sistemden kaldırılır. Uygulama veritabanındaki ilgili Auth denetim olayları, e-posta, kullanıcı kimliği ve IP çıkarılarak kimliksizleştirilir. Mevcut Free ortamda zamanlanmış Supabase veritabanı yedeği bulunmaz. Sağlayıcıların bağımsız operasyon/güvenlik logları anlık hesap silmenin kapsamı dışındadır; panelde erişilebilen log süresi tüm iç kayıtların fiziksel silinme garantisi değildir. Bu iç kayıtların kesin saklama süreleri henüz sağlayıcıdan teyit edilmemiştir. Bu konuda ayrıntı istemek veya bir talebi takip etmek için destek adresini kullanabilirsin.",
     "privacy.title": "Gizlilik Politikası",
+    "privacy.username.body":
+      "Kendin seçmezsen hesabına adından türetilmeyen, rastgele numaralı bir kullanıcı adı verilir. Bunu Profil Detayları’ndan değiştirebilirsin.",
+    "privacy.ads.rewarded":
+      "Bir bölümü az farkla geçemediğinde ek bir soru hakkı için ödüllü reklam sunulabilir. Bu reklam isteğe bağlıdır ve yalnız sen seçersen açılır.",
     "privacy.openDeletion": "Hesap silme sayfasını aç",
     "privacy.contact": "Kovynel Studio ile iletişim",
   },
@@ -105,6 +109,10 @@ export const privacyMessages = {
     "privacy.retention.providers":
       "Account data is retained while the account is in use and removed from the active system during verified deletion. Relevant Auth audit events in the application database are de-identified by removing email, user ID and IP. The current Free environment has no scheduled Supabase database backup. Providers' separate operational/security logs are outside the scope of immediate account deletion; the log period accessible in a dashboard does not guarantee physical deletion of every internal record. Exact retention periods for those internal records have not yet been confirmed with the providers. Contact support to request details or follow up on a request.",
     "privacy.title": "Privacy Policy",
+    "privacy.username.body":
+      "If you do not choose one, your account receives a username with a random number that is not based on your name. You can change it in Profile Details.",
+    "privacy.ads.rewarded":
+      "If you narrowly miss a stage, a rewarded ad may be offered for one extra question. It is optional and opens only if you choose it.",
     "privacy.openDeletion": "Open Account Deletion Page",
     "privacy.contact": "Contact Kovynel Studio",
   },
