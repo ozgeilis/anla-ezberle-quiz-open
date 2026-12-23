@@ -63,8 +63,7 @@ export const profileMessages = {
     "badges.social.choose":
       "Herkese açık vitrin için en fazla üç sosyal rozet seç:",
     "badges.social.limit": "En fazla üç sosyal rozet seçebilirsin.",
-    "badges.public.count": "Herkese açık başarılar · {count} / 6",
-    "badges.public.other": "Diğer rozetler:",
+    "badges.public.count": "{count}/{total}",
     "badges.public.empty": "Henüz çevrimiçi rozet kazanılmadı.",
     "badges.public.private": "Rozet koleksiyonu gizli",
     "badges.error": "Rozet bilgileri şu anda kullanılamıyor. Yeniden dene.",
@@ -411,8 +410,7 @@ export const profileMessages = {
     "badges.social.choose":
       "Choose up to three social badges for your public showcase:",
     "badges.social.limit": "You can choose up to three social badges.",
-    "badges.public.count": "Public achievements · {count} / 6",
-    "badges.public.other": "Other badges:",
+    "badges.public.count": "{count}/{total}",
     "badges.public.empty": "No online badges have been earned yet.",
     "badges.public.private": "Badge collection is private",
     "badges.error": "Badge information is currently unavailable. Try again.",

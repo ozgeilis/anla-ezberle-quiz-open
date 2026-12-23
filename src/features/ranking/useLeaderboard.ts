@@ -4,6 +4,8 @@ import { AppState, Platform } from "react-native";
 import { onlineMessage, onlineRequest } from "../online/client";
 import type { LeaderboardResult } from "../online/types";
 import { mergeRankedEntries } from "./leaderboard";
+/** The global board is a top ten; nobody without points takes a place on it. */
+export const GLOBAL_PLACES = 10;
 export function useLeaderboard(actor: string, scope: "global" | "friends") {
   const [value, setValue] = useState<LeaderboardResult | null>(null),
     [status, setStatus] = useState<
@@ -20,11 +22,23 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
   }, []);
   const fetchList = useCallback(
     async (cursor: LeaderboardResult["nextCursor"] = null) => {
-      const next = await onlineRequest<LeaderboardResult>(
+      const received = await onlineRequest<LeaderboardResult>(
         "leaderboard",
-        { scope, limit: 50, ...(cursor ? { cursor } : {}) },
+        {
+          scope,
+          limit: scope === "global" ? GLOBAL_PLACES : 50,
+          ...(cursor ? { cursor } : {}),
+        },
         actor,
       );
+      const next =
+        scope === "global"
+          ? {
+              ...received,
+              entries: received.entries.filter((e) => e.player.xp > 0),
+              nextCursor: null,
+            }
+          : received;
       if (alive.current) {
         setValue((old) =>
           cursor && old

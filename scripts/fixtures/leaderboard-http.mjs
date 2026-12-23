@@ -39,9 +39,9 @@ export function setup() {
     avatar: i % 18,
     xp: 3000 - i * 10,
     level: Math.min(100, Math.floor((3000 - i * 10) / 250) + 1),
-    achievementsShared: false,
-    badgeIds: [],
-    showcase: [],
+    achievementsShared: i === 1,
+    badgeIds: i === 1 ? ["friend_first", "duel_first", "duel_win"] : [],
+    showcase: i === 1 ? ["duel_win"] : [],
   });
   const install = async (context) => {
     await context.route("https://**/*", (r) => r.abort());
@@ -115,7 +115,7 @@ export function setup() {
           if (state.fail === "network") return route.abort();
           if (state.fail) return reply({ error: "SERVICE_UNAVAILABLE" }, 503);
           assert(["global", "friends"].includes(body.scope));
-          assert.equal(body.limit, 50);
+          assert.equal(body.limit, body.scope === "global" ? 10 : 50);
           const entries = Array.from({ length: state.count }, (_, n) => ({
             rank: n + 1,
             games: 10,

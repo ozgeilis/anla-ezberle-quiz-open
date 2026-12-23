@@ -51,7 +51,8 @@ export const rankingMessages = {
     "ranking.loading": "Yükleniyor…",
     "ranking.more": "Daha Fazla",
     "ranking.player.title": "Oyuncu Profili",
-    "ranking.player.xp": "Seviye {level} · {xp} doğrulanmış XP",
+    "ranking.player.rank": "Sıra",
+    "ranking.player.games": "Maç",
     "ranking.player.summary": "Seviye {level} · {games} maç",
     "ranking.player.label":
       "{rank}. {name}, @{username}, {xp} XP, profilini aç",
@@ -120,7 +121,8 @@ export const rankingMessages = {
     "ranking.loading": "Loading…",
     "ranking.more": "Show More",
     "ranking.player.title": "Player Profile",
-    "ranking.player.xp": "Level {level} · {xp} verified XP",
+    "ranking.player.rank": "Rank",
+    "ranking.player.games": "Matches",
     "ranking.player.summary": "Level {level} · {games} matches",
     "ranking.player.label":
       "{rank}. {name}, @{username}, {xp} XP, open profile",

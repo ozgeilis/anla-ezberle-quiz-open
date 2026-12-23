@@ -1,7 +1,6 @@
 import { RankingReadiness } from "./RankingReadiness";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { presentSocialText } from "../../localization/social-presentation";
-import { getLevelFromXp } from "../../domain/scoring/levels";
 import React, { useEffect, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
@@ -9,14 +8,10 @@ import { Avatar } from "../../components/game/Artwork";
 import { Button, Card, Dialog, Icon, Tap, Txt } from "../../components/ui";
 import { SettingsButton } from "../../components/ui/SettingsButton";
 import { useTheme } from "../../theme/tokens";
-import { PublicAchievements } from "../achievements/PublicAchievements";
 import { onlineConfigured } from "../online/client";
 import { useOnlineAuth } from "../online/OnlineProvider";
-import type {
-  LeaderboardEntry,
-  LeaderboardResult,
-  SocialPlayer,
-} from "../online/types";
+import type { LeaderboardEntry, LeaderboardResult } from "../online/types";
+import { PlayerCard } from "./PlayerCard";
 import { Podium } from "./Podium";
 import { PersonalRecords } from "./PersonalRecords";
 import { useLeaderboard } from "./useLeaderboard";
@@ -210,7 +205,7 @@ function OnlineRanking({
       scope,
     ),
     t = useTheme();
-  const [player, setPlayer] = useState<SocialPlayer | null>(null);
+  const [selected, setSelected] = useState<LeaderboardEntry | null>(null);
   const self = value?.self ?? null;
   useEffect(() => {
     onOwn(self);
@@ -229,7 +224,7 @@ function OnlineRanking({
       {value && (
         <Podium
           entries={value.entries.filter((e) => e.rank <= 3)}
-          onPlayer={setPlayer}
+          onPlayer={setSelected}
         />
       )}
       {busy && (
@@ -296,7 +291,7 @@ function OnlineRanking({
                 key={e.player.id}
                 entry={e}
                 own={e.player.id === actor}
-                onPress={() => setPlayer(e.player)}
+                onPress={() => setSelected(e)}
               />
             ))}
           {!!value.nextCursor && (
@@ -345,26 +340,13 @@ function OnlineRanking({
           </View>
         </>
       )}
-      {!!player && (
+      {!!selected && (
         <Dialog
           visible
           title={tr("ranking.player.title")}
-          onClose={() => setPlayer(null)}
+          onClose={() => setSelected(null)}
         >
-          <View style={{ alignItems: "center", gap: 12 }}>
-            <Avatar variant={player.avatar} size={64} />
-            <Txt size={23} weight="heavy">
-              {player.name}
-            </Txt>
-            <Txt color={t.accent}>@{player.username}</Txt>
-            <Txt>
-              {tr("ranking.player.xp", {
-                level: getLevelFromXp(player.xp),
-                xp: player.xp,
-              })}
-            </Txt>
-            <PublicAchievements player={player} />
-          </View>
+          <PlayerCard entry={selected} />
         </Dialog>
       )}
     </View>

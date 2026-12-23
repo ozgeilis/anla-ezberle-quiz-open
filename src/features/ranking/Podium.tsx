@@ -6,7 +6,7 @@ import { Avatar } from "../../components/game/Artwork";
 import { Tap, Txt } from "../../components/ui";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { useTheme } from "../../theme/tokens";
-import type { LeaderboardEntry, SocialPlayer } from "../online/types";
+import type { LeaderboardEntry } from "../online/types";
 
 /** Each metal carries its own ink, so the podium reads the same in both themes. */
 const metals = {
@@ -108,7 +108,7 @@ export function Podium({
   onPlayer,
 }: {
   entries: LeaderboardEntry[];
-  onPlayer: (p: SocialPlayer) => void;
+  onPlayer: (entry: LeaderboardEntry) => void;
 }) {
   const { t, locale } = useLanguage(),
     theme = useTheme(),
@@ -225,7 +225,7 @@ export function Podium({
               username: e.player.username,
               xp: e.player.xp,
             })}
-            onPress={() => onPlayer(e.player)}
+            onPress={() => onPlayer(e)}
             style={
               stacked
                 ? {

@@ -199,8 +199,7 @@ export const arabicProfileMessages: Texts = {
   "badges.social.choose":
     "اختر ثلاثة أوسمة اجتماعية على الأكثر لواجهتك العامة:",
   "badges.social.limit": "يمكنك اختيار ثلاثة أوسمة اجتماعية على الأكثر.",
-  "badges.public.count": "الإنجازات العامة · {count} / 6",
-  "badges.public.other": "أوسمة أخرى:",
+  "badges.public.count": "{count}/{total}",
   "badges.public.empty": "لم تُكتسب أوسمة عبر الإنترنت بعد.",
   "badges.public.private": "مجموعة الأوسمة خاصة",
   "badges.error": "معلومات الأوسمة غير متاحة الآن. حاول مجددًا.",

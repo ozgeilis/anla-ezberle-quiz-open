@@ -101,13 +101,7 @@ try {
       await shot(p, `${mode}-${width}-global`);
       assert.equal(
         await p.getByRole("button", { name: /XP, profilini aç$/ }).count(),
-        50,
-      );
-      await button(p, "Daha Fazla").click();
-      await p.getByRole("button", { name: /^60\. Ayşe/ }).waitFor();
-      assert.equal(
-        await p.getByRole("button", { name: /XP, profilini aç$/ }).count(),
-        60,
+        10,
       );
       assert.equal(await button(p, "Daha Fazla").count(), 0);
       await p.getByRole("button", { name: /^1\. Test Oyuncu 1,/ }).click();
@@ -116,6 +110,8 @@ try {
         .getByRole("dialog", { name: "Oyuncu Profili" })
         .getByText("@test_1", { exact: true })
         .waitFor();
+      await p.getByText("İlk Galibiyet", { exact: true }).waitFor();
+      await shot(p, `${mode}-${width}-player`);
       await button(p, "Pencereyi kapat").click();
       // Nobody is asked to opt in; an account left out joins with one tap.
       assert.equal(await p.getByRole("switch").count(), 0);
