@@ -77,7 +77,7 @@ export const messages = {
     "settings.visibility": "Profil görünürlüğünü yönet",
     "settings.help.legacy": "Anla & Ezberle bilgi oyunu",
     "settings.help.body":
-      "Kategori ve zorluğu seç, yarışmanı tamamla. Çevrimiçi oyun için doğrulanmış hesabınla giriş yap. Hesap silme ve gizlilik bilgileri uygulama kurulmadan da web sitemizde açılabilir.",
+      "Yolculukta bölümleri sırayla geç, yıldızları topla. Çevrimiçi oyun için doğrulanmış hesabınla giriş yap. Hesap silme ve gizlilik bilgileri uygulama kurulmadan da web sitemizde açılabilir.",
     "settings.support": "Destek",
     "settings.support.email":
       "kovynelstudio@gmail.com adresine e-posta gönderebilirsin.",
@@ -199,7 +199,7 @@ export const messages = {
     "settings.help.legacy":
       "The knowledge game originally called Anla & Ezberle",
     "settings.help.body":
-      "Choose a category and difficulty, then complete your quiz. Sign in with a verified account to play online. Account deletion and privacy information are also available on our website without installing the app.",
+      "Clear the journey stage by stage and collect the stars. Sign in with a verified account to play online. Account deletion and privacy information are also available on our website without installing the app.",
     "settings.support": "Support",
     "settings.support.email": "You can email kovynelstudio@gmail.com.",
     "settings.missing": "This settings section could not be found.",

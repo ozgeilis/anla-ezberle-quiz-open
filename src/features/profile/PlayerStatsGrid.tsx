@@ -1,5 +1,4 @@
 import { useLanguage } from "../../localization/LanguageProvider";
-import { localizedSubjectTitle } from "../../localization/subject-presentation";
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
 import { Txt } from "../../components/ui";
@@ -14,7 +13,6 @@ interface Cell {
   value: string;
   icon: StatIcon;
   label: string;
-  wide?: boolean;
 }
 
 /** Each statistic keeps its own colour. */
@@ -26,7 +24,6 @@ const looks: Record<
   accuracy: { tone: "teal", color: "#00827D" },
   score: { tone: "gold", color: "#C77700" },
   streak: { tone: "coral", color: "#E8432E" },
-  favorite: { tone: "violet", color: "#6A45E8" },
 };
 /** Coloured tiles, two columns, only statistics that actually exist on device. */
 export function PlayerStatsGrid({
@@ -34,7 +31,7 @@ export function PlayerStatsGrid({
 }: {
   summary: ReturnType<typeof profileSummary>;
 }) {
-  const { t: tr, language, locale } = useLanguage();
+  const { t: tr, locale } = useLanguage();
   const t = useTheme();
   const { fontScale, width } = useWindowDimensions();
   const number = (n: number) =>
@@ -82,20 +79,8 @@ export function PlayerStatsGrid({
       label: "",
     },
   );
-  if (s.favorite) {
-    const favorite = localizedSubjectTitle(language, s.favorite);
-    cells.push({
-      key: "favorite",
-      title: tr("profile.stats.favorite"),
-      value: favorite,
-      icon: "book-open",
-      label: "",
-      wide: true,
-    });
-  }
   // Large text or very narrow screens stack to one column.
   const single = fontScale > 1.35 || width < 300;
-  const halves = cells.filter((c) => !c.wide).length;
   return (
     <View style={{ gap: 10 }}>
       <Txt size={21} face="display" weight="bold" accessibilityRole="header">
@@ -110,11 +95,10 @@ export function PlayerStatsGrid({
         }}
       >
         {cells.map((cell, index) => {
-          const half = cellsBefore(cells, index);
           // A lone half-width cell at the end spans the row instead of
           // leaving an empty grid slot.
           const full =
-            single || cell.wide || (halves % 2 === 1 && half === halves - 1);
+            single || (cells.length % 2 === 1 && index === cells.length - 1);
           const look = looks[cell.key]!,
             tile = homeTile(look.tone, t.dark);
           return (
@@ -160,14 +144,14 @@ export function PlayerStatsGrid({
                 </Txt>
               </View>
               <Txt
-                size={cell.wide ? 17 : 32}
-                face={cell.wide ? "body" : "display"}
+                size={32}
+                face="display"
                 weight="heavy"
                 color={tile.ink}
-                style={{ lineHeight: cell.wide ? 24 : 40 }}
-                tabular={!cell.wide}
-                numberOfLines={cell.wide ? 2 : 1}
-                adjustsFontSizeToFit={!cell.wide}
+                style={{ lineHeight: 40 }}
+                tabular
+                numberOfLines={1}
+                adjustsFontSizeToFit
                 minimumFontScale={0.7}
               >
                 {cell.value}
@@ -183,9 +167,4 @@ export function PlayerStatsGrid({
       )}
     </View>
   );
-}
-
-/** Column position among the half-width cells that precede `index`. */
-function cellsBefore(cells: Cell[], index: number) {
-  return cells.slice(0, index).filter((c) => !c.wide).length;
 }

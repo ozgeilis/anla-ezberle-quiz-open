@@ -25,13 +25,12 @@ function record(day: string, correct: number) {
   }
   return finishSession(session);
 }
-test("profile empty state cannot invent accuracy, streak or a favourite", () => {
+test("profile empty state cannot invent accuracy or a streak", () => {
   assert.deepEqual(profileSummary([], new Date("2026-10-22T12:00:00Z")), {
     totalScore: 0,
     games: 0,
     accuracy: null,
     streak: 0,
-    favorite: null,
   });
 });
 test("profile reads actual old results and consecutive days without changing records", () => {
@@ -46,7 +45,6 @@ test("profile reads actual old results and consecutive days without changing rec
   assert.equal(summary.totalScore, 2800);
   assert.equal(summary.accuracy, 70);
   assert.equal(summary.streak, 3);
-  assert.equal(summary.favorite, "Kur’an");
   assert.equal(
     profileSummary(games, new Date("2026-10-23T12:00:00Z")).streak,
     0,

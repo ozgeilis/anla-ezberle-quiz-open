@@ -85,13 +85,10 @@ try {
         await p.getByTestId("studio-intro").waitFor({ state: "hidden" });
         assert.equal(
           await p.locator('[data-testid^="profile-stat-"]').count(),
-          populated ? 5 : 3,
+          populated ? 4 : 3,
         );
         if (populated) {
           await p.getByText("@bilgi_yolculugu_2026", { exact: true }).waitFor();
-          await p
-            .getByText("İslam Tarihi ve Medeniyeti", { exact: true })
-            .waitFor();
           assert.equal(
             await p.getByRole("button", { name: /rozet detayını aç$/ }).count(),
             3,
@@ -109,7 +106,7 @@ try {
         } else {
           await p
             .getByText(
-              "İlk turunu tamamladığında doğruluk ve favori kategorin burada görünür.",
+              "İlk turunu tamamladığında doğruluk oranın burada görünür.",
               { exact: true },
             )
             .waitFor();

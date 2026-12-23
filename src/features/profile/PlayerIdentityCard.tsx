@@ -1,6 +1,6 @@
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
-import { View, useWindowDimensions } from "react-native";
+import { Text, View, useWindowDimensions } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { useRouter } from "expo-router";
 import { Avatar } from "../../components/game/Artwork";
@@ -40,8 +40,8 @@ export function PlayerIdentityCard({
   const { fontScale, width } = useWindowDimensions();
   const stacked = fontScale > 1.35;
   const shownName = visibleDisplayName(name, tr("social.player"));
-  const secondary =
-    visibleHandle(username) ?? (signedIn ? null : tr("profile.guest"));
+  const handle = visibleHandle(username);
+  const secondary = handle ?? (signedIn ? null : tr("profile.guest"));
   const max = p.level === 100;
   const n = (v: number) => new Intl.NumberFormat(locale).format(v);
   const xpText = max
@@ -50,7 +50,7 @@ export function PlayerIdentityCard({
   // The longest word decides the size, so a name never breaks mid-word.
   const longest = Math.max(...shownName.split(/\s+/).map((w) => w.length));
   const nameSize = Math.round(
-    Math.max(24, Math.min(42, (Math.min(width, 760) - 100) / (longest * 0.62))),
+    Math.max(24, Math.min(44, (Math.min(width, 760) - 100) / (longest * 0.6))),
   );
   const lettering =
     isRightToLeft(language) || needsBodyGlyphs(shownName)
@@ -113,8 +113,8 @@ export function PlayerIdentityCard({
               pointerEvents="none"
               style={{
                 position: "absolute",
-                bottom: 0,
-                right: -4,
+                top: -2,
+                right: -6,
                 width: 32,
                 height: 32,
                 borderRadius: 16,
@@ -128,6 +128,25 @@ export function PlayerIdentityCard({
               <Icon name="edit-2" size={13} color="#FFFFFF" />
             </View>
           </Tap>
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 6,
+              marginTop: -24,
+              paddingHorizontal: 14,
+              paddingVertical: 5,
+              borderRadius: 999,
+              borderWidth: 3,
+              borderColor: theme.dark ? "#4B31B8" : "#6440DE",
+              backgroundColor: "#FFD23F",
+            }}
+          >
+            <Icon name="star" size={13} color="#4A2C00" />
+            <Txt size={14} weight="heavy" color="#4A2C00">
+              {tr("player.level", { level: p.level })}
+            </Txt>
+          </View>
           <Txt
             size={nameSize}
             face="display"
@@ -138,53 +157,45 @@ export function PlayerIdentityCard({
             style={{
               ...lettering,
               textAlign: "center",
-              lineHeight: Math.ceil(nameSize * 1.24),
+              lineHeight: Math.ceil(nameSize * 1.3),
               alignSelf: "stretch",
-              marginTop: 6,
-              textShadowColor: "rgba(28,10,96,0.55)",
-              textShadowOffset: { width: 0, height: 3 },
-              textShadowRadius: 0,
+              marginTop: 4,
             }}
           >
             {shownName}
           </Txt>
-          <View
-            style={{
-              flexDirection: "row",
-              flexWrap: "wrap",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: 8,
-            }}
-          >
+          {secondary && (
             <View
               style={{
                 flexDirection: "row",
-                alignItems: "center",
-                gap: 6,
-                paddingHorizontal: 14,
+                maxWidth: "100%",
+                paddingHorizontal: 16,
                 paddingVertical: 6,
                 borderRadius: 999,
-                backgroundColor: "#FFD23F",
+                backgroundColor: "rgba(24,8,96,0.34)",
               }}
             >
-              <Icon name="star" size={14} color="#4A2C00" />
-              <Txt size={14} weight="heavy" color="#4A2C00">
-                {tr("player.level", { level: p.level })}
+              <Txt
+                size={16}
+                weight="semibold"
+                color="#FFFFFF"
+                testID="profile-handle"
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.7}
+                style={{ flexShrink: 1, letterSpacing: 0.2, lineHeight: 22 }}
+              >
+                {handle ? (
+                  <>
+                    <Text style={{ color: "#FFD23F" }}>@</Text>
+                    {handle.slice(1)}
+                  </>
+                ) : (
+                  secondary
+                )}
               </Txt>
             </View>
-            {secondary && (
-              <Txt
-                size={14}
-                weight="semibold"
-                color="#EDE7FF"
-                testID="profile-handle"
-                style={{ flexShrink: 1, textAlign: "center" }}
-              >
-                {secondary}
-              </Txt>
-            )}
-          </View>
+          )}
         </View>
         <View style={{ gap: 8 }}>
           <View
