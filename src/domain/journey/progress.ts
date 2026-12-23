@@ -24,6 +24,15 @@ export function journeyGameStars(game: GameRecord) {
       game.rescue.optionId;
   return Math.max(journeyStars(journeyCorrect(game)), rescued ? 1 : 0);
 }
+/** True right after the round that first passed the stage before the open one. */
+export function justUnlocked(games: readonly GameRecord[], stage: number) {
+  const { unlocked, best } = journeyProgress(games);
+  if (stage < 2 || stage !== unlocked || best[stage]) return false;
+  const passes = games.filter(
+    (g) => g.journey?.stage === stage - 1 && journeyGameStars(g) > 0,
+  );
+  return passes.length === 1 && games.at(-1) === passes[0];
+}
 /** Derived only from successfully saved rounds; no second XP or progress store. */
 export function journeyProgress(games: readonly GameRecord[]) {
   const best: Record<number, number> = {};

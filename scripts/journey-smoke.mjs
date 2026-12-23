@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { questionsV74 } from "../src/content/questions/questions-v74.ts";
+import { journeyQuestion } from "../src/content/puzzles/lookup.ts";
 import { localizeQuestion } from "../src/localization/questions/catalog.ts";
 import { translate } from "../src/localization/messages.ts";
 import { journeyStage } from "../src/domain/journey/catalog.ts";
@@ -76,11 +76,7 @@ try {
       await shot(page, `${language}-${theme}-map`);
       await button(t("journey.start")).click();
       for (const [i, id] of journeyStage(1).questionIds.entries()) {
-        const q = localizeQuestion(
-          questionsV74.find((q) => q.id === id),
-          language,
-          74,
-        );
+        const q = localizeQuestion(journeyQuestion(id), language, 74);
         await page.getByText(q.question, { exact: true }).waitFor();
         // The displayed order is shuffled; match the canonical correct option by its localized text.
         const correct = q.options.find((o) => o.id === q.correctOptionId).text;
@@ -107,9 +103,21 @@ try {
         .waitFor();
       await shot(page, `${language}-${theme}-result`);
       await button(t("journey.next")).click();
-      // Next stage starts from a persisted successful result, without an exit ad or reusing stage 1.
+      // The map opens the lock first; a tap on the new stop then starts it.
+      await page.waitForURL(/\/journey\?next=2/);
+      const opened = page.getByRole("button", {
+        name: t("journey.node", {
+          stage: 2,
+          status: t("journey.current"),
+          stars: 0,
+        }),
+      });
+      await opened.waitFor();
+      await page.waitForTimeout(1200);
+      await shot(page, `${language}-${theme}-unlocked`);
+      await opened.click();
       const next = localizeQuestion(
-        questionsV74.find((q) => q.id === journeyStage(2).questionIds[0]),
+        journeyQuestion(journeyStage(2).questionIds[0]),
         language,
         74,
       );

@@ -12,6 +12,7 @@ import {
   questionActivity,
   stageActivity,
 } from "../src/domain/journey/activities";
+import { withEasyQuestions } from "../src/content/easy";
 import { playableQuestions } from "../src/content/questions";
 import { freshJourneyQuestions } from "../src/domain/journey/fresh";
 import { journeyStage } from "../src/domain/journey/catalog";
@@ -118,7 +119,7 @@ for (const [stage, misses] of [
   };
   const planned = freshJourneyQuestions(
     journeyStage(stage)!,
-    playableQuestions("prototype"),
+    withEasyQuestions(playableQuestions("prototype")),
     JSON.parse(saved).games,
   );
   for (const [i, { id }] of planned.entries()) {

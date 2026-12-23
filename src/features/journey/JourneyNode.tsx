@@ -1,6 +1,6 @@
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
-import { View } from "react-native";
+import { Animated, View } from "react-native";
 import { Icon, Tap, Txt } from "../../components/ui";
 import { useTheme } from "../../theme/tokens";
 import type { StageActivity } from "../../domain/journey/activities";
@@ -19,6 +19,7 @@ export function JourneyNode({
   label,
   hint,
   hintShift = 0,
+  pop,
   onPress,
 }: {
   stage: number;
@@ -31,6 +32,8 @@ export function JourneyNode({
   hint: string;
   /** Moves the callout away from the neighbouring stop; the pointer stays put. */
   hintShift?: number;
+  /** Scale of a stop that has just been unlocked. */
+  pop?: Animated.Value;
   onPress: () => void;
 }) {
   const theme = useTheme();
@@ -40,7 +43,13 @@ export function JourneyNode({
   const ring = current ? 5 : 3.5;
   const star = Math.round(base * 0.36);
   return (
-    <View style={{ width: size, height: size }}>
+    <Animated.View
+      style={{
+        width: size,
+        height: size,
+        transform: pop ? [{ scale: pop }] : [],
+      }}
+    >
       <Tap
         label={label}
         disabled={locked}
@@ -198,6 +207,6 @@ export function JourneyNode({
           />
         </View>
       )}
-    </View>
+    </Animated.View>
   );
 }

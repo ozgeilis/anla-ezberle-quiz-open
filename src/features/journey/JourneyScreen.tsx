@@ -7,11 +7,15 @@ import React, {
   useState,
   type ComponentRef,
 } from "react";
-import { ScrollView, View, useWindowDimensions } from "react-native";
-import { useFocusEffect, useRouter } from "expo-router";
-import { Button, Icon, Tap, Txt } from "../../components/ui";
-import { CHAPTER_SIZE, journeyStage } from "../../domain/journey/catalog";
-import { journeyProgress } from "../../domain/journey/progress";
+import { Animated, ScrollView, View, useWindowDimensions } from "react-native";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
+import { Button, Icon, Tap, Txt, useReducedMotion } from "../../components/ui";
+import {
+  CHAPTER_SIZE,
+  JOURNEY_SIZE,
+  journeyStage,
+} from "../../domain/journey/catalog";
+import { justUnlocked, journeyProgress } from "../../domain/journey/progress";
 import {
   SCENE_HEIGHT,
   SCENE_WIDTH,
@@ -26,6 +30,7 @@ import { activityLook } from "./ActivityAnswer";
 import { CompassGlyph, JourneyStar, SummitGlyph } from "./JourneyIcons";
 import { JourneyNode } from "./JourneyNode";
 import { JourneyScene } from "./JourneyScene";
+import { StageUnlock } from "./StageUnlock";
 
 const SHEET_RADIUS = 28;
 export function JourneyScreen() {
@@ -44,6 +49,29 @@ export function JourneyScreen() {
       setSelected(p.unlocked);
     }, [p.unlocked]),
   );
+  // One lock opening per finished round, however often the map is revisited.
+  const params = useLocalSearchParams<{ next?: string; from?: string }>();
+  const reduced = useReducedMotion();
+  const [played, setPlayed] = useState<string | null>(null);
+  const unlocking =
+    !!params.from &&
+    params.from !== played &&
+    params.from === data.games.at(-1)?.id &&
+    Number(params.next) === p.unlocked &&
+    justUnlocked(data.games, p.unlocked)
+      ? p.unlocked
+      : null;
+  const [pop] = useState(() => new Animated.Value(1));
+  const opened = useCallback(() => {
+    setPlayed(params.from ?? null);
+    pop.setValue(0.5);
+    Animated.spring(pop, {
+      toValue: 1,
+      speed: 9,
+      bounciness: 17,
+      useNativeDriver: false,
+    }).start();
+  }, [params.from, pop]);
   const map = useRef<ComponentRef<typeof ScrollView>>(null);
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
   const [view, setView] = useState({
@@ -68,11 +96,21 @@ export function JourneyScreen() {
   }, [scale, view.height, chapter, p.unlocked]);
   const nodeSize = Math.max(46, Math.min(84, 122 * scale));
   const base = (chapter - 1) * CHAPTER_SIZE;
+  const begin = (stage: number) => {
+    if (
+      stage <= p.unlocked &&
+      unlocking === null &&
+      start("mixed", undefined, undefined, undefined, undefined, {
+        journeyStage: stage,
+      })
+    )
+      router.push("/quiz");
+  };
   const changeChapter = (value: number) => {
     setChapter(value);
     setSelected(Math.min(p.unlocked, (value - 1) * CHAPTER_SIZE + 1));
   };
-  const lastOpen = Math.ceil(p.unlocked / CHAPTER_SIZE);
+  const lastChapter = JOURNEY_SIZE / CHAPTER_SIZE;
   const activity = stageActivity(selected);
   const selectedStars = p.best[selected] ?? 0;
   const pillInk = theme.dark ? "#DAD3FF" : "#4A3AA8";
@@ -127,35 +165,33 @@ export function JourneyScreen() {
               {`${t(`journey.chapter.${chapter}` as "journey.chapter.1")} · ${base + 1}–${base + CHAPTER_SIZE}`}
             </Txt>
           </View>
-          {lastOpen > 1 && (
-            <View style={{ flexDirection: "row", marginLeft: "auto" }}>
-              {(
-                [
-                  ["chevron-left", "journey.previousChapter", chapter - 1],
-                  ["chevron-right", "journey.nextChapter", chapter + 1],
-                ] as const
-              ).map(([icon, label, target]) => {
-                const off = target < 1 || target > lastOpen;
-                return (
-                  <Tap
-                    key={icon}
-                    label={t(label)}
-                    disabled={off}
-                    onPress={() => changeChapter(target)}
-                    style={{
-                      width: 44,
-                      height: 44,
-                      alignItems: "center",
-                      justifyContent: "center",
-                      opacity: off ? 0.3 : 1,
-                    }}
-                  >
-                    <Icon name={icon} size={24} color={pillInk} />
-                  </Tap>
-                );
-              })}
-            </View>
-          )}
+          <View style={{ flexDirection: "row", marginLeft: "auto" }}>
+            {(
+              [
+                ["chevron-left", "journey.previousChapter", chapter - 1],
+                ["chevron-right", "journey.nextChapter", chapter + 1],
+              ] as const
+            ).map(([icon, label, target]) => {
+              const off = target < 1 || target > lastChapter;
+              return (
+                <Tap
+                  key={icon}
+                  label={t(label)}
+                  disabled={off}
+                  onPress={() => changeChapter(target)}
+                  style={{
+                    width: 44,
+                    height: 44,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    opacity: off ? 0.3 : 1,
+                  }}
+                >
+                  <Icon name={icon} size={24} color={pillInk} />
+                </Tap>
+              );
+            })}
+          </View>
         </View>
       </View>
       <View
@@ -185,7 +221,7 @@ export function JourneyScreen() {
                 const next = trailStops[stage - base];
                 const stars = p.best[stage] ?? 0;
                 const state =
-                  stage > p.unlocked
+                  stage > p.unlocked || stage === unlocking
                     ? "locked"
                     : stars
                       ? "completed"
@@ -216,11 +252,25 @@ export function JourneyScreen() {
                         stars,
                       })}
                       activity={stageActivity(stage)}
-                      onPress={() => setSelected(stage)}
+                      pop={stage === p.unlocked ? pop : undefined}
+                      onPress={() =>
+                        // A second tap on the chosen stop steps right in.
+                        stage === selected ? begin(stage) : setSelected(stage)
+                      }
                     />
                   </View>
                 );
               })}
+              {chapter === Math.ceil(p.unlocked / CHAPTER_SIZE) && (
+                <StageUnlock
+                  key={params.from}
+                  stage={unlocking}
+                  scale={scale}
+                  size={nodeSize}
+                  reduced={reduced}
+                  onOpen={opened}
+                />
+              )}
             </View>
           </View>
         </ScrollView>
@@ -314,21 +364,18 @@ export function JourneyScreen() {
         <Button
           title={t("journey.start")}
           trailing="arrow-right"
-          disabled={!journeyStage(selected) || selected > p.unlocked}
+          disabled={
+            !journeyStage(selected) ||
+            selected > p.unlocked ||
+            unlocking !== null
+          }
           style={{
             minWidth: view.width < 360 ? 112 : 128,
             borderRadius: 27,
             minHeight: 54,
             justifyContent: "center",
           }}
-          onPress={() => {
-            if (
-              start("mixed", undefined, undefined, undefined, undefined, {
-                journeyStage: selected,
-              })
-            )
-              router.push("/quiz");
-          }}
+          onPress={() => begin(selected)}
         />
       </View>
     </View>

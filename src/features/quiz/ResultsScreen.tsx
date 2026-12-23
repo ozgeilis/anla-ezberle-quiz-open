@@ -1,7 +1,4 @@
-import {
-  journeyGameStars,
-  journeyProgress,
-} from "../../domain/journey/progress";
+import { journeyGameStars } from "../../domain/journey/progress";
 import { useLanguage } from "../../localization/LanguageProvider";
 import {
   localizedPlayerTitle,
@@ -178,14 +175,13 @@ export function ResultsScreen() {
               trailing="arrow-right"
               disabled={saving}
               onPress={() => {
+                // The map opens the lock; the player then steps in from there.
                 const next = result.journey!.stage + 1;
-                if (
-                  next <= journeyProgress(data.games).unlocked &&
-                  start("mixed", undefined, undefined, undefined, undefined, {
-                    journeyStage: next,
-                  })
-                )
-                  router.replace("/quiz");
+                router.dismissAll();
+                router.replace({
+                  pathname: "/journey",
+                  params: { next: String(next), from: result.id },
+                });
               }}
             />
           )}

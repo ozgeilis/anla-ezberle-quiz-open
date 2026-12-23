@@ -27,9 +27,11 @@ import {
   upper,
 } from "../src/domain/journey/activities";
 import {
+  justUnlocked,
   journeyGameStars,
   journeyProgress,
 } from "../src/domain/journey/progress";
+import { trailBetween, trailStops } from "../src/domain/journey/trail";
 import { canRescue, rescueQuestion } from "../src/domain/journey/rescue";
 import { progress } from "../src/domain/scoring/progress";
 import { createRewarded } from "../src/features/ads/rewarded";
@@ -318,4 +320,21 @@ test("easy questions are complete in Turkish and English and hide no hint", () =
     }
   }
   for (const n of places) assert(n > easyQuestions.length / 8, `${places}`);
+});
+
+test("a lock opens once, right after the stage before it is first passed", () => {
+  const passed = play(6),
+    missed = play(5);
+  assert(!justUnlocked([missed], 2));
+  assert(justUnlocked([missed, passed], 2));
+  assert(!justUnlocked([passed, { ...passed, id: "again" }], 2));
+  assert(!justUnlocked([passed, missed], 2));
+  assert(!justUnlocked([passed], 3));
+});
+test("the road between two stops starts and ends on them", () => {
+  for (let n = 1; n < 10; n++) {
+    const road = trailBetween(n, n + 1);
+    assert.deepEqual(road[0], trailStops[n - 1]);
+    assert.deepEqual(road.at(-1), trailStops[n]);
+  }
 });

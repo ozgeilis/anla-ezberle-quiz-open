@@ -59,6 +59,12 @@ function samples(points: Point[], steps = 14) {
   }
   return [...out, points.at(-1)!];
 }
+/** The road between two neighbouring stops, from the first to the second. */
+export function trailBetween(from: number, to: number): Point[] {
+  const line = samples(spine, 6);
+  const at = (n: number) => spine.indexOf(stop(n)) * 6;
+  return line.slice(at(from), at(to) + 1);
+}
 /** A ribbon that narrows with distance, like a real road on a hillside. */
 function ribbon(grow: number, drop: number) {
   const line = samples(spine);
