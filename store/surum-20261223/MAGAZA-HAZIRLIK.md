@@ -71,3 +71,4 @@ Bu klasördeki hiçbir şey mağazaya gönderilmedi. Gönderim, imzalı derleme 
 - İçerik: 3 turda bir reklam, son hak için 2 ödüllü reklam, yeni ana sayfa kartı, tek oyunculu XP'nin sıralamaya sayılması ve haftalık liste.
 - Kaynak `bc26c6e`; 612 test, tip ve lint geçti. Android emülatörü (çalışma 51535094417): 0 hatalı akış, reklamlar kapalı.
 - Denenmeyenler: gerçek telefonda reklamlar, gerçek hesapla XP aktarımı. Mağaza incelemesinden önce TestFlight'ta denenecek.
+- iOS 33 incelemeden çekildi: aynı telefonda hesap değişince ilerleme ortak görünüyordu. iOS 34 her hesabın ilerlemesini ayrı tutar; önce TestFlight'ta denenir, sahibi onaylamadan incelemeye gönderilmez.
