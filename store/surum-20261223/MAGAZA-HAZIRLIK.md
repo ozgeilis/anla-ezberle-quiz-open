@@ -72,3 +72,9 @@ Bu klasördeki hiçbir şey mağazaya gönderilmedi. Gönderim, imzalı derleme 
 - Kaynak `bc26c6e`; 612 test, tip ve lint geçti. Android emülatörü (çalışma 51535094417): 0 hatalı akış, reklamlar kapalı.
 - Denenmeyenler: gerçek telefonda reklamlar, gerçek hesapla XP aktarımı. Mağaza incelemesinden önce TestFlight'ta denenecek.
 - iOS 33 incelemeden çekildi: aynı telefonda hesap değişince ilerleme ortak görünüyordu. iOS 34 her hesabın ilerlemesini ayrı tutar; önce TestFlight'ta denenir, sahibi onaylamadan incelemeye gönderilmez.
+- iOS 34, sahibinin iPhone denemesinden sonra onun onayıyla 24 Aralık 2026'da incelemeye gönderildi.
+
+### Sonraki güncelleme
+
+- Son hak düğmesi "2 Reklam İzle, Son Hakkını Al" yerine yalnız "Reklam İzle" yazacak (sahibinin kararı).
+- iPhone denemesinde ikinci ödüllü reklam gelmedi; "Reklam Hazırlanıyor…" bekledi, sonra hak ücretsiz açıldı. Öneri: ikinci reklamı birinci oynarken iste, yükleme hatasında 10 saniyeyi bekletme.
