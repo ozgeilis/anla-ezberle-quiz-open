@@ -2,7 +2,7 @@
 export const privacyMessages = {
   tr: {
     "privacy.control": "Verilerin ve hesabın üzerinde kontrol sende",
-    "privacy.updated": "Son güncelleme: 23 Aralık 2026",
+    "privacy.updated": "Son güncelleme: 24 Aralık 2026",
     "privacy.language.title": "Dil tercihin",
     "privacy.language.body":
       "Dil tercihin cihazında saklanır. Doğrulama ve şifre sıfırlama e-postalarını seçtiğin dilde göndermek için dil bilgisi Supabase Auth isteğine eklenir. Hesabında bildirimler kullanılabiliyor ve cihazında etkinleştiriliyorsa, bildirim metinlerini seçtiğin dilde hazırlamak için dil bilgisi o cihazın Supabase bildirim kaydında saklanır. Bu tercih uygulama tarafından reklam isteklerine eklenmez; reklam SDK’larının işleyebildiği veriler aşağıda açıklanır.",
@@ -10,7 +10,7 @@ export const privacyMessages = {
       "{app} ({legacy}) hizmetini {developer} sunar. Gizlilik, erişim, düzeltme ve hesap silme talepleri için kovynelstudio@gmail.com adresine ulaşabilirsin. Parola, doğrulama kodu veya oturum anahtarı göndermeni istemeyiz.",
     "privacy.device.title": "Cihazındaki veriler",
     "privacy.device.body":
-      "Tek oyunculu geçmiş, yerel XP ve rozetler, avatar, görünüm ve ses tercihleri cihazında saklanır. Misafir ilerlemesi çevrimiçi sıralamaya otomatik aktarılmaz. Hesabını silmek bu bağımsız oyun geçmişini silmez. Hesaba bağlı bekleyen çevrimiçi işlemler ve cihaz oturumu temizlenir; bu cihazdaki görünen isim Oyuncu olarak sıfırlanır. Diğer cihazlardaki yerel kayıtlar uzaktan silinemez.",
+      "Tek oyunculu geçmiş, yerel XP ve rozetler, avatar, görünüm ve ses tercihleri cihazında saklanır. Hesabına giriş yapmadığın sürece bu ilerleme sunucuya gönderilmez. Hesabını silmek bu bağımsız oyun geçmişini silmez. Hesaba bağlı bekleyen çevrimiçi işlemler ve cihaz oturumu temizlenir; bu cihazdaki görünen isim Oyuncu olarak sıfırlanır. Diğer cihazlardaki yerel kayıtlar uzaktan silinemez.",
     "privacy.online.title": "Çevrimiçi hizmet için işlenen veriler",
     "privacy.online.body":
       "E-posta ve kimlik doğrulama verileri oturum açmak ve hesabı korumak için Supabase Auth tarafından işlenir. Parolan oyun tablolarına veya uygulamanın loglarına yazılmaz. Profil adı, benzersiz kullanıcı adı, avatar ve görünürlük tercihleri; arkadaşlıklar, davetler, bildirimler, oda/maç yanıtları ve sunucuda hesaplanan puanlar ilgili oyun ve sosyal özellikleri sağlamak için saklanır. Mikrofon kaydı yapılmaz.",
@@ -56,13 +56,15 @@ export const privacyMessages = {
     "privacy.ads.rewarded":
       "Bir bölümü az farkla geçemediğinde ek bir soru hakkı için ödüllü reklam sunulabilir. Bu reklam isteğe bağlıdır ve yalnız sen seçersen açılır.",
     "privacy.ranking.body":
-      "Çevrimiçi oynayan herkes sıralamada yer alır. Avatarın, görünen adın, kullanıcı adın ve doğrulanmış oyun sonuçların listelenir. Genel sıralamada görünmek istemezsen Profil Detayları’ndaki “Oyuncu aramada bulunabilirim” seçeneğini kapatabilirsin; kabul ettiğin arkadaşların seni görmeye devam eder.",
+      "Hesabıyla oynayan herkes sıralamada yer alır. Avatarın, görünen adın, kullanıcı adın, XP’in ve oyun sayın listelenir. Genel sıralamada görünmek istemezsen Profil Detayları’ndaki “Oyuncu aramada bulunabilirim” seçeneğini kapatabilirsin; kabul ettiğin arkadaşların seni görmeye devam eder.",
+    "privacy.solo.body":
+      "Hesabına giriş yaptığında, bu cihazda tamamladığın tek oyunculu turların tur kimliği, kazandığın XP ve bitiş zamanı genel ve haftalık sıralama için sunucumuza gönderilir. Giriş yapmadan önce oynadığın turlar da buna dahildir. Sorular ve verdiğin yanıtlar gönderilmez. Bu kayıtlar hesabını sildiğinde silinir.",
     "privacy.openDeletion": "Hesap silme sayfasını aç",
     "privacy.contact": "Kovynel Studio ile iletişim",
   },
   en: {
     "privacy.control": "You control your data and account",
-    "privacy.updated": "Last updated: 23 December 2026",
+    "privacy.updated": "Last updated: 24 December 2026",
     "privacy.language.title": "Your language preference",
     "privacy.language.body":
       "Your language preference is stored on your device. A language hint is included in Supabase Auth requests to send verification and password-reset emails in your chosen language. If notifications are available for your account and enabled on your device, the language is stored in that device's Supabase notification record to prepare notification text in your chosen language. The app does not add this preference to ad requests; data that advertising SDKs may process is described below.",
@@ -70,7 +72,7 @@ export const privacyMessages = {
       "{developer} provides the {app} ({legacy}) service. Contact kovynelstudio@gmail.com for privacy, access, correction and account deletion requests. We do not ask you to send passwords, verification codes or session keys.",
     "privacy.device.title": "Data on your device",
     "privacy.device.body":
-      "Solo history, local XP and badges, your avatar, appearance and sound preferences are stored on your device. Guest progress is not automatically transferred to online rankings. Deleting your account does not delete this independent game history. Pending online actions tied to the account and the device session are cleared; the display name on this device is reset to its default. Local records on other devices cannot be erased remotely.",
+      "Solo history, local XP and badges, your avatar, appearance and sound preferences are stored on your device. This progress is not sent to our server unless you sign in to an account. Deleting your account does not delete this independent game history. Pending online actions tied to the account and the device session are cleared; the display name on this device is reset to its default. Local records on other devices cannot be erased remotely.",
     "privacy.online.title": "Data processed for online services",
     "privacy.online.body":
       "Supabase Auth processes email and authentication data to sign you in and protect your account. Your password is not written to game tables or application logs. Your profile name, unique username, avatar and visibility preferences; friendships, invitations, notifications, room/match answers and server-calculated scores are stored to provide the relevant game and social features. No microphone recording takes place.",
@@ -116,7 +118,9 @@ export const privacyMessages = {
     "privacy.ads.rewarded":
       "If you narrowly miss a stage, a rewarded ad may be offered for one extra question. It is optional and opens only if you choose it.",
     "privacy.ranking.body":
-      "Everyone who plays online appears in the rankings. Your avatar, display name, username and verified game results are listed. To stay out of the global ranking, turn off “Let others find me in player searches” in Profile Details; friends you accepted will still see you.",
+      "Everyone who plays with an account appears in the rankings. Your avatar, display name, username, XP and number of games are listed. To stay out of the global ranking, turn off “Let others find me in player searches” in Profile Details; friends you accepted will still see you.",
+    "privacy.solo.body":
+      "When you sign in to your account, the round ID, the XP you earned and the finishing time of the solo rounds completed on this device are sent to our server for the all-time and weekly rankings. This includes rounds played before you signed in. Questions and your answers are not sent. These records are deleted when you delete your account.",
     "privacy.openDeletion": "Open Account Deletion Page",
     "privacy.contact": "Contact Kovynel Studio",
   },
