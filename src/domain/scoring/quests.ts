@@ -43,14 +43,25 @@ export function dailyQuests(
 }
 export const questsDone = (quests: readonly Quest[]) =>
   quests.every((q) => q.value >= q.target);
-/** Fifty XP for each day on which all three goals were met. */
-export function questBonus(games: readonly GameRecord[]) {
+/** Days on which all three goals were met, with the last round of each. */
+export function questDays(games: readonly GameRecord[]) {
   // Without a home game the day cannot be complete; most days end here.
   const days = new Set(
     games.filter((g) => g.activity).map((g) => questDay(g.completedAt)),
   );
-  let xp = 0;
-  for (const day of days)
-    if (questsDone(dailyQuests(games, day))) xp += QUEST_BONUS_XP;
-  return xp;
+  return [...days]
+    .filter((day) => questsDone(dailyQuests(games, day)))
+    .map((day) => ({
+      day,
+      completedAt: games.reduce(
+        (last, g) =>
+          questDay(g.completedAt) === day
+            ? Math.max(last, g.completedAt)
+            : last,
+        0,
+      ),
+    }));
 }
+/** Fifty XP for each day on which all three goals were met. */
+export const questBonus = (games: readonly GameRecord[]) =>
+  questDays(games).length * QUEST_BONUS_XP;

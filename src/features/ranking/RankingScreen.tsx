@@ -10,7 +10,11 @@ import { SettingsButton } from "../../components/ui/SettingsButton";
 import { useTheme } from "../../theme/tokens";
 import { onlineConfigured } from "../online/client";
 import { useOnlineAuth } from "../online/OnlineProvider";
-import type { LeaderboardEntry, LeaderboardResult } from "../online/types";
+import type {
+  LeaderboardEntry,
+  LeaderboardResult,
+  RankingPeriod,
+} from "../online/types";
 import { PlayerCard } from "./PlayerCard";
 import { Podium } from "./Podium";
 import { PersonalRecords } from "./PersonalRecords";
@@ -33,6 +37,7 @@ export function RankingScreen() {
         : "global";
   const auth = useOnlineAuth();
   const [own, setOwn] = useState<LeaderboardResult["self"] | null>(null);
+  const [period, setPeriod] = useState<RankingPeriod>("all");
   return (
     <View style={{ flex: 1, backgroundColor: theme.background }}>
       <ScrollView
@@ -141,18 +146,89 @@ export function RankingScreen() {
             action
           />
         ) : (
-          <OnlineRanking
-            key={`${auth.session.user.id}:${section}`}
-            actor={auth.session.user.id}
-            scope={section}
-            onOwn={setOwn}
-          />
+          <>
+            <PeriodSwitch value={period} onChange={setPeriod} />
+            <OnlineRanking
+              key={`${auth.session.user.id}:${section}:${period}`}
+              actor={auth.session.user.id}
+              scope={section}
+              period={period}
+              onOwn={setOwn}
+            />
+          </>
         )}
       </ScrollView>
       {section === "global" && own?.entry && <OwnRank entry={own.entry} />}
     </View>
   );
 }
+const periods = ["all", "week"] as const;
+function PeriodSwitch({
+  value,
+  onChange,
+}: {
+  value: RankingPeriod;
+  onChange: (value: RankingPeriod) => void;
+}) {
+  const { t: tr } = useLanguage();
+  const t = useTheme();
+  return (
+    <View
+      accessibilityRole="tablist"
+      testID="ranking-period"
+      style={{ flexDirection: "row", gap: 10, marginBottom: 14 }}
+    >
+      {periods.map((key) => {
+        const selected = value === key;
+        return (
+          <Tap
+            fill
+            key={key}
+            role="tab"
+            label={tr(`ranking.period.${key}`)}
+            selected={selected}
+            onPress={() => onChange(key)}
+            style={{
+              flex: 1,
+              minHeight: 48,
+              flexDirection: "row",
+              gap: 7,
+              paddingHorizontal: 10,
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: 16,
+              borderWidth: 2,
+              borderColor: selected ? "#E79A0C" : t.border,
+              backgroundColor: selected ? "#FFD23F" : t.card,
+            }}
+          >
+            <Icon
+              name={key === "week" ? "calendar" : "award"}
+              size={17}
+              color={selected ? "#4A2C00" : t.muted}
+            />
+            <Txt
+              size={15}
+              weight={selected ? "heavy" : "semibold"}
+              color={selected ? "#4A2C00" : t.text}
+              style={{ flexShrink: 1, textAlign: "center" }}
+            >
+              {tr(`ranking.period.${key}`)}
+            </Txt>
+          </Tap>
+        );
+      })}
+    </View>
+  );
+}
+/** Whole days until Monday 00:00 in Istanbul, by the server's clock. */
+const daysLeft = (value: LeaderboardResult) =>
+  Math.max(
+    1,
+    Math.ceil(
+      (Date.parse(value.weekEndsAt) - Date.parse(value.asOf)) / 86_400_000,
+    ),
+  );
 function Gate({
   title,
   text,
@@ -192,10 +268,12 @@ function Gate({
 function OnlineRanking({
   actor,
   scope,
+  period,
   onOwn,
 }: {
   actor: string;
   scope: "global" | "friends";
+  period: RankingPeriod;
   onOwn: (self: LeaderboardResult["self"] | null) => void;
 }) {
   const { t: tr, language, locale } = useLanguage();
@@ -203,6 +281,7 @@ function OnlineRanking({
   const { value, status, error, load, join, busy } = useLeaderboard(
       actor,
       scope,
+      period,
     ),
     t = useTheme();
   const [selected, setSelected] = useState<LeaderboardEntry | null>(null);
@@ -217,9 +296,15 @@ function OnlineRanking({
         <RankingReadiness
           self={value.self}
           scope={scope}
+          period={period}
           busy={busy}
           onJoin={() => void join()}
         />
+      )}
+      {value && period === "week" && (
+        <Txt size={14} weight="semibold" color={t.muted}>
+          {tr("ranking.week.ends", { days: daysLeft(value) })}
+        </Txt>
       )}
       {value && (
         <Podium
@@ -268,7 +353,11 @@ function OnlineRanking({
               <Txt weight="heavy" size={16} style={{ textAlign: "center" }}>
                 {scope === "friends"
                   ? tr("ranking.empty.friends")
-                  : tr("ranking.empty.global")}
+                  : tr(
+                      period === "week"
+                        ? "ranking.empty.week"
+                        : "ranking.empty.global",
+                    )}
               </Txt>
               <Txt color={t.muted} style={{ textAlign: "center" }}>
                 {scope === "friends"
@@ -346,7 +435,7 @@ function OnlineRanking({
           title={tr("ranking.player.title")}
           onClose={() => setSelected(null)}
         >
-          <PlayerCard entry={selected} />
+          <PlayerCard entry={selected} period={period} />
         </Dialog>
       )}
     </View>
@@ -360,7 +449,7 @@ function OwnRank({ entry }: { entry: LeaderboardEntry }) {
     <View
       testID="ranking-own"
       accessible
-      accessibilityLabel={`${tr("ranking.ownRank", { rank: entry.rank })}, ${entry.player.xp} XP`}
+      accessibilityLabel={`${tr("ranking.ownRank", { rank: entry.rank })}, ${entry.xp} XP`}
       style={{
         flexDirection: "row",
         alignItems: "center",
@@ -388,7 +477,7 @@ function OwnRank({ entry }: { entry: LeaderboardEntry }) {
         {entry.player.name} · {tr("journey.you")}
       </Txt>
       <Txt size={17} weight="bold" tabular>
-        {entry.player.xp.toLocaleString(locale)} XP
+        {entry.xp.toLocaleString(locale)} XP
       </Txt>
     </View>
   );
@@ -410,7 +499,7 @@ function RankRow({
         rank: e.rank,
         name: e.player.name,
         username: e.player.username,
-        xp: e.player.xp,
+        xp: e.xp,
       })}
       onPress={onPress}
       style={{
@@ -446,7 +535,7 @@ function RankRow({
         {e.player.name}
       </Txt>
       <Txt size={16} weight="semibold" tabular numberOfLines={1}>
-        {e.player.xp.toLocaleString(locale)} XP
+        {e.xp.toLocaleString(locale)} XP
       </Txt>
     </Tap>
   );

@@ -149,7 +149,7 @@ try {
       .waitFor();
     await page.getByText("Your language preference", { exact: true }).waitFor();
     await page
-      .getByText("Last updated: 23 December 2026", { exact: true })
+      .getByText("Last updated: 24 December 2026", { exact: true })
       .waitFor();
     await page
       .getByText("Data processed for online services", { exact: true })

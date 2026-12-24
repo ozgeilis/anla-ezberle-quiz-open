@@ -10,7 +10,7 @@ import { needsBodyGlyphs } from "../../theme/font-family";
 import { homeTile } from "../../theme/palette";
 import { nameFont, useTheme } from "../../theme/tokens";
 import { PublicAchievements } from "../achievements/PublicAchievements";
-import type { LeaderboardEntry } from "../online/types";
+import type { LeaderboardEntry, RankingPeriod } from "../online/types";
 
 /** Gold, silver and bronze follow the podium; everyone else keeps violet. */
 const metals = {
@@ -19,7 +19,13 @@ const metals = {
   3: { ring: "#F0A36B", tone: "coral", color: "#B4541C" },
 } as const;
 /** Another player's public card: who they are, their rank and their awards. */
-export function PlayerCard({ entry }: { entry: LeaderboardEntry }) {
+export function PlayerCard({
+  entry,
+  period,
+}: {
+  entry: LeaderboardEntry;
+  period: RankingPeriod;
+}) {
   const { t: tr, language, locale } = useLanguage();
   const theme = useTheme();
   const { player } = entry;
@@ -44,8 +50,8 @@ export function PlayerCard({ entry }: { entry: LeaderboardEntry }) {
       icon: "zap",
       tone: "teal",
       color: "#00827D",
-      title: "XP",
-      value: player.xp.toLocaleString(locale),
+      title: period === "week" ? tr("ranking.week.xp") : "XP",
+      value: entry.xp.toLocaleString(locale),
     },
     {
       key: "games",
