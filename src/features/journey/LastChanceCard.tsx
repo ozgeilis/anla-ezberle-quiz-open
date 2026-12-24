@@ -6,21 +6,46 @@ import { Button, Icon, Txt } from "../../components/ui";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { actionGradients } from "../../theme/palette";
 import { useAds } from "../ads/AdProvider";
+import {
+  LAST_CHANCE_ADS,
+  lastChanceOffer,
+  NEXT_AD_WAIT_MS,
+} from "./lastChanceAds";
 /** Optional and user-started. No ad available means the chance is simply free. */
 export function LastChanceCard() {
   const { t } = useLanguage(),
     router = useRouter(),
     ads = useAds();
   const [message, setMessage] = useState("");
+  const [watched, setWatched] = useState(0),
+    [started, setStarted] = useState(false),
+    [waitedOut, setWaitedOut] = useState(false);
+  const offer = lastChanceOffer({
+    watched,
+    started,
+    ready: ads.rewardReady,
+    waitedOut,
+  });
   const prepare = useEffectEvent(() => ads.prepareReward());
   useEffect(() => {
     if (!ads.busy) prepare();
   }, [ads.ready, ads.busy]);
+  useEffect(() => {
+    if (offer !== "loading" || ads.busy) return;
+    const timer = setTimeout(() => setWaitedOut(true), NEXT_AD_WAIT_MS);
+    return () => clearTimeout(timer);
+  }, [offer, ads.busy]);
   const open = async () => {
     setMessage("");
+    if (offer === "free") return router.push("/last-chance");
+    // Set first, so the free button never flashes while the next ad loads.
+    setStarted(true);
+    setWaitedOut(false);
     const outcome = await ads.showReward();
-    if (outcome === "dismissed") setMessage(t("rescue.dismissed"));
-    else router.push("/last-chance");
+    if (outcome === "unavailable") return router.push("/last-chance");
+    if (outcome === "dismissed") return setMessage(t("rescue.dismissed"));
+    setWatched(watched + 1);
+    if (watched + 1 >= LAST_CHANCE_ADS) router.push("/last-chance");
   };
   return (
     <LinearGradient
@@ -58,10 +83,10 @@ export function LastChanceCard() {
         </View>
       </View>
       <Button
-        title={t(ads.rewardReady ? "rescue.watch" : "rescue.free")}
-        icon={ads.rewardReady ? "play" : undefined}
+        title={t(`rescue.${offer}`)}
+        icon={offer === "watch" || offer === "next" ? "play" : undefined}
         variant="mustard"
-        disabled={ads.busy}
+        disabled={ads.busy || offer === "loading"}
         onPress={open}
       />
       {!!message && (

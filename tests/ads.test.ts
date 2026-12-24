@@ -233,13 +233,13 @@ test("no advertising during gameplay, review, auth, rooms, deletion, intro or ba
     assert.equal(canOfferInterstitial({ ...input, preferences: p }), false);
 });
 
-test("iOS tries every second saved round before results; Android cadence is unchanged", () => {
+test("iOS tries every third saved round before results; Android cadence is unchanged", () => {
   const input = {
     ...eligible(),
     platform: "ios",
     trigger: "round-complete" as const,
     path: "/quiz",
-    completedRounds: 2,
+    completedRounds: 3,
     monotonicElapsedMs: 0,
     preferences: { ...eligible().preferences, lastPresentedAt: 1_000_000 },
   };
@@ -254,13 +254,13 @@ test("iOS tries every second saved round before results; Android cadence is unch
   );
   assert.equal(canOfferInterstitial({ ...input, playing: true }), false);
   assert.equal(canOfferInterstitial({ ...input, completedRounds: 0 }), false);
-  for (const completedRounds of [1, 3, 5])
+  for (const completedRounds of [1, 2, 4, 5])
     assert.equal(canOfferInterstitial({ ...input, completedRounds }), false);
   assert.equal(canOfferInterstitial({ ...input, platform: "android" }), false);
   assert.equal(
     canOfferInterstitial({
       ...input,
-      completedRounds: 4,
+      completedRounds: 6,
       resultId: "next-round",
     }),
     true,
