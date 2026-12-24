@@ -1,5 +1,5 @@
--- Solo XP in the rankings and a weekly board. NOT APPLIED to the hosted database:
--- requires the owner's explicit approval, together with the online-duel function.
+-- Solo XP in the rankings and a weekly board. Applied to the hosted database on
+-- 24 December 2026 with the owner's approval, before online-duel version 27.
 -- Existing ledgers, awards, profiles and matches are unchanged.
 --
 -- Solo rounds are played offline, so their XP is reported by the device and is

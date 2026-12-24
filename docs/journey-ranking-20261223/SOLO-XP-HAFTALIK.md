@@ -6,10 +6,12 @@ Sahip kararı: hesaplı oyuncuların bütün XP'si sıralamaya sayılır; "Bu Ha
 - Gönderilen: tur kimliği, XP, bitiş zamanı. Soru ve yanıt gönderilmez. Aynı tur ikinci kez veya ikinci hesaba sayılmaz.
 - Eski uygulama sürümleri aynı uçları kullanmayı sürdürür; `period` verilmezse eski davranış geçerlidir.
 
-## Canlıya alma sırası (her biri sahip onayı ister)
+## Canlıya alma sırası
+
+24 Aralık 2026: 1–3 sahip onayıyla uygulandı (PR #41, `online-duel` sürüm 27). 4 bekliyor.
 
 1. `/privacy` metni (main üzerinden).
-2. `20261224070000_solo_xp_weekly_ranking.sql`; kaynak özeti uyuşmazsa kendiliğinden durur.
+2. `20261224071727_solo_xp_weekly_ranking.sql`; kaynak özeti uyuşmazsa kendiliğinden durur.
 3. `online-duel` işlevi.
 4. Uygulamanın yeni sürümü.
 
