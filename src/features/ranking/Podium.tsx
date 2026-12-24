@@ -216,7 +216,7 @@ export function Podium({
             maxFontSizeMultiplier={1.4}
             tabular
           >
-            {e.player.xp.toLocaleString(locale)} XP
+            {e.xp.toLocaleString(locale)} XP
           </Txt>
         );
         return (
@@ -227,7 +227,7 @@ export function Podium({
                 rank: e.rank,
                 name: e.player.name,
                 username: e.player.username,
-                xp: e.player.xp,
+                xp: e.xp,
               })}
               onPress={() => onPlayer(e)}
               style={

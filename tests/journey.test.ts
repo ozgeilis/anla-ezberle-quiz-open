@@ -178,7 +178,7 @@ test("old solo history and XP are byte-preserved when the first journey result i
   assert.equal(journeyProgress(next.games).unlocked, 2);
   assert.equal(parseData(JSON.stringify(next)).games.length, 2);
 });
-test("five consecutive journey rounds keep saved-result-before-ad order and two-round cadence, including final timeout", async () => {
+test("five consecutive journey rounds keep saved-result-before-ad order and three-round cadence, including final timeout", async () => {
   let data = emptyData(),
     attempts = 0,
     results = 0;
@@ -211,10 +211,10 @@ test("five consecutive journey rounds keep saved-result-before-ad order and two-
       },
     });
     results++;
-    assert.equal(attempts, Math.floor(stage / 2));
+    assert.equal(attempts, Math.floor(stage / 3));
   }
   assert.equal(results, 5);
-  assert.equal(attempts, 2);
+  assert.equal(attempts, 1);
   assert.equal(data.games[4]!.answers[9]!.timedOut, true);
   assert.equal(journeyProgress(data.games).unlocked, 6);
 });

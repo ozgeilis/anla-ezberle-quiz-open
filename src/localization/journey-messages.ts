@@ -24,7 +24,9 @@ export const journeyMessages = {
     "activity.word.undo": "Son harfi sil",
     "rescue.title": "Çok yaklaştın!",
     "rescue.detail": "Son bir soruyla bu bölümü geçebilirsin.",
-    "rescue.watch": "Reklam İzle, Son Hakkını Al",
+    "rescue.watch": "2 Reklam İzle, Son Hakkını Al",
+    "rescue.next": "2. Reklamı İzle, Hakkını Aç",
+    "rescue.loading": "Reklam Hazırlanıyor…",
     "rescue.free": "Son Hakkını Kullan",
     "rescue.dismissed": "Reklam tamamlanmadığı için son hak açılmadı.",
     "rescue.header": "Son Hak",
@@ -35,7 +37,7 @@ export const journeyMessages = {
     "ranking.join.title": "Sıralamaya katıl",
     "ranking.join.username": "Bir kullanıcı adı seç",
     "ranking.join.visibility": "Genel liste için profil görünürlüğünü aç",
-    "ranking.join.verifiedGame": "Bir çevrimiçi tur tamamla",
+    "ranking.join.verifiedGame": "Bir tur tamamla",
     "ranking.join.profile": "Kullanıcı Adı ve Görünürlük",
 
     "journey.quick": "Hemen Oyna",
@@ -83,7 +85,7 @@ export const journeyMessages = {
     "journey.chapter.10": "Yolculuğun Zirvesi",
     "journey.rankingRule": "Doğrulanmış çevrimiçi oyun XP’si",
     "journey.rankingDetail":
-      "Hemen Oyna ve yolculuk ilerlemen kişisel kayıtlarında kalır. Kullanıcı adınla bir çevrimiçi tur tamamladığında genel sıralamada yer alabilirsin.",
+      "Kazandığın bütün XP sıralamaya eklenir. Kullanıcı adınla bir tur tamamladığında listede yer alırsın.",
     "journey.online": "Çevrimiçi Oyna",
     "journey.you": "Sen",
     "journey.ownRank": "Sıralamadaki Yerin",
@@ -113,7 +115,9 @@ export const journeyMessages = {
     "activity.word.undo": "Remove last letter",
     "rescue.title": "So close!",
     "rescue.detail": "One last question can still pass this stage.",
-    "rescue.watch": "Watch an Ad for a Last Chance",
+    "rescue.watch": "Watch 2 Ads for a Last Chance",
+    "rescue.next": "Watch Ad 2 to Unlock It",
+    "rescue.loading": "Preparing the Ad…",
     "rescue.free": "Use Your Last Chance",
     "rescue.dismissed":
       "The ad was not completed, so the last chance stayed locked.",
@@ -125,7 +129,7 @@ export const journeyMessages = {
     "ranking.join.title": "Join the rankings",
     "ranking.join.username": "Choose a username",
     "ranking.join.visibility": "Enable profile discovery for the global list",
-    "ranking.join.verifiedGame": "Complete an online round",
+    "ranking.join.verifiedGame": "Complete a round",
     "ranking.join.profile": "Username and Visibility",
 
     "journey.quick": "Quick Play",
@@ -173,7 +177,7 @@ export const journeyMessages = {
     "journey.chapter.10": "The Journey’s Summit",
     "journey.rankingRule": "Verified online game XP",
     "journey.rankingDetail":
-      "Quick Play and journey progress stay in your personal records. Complete an online round with your username to appear in global rankings.",
+      "All the XP you earn counts in the rankings. Complete a round with your username to appear in the list.",
     "journey.online": "Play Online",
     "journey.you": "You",
     "journey.ownRank": "Your Position",

@@ -12,9 +12,10 @@ allowed.add("http://localhost:8121");
 // The public test site; exact origin only, no wildcard preview deployments.
 allowed.add("https://anla-ezberle-quiz.vercel.app");
 const fields: Record<string, string[]> = {
-  leaderboard: ["scope", "limit", "cursor"],
+  leaderboard: ["scope", "limit", "cursor", "period"],
   leaderboard_self: [],
   leaderboard_settings: ["enabled"],
+  solo_sync: ["rounds"],
   room_options: [],
   room_list: [],
   room_create: ["requestId", "timingVersion"],
@@ -176,34 +177,36 @@ Deno.serve(async (request: Request) => {
         "blocked_players",
       ].includes(input.operation)
         ? "player_safety_command"
-        : input.operation.startsWith("leaderboard")
-          ? "player_leaderboard_command"
-          : input.operation.startsWith("room_")
-            ? "live_room_command"
-            : ["achievement_self", "achievement_settings"].includes(
-                  input.operation,
-                )
-              ? "player_achievement_command"
-              : [
-                    "account_bootstrap",
-                    "inbox",
-                    "notification_read",
-                    "challenge_send",
-                    "challenge_reply",
-                  ].includes(input.operation)
-                ? "player_matchmaking_command"
+        : input.operation === "solo_sync"
+          ? "player_solo_command"
+          : input.operation.startsWith("leaderboard")
+            ? "player_leaderboard_command"
+            : input.operation.startsWith("room_")
+              ? "live_room_command"
+              : ["achievement_self", "achievement_settings"].includes(
+                    input.operation,
+                  )
+                ? "player_achievement_command"
                 : [
-                      "social_self",
-                      "username_check",
-                      "social_profile",
-                      "player_search",
-                      "friends",
-                      "friend_send",
-                      "friend_accept",
-                      "friend_remove",
+                      "account_bootstrap",
+                      "inbox",
+                      "notification_read",
+                      "challenge_send",
+                      "challenge_reply",
                     ].includes(input.operation)
-                  ? "player_social_command"
-                  : "online_duel_command",
+                  ? "player_matchmaking_command"
+                  : [
+                        "social_self",
+                        "username_check",
+                        "social_profile",
+                        "player_search",
+                        "friends",
+                        "friend_send",
+                        "friend_accept",
+                        "friend_remove",
+                      ].includes(input.operation)
+                    ? "player_social_command"
+                    : "online_duel_command",
       {
         actor: user.id,
         operation: input.operation,

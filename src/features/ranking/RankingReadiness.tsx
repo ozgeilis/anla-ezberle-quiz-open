@@ -4,23 +4,25 @@ import { useRouter } from "expo-router";
 import { Button, Icon, Txt } from "../../components/ui";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { useTheme } from "../../theme/tokens";
-import type { LeaderboardResult } from "../online/types";
+import type { LeaderboardResult, RankingPeriod } from "../online/types";
 import { rankingReadiness } from "./readiness";
 export function RankingReadiness({
   self,
   scope,
+  period,
   busy,
   onJoin,
 }: {
   self: LeaderboardResult["self"];
   scope: "global" | "friends";
+  period: RankingPeriod;
   busy: boolean;
   onJoin: () => void;
 }) {
   const { t } = useLanguage(),
     theme = useTheme(),
     router = useRouter(),
-    checks = rankingReadiness(self, scope);
+    checks = rankingReadiness(self, scope, period);
   if (Object.values(checks).every(Boolean)) return null;
   return (
     <View
@@ -71,9 +73,9 @@ export function RankingReadiness({
       )}
       {!checks.verifiedGame && (
         <Button
-          title={t("journey.online")}
-          icon="users"
-          onPress={() => router.push("/live")}
+          title={t("journey.begin")}
+          icon="play"
+          onPress={() => router.push("/journey")}
         />
       )}
     </View>

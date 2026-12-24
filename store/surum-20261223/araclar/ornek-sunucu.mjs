@@ -18,6 +18,7 @@ const people = [
 const entries = people.map(([name, username, avatar, xp, games], i) => ({
   rank: i + 1,
   games,
+  xp,
   player: {
     id:
       i === 3
@@ -69,10 +70,13 @@ const operations = {
     shared: true,
     showcase: [],
   }),
+  solo_sync: () => ({ synced: true, xp: own.player.xp }),
   leaderboard: (body) => ({
     entries: body.scope === "friends" ? [] : entries,
     nextCursor: null,
     scope: body.scope,
+    period: body.period,
+    weekEndsAt: new Date(Date.now() + 3 * 86_400_000).toISOString(),
     asOf: new Date().toISOString(),
     self: {
       optIn: true,

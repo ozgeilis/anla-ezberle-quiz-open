@@ -35,7 +35,9 @@ export function GameAudioEvents() {
       previous.actor === actor &&
       level !== undefined &&
       previous.level !== undefined &&
-      level > previous.level
+      level > previous.level &&
+      // Synced solo XP already had its sound when the round ended.
+      level > (local.current ?? 0)
     )
       play("levelUp", `online-level:${actor}:${level}`);
   }, [actor, level, play]);

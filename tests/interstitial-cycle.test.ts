@@ -151,7 +151,7 @@ for (const platform of ["ios", "android"] as const)
       ad.load();
       const pendingAd = driver.requests[adCount];
       pendingAd?.emit("loaded");
-      assert.equal(ready, (round + 1) % 2 === 0);
+      assert.equal(ready, (round + 1) % 3 === 0);
       path = "/quiz";
       let at = 1_800_000_000_000 + round * 1_000_000;
       session = createSession("mixed", undefined, at, {
@@ -214,7 +214,7 @@ for (const platform of ["ios", "android"] as const)
       );
       // Wait for the real persistence / completion promise chain, not wall time.
       for (let i = 0; i < 12; i++) await flush();
-      if ((round + 1) % 2 !== 0) {
+      if ((round + 1) % 3 !== 0) {
         await done;
         assert.deepEqual(events.slice(eventOffset), ["saved", "results"]);
         assert.equal(pendingAd?.stats().shows ?? 0, 0);
@@ -248,8 +248,8 @@ for (const platform of ["ios", "android"] as const)
         ad.load();
         assert.equal(
           driver.requests.length,
-          adCount + 1,
-          "After the odd round, preload for the next eligible round",
+          (round + 2) % 3 === 0 ? adCount + 1 : adCount,
+          "Preload only when the next round is eligible",
         );
         continue;
       }
@@ -312,8 +312,8 @@ for (const platform of ["ios", "android"] as const)
       path = "/";
       adCount++;
     }
-    assert.equal(adCount, 2);
-    assert.equal(driver.requests.length, adCount + 1);
+    assert.equal(adCount, 1);
+    assert.equal(driver.requests.length, 2, "Round six is already preloaded");
     assert.equal(parseData(serialized).games.length, 5);
     assert.equal(new Set(data.games.flatMap((g) => g.questionIds)).size, 50);
     assert.equal(data.profile.name, "Korunan Oyuncu");

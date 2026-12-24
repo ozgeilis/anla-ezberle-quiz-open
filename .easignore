@@ -1,4 +1,6 @@
 node_modules/
+# The Mac release checkout links its installed packages.
+node_modules
 .expo/
 dist/
 .vercel/
