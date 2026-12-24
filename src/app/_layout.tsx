@@ -5,6 +5,7 @@ import {
 } from "../localization/LanguageProvider";
 import { PushProvider } from "../features/notifications/PushProvider";
 import { SoundProvider } from "../features/audio/SoundProvider";
+import { ProgressOwner } from "../features/online/ProgressOwner";
 import { SoloSync } from "../features/ranking/SoloSync";
 import { GameAudioEvents } from "../features/audio/GameAudioEvents";
 import { AchievementProvider } from "../features/achievements/AchievementProvider";
@@ -105,6 +106,7 @@ function AppShell({
           <InboxBanner />
           <RewardBanner />
           <GameAudioEvents />
+          <ProgressOwner />
           <SoloSync />
           <Stack
             screenOptions={{

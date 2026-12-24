@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Islami Quiz 0.2.0: magaza paketlerini Mac'te hazirlar.
+"""Islami Quiz 0.2.1: magaza paketlerini Mac'te hazirlar.
 
   python3 magaza-surumu.py android   -> bulutta tek AAB uretir, indirir, dogrular
   python3 magaza-surumu.py ios       -> imzali IPA'yi hazirlar ve dogrular
@@ -10,14 +10,16 @@ from pathlib import Path
 import datetime, hashlib, json, os, plistlib, shlex, shutil, subprocess, sys, time
 import zipfile
 
-VERSION, IOS_BUILD = "0.2.0", "31"
-COMMIT = "a1a4cfb8d4daed2ee89dd2a8dde464b0bf5af1aa"
-SOURCE_HASH = "918473ede80be6cc53be20e7487eab316cd64d17a65d1d6c660635208b616eab"  # config/android-release-source.js
-EMULATOR_APK = "47c9ca2bbe6493e14f634450c842daf8734cad0f0be8b5d3548e67635f3018a0"  # Ayni kaynaktan, Android emulatorunde denenen paket
+VERSION, IOS_BUILD = "0.2.1", "33"
+COMMIT = "bc26c6e2eb756e22946ff20ce018088d37e328da"
+SOURCE_HASH = "af9931fb33d74692305cb1c9b60a8761bbc7a2853d534db4f01b818028ae1588"  # config/android-release-source.js
+EMULATOR_APK = "4858eac0d0be89accc4bf1fd006719e5019a3c3e14ed8ca84052848bae33a048"  # Ayni kaynaktan, Android emulatorunde denenen paket
 REPO = "https://github.com/ozgeilis/anla-ezberle-quiz-open.git"
 BRANCH = "fix/journey-ui-polish-20261223"
 PACKAGE, TEAM = "com.kovynelstudio.anlaezberle", "W7CRC43SHP"
 IDENTITY = "B8275996899529AC629BCF66A33E6D2D60D22E6F"
+# Bu surumde gelen metinler: pakette yoksa eski kod derlenmis demektir.
+NEW_IN_VERSION = ("solo_sync", "ranking.period.week", "Tüm Zamanlar", "Son güncelleme: 24 Aralık 2026")
 UNITS = "ca-app-pub-9642662711398587/"
 IOS_UNITS = {"banner": UNITS + "3318531464", "interstitial": UNITS + "2611295311", "rewarded": UNITS + "9831494534"}
 ANDROID_UNITS = {"banner": UNITS + "6077280493", "interstitial": UNITS + "8188438512", "rewarded": UNITS + "1645882756"}
@@ -27,7 +29,7 @@ HOME = Path.home()
 BASE = HOME / ".local/share/anla-quiz-build"
 WORK = BASE / "islami-quiz-magaza-020"
 SRC = WORK / "kaynak"
-DELIVERY = HOME / "Desktop/islami-quiz-magaza-0.2.0"
+DELIVERY = HOME / f"Desktop/islami-quiz-magaza-{VERSION}"
 MODULES = BASE / "anla-ezberle-localization-20261129/node_modules"
 CLIENT_ENV = BASE / "app-review-20261103/public-client.env"
 EAS = BASE / "premium-kids-device-20261207/release-tools/node_modules/eas-cli/bin/run"
@@ -132,11 +134,13 @@ def android():
     checkout(env)
     request, receipt = OUT / "bulut-istegi.json", OUT / "bulut-kaydi.json"
     if not receipt.exists():
+        if request.exists() and not request.stat().st_size:
+            request.unlink()  # Bulut istegi kabul etmemis: uretim baslamadi.
         need(not request.exists(), "Yarım kalmış bir üretim isteği var; yenisini başlatma, Claude'a haber ver.")
         who = subprocess.run(["node", str(EAS), "whoami"], cwd=SRC, env=env, capture_output=True, text=True)
         need(who.returncode == 0, "Expo hesabına giriş yapılmamış. Şunu çalıştırıp giriş yap, sonra bu komutu yinele:\n"
              f"  node '{EAS}' login")
-        print("\n  İslami Quiz 0.2.0 için gerçek reklamlı BİR Android mağaza paketi üretilecek.")
+        print(f"\n  İslami Quiz {VERSION} için gerçek reklamlı BİR Android mağaza paketi üretilecek.")
         print("  Bu kod Android emülatöründe reklamsız denendi (gezinme, bölüm, sonuç).\n  Reklamlar ve gerçek bir Android telefon bu sürümde denenmedi.")
         ask("Android mağaza paketinin üretilmesini onaylıyor musun?")
         gate = SRC / "config/android-production-approval.json"
@@ -147,8 +151,8 @@ def android():
         approval.update(
             approved=True, packageId=PACKAGE, acceptedApkSha256=EMULATOR_APK, acceptedSourceCommit=COMMIT,
             reviewedSourceSha256=SOURCE_HASH, emulatorAccepted=True, physicalDeviceAccepted=False,
-            scope="One Android 0.2.0 production AAB; no Play upload or review submission",
-            acceptanceScope="GitHub emulator run 51446933466: navigation, stage and result flows with ads off; no ad or physical Android test",
+            scope=f"One Android {VERSION} production AAB; no Play upload or review submission",
+            acceptanceScope="GitHub emulator run 51535094417: navigation, stage and result flows with ads off; no ad or physical Android test",
             approvalState="Owner approved this build at the prompt; gate restored after the request")
         step("Bulutta üretim başlatılıyor")
         try:
@@ -166,6 +170,8 @@ def android():
         finally:
             gate.write_bytes(original)
         if code:
+            if "from the Free plan this month" in (OUT / "bulut-istegi.log").read_text(errors="replace"):
+                stop("Expo'nun ücretsiz aylık Android üretim hakkı dolmuş; paket OLUŞMADI. Ayın 1'inde yenilenir.")
             tail = (OUT / "bulut-istegi.log").read_text(errors="replace").strip().splitlines()[-15:]
             stop("Bulut üretimi başlatılamadı. Bu satırları Claude'a gönder:\n  " + "\n  ".join(tail))
         builds = json.loads(request.read_text())
@@ -182,7 +188,7 @@ def android():
         need(build["status"] not in ("ERRORED", "CANCELED"), f"Bulut üretimi başarısız oldu. Claude'a bu numarayı gönder: {build_id}")
         time.sleep(60)
     code = str(build["appBuildVersion"])
-    need(build["appVersion"] == VERSION and int(code) > 11, f"Beklenmeyen sürüm: {build['appVersion']} ({code})")
+    need(build["appVersion"] == VERSION and int(code) > 12, f"Beklenmeyen sürüm: {build['appVersion']} ({code})")
     DELIVERY.mkdir(parents=True, exist_ok=True)
     aab = DELIVERY / f"IslamiQuiz-{VERSION}-{code}.aab"
     if not aab.exists():
@@ -235,8 +241,16 @@ def fetch(artifacts, build_id, part, env):
 
 def bundle_checks(js):
     has = lambda value: value.encode() in js or value.encode("utf-16le") in js
-    ids = [row["id"] for row in json.loads((SRC / "src/content/easy/easy-v1.json").read_text())]
-    need(all(has(i) for i in ids), "Pakette eksik soru var.")
+    # Kimlikler eski kodda da vardir; metinlerin tamami bu kaynagin derlendigini gosterir.
+    def strings(value):
+        if isinstance(value, str):
+            yield value
+        elif isinstance(value, (list, dict)):
+            for item in value.values() if isinstance(value, dict) else value:
+                yield from strings(item)
+    bank = set(strings(json.loads((SRC / "src/content/easy/easy-v1.json").read_text())))
+    missing = [t for t in (*NEW_IN_VERSION, *bank) if not has(t)]
+    need(not missing, f"Pakette bu sürümün {len(missing)} metni yok; eski kod derlenmiş. Örnek: {missing[:2]}")
     need(not has("kids-0001"), "Ertelenen çocuk bölümü pakette bulundu.")
 
 
@@ -258,8 +272,8 @@ def ios():
          and entitlements["application-identifier"] == f"{TEAM}.{PACKAGE}" and entitlements["get-task-allow"] is False
          and entitlements["aps-environment"] == "production", "Mağaza imza profili uygun değil veya süresi dolmuş.")
 
-    print("\n  İslami Quiz 0.2.0 için gerçek reklamlı BİR App Store paketi hazırlanacak.")
-    ask("Yeni sürümü iPhone 11'de açıp denedin mi (oyun, giriş, reklam sorunsuz)?")
+    print(f"\n  İslami Quiz {VERSION} için gerçek reklamlı BİR App Store paketi hazırlanacak.")
+    print("  Bu paket önce TestFlight ile iPhone'unda denenecek; mağaza incelemesine doğrudan gönderilmez.")
     ask("App Store paketinin hazırlanmasını onaylıyor musun?")
     checkout(env)
     for name in ("cikti", "ikon"):
@@ -285,9 +299,13 @@ def ios():
         return c
     need(native(config) == native(before), "Uygulamanın yerel ayarları son yayından farklı; bu yöntem kullanılamaz.")
     bundle, assets = made / "main.jsbundle", made / "assets"
-    run([*expo, "export:embed", "--platform", "ios", "--dev", "false", "--bytecode", "--entry-file",
+    # Ortak onbellek baska bir klasorun kodunu getirebiliyor: her uretim kendi bos onbellegini kullanir.
+    env["TMPDIR"] = str(made / "onbellek")
+    Path(env["TMPDIR"]).mkdir()
+    run([*expo, "export:embed", "--platform", "ios", "--dev", "false", "--bytecode", "--reset-cache", "--entry-file",
          "node_modules/expo-router/entry", "--bundle-output", bundle, "--assets-dest", assets, "--max-workers", "2"],
         "kod.log", cwd=SRC, env=env)
+    env.pop("TMPDIR")
     run(["node", "scripts/verify-native-client-config.mjs", bundle], "baglanti.log", cwd=SRC, env=env)
     bundle_checks(bundle.read_bytes())
 
@@ -379,6 +397,6 @@ if __name__ == "__main__":
     need(target in ("android", "ios"), "Kullanım: python3 magaza-surumu.py android   veya   python3 magaza-surumu.py ios")
     for path in (MODULES, CLIENT_ENV):
         need(path.exists(), f"Gerekli dosya bulunamadı: {path}")
-    OUT = WORK / target
+    OUT = WORK / VERSION / target  # Kod klasoru ortak, ciktilar surume ozel.
     OUT.mkdir(parents=True, exist_ok=True)
     android() if target == "android" else ios()

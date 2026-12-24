@@ -74,7 +74,9 @@ export function useLeaderboard(
       setError("");
       try {
         // The list should already count the round that was just finished.
-        if (!cursor) await syncSoloRounds(actor, snapshot.current().data.games);
+        const local = snapshot.current();
+        if (!cursor && local.owner === actor)
+          await syncSoloRounds(actor, local.data.games);
         await fetchList(cursor);
       } catch (e) {
         if (alive.current) {
