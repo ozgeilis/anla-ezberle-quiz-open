@@ -3,17 +3,17 @@ import { AppState } from "react-native";
 import { useGame } from "../../storage/GameProvider";
 import { useOnlineAuth } from "../online/OnlineProvider";
 import { syncSoloRounds } from "./soloSync";
-/** Signed-in players only; a guest's rounds stay on the phone. */
+/** Signed-in players only, and only the rounds that belong to that account. */
 export function SoloSync() {
-  const { data, ready } = useGame(),
+  const { data, owner, ready } = useGame(),
     actor = useOnlineAuth().session?.user.id;
   const sync = useEffectEvent(() => {
-    if (ready && actor && data.games.length)
+    if (ready && actor && owner === actor && data.games.length)
       void syncSoloRounds(actor, data.games);
   });
   useEffect(() => {
     sync();
-  }, [actor, ready, data.games]);
+  }, [actor, owner, ready, data.games]);
   useEffect(() => {
     const listener = AppState.addEventListener("change", (state) => {
       if (state === "active") sync();

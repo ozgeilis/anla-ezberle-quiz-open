@@ -14,16 +14,20 @@ export interface Feedback {
   title: string;
   message: string;
   actionLabel?: string;
+  closeLabel?: string;
 }
 /** One persistent result per explicit operation; never dismisses itself. */
 export function FeedbackDialog({
   feedback,
   onClose,
   onAction,
+  onBack = onClose,
 }: {
   feedback: Feedback | null;
   onClose: () => void;
   onAction?: () => void;
+  /** Android back; differs from closing when the question needs an answer. */
+  onBack?: () => void;
 }) {
   const { t } = useLanguage();
   const theme = useTheme(),
@@ -49,7 +53,7 @@ export function FeedbackDialog({
       visible={!!feedback}
       transparent
       animationType={reduced ? "none" : "fade"}
-      onRequestClose={onClose}
+      onRequestClose={onBack}
     >
       <View
         style={{
@@ -141,7 +145,7 @@ export function FeedbackDialog({
                 />
               )}
               <Button
-                title={t("common.ok")}
+                title={feedback?.closeLabel ?? t("common.ok")}
                 variant={tone === "error" ? "outline" : "mustard"}
                 onPress={onClose}
               />

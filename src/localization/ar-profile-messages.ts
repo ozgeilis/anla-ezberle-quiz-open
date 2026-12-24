@@ -256,6 +256,11 @@ export const arabicProfileMessages: Texts = {
   "account.unverified": "أكمل توثيق بريدك",
   "account.resetPassword": "أعد تعيين كلمة المرور",
   "account.signingOut": "جارٍ تسجيل الخروج…",
+  "progress.owner.title": "هل هذا التقدّم لك؟",
+  "progress.owner.message":
+    "يوجد على هذا الهاتف تقدّم من {games} جولة بقيمة {xp} XP. إذا لعبت بحساب آخر فاختر «لا»؛ لن يُحذف شيء، وسنسألك مجددًا عند الدخول بذلك الحساب.",
+  "progress.owner.yes": "نعم، لهذا الحساب",
+  "progress.owner.no": "لا، ابدأ من جديد",
   "account.signOut": "تسجيل الخروج",
   "account.signedOut": "تم تسجيل الخروج",
   "account.localPreserved": "بقيت سجلات لعبك المحلية ونقاط XP وأوسمتك محفوظة.",

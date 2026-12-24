@@ -105,6 +105,10 @@ export function setup() {
         if (operation === "solo_sync") {
           assert.deepEqual(Object.keys(body), ["rounds"]);
           state.synced = (state.synced ?? 0) + body.rounds.length;
+          (state.syncedBy ??= {})[state.actor] = [
+            ...(state.syncedBy[state.actor] ?? []),
+            ...body.rounds.map(([id]) => id),
+          ];
           return reply({ synced: true, xp: 2400 });
         }
         if (operation === "leaderboard_settings") {

@@ -31,7 +31,7 @@ interface Value {
 const Context = createContext<Value | null>(null);
 export function AchievementProvider({ children }: React.PropsWithChildren) {
   const { play } = useSound();
-  const { data, ready, result } = useGame(),
+  const { data, owner, ready, result } = useGame(),
     { session } = useOnlineAuth(),
     inbox = useInbox();
   const actor = session?.user.id;
@@ -59,7 +59,9 @@ export function AchievementProvider({ children }: React.PropsWithChildren) {
   );
   const revision = useRef(0),
     settingsBusy = useRef(false);
-  const localSeen = useRef<Set<string> | null>(null),
+  const localSeen = useRef<{ owner: string | null; ids: Set<string> } | null>(
+      null,
+    ),
     remoteSeen = useRef<{ actor: string; ids: Set<string> } | null>(null);
   const refresh = useCallback(async () => {
     if (!actor || !inbox.ready || settingsBusy.current) return;
@@ -111,9 +113,10 @@ export function AchievementProvider({ children }: React.PropsWithChildren) {
     const local = badges.filter((b) => b.group !== "social" && b.earned),
       online = badges.filter((b) => b.group === "social" && b.earned);
     const fresh: BadgeState[] = [];
-    if (localSeen.current)
-      fresh.push(...local.filter((b) => !localSeen.current!.has(b.id)));
-    localSeen.current = new Set(local.map((b) => b.id));
+    // Opening another account's album is not a new reward.
+    if (localSeen.current?.owner === owner)
+      fresh.push(...local.filter((b) => !localSeen.current!.ids.has(b.id)));
+    localSeen.current = { owner, ids: new Set(local.map((b) => b.id)) };
     if (actor && social) {
       if (remoteSeen.current?.actor === actor)
         fresh.push(...online.filter((b) => !remoteSeen.current!.ids.has(b.id)));
@@ -143,7 +146,7 @@ export function AchievementProvider({ children }: React.PropsWithChildren) {
       );
       return () => clearTimeout(timer);
     }
-  }, [badges, ready, actor, social, result, data.games, play]);
+  }, [badges, ready, actor, owner, social, result, data.games, play]);
   const saveSharing = useCallback(
     async (shared: boolean, showcase: string[]) => {
       if (!actor) throw new Error("Önce doğrulanmış hesabınla giriş yap.");
