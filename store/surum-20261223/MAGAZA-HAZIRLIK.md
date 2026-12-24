@@ -64,3 +64,10 @@ Bu klasördeki hiçbir şey mağazaya gönderilmedi. Gönderim, imzalı derleme 
 - Yeni sürüm: 0.2.0 (iki mağaza). iOS derleme 31, Android sürüm kodu 11'den büyük.
 - Yayında: App Store 0.1.4, Google Play 0.1.6 (11).
 - Ödüllü reklam birimleri: Android `/1645882756`, iOS `/9831494534`.
+
+## 0.2.1 (24 Aralık 2026)
+
+- 0.2.0 iki mağazada incelemede (iOS 31, Android 12). 0.2.1: iOS 32, Android 13+.
+- İçerik: 3 turda bir reklam, son hak için 2 ödüllü reklam, yeni ana sayfa kartı, tek oyunculu XP'nin sıralamaya sayılması ve haftalık liste.
+- Kaynak `bc26c6e`; 612 test, tip ve lint geçti. Android emülatörü (çalışma 51535094417): 0 hatalı akış, reklamlar kapalı.
+- Denenmeyenler: gerçek telefonda reklamlar, gerçek hesapla XP aktarımı. Mağaza incelemesinden önce TestFlight'ta denenecek.
