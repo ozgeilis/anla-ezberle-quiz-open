@@ -7,12 +7,37 @@ permissions:
 jobs:
   ios:
     runs-on: macos-15
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Build
+        env: { RCT_USE_PREBUILT_RNCORE: "1", RCT_USE_RN_DEP: "1" }
+        run: |
           set -euo pipefail
-          xcrun -sdk iphonesimulator swiftc -target arm64-apple-ios17.0-simulator deneme/harf.swift -o /tmp/harf
-          ID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print([x["udid"] for k,v in d.items() if "iOS" in k for x in v if "iPhone" in x["name"]][-1])')
-          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID"
-          xcrun simctl spawn "$ID" /tmp/harf "$PWD/assets/fonts/trivia"
+          ls -d /Applications/Xcode*.app
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          xcodebuild -version
+          cd "$RUNNER_TEMP"
+          npx --yes @react-native-community/cli@latest init Harf --version 0.88.1 --skip-git-init --install-pods false --pm npm
+          cp "$GITHUB_WORKSPACE/App.tsx" Harf/App.tsx
+          cd Harf/ios && (bundle --version; pod --version) && pod install
+          xcodebuild -workspace Harf.xcworkspace -scheme Harf -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Shot
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/Harf/ios"
+          xcrun simctl list runtimes; xcrun simctl list devices available | tail -30
+          RT=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; print([r["identifier"] for r in json.load(sys.stdin)["runtimes"] if r["isAvailable"] and "iOS" in r["identifier"]][-1])')
+          mkdir -p "$RUNNER_TEMP/out"
+          for T in iPhone-11 iPhone-16-Pro; do
+            ID=$(xcrun simctl create "t-$T" "com.apple.CoreSimulator.SimDeviceType.$T" "$RT") || continue
+            xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID"
+            xcrun simctl install "$ID" build/Build/Products/Release-iphonesimulator/Harf.app
+            xcrun simctl launch "$ID" "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' build/Build/Products/Release-iphonesimulator/Harf.app/Info.plist)"
+            sleep 20; xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/out/$T.png"; xcrun simctl shutdown "$ID"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: harf, path: "${{ runner.temp }}/out" }
