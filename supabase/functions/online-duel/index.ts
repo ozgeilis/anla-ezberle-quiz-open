@@ -10,6 +10,7 @@ const allowed = new Set(
 allowed.add("http://127.0.0.1:8121");
 allowed.add("http://localhost:8121");
 // The public test site; exact origin only, no wildcard preview deployments.
+allowed.add("https://islami-quiz.vercel.app");
 allowed.add("https://anla-ezberle-quiz.vercel.app");
 const fields: Record<string, string[]> = {
   leaderboard: ["scope", "limit", "cursor", "period"],

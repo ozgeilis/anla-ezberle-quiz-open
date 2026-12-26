@@ -56,12 +56,39 @@ const copy = {
       "Open your room and join the quiz.",
     ],
   },
+  az: {
+    friend_request: [
+      "Yeni dostluq istəyin var!",
+      "Gələn istəyə bax və cavab ver.",
+    ],
+    friend_accepted: [
+      "Dostluq istəyin qəbul edildi!",
+      "Dostunla oyunları kəşf et.",
+    ],
+    challenge_received: [
+      "Bir dostun səni yarışa dəvət etdi!",
+      "Dəvətin təfərrüatlarına bax.",
+    ],
+    challenge_accepted: [
+      "Oyun dəvətin qəbul edildi!",
+      "Yarışın vəziyyətinə bax.",
+    ],
+    match_completed: [
+      "Yarışınız başa çatdı. Nəticəyə bax!",
+      "Yarışın nəticəsinə tətbiqdə bax.",
+    ],
+    turn_ready: ["Yarışda növbə səndədir!", "Yarışın son vəziyyətinə bax."],
+    room_started: [
+      "Qoşulduğun otaqda oyun başladı!",
+      "Otağını aç və yarışa qoşul.",
+    ],
+  },
 } as const;
 
 /** Only server event kinds; legacy jobs omit language and retain their Turkish copy. */
 export function pushCopy(kind: string, language: unknown) {
   const locale = language === undefined ? "tr" : language;
-  if (locale !== "tr" && locale !== "en") return undefined;
+  if (locale !== "tr" && locale !== "en" && locale !== "az") return undefined;
   return Object.hasOwn(copy[locale], kind)
     ? copy[locale][kind as keyof typeof copy.tr]
     : undefined;

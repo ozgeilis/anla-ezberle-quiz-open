@@ -42,6 +42,7 @@ import { PhoneView } from "./PhoneView";
 import { ScreenView } from "./ScreenView";
 import {
   clearSeat,
+  loadHostKey,
   loadName,
   loadSeat,
   newToken,
@@ -49,12 +50,13 @@ import {
   saveSeat,
   type GuestName,
   type Seat,
+  seatProof,
 } from "./seat";
 import { TeamPicker } from "./TeamPicker";
 import { firstChoice, knownTheme, Setup, type SetupChoice } from "./Setup";
 import { useMeclisRoom } from "./useMeclisRoom";
 /** Guests may join in any browser, so the square always holds a web address. */
-const SITE = "https://anla-ezberle-quiz.vercel.app";
+const SITE = "https://islami-quiz.vercel.app";
 function address() {
   if (Platform.OS !== "web") return `${SITE}/meclis`;
   const { hostname, origin } = window.location;
@@ -110,24 +112,31 @@ export function MeclisScreen() {
     try {
       if (again) {
         const room = await meclisRequest("restart", {
-          roomId: again.roomId,
-          token: again.token,
+          ...seatProof(again),
           ...settings,
         });
         enter(again, room);
         return null;
       }
+      const hostKey = session ? undefined : await loadHostKey();
       let room = await meclisRequest("create", {
         requestId: randomUUID(),
+        hostKey,
         ...settings,
       });
-      const mine: Seat = { roomId: room.id, code: room.code, host: true };
+      const mine: Seat = {
+        roomId: room.id,
+        code: room.code,
+        host: true,
+        ...(hostKey && { hostKey }),
+      };
       if (!settings.sharedScreen) {
         const token = await newToken();
         const player = { ...name, name: cleanName(name.name) };
         room = await meclisRequest("join", {
           code: room.code,
           token,
+          hostKey,
           ...player,
         });
         mine.token = token;
@@ -253,8 +262,8 @@ function Entry({
     const timer = setTimeout(() => void openLink.current(linkCode, onFound), 0);
     return () => clearTimeout(timer);
   }, [linkCode, onFound]);
-  const host = (then: () => void) => {
-    if (session) then();
+  const writeOwn = () => {
+    if (session) onOwn();
     else router.push({ pathname: "/online", params: { returnTo: "meclis" } });
   };
   return (
@@ -392,7 +401,7 @@ function Entry({
           detail={t("meclis.create.detail")}
           colors={["#C2570A", "#D6246E"]}
           disabled={!ready}
-          onPress={() => host(onSetup)}
+          onPress={onSetup}
         />
         <HostCard
           icon="edit-3"
@@ -400,7 +409,7 @@ function Entry({
           detail={t("meclis.own.detail")}
           colors={["#04743F", "#0A8A8A"]}
           disabled={!ready}
-          onPress={() => host(onOwn)}
+          onPress={writeOwn}
         />
       </View>
       {ready && !session && (
@@ -580,7 +589,8 @@ function Room({
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false);
   const { wide } = useStageSize();
-  const { roomId, token } = seat;
+  const { roomId, token } = seat,
+    proof = seatProof(seat);
   const me = room?.me ?? null,
     phone = !!me;
   const over = !!error || room?.phase === "closed";
@@ -643,24 +653,21 @@ function Room({
       message: t("meclis.share.text", { code: room.code, link }),
     }).catch(() => undefined);
   const pickTeam = (team: number) =>
-    void act(() => meclisRequest("team", { roomId, token, team }));
+    void act(() => meclisRequest("team", { ...proof, team }));
   const next = () =>
-    act(() =>
-      meclisRequest("next", { roomId, token, phase: room.phase, position }),
-    );
+    act(() => meclisRequest("next", { ...proof, phase: room.phase, position }));
   const quit = async () => {
     setAsking(false);
     // Leaving is a courtesy to the others; it never holds this phone back.
     if (room.host || token)
-      await meclisRequest(room.host ? "close" : "leave", {
-        roomId,
-        token,
-      }).catch(() => undefined);
+      await meclisRequest(room.host ? "close" : "leave", proof).catch(
+        () => undefined,
+      );
     release();
     onLeave();
   };
   const report = async () => {
-    const failed = await run(() => meclisRequest("report", { roomId, token }));
+    const failed = await run(() => meclisRequest("report", proof));
     setNotice(failed ? meclisErrorText(t, failed) : t("meclis.report.done"));
   };
   const controls = room.host ? (
@@ -668,7 +675,7 @@ function Room({
       room={room}
       busy={busy}
       onShare={() => void share()}
-      onStart={() => void act(() => meclisRequest("start", { roomId, token }))}
+      onStart={() => void act(() => meclisRequest("start", proof))}
       onNext={() => void next()}
       onAgain={() => onAgain(room)}
       onClose={() => setAsking(true)}
@@ -777,7 +784,7 @@ function Room({
             const player = removing!;
             setRemoving(null);
             await act(() =>
-              meclisRequest("remove", { roomId, token, playerId: player.id }),
+              meclisRequest("remove", { ...proof, playerId: player.id }),
             );
           }}
         />

@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createPushRegistrationQueue } from "../src/localization/push-registration";
+import {
+  createPushRegistrationQueue,
+  registerWithFallback,
+} from "../src/localization/push-registration";
 import { pushCopy } from "../supabase/functions/push-dispatch/copy";
 import { pushDispatchHandler } from "../supabase/functions/push-dispatch/handler";
 
@@ -56,6 +59,12 @@ test("every server notification kind has English text without changing the autho
     assert(pushCopy(kind, "en")?.every((s) => s.trim()));
     assert.notDeepEqual(pushCopy(kind, "en"), pushCopy(kind, "tr"));
     assert.deepEqual(pushCopy(kind, undefined), pushCopy(kind, "tr"));
+    const own = pushCopy(kind, "az");
+    assert(
+      own?.every((s) => /[əıöğçşü]/i.test(s)),
+      kind,
+    );
+    assert.notDeepEqual(own, pushCopy(kind, "tr"));
   }
   for (const invalid of ["fr", "EN", null, true, {}, 1])
     assert.equal(pushCopy("friend_request", invalid), undefined);
@@ -102,4 +111,26 @@ test("every server notification kind has English text without changing the autho
   assert.equal(sent.length, 1);
   assert.deepEqual(sent[0]!.data, envelope);
   assert.equal(sent[0]!.title, "You have a new friend request!");
+});
+
+test("an Azerbaijani phone registers for Azerbaijani notifications, Turkish on an older server", async () => {
+  const queue = createPushRegistrationQueue({ language: "az", active: true });
+  assert.equal(await queue.register(async (locale) => locale), "az");
+  const refuse = (code: string) => {
+    const sent: string[] = [];
+    const send = async (language: string) => {
+      sent.push(language);
+      if (language !== "tr") throw Object.assign(Error("refused"), { code });
+      return language;
+    };
+    return { sent, send };
+  };
+  const old = refuse("P0001");
+  assert.equal(await registerWithFallback("az", old.send), "tr");
+  assert.deepEqual(old.sent, ["az", "tr"]);
+  const offline = refuse("UNAVAILABLE");
+  await assert.rejects(registerWithFallback("az", offline.send), /refused/);
+  assert.deepEqual(offline.sent, ["az"]);
+  const english = refuse("P0001");
+  await assert.rejects(registerWithFallback("en", english.send), /refused/);
 });

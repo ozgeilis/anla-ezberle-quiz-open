@@ -215,6 +215,21 @@ DO $$ DECLARE f record; BEGIN FOR f IN SELECT p.oid::regprocedure signature FROM
   console.log(
     sql(readFileSync("supabase/tests/push_notifications.sql", "utf8")),
   );
+  const azerbaijaniForward = readFileSync(
+    "supabase/migrations/20261226172321_push_azerbaijani_language.sql",
+    "utf8",
+  );
+  console.log(
+    sql(
+      readFileSync(
+        "supabase/tests/push_azerbaijani_language.sql",
+        "utf8",
+      ).replace(
+        "-- LOCAL_APPLY_FORWARD",
+        `${azerbaijaniForward}\n${azerbaijaniForward}`,
+      ),
+    ),
+  );
   sql(pushRollback);
   for (const file of [
     "async_recent_questions.sql",

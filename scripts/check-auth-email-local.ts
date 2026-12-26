@@ -97,7 +97,7 @@ async function main() {
     return [
       base,
       recovery.toString(),
-      ...(["tr", "en"] as const).flatMap((language) => [
+      ...(["tr", "en", "az"] as const).flatMap((language) => [
         authEmailLanguageUrl(base, language),
         authEmailLanguageUrl(recovery.toString(), language),
       ]),
@@ -250,9 +250,11 @@ async function main() {
       { language: "tr", base: bases[0]!, legacy: false },
       { language: "en", base: bases[1]!, legacy: false },
       { language: "tr", base: bases[1]!, legacy: false },
+      { language: "az", base: bases[0]!, legacy: false },
+      { language: "az", base: bases[1]!, legacy: false },
       { language: "tr", base: bases[0]!, legacy: true },
     ].entries()) {
-      const language = item.language as "tr" | "en";
+      const language = item.language as "tr" | "en" | "az";
       const auth = client();
       const email = `email-${suffix}-${index}@example.invalid`;
       const signupPassword = randomBytes(24).toString("base64url");
@@ -301,21 +303,23 @@ async function main() {
       ) => {
         stage = `${language} ${kind} HTML language`;
         assert(message.HTML.includes(`<html lang="${language}">`));
-        const expected =
-          language === "en"
-            ? kind === "confirmation"
-              ? "Verify my email address"
-              : "Reset my password"
-            : kind === "confirmation"
-              ? "E-posta adresimi doğrula"
-              : "Şifremi yenile";
+        const expected = {
+          en: ["Verify my email address", "Reset my password"],
+          tr: ["E-posta adresimi doğrula", "Şifremi yenile"],
+          az: ["E-poçt ünvanımı təsdiqlə", "Şifrəmi yenilə"],
+        }[language][kind === "confirmation" ? 0 : 1]!;
         assert(message.HTML.includes(expected));
         stage = `${language} ${kind} subject rendering`;
         assert(
           !message.Subject.includes("{{") &&
-            message.Subject.includes(
-              language === "en" ? "Islamic Quiz" : "İslami Quiz",
-            ),
+            message.Subject ===
+              `İslami Quiz — ${
+                {
+                  en: ["Verify your email", "Reset your password"],
+                  tr: ["E-postanı doğrula", "Şifreni yenile"],
+                  az: ["E-poçtunu təsdiqlə", "Şifrəni yenilə"],
+                }[language][kind === "confirmation" ? 0 : 1]
+              }`,
         );
         const link = message.HTML.match(/href="([^"]+)"/)?.[1]?.replaceAll(
           "&amp;",
@@ -443,7 +447,7 @@ async function main() {
       { mode: 0o600 },
     );
     console.log(
-      `Isolated Auth email acceptance passed: ${outcomes.length} TR/EN/legacy cases; PKCE confirmation, recovery and password login. No hosted mutation.`,
+      `Isolated Auth email acceptance passed: ${outcomes.length} TR/EN/AZ/legacy cases; PKCE confirmation, recovery and password login. No hosted mutation.`,
     );
   } catch {
     if (stage === "isolated Auth startup" || stage.includes("confirmation")) {

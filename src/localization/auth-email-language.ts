@@ -1,4 +1,4 @@
-import { isLanguage, serverLanguage, type Language } from "./language";
+import { isLanguage, messageLanguage, type Language } from "./language";
 
 export const AUTH_EMAIL_LANGUAGE_PARAM = "email_language";
 
@@ -6,11 +6,13 @@ export const AUTH_EMAIL_LANGUAGE_PARAM = "email_language";
 export function authEmailLanguageUrl(base: string, language: Language) {
   if (!isLanguage(language)) throw Error("Unsupported email language");
   const url = new URL(base);
-  url.searchParams.set(AUTH_EMAIL_LANGUAGE_PARAM, serverLanguage(language));
+  url.searchParams.set(AUTH_EMAIL_LANGUAGE_PARAM, messageLanguage(language));
   return url.toString();
 }
 
 export const productionAuthEmailBases = [
   "anla-ezberle-quiz://online/auth",
+  "https://islami-quiz.vercel.app/online/auth",
+  // The first web address stays open for installed apps and saved links.
   "https://anla-ezberle-quiz.vercel.app/online/auth",
 ] as const;
