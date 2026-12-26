@@ -78,7 +78,7 @@ export function HintCard({
         {(ads.rewardReady || running) && (
           <Button
             compact
-            title={t(running ? "rescue.loading" : "rescue.watch")}
+            title={t("rescue.watch")}
             accessibilityLabel={`${t("rescue.watch")}: ${t(`hint.${kind}`)}`}
             icon={running ? undefined : "play"}
             variant="mustard"

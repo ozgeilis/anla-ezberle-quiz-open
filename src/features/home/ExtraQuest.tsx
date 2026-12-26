@@ -87,7 +87,7 @@ export function ExtraQuest({ day }: { day: number }) {
       </View>
       {!done && (ads.rewardReady || running) && (
         <Button
-          title={t(running ? "rescue.loading" : "rescue.watch")}
+          title={t("rescue.watch")}
           accessibilityLabel={`${t("rescue.watch")}: ${t("quests.extra")}`}
           icon={running ? undefined : "play"}
           variant="mustard"

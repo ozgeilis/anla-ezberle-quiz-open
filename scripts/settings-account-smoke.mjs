@@ -83,9 +83,11 @@ async function login(page, email = "player-a@example.invalid") {
 }
 try {
   // Authenticated screenshots/actions use only disposable in-memory HTTP fixtures.
-  for (const width of process.env.UI_WIDTHS
-    ? process.env.UI_WIDTHS.split(",").map(Number)
-    : [320, 360, 390, 430, 1024])
+  for (const width of process.env.SETTINGS_FLOWS_ONLY === "1"
+    ? []
+    : process.env.UI_WIDTHS
+      ? process.env.UI_WIDTHS.split(",").map(Number)
+      : [320, 360, 390, 430, 1024])
     for (const mode of ["light", "dark"]) {
       const context = await createContext({
         viewport: { width, height: width > 600 ? 1000 : 844 },
@@ -307,9 +309,11 @@ try {
       );
       await context.close();
     }
-  for (const width of process.env.UI_WIDTHS
-    ? process.env.UI_WIDTHS.split(",").map(Number)
-    : [320, 375, 390, 430, 1024, 1440])
+  for (const width of process.env.SETTINGS_FLOWS_ONLY === "1"
+    ? []
+    : process.env.UI_WIDTHS
+      ? process.env.UI_WIDTHS.split(",").map(Number)
+      : [320, 375, 390, 430, 1024, 1440])
     for (const mode of ["light", "dark"]) {
       const context = await createContext({
         viewport: { width, height: width > 600 ? 900 : 844 },
@@ -336,7 +340,7 @@ try {
             .getByRole("tablist", { name: "Ana gezinme" })
             .getByRole("tab")
             .count(),
-          5,
+          4,
         );
         const bounds = await gear.boundingBox();
         assert(
@@ -458,7 +462,7 @@ try {
   await page.goto(`${origin}/profile`, { waitUntil: "networkidle" });
   await page.getByText("Ayşe", { exact: true }).waitFor();
   await page.goto(origin, { waitUntil: "networkidle" });
-  await page.getByText("Ayşe", { exact: true }).waitFor();
+  await page.getByText("Merhaba, Ayşe", { exact: true }).waitFor();
   await page
     .getByRole("button", {
       name: "Davetler ve Bildirimler, 3 okunmamış",
@@ -467,7 +471,7 @@ try {
     .waitFor();
   await shot(page, "home-username-unread");
   await page.reload({ waitUntil: "networkidle" });
-  await page.getByText("Ayşe", { exact: true }).waitFor();
+  await page.getByText("Merhaba, Ayşe", { exact: true }).waitFor();
   await page
     .getByRole("button", {
       name: "Davetler ve Bildirimler, 3 okunmamış",
@@ -510,7 +514,7 @@ try {
   await page.getByText("@bilgiyolcusu", { exact: true }).waitFor();
   await shot(page, "profile-separate-identity");
   await page.goto(origin, { waitUntil: "networkidle" });
-  await page.getByText("Ayşe Nur", { exact: true }).waitFor();
+  await page.getByText("Merhaba, Ayşe Nur", { exact: true }).waitFor();
   await page.goto(`${origin}/settings/profile`, { waitUntil: "networkidle" });
   await shot(page, "settings-separate-fields");
   await page.goto(`${origin}/settings/account`, { waitUntil: "networkidle" });
@@ -518,7 +522,7 @@ try {
   await page.getByRole("dialog", { name: "Oturum Kapatıldı" }).waitFor();
   await closeFeedback(page);
   await page.goto(origin, { waitUntil: "networkidle" });
-  await page.getByText("Oyuncu", { exact: true }).waitFor();
+  await page.getByText("Merhaba, Oyuncu", { exact: true }).waitFor();
   assert.equal(
     await page.getByText("@bilgiyolcusu", { exact: true }).count(),
     0,

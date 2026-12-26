@@ -58,7 +58,12 @@ async function rpc(actor, address, args) {
     db.release();
   }
 }
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.SETTINGS_BROWSER_CHANNEL
+    ? { channel: process.env.SETTINGS_BROWSER_CHANNEL }
+    : {}),
+});
 const errors = [];
 let guests = 0;
 async function device(name, width, height, options = {}) {
