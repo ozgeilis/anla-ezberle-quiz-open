@@ -409,10 +409,10 @@ test("web runtime has no native SDK import; the rewarded ad is only ever started
     /adConfig\.mode === "live" && !adConfig\.rewardedUnitId/,
     "a live build never falls back to a sample rewarded unit",
   );
-  assert.equal(provider.match(/showReward/g)?.length, 3);
+  assert.equal(provider.match(/showRewards/g)?.length, 3);
   const card = readFileSync("src/features/journey/LastChanceCard.tsx", "utf8");
   assert.match(card, /onPress=\{open\}/);
-  assert.equal(card.match(/ads\.showReward\(\)/g)?.length, 1);
+  assert.equal(card.match(/ads\.showRewards\(/g)?.length, 1);
   assert.equal(runtime.includes("sdk.TestIds.INTERSTITIAL"), true);
 });
 

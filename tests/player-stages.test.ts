@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { availableQuestions, Question } from "../src/content/questions";
+import { availableQuestions } from "../src/content/play";
+import { Question } from "../src/content/questions";
 import {
   assessStageRound,
   createSession,

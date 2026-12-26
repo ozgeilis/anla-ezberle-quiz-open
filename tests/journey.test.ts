@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import manifest from "../src/content/journey-v1.json";
-import { isEasyQuestion } from "../src/content/easy";
+import { isRetired } from "../src/content/retired";
 import { puzzleKind } from "../src/content/puzzles";
 import { journeyQuestion } from "../src/content/puzzles/lookup";
-import { questions } from "../src/content/questions";
+import { questionById, questions } from "../src/content/questions";
 import { gameQuestion } from "../src/content/questions/registry";
 import { localizedGameQuestion } from "../src/localization/questions/game-presentation";
 import {
@@ -63,15 +63,15 @@ test("100 distinct, independent stages start gently and grow harder", () => {
   assert.equal(manifest.stages.length, 100);
   const all = manifest.stages.flatMap((s) => s.questionIds);
   assert.equal(new Set(all).size, 1000);
-  assert.equal(all.filter(puzzleKind).length, 60);
+  assert.equal(all.filter(puzzleKind).length, 100);
+  assert(!all.some(isRetired));
   for (const [i, s] of manifest.stages.entries()) {
     assert.equal(s.id, i + 1);
     assert.equal(s.chapter, Math.floor(i / 10) + 1);
     assert.equal(s.questionIds.length, 10);
     const keys = s.questionIds.flatMap((id) => {
       const q = journeyQuestion(id)!;
-      if (!puzzleKind(id) && !isEasyQuestion(id))
-        assert.equal(q.reviewStatus, "approved");
+      if (questionById.has(id)) assert.equal(q.reviewStatus, "approved");
       return selectionConceptKeys(q);
     });
     assert.equal(keys.length, new Set(keys).size);
@@ -81,8 +81,7 @@ test("100 distinct, independent stages start gently and grow harder", () => {
     // New everyday questions and easy puzzles: at least half up to stage 50.
     if (s.id <= 50) {
       assert(
-        s.questionIds.filter((id) => isEasyQuestion(id) || puzzleKind(id))
-          .length >= 5,
+        s.questionIds.filter((id) => !questionById.has(id)).length >= 5,
         `stage ${s.id}`,
       );
       assert.equal(level("hard"), 0, `stage ${s.id}`);

@@ -27,6 +27,7 @@ import {
 import { activityPool, freshJourneyQuestions } from "../journey/fresh";
 import { freeActivities, type FreeActivity } from "../journey/activities";
 import { withEasyQuestions } from "../../content/easy";
+import { playBank } from "../../content/play";
 import { puzzles } from "../../content/puzzles";
 import {
   PLAY_CATEGORY_VERSION,
@@ -39,7 +40,6 @@ import {
   BANK_VERSION,
   CategoryId,
   Difficulty,
-  playableQuestions,
   Question,
   ContentChannel,
   categories,
@@ -505,18 +505,7 @@ function activityQuestions(
     );
     return easy && rest ? shuffle([...easy, ...rest], random) : draw(pool, 10);
   }
-  // Three short letter puzzles between seven longer ones.
-  const long = draw(puzzles, 7),
-    short = draw(activityPool("word", available), 3);
-  return [
-    ...long.slice(0, 2),
-    short[0]!,
-    ...long.slice(2, 4),
-    short[1]!,
-    ...long.slice(4, 6),
-    short[2]!,
-    long[6]!,
-  ];
+  return draw(puzzles, 10);
 }
 /** Same shared daily set, with only this player's repeats swapped out. */
 function withoutRepeats(
@@ -681,7 +670,7 @@ export function createSession(
       options.journeyStage !== undefined)
   )
     throw new Error("Bu oyun türü şu anda başlatılamıyor.");
-  const available = playableQuestions(options.channel);
+  const available = playBank(options.channel);
   const subjectQuestions = options.playCategory
     ? categoryPool(available, options.playCategory)
     : options.learningTopic

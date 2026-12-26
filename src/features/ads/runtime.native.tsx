@@ -102,7 +102,7 @@ export async function loadAdsRuntime(): Promise<AdsRuntime> {
         ? createInterstitialCycle(createPort, onReady, canLoad, wantsAd)
         : createInterstitial(createPort(), onReady);
     },
-    rewarded(onReady) {
+    rewarded(onReady, onFailed) {
       const ad = sdk.RewardedAd.createForAdRequest(
         adConfig.rewardedUnitId ?? sdk.TestIds.REWARDED,
         requestOptions,
@@ -128,6 +128,7 @@ export async function loadAdsRuntime(): Promise<AdsRuntime> {
                   ),
         },
         onReady,
+        onFailed,
       );
     },
     Banner,

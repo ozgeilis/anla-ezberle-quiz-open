@@ -153,6 +153,7 @@ import quran from "./en-sample-quran.json";
 import prophets from "./en-sample-prophets.json";
 import history from "./en-sample-history.json";
 import general from "./en-sample-general.json";
+import { addedById } from "../../content/added";
 import { easyById } from "../../content/easy";
 import { puzzleById } from "../../content/puzzles";
 import type { Language } from "../language";
@@ -432,17 +433,19 @@ export function localizeQuestion(
     };
   }
   // Not yet in Arabic: preview builds show these in English.
-  const easy = easyById.get(source.id);
-  if (easy)
+  const own = easyById.get(source.id) ?? addedById.get(source.id);
+  if (own) {
+    const local = "en" in own ? own.en : own.locales.en;
     return {
-      ...easy,
-      question: easy.en.question,
-      explanation: easy.en.explanation,
-      options: easy.options.map((option, i) => ({
+      ...own,
+      question: local.question,
+      explanation: local.explanation,
+      options: own.options.map((option, i) => ({
         ...option,
-        text: easy.en.options[i]!,
+        text: local.options[i]!,
       })) as unknown as Question["options"],
     };
+  }
   const arabic = language === "ar" ? arabicById.get(source.id) : undefined;
   // Arabic builds are previews: an untranslated question stays in English.
   const value =

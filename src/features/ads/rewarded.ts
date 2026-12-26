@@ -12,14 +12,18 @@ export interface RewardedPort {
 export function createRewarded(
   port: RewardedPort,
   onReady: (ready: boolean) => void,
+  /** The request ended without an ad, so nobody has to wait for it. */
+  onFailed: () => void = () => {},
 ): FullscreenAd {
   let state: "idle" | "loading" | "ready" | "showing" | "done" = "idle";
   let earned = false;
   let complete: ((earned: boolean) => void) | null = null;
   const settle = () => {
     if (state === "done") return;
+    const failed = state === "loading";
     state = "done";
     onReady(false);
+    if (failed) onFailed();
     const done = complete;
     complete = null;
     done?.(earned);

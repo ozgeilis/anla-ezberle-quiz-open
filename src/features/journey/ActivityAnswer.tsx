@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Animated, View } from "react-native";
 import { Icon, Tap, Txt, useReducedMotion } from "../../components/ui";
 import type { IconName } from "../../components/ui/primitives";
@@ -33,6 +33,7 @@ export const activityLook: Record<
   puzzle: { icon: "link", color: "#0A8F5B", light: "#13AB70" },
   mixed: { icon: "award", color: "#B86800", light: "#D98200" },
 };
+/** The third mistake ends the question, so two are allowed. */
 const TRIES = 3;
 export function ActivityAnswer({
   activity,
@@ -76,7 +77,7 @@ function LetterPuzzle({
     { play } = useSound(),
     theme = useTheme(),
     reduced = useReducedMotion();
-  const { answer, tiles } = useMemo(
+  const { answer, tiles, rtl } = useMemo(
     () => letterPuzzle(question, language),
     [question, language],
   );
@@ -117,6 +118,7 @@ function LetterPuzzle({
         style={{
           alignSelf: "stretch",
           flexDirection: "row",
+          direction: rtl ? "rtl" : "ltr",
           justifyContent: "center",
           gap: 6,
           transform: [
@@ -152,14 +154,19 @@ function LetterPuzzle({
                   : theme.card,
             }}
           >
-            <Txt
-              face="display"
-              size={24}
-              weight="bold"
-              maxFontSizeMultiplier={1.1}
-            >
-              {letter}
-            </Txt>
+            {/* An empty text must not be drawn here: iOS measures it as an "I" of
+                zero width and remembers that, so a real I would stay blank. */}
+            {!!letter && (
+              <Txt
+                face="display"
+                size={24}
+                weight="bold"
+                maxFontSizeMultiplier={1.1}
+                style={{ alignSelf: "stretch", textAlign: "center" }}
+              >
+                {letter}
+              </Txt>
+            )}
           </View>
         ))}
       </Animated.View>
@@ -198,6 +205,7 @@ function LetterPuzzle({
                 weight="bold"
                 color="#FFFFFF"
                 maxFontSizeMultiplier={1.1}
+                style={{ alignSelf: "stretch", textAlign: "center" }}
               >
                 {letter}
               </Txt>
@@ -207,23 +215,7 @@ function LetterPuzzle({
       </View>
       {!done && (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 16 }}>
-          <View
-            accessible
-            accessibilityLabel={t("activity.word.tries", { count: tries })}
-            style={{ flexDirection: "row", gap: 6 }}
-          >
-            {Array.from({ length: TRIES }, (_, i) => (
-              <View
-                key={i}
-                style={{
-                  width: 12,
-                  height: 12,
-                  borderRadius: 6,
-                  backgroundColor: i < tries ? "#F0533F" : theme.track,
-                }}
-              />
-            ))}
-          </View>
+          <Tries count={tries} />
           <Tap
             label={t("activity.word.undo")}
             disabled={!picked.length || disabled}
@@ -411,27 +403,80 @@ function TrueFalse({ question, chosen, disabled, onAnswer }: Props) {
   );
 }
 
-/** Remaining tries, shared by the puzzles that allow a slip. */
+/**
+ * One circle per allowed mistake, shared by every puzzle that has tries. A
+ * mistake turns its circle into a red cross, and the words say what is left.
+ */
 function Tries({ count }: { count: number }) {
   const { t } = useLanguage(),
-    theme = useTheme();
+    theme = useTheme(),
+    reduced = useReducedMotion();
+  const allowed = TRIES - 1,
+    left = Math.max(0, count - 1),
+    last = !left;
+  const [pop] = useState(() => new Animated.Value(1));
+  useEffect(() => {
+    if (left === allowed || reduced) return;
+    pop.setValue(1.6);
+    Animated.spring(pop, {
+      toValue: 1,
+      friction: 4,
+      useNativeDriver: false,
+    }).start();
+  }, [left, allowed, reduced, pop]);
+  const text = last
+    ? t("activity.tries.last")
+    : t(left === 1 ? "activity.tries.one" : "activity.tries.many", {
+        count: left,
+      });
   return (
     <View
+      testID="activity-tries"
       accessible
-      accessibilityLabel={t("activity.word.tries", { count })}
-      style={{ flexDirection: "row", justifyContent: "center", gap: 6 }}
+      accessibilityLiveRegion="polite"
+      accessibilityLabel={text}
+      style={{
+        alignSelf: "center",
+        flexShrink: 1,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 10,
+        paddingVertical: 8,
+        paddingLeft: 10,
+        paddingRight: 16,
+        borderRadius: 24,
+        borderWidth: 2,
+        borderColor: last ? theme.danger : theme.border,
+        backgroundColor: last ? theme.dangerSurface : theme.card,
+      }}
     >
-      {Array.from({ length: TRIES }, (_, i) => (
-        <View
-          key={i}
-          style={{
-            width: 12,
-            height: 12,
-            borderRadius: 6,
-            backgroundColor: i < count ? "#F0533F" : theme.track,
-          }}
-        />
-      ))}
+      {Array.from({ length: allowed }, (_, i) => {
+        const used = i >= left;
+        return (
+          <Animated.View
+            key={i}
+            style={{
+              width: 28,
+              height: 28,
+              borderRadius: 14,
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: used ? "#E8402E" : "#0A9A63",
+              transform: [{ scale: i === left ? pop : 1 }],
+            }}
+          >
+            <Icon name={used ? "x" : "check"} size={18} color="#FFFFFF" />
+          </Animated.View>
+        );
+      })}
+      <Txt
+        size={15}
+        weight="bold"
+        color={last ? theme.danger : theme.text}
+        style={{ flexShrink: 1 }}
+      >
+        {text}
+      </Txt>
     </View>
   );
 }
@@ -505,17 +550,22 @@ function OrderItems({ question, chosen, disabled, onAnswer }: Props) {
                 {i + 1}
               </Txt>
             </View>
-            <Txt
-              size={16}
-              weight="bold"
-              color={green.ink}
-              accessibilityLabel={
-                i < settled ? item : t("activity.place", { position: i + 1 })
-              }
-              style={{ flex: 1 }}
-            >
-              {i < settled ? item : ""}
-            </Txt>
+            {i < settled ? (
+              <Txt
+                size={16}
+                weight="bold"
+                color={green.ink}
+                style={{ flex: 1 }}
+              >
+                {item}
+              </Txt>
+            ) : (
+              <View
+                accessible
+                accessibilityLabel={t("activity.place", { position: i + 1 })}
+                style={{ flex: 1, height: 24 }}
+              />
+            )}
           </View>
         ))}
       </View>

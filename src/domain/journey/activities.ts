@@ -84,7 +84,8 @@ export function questionActivity(
     stage === "mixed"
       ? (["quiz", "truefalse", "word", "blank"] as const)[index % 4]!
       : stage === "puzzle"
-        ? "word"
+        ? // Only rounds saved before these stages became puzzles alone.
+          "word"
         : stage;
   if (wanted === "word" && !wordEligible(q)) return "quiz";
   if (wanted === "blank" && !blankSentence(q)) return "quiz";
@@ -131,15 +132,23 @@ export function upper(text: string, language: Language) {
 export interface LetterPuzzle {
   answer: string[];
   tiles: string[];
+  /** Arabic words fill from the right, whatever the screen's language is. */
+  rtl: boolean;
 }
+const ARABIC_LETTERS = /[\u0600-\u06ff]/u;
 export function letterPuzzle(
   q: ActivityQuestion,
   language: Language,
 ): LetterPuzzle {
   const answer = [...upper(q.options[q.correct] ?? "", language)];
-  const pool = { tr: "AEİILNRKSMTU", en: "AEIOLNRKSMTU", ar: "ابترسلمنويهد" }[
-    language
-  ];
+  // Easy questions have no Arabic yet, so an Arabic screen can ask for a Latin
+  // word: the extra tiles must come from the same alphabet as the answer.
+  const rtl = ARABIC_LETTERS.test(answer.join(""));
+  const pool = rtl
+    ? "ابترسلمنويهد"
+    : language === "tr"
+      ? "AEİILNRKSMTU"
+      : "AEIOLNRKSMTU";
   let seed = hashText(`word:${q.id}`);
   const next = (limit: number) => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -153,5 +162,5 @@ export function letterPuzzle(
     const j = next(i + 1);
     [tiles[i], tiles[j]] = [tiles[j]!, tiles[i]!];
   }
-  return { answer, tiles };
+  return { answer, tiles, rtl };
 }

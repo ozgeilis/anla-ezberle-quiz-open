@@ -11,7 +11,11 @@ import test from "node:test";
 import manifest from "../src/content/journey-v1.json";
 import { journeyQuestion } from "../src/content/puzzles/lookup";
 import { selectionConceptKeys } from "../src/domain/game/concepts";
-import { easyQuestions } from "../src/content/easy";
+import { addedQuestions } from "../src/content/added";
+import { easyById, easyQuestions } from "../src/content/easy";
+import { playBank } from "../src/content/play";
+import { questionById } from "../src/content/questions";
+import { retiredQuestions } from "../src/content/retired";
 import { puzzles } from "../src/content/puzzles";
 import {
   answerQuestion,
@@ -215,6 +219,28 @@ test("only an earned rewarded ad opens the paid chance", async () => {
   b.on.closed!();
   assert.equal(await skipped, false);
 });
+test("a rewarded request that brings no ad says so at once", () => {
+  const on: Record<string, () => void> = {};
+  let failed = 0;
+  const ad = createRewarded(
+    {
+      load() {},
+      show: () => Promise.resolve(),
+      destroy() {},
+      listen(event, fn) {
+        on[event] = fn;
+        return () => {};
+      },
+    },
+    () => {},
+    () => failed++,
+  );
+  ad.load();
+  on.error!();
+  assert.equal(failed, 1);
+  ad.dispose();
+  assert.equal(failed, 1);
+});
 
 test("puzzles have one right answer in every language", () => {
   assert.equal(new Set(puzzles.map((p) => p.id)).size, puzzles.length);
@@ -326,7 +352,8 @@ test("each game alone runs at least twenty rounds without a single repeat", () =
 });
 
 test("easy questions are complete in Turkish and English and hide no hint", () => {
-  assert(easyQuestions.length >= 1000);
+  assert.equal(easyById.size, 1001);
+  assert(easyQuestions.length >= 700);
   assert.equal(
     new Set(easyQuestions.map((q) => q.question)).size,
     easyQuestions.length,
@@ -367,7 +394,7 @@ test("the road between two stops starts and ends on them", () => {
 test("a released easy question is never removed: saved games point to it", () => {
   // IDs 1–591 reached test phones on 23 December; only these were never used.
   const unused = new Set([111, 540, 566, 573, 525]);
-  const ids = new Set(easyQuestions.map((q) => q.id));
+  const ids = easyById;
   for (let n = 1; n <= 591; n++)
     if (!unused.has(n))
       assert(ids.has(`ez-${String(n).padStart(4, "0")}`), `${n}`);
@@ -419,4 +446,62 @@ test("the quest day turns over at midnight in Istanbul", () => {
     questDay(after),
     questDay(Date.parse(`${dateKey(new Date(after))}T09:00:00Z`)),
   );
+});
+
+test("Match and Order holds nothing but matching and ordering", () => {
+  for (const stage of manifest.stages)
+    if (stageActivity(stage.id) === "puzzle")
+      for (const [i, id] of stage.questionIds.entries()) {
+        const q = journeyQuestion(id)!;
+        const kind = questionActivity("puzzle", i, {
+          id,
+          options: q.options.map((o) => o.text),
+          correct: 0,
+          explanation: q.explanation,
+        });
+        assert(kind === "match" || kind === "order", `${stage.id}: ${id}`);
+      }
+  const s = createSession("mixed", undefined, at, { activity: "puzzle" });
+  assert(s.questionIds.every((id) => id.startsWith("pz-")));
+});
+test("retired questions stay readable but are never asked again", () => {
+  assert(retiredQuestions.size > 400);
+  for (const id of retiredQuestions) {
+    assert(journeyQuestion(id), id);
+    assert(!playBank().some((q) => q.id === id), id);
+  }
+  assert(!easyQuestions.some((q) => retiredQuestions.has(q.id)));
+  // No round asks what one encyclopedia or one translation says.
+  for (const q of [...playBank(), ...easyQuestions])
+    for (const language of ["tr", "en"] as const)
+      assert.doesNotMatch(
+        localizeQuestion(q, language, 74).question,
+        /TDV|Diyanet/,
+        q.id,
+      );
+});
+test("added questions are complete, distinct and hide no hint", () => {
+  assert(addedQuestions.length >= 189);
+  const places = [0, 0, 0, 0];
+  for (const q of addedQuestions) {
+    assert(!questionById.has(q.id));
+    places[q.options.findIndex((o) => o.id === q.correctOptionId)]!++;
+    for (const text of [q.locales.en, q.locales.az]) {
+      assert(text.question && text.explanation, q.id);
+      assert.equal(new Set(text.options).size, 4, q.id);
+    }
+  }
+  for (const n of places) assert(n > addedQuestions.length / 8, `${places}`);
+});
+test("letter tiles use the alphabet of the answer", () => {
+  const latin = letterPuzzle(
+    { id: "x", options: ["Moses", "B", "C", "D"], correct: 0, explanation: "" },
+    "ar",
+  );
+  assert(!latin.rtl && latin.tiles.every((l) => /[A-Z]/.test(l)));
+  const arabic = letterPuzzle(
+    { id: "x", options: ["موسى", "ب", "ج", "د"], correct: 0, explanation: "" },
+    "ar",
+  );
+  assert(arabic.rtl && !arabic.tiles.some((l) => /[A-Z]/.test(l)));
 });
