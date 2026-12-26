@@ -9,18 +9,19 @@ import { JOURNEY_SIZE, journeyStage } from "../src/domain/journey/catalog";
 import { rescueQuestion } from "../src/domain/journey/rescue";
 import { arabicMessages } from "../src/localization/ar-messages";
 import {
-  arabicEnabled,
   deviceLanguage,
   isLanguage,
+  resolveLanguage,
   serverLanguage,
 } from "../src/localization/language";
 import { messages, type MessageKey } from "../src/localization/messages";
 import { localizeQuestion } from "../src/localization/questions/catalog";
 
-test("Arabic stays hidden unless a preview build asks for it", () => {
-  assert.equal(arabicEnabled, false);
-  assert.equal(deviceLanguage(["ar-SA"]), "en");
-  assert.equal(isLanguage("ar"), false);
+test("an Arabic phone opens in Arabic and the choice can be saved", () => {
+  assert.equal(deviceLanguage(["ar-SA"]), "ar");
+  assert.equal(deviceLanguage(["ar-EG", "en-US"]), "ar");
+  assert.equal(isLanguage("ar"), true);
+  assert.equal(resolveLanguage("tr", ["ar-SA"]), "tr");
   assert.equal(serverLanguage("ar"), "en");
 });
 test("Arabic interface texts keep every placeholder", () => {

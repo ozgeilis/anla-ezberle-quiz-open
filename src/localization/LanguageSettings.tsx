@@ -15,8 +15,7 @@ export function LanguageSettings() {
   const [busy, setBusy] = useState(false);
   const notes = [
     session && t("language.roundNotice"),
-    ((language === "en" && !englishReleaseReady) || language === "ar") &&
-      t("language.preview"),
+    language === "en" && !englishReleaseReady && t("language.preview"),
   ].filter(Boolean) as string[];
   return (
     <View style={{ paddingHorizontal: 12, paddingVertical: 10, gap: 8 }}>
