@@ -6,6 +6,9 @@ export const preferenceMessages = {
     "common.cancel": "Vazgeç",
     "common.close": "Pencereyi kapat",
     "common.back": "Geri dön",
+    "sound.music": "Müzik",
+    "sound.music.hint": "Oyun boyunca arkada kısık bir ney ezgisi çalar.",
+    "sound.music.volume": "Müzik Ses Seviyesi",
     "sound.effects": "Ses Efektleri",
     "sound.hint":
       "Küçük sesler, keyifli keşifler. Tercihlerin yalnız bu cihazda saklanır.",
@@ -14,7 +17,7 @@ export const preferenceMessages = {
     "sound.saving": "Ses tercihin kaydediliyor…",
     "sound.retry": "Ses ayarlarını yeniden oku",
     "sound.background":
-      "Kısa oyun efektleri ve zamanlayıcı sesi uygulama arka plandayken durur.",
+      "Müzik, oyun efektleri ve zamanlayıcı sesi uygulama arka plandayken durur.",
     "sound.web":
       "Web’de ses, tarayıcının izin verdiği kullanıcı etkileşiminden sonra başlar; cihazın sessiz modundaki davranış tarayıcıya bağlıdır.",
     "sound.silent": "Telefonun sessiz modu aşılmaz.",
@@ -100,6 +103,9 @@ export const preferenceMessages = {
     "common.cancel": "Cancel",
     "common.close": "Close window",
     "common.back": "Go back",
+    "sound.music": "Music",
+    "sound.music.hint": "A soft ney melody plays in the background.",
+    "sound.music.volume": "Music Volume",
     "sound.effects": "Sound Effects",
     "sound.hint":
       "Small sounds for enjoyable discoveries. Your preferences are stored only on this device.",
@@ -108,7 +114,7 @@ export const preferenceMessages = {
     "sound.saving": "Saving your sound preference…",
     "sound.retry": "Reload sound settings",
     "sound.background":
-      "Short game effects and the timer sound stop while the app is in the background.",
+      "Music, game effects and the timer sound stop while the app is in the background.",
     "sound.web":
       "On the web, sound starts after a user interaction permitted by the browser; behaviour in the device's silent mode depends on the browser.",
     "sound.silent": "The phone's silent mode is respected.",

@@ -7,7 +7,12 @@ import type {
   SoundDriver,
   SoundPlayer,
 } from "../src/features/audio/driver.types";
-import { effectDuration, type SoundName } from "../src/features/audio/catalog";
+import {
+  effectDuration,
+  isLoop,
+  type SoundEffect,
+  type SoundName,
+} from "../src/features/audio/catalog";
 import { wrapNativePlayer } from "../src/features/audio/native-player";
 import {
   defaultSoundPreferences as defaults,
@@ -49,6 +54,7 @@ class TestClock {
 function harness(web = false) {
   const clock = new TestClock(),
     starts: SoundName[] = [],
+    loops: SoundName[] = [],
     players = new Map<SoundName, SoundPlayer>();
   let released = 0,
     failure = false;
@@ -66,11 +72,14 @@ function harness(web = false) {
         },
         play() {
           assert.equal(
-            [...players.entries()].filter(([, p]) => p.playing).length,
+            [...players.entries()].filter(
+              ([n, p]) => p.playing && (isLoop(n) ? n === name : !isLoop(name)),
+            ).length,
             0,
-            "only one effect voice",
+            "only one effect voice, and each loop once",
           );
-          starts.push(name);
+          if (isLoop(name)) loops.push(name);
+          else starts.push(name);
           playing = true;
         },
         pause() {
@@ -92,6 +101,7 @@ function harness(web = false) {
     engine: new SoundController(driver, web, clock),
     clock,
     starts,
+    loops,
     players,
     fail: () => {
       failure = true;
@@ -102,9 +112,8 @@ function harness(web = false) {
 test("audio preferences preserve explicit mute, validate values and do not share the game store", () => {
   assert.deepEqual(parseSoundPreferences(null), defaults);
   assert.equal(defaults.effectsEnabled, true);
-  assert.equal("musicEnabled" in defaults, false);
+  assert.equal(defaults.musicEnabled, true);
   assert.equal(defaults.effectsVolume, 0.5);
-  assert.equal("musicVolume" in defaults, false);
   assert.deepEqual(
     parseSoundPreferences(
       JSON.stringify({
@@ -115,7 +124,14 @@ test("audio preferences preserve explicit mute, validate values and do not share
         musicVolume: 0.7,
       }),
     ),
-    { version: 2, effectsEnabled: false, effectsVolume: 0.3 },
+    // A player who had silenced the game is not surprised by music.
+    {
+      version: 3,
+      effectsEnabled: false,
+      effectsVolume: 0.3,
+      musicEnabled: false,
+      musicVolume: 0.4,
+    },
   );
   assert.deepEqual(
     parseSoundPreferences(
@@ -129,7 +145,9 @@ test("audio preferences preserve explicit mute, validate values and do not share
     "[]",
     JSON.stringify({ ...defaults, effectsVolume: 2 }),
     JSON.stringify({ ...defaults, effectsEnabled: "true" }),
-    JSON.stringify({ ...defaults, version: 3 }),
+    JSON.stringify({ ...defaults, version: 4 }),
+    JSON.stringify({ ...defaults, musicVolume: 3 }),
+    JSON.stringify({ ...defaults, musicEnabled: undefined }),
   ])
     assert.throws(() => parseSoundPreferences(raw));
 });
@@ -177,7 +195,7 @@ test("celebration queue is bounded, serial, and survives only the quiz-to-result
   assert.equal(h.released(), h.players.size);
   assert.equal(h.clock.jobs.size, 0);
 });
-test("no music voice exists; ticks share effect mute, priority and failure isolation", async () => {
+test("ticks share effect mute, priority and failure isolation", async () => {
   const h = harness(true);
   await h.engine.prepare();
   h.engine.configure(defaults);
@@ -380,7 +398,7 @@ test("original audio files match reproducible manifest, stay bounded and contain
       squares += sample * sample;
     }
     assert(peak <= 0.561);
-    assert.equal(item.duration * 1000, effectDuration[name as SoundName]);
+    assert.equal(item.duration * 1000, effectDuration[name as SoundEffect]);
     if (name === "tick") {
       assert(peak >= 0.49, "tick must not regress to the quiet source asset");
       assert(Math.sqrt(squares / ((wav.length - 44) / 2)) >= 0.1);
@@ -411,4 +429,72 @@ test("ad interruption silences active and queued effects without resuming old au
   h.engine.setActive(true);
   assert.equal(h.engine.play("correct", "new-foreground"), true);
   h.engine.dispose();
+});
+
+test("the clock runs as one steady track, whatever else plays", async () => {
+  const h = harness();
+  await h.engine.prepare();
+  h.engine.configure({ ...defaults, musicEnabled: false });
+  h.engine.setRoute("/quiz");
+  for (let second = 0; second < 20; second++) {
+    h.engine.setTicking(true);
+    // Letter tiles used to swallow the tick of their second.
+    h.engine.play("tap");
+    h.clock.advance(1000);
+  }
+  assert.deepEqual(h.loops, ["ticking"], "started once, never restarted");
+  assert.equal(h.players.get("ticking")!.playing, true);
+  assert.equal(h.players.get("ticking")!.volume, 0.4);
+  h.engine.setTicking(false);
+  assert.equal(h.players.get("ticking")!.playing, false);
+  h.engine.configure({ ...defaults, effectsEnabled: false });
+  h.engine.setTicking(true);
+  assert.equal(h.players.get("ticking")!.playing, false, "effects are off");
+  h.engine.dispose();
+});
+test("music has a switch of its own, steps back in rounds and stops for ads", async () => {
+  const h = harness();
+  await h.engine.prepare();
+  assert.equal(h.loops.length, 0, "nothing plays before preferences are read");
+  h.engine.configure(defaults);
+  h.engine.setRoute("/");
+  const ney = h.players.get("ney")!;
+  assert.equal(ney.playing, true);
+  const menu = ney.volume;
+  h.engine.setRoute("/quiz");
+  assert(ney.volume < menu / 2 && ney.playing);
+  h.engine.setInterrupted(true);
+  assert.equal(ney.playing, false);
+  h.engine.setInterrupted(false);
+  assert.equal(ney.playing, true);
+  h.engine.setActive(false);
+  assert.equal(ney.playing, false);
+  h.engine.setActive(true);
+  h.engine.configure({ ...defaults, musicEnabled: false });
+  assert.equal(ney.playing, false);
+  assert(h.engine.play("correct", "still-heard"), "effects stay on");
+  h.engine.configure({ ...defaults, effectsEnabled: false });
+  assert.equal(ney.playing, true, "music without effects");
+  h.engine.dispose();
+  assert.equal(ney.playing, false);
+});
+test("the long tracks match the manifest and stay small", () => {
+  const { tracks } = JSON.parse(
+    readFileSync(
+      new URL("../assets/audio/manifest.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  for (const [name, item] of Object.entries(tracks) as [
+    string,
+    { sha256: string; bytes: number; duration: number },
+  ][]) {
+    const body = readFileSync(
+      new URL(`../assets/audio/${name}.mp3`, import.meta.url),
+    );
+    assert.equal(createHash("sha256").update(body).digest("hex"), item.sha256);
+    assert(body.length < 1_100_000, name);
+  }
+  // Longer than any question, so the clock never has to loop inside one.
+  assert(tracks.ticking.duration >= 60);
 });

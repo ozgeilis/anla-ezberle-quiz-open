@@ -26,6 +26,8 @@ interface Value {
   error: string;
   play: (name: SoundEffect, id?: string) => boolean;
   activate: () => void;
+  /** Runs the question clock's sound; safe to call on every second. */
+  setTicking: (value: boolean) => void;
   setInterrupted: (value: boolean) => void;
   save: (
     change: Partial<Omit<SoundPreferences, "version">>,
@@ -41,6 +43,7 @@ const silent: Value = {
   error: "",
   play: () => false,
   activate: () => {},
+  setTicking: () => {},
   setInterrupted: () => {},
   save: async () => false,
   retry: async () => {},
@@ -145,6 +148,10 @@ export function SoundProvider({ children }: React.PropsWithChildren) {
     (value: boolean) => engine.current?.setInterrupted(value),
     [],
   );
+  const setTicking = useCallback(
+    (value: boolean) => engine.current?.setTicking(value),
+    [],
+  );
   const play = useCallback(
     (name: SoundEffect, id?: string) => engine.current?.play(name, id) ?? false,
     [],
@@ -156,7 +163,7 @@ export function SoundProvider({ children }: React.PropsWithChildren) {
       setSaving(true);
       try {
         const next = parseSoundPreferences(
-          JSON.stringify({ ...prefs.current, ...change, version: 2 }),
+          JSON.stringify({ ...prefs.current, ...change, version: 3 }),
         );
         await AsyncStorage.setItem(SOUND_STORAGE_KEY, JSON.stringify(next));
         if (!mounted.current) return false;
@@ -186,6 +193,7 @@ export function SoundProvider({ children }: React.PropsWithChildren) {
       error: error || audioError,
       play,
       activate,
+      setTicking,
       setInterrupted,
       save,
       retry,
@@ -198,6 +206,7 @@ export function SoundProvider({ children }: React.PropsWithChildren) {
       audioError,
       play,
       activate,
+      setTicking,
       setInterrupted,
       save,
       retry,

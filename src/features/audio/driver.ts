@@ -2,7 +2,7 @@
 import type { AudioPlayer } from "expo-audio";
 import { soundAssets } from "./assets";
 import { wrapNativePlayer } from "./native-player";
-import type { SoundName } from "./catalog";
+import { isLoop, type SoundName } from "./catalog";
 import type { SoundDriver, SoundPlayer } from "./driver.types";
 export function createSoundDriver(): SoundDriver {
   const players = new Map<SoundName, SoundPlayer>();
@@ -13,10 +13,11 @@ export function createSoundDriver(): SoundDriver {
     const old = players.get(name);
     if (old) return old;
     const audio: AudioPlayer = api.createAudioPlayer(soundAssets[name], {
-      keepAudioSessionActive: false,
+      // Waking the session for every short cue took longer than the cue.
+      keepAudioSessionActive: true,
       updateInterval: 500,
     });
-    audio.loop = false;
+    audio.loop = isLoop(name);
     const wrapper = wrapNativePlayer(audio);
     players.set(name, wrapper);
     return wrapper;
@@ -36,7 +37,7 @@ export function createSoundDriver(): SoundDriver {
       });
       if (disposed) return;
       for (const name of [
-        "tick",
+        "ticking",
         "tap",
         "select",
         "correct",
