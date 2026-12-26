@@ -3,45 +3,29 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light only" />
     <title>İslami Quiz</title>
   </head>
-  <body
-    style="
-      margin: 0;
-      padding: 24px 16px;
-      background: #ffffff;
-      color: #18383b;
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-    "
-  >
-    <div style="max-width: 520px; margin: 0 auto">
-      <p style="font-weight: bold; color: #006c61">İslami Quiz</p>
-      <p style="font-size: 28px; letter-spacing: 4px; font-weight: bold">
-        {{ .Token }}
-      </p>
-      <p lang="tr">
-        Hesap silme işlemini doğrulamak için bu tek kullanımlık kodu beş dakika
-        içinde uygulamaya yaz. Kodu kimseyle paylaşma. Bu işlemi sen
-        başlatmadıysan bu e-postayı yok say.
-      </p>
-      <p lang="az">
-        Hesabın silinməsini təsdiqləmək üçün bu birdəfəlik kodu beş dəqiqə
-        ərzində tətbiqə yaz. Kodu heç kimlə bölüşmə. Bu əməliyyatı sən
-        başlatmamısansa, bu məktuba əhəmiyyət vermə.
-      </p>
-      <p lang="en">
-        To confirm deleting your account, enter this one-time code in the app
-        within five minutes. Do not share the code with anyone. If you did not
-        start this, ignore this email.
-      </p>
-      <p>
-        <a
-          href="{{ .ConfirmationURL }}"
-          style="color: #006c61; text-decoration: underline"
-          >Güvenli giriş · Təhlükəsiz giriş · Secure sign-in</a
-        >
-      </p>
-    </div>
+  <body style="margin: 0; padding: 0; background: #F8F9FE">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#F8F9FE">
+      <tr>
+        <td align="center" style="padding: 24px 16px">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="max-width: 520px; border: 1px solid #C8D0E3; border-radius: 20px; border-collapse: separate; overflow: hidden; font-family: Arial, sans-serif; color: #101B33">
+            <tr>
+              <td align="center" bgcolor="#00827D" style="padding: 26px 24px; background: linear-gradient(135deg, #08A99B, #007C78); border-bottom: 4px solid #FFC533; border-radius: 19px 19px 0 0; color: #ffffff; font-size: 26px; font-weight: bold">İslami Quiz</td>
+            </tr>
+            <tr>
+              <td style="padding: 28px 24px; font-size: 16px; line-height: 1.6">
+                <p style="margin: 0 0 20px; padding: 16px; background: #FFEFC4; border: 2px solid #FFC533; border-radius: 14px; color: #111C36; font-size: 30px; font-weight: bold; letter-spacing: 6px; text-align: center">{{ .Token }}</p>
+                <p lang="tr" style="margin: 0 0 14px">Hesap silme işlemini doğrulamak için bu tek kullanımlık kodu beş dakika içinde uygulamaya yaz. Kodu kimseyle paylaşma. Bu işlemi sen başlatmadıysan bu e-postayı yok say.</p>
+                <p lang="az" style="margin: 0 0 14px">Hesabın silinməsini təsdiqləmək üçün bu birdəfəlik kodu beş dəqiqə ərzində tətbiqə yaz. Kodu heç kimlə bölüşmə. Bu əməliyyatı sən başlatmamısansa, bu məktuba əhəmiyyət vermə.</p>
+                <p lang="en" style="margin: 0 0 14px">To confirm deleting your account, enter this one-time code in the app within five minutes. Do not share the code with anyone. If you did not start this, ignore this email.</p>
+                <p style="margin: 0 0 8px; color: #4A5670; font-size: 14px"><a href="{{ .ConfirmationURL }}" style="color: #00827D">Güvenli giriş · Təhlükəsiz giriş · Secure sign-in</a></p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
   </body>
 </html>

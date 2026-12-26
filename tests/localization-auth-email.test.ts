@@ -4,7 +4,10 @@ import {
   authEmailLanguageUrl,
   productionAuthEmailBases,
 } from "../src/localization/auth-email-language";
-import { buildAuthEmailTemplates } from "../scripts/auth-email-templates";
+import {
+  buildAuthEmailTemplates,
+  buildDeletionCodeEmail,
+} from "../scripts/auth-email-templates";
 import { verifyEmailLink } from "../src/features/online/verifyLink";
 import { authCallbackKey } from "../src/features/online/authCallbackUrl";
 import { readFileSync } from "node:fs";
@@ -141,6 +144,6 @@ test("the one-time deletion code letter is readable in all three languages", () 
   assert.equal(html.split("{{ .Token }}").length, 2);
   assert.equal(html.split("{{ .ConfirmationURL }}").length, 2);
   for (const language of ["tr", "az", "en"])
-    assert(html.includes(`<p lang="${language}">`), language);
-  assert(!html.includes("Ezberle"));
+    assert(html.includes(`<p lang="${language}"`), language);
+  assert.equal(html.trim(), buildDeletionCodeEmail());
 });
