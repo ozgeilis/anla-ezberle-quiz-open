@@ -1,3 +1,6 @@
+import { JourneyArt } from "../journey/JourneyArt";
+import { JourneyResult } from "../journey/JourneyResult";
+import { RESCUE_CORRECT } from "../../domain/journey/rescue";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { localizedResultPresentation } from "../../localization/result-presentation";
 import React, { useEffect, useRef, useState } from "react";
@@ -11,11 +14,10 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
-import Svg, { Defs, Ellipse, RadialGradient, Stop } from "react-native-svg";
 import { Icon, IconButton, Txt, useReducedMotion } from "../../components/ui";
 import { BackButton } from "../../components/ui/BackButton";
 import { resultArtwork } from "./artwork";
+import { homeTile } from "../../theme/palette";
 import { useTheme } from "../../theme/tokens";
 
 export function ResultExperience({
@@ -28,6 +30,8 @@ export function ResultExperience({
   xp,
   isRecord,
   onHome,
+  journeyStage,
+  journeyStars = 0,
   children,
 }: React.PropsWithChildren<{
   correct: number;
@@ -39,6 +43,8 @@ export function ResultExperience({
   xp: number;
   isRecord: boolean;
   onHome: () => void;
+  journeyStage?: number;
+  journeyStars?: number;
 }>) {
   const { language, locale, t } = useLanguage();
   const outcome = localizedResultPresentation(correct, total, language),
@@ -89,7 +95,7 @@ export function ResultExperience({
     muted = theme.muted;
   const panel = theme.card;
   return (
-    <LinearGradient colors={outcome.background} style={{ flex: 1 }}>
+    <View style={{ flex: 1, backgroundColor: theme.background }}>
       <ScrollView
         testID={`result-${outcome.tier}`}
         contentContainerStyle={{
@@ -109,59 +115,9 @@ export function ResultExperience({
           }}
         >
           <BackButton onPress={onHome} />
-          <IconButton
-            name="x"
-            label={t("result.close")}
-            onPress={onHome}
-            light
-          />
+          <IconButton name="x" label={t("result.close")} onPress={onHome} />
         </View>
-        <View
-          style={{ alignItems: "center", marginTop: -16, paddingBottom: 12 }}
-        >
-          <View
-            pointerEvents="none"
-            accessible={false}
-            aria-hidden
-            style={{
-              position: "absolute",
-              top: -24,
-              width: 290,
-              height: 240,
-              borderRadius: 160,
-              overflow: "hidden",
-            }}
-          >
-            <Svg
-              width="100%"
-              height="100%"
-              viewBox="0 0 290 240"
-              accessible={false}
-            >
-              <Defs>
-                <RadialGradient id="result-halo">
-                  <Stop
-                    offset="0"
-                    stopColor={outcome.accent}
-                    stopOpacity=".45"
-                  />
-                  <Stop
-                    offset=".42"
-                    stopColor={outcome.fill}
-                    stopOpacity=".17"
-                  />
-                  <Stop offset="1" stopColor={outcome.fill} stopOpacity="0" />
-                </RadialGradient>
-              </Defs>
-              <Ellipse
-                cx="145"
-                cy="118"
-                rx="145"
-                ry="118"
-                fill="url(#result-halo)"
-              />
-            </Svg>
-          </View>
+        <View style={{ alignItems: "center", marginTop: 6, paddingBottom: 12 }}>
           {!reduced && outcome.confetti > 0 && (
             <View
               testID="result-confetti"
@@ -206,52 +162,75 @@ export function ResultExperience({
               ))}
             </View>
           )}
-          <Animated.View
-            style={{
-              opacity: entrance,
-              transform: [
-                {
-                  scale: entrance.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [0.88, 1],
-                  }),
-                },
-              ],
-            }}
-          >
-            <Image
-              testID={`result-art-${outcome.tier}`}
-              source={resultArtwork[outcome.tier]}
-              accessibilityLabel={outcome.label}
-              resizeMode="contain"
+          {!(journeyStage && !journeyStars) && (
+            <Animated.View
               style={{
-                width: 144,
-                height: 144,
+                opacity: entrance,
+                transform: [
+                  {
+                    scale: entrance.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [0.88, 1],
+                    }),
+                  },
+                ],
               }}
-            />
-          </Animated.View>
+            >
+              {journeyStage ? (
+                <JourneyArt style={{ width: 270, height: 180 }} />
+              ) : (
+                <Image
+                  testID={`result-art-${outcome.tier}`}
+                  source={resultArtwork[outcome.tier]}
+                  accessibilityLabel={outcome.label}
+                  resizeMode="contain"
+                  style={{
+                    width: 176,
+                    height: 176,
+                  }}
+                />
+              )}
+            </Animated.View>
+          )}
           <Txt
             accessibilityRole="header"
-            size={28}
-            weight="semibold"
-            color="#FFFFFF"
+            size={30}
+            face="display"
+            weight="bold"
+            color={theme.text}
             style={{ textAlign: "center", marginTop: 5 }}
           >
-            {outcome.title}
+            {journeyStage
+              ? t(journeyStars ? "journey.completeTitle" : "journey.tryTitle", {
+                  stage: journeyStage,
+                })
+              : outcome.title}
           </Txt>
-          <Txt
-            size={15}
-            color="#E7D3A6"
-            style={{ textAlign: "center", maxWidth: 350, marginTop: 5 }}
-          >
-            {outcome.message}
-          </Txt>
+          {!(
+            journeyStage &&
+            (journeyStars > 0 || correct >= RESCUE_CORRECT)
+          ) && (
+            <Txt
+              size={15}
+              color={theme.muted}
+              style={{ textAlign: "center", maxWidth: 350, marginTop: 5 }}
+            >
+              {journeyStage ? t("journey.tryDetail") : outcome.message}
+            </Txt>
+          )}
         </View>
+        {journeyStage && (
+          <JourneyResult
+            stage={journeyStage}
+            correct={correct}
+            stars={journeyStars}
+          />
+        )}
         <View style={{ gap: 10 }}>
           <View
             style={[
               styles.panel,
-              { backgroundColor: panel, borderColor: theme.border },
+              { backgroundColor: panel, borderColor: theme.accent },
             ]}
           >
             <View
@@ -272,35 +251,49 @@ export function ResultExperience({
                   gap: 6,
                 }}
               >
-                <Txt size={14} color={muted} weight="medium">
+                <Txt size={15} color={ink} weight="bold">
                   {t("result.score")}
                 </Txt>
                 <Txt
                   testID="result-score-value"
-                  size={28}
-                  weight="semibold"
-                  color={ink}
+                  style={{ lineHeight: 40 }}
+                  size={34}
+                  face="display"
+                  weight="bold"
+                  color={theme.accent}
                   tabular
                 >
                   {score.toLocaleString(locale)}
                 </Txt>
               </View>
-              <Txt size={13} color={theme.goldInk} weight="semibold" tabular>
-                {xp} XP
+              <Txt
+                size={15}
+                color="#3A2600"
+                weight="bold"
+                tabular
+                style={{
+                  paddingHorizontal: 14,
+                  paddingVertical: 5,
+                  borderRadius: 16,
+                  overflow: "hidden",
+                  backgroundColor: "#FFC533",
+                }}
+              >
+                +{xp} XP
               </Txt>
             </View>
             {isRecord && (
               <Txt
-                size={12}
-                weight="semibold"
-                color={theme.goldInk}
+                size={13}
+                weight="bold"
+                color="#FFFFFF"
                 style={{
-                  marginBottom: 10,
+                  marginBottom: 12,
                   alignSelf: "flex-start",
-                  paddingHorizontal: 8,
-                  paddingVertical: 2,
-                  borderRadius: 999,
-                  backgroundColor: theme.goldSurface,
+                  paddingHorizontal: 12,
+                  paddingVertical: 4,
+                  borderRadius: 14,
+                  backgroundColor: "#F0533F",
                   overflow: "hidden",
                 }}
               >
@@ -310,7 +303,7 @@ export function ResultExperience({
             <View
               style={{
                 flexDirection: fontScale > 1.35 ? "column" : "row",
-                gap: fontScale > 1.35 ? 10 : 0,
+                gap: 8,
               }}
             >
               {[
@@ -318,13 +311,13 @@ export function ResultExperience({
                   name: "check" as const,
                   value: String(correct),
                   label: t("result.correct"),
-                  tone: theme.success,
+                  tone: homeTile("teal", theme.dark),
                 },
                 {
                   name: "x" as const,
                   value: String(wrong),
                   label: t("result.wrong"),
-                  tone: theme.danger,
+                  tone: homeTile("coral", theme.dark),
                 },
                 ...(unanswered
                   ? [
@@ -332,7 +325,7 @@ export function ResultExperience({
                         name: "minus" as const,
                         value: String(unanswered),
                         label: t("result.unanswered"),
-                        tone: theme.goldInk,
+                        tone: homeTile("gold", theme.dark),
                       },
                     ]
                   : []),
@@ -340,17 +333,21 @@ export function ResultExperience({
                   name: "clock" as const,
                   value: seconds,
                   label: t("result.time"),
-                  tone: theme.accent,
+                  tone: homeTile("blue", theme.dark),
                 },
-              ].map((item, i) => (
+              ].map((item) => (
                 <View
                   key={item.label}
                   style={{
                     flex: 1,
                     minWidth: 0,
                     alignItems: "center",
-                    borderLeftWidth: i && fontScale <= 1.35 ? 1 : 0,
-                    borderColor: theme.border,
+                    paddingVertical: 10,
+                    paddingHorizontal: fontScale > 1.35 ? 14 : 4,
+                    borderRadius: 16,
+                    borderWidth: 1.5,
+                    borderColor: item.tone.edge,
+                    backgroundColor: item.tone.fill,
                     gap: 3,
                     flexDirection: fontScale > 1.35 ? "row" : "column",
                     justifyContent:
@@ -358,86 +355,97 @@ export function ResultExperience({
                   }}
                 >
                   <View
-                    style={[styles.statIcon, { backgroundColor: theme.panel }]}
+                    style={[
+                      styles.statIcon,
+                      { backgroundColor: item.tone.ink },
+                    ]}
                   >
-                    <Icon name={item.name} color={item.tone} size={16} />
+                    <Icon name={item.name} color={item.tone.fill} size={17} />
                   </View>
-                  <Txt size={20} weight="semibold" color={ink} tabular>
+                  <Txt
+                    size={22}
+                    face="display"
+                    weight="bold"
+                    color={item.tone.ink}
+                    tabular
+                  >
                     {item.value}
                   </Txt>
-                  <Txt size={12} color={muted}>
+                  <Txt size={12} weight="bold" color={item.tone.ink}>
                     {item.label}
                   </Txt>
                 </View>
               ))}
             </View>
           </View>
-          <View
-            style={[
-              styles.panel,
-              { backgroundColor: panel, borderColor: theme.border },
-            ]}
-          >
+          {!journeyStage && (
             <View
-              style={{
-                flexDirection: "row",
-                justifyContent: "space-between",
-                gap: 6,
-                marginBottom: 9,
-              }}
+              style={[
+                styles.panel,
+                { backgroundColor: panel, borderColor: theme.border },
+              ]}
             >
-              <Txt size={14} weight="medium" color={muted}>
-                {t("result.accuracy")}
-              </Txt>
-              <Txt size={20} weight="semibold" color={ink} tabular>
-                {new Intl.NumberFormat(locale, {
-                  style: "percent",
-                  maximumFractionDigits: 1,
-                }).format(outcome.percent / 100)}
-              </Txt>
-            </View>
-            <View
-              testID="result-success-meter"
-              accessibilityRole="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={outcome.percent}
-              accessibilityLabel={t("result.accuracy.label")}
-              accessibilityValue={{ min: 0, max: 100, now: outcome.percent }}
-              style={{
-                height: 8,
-                borderRadius: 4,
-                backgroundColor: theme.track,
-                overflow: "hidden",
-              }}
-            >
-              <Animated.View
+              <View
                 style={{
-                  width: `${outcome.fraction * 100}%`,
-                  height: "100%",
-                  transformOrigin: "left center",
-                  transform: [{ scaleX: fill }],
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  gap: 6,
+                  marginBottom: 9,
                 }}
               >
-                <View
+                <Txt size={14} weight="medium" color={muted}>
+                  {t("result.accuracy")}
+                </Txt>
+                <Txt size={20} weight="semibold" color={ink} tabular>
+                  {new Intl.NumberFormat(locale, {
+                    style: "percent",
+                    maximumFractionDigits: 1,
+                  }).format(outcome.percent / 100)}
+                </Txt>
+              </View>
+              <View
+                testID="result-success-meter"
+                accessibilityRole="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={outcome.percent}
+                accessibilityLabel={t("result.accuracy.label")}
+                accessibilityValue={{ min: 0, max: 100, now: outcome.percent }}
+                style={{
+                  height: 8,
+                  borderRadius: 4,
+                  backgroundColor: theme.track,
+                  overflow: "hidden",
+                }}
+              >
+                <Animated.View
                   style={{
+                    width: `${outcome.fraction * 100}%`,
                     height: "100%",
-                    borderRadius: 4,
-                    backgroundColor: outcome.fill,
+                    transformOrigin: "left center",
+                    transform: [{ scaleX: fill }],
                   }}
-                />
-              </Animated.View>
+                >
+                  <View
+                    style={{
+                      height: "100%",
+                      borderRadius: 4,
+                      backgroundColor: outcome.fill,
+                    }}
+                  />
+                </Animated.View>
+              </View>
             </View>
-          </View>
+          )}
           {children}
         </View>
       </ScrollView>
-    </LinearGradient>
+    </View>
   );
 }
 const styles = StyleSheet.create({
   panel: {
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderRadius: 16,
     padding: 14,
   },

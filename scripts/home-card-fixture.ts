@@ -8,7 +8,7 @@ import {
   stats,
 } from "../src/domain/game/engine";
 import { gameQuestion } from "../src/content/questions/registry";
-import { achievements } from "../src/domain/achievements/evaluate";
+import { achievements, albumBadges } from "../src/domain/achievements/evaluate";
 import { emptyData, parseData, STORAGE_KEY } from "../src/storage/schema";
 
 function record(daily: boolean, correct: number, at: number) {
@@ -41,8 +41,8 @@ const scenarios = Object.fromEntries(
         data: parsed,
         lastScore: data.games.length ? stats(data.games.at(-1)!).score : null,
         dailyScore: name === "daily" ? stats(daily).score : null,
-        earned: achievements(data.games).filter((b) => b.earned).length,
-        totalBadges: achievements(data.games).length,
+        earned: albumBadges(achievements(data.games)).filter((b) => b.earned).length,
+        totalBadges: albumBadges(achievements(data.games)).length,
       },
     ];
   }),

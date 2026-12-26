@@ -23,6 +23,12 @@ export interface AdsRuntime {
   interstitial(
     onReady: (ready: boolean) => void,
     canLoad?: () => boolean,
+    wantsAd?: () => boolean,
+  ): FullscreenAd;
+  /** User-initiated only; show() resolves true once the reward is earned. */
+  rewarded(
+    onReady: (ready: boolean) => void,
+    onFailed?: () => void,
   ): FullscreenAd;
   Banner: ComponentType<BannerProps>;
 }

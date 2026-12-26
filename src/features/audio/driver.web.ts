@@ -2,7 +2,7 @@
 // gain graph implements the SAME central controller contract without that limitation.
 import { Asset } from "expo-asset";
 import { soundAssets } from "./assets";
-import type { SoundName } from "./catalog";
+import { isLoop, type SoundName } from "./catalog";
 import type { SoundDriver, SoundPlayer } from "./driver.types";
 export function createSoundDriver(): SoundDriver {
   let ctx: AudioContext | null = null,
@@ -91,7 +91,7 @@ export function createSoundDriver(): SoundDriver {
             const node = context.createBufferSource();
             source = node;
             node.buffer = buffer;
-            node.loop = false;
+            node.loop = isLoop(name);
             node.connect(gain);
             started = context.currentTime;
             node.onended = () => {

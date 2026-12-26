@@ -76,3 +76,7 @@ google-services*.json
 GoogleService-Info*.plist
 *.p8
 *firebase-adminsdk*.json
+
+# Local self-contained design export duplicates committed source assets.
+docs/visual-reset-20261207/REVIEW.html
+docs/visual-reset-20261207/mockups/comparison-home-first-attempt.jpg

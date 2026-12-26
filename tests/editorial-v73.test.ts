@@ -1,3 +1,4 @@
+import { journeyQuestion } from "../src/content/puzzles/lookup";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
@@ -171,7 +172,7 @@ test("answer positions use actual runtime shuffling, not the historically biased
       random,
     });
     for (const id of s.questionIds) {
-      const q = questions.find((q) => q.id === id)!;
+      const q = journeyQuestion(id)!;
       const i = s.optionOrders![id]!.indexOf(q.correctOptionId);
       counts[i]!++;
     }

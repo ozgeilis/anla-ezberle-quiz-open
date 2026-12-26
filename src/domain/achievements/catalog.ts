@@ -14,8 +14,15 @@ export type BadgeIcon =
   | "heart"
   | "map"
   | "feather"
-  | "shield";
-export type BadgeGroup = "category" | "seasonal" | "general" | "social";
+  | "shield"
+  | "gift"
+  | "grid"
+  | "edit-3"
+  | "check-square"
+  | "link"
+  | "flame";
+export type BadgeGroup =
+  "category" | "seasonal" | "general" | "social" | "journey";
 export type Metric =
   | "rounds"
   | "correct"
@@ -28,7 +35,16 @@ export type Metric =
   | "liveRounds"
   | "liveWins"
   | "livePerfect"
-  | "liveFriends";
+  | "liveFriends"
+  | "stages"
+  | "stars"
+  | "flawless"
+  | "questDays"
+  | "streak"
+  | "word"
+  | "blank"
+  | "truefalse"
+  | "puzzle";
 export type Requirement = { metric: Metric; target: number };
 export interface BadgeDefinition {
   id: string;
@@ -143,6 +159,15 @@ const metricNames: Record<Metric, string> = {
   liveWins: "canlı yarışma zaferi",
   livePerfect: "kusursuz canlı tur",
   liveFriends: "farklı arkadaşla canlı yarışma",
+  stages: "bölüm",
+  stars: "yıldız",
+  flawless: "üç yıldızlı bölüm",
+  questDays: "görev günü",
+  streak: "gün üst üste",
+  word: "harf bulmacası",
+  blank: "boşluk doldurma",
+  truefalse: "doğru / yanlış",
+  puzzle: "eşleştirme",
 };
 export const describeRequirements = (rules: readonly Requirement[]) =>
   rules.map((r) => `${r.target} ${metricNames[r.metric]}`).join(" · ");
@@ -162,7 +187,341 @@ const make = (
   group,
   description: describeRequirements(requirements),
 });
+/** Everything a player can still earn on the road from stage 1 to 100. */
+const journeyBadges: readonly BadgeDefinition[] = [
+  {
+    ...make(
+      "stages_10",
+      "İlk Tepe",
+      "flag",
+      "#0A9A90",
+      [{ metric: "stages", target: 10 }],
+      "journey",
+    ),
+    description: "Yolculukta 10 bölüm geç.",
+  },
+  {
+    ...make(
+      "stages_20",
+      "Keşif Yolu",
+      "flag",
+      "#2F8F4E",
+      [{ metric: "stages", target: 20 }],
+      "journey",
+    ),
+    description: "Yolculukta 20 bölüm geç.",
+  },
+  {
+    ...make(
+      "stages_30",
+      "Yeni Ufuk",
+      "flag",
+      "#2F62D9",
+      [{ metric: "stages", target: 30 }],
+      "journey",
+    ),
+    description: "Yolculukta 30 bölüm geç.",
+  },
+  {
+    ...make(
+      "stages_40",
+      "Meraklı Yolcu",
+      "flag",
+      "#6A45E8",
+      [{ metric: "stages", target: 40 }],
+      "journey",
+    ),
+    description: "Yolculukta 40 bölüm geç.",
+  },
+  {
+    ...make(
+      "stages_50",
+      "Yolun Yarısı",
+      "flag",
+      "#C2410C",
+      [{ metric: "stages", target: 50 }],
+      "journey",
+    ),
+    description: "Yolculukta 50 bölüm geç.",
+  },
+  {
+    ...make(
+      "stages_60",
+      "Bağ Kuran",
+      "flag",
+      "#0E7490",
+      [{ metric: "stages", target: 60 }],
+      "journey",
+    ),
+    description: "Yolculukta 60 bölüm geç.",
+  },
+  {
+    ...make(
+      "stages_70",
+      "Derin İz",
+      "flag",
+      "#1E3A8A",
+      [{ metric: "stages", target: 70 }],
+      "journey",
+    ),
+    description: "Yolculukta 70 bölüm geç.",
+  },
+  {
+    ...make(
+      "stages_80",
+      "Usta Yolcu",
+      "flag",
+      "#9D174D",
+      [{ metric: "stages", target: 80 }],
+      "journey",
+    ),
+    description: "Yolculukta 80 bölüm geç.",
+  },
+  {
+    ...make(
+      "stages_90",
+      "Zirveye Doğru",
+      "flag",
+      "#5B21B6",
+      [{ metric: "stages", target: 90 }],
+      "journey",
+    ),
+    description: "Yolculukta 90 bölüm geç.",
+  },
+  {
+    ...make(
+      "stages_100",
+      "Zirve",
+      "flag",
+      "#B91C1C",
+      [{ metric: "stages", target: 100 }],
+      "journey",
+    ),
+    description: "Yolculukta 100 bölüm geç.",
+  },
+  {
+    ...make(
+      "stars_15",
+      "Yıldız Toplayıcı",
+      "star",
+      "#D97706",
+      [{ metric: "stars", target: 15 }],
+      "journey",
+    ),
+    description: "Yolculukta 15 yıldız topla.",
+  },
+  {
+    ...make(
+      "stars_50",
+      "Yıldız Avcısı",
+      "star",
+      "#2563EB",
+      [{ metric: "stars", target: 50 }],
+      "journey",
+    ),
+    description: "Yolculukta 50 yıldız topla.",
+  },
+  {
+    ...make(
+      "stars_100",
+      "Yıldız Kümesi",
+      "star",
+      "#7C3AED",
+      [{ metric: "stars", target: 100 }],
+      "journey",
+    ),
+    description: "Yolculukta 100 yıldız topla.",
+  },
+  {
+    ...make(
+      "stars_200",
+      "Gökyüzü",
+      "star",
+      "#0369A1",
+      [{ metric: "stars", target: 200 }],
+      "journey",
+    ),
+    description: "Yolculukta 200 yıldız topla.",
+  },
+  {
+    ...make(
+      "stars_300",
+      "Samanyolu",
+      "star",
+      "#312E81",
+      [{ metric: "stars", target: 300 }],
+      "journey",
+    ),
+    description: "Yolculukta 300 yıldız topla.",
+  },
+  {
+    ...make(
+      "flawless_1",
+      "Üç Yıldız",
+      "award",
+      "#E11D48",
+      [{ metric: "flawless", target: 1 }],
+      "journey",
+    ),
+    description: "1 bölümü üç yıldızla geç.",
+  },
+  {
+    ...make(
+      "flawless_10",
+      "Parlak On",
+      "award",
+      "#0D9488",
+      [{ metric: "flawless", target: 10 }],
+      "journey",
+    ),
+    description: "10 bölümü üç yıldızla geç.",
+  },
+  {
+    ...make(
+      "flawless_25",
+      "Işık Ustası",
+      "award",
+      "#4F46E5",
+      [{ metric: "flawless", target: 25 }],
+      "journey",
+    ),
+    description: "25 bölümü üç yıldızla geç.",
+  },
+  {
+    ...make(
+      "flawless_50",
+      "Kusursuz Yol",
+      "award",
+      "#B45309",
+      [{ metric: "flawless", target: 50 }],
+      "journey",
+    ),
+    description: "50 bölümü üç yıldızla geç.",
+  },
+  {
+    ...make(
+      "quests_1",
+      "Görev Tamam",
+      "gift",
+      "#16A34A",
+      [{ metric: "questDays", target: 1 }],
+      "journey",
+    ),
+    description: "1 gün günün üç görevini de bitir.",
+  },
+  {
+    ...make(
+      "quests_7",
+      "Görev Haftası",
+      "gift",
+      "#DB2777",
+      [{ metric: "questDays", target: 7 }],
+      "journey",
+    ),
+    description: "7 gün günün üç görevini de bitir.",
+  },
+  {
+    ...make(
+      "quests_30",
+      "Görev Ayı",
+      "gift",
+      "#7C2D12",
+      [{ metric: "questDays", target: 30 }],
+      "journey",
+    ),
+    description: "30 gün günün üç görevini de bitir.",
+  },
+  {
+    ...make(
+      "streak_3",
+      "Üç Gün Üst Üste",
+      "flame",
+      "#F97316",
+      [{ metric: "streak", target: 3 }],
+      "journey",
+    ),
+    description: "3 gün üst üste oyna.",
+  },
+  {
+    ...make(
+      "streak_7",
+      "Tam Bir Hafta",
+      "flame",
+      "#EF4444",
+      [{ metric: "streak", target: 7 }],
+      "journey",
+    ),
+    description: "7 gün üst üste oyna.",
+  },
+  {
+    ...make(
+      "streak_14",
+      "İki Hafta",
+      "flame",
+      "#C026D3",
+      [{ metric: "streak", target: 14 }],
+      "journey",
+    ),
+    description: "14 gün üst üste oyna.",
+  },
+  {
+    ...make(
+      "streak_30",
+      "Kesintisiz Ay",
+      "flame",
+      "#991B1B",
+      [{ metric: "streak", target: 30 }],
+      "journey",
+    ),
+    description: "30 gün üst üste oyna.",
+  },
+  {
+    ...make(
+      "play_word",
+      "Harf Ustası",
+      "grid",
+      "#6D28D9",
+      [{ metric: "word", target: 5 }],
+      "journey",
+    ),
+    description: "Harf Bulmacası oyununda 5 tur bitir.",
+  },
+  {
+    ...make(
+      "play_blank",
+      "Boşluk Avcısı",
+      "edit-3",
+      "#DC2626",
+      [{ metric: "blank", target: 5 }],
+      "journey",
+    ),
+    description: "Boşluk Doldurma oyununda 5 tur bitir.",
+  },
+  {
+    ...make(
+      "play_truefalse",
+      "Doğruyu Bilen",
+      "check-square",
+      "#1D4ED8",
+      [{ metric: "truefalse", target: 5 }],
+      "journey",
+    ),
+    description: "Doğru / Yanlış oyununda 5 tur bitir.",
+  },
+  {
+    ...make(
+      "play_puzzle",
+      "Eşleştirme Ustası",
+      "link",
+      "#047857",
+      [{ metric: "puzzle", target: 5 }],
+      "journey",
+    ),
+    description: "Eşleştir ve Sırala oyununda 5 tur bitir.",
+  },
+];
 export const badgeCatalog: readonly BadgeDefinition[] = [
+  ...journeyBadges,
   ...learningTopicsV1.flatMap((topic, i) =>
     masteryTiers.map((tier) => ({
       ...make(
@@ -420,3 +779,11 @@ export const badgeCatalog: readonly BadgeDefinition[] = [
     description: "Üç farklı arkadaşınla ödüle uygun canlı yarışmalar tamamla.",
   },
 ];
+
+/**
+ * Subjects can no longer be chosen, so these awards cannot be earned any more.
+ * Definitions stay: whoever holds one keeps it in the album.
+ */
+export const isRetiredBadge = (badge: BadgeDefinition) =>
+  badge.group === "category" ||
+  badge.requirements.some((r) => r.metric === "topics");

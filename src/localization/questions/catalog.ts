@@ -146,11 +146,17 @@ import generalBatch001 from "./en-batch-general-001.json";
 import historyBatch001 from "./en-batch-history-001.json";
 import prophetsBatch001 from "./en-batch-prophets-001.json";
 import quranBatch001 from "./en-batch-quran-001.json";
+import arabicBatch001 from "./ar-batch-001.json";
+import arabicBatch002 from "./ar-batch-002.json";
 import readiness from "../readiness.json";
 import quran from "./en-sample-quran.json";
 import prophets from "./en-sample-prophets.json";
 import history from "./en-sample-history.json";
 import general from "./en-sample-general.json";
+import { addedById } from "../../content/added";
+import { azerbaijaniText } from "../../content/az";
+import { easyById } from "../../content/easy";
+import { puzzleById } from "../../content/puzzles";
 import type { Language } from "../language";
 import type { Question } from "../../content/questions/model";
 import type { OnlineQuestion } from "../../features/online/types";
@@ -330,6 +336,9 @@ export const englishTranslations: readonly QuestionTranslation[] = [
   ...prophetsBatch001,
   ...prophetsBatch002,
 ];
+/** Drafts awaiting an Arabic-speaking reviewer; never part of a release count. */
+export const arabicTranslations = [...arabicBatch001, ...arabicBatch002];
+const arabicById = new Map(arabicTranslations.map((row) => [row.id, row]));
 const byId = new Map(englishTranslations.map((row) => [row.id, row]));
 /** Agent source/meaning review is distinct from native and store release acceptance. */
 export function isEnglishContentReviewed(row: QuestionTranslation) {
@@ -411,7 +420,53 @@ export function localizeQuestion(
   allowDraft = false,
 ): Question {
   if (language === "tr") return source;
-  const value = translation(source, bankVersion, allowDraft);
+  if (language === "az" && !puzzleById.has(source.id)) {
+    const own = azerbaijaniText(source.id);
+    // Never reached in a round; an old record may still show Turkish.
+    if (!own) return source;
+    return {
+      ...source,
+      question: own.question,
+      explanation: own.explanation,
+      options: source.options.map((option, i) => ({
+        ...option,
+        text: own.options[i]!,
+      })) as unknown as Question["options"],
+    };
+  }
+  const puzzle = puzzleById.get(source.id);
+  if (puzzle) {
+    const local = puzzle.locales[language];
+    return {
+      ...puzzle,
+      question: local.question,
+      explanation: local.explanation,
+      options: puzzle.options.map((option, i) => ({
+        ...option,
+        text: local.options[i]!,
+      })) as unknown as Question["options"],
+    };
+  }
+  // Not yet in Arabic: preview builds show these in English.
+  const own = easyById.get(source.id) ?? addedById.get(source.id);
+  if (own) {
+    const local = "en" in own ? own.en : own.locales.en;
+    return {
+      ...own,
+      question: local.question,
+      explanation: local.explanation,
+      options: own.options.map((option, i) => ({
+        ...option,
+        text: local.options[i]!,
+      })) as unknown as Question["options"],
+    };
+  }
+  const arabic = language === "ar" ? arabicById.get(source.id) : undefined;
+  // Arabic builds are previews: an untranslated question stays in English.
+  const value =
+    arabic && bankVersion === 74 && arabic.questionVersion === source.version
+      ? arabic
+      : translation(source, bankVersion, allowDraft);
   return {
     ...source,
     question: value.question,
@@ -449,6 +504,8 @@ export function localizeOnlineQuestion(
   allowDraft = false,
 ): OnlineQuestion {
   if (language === "tr") return question;
+  const own = language === "az" ? azerbaijaniText(canonical.id) : undefined;
+  if (language === "az" && !own) return question;
   if (
     question.id !== canonical.id ||
     question.version !== canonical.version ||
@@ -462,7 +519,15 @@ export function localizeOnlineQuestion(
     )
   )
     throw new TranslationUnavailable(question.id);
-  const value = translation(canonical, bankVersion, allowDraft);
+  const value = own
+    ? {
+        question: own.question,
+        options: canonical.options.map((o, i) => ({
+          id: o.id,
+          text: own.options[i]!,
+        })),
+      }
+    : translation(canonical, bankVersion, allowDraft);
   return {
     ...question,
     prompt: value.question,

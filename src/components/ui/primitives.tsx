@@ -1,8 +1,19 @@
+import { isRightToLeft } from "../../localization/language";
+import { useLanguage } from "../../localization/LanguageProvider";
+import { needsBodyGlyphs } from "../../theme/font-family";
 import Feather from "@expo/vector-icons/Feather";
 import React, { ComponentProps, useEffect, useState } from "react";
-import { AccessibilityInfo, Text, TextProps } from "react-native";
+import { AccessibilityInfo, Platform, Text, TextProps } from "react-native";
 import { useGameDisplay } from "../../storage/GameProvider";
-import { colors as c, fonts, typography, useTheme } from "../../theme/tokens";
+import {
+  colors as c,
+  fonts,
+  displayFonts,
+  scholarlyFonts,
+  arabicFonts,
+  typography,
+  useTheme,
+} from "../../theme/tokens";
 export type IconName = ComponentProps<typeof Feather>["name"];
 export function Icon({
   name,
@@ -13,11 +24,15 @@ export function Icon({
   size?: number;
   color?: string;
 }) {
+  const { language } = useLanguage();
+  const mirrored =
+    isRightToLeft(language) && /^(arrow|chevron)-(left|right)$/.test(name);
   return (
     <Feather
       name={name}
       size={size}
       color={color}
+      style={mirrored ? { transform: [{ scaleX: -1 }] } : undefined}
       accessible={false}
       aria-hidden={true}
       accessibilityElementsHidden
@@ -31,16 +46,19 @@ export function Txt({
   weight = "regular",
   color,
   tabular = false,
+  face,
   maxFontSizeMultiplier,
   style,
   ...props
 }: TextProps & {
   size?: number;
   weight?: keyof typeof fonts;
+  face?: "body" | "display";
   color?: string;
   /** Equal-width digits for scores, counters and statistics. */
   tabular?: boolean;
 }) {
+  const { language } = useLanguage();
   const theme = useTheme();
   return (
     <Text
@@ -50,7 +68,19 @@ export function Txt({
       maxFontSizeMultiplier={maxFontSizeMultiplier ?? (size >= 22 ? 1.4 : 2)}
       style={[
         {
-          fontFamily: fonts[weight],
+          fontFamily: isRightToLeft(language)
+            ? arabicFonts[weight]
+            : needsBodyGlyphs(children)
+              ? scholarlyFonts[weight]
+              : face === "display" ||
+                  (face !== "body" &&
+                    (size >= 24 || props.accessibilityRole === "header"))
+                ? displayFonts[
+                    weight === "bold" || weight === "heavy"
+                      ? "bold"
+                      : "semibold"
+                  ]
+                : fonts[weight],
           fontSize: size,
           color: color ?? theme.text,
           lineHeight:
@@ -58,10 +88,21 @@ export function Txt({
             Math.ceil(size * 1.4),
         },
         tabular && { fontVariant: ["tabular-nums"] as const },
+        // Number-only texts would otherwise fall to the wrong edge. Native RTL
+        // already mirrors "left"; the web does not.
+        isRightToLeft(language) && {
+          textAlign: Platform.OS === "web" ? "right" : "left",
+        },
         style,
       ]}
     >
-      {children}
+      {/* Android rounds a text box down on some densities and then drops the
+          last word; a trailing hair space leaves room for it. */}
+      {Platform.OS === "android" &&
+      typeof children === "string" &&
+      children.includes(" ")
+        ? `${children}\u200A`
+        : children}
     </Text>
   );
 }

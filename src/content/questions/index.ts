@@ -33,4 +33,3 @@ export function playableQuestions(
         q.sources.every((s) => s.checkStatus === "supported")),
   );
 }
-export const availableQuestions = playableQuestions(CONTENT_CHANNEL);

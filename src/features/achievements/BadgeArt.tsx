@@ -1,21 +1,75 @@
-import React, { useId } from "react";
-import { Image, View } from "react-native";
+import React from "react";
+import { View } from "react-native";
 import Svg, {
-  Circle,
   Defs,
-  LinearGradient,
-  RadialGradient,
-  Stop,
-  Polygon,
-  Path,
-  G,
   Ellipse,
+  G,
+  LinearGradient,
+  Path,
+  Stop,
 } from "react-native-svg";
 import { Icon, Txt } from "../../components/ui";
-import { BadgeDefinition } from "../../domain/achievements/catalog";
-import { badgeMetals } from "../../theme/collection";
+import type { BadgeDefinition } from "../../domain/achievements/catalog";
+import { useTheme } from "../../theme/tokens";
+import { StatGlyph } from "../profile/StatGlyph";
 
-/** All effects are static vectors: Reduce Motion never needs an exception. */
+/** Outlines on a 100 × 100 sheet; strokes round every corner. */
+const ring = (points: number, outer: number, inner: number, turn = 0) =>
+  "M" +
+  Array.from({ length: points * 2 }, (_, i) => {
+    const angle = ((i / (points * 2)) * 360 + turn - 90) * (Math.PI / 180),
+      r = i % 2 ? inner : outer;
+    return `${(50 + Math.cos(angle) * r).toFixed(1)} ${(50 + Math.sin(angle) * r).toFixed(1)}`;
+  }).join("L") +
+  "Z";
+const shapes = {
+  shield: "M50 10L84 20V50C84 70 68 83 50 91C32 83 16 70 16 50V20Z",
+  star: ring(8, 42, 33),
+  flower: ring(12, 42, 37),
+  hexagon: ring(3, 42, 42),
+  drop: "M50 8C58 24 84 34 84 58A34 34 0 0 1 16 58C16 34 42 24 50 8Z",
+  tile: "M20 14H80Q86 14 86 20V80Q86 86 80 86H20Q14 86 14 80V20Q14 14 20 14Z",
+  round: "M50 10A40 40 0 1 1 49.900 10Z",
+  arch: "M16 88V46C16 28 34 18 50 8C66 18 84 28 84 46V88Z",
+  book: "M12 22Q32 14 50 24Q68 14 88 22V80Q68 72 50 82Q32 72 12 80Z",
+} as const;
+function outline(badge: BadgeDefinition): keyof typeof shapes {
+  switch (badge.requirements[0]!.metric) {
+    case "stages":
+      return "shield";
+    case "stars":
+      return "star";
+    case "flawless":
+      return "flower";
+    case "questDays":
+      return "hexagon";
+    case "streak":
+      return "drop";
+    case "word":
+    case "blank":
+    case "truefalse":
+    case "puzzle":
+      return "tile";
+  }
+  return badge.group === "seasonal"
+    ? "arch"
+    : badge.group === "social"
+      ? "hexagon"
+      : badge.group === "category"
+        ? "book"
+        : "round";
+}
+const mix = (hex: string, to: number, amount: number) =>
+  "#" +
+  [1, 3, 5]
+    .map((i) => {
+      const from = parseInt(hex.slice(i, i + 2), 16);
+      return Math.round(from + (to - from) * amount)
+        .toString(16)
+        .padStart(2, "0");
+    })
+    .join("");
+/** Every award has its own medal: shape by kind, colour, symbol and number. */
 export function BadgeArt({
   badge,
   size = 112,
@@ -25,182 +79,152 @@ export function BadgeArt({
   size?: number;
   earned?: boolean;
 }) {
-  const uid = `medal${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
-  const tier = badge.tier ?? (badge.group === "general" ? "gold" : "silver");
-  const metal = earned
-    ? badgeMetals[tier]
-    : {
-        ...badgeMetals.silver,
-        light: "#F4F2EB",
-        rim: "#C7C8C5",
-        base: "#A7AEAD",
-        shade: "#6E7D80",
-        face: "#8F9D9D",
-        ink: "#F9F9F2",
-      };
-  if (earned && badge.subject === "quran")
-    return (
-      <Image
-        accessible={false}
-        aria-hidden
-        source={require("../../../assets/images/reference-ui/book-gem.webp")}
-        style={{ width: size, height: size }}
-        resizeMode="contain"
-      />
+  const t = useTheme();
+  const shape = outline(badge),
+    path = shapes[shape];
+  const face = earned ? badge.color : t.dark ? "#4A5875" : "#A9B3C9";
+  const rim = earned
+    ? (["#FFF0A8", "#F2B01E", "#A86400"] as const)
+    : t.dark
+      ? (["#6F7F9F", "#56658A", "#2E3A57"] as const)
+      : (["#F4F6FB", "#CDD5E4", "#8C98B3"] as const);
+  const goal = badge.requirements[0]!;
+  // Mastery and seasonal sets have several goals and show their symbol alone.
+  const number =
+    badge.requirements.length === 1 && goal.target >= 3 && shape !== "tile"
+      ? goal.target
+      : null;
+  const id = `medal-${badge.id}-${earned ? 1 : 0}-${t.dark ? 1 : 0}`;
+  const icon = (at: number) =>
+    badge.icon === "flame" ? (
+      <StatGlyph name="flame" size={at} color="#FFFFFF" />
+    ) : (
+      <Icon name={badge.icon} size={at} color="#FFFFFF" />
     );
+  const inner = (scale: number, dy = 0) =>
+    `translate(${50 - 50 * scale} ${50 - 50 * scale + dy}) scale(${scale})`;
   return (
     <View
       accessible={false}
+      aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      aria-hidden
       style={{ width: size, height: size }}
     >
-      <Svg width={size} height={size} viewBox="0 0 140 140">
+      <Svg width={size} height={size} viewBox="0 0 100 100" aria-hidden>
         <Defs>
-          <LinearGradient id={`${uid}rim`} x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0" stopColor={metal.light} />
-            <Stop offset="0.24" stopColor={metal.rim} />
-            <Stop offset="0.5" stopColor={metal.base} />
-            <Stop offset="0.72" stopColor={metal.light} />
-            <Stop offset="1" stopColor={metal.shade} />
+          <LinearGradient id={`${id}-rim`} x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={rim[0]} />
+            <Stop offset="1" stopColor={rim[1]} />
           </LinearGradient>
-          <LinearGradient id={`${uid}face`} x1="0" y1="0" x2="0.9" y2="1">
-            <Stop offset="0" stopColor={metal.base} />
-            <Stop offset="1" stopColor={metal.face} />
+          <LinearGradient id={`${id}-face`} x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={mix(face, 255, 0.24)} />
+            <Stop offset="1" stopColor={mix(face, 0, 0.16)} />
           </LinearGradient>
-          <RadialGradient id={`${uid}glow`}>
-            <Stop
-              offset="0"
-              stopColor={metal.rim}
-              stopOpacity={earned ? 0.48 : 0.22}
-            />
-            <Stop offset="1" stopColor={metal.rim} stopOpacity="0" />
-          </RadialGradient>
         </Defs>
-        <Circle cx="70" cy="64" r="67" fill={`url(#${uid}glow)`} />
-        <Ellipse cx="70" cy="124" rx="31" ry="6" fill="#001F29" opacity="0.2" />
-        <Path
-          d="M42 88 L31 129 L50 120 L63 133 L72 95 L82 133 L93 120 L112 128 L98 85Z"
-          fill={metal.shade}
-        />
-        <Path
-          d="M45 90 L38 121 L51 113 L60 125 L68 94 M75 94 L83 125 L92 113 L104 121 L95 90"
-          fill={metal.base}
-          stroke={metal.rim}
-          strokeWidth="1.2"
-        />
-        <G fill="none" stroke={metal.rim} strokeWidth="1.5" opacity="0.7">
-          <Path d="M26 96 Q9 72 24 43 M114 96 Q131 72 116 43" />
-          {[0, 1, 2, 3].map((i) => (
-            <G key={i}>
-              <Ellipse
-                cx={18 - (i % 2) * 2}
-                cy={53 + i * 10}
-                rx="3"
-                ry="6"
-                transform={`rotate(-32 ${18 - (i % 2) * 2} ${53 + i * 10})`}
-                fill={metal.base}
-              />
-              <Ellipse
-                cx={122 + (i % 2) * 2}
-                cy={53 + i * 10}
-                rx="3"
-                ry="6"
-                transform={`rotate(32 ${122 + (i % 2) * 2} ${53 + i * 10})`}
-                fill={metal.base}
-              />
-            </G>
-          ))}
-        </G>
-        {tier === "diamond" ? (
-          <Polygon
-            points="70,12 105,26 121,63 105,98 70,112 35,98 19,63 35,26"
-            fill={`url(#${uid}rim)`}
-            stroke={metal.light}
-            strokeWidth="1.5"
-          />
-        ) : (
-          <Circle
-            cx="70"
-            cy="63"
-            r="48"
-            fill={`url(#${uid}rim)`}
-            stroke={metal.light}
-            strokeWidth="1.5"
-          />
-        )}
-        <Circle
-          cx="70"
-          cy="63"
-          r="41"
-          fill={`url(#${uid}face)`}
-          stroke={metal.light}
-          strokeWidth="2"
-        />
-        <Circle
-          cx="70"
-          cy="63"
-          r="36.5"
-          fill="none"
-          stroke={metal.light}
-          strokeOpacity="0.4"
-          strokeWidth="0.7"
-          strokeDasharray="1 4"
-        />
-        <Path
-          d="M33 49 Q45 18 80 24 M39 89 Q67 112 100 82"
-          stroke={metal.light}
-          strokeWidth="2.7"
-          strokeLinecap="round"
-          opacity="0.65"
-          fill="none"
-        />
-        <Path
-          d="M37 43 Q59 21 91 34 L43 81 Q31 62 37 43"
-          fill={metal.light}
-          opacity="0.13"
-        />
-        {[
-          { x: 11, y: 32, s: 5 },
-          { x: 126, y: 40, s: 6 },
-          { x: 121, y: 104, s: 4 },
-          { x: 29, y: 15, s: 3 },
-          { x: 71, y: 7, s: 4 },
-        ].map(({ x, y, s }, i) => (
+        <G strokeLinejoin="round" strokeWidth={6}>
           <Path
-            key={i}
-            d={`M${x} ${y - s} l${s / 3} ${s * 0.7} ${s * 0.7} ${s / 3} -${s * 0.7} ${s / 3} -${s / 3} ${s * 0.7} -${s / 3} -${s * 0.7} -${s * 0.7} -${s / 3} ${s * 0.7} -${s / 3}Z`}
-            fill={metal.light}
-            opacity={earned ? 1 : 0.8}
+            d={path}
+            transform={inner(0.98, 4)}
+            fill={rim[2]}
+            stroke={rim[2]}
           />
-        ))}
+          <Path
+            d={path}
+            transform={inner(0.98)}
+            fill={`url(#${id}-rim)`}
+            stroke={rim[1]}
+          />
+          <Path
+            d={path}
+            transform={inner(0.78)}
+            fill={`url(#${id}-face)`}
+            stroke={mix(face, 0, 0.2)}
+          />
+        </G>
+        <Ellipse
+          cx={38}
+          cy={31}
+          rx={15}
+          ry={6}
+          fill="#FFFFFF"
+          opacity={earned ? 0.3 : 0.18}
+          transform="rotate(-24 38 31)"
+        />
       </Svg>
       <View
         style={{
           position: "absolute",
-          top: size * 0.29,
           left: 0,
           right: 0,
+          bottom: 0,
+          top: size * (shape === "drop" || shape === "arch" ? 0.12 : 0),
           alignItems: "center",
-          gap: 0,
+          justifyContent: "center",
         }}
       >
-        <Icon
-          name={earned ? badge.icon : "lock"}
-          size={size * 0.27}
-          color={metal.ink}
-        />
-        {!!badge.tier && (
-          <Txt
-            size={Math.max(8, size * 0.075)}
-            weight="heavy"
-            color={metal.ink}
-          >
-            {{ bronze: "I", silver: "II", gold: "III", diamond: "IV" }[tier]}
-          </Txt>
+        {number ? (
+          <>
+            {icon(size * 0.2)}
+            <Txt
+              size={size * (number >= 100 ? 0.25 : 0.32)}
+              face="display"
+              weight="bold"
+              color="#FFFFFF"
+              maxFontSizeMultiplier={1}
+              style={{ lineHeight: size * 0.35, textAlign: "center" }}
+            >
+              {number}
+            </Txt>
+          </>
+        ) : (
+          icon(size * 0.38)
         )}
       </View>
+      {!earned && (
+        <View
+          style={{
+            position: "absolute",
+            right: 0,
+            bottom: 0,
+            width: Math.max(18, size * 0.28),
+            height: Math.max(18, size * 0.28),
+            borderRadius: size,
+            borderWidth: 2,
+            borderColor: t.card,
+            backgroundColor: "#34405A",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Icon name="lock" size={Math.max(9, size * 0.14)} color="#FFFFFF" />
+        </View>
+      )}
+      {!!badge.tier && (
+        <View
+          style={{
+            position: "absolute",
+            left: 0,
+            bottom: 0,
+            paddingHorizontal: 6,
+            borderRadius: 8,
+            backgroundColor: earned ? "#FFD23F" : "#34405A",
+          }}
+        >
+          <Txt
+            size={10}
+            weight="heavy"
+            color={earned ? "#4A2C00" : "#FFFFFF"}
+            maxFontSizeMultiplier={1}
+          >
+            {
+              { bronze: "I", silver: "II", gold: "III", diamond: "IV" }[
+                badge.tier
+              ]
+            }
+          </Txt>
+        </View>
+      )}
     </View>
   );
 }

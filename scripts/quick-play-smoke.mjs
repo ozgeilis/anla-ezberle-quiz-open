@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(
   join(process.env.RUNNER_TEMP, "visual-node/node_modules/playwright"),
 );
-const { questions } = require("../src/content/questions/index.ts");
+const { availableQuestions: questions } = require("../src/content/play.ts");
 const byText = new Map(questions.map((q) => [q.question, q]));
 const byId = new Map(questions.map((q) => [q.id, q]));
 const output = resolve("artifacts/quick-play");
@@ -47,7 +47,12 @@ const server = createServer(async (req, res) => {
 });
 await new Promise((done) => server.listen(0, "127.0.0.1", done));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.SETTINGS_BROWSER_CHANNEL
+    ? { channel: process.env.SETTINGS_BROWSER_CHANNEL }
+    : {}),
+});
 const checks = [];
 let currentPage;
 try {
@@ -78,11 +83,7 @@ try {
       await quick.waitFor();
       await p.getByTestId("studio-intro").waitFor({ state: "hidden" });
       await p.evaluate(() => document.fonts.ready);
-      assert.ok(
-        await p
-          .getByRole("button", { name: "Kategori ve zorluk seç", exact: true })
-          .isVisible(),
-      );
+      await p.getByRole("tab", { name: "Yolculuk", exact: true }).waitFor();
       assert.ok(
         await p.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth + 1,
@@ -170,9 +171,9 @@ try {
         JSON.parse(localStorage.getItem("@anla-ezberle-quiz/progress/v1")),
       );
       assert.deepEqual(restored, before);
-      await p
-        .getByRole("button", { name: "Kategori ve zorluk seç", exact: true })
-        .click();
+      // The new four-tab home leads with Journey; category selection remains
+      // a separate route. Check it without inventing an obsolete home button.
+      await p.goto(origin + "/categories");
       await p.waitForURL((url) => url.pathname === "/categories");
       await p
         .getByRole("heading", { name: "Kategoriler", exact: true })

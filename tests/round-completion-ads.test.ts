@@ -18,6 +18,12 @@ import {
 import { gameQuestion } from "../src/content/questions/registry";
 import { appendGame, emptyData } from "../src/storage/schema";
 
+/** Two saved rounds, so the next one is the third and may show an ad. */
+const priorRounds = (result: GameRecord) =>
+  ["quiz-prior-round-1", "quiz-prior-round-2"].reduce(
+    (data, id) => appendGame(data, { ...result, id }),
+    emptyData(),
+  );
 function fixture() {
   let at = 1_800_000_000_000;
   let session = createSession("mixed", undefined, at, {
@@ -38,10 +44,7 @@ function fixture() {
     game: {
       session: null as typeof session | null,
       result: result as GameRecord | null,
-      data: appendGame(
-        appendGame(emptyData(), { ...result, id: "quiz-prior-round" }),
-        result,
-      ),
+      data: appendGame(priorRounds(result), result),
     },
     path: "/quiz",
     ready: true,
@@ -63,10 +66,7 @@ function fixture() {
 test("an unfinished persistence write cannot present an ad or reveal results", async () => {
   const f = fixture(),
     run = createRoundEndAdBreak();
-  f.state.game.data = appendGame(emptyData(), {
-    ...f.result,
-    id: "quiz-prior-round",
-  });
+  f.state.game.data = priorRounds(f.result);
   let release!: () => void,
     results = 0;
   const written = new Promise<void>((resolve) => {

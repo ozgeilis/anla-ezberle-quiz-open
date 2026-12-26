@@ -1,6 +1,6 @@
 /** Isolated UI fixtures generated from the real bank/engine. */
 import { writeFileSync } from "node:fs";
-import { availableQuestions } from "../src/content/questions";
+import { availableQuestions } from "../src/content/play";
 import {
   createSession,
   answerQuestion,

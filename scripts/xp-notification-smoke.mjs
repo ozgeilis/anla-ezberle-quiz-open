@@ -1,3 +1,4 @@
+import "./fixtures/ci-browser-diagnostics.mjs";
 // Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Actual app UI with synthetic HTTP fixtures only; never hosted data or push.
 import assert from "node:assert/strict";
@@ -109,10 +110,11 @@ try {
               status: 200,
               contentType: "application/json",
               body: JSON.stringify({
-                entries: [{ rank: 4, games: 4, player }],
+                entries: [{ rank: 4, games: 4, xp: player.xp, player }],
                 nextCursor: null,
                 asOf: new Date().toISOString(),
                 scope: body.scope,
+                period: body.period,
                 self: {
                   optIn: true,
                   discoverable: true,
@@ -129,6 +131,7 @@ try {
         },
       );
       const p = await ctx.newPage();
+      p.setDefaultTimeout(30_000);
       p.on("pageerror", (e) => errors.push(e.message));
       await login(p);
       await layout(p);
@@ -227,12 +230,13 @@ try {
         fullPage: true,
       });
       await p.goto(origin + "/ranking", { waitUntil: "networkidle" });
-      await p.getByText("@deniz_bilgi · Seviye 3", { exact: true }).waitFor();
       await p
         .getByRole("button", { name: /4\. Deniz Bilgi Yolcusu.*profilini aç/ })
         .click();
       await p
-        .getByText("Seviye 3 · 300 doğrulanmış XP", { exact: true })
+        .getByRole("dialog")
+        .getByText(/Seviye 3/)
+        .first()
         .waitFor();
       await p.screenshot({
         path: join(output, `leaderboard-xp-${width}-${theme}.png`),
@@ -241,9 +245,9 @@ try {
       await p.goto(origin + "/online/inbox", { waitUntil: "networkidle" });
       f.state.failInbox = true;
       await p.reload({ waitUntil: "networkidle" });
-      await button(p, "Yeniden Dene").waitFor();
+      await button(p, "Tekrar dene").waitFor();
       f.state.failInbox = false;
-      await button(p, "Yeniden Dene").click();
+      await button(p, "Tekrar dene").click();
       await p.getByText("Arkadaşlık kabul edildi", { exact: true }).waitFor();
       f.state.notifications = [];
       f.state.challenges = [];

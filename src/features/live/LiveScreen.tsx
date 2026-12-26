@@ -1,3 +1,4 @@
+import { MeclisCard } from "../meclis/MeclisCard";
 import { useRoundLanguage } from "../../localization/useRoundLanguage";
 import {
   englishContentReady,
@@ -39,47 +40,40 @@ import {
   TextAction,
   Txt,
   s,
+  useReducedMotion,
 } from "../../components/ui";
-import { Avatar, Cup, Medal, Pattern } from "../../components/game/Artwork";
+import { GameIllustration } from "../../components/game/GameIllustration";
+import { Avatar, Cup, Medal } from "../../components/game/Artwork";
+import { AnswerSplash } from "../quiz/AnswerSplash";
 import { RoundResultBadge } from "../results/RoundResultBadge";
 import { Celebration } from "../../components/game/Celebration";
-import {
-  colors as c,
-  gradients,
-  radius,
-  shadows,
-  useTheme,
-} from "../../theme/tokens";
+import { colors as c, shadows, useTheme } from "../../theme/tokens";
 import { learningTopicsV1 } from "../../content/questions/learning-topics-v1";
 import { liveClock, liveLevels, liveCounts } from "../../domain/live/rules";
 import { useOnlineAuth } from "../online/OnlineProvider";
 import { useInbox } from "../online/InboxProvider";
 import { useAchievements } from "../achievements/AchievementProvider";
 import { useLiveRoom } from "./useLiveRoom";
-import { liveAnswerGradients, livePodiumGradients } from "../../theme/live";
+import { livePodiumGradients } from "../../theme/live";
 import type { LivePlayer, LiveReview, LiveSettings } from "./types";
 
 function Jewel({ children }: { children: React.ReactNode }) {
+  const t = useTheme();
   return (
-    <LinearGradient
-      colors={gradients.hero}
+    <View
       style={{
-        padding: 16,
-        borderRadius: radius.card,
+        padding: 22,
+        borderRadius: 24,
         gap: 12,
         overflow: "hidden",
-        borderWidth: 1,
-        borderColor: c.turquoise,
-        boxShadow: shadows.card,
+        backgroundColor: t.violetSurface,
       }}
     >
-      <View pointerEvents="none" style={{ position: "absolute", inset: 0 }}>
-        <Pattern color={c.gold} opacity={0.08} />
-      </View>
       {children}
-    </LinearGradient>
+    </View>
   );
 }
+
 function Review({ review }: { review: LiveReview }) {
   const { t: tr } = useLanguage();
   return (
@@ -219,6 +213,7 @@ function LiveController({
   const { session, ready: authReady } = useOnlineAuth(),
     inbox = useInbox(),
     { refresh: refreshAchievements } = useAchievements(),
+    reduced = useReducedMotion(),
     theme = useTheme(),
     { width } = useWindowDimensions();
   const actor = session?.user.id;
@@ -425,17 +420,28 @@ function LiveController({
             {presentLiveText(language, notice)}
           </Txt>
         )}
+        {!room && <MeclisCard />}
         {!actor ? (
           <Jewel>
+            <GameIllustration
+              name="social"
+              size={160}
+              style={{ alignSelf: "center", width: "100%", height: 118 }}
+            />
             <View style={s.row}>
               <Cup size={36} />
-              <Txt size={18} weight="heavy" color={c.gold} style={{ flex: 1 }}>
+              <Txt
+                size={18}
+                weight="heavy"
+                color={theme.accent}
+                style={{ flex: 1 }}
+              >
                 {tr("live.hero")}
               </Txt>
             </View>
-            <Txt color={c.white}>{tr("live.guest.detail")}</Txt>
+            <Txt color={theme.text}>{tr("live.guest.detail")}</Txt>
             {code && (
-              <Txt color={c.gold}>{tr("live.code.saved", { code })}</Txt>
+              <Txt color={theme.accent}>{tr("live.code.saved", { code })}</Txt>
             )}
             <Button
               title={authReady ? tr("live.signIn") : tr("live.session.loading")}
@@ -462,16 +468,21 @@ function LiveController({
         ) : !room ? (
           <>
             <Jewel>
+              <GameIllustration
+                name="social"
+                size={150}
+                style={{ alignSelf: "center", height: 98 }}
+              />
               <View style={[s.row, { gap: 12 }]}>
                 <Cup size={36} />
                 <View style={{ flex: 1 }}>
-                  <Txt size={18} color={c.white} weight="heavy">
+                  <Txt size={18} color={theme.text} weight="heavy">
                     {tr("live.meeting")}
                   </Txt>
-                  <Txt color={c.gold}>{tr("live.private")}</Txt>
+                  <Txt color={theme.accent}>{tr("live.private")}</Txt>
                 </View>
               </View>
-              <Txt color={c.white}>{tr("live.setup.detail")}</Txt>
+              <Txt color={theme.text}>{tr("live.setup.detail")}</Txt>
               <Button
                 title={tr("live.create")}
                 icon="plus-circle"
@@ -481,7 +492,7 @@ function LiveController({
                 }
                 onPress={() => void live.create()}
               />
-              <Txt color={c.white} size={12}>
+              <Txt color={theme.text} size={12}>
                 {tr("live.scoring")}
               </Txt>
             </Jewel>
@@ -559,10 +570,10 @@ function LiveController({
                       },
                     ]}
                   >
-                    <Txt color={c.white} weight="heavy" size={18}>
+                    <Txt color={theme.text} weight="heavy" size={18}>
                       {tr("live.yourRoom")}
                     </Txt>
-                    <Txt color={c.tealLight} size={12}>
+                    <Txt color={theme.accent} size={12}>
                       {presentLiveText(language, live.connection)}
                     </Txt>
                   </View>
@@ -572,12 +583,12 @@ function LiveController({
                     })}
                     size={24}
                     weight="heavy"
-                    color={c.gold}
+                    color={theme.accent}
                     style={{ textAlign: "center", letterSpacing: 3 }}
                   >
                     {room.code}
                   </Txt>
-                  <Txt color={c.white} style={{ textAlign: "center" }}>
+                  <Txt color={theme.text} style={{ textAlign: "center" }}>
                     {tr("live.shareCode")}
                   </Txt>
                   <View
@@ -607,7 +618,7 @@ function LiveController({
                     title={tr("live.whatsapp")}
                     onPress={() => void whatsapp()}
                   />
-                  <Txt color={c.white} size={11}>
+                  <Txt color={theme.text} size={11}>
                     {localWeb ? tr("live.localLink") : tr("live.link.detail")}
                   </Txt>
                 </Jewel>
@@ -749,16 +760,16 @@ function LiveController({
                                 borderRadius: 16,
                                 borderWidth: selected ? 2 : 1,
                                 borderColor: selected
-                                  ? c.mustard
+                                  ? theme.accent
                                   : theme.border,
                                 backgroundColor: selected
-                                  ? theme.goldSurface
+                                  ? theme.mintSurface
                                   : theme.mintSurface,
                               }}
                             >
                               <Txt
                                 weight={selected ? "heavy" : "bold"}
-                                color={selected ? theme.goldInk : theme.text}
+                                color={selected ? theme.accent : theme.text}
                               >
                                 {liveTopicTitle(t.id, language)}
                               </Txt>
@@ -797,15 +808,15 @@ function LiveController({
                                 borderRadius: 16,
                                 borderWidth: 2,
                                 borderColor: selected
-                                  ? c.mustard
+                                  ? theme.accent
                                   : theme.border,
                                 backgroundColor: selected
-                                  ? theme.goldSurface
+                                  ? theme.mintSurface
                                   : theme.panel,
                               }}
                             >
                               <Txt
-                                color={selected ? theme.goldInk : theme.text}
+                                color={selected ? theme.accent : theme.text}
                                 weight="bold"
                               >
                                 {liveLevelTitle(level, language)}
@@ -850,13 +861,13 @@ function LiveController({
               </>
             ) : room.state === "countdown" ? (
               <Jewel>
-                <Txt color={c.white} size={18} weight="heavy">
+                <Txt color={theme.text} size={18} weight="heavy">
                   {tr("live.countdown.ready")}
                 </Txt>
                 <View style={{ alignItems: "center" }}>
                   <Medal size={150} />
                   <Txt
-                    color={c.gold}
+                    color={theme.accent}
                     size={76}
                     weight="heavy"
                     accessibilityLiveRegion="polite"
@@ -866,7 +877,7 @@ function LiveController({
                       : tr("live.countdown.start")}
                   </Txt>
                 </View>
-                <Txt color={c.white} style={{ textAlign: "center" }}>
+                <Txt color={theme.text} style={{ textAlign: "center" }}>
                   {tr("live.countdown.detail")}
                 </Txt>
               </Jewel>
@@ -901,7 +912,7 @@ function LiveController({
                         { justifyContent: "space-between", gap: 12 },
                       ]}
                     >
-                      <Txt color={c.white} weight="heavy" size={19}>
+                      <Txt color={theme.text} weight="heavy" size={19}>
                         {tr("live.question", {
                           number: room.position,
                           total: room.settings.count,
@@ -912,14 +923,14 @@ function LiveController({
                           s.row,
                           {
                             gap: 6,
-                            backgroundColor: "rgba(0,20,40,.3)",
+                            backgroundColor: theme.mintSurface,
                             padding: 10,
                             borderRadius: 20,
                           },
                         ]}
                       >
-                        <Icon name="clock" color={c.gold} />
-                        <Txt size={18} weight="heavy" color={c.gold}>
+                        <Icon name="clock" color={theme.accent} />
+                        <Txt size={18} weight="heavy" color={theme.accent}>
                           {room.phase === "answer"
                             ? Math.max(
                                 0,
@@ -937,7 +948,7 @@ function LiveController({
                         </Txt>
                       </View>
                     </View>
-                    <Txt color={c.tealLight} size={12}>
+                    <Txt color={theme.accent} size={12}>
                       {presentLiveText(language, live.connection)} ·{" "}
                       {room.pacingVersion === 1
                         ? tr("live.finished.count", {
@@ -954,18 +965,19 @@ function LiveController({
                   </Jewel>
                   <Card
                     style={{
-                      backgroundColor: c.cream,
-                      borderColor: c.gold,
+                      backgroundColor: "transparent",
+                      borderColor: "transparent",
                       gap: 14,
-                      padding: 16,
+                      paddingVertical: 20,
                     }}
                   >
                     <Txt
                       accessibilityRole="header"
-                      color={c.ink}
-                      size={19}
-                      weight="heavy"
-                      style={{ textAlign: "center" }}
+                      color={theme.text}
+                      size={21}
+                      weight="semibold"
+                      face="body"
+                      style={{ lineHeight: 31 }}
                     >
                       {presentation.question.prompt}
                     </Txt>
@@ -999,27 +1011,27 @@ function LiveController({
                           style={{
                             borderRadius: 20,
                             overflow: "hidden",
-                            borderWidth: chosen || correct ? 3 : 1,
+                            borderWidth: chosen || correct ? 2 : 1,
                             borderColor: correct
-                              ? c.tealLight
+                              ? theme.success
                               : wrong
-                                ? c.coral
+                                ? theme.danger
                                 : chosen
-                                  ? c.gold
-                                  : "rgba(255,255,255,.5)",
+                                  ? theme.accent
+                                  : theme.border,
                             opacity: 1,
                             boxShadow: shadows.card,
                           }}
                         >
-                          <LinearGradient
-                            colors={
-                              correct
-                                ? gradients.green
-                                : liveAnswerGradients[i]!
-                            }
+                          <View
                             style={{
-                              padding: 10,
-                              minHeight: 48,
+                              padding: 14,
+                              backgroundColor: correct
+                                ? theme.success
+                                : wrong
+                                  ? theme.dangerSurface
+                                  : theme.card,
+                              minHeight: 64,
                               flexDirection: "row",
                               alignItems: "center",
                               gap: 13,
@@ -1032,15 +1044,33 @@ function LiveController({
                                 borderRadius: 17,
                                 alignItems: "center",
                                 justifyContent: "center",
-                                backgroundColor: "rgba(0,15,35,.24)",
+                                backgroundColor: correct
+                                  ? theme.success
+                                  : theme.panel,
                               }}
                             >
-                              <Txt color={c.white} size={14} weight="heavy">
+                              <Txt
+                                color={
+                                  correct
+                                    ? theme.dark
+                                      ? c.navy
+                                      : c.white
+                                    : theme.text
+                                }
+                                size={14}
+                                weight="heavy"
+                              >
                                 {String.fromCharCode(65 + i)}
                               </Txt>
                             </View>
                             <Txt
-                              color={c.white}
+                              color={
+                                correct
+                                  ? theme.dark
+                                    ? c.navy
+                                    : c.white
+                                  : theme.text
+                              }
                               weight="bold"
                               size={15}
                               style={{ flex: 1 }}
@@ -1056,26 +1086,52 @@ function LiveController({
                                       ? "x-circle"
                                       : "lock"
                                 }
-                                color={c.white}
+                                color={
+                                  correct
+                                    ? theme.dark
+                                      ? c.navy
+                                      : c.white
+                                    : theme.text
+                                }
                               />
                             )}
-                          </LinearGradient>
+                          </View>
                         </Tap>
                       );
                     })}
                   </View>
-                  <Txt
-                    accessibilityLiveRegion="polite"
-                    weight="bold"
-                    color={theme.accent}
-                  >
-                    {room.review
-                      ? room.answer
-                        ? room.answer.optionId === room.review.correctOptionId
-                          ? tr("live.answer.correct")
-                          : tr("live.answer.wrong")
-                        : tr("live.answer.empty")
-                      : room.answer
+                  {room.review ? (
+                    <AnswerSplash
+                      key={`${room.id}:${room.position}`}
+                      inline
+                      reduced={reduced}
+                      tone={
+                        !room.answer
+                          ? "timeout"
+                          : room.answer.optionId === room.review.correctOptionId
+                            ? "right"
+                            : "wrong"
+                      }
+                      title={tr(
+                        !room.answer
+                          ? "quiz.feedback.timeout"
+                          : room.answer.optionId === room.review.correctOptionId
+                            ? "quiz.feedback.correct"
+                            : "quiz.feedback.wrong",
+                      )}
+                      points={
+                        room.answer?.optionId === room.review.correctOptionId
+                          ? tr("quiz.feedback.points", { points: 100 })
+                          : undefined
+                      }
+                    />
+                  ) : (
+                    <Txt
+                      accessibilityLiveRegion="polite"
+                      weight="bold"
+                      color={theme.accent}
+                    >
+                      {room.answer
                         ? tr("live.answer.locked")
                         : live.pending
                           ? tr("live.answer.pending")
@@ -1084,7 +1140,8 @@ function LiveController({
                             : live.now >= Date.parse(room.deadline!)
                               ? tr("live.answer.timeout")
                               : tr("live.answer.choose")}
-                  </Txt>
+                    </Txt>
+                  )}
                   {!!live.pending && !room.answer && (
                     <Button
                       title={tr("live.answer.retry")}
@@ -1117,14 +1174,14 @@ function LiveController({
                         total={room.settings.count}
                       />
                     )}
-                    <Txt color={c.gold} size={17} weight="heavy">
+                    <Txt color={theme.accent} size={17} weight="heavy">
                       {me?.won
                         ? tr("live.win")
                         : me?.rank === 1
                           ? tr("live.tie")
                           : tr("live.learned")}
                     </Txt>
-                    <Txt color={c.white} style={{ textAlign: "center" }}>
+                    <Txt color={theme.text} style={{ textAlign: "center" }}>
                       {tr("live.result.detail")}
                     </Txt>
                   </View>
@@ -1276,13 +1333,13 @@ function LiveController({
               </>
             ) : (
               <Jewel>
-                <Icon name="lock" color={c.gold} size={44} />
-                <Txt color={c.white} size={18} weight="heavy">
+                <Icon name="lock" color={theme.accent} size={44} />
+                <Txt color={theme.text} size={18} weight="heavy">
                   {room.state === "expired"
                     ? tr("live.expired")
                     : tr("live.closed")}
                 </Txt>
-                <Txt color={c.white}>{tr("live.closed.detail")}</Txt>
+                <Txt color={theme.text}>{tr("live.closed.detail")}</Txt>
                 <Button
                   title={tr("live.newRoom")}
                   icon="plus"

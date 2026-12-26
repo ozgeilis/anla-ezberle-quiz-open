@@ -1,21 +1,24 @@
 import { presentPreferenceText } from "../../localization/preference-presentation";
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useState } from "react";
-import { TextInput, View } from "react-native";
+import { View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import { Avatar } from "../../components/game/Artwork";
-import { Button, Card, Txt } from "../../components/ui";
+import { Button, Icon, Tap, Txt } from "../../components/ui";
 import {
   type Feedback,
   FeedbackDialog,
 } from "../../components/ui/FeedbackDialog";
 import { useGame } from "../../storage/GameProvider";
-import { fonts, useTheme } from "../../theme/tokens";
+import { needsBodyGlyphs } from "../../theme/font-family";
+import { isRightToLeft } from "../../localization/language";
+import { nameFont, useTheme } from "../../theme/tokens";
 import { useOnlineAuth } from "../online/OnlineProvider";
 import { usePlayerIdentity } from "../online/SocialIdentityProvider";
 import { displayNameError } from "../online/identity";
 import { SocialProfile } from "../online/SocialProfile";
 import { PersonalizationDialog } from "../profile/Personalization";
+import { PanelInput, ProfilePanel } from "./ProfilePanel";
 import { SettingsFrame } from "./SettingsLayout";
 
 export function ProfileSettings() {
@@ -35,54 +38,84 @@ export function ProfileSettings() {
     : !name.trim() || /[\u0000-\u001f]/.test(name)
       ? tr("profile.invalid")
       : null;
+  const lettering =
+    isRightToLeft(language) || needsBodyGlyphs(identity.displayName)
+      ? {}
+      : { fontFamily: nameFont };
   return (
     <SettingsFrame title={tr("profile.details")}>
-      <Card style={{ gap: 12 }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-          <Avatar variant={data.profile.avatar} size={64} />
-          <View style={{ flex: 1 }}>
-            <Txt size={21} weight="heavy">
-              {identity.displayName}
-            </Txt>
-            <Txt size={12} color={t.muted}>
-              {identity.self?.profile.username
-                ? `@${identity.self.profile.username}`
-                : tr("profile.guest")}
+      <View style={{ alignItems: "center", gap: 12 }}>
+        <Tap
+          label={tr("profile.avatar.change")}
+          onPress={() => setAvatar(true)}
+          style={{ alignItems: "center", gap: 12 }}
+        >
+          <View
+            style={{
+              borderRadius: 70,
+              padding: 5,
+              backgroundColor: "#FFD23F",
+              boxShadow: "0px 6px 16px rgba(20,10,80,0.22)",
+            }}
+          >
+            <Avatar variant={data.profile.avatar} size={108} />
+          </View>
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 8,
+              marginTop: -28,
+              paddingHorizontal: 16,
+              paddingVertical: 8,
+              borderRadius: 999,
+              borderWidth: 3,
+              borderColor: t.background,
+              backgroundColor: "#6A45E8",
+            }}
+          >
+            <Icon name="edit-2" size={15} color="#FFFFFF" />
+            <Txt size={14} weight="heavy" color="#FFFFFF">
+              {tr("profile.avatar.change")}
             </Txt>
           </View>
-        </View>
-        <Button
-          title={tr("profile.avatar.change")}
-          icon="user"
-          variant="outline"
-          onPress={() => setAvatar(true)}
-        />
-        <Txt weight="bold">{tr("profile.name")}</Txt>
-        <TextInput
+        </Tap>
+        <Txt
+          size={34}
+          face="display"
+          weight="bold"
+          style={{
+            ...lettering,
+            textAlign: "center",
+            lineHeight: 44,
+            alignSelf: "stretch",
+          }}
+        >
+          {identity.displayName}
+        </Txt>
+        <Txt size={16} weight="semibold" color={t.muted}>
+          {identity.self?.profile.username
+            ? `@${identity.self.profile.username}`
+            : tr("profile.guest")}
+        </Txt>
+      </View>
+      <ProfilePanel tone="teal" icon="user" title={tr("profile.name")}>
+        <PanelInput
+          tone="teal"
           accessibilityLabel={
             auth.session ? tr("profile.displayName") : tr("profile.localName")
           }
           maxLength={24}
           value={name}
           onChangeText={setName}
-          style={{
-            fontFamily: fonts.medium,
-            fontSize: 16,
-            padding: 12,
-            minHeight: 48,
-            borderRadius: 12,
-            borderWidth: 1,
-            borderColor: t.border,
-            color: t.text,
-            backgroundColor: t.background,
-          }}
         />
         {!!validation && (
-          <Txt size={12} color={t.muted}>
+          <Txt size={14} weight="semibold" color={t.text}>
             {presentPreferenceText(language, validation)}
           </Txt>
         )}
         <Button
+          icon="check"
           title={
             busy
               ? tr("common.saving")
@@ -121,7 +154,7 @@ export function ProfileSettings() {
           identity.self?.profile.avatar !== data.profile.avatar && (
             <Button
               title={tr("profile.avatar.sync")}
-              variant="outline"
+              variant="violet"
               disabled={busy}
               onPress={() => {
                 setBusy(true);
@@ -138,7 +171,7 @@ export function ProfileSettings() {
               }}
             />
           )}
-      </Card>
+      </ProfilePanel>
       {auth.session && <SocialProfile />}
       {avatar && (
         <PersonalizationDialog kind="avatar" onClose={() => setAvatar(false)} />

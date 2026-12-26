@@ -5,6 +5,8 @@ import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { audioProbe } from "./fixtures/audio-probe.mjs";
+import { effectDuration, soundLoops } from "../src/features/audio/catalog.ts";
+const decodedCount = Object.keys(effectDuration).length + soundLoops.length;
 const require = createRequire(import.meta.url),
   pw = require(
     join(process.env.RUNNER_TEMP, "audio-node/node_modules/playwright"),
@@ -59,7 +61,10 @@ async function shot(p, name) {
 }
 async function open(p, path) {
   await p.goto(origin + path, { waitUntil: "networkidle" });
-  await p.waitForFunction(() => window.__soundProbe.decoded === 11);
+  await p.waitForFunction(
+    (count) => window.__soundProbe.decoded === count,
+    decodedCount,
+  );
 }
 async function choose(p, correct = true) {
   await p.getByRole("button", { name: /^A\. / }).waitFor({ state: "visible" });
@@ -86,8 +91,21 @@ try {
         reducedMotion: "reduce",
         ...(kind === "webkit" ? { hasTouch: true } : {}),
       });
+      context.setDefaultTimeout(30_000);
+      context.setDefaultNavigationTimeout(30_000);
+      console.log(`audio ${width}/${theme}`);
       await context.route("https://**/*", (r) => r.abort());
-      await context.addInitScript(audioProbe, { fixture, theme });
+      await context.addInitScript(audioProbe, {
+        fixture,
+        theme,
+        preferences: {
+          version: 3,
+          effectsEnabled: true,
+          effectsVolume: 0.5,
+          musicEnabled: false,
+          musicVolume: 0.4,
+        },
+      });
       const p = await context.newPage();
       last = p;
       const errors = [];
@@ -95,7 +113,7 @@ try {
       await open(p, "/settings");
       let s = await state(p);
       assert.equal(s.starts.length, 0, "No autoplay before gesture");
-      await btn(p, "Ses").click();
+      await p.getByRole("button", { name: /^Ses, (Açık|Kapalı)$/ }).click();
       await p
         .getByRole("switch", { name: "Ses Efektleri", exact: true })
         .waitFor();
@@ -106,10 +124,12 @@ try {
         true,
       );
       assert.equal(
-        await p
-          .getByRole("switch", { name: "Arka Plan Müziği", exact: true })
-          .count(),
-        0,
+        await p.getByRole("switch", { name: "Müzik", exact: true }).count(),
+        1,
+      );
+      assert.equal(
+        await p.getByRole("switch", { name: "Müzik", exact: true }).isChecked(),
+        false,
       );
       await shot(p, `${theme}-${width}-settings`);
       await btn(p, "Efekti dene").click();
@@ -157,7 +177,10 @@ try {
         window.__soundProbe.failWrite = false;
       });
       await p.reload({ waitUntil: "networkidle" });
-      await p.waitForFunction(() => window.__soundProbe.decoded === 11);
+      await p.waitForFunction(
+        (count) => window.__soundProbe.decoded === count,
+        decodedCount,
+      );
       assert.equal(
         (await state(p)).starts.length,
         0,
@@ -171,7 +194,10 @@ try {
           .click();
         await untilPreference(p, "effectsEnabled", false);
         await p.goto(origin + "/", { waitUntil: "networkidle" });
-        await p.waitForFunction(() => window.__soundProbe.decoded === 11);
+        await p.waitForFunction(
+          (count) => window.__soundProbe.decoded === count,
+          decodedCount,
+        );
         await p
           .getByRole("button", {
             name: "Günün Yarışması, 10 soru ile başla",
@@ -189,8 +215,11 @@ try {
         await btn(p, "Yarışmadan ayrıl").click();
         await btn(p, "Turdan ayrıl").click();
         await p.goto(origin + "/settings", { waitUntil: "networkidle" });
-        await p.waitForFunction(() => window.__soundProbe.decoded === 11);
-        await btn(p, "Ses").click();
+        await p.waitForFunction(
+          (count) => window.__soundProbe.decoded === count,
+          decodedCount,
+        );
+        await p.getByRole("button", { name: /^Ses, (Açık|Kapalı)$/ }).click();
         await p
           .getByRole("switch", { name: "Ses Efektleri", exact: true })
           .click();
@@ -222,26 +251,19 @@ try {
           .click();
         await p.waitForURL(/\/quiz$/);
         await p.getByRole("button", { name: /^A\. / }).waitFor();
-        await p.waitForFunction(
-          () =>
-            window.__soundProbe.starts.filter(
-              (x) =>
-                Math.abs(x.duration - 0.12) < 0.001 &&
-                x.peak > 0.03 &&
-                x.rms > 0.008,
-            ).length >= 2,
+        await p.waitForFunction(() =>
+          window.__soundProbe.starts.some((x) => x.loop && x.peak > 0.001),
         );
-        const ticks = (await state(p)).starts.filter(
-          (x) => Math.abs(x.duration - 0.12) < 0.001,
-        );
-        assert(
-          ticks[1].at - ticks[0].at >= 800,
-          "Clock ticks do not stack or catch up",
+        const ticks = (await state(p)).starts.filter((x) => x.loop);
+        assert.equal(
+          ticks.length,
+          1,
+          "One clock loop, no stacked clock voices",
         );
         const beforeGame = await state(p);
         assert(
-          beforeGame.starts.every((x) => !x.loop),
-          "No background music voice",
+          beforeGame.starts.filter((x) => x.loop).length === 1,
+          "Only the question clock, with music disabled",
         );
         const marker = beforeGame.starts.length;
         for (let i = 0; i < 10; i++) {
@@ -264,8 +286,8 @@ try {
             const acceptedAt = after.starts.at(-1).at;
             await p.waitForTimeout(500);
             assert(
-              !(await state(p)).starts.some(
-                (x) => x.at > acceptedAt && Math.abs(x.duration - 0.12) < 0.001,
+              ticks.every(
+                (x) => after.stops.includes(x.id) || x.at > acceptedAt,
               ),
               "Tick stops after an accepted answer",
             );
@@ -310,7 +332,10 @@ try {
         );
         // A second real round with one wrong answer must use the ordinary completion cue.
         await p.goto(origin + "/categories", { waitUntil: "networkidle" });
-        await p.waitForFunction(() => window.__soundProbe.decoded === 11);
+        await p.waitForFunction(
+          (count) => window.__soundProbe.decoded === count,
+          decodedCount,
+        );
         await p.getByRole("radio", { name: /^Kur['’]an ve Dualar\./ }).click();
         await p.getByRole("radio", { name: /^Zorluk: Kolay$/ }).click();
         await btn(p, "Oyuna Başla").click();

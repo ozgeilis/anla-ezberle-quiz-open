@@ -71,9 +71,13 @@ def generate():
                    for i in range(round(duration*RATE))]
         manifest[name] = write(name, samples)
     manifest['tick'] = write('tick', [tick(i/RATE) for i in range(round(.12*RATE))])
-    (ROOT/'manifest.json').write_text(json.dumps({
+    # The long tracks come from generate-ambient-audio.py; keep their record.
+    path = ROOT/'manifest.json'
+    tracks = json.loads(path.read_text()).get('tracks', {}) if path.exists() else {}
+    path.write_text(json.dumps({
         'sampleRate': RATE, 'channels': 1, 'format': 'PCM16 WAV',
         'origin': 'Original project synthesis; no third-party samples', 'files': manifest,
+        'tracks': tracks,
     }, indent=2)+'\n')
     print('Generated', len(manifest), 'original cues;', sum(v['bytes'] for v in manifest.values()), 'bytes')
 

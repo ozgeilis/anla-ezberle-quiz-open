@@ -32,19 +32,32 @@ import {
   Mode,
   Session,
 } from "../domain/game/engine";
+import type { FreeActivity } from "../domain/journey/activities";
+import { canRescue } from "../domain/journey/rescue";
 import {
   appendGame,
   emptyData,
-  parseData,
   Profile,
-  STORAGE_KEY,
+  validRecord,
   StoredData,
 } from "./schema";
+import {
+  openFor,
+  openLast,
+  type OpenProgress,
+  type OwnerQuestion,
+} from "./owners";
 
 interface GameContext {
   data: StoredData;
+  /** The account this progress belongs to; null until one has claimed it. */
+  owner: string | null;
+  /** Set while the player must say whether unlabelled progress is theirs. */
+  ownerQuestion: OwnerQuestion | null;
+  /** Open this account's own progress in place of anyone else's. */
+  openOwner(actor: string, claim?: boolean): Promise<void>;
   ready: boolean;
-  getSnapshot(): Pick<GameContext, "data" | "session" | "result">;
+  getSnapshot(): Pick<GameContext, "data" | "owner" | "session" | "result">;
   storageError: string | null;
   session: Session | null;
   questionLanguage: Language;
@@ -60,6 +73,9 @@ interface GameContext {
       playCategory?: PlayCategoryId;
       allowReplay?: boolean;
       quickPlay?: boolean;
+      journeyStage?: number;
+      activity?: FreeActivity;
+      extraQuest?: boolean;
     },
   ) => boolean;
   startError: string | null;
@@ -72,6 +88,11 @@ interface GameContext {
   abandon: () => void;
   finish: () => Promise<void>;
   saveResult: () => Promise<void>;
+  /** Records the single last question of the shown journey result. */
+  rescueResult: (
+    questionId: string,
+    optionId: string | null,
+  ) => Promise<boolean>;
   updateShowcase: (ids: string[]) => Promise<boolean>;
   updateProfile: (profile: Partial<Profile>) => Promise<boolean>;
   retryRead: () => Promise<void>;
@@ -89,6 +110,13 @@ export function GameProvider({ children }: React.PropsWithChildren) {
   const { language, t: translate } = useLanguage();
   const [data, setData] = useState<StoredData>(emptyData);
   const dataRef = useRef(data);
+  const [owner, setOwner] = useState<string | null>(null);
+  const [ownerQuestion, setOwnerQuestion] = useState<OwnerQuestion | null>(
+    null,
+  );
+  const place = useRef<{ owner: string | null; key: string } | null>(null);
+  // The account whose progress is wanted, also while opening it has failed.
+  const wanted = useRef<{ actor: string; claim?: boolean } | null>(null);
   const [startError, setStartError] = useState<string | null>(null);
   const [startNotice] = useState(() => createStartNotice(setStartError));
   useEffect(() => startNotice.dispose, [startNotice]);
@@ -108,41 +136,38 @@ export function GameProvider({ children }: React.PropsWithChildren) {
   const getSnapshot = useCallback(
     () => ({
       data: dataRef.current,
+      owner: place.current?.owner ?? null,
       session: sessionRef.current,
       result: resultRef.current,
     }),
     [],
   );
   const queue = useRef(Promise.resolve());
-  const retryRead = useCallback(async () => {
-    try {
-      const loaded = parseData(await AsyncStorage.getItem(STORAGE_KEY));
-      dataRef.current = loaded;
-      setData(loaded);
-      writable.current = true;
-      setStorageError(null);
-    } catch {
-      writable.current = false;
-      setStorageError(
-        "Yerel kayıt okunamadı. Mevcut veri korunuyor; puan ve profil kaydı kapalı.",
-      );
-    } finally {
-      setReady(true);
-    }
+  const show = useCallback((opened: OpenProgress) => {
+    place.current = { owner: opened.owner, key: opened.key };
+    dataRef.current = opened.data;
+    setData(opened.data);
+    setOwner(opened.owner);
+    writable.current = true;
+    setStorageError(null);
   }, []);
-  useEffect(() => {
-    void Promise.resolve().then(retryRead);
-  }, [retryRead]);
+  const unreadable = useCallback(() => {
+    writable.current = false;
+    setStorageError(
+      "Yerel kayıt okunamadı. Mevcut veri korunuyor; puan ve profil kaydı kapalı.",
+    );
+  }, []);
   const commit = useCallback(
     (transform: (current: StoredData) => StoredData): Promise<boolean> => {
       let success = false;
       const task = queue.current.then(async () => {
-        if (!writable.current) return;
+        const key = place.current?.key;
+        if (!writable.current || !key) return;
         try {
           const next = await persistChange(
             dataRef.current,
             transform,
-            (value) => AsyncStorage.setItem(STORAGE_KEY, value),
+            (value) => AsyncStorage.setItem(key, value),
           );
           dataRef.current = next;
           setData(next);
@@ -173,7 +198,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
           value.questionOpenedAt,
           undefined,
           0,
-          questionLimitMs(value.timingVersion),
+          questionLimitMs(value.timingVersion, value.questionIds[value.cursor]),
         );
         setQuestionClock(clockRef.current);
       }
@@ -184,6 +209,49 @@ export function GameProvider({ children }: React.PropsWithChildren) {
     sessionRef.current = value;
     setSession(value);
   }, []);
+  // Queued with the saves: a finished round always reaches its own account
+  // before another account's progress is opened.
+  const openWanted = useCallback(() => {
+    const task = queue.current.then(async () => {
+      const target = wanted.current;
+      if (target && place.current?.owner === target.actor && writable.current)
+        return;
+      try {
+        const opened = target
+          ? await openFor(AsyncStorage, target.actor, target.claim)
+          : await openLast(AsyncStorage);
+        if (target !== wanted.current) return;
+        if ("ask" in opened) {
+          setOwnerQuestion(opened);
+          return;
+        }
+        if (place.current && place.current.key !== opened.key) {
+          setCurrent(null);
+          resultRef.current = null;
+          setResult(null);
+        }
+        setOwnerQuestion(null);
+        show(opened);
+      } catch {
+        unreadable();
+      } finally {
+        setReady(true);
+      }
+    });
+    queue.current = task.catch(() => {});
+    return task;
+  }, [setCurrent, show, unreadable]);
+  const retryRead = openWanted;
+  const openOwner = useCallback(
+    (actor: string, claim?: boolean) => {
+      wanted.current = { actor, claim };
+      return openWanted();
+    },
+    [openWanted],
+  );
+  useEffect(() => {
+    void openWanted();
+  }, [openWanted]);
   const start = useCallback(
     (
       mode: Mode = "mixed",
@@ -195,6 +263,9 @@ export function GameProvider({ children }: React.PropsWithChildren) {
         playCategory?: PlayCategoryId;
         allowReplay?: boolean;
         quickPlay?: boolean;
+        journeyStage?: number;
+        activity?: FreeActivity;
+        extraQuest?: boolean;
       },
     ) => {
       if (!ready || sessionRef.current) return false;
@@ -216,6 +287,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
         const created = createSession(mode, focus, Date.now(), {
           timed: true,
           channel: CONTENT_CHANNEL,
+          language,
           difficulty,
           playCategory:
             options?.playCategory ??
@@ -224,6 +296,9 @@ export function GameProvider({ children }: React.PropsWithChildren) {
           history: dataRef.current.games,
           allowReplay: options?.allowReplay,
           quickPlay: options?.quickPlay,
+          journeyStage: options?.journeyStage,
+          activity: options?.activity,
+          extraQuest: options?.extraQuest,
         });
         if (resultRef.current) roundLanguages.forget(resultRef.current.id);
         roundLanguages.bind(created.id, language);
@@ -314,6 +389,26 @@ export function GameProvider({ children }: React.PropsWithChildren) {
     await commit((current) => appendGame(current, completed));
     setSaving(false);
   };
+  const rescueResult = async (questionId: string, optionId: string | null) => {
+    const current = resultRef.current;
+    if (!current || !canRescue(current)) return false;
+    const updated: GameRecord = {
+      ...current,
+      rescue: { questionId, optionId, at: Date.now() },
+    };
+    if (!validRecord(updated)) return false;
+    const saved = await commit((data) => ({
+      ...data,
+      games: data.games.map((g) =>
+        g.id === updated.id && !g.rescue ? updated : g,
+      ),
+    }));
+    if (saved && resultRef.current?.id === updated.id) {
+      resultRef.current = updated;
+      setResult(updated);
+    }
+    return saved;
+  };
   const updateProfile = (profile: Partial<Profile>) =>
     commit((current) => ({
       ...current,
@@ -330,6 +425,9 @@ export function GameProvider({ children }: React.PropsWithChildren) {
         <Context.Provider
           value={{
             data,
+            owner,
+            ownerQuestion,
+            openOwner,
             ready,
             storageError,
             session,
@@ -348,6 +446,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
             abandon,
             finish,
             saveResult,
+            rescueResult,
             getSnapshot,
             updateProfile,
             updateShowcase: (showcase) =>

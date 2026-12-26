@@ -1,9 +1,23 @@
+import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState, Platform } from "react-native";
 import { onlineMessage, onlineRequest } from "../online/client";
-import type { LeaderboardResult } from "../online/types";
+import { useGame } from "../../storage/GameProvider";
+import type { LeaderboardResult, RankingPeriod } from "../online/types";
 import { mergeRankedEntries } from "./leaderboard";
-export function useLeaderboard(actor: string, scope: "global" | "friends") {
+import { syncSoloRounds } from "./solo-sync";
+/** The global board is a top ten; nobody without points takes a place on it. */
+export const GLOBAL_PLACES = 10;
+export function useLeaderboard(
+  actor: string,
+  scope: "global" | "friends",
+  period: RankingPeriod,
+) {
+  const { getSnapshot } = useGame();
+  const snapshot = useRef(getSnapshot);
+  useEffect(() => {
+    snapshot.current = getSnapshot;
+  }, [getSnapshot]);
   const [value, setValue] = useState<LeaderboardResult | null>(null),
     [status, setStatus] = useState<
       "loading" | "ready" | "refreshing" | "more" | "saving" | "error"
@@ -19,11 +33,24 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
   }, []);
   const fetchList = useCallback(
     async (cursor: LeaderboardResult["nextCursor"] = null) => {
-      const next = await onlineRequest<LeaderboardResult>(
+      const received = await onlineRequest<LeaderboardResult>(
         "leaderboard",
-        { scope, limit: 50, ...(cursor ? { cursor } : {}) },
+        {
+          scope,
+          period,
+          limit: scope === "global" ? GLOBAL_PLACES : 50,
+          ...(cursor ? { cursor } : {}),
+        },
         actor,
       );
+      const next =
+        scope === "global"
+          ? {
+              ...received,
+              entries: received.entries.filter((e) => e.xp > 0),
+              nextCursor: null,
+            }
+          : received;
       if (alive.current) {
         setValue((old) =>
           cursor && old
@@ -37,7 +64,7 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
         setError("");
       }
     },
-    [actor, scope],
+    [actor, scope, period],
   );
   const load = useCallback(
     async (cursor: LeaderboardResult["nextCursor"] = null) => {
@@ -46,6 +73,10 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
       setStatus(cursor ? "more" : "refreshing");
       setError("");
       try {
+        // The list should already count the round that was just finished.
+        const local = snapshot.current();
+        if (!cursor && local.owner === actor)
+          await syncSoloRounds(actor, local.data.games);
         await fetchList(cursor);
       } catch (e) {
         if (alive.current) {
@@ -56,10 +87,9 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
         lock.current = false;
       }
     },
-    [fetchList],
+    [actor, fetchList],
   );
   useEffect(() => {
-    void Promise.resolve().then(() => load());
     const foreground = AppState.addEventListener("change", (s) => {
       if (s === "active") void load();
     });
@@ -74,7 +104,13 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
         document.removeEventListener("visibilitychange", visible);
     };
   }, [load]);
-  const preference = async (enabled: boolean) => {
+  useFocusEffect(
+    useCallback(() => {
+      void load();
+    }, [load]),
+  );
+  /** Everyone takes part by default; this only repairs an account left out. */
+  const join = async () => {
     if (lock.current) return;
     lock.current = true;
     setStatus("saving");
@@ -82,13 +118,13 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
     try {
       const saved = await onlineRequest<{ saved: boolean; optIn: boolean }>(
         "leaderboard_settings",
-        { enabled },
+        { enabled: true },
         actor,
       );
-      if (saved.saved !== true || saved.optIn !== enabled)
-        throw Error("Unacknowledged preference");
+      if (saved.saved !== true || saved.optIn !== true)
+        throw Error("Unacknowledged participation");
       if (!alive.current) return;
-      // Server-acknowledged privacy change; hide old ranks until refreshed, never renumber locally.
+      // Server-acknowledged change; hide old ranks until refreshed, never renumber locally.
       setValue((old) =>
         old
           ? {
@@ -114,7 +150,7 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
     status,
     error,
     load,
-    preference,
+    join,
     busy: ["loading", "refreshing", "more", "saving"].includes(status),
   };
 }

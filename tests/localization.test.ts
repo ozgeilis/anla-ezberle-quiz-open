@@ -549,18 +549,23 @@ test("privacy retains original paragraphs and retention limits with dated langua
     const k = key as keyof typeof privacyMessages.tr;
     // Keep the original snapshot intact; only the addendum's date changes.
     if (k === "privacy.updated") {
-      assert.equal(privacyMessages.tr[k], "Son güncelleme: 24 Aralık 2026");
-      assert.equal(privacyMessages.en[k], "Last updated: 24 December 2026");
+      assert.equal(privacyMessages.tr[k], "Son güncelleme: 26 Aralık 2026");
+      assert.equal(privacyMessages.en[k], "Last updated: 26 December 2026");
       continue;
     }
     assert.equal(
       createHash("sha256")
         // Signed-in solo XP now counts in the rankings; one sentence changed.
         .update(
-          privacyMessages.tr[k].replace(
-            "Hesabına giriş yapmadığın sürece bu ilerleme sunucuya gönderilmez.",
-            "Misafir ilerlemesi çevrimiçi sıralamaya otomatik aktarılmaz.",
-          ),
+          privacyMessages.tr[k]
+            .replace(
+              "Hesabına giriş yapmadığın sürece bu ilerleme sunucuya gönderilmez.",
+              "Misafir ilerlemesi çevrimiçi sıralamaya otomatik aktarılmaz.",
+            )
+            .replace(
+              "Yarışma ve soru sayacı sırasında kendiliğinden reklam açılmaz; yalnız ipucu almak için ödüllü reklamı sen seçersen reklam açılır ve süre durur.",
+              "Yarışma ve soru sayacı sırasında reklam gösterilmez.",
+            ),
         )
         .digest("hex"),
       digest,
@@ -584,6 +589,14 @@ test("privacy retains original paragraphs and retention limits with dated langua
   assert.match(
     privacyMessages.en["privacy.ads.iosPolicy"],
     /does not mean that all local legal obligations are met/,
+  );
+  assert.match(
+    privacyMessages.tr["privacy.ads.iosPolicy"],
+    /yalnız ipucu almak için ödüllü reklamı sen seçersen reklam açılır ve süre durur/,
+  );
+  assert.match(
+    privacyMessages.en["privacy.ads.iosPolicy"],
+    /choose a rewarded ad for a hint, and the timer stops/,
   );
   assert.match(
     privacyMessages.en["privacy.deletion.apple"],

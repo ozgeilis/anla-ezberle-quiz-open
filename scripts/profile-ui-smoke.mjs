@@ -1,3 +1,4 @@
+import "./fixtures/ci-browser-diagnostics.mjs";
 // Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Real browser, isolated synthetic HTTP and engine records. Never hosted writes.
 import assert from "node:assert/strict";
@@ -41,7 +42,7 @@ try {
     for (const theme of ["light", "dark"])
       for (const populated of [false, true]) {
         const ctx = await browser.newContext({
-        locale: "tr-TR",
+          locale: "tr-TR",
           viewport: { width, height: 844 },
           colorScheme: theme,
           reducedMotion: "reduce",
@@ -59,6 +60,7 @@ try {
             { key: fixture.storageKey, data: fixture.data },
           );
         const p = await ctx.newPage();
+        p.setDefaultTimeout(30_000);
         current = p;
         if (populated) {
           await p.goto(origin + "/online");
@@ -83,13 +85,10 @@ try {
         await p.getByTestId("studio-intro").waitFor({ state: "hidden" });
         assert.equal(
           await p.locator('[data-testid^="profile-stat-"]').count(),
-          5,
+          populated ? 4 : 3,
         );
         if (populated) {
           await p.getByText("@bilgi_yolculugu_2026", { exact: true }).waitFor();
-          await p
-            .getByText("İslam Tarihi ve Medeniyeti", { exact: true })
-            .waitFor();
           assert.equal(
             await p.getByRole("button", { name: /rozet detayını aç$/ }).count(),
             3,
@@ -105,7 +104,12 @@ try {
             0,
           );
         } else {
-          await p.getByText("Henüz belirlenmedi", { exact: true }).waitFor();
+          await p
+            .getByText(
+              "İlk turunu tamamladığında doğruluk oranın burada görünür.",
+              { exact: true },
+            )
+            .waitFor();
           assert.equal(
             await p.getByRole("button", { name: /rozet detayını aç$/ }).count(),
             0,
@@ -136,13 +140,14 @@ try {
         await ctx.close();
       }
   const ctx = await browser.newContext({
-        locale: "tr-TR",
+    locale: "tr-TR",
     viewport: { width: 320, height: 844 },
     reducedMotion: "reduce",
   });
   const f = setup();
   await f.install(ctx);
   const p = await ctx.newPage();
+  p.setDefaultTimeout(30_000);
   current = p;
   for (const path of [
     "/online/inbox",
@@ -151,7 +156,7 @@ try {
     "/prepare?playCategory=quran_dualar&difficulty=easy",
     "/online/players",
     "/achievements",
-    "/ranking",
+    // The ranking is a tab of its own, so it has no way back to offer.
   ]) {
     await p.goto(origin + path);
     await p

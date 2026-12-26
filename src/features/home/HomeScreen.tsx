@@ -1,3 +1,6 @@
+import { HomeGames } from "./HomeGames";
+import { MeclisCard } from "../meclis/MeclisCard";
+import { HomeQuests } from "./HomeQuests";
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useState } from "react";
 import { ScrollView, View, useWindowDimensions } from "react-native";
@@ -6,8 +9,9 @@ import { Button, Dialog, TextAction, Txt } from "../../components/ui";
 import { useAchievements } from "../achievements/AchievementProvider";
 import { dateKey, stats } from "../../domain/game/engine";
 import { useGameLibrary } from "../../storage/GameProvider";
-import { useTheme } from "../../theme/tokens";
-import { HomeActionCard, HomeBrandCard } from "./HomeActionCard";
+import { premiumPalette, useTheme } from "../../theme/tokens";
+import { HomeActionCard } from "./HomeActionCard";
+import { JourneySummary } from "../journey/JourneySummary";
 import { HomeTopBar } from "./HomeTopBar";
 import { AdBanner } from "../ads/AdBanner";
 
@@ -30,19 +34,25 @@ export function HomeScreen() {
     <>
       <ScrollView
         testID="compact-home"
-        style={{ flex: 1, backgroundColor: theme.background }}
+        style={{ flex: 1, backgroundColor: premiumPalette(theme.dark).canvas }}
         contentContainerStyle={{
           width: "100%",
           maxWidth: 760,
           alignSelf: "center",
-          padding: 16,
+          paddingHorizontal: 24,
+          paddingTop: 12,
           paddingBottom: 24,
-          gap: 20,
+          gap: 12,
         }}
       >
         <HomeTopBar />
-        <HomeBrandCard
-          onPlay={() => {
+        <JourneySummary hero />
+        <Button
+          title={t("journey.quick")}
+          accessibilityLabel={t("home.play.label")}
+          icon="play"
+          variant="outline"
+          onPress={() => {
             if (
               start("mixed", undefined, undefined, undefined, undefined, {
                 quickPlay: true,
@@ -50,9 +60,9 @@ export function HomeScreen() {
             )
               router.push("/quiz");
           }}
-          onChoose={() => router.push("/categories")}
         />
-        <View style={{ gap: 20 }}>
+        <View style={{ gap: 22, marginTop: 10 }}>
+          <MeclisCard />
           <View
             style={{
               flexDirection: fontScale > 1.3 ? "column" : "row",
@@ -66,7 +76,7 @@ export function HomeScreen() {
               description={
                 daily
                   ? t("home.daily.completed", { score: stats(daily).score })
-                  : t("home.daily.start")
+                  : undefined
               }
               label={daily ? t("home.daily.review") : t("home.daily.label")}
               onPress={() => {
@@ -82,11 +92,12 @@ export function HomeScreen() {
               id="social"
               title={t("home.social")}
               icon="users"
-              description={t("home.social.detail")}
               label={t("home.social")}
               onPress={() => router.push("/live")}
             />
           </View>
+          <HomeQuests today={today} />
+          <HomeGames />
           <View style={{ gap: 8 }}>
             <Txt size={18} weight="semibold" accessibilityRole="header">
               {t("home.progress")}

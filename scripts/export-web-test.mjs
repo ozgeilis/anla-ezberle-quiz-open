@@ -108,24 +108,59 @@ if (result.status === 0) {
   };
   visit("dist/assets/node_modules");
   const expectedFonts = [
-    "Manrope_400Regular",
-    "Manrope_500Medium",
-    "Manrope_600SemiBold",
-    "Manrope_700Bold",
+    "figtree-500",
+    "figtree-600",
+    "figtree-700",
+    "figtree-800",
+    "elmessiri-700",
+    "cairo-500",
+    "cairo-600",
+    "cairo-700",
+    "cairo-800",
+    "plusjakartasans-500",
+    "plusjakartasans-700",
     "Feather",
   ];
-  const exportedFonts = manifest
-    .filter((asset) => asset.path.endsWith(".ttf"))
-    .map((asset) => basename(asset.path).split(".")[0]);
+  const fontPaths = [];
+  const collectFonts = (directory) => {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) collectFonts(path);
+      else if (entry.name.endsWith(".ttf")) fontPaths.push(path);
+    }
+  };
+  collectFonts("dist/assets");
+  // Fonts bundled from local sources (and symlinked node_modules) also need
+  // a verified public path. Do not limit the audit to the old npm font folder.
+  for (const path of fontPaths) {
+    const route = "/" + path.slice("dist/".length);
+    if (manifest.some((asset) => asset.path === route)) continue;
+    const target = join("dist/web-assets", basename(path));
+    if (existsSync(target) && !readFileSync(target).equals(readFileSync(path)))
+      throw new Error("Exported font filename collision");
+    copyFileSync(path, target);
+    manifest.push({
+      path: route,
+      destination: "/web-assets/" + basename(path),
+    });
+  }
+  const exportedFonts = fontPaths.map((path) => basename(path).split(".")[0]);
   if (
     exportedFonts.length !== expectedFonts.length ||
     expectedFonts.some((font) => !exportedFonts.includes(font))
   )
-    throw new Error("Expected all four loaded Manrope fonts and Feather icons");
+    throw new Error(
+      "Expected eleven loaded Figtree/El Messiri/Cairo/Jakarta fonts and Feather icons",
+    );
   writeFileSync("dist/web-assets.json", JSON.stringify(manifest));
   mkdirSync("dist/licenses", { recursive: true });
   for (const file of readdirSync("docs/licenses"))
     copyFileSync(join("docs/licenses", file), join("dist/licenses", file));
+  for (const family of ["figtree", "elmessiri", "cairo", "plusjakartasans"])
+    copyFileSync(
+      `assets/fonts/trivia/${family}-OFL.txt`,
+      `dist/licenses/${family}-OFL.txt`,
+    );
   console.log(
     `Prepared ${manifest.length} public font/image assets for hosting`,
   );

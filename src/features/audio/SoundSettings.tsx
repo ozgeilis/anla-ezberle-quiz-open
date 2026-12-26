@@ -23,7 +23,7 @@ export function SoundSettings() {
     title: string,
     enabled: boolean,
     change: (v: boolean) => void,
-    icon: "volume-2",
+    icon: "volume-2" | "music",
   ) => (
     <View
       style={{
@@ -58,7 +58,11 @@ export function SoundSettings() {
       />
     </View>
   );
-  const volume = (title: string, value: number, key: "effectsVolume") => {
+  const volume = (
+    title: string,
+    value: number,
+    key: "effectsVolume" | "musicVolume",
+  ) => {
     const adjust = (by: number) => {
       activate();
       void save({
@@ -159,6 +163,22 @@ export function SoundSettings() {
   };
   return (
     <Card style={{ gap: 10 }}>
+      <Txt accessibilityRole="header" size={21} weight="heavy">
+        {tr("sound.music")}
+      </Txt>
+      <Txt size={13} color={t.muted}>
+        {tr("sound.music.hint")}
+      </Txt>
+      {toggle(
+        tr("sound.music"),
+        p.musicEnabled,
+        (v) => {
+          void save({ musicEnabled: v });
+        },
+        "music",
+      )}
+      {volume(tr("sound.music.volume"), p.musicVolume, "musicVolume")}
+      <View style={{ height: 1, backgroundColor: t.border }} />
       <Txt accessibilityRole="header" size={21} weight="heavy">
         {tr("sound.effects")}
       </Txt>

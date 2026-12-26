@@ -10,6 +10,7 @@ export function deletionCacheKeys(keys: readonly string[], actor: string) {
   return keys.filter(
     (k) =>
       k === `@anla-quiz-online/create/v1/${actor}` ||
+      k === `@anla-quiz-online/solo-sync/v1/${actor}` ||
       prefixes.some((prefix) => k.startsWith(prefix)),
   );
 }

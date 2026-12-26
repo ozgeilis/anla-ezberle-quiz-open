@@ -1,3 +1,4 @@
+import { JourneySummary } from "../journey/JourneySummary";
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useMemo, useState, useCallback } from "react";
 import { ScrollView, View } from "react-native";
@@ -10,7 +11,7 @@ import { useFocusEffect } from "expo-router";
 import { dateKey } from "../../domain/game/engine";
 import { progress } from "../../domain/scoring/progress";
 import { useGameLibrary } from "../../storage/GameProvider";
-import { useTheme } from "../../theme/tokens";
+import { premiumPalette, useTheme } from "../../theme/tokens";
 import { profileSummary } from "./summary";
 import { PlayerIdentityCard } from "./PlayerIdentityCard";
 import { PlayerStatsGrid } from "./PlayerStatsGrid";
@@ -39,21 +40,22 @@ export function ProfileScreen() {
   );
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: t.background }}
+      style={{ flex: 1, backgroundColor: premiumPalette(t.dark).canvas }}
       contentContainerStyle={{
         width: "100%",
         maxWidth: 760,
         alignSelf: "center",
-        padding: 16,
+        padding: 24,
         paddingBottom: 24,
-        gap: 24,
+        gap: 22,
       }}
     >
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <BackButton />
         <Txt
-          size={26}
-          weight="semibold"
+          size={28}
+          face="display"
+          weight="bold"
           accessibilityRole="header"
           numberOfLines={1}
           style={{ flex: 1 }}
@@ -70,6 +72,7 @@ export function ProfileScreen() {
         progress={p}
       />
       <PlayerStatsGrid summary={summary} />
+      <JourneySummary />
       <BadgeShowcase />
       <FriendsPreview />
     </ScrollView>

@@ -1,4 +1,4 @@
-import { isLanguage, type Language } from "./language";
+import { isLanguage, serverLanguage, type Language } from "./language";
 
 /** Serialize native registrations; a late token lookup reads the latest preference. */
 export function createPushRegistrationQueue(initial: {
@@ -14,7 +14,7 @@ export function createPushRegistrationQueue(initial: {
         const value = current;
         if (!value.active || !isLanguage(value.language))
           throw Error("Push registration is no longer active");
-        return send(value.language);
+        return send(serverLanguage(value.language));
       });
     pending = task.then(
       () => undefined,

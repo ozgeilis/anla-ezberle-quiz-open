@@ -9,7 +9,7 @@ import argparse
 import hashlib
 import json
 
-from PIL import Image, PngImagePlugin
+from PIL import Image, ImageColor, PngImagePlugin
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "config/brand-assets.json").read_text())
@@ -41,13 +41,15 @@ def generate():
     assert list(source.size) == CONFIG["sourceSize"], "Unexpected source dimensions"
     art = source.crop(CROP)
     icon = panel(art, 1024, CONFIG["iconArtworkHeight"])
-    # All coloured logo pixels fit inside Android's central 66/108 safe circle.
+    # The complete opaque source rectangle fits inside the adaptive safe circle.
+    # The flat configured background extends to the mask edge.
     foreground = panel(art, 1024, CONFIG["adaptiveArtworkHeight"]).convert("RGBA")
     images = {
         OUTPUTS["icon"]: icon,
         OUTPUTS["adaptiveForeground"]: foreground,
         OUTPUTS["splash"]: icon,
         OUTPUTS["favicon"]: icon.resize((64, 64), Image.Resampling.LANCZOS),
+        OUTPUTS["brandMark"]: icon.resize((128, 128), Image.Resampling.LANCZOS),
         OUTPUTS["playStore"]: icon.resize((512, 512), Image.Resampling.LANCZOS).convert("RGBA"),
     }
     images[OUTPUTS["playStoreAlias"]] = images[OUTPUTS["playStore"]]
@@ -63,10 +65,11 @@ def generate():
     }
     outputs["assets/branding/generated-assets.json"] = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
     # Check actual logo geometry rather than merely checking its square dimensions.
+    background = ImageColor.getrgb(CONFIG["backgroundColor"])
     for y in range(foreground.height):
         for x in range(foreground.width):
             r, g, b, _ = foreground.getpixel((x, y))
-            if max(r, g, b) - min(r, g, b) > 35 and min(r, g, b) < 220:
+            if (r, g, b) != background:
                 assert (x - 512) ** 2 + (y - 512) ** 2 < (1024 * 33 / 108) ** 2, "Logo outside adaptive safe circle"
     return outputs
 
