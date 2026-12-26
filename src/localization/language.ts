@@ -31,12 +31,12 @@ export const formatLocale: Record<Language, string> = {
   ar: "ar-u-nu-latn",
 };
 /**
- * Servers and e-mails exist in Turkish and English only; an Azerbaijani
- * reader follows Turkish far more easily.
+ * Parts written in Turkish and English only (the children section); an
+ * Azerbaijani reader follows Turkish far more easily.
  */
 export const serverLanguage = (language: Language): "tr" | "en" =>
   language === "tr" || language === "az" ? "tr" : "en";
-/** Push notifications are also written in Azerbaijani. */
-export type PushLanguage = "tr" | "en" | "az";
-export const pushLanguage = (language: Language): PushLanguage =>
+/** Notifications and e-mails are also written in Azerbaijani. */
+export type MessageLanguage = "tr" | "en" | "az";
+export const messageLanguage = (language: Language): MessageLanguage =>
   language === "az" ? "az" : serverLanguage(language);

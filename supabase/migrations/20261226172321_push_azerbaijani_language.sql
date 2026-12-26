@@ -1,6 +1,7 @@
 -- Adds Azerbaijani ('az') to the push languages a device may register.
 -- Account/session guards, RLS, grants, budgets and push_worker are unchanged.
 -- Deploy the push-dispatch function that knows 'az' BEFORE applying this file.
+-- Applied to the live project on 2026-12-26 after the owner approved it.
 DO $push_azerbaijani$
 DECLARE settings text; next_definition text;
 BEGIN

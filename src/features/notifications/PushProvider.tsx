@@ -18,7 +18,10 @@ import {
   createPushRegistrationQueue,
   registerWithFallback,
 } from "../../localization/push-registration";
-import { pushLanguage, type PushLanguage } from "../../localization/language";
+import {
+  messageLanguage,
+  type MessageLanguage,
+} from "../../localization/language";
 import {
   defaultPushPreferences,
   enableOnDevice,
@@ -93,7 +96,7 @@ const PushController = React.memo(function PushController({
   const alive = useRef(true),
     lock = useRef(false),
     version = useRef(0);
-  const registeredLanguage = useRef<PushLanguage | null>(null);
+  const registeredLanguage = useRef<MessageLanguage | null>(null);
   const [registrationQueue] = useState(() =>
     createPushRegistrationQueue({ language, active: languageReady }),
   );
@@ -169,7 +172,7 @@ const PushController = React.memo(function PushController({
       !actor ||
       !registered ||
       !languageReady ||
-      registeredLanguage.current === pushLanguage(language) ||
+      registeredLanguage.current === messageLanguage(language) ||
       !device.nativePushSupported ||
       !effectivePush(preferences, permission, available)
     )

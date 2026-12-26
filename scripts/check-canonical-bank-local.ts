@@ -216,7 +216,7 @@ DO $$ DECLARE f record; BEGIN FOR f IN SELECT p.oid::regprocedure signature FROM
     sql(readFileSync("supabase/tests/push_notifications.sql", "utf8")),
   );
   const azerbaijaniForward = readFileSync(
-    "supabase/migrations/20261226174500_push_azerbaijani_language.sql",
+    "supabase/migrations/20261226172321_push_azerbaijani_language.sql",
     "utf8",
   );
   console.log(

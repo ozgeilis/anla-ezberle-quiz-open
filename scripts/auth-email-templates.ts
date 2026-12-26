@@ -9,33 +9,37 @@ export function buildAuthEmailTemplates(
   bases: readonly string[] = productionAuthEmailBases,
 ) {
   if (!bases.length) throw Error("Approved email callback bases required");
-  const englishUrls = bases.flatMap((base) => {
-    const url = new URL(base);
-    if (url.search || url.hash || url.username || url.password)
-      throw Error(
-        "Email callback base must not contain credentials or parameters",
-      );
-    const recovery = new URL(base);
-    recovery.searchParams.set("purpose", "recovery");
-    return [
-      authEmailLanguageUrl(base, "en"),
-      authEmailLanguageUrl(recovery.toString(), "en"),
-    ];
-  });
-  const condition = `or ${englishUrls.map((url) => `(eq .RedirectTo ${JSON.stringify(url)})`).join(" ")}`;
-  const localized = (english: string, turkish: string) =>
-    `{{ if ${condition} }}${english}{{ else }}${turkish}{{ end }}`;
+  const urls = (language: "en" | "az") =>
+    bases.flatMap((base) => {
+      const url = new URL(base);
+      if (url.search || url.hash || url.username || url.password)
+        throw Error(
+          "Email callback base must not contain credentials or parameters",
+        );
+      const recovery = new URL(base);
+      recovery.searchParams.set("purpose", "recovery");
+      return [
+        authEmailLanguageUrl(base, language),
+        authEmailLanguageUrl(recovery.toString(), language),
+      ];
+    });
+  const sentTo = (language: "en" | "az") =>
+    `or ${urls(language)
+      .map((url) => `(eq .RedirectTo ${JSON.stringify(url)})`)
+      .join(" ")}`;
+  const localized = (
+    kind: "confirmation" | "recovery",
+    part: "subject" | "html",
+  ) =>
+    `{{ if ${sentTo("en")} }}${copy.en[kind][part]}{{ else if ${sentTo("az")} }}${copy.az[kind][part]}{{ else }}${copy.tr[kind][part]}{{ end }}`;
   return {
     confirmation: {
-      subject: localized(
-        copy.en.confirmation.subject,
-        copy.tr.confirmation.subject,
-      ),
-      html: localized(copy.en.confirmation.html, copy.tr.confirmation.html),
+      subject: localized("confirmation", "subject"),
+      html: localized("confirmation", "html"),
     },
     recovery: {
-      subject: localized(copy.en.recovery.subject, copy.tr.recovery.subject),
-      html: localized(copy.en.recovery.html, copy.tr.recovery.html),
+      subject: localized("recovery", "subject"),
+      html: localized("recovery", "html"),
     },
   };
 }

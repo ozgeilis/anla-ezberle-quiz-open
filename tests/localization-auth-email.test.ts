@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { authEmailLanguageUrl } from "../src/localization/auth-email-language";
+import {
+  authEmailLanguageUrl,
+  productionAuthEmailBases,
+} from "../src/localization/auth-email-language";
 import { buildAuthEmailTemplates } from "../scripts/auth-email-templates";
 import { verifyEmailLink } from "../src/features/online/verifyLink";
 import { authCallbackKey } from "../src/features/online/authCallbackUrl";
@@ -28,7 +31,7 @@ test("the whole Auth provider and callback remain identical after undoing only t
 
 test("email language changes presentation only, retaining the recovery route and single-use proof", async () => {
   const base = "anla-ezberle-quiz://online/auth?purpose=recovery";
-  for (const language of ["tr", "en"] as const) {
+  for (const language of ["tr", "en", "az"] as const) {
     const url = new URL(authEmailLanguageUrl(base, language));
     assert.equal(url.searchParams.get("purpose"), "recovery");
     assert.equal(url.searchParams.get("email_language"), language);
@@ -95,7 +98,7 @@ test("prepared templates retain Supabase's generated confirmation link and do no
     assert.equal(subjects[kind], template.subject);
     assert.equal(
       (template.html.match(/href="\{\{ \.ConfirmationURL \}\}"/g) ?? []).length,
-      2,
+      3,
     );
     assert(!/\.Data|TokenHash|\.Token\b/.test(template.html));
     assert(!/service_role|access_token/.test(template.html));
@@ -103,4 +106,41 @@ test("prepared templates retain Supabase's generated confirmation link and do no
   assert.throws(() =>
     buildAuthEmailTemplates(["https://example.invalid/online/auth?role=admin"]),
   );
+});
+
+test("Azerbaijani accounts get Azerbaijani letters from an allowed address", () => {
+  const url = authEmailLanguageUrl(productionAuthEmailBases[0], "az");
+  assert.equal(new URL(url).searchParams.get("email_language"), "az");
+  const allowed: { urls: string[] } = JSON.parse(
+    readFileSync(
+      "supabase/templates/localization/redirect-allowlist.json",
+      "utf8",
+    ),
+  );
+  for (const base of productionAuthEmailBases)
+    for (const language of ["tr", "en", "az"] as const)
+      for (const purpose of ["", "?purpose=recovery"])
+        assert(
+          allowed.urls.includes(authEmailLanguageUrl(base + purpose, language)),
+        );
+  for (const { subject, html } of Object.values(buildAuthEmailTemplates())) {
+    const own = html.split("{{ else if ")[1]!.split("{{ else }}")[0]!;
+    assert(own.includes(JSON.stringify(url)) && own.includes('lang="az"'));
+    assert.match(own, /Keçid yalnız bir dəfə işləyir/);
+    assert.doesNotMatch(own, /Bağlantı|şifre |e-posta/i);
+    assert.match(subject, /əni yenilə|ünvanını təsdiqlə/);
+  }
+});
+
+test("the one-time deletion code letter is readable in all three languages", () => {
+  // The server does not know the reader's language here, so one letter has all.
+  const html = readFileSync(
+    "supabase/templates/google-reauth-otp.candidate.html",
+    "utf8",
+  );
+  assert.equal(html.split("{{ .Token }}").length, 2);
+  assert.equal(html.split("{{ .ConfirmationURL }}").length, 2);
+  for (const language of ["tr", "az", "en"])
+    assert(html.includes(`<p lang="${language}">`), language);
+  assert(!html.includes("Ezberle"));
 });

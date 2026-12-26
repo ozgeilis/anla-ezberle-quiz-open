@@ -14,7 +14,7 @@ import { azerbaijaniMessages } from "../src/localization/az-messages";
 import {
   deviceLanguage,
   isLanguage,
-  pushLanguage,
+  messageLanguage,
   serverLanguage,
 } from "../src/localization/language";
 import {
@@ -29,11 +29,11 @@ const turkish =
   /(^|[\s“(])(ve|için|hangi|hangisi|hangisidir|nedir\?|kaç|kaçtır|değil|değildir|olarak ne denir|Hz\. Muhammed|namazı kılınır)(?=[\s,.?!”)]|$)/u;
 const values = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
 
-test("an Azerbaijani phone opens in Azerbaijani; e-mails answer it in Turkish", () => {
+test("an Azerbaijani phone opens in Azerbaijani; its notifications and e-mails are Azerbaijani", () => {
   assert.equal(deviceLanguage(["az-Latn-AZ", "ru-RU"]), "az");
   assert(isLanguage("az"));
   assert.equal(serverLanguage("az"), "tr");
-  assert.equal(pushLanguage("az"), "az");
+  assert.equal(messageLanguage("az"), "az");
 });
 
 test("the Azerbaijani interface keeps every value and has no Turkish left", () => {
