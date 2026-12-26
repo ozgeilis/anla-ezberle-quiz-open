@@ -81,6 +81,6 @@ Bu klasördeki hiçbir şey mağazaya gönderilmedi. Gönderim, imzalı derleme 
 - Ney müziği ve Ayarlar'da ayrı anahtarı; süre sesi tek düzenli kayıt. Tarayıcıda denendi, telefonda denenmedi.
 - Azerice: arayüz, 100 bölüm, bulmacalar, kategori soruları. Çok özel terimli yaklaşık 390 soru Azericede sorulmaz.
 - Sunucu iletileri, e-posta ve bildirimler Azerice kullanana Türkçe gider.
-- Bilgi Meclisi: 30 kişiye kadar canlı oda, ortak ekran, hesapsız katılım, takımlar, kendi sorularını yazma. Sunucu adımı (`20261226160000_bilgi_meclisi.sql`) canlıya uygulanmadı; `meclis_config.enabled` kapalı başlar. Davet karesi web sitesini açar: önce web sürümü yayımlanmalı.
+- Bilgi Meclisi: 30 kişiye kadar canlı oda, ortak ekran, hesapsız katılım, takımlar, kendi sorularını yazma. Sunucu adımı (`20261226160336_bilgi_meclisi.sql`) 26 Aralık 2026 onayıyla canlıya kuruldu ve açıldı. Davet karesi web sitesini açar: önce web sürümü yayımlanmalı.
 - Ödüllü reklam: soruda iki yanlışı silme, bulmacada harf ipucu (tur başına en çok 2) ve günlük ek görev (+50 XP). Reklam yoksa kart görünmez. Telefonda denenmedi.
 - Gizlilik sayfası değişti (takma ad, ipucu reklamı). Mağaza gizlilik yanıtlarına misafir takma adı ve oda cevapları eklenmeli.

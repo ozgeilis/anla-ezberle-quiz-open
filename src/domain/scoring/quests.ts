@@ -66,7 +66,7 @@ export function questDays(games: readonly GameRecord[]) {
 export const questBonus = (games: readonly GameRecord[]) =>
   questDays(games).length * QUEST_BONUS_XP;
 /** One more goal a day for those who open it: another game than the quest's. */
-export const EXTRA_QUEST_TARGET = 7;
+export const EXTRA_QUEST_TARGET = 6;
 export const extraQuestGame = (day: number) => questGame(day + 2);
 /** Days on which the extra quest was met, with the round that met it. */
 export function extraQuestDays(games: readonly GameRecord[]) {

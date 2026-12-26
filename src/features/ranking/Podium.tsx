@@ -209,7 +209,10 @@ export function Podium({
         );
         const xp = (
           <Txt
-            size={first ? 16 : 14}
+            // Five and six digits still have to fit a small phone's step.
+            size={e.xp >= 100_000 ? 12 : first && e.xp < 10_000 ? 16 : 14}
+            adjustsFontSizeToFit
+            minimumFontScale={0.8}
             weight="semibold"
             color={stacked ? theme.text : metal.ink}
             numberOfLines={1}

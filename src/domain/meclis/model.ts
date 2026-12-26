@@ -1,5 +1,5 @@
 import type { Language } from "../../localization/language";
-/** Shapes agreed with supabase/migrations/20261226160000_bilgi_meclisi.sql. */
+/** Shapes agreed with supabase/migrations/20261226160336_bilgi_meclisi.sql. */
 export type MeclisPhase =
   "lobby" | "ready" | "answer" | "reveal" | "board" | "completed" | "closed";
 export interface MeclisText {

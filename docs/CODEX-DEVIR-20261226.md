@@ -1,5 +1,9 @@
 # Codex devir talimatı — 26 Aralık 2026
 
+> **Güncelleme, 26 Aralık 2026 19.05:** Kullanıcının onayıyla migration canlıya kuruldu (`20261226160336`), işlevler
+> denenen kaynakla özet eşleşmesiyle doğrulandı ve `enabled=true` yapıldı. Ek görev hedefi 6 doğru oldu.
+> Gerçek iki cihazlı oda, Realtime ve kare kod denemesi henüz yapılmadı.
+
 Dal: `fix/journey-ui-polish-20261223` (yalnız bu dalda çalış). Önce `AGENTS.md` ve bu dosyayı oku.
 Kullanıcı Türkçe konuşur; kısa ve sade Türkçe yanıt ver.
 
@@ -35,7 +39,7 @@ iPhone 11'e aktarma ve GitHub'a push.
 ### Ödüllü reklamlar (kod yazıldı)
 
 - `HintCard.tsx`: soruda iki yanlışı siler veya harf açar; tur başına en çok 2. Reklam sırasında soru süresi durur.
-- `ExtraQuest.tsx`: günlük ek görev, 7 doğru, +50 XP. Sunucuya `quest-(gün+50000)` diye gider;
+- `ExtraQuest.tsx`: günlük ek görev, 6 doğru, +50 XP. Sunucuya `quest-(gün+50000)` diye gider;
   yürürlükteki sunucu kuralına uyar, yeni sunucu değişikliği istemez.
 - Reklam hazır değilse kart görünmez; oyun kilitlenmez.
 

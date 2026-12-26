@@ -1,5 +1,5 @@
 -- Bilgi Meclisi: one shared screen, up to 30 phones, optional guests.
--- CANDIDATE. Not applied to the hosted database; needs the owner's approval.
+-- Applied to the hosted database on 26 December 2026 with the owner's approval.
 -- Additive: existing rooms, duels, ledgers and rankings are untouched, and
 -- nothing here grants XP, so a hosted quiz can never move the ranking.
 --

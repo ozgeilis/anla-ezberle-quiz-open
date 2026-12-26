@@ -106,15 +106,15 @@ test("the extra quest pays fifty XP once a day, here and in the ranking", () => 
     assert(validRecord(game));
     return game;
   };
-  const won = round(7, noon, true),
-    lost = round(6, noon + 1000, true),
+  const won = round(6, noon, true),
+    lost = round(5, noon + 1000, true),
     plain = round(10, noon + 2000, false),
     again = round(9, noon + 3000, true);
   assert.deepEqual(extraQuestDays([lost, plain]), []);
   const games = [lost, won, plain, again];
   assert.deepEqual(extraQuestDays(games), [{ day, completedAt: noon }]);
   assert.equal(questBonus(games), 0);
-  assert.equal(rewardSummary(games), (6 + 7 + 10 + 9) * 10 + 50);
+  assert.equal(rewardSummary(games), (5 + 6 + 10 + 9) * 10 + 50);
   const rounds = soloRounds(games);
   assert.equal(
     rounds.reduce((sum, r) => sum + r[1], 0),
