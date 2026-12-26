@@ -13,7 +13,7 @@ import {
   stageActivity,
 } from "../src/domain/journey/activities";
 import { withEasyQuestions } from "../src/content/easy";
-import { playableQuestions } from "../src/content/questions";
+import { playBank } from "../src/content/play";
 import { freshJourneyQuestions } from "../src/domain/journey/fresh";
 import { journeyStage } from "../src/domain/journey/catalog";
 import { rescueQuestion } from "../src/domain/journey/rescue";
@@ -84,7 +84,16 @@ for (const [stage, misses] of [
             .nth(index)
             .click();
         }
-        if (!right && attempt < 2) await page.waitForTimeout(550);
+        if (!right && attempt < 2) {
+          await page.waitForTimeout(550);
+          assert.match(
+            await box.getByTestId("activity-tries").innerText(),
+            attempt ? /Son denemen!/ : /1 hata hakkın kaldı/,
+          );
+          await page.screenshot({
+            path: join(root, `tries-${attempt + 1}.png`),
+          });
+        }
       }
     } else if (kind === "order") {
       for (const item of orderItems(view))
@@ -119,7 +128,7 @@ for (const [stage, misses] of [
   };
   const planned = freshJourneyQuestions(
     journeyStage(stage)!,
-    withEasyQuestions(playableQuestions("prototype")),
+    withEasyQuestions(playBank("prototype")),
     JSON.parse(saved).games,
   );
   for (const [i, { id }] of planned.entries()) {
@@ -134,7 +143,7 @@ for (const [stage, misses] of [
       .getByText(`Soru ${i + 1} / 10`, { exact: true })
       .waitFor({ timeout: 60_000 });
     await page.getByText(q.question, { exact: true }).waitFor();
-    if (kind === "order" && i === 2)
+    if (kind === "order" && i === 1)
       await page.screenshot({ path: join(root, "order.png") });
     if (i === 1)
       await page.screenshot({ path: join(root, `play-${stage}.png`) });
