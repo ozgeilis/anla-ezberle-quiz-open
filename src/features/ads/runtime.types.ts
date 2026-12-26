@@ -23,6 +23,7 @@ export interface AdsRuntime {
   interstitial(
     onReady: (ready: boolean) => void,
     canLoad?: () => boolean,
+    wantsAd?: () => boolean,
   ): FullscreenAd;
   Banner: ComponentType<BannerProps>;
 }

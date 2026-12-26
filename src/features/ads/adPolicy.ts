@@ -34,6 +34,20 @@ export function parseAdPreferences(raw: string | null): AdPreferences {
       : [],
   };
 }
+/**
+ * Request an interstitial only when the next completed round can show it.
+ * iOS shows on every second saved round, so a creative fetched for an odd
+ * round would sit unused (and usually expire or be discarded): unused fills
+ * lower the show rate that AdMob reports for the unit.
+ */
+export function nextRoundMayShowInterstitial(
+  platform: string,
+  roundEndPlacement: boolean,
+  completedRounds: number,
+) {
+  if (platform === "ios") return (completedRounds + 1) % 2 === 0;
+  return roundEndPlacement || completedRounds + 1 >= 3;
+}
 export function canOfferInterstitial(input: {
   platform?: string;
   roundEndPlacement?: boolean;
