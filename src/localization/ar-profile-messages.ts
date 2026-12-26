@@ -56,7 +56,7 @@ for (const [season, name] of Object.entries(seasons))
 export const arabicProfileMessages: Texts = {
   ...(setBadges as Texts),
   "badge.stages_10.title": "التلة الأولى",
-  "badge.stages_10.description": "اجتز 10 مرحلة في الرحلة.",
+  "badge.stages_10.description": "اجتز 10 مراحل في الرحلة.",
   "badge.stages_20.title": "طريق الاكتشاف",
   "badge.stages_20.description": "اجتز 20 مرحلة في الرحلة.",
   "badge.stages_30.title": "أفق جديد",
@@ -88,7 +88,7 @@ export const arabicProfileMessages: Texts = {
   "badge.flawless_1.title": "ثلاث نجوم",
   "badge.flawless_1.description": "اجتز مرحلة واحدة بثلاث نجوم.",
   "badge.flawless_10.title": "العشر اللامعة",
-  "badge.flawless_10.description": "اجتز 10 مرحلة بثلاث نجوم.",
+  "badge.flawless_10.description": "اجتز 10 مراحل بثلاث نجوم.",
   "badge.flawless_25.title": "سيد النور",
   "badge.flawless_25.description": "اجتز 25 مرحلة بثلاث نجوم.",
   "badge.flawless_50.title": "الطريق المتقن",

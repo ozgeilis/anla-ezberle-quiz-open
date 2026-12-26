@@ -1,7 +1,9 @@
+import { arabicAppMessages } from "./ar-app-messages";
 import { arabicProfileMessages } from "./ar-profile-messages";
 import type { MessageKey } from "./messages";
 /** Arabic interface text. Missing keys fall back to English while in preview. */
 export const arabicMessages: Partial<Record<MessageKey, string>> = {
+  ...arabicAppMessages,
   ...arabicProfileMessages,
   "activity.quiz": "مسابقة",
   "activity.word": "لغز الحروف",
