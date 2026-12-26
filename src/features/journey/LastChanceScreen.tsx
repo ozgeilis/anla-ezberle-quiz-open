@@ -39,7 +39,12 @@ function LastQuestion({ game }: { game: GameRecord }) {
     { rescueResult, questionLanguage, data } = useGame();
   const [history] = useState(() => data.games);
   const question = useMemo(() => {
-    const canonical = rescueQuestion(game, history, CONTENT_CHANNEL)!;
+    const canonical = rescueQuestion(
+      game,
+      history,
+      CONTENT_CHANNEL,
+      questionLanguage,
+    )!;
     const local = localizeQuestion(canonical, questionLanguage, 74);
     const shift = hashText(game.id) % 4;
     const options = local.options.map(

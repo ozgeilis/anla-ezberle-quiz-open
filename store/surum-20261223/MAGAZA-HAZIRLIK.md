@@ -76,5 +76,8 @@ Bu klasördeki hiçbir şey mağazaya gönderilmedi. Gönderim, imzalı derleme 
 
 ### Sonraki güncelleme
 
-- Son hak düğmesi "2 Reklam İzle, Son Hakkını Al" yerine yalnız "Reklam İzle" yazacak (sahibinin kararı).
-- iPhone denemesinde ikinci ödüllü reklam gelmedi; "Reklam Hazırlanıyor…" bekledi, sonra hak ücretsiz açıldı. Öneri: ikinci reklamı birinci oynarken iste, yükleme hatasında 10 saniyeyi bekletme.
+- Son hak: düğme "Reklam İzle"; bir dokunuşla iki reklam art arda. Telefonda denenmedi.
+- Bulmacada boş kalan I/ı kutusu, hata haklarını gösteren daireler, Eşleştir ve Sırala düzeltmeleri.
+- Ney müziği ve Ayarlar'da ayrı anahtarı; süre sesi tek düzenli kayıt. Tarayıcıda denendi, telefonda denenmedi.
+- Azerice: arayüz, 100 bölüm, bulmacalar, kategori soruları. Çok özel terimli yaklaşık 390 soru Azericede sorulmaz.
+- Sunucu iletileri, e-posta ve bildirimler Azerice kullanana Türkçe gider.

@@ -251,6 +251,7 @@ try {
       await button(p, "Kabul Et").dblclick();
       await p
         .getByText("Arkadaşlık isteği kabul edildi.", { exact: true })
+        .first()
         .waitFor();
       assert.equal(f.state.friendState, "accepted");
       await button(p, "Pencereyi kapat").click();

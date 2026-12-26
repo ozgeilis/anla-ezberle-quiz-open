@@ -6,9 +6,10 @@ import { puzzles } from "../src/content/puzzles";
 import { journeyQuestion } from "../src/content/puzzles/lookup";
 import { easyQuestions } from "../src/content/easy";
 import { questions } from "../src/content/questions";
-import { createSession } from "../src/domain/game/engine";
+import { createSession, type GameRecord } from "../src/domain/game/engine";
 import { letterPuzzle, upper } from "../src/domain/journey/activities";
 import { JOURNEY_SIZE, journeyStage } from "../src/domain/journey/catalog";
+import { rescueQuestion } from "../src/domain/journey/rescue";
 import { azerbaijaniMessages } from "../src/localization/az-messages";
 import {
   deviceLanguage,
@@ -121,4 +122,25 @@ test("letter puzzles use Azerbaijani letters and capitals", () => {
   );
   assert.equal(puzzle.answer.join(""), "SƏCDƏ");
   assert(puzzle.tiles.every((tile) => /^[A-ZƏĞÇÖÜŞİI]$/u.test(tile)));
+});
+
+test("the last chance has an Azerbaijani question on every stage", () => {
+  const first = createSession("mixed", undefined, 1_800_000_000_000, {
+    journeyStage: 1,
+    timed: true,
+    language: "az",
+  });
+  for (let stage = 1; stage <= JOURNEY_SIZE; stage++) {
+    const game = {
+      ...first,
+      id: `rescue-${stage}`,
+      questionIds: journeyStage(stage)!.questionIds,
+      journey: { ...first.journey!, stage },
+      completedAt: first.startedAt,
+    } as unknown as GameRecord;
+    const question = rescueQuestion(game, [], "production", "az");
+    assert(question, `stage ${stage}`);
+    const own = localizeQuestion(question, "az", 74).question;
+    assert.doesNotMatch(own, turkish, question.id);
+  }
 });
