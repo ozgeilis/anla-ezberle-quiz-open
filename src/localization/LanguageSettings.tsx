@@ -5,7 +5,7 @@ import { Button, Icon, Tap, Txt } from "../components/ui";
 import { useLanguage } from "./LanguageProvider";
 import { useGame } from "../storage/GameProvider";
 import { useTheme } from "../theme/tokens";
-import type { Language } from "./language";
+import { languages, type Language } from "./language";
 
 /** Settings row: globe · "Dil / Language" · TR | EN segmented control. */
 export function LanguageSettings() {
@@ -15,7 +15,8 @@ export function LanguageSettings() {
   const [busy, setBusy] = useState(false);
   const notes = [
     session && t("language.roundNotice"),
-    language === "en" && !englishReleaseReady && t("language.preview"),
+    ((language === "en" && !englishReleaseReady) || language === "ar") &&
+      t("language.preview"),
   ].filter(Boolean) as string[];
   return (
     <View style={{ paddingHorizontal: 12, paddingVertical: 10, gap: 8 }}>
@@ -51,14 +52,14 @@ export function LanguageSettings() {
             borderColor: theme.border,
           }}
         >
-          {(["tr", "en"] as const).map((value: Language) => {
+          {languages.map((value: Language) => {
             const active = language === value;
             return (
               <Tap
                 key={value}
                 role="radio"
                 selected={active}
-                label={t(value === "tr" ? "language.tr" : "language.en")}
+                label={value === "ar" ? "العربية" : t(`language.${value}`)}
                 disabled={busy}
                 onPress={() => {
                   setBusy(true);

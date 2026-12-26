@@ -1,4 +1,4 @@
-import { questionById } from "../../content/questions";
+import { journeyQuestion } from "../../content/puzzles/lookup";
 import {
   gameQuestion,
   type GameContent,
@@ -15,7 +15,7 @@ export function localizedGameQuestion(
   const original = gameQuestion(game, id);
   if (language === "tr") return original;
   // An identical ID in an older bank is not evidence of identical content.
-  const canonical = game.bankVersion === 74 ? questionById.get(id) : undefined;
+  const canonical = game.bankVersion === 74 ? journeyQuestion(id) : undefined;
   const order = game.optionOrders?.[id];
   if (!original || !canonical || !order) throw new TranslationUnavailable(id);
   const translated = localizeQuestion(

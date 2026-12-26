@@ -1,0 +1,43 @@
+{
+  "mode": "built-in image_gen",
+  "prompts": [
+    [
+      "daily",
+      "Use case: stylized-concept. Production illustration for the approved İslami Quiz art direction. The reference is ONLY a visual family/material guide. New subject; retain its tactile editorial 3D rendering, fine paper/linen/matte ceramic textures, clear adult-friendly silhouette, careful studio light. Deep turquoise #075E68, measured coral #EE7059, warm yellow #F3C754, indigo #6158A8 and cream. Genuine transparent background. Clean alpha with NO glows, diffuse colored haze or background wash. All objects comfortably inside frame. No text, letters, numbers, Arabic, scripture, faces, people, cartoon eyes, mascot, plastic toy, UI, frame, gold ornamental border, jewels or gambling imagery. No mosque or foliage unless explicitly requested. Compact composition, readable when small. A sculpted cream tear-off calendar on a deep turquoise linen stand, a small warm-yellow sun medallion beside it and a short coral fabric bookmark curled at its base. Calendar page entirely blank except one indigo circular dot. Square composition, no book or compass."
+    ],
+    [
+      "progress",
+      "Use case: stylized-concept. Production illustration for the approved İslami Quiz art direction. The reference is ONLY a visual family/material guide. New subject; retain its tactile editorial 3D rendering, fine paper/linen/matte ceramic textures, clear adult-friendly silhouette, careful studio light. Deep turquoise #075E68, measured coral #EE7059, warm yellow #F3C754, indigo #6158A8 and cream. Genuine transparent background. Clean alpha with NO glows, diffuse colored haze or background wash. All objects comfortably inside frame. No text, letters, numbers, Arabic, scripture, faces, people, cartoon eyes, mascot, plastic toy, UI, frame, gold ornamental border, jewels or gambling imagery. No mosque or foliage unless explicitly requested. Compact composition, readable when small. A thoughtful learning progression still life: three cream paper steps rise gently from a turquoise closed book, a warm-yellow fabric bookmark follows the steps, and a small indigo compass sits at the top. No arrows, numerals, trophies or money. Square composition."
+    ],
+    [
+      "success",
+      "Use case: stylized-concept. Production illustration for the approved İslami Quiz art direction. The reference is ONLY a visual family/material guide. New subject; retain its tactile editorial 3D rendering, fine paper/linen/matte ceramic textures, clear adult-friendly silhouette, careful studio light. Deep turquoise #075E68, measured coral #EE7059, warm yellow #F3C754, indigo #6158A8 and cream. Genuine transparent background. Clean alpha with NO glows, diffuse colored haze or background wash. All objects comfortably inside frame. No text, letters, numbers, Arabic, scripture, faces, people, cartoon eyes, mascot, plastic toy, UI, frame, gold ornamental border, jewels or gambling imagery. No mosque or foliage unless explicitly requested. Compact composition, readable when small. A joyful grown-up achievement still life: a beautifully crafted open book with blank cream pages and turquoise binding, with a large elegant warm-yellow cloth ribbon rising in a confident arch and one coral enamel check-shaped token floating above the pages. Just a few tiny paper flecks, no glitter, generic trophy, coins or fireworks. Square composition."
+    ],
+    [
+      "encourage",
+      "Use case: stylized-concept. Production illustration for the approved İslami Quiz art direction. The reference is ONLY a visual family/material guide. New subject; retain its tactile editorial 3D rendering, fine paper/linen/matte ceramic textures, clear adult-friendly silhouette, careful studio light. Deep turquoise #075E68, measured coral #EE7059, warm yellow #F3C754, indigo #6158A8 and cream. Genuine transparent background. Clean alpha with NO glows, diffuse colored haze or background wash. All objects comfortably inside frame. No text, letters, numbers, Arabic, scripture, faces, people, cartoon eyes, mascot, plastic toy, UI, frame, gold ornamental border, jewels or gambling imagery. No mosque or foliage unless explicitly requested. Compact composition, readable when small. A calm encouraging learning still life: an open blank cream book with turquoise binding, an indigo compass resting alongside and a coral bookmark leading gently forward. Quiet positive warmth without sadness or victory confetti. This is a try-again quiz result illustration, not a failure punishment. Square composition."
+    ]
+  ],
+  "outputs": [
+    {
+      "id": "daily",
+      "generatedFilename": "exec-08ab07f2-a7ac-4ffd-aa19-c60e4270b456.png",
+      "projectFile": "assets/art/trivia/daily.png"
+    },
+    {
+      "id": "progress",
+      "generatedFilename": "exec-7f9a9917-a2a1-4eb5-9565-4667c955b9ab.png",
+      "projectFile": "assets/art/trivia/progress.png"
+    },
+    {
+      "id": "success",
+      "generatedFilename": "exec-2da573ef-4556-40b9-8b23-2d605fae5c82.png",
+      "projectFile": "assets/art/trivia/success.png"
+    },
+    {
+      "id": "encourage",
+      "generatedFilename": "exec-71a74df5-d437-4c23-b04c-acd237776e4d.png",
+      "projectFile": "assets/art/trivia/encourage.png"
+    }
+  ]
+}

@@ -1,8 +1,14 @@
+import { progressTo } from "../scripts/fixtures/journey-progress";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { badgeCatalog } from "../src/domain/achievements/catalog";
+import {
+  badgeCatalog,
+  isRetiredBadge,
+} from "../src/domain/achievements/catalog";
 import {
   achievements,
+  albumBadges,
+  longestStreak,
   nextAchievement,
 } from "../src/domain/achievements/evaluate";
 import { progress } from "../src/domain/scoring/progress";
@@ -42,15 +48,16 @@ const round = (n: number) =>
       stage: "beginner",
     }),
   );
-test("catalog has exactly 82 unique non-authority achievements with preserved legacy IDs", () => {
-  assert.equal(badgeCatalog.length, 82);
-  assert.equal(new Set(badgeCatalog.map((b) => b.id)).size, 82);
-  assert.equal(new Set(badgeCatalog.map((b) => b.title)).size, 82);
+test("catalog has exactly 112 unique non-authority achievements with preserved legacy IDs", () => {
+  assert.equal(badgeCatalog.length, 112);
+  assert.equal(new Set(badgeCatalog.map((b) => b.id)).size, 112);
+  assert.equal(new Set(badgeCatalog.map((b) => b.title)).size, 112);
   for (const [group, count] of [
     ["category", 40],
     ["seasonal", 18],
     ["general", 12],
     ["social", 12],
+    ["journey", 30],
   ] as const)
     assert.equal(badgeCatalog.filter((b) => b.group === group).length, count);
   assert.deepEqual(
@@ -290,4 +297,33 @@ test("a later saved perfect replay cannot replace an earlier low score by backda
       .goals.find((g) => g.label === "correct")!.value,
     1,
   );
+});
+
+test("journey awards follow stages, stars, activities and the longest run of days", () => {
+  const games: GameRecord[] = JSON.parse(progressTo(11)).games;
+  const find = (list: ReturnType<typeof achievements>, id: string) =>
+    list.find((b) => b.id === id)!;
+  const list = achievements(games);
+  assert(find(list, "stages_10").earned);
+  assert(!find(achievements(games.slice(0, 9)), "stages_10").earned);
+  assert.equal(find(list, "stages_20").goals[0]!.value, 10);
+  assert(find(list, "stars_15").earned && !find(list, "stars_50").earned);
+  assert(find(list, "flawless_10").earned);
+  // Journey rounds of an activity are not rounds of the home game.
+  assert.equal(find(list, "play_word").goals[0]!.value, 0);
+  const day = (n: number) => ({
+    ...round(1),
+    completedAt: 1800000000000 + n * 86_400_000,
+  });
+  assert.equal(longestStreak([]), 0);
+  assert.equal(longestStreak([0, 1, 1, 2, 5, 6].map(day)), 3);
+});
+test("subject awards leave the album unless they were already earned", () => {
+  const fresh = albumBadges(achievements([]));
+  assert.equal(fresh.length, 69);
+  assert(!fresh.some(isRetiredBadge));
+  assert(!isRetiredBadge(nextAchievement(achievements([]))!));
+  const held = albumBadges(achievements([round(3)]));
+  assert(held.some((b) => b.id === "topic_quran_bronze" && b.earned));
+  assert(!held.some((b) => b.id === "topic_quran_silver"));
 });

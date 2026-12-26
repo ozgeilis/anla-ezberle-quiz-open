@@ -1,3 +1,4 @@
+import { journeyQuestion } from "../src/content/puzzles/lookup";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
@@ -44,9 +45,7 @@ test("solo, daily, difficulty and local demo start on v74; exporters never activ
   for (const mode of ["mixed", "daily"] as const) {
     const session = createSession(mode, undefined, 1800000000000);
     assert.equal(session.bankVersion, 74);
-    assert(
-      session.questionIds.every((id) => questions.some((q) => q.id === id)),
-    );
+    assert(session.questionIds.every((id) => !!journeyQuestion(id)));
   }
   for (const difficulty of ["easy", "medium", "hard"] as const) {
     const session = createSession("mixed", undefined, 1800000000000, {
@@ -55,7 +54,7 @@ test("solo, daily, difficulty and local demo start on v74; exporters never activ
     assert.equal(session.bankVersion, 74);
     assert(
       session.questionIds.every(
-        (id) => questions.find((q) => q.id === id)!.difficulty === difficulty,
+        (id) => journeyQuestion(id)!.difficulty === difficulty,
       ),
     );
   }

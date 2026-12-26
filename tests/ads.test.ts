@@ -233,13 +233,13 @@ test("no advertising during gameplay, review, auth, rooms, deletion, intro or ba
     assert.equal(canOfferInterstitial({ ...input, preferences: p }), false);
 });
 
-test("iOS tries every second saved round before results; Android cadence is unchanged", () => {
+test("iOS tries every third saved round before results; Android cadence is unchanged", () => {
   const input = {
     ...eligible(),
     platform: "ios",
     trigger: "round-complete" as const,
     path: "/quiz",
-    completedRounds: 2,
+    completedRounds: 3,
     monotonicElapsedMs: 0,
     preferences: { ...eligible().preferences, lastPresentedAt: 1_000_000 },
   };
@@ -254,13 +254,13 @@ test("iOS tries every second saved round before results; Android cadence is unch
   );
   assert.equal(canOfferInterstitial({ ...input, playing: true }), false);
   assert.equal(canOfferInterstitial({ ...input, completedRounds: 0 }), false);
-  for (const completedRounds of [1, 3, 5])
+  for (const completedRounds of [1, 2, 4, 5])
     assert.equal(canOfferInterstitial({ ...input, completedRounds }), false);
   assert.equal(canOfferInterstitial({ ...input, platform: "android" }), false);
   assert.equal(
     canOfferInterstitial({
       ...input,
-      completedRounds: 4,
+      completedRounds: 6,
       resultId: "next-round",
     }),
     true,
@@ -398,11 +398,21 @@ test("UMP unknown/rejected/basic-storage refusal never authorize requests", asyn
     true,
   );
 });
-test("web runtime has no native SDK import and no reward API exists", () => {
+test("web runtime has no native SDK import; the rewarded ad is only ever started by the player", () => {
   const web = readFileSync("src/features/ads/runtime.web.tsx", "utf8");
   assert.equal(web.includes("react-native-google-mobile-ads"), false);
   const runtime = readFileSync("src/features/ads/runtime.native.tsx", "utf8");
-  assert.equal(runtime.includes("RewardedAd"), false);
+  // Owner decision, 23 Dec 2026: one optional rewarded ad for a last question.
+  const provider = readFileSync("src/features/ads/AdProvider.tsx", "utf8");
+  assert.match(
+    provider,
+    /adConfig\.mode === "live" && !adConfig\.rewardedUnitId/,
+    "a live build never falls back to a sample rewarded unit",
+  );
+  assert.equal(provider.match(/showRewards/g)?.length, 3);
+  const card = readFileSync("src/features/journey/LastChanceCard.tsx", "utf8");
+  assert.match(card, /onPress=\{open\}/);
+  assert.equal(card.match(/ads\.showRewards\(/g)?.length, 1);
   assert.equal(runtime.includes("sdk.TestIds.INTERSTITIAL"), true);
 });
 

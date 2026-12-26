@@ -61,6 +61,8 @@ export function Dialog({
             s.dialog,
             {
               backgroundColor: theme.card,
+              borderWidth: 2,
+              borderColor: theme.dark ? "#4C6088" : "#C3CCDF",
               maxHeight: height - insets.top - insets.bottom - 32,
             },
           ]}

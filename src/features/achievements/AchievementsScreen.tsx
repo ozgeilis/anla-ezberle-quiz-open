@@ -9,12 +9,13 @@ import { useRouter, useLocalSearchParams } from "expo-router";
 import { BackButton } from "../../components/ui/BackButton";
 import React, { useState } from "react";
 import { FlatList, View, useWindowDimensions } from "react-native";
-import { Button, Card, Dialog, TextAction, Txt } from "../../components/ui";
+import { Button, Dialog, TextAction, Txt } from "../../components/ui";
 import { SettingsButton } from "../../components/ui/SettingsButton";
 import { ProgressMeter } from "../../components/ui/visuals";
 import { useGame } from "../../storage/GameProvider";
-import { Medal } from "../../components/game/Artwork";
-import { useTheme } from "../../theme/tokens";
+import { GameIllustration } from "../../components/game/GameIllustration";
+import { homeTile } from "../../theme/palette";
+import { premiumPalette, useTheme } from "../../theme/tokens";
 import { useAchievements } from "./AchievementProvider";
 import { BadgeCard } from "./BadgeCard";
 import { BadgeArt } from "./BadgeArt";
@@ -25,6 +26,8 @@ export function AchievementsScreen() {
   const { data, updateShowcase } = useGame(),
     { badges, error, refresh } = useAchievements(),
     t = useTheme();
+  const paint = premiumPalette(t.dark),
+    violet = homeTile("violet", t.dark);
   const { badge: badgeId } = useLocalSearchParams<{ badge?: string }>();
   const { fontScale, width } = useWindowDimensions();
   const [selected, setSelected] = useState<string | null>(null),
@@ -39,6 +42,8 @@ export function AchievementsScreen() {
   const visible = [...badges].sort(
     (a, b) =>
       Number(b.earned) - Number(a.earned) ||
+      // Sets that have not opened yet wait at the end of the album.
+      Number(a.group === "seasonal") - Number(b.group === "seasonal") ||
       Number(b.fraction > 0) - Number(a.fraction > 0),
   );
   const columns = fontScale > 1.5 ? 1 : width >= 760 ? 3 : 2;
@@ -66,7 +71,7 @@ export function AchievementsScreen() {
     }
   };
   return (
-    <View style={{ flex: 1, backgroundColor: t.background }}>
+    <View style={{ flex: 1, backgroundColor: paint.canvas }}>
       <FlatList
         key={columns}
         data={visible}
@@ -79,7 +84,7 @@ export function AchievementsScreen() {
           padding: 16,
           paddingBottom: 24,
           width: "100%",
-          maxWidth: 900,
+          maxWidth: 760,
           alignSelf: "center",
           gap: 12,
         }}
@@ -91,7 +96,8 @@ export function AchievementsScreen() {
             >
               <BackButton />
               <Txt
-                size={22}
+                size={28}
+                face="display"
                 weight="bold"
                 accessibilityRole="header"
                 style={{ flex: 1 }}
@@ -100,18 +106,35 @@ export function AchievementsScreen() {
               </Txt>
               <SettingsButton />
             </View>
-            <Card style={{ gap: 8, marginBottom: 8 }}>
+            <View
+              style={{
+                gap: 18,
+                padding: 22,
+                borderRadius: 24,
+                borderWidth: 2,
+                borderColor: violet.edge,
+                backgroundColor: violet.fill,
+                overflow: "hidden",
+                marginBottom: 8,
+              }}
+            >
               <View
                 style={{ flexDirection: "row", alignItems: "center", gap: 12 }}
               >
-                <Medal size={40} />
-                <Txt size={16} weight="semibold" style={{ flex: 1 }}>
+                <GameIllustration name="progress" size={62} />
+                <Txt
+                  size={20}
+                  face="display"
+                  weight="bold"
+                  color={violet.ink}
+                  style={{ flex: 1 }}
+                >
                   {tr("badges.count", {
                     earned: earned.length,
                     total: badges.length,
                   })}
                 </Txt>
-                <Txt size={12} color={t.muted}>
+                <Txt size={18} weight="heavy" color={violet.ink}>
                   {new Intl.NumberFormat(locale, {
                     style: "percent",
                     maximumFractionDigits: 0,
@@ -123,7 +146,7 @@ export function AchievementsScreen() {
                 value={earned.length}
                 max={badges.length}
               />
-            </Card>
+            </View>
             {!!error && (
               <View>
                 <Txt accessibilityRole="alert">
@@ -140,7 +163,7 @@ export function AchievementsScreen() {
         renderItem={({ item }) => (
           <View
             style={{
-              width: (Math.min(width, 900) - 32 - 12 * (columns - 1)) / columns,
+              width: (Math.min(width, 760) - 32 - 12 * (columns - 1)) / columns,
               minWidth: 0,
             }}
           >
@@ -166,11 +189,11 @@ export function AchievementsScreen() {
           onClose={closeDetail}
         >
           <View style={{ alignItems: "center", gap: 12 }}>
-            <BadgeArt badge={badge} earned={badge.earned} size={104} />
+            <BadgeArt badge={badge} earned={badge.earned} size={132} />
             <Txt size={14} style={{ textAlign: "center" }}>
               {badgeCopy(badge, language).description}
             </Txt>
-            <Txt size={12} color={t.muted}>
+            <Txt size={13} weight="semibold" color={paint.goldInk}>
               {localizedBadgeState(badge, language).label}
             </Txt>
           </View>

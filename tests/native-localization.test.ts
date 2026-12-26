@@ -9,6 +9,7 @@ import appConfig from "../app.config";
 import base from "../app.json";
 import tr from "../src/localization/native/tr.json";
 import en from "../src/localization/native/en.json";
+import az from "../src/localization/native/az.json";
 
 const require = createRequire(join(process.cwd(), "package.json"));
 const pluginRoot = dirname(
@@ -30,6 +31,7 @@ test("installed Expo resolver separates iOS ATT/name strings from Android app na
   const locales = {
     tr: "./src/localization/native/tr.json",
     en: "./src/localization/native/en.json",
+    az: "./src/localization/native/az.json",
   };
   const ios = await getResolvedLocalesAsync(process.cwd(), locales, "ios");
   const android = await getResolvedLocalesAsync(
@@ -37,8 +39,12 @@ test("installed Expo resolver separates iOS ATT/name strings from Android app na
     locales,
     "android",
   );
-  assert.deepEqual(ios.localesMap, { tr: tr.ios, en: en.ios });
-  assert.deepEqual(android.localesMap, { tr: tr.android, en: en.android });
+  assert.deepEqual(ios.localesMap, { tr: tr.ios, en: en.ios, az: az.ios });
+  assert.deepEqual(android.localesMap, {
+    tr: tr.android,
+    en: en.android,
+    az: az.android,
+  });
   assert(!("NSUserTrackingUsageDescription" in android.localesMap.en!));
   const config = appConfig({
     config: base.expo as ExpoConfig,

@@ -2,6 +2,7 @@ import React from "react";
 import type { AdsRuntime, BannerProps } from "./runtime.types";
 import { consentDecision } from "./consent";
 import { createInterstitial, type InterstitialPort } from "./interstitial";
+import { createRewarded } from "./rewarded";
 import { createInterstitialCycle } from "./interstitialCycle";
 import { createAdInitializer } from "./initialization";
 import { adConfig } from "./adConfig";
@@ -78,7 +79,7 @@ export async function loadAdsRuntime(): Promise<AdsRuntime> {
       return { ...authorized, formPresented };
     },
     initialize,
-    interstitial(onReady, canLoad = () => true) {
+    interstitial(onReady, canLoad = () => true, wantsAd = () => true) {
       const events = {
         loaded: sdk.AdEventType.LOADED,
         opened: sdk.AdEventType.OPENED,
@@ -98,8 +99,37 @@ export async function loadAdsRuntime(): Promise<AdsRuntime> {
         };
       };
       return adConfig.roundEndPlacement
-        ? createInterstitialCycle(createPort, onReady, canLoad)
+        ? createInterstitialCycle(createPort, onReady, canLoad, wantsAd)
         : createInterstitial(createPort(), onReady);
+    },
+    rewarded(onReady, onFailed) {
+      const ad = sdk.RewardedAd.createForAdRequest(
+        adConfig.rewardedUnitId ?? sdk.TestIds.REWARDED,
+        requestOptions,
+      );
+      return createRewarded(
+        {
+          load: () => ad.load(),
+          show: () => ad.show(),
+          destroy: () => ad.removeAllListeners(),
+          listen: (event, fn) =>
+            event === "loaded"
+              ? ad.addAdEventListener(sdk.RewardedAdEventType.LOADED, fn)
+              : event === "earned"
+                ? ad.addAdEventListener(
+                    sdk.RewardedAdEventType.EARNED_REWARD,
+                    fn,
+                  )
+                : ad.addAdEventListener(
+                    event === "closed"
+                      ? sdk.AdEventType.CLOSED
+                      : sdk.AdEventType.ERROR,
+                    fn,
+                  ),
+        },
+        onReady,
+        onFailed,
+      );
     },
     Banner,
   };

@@ -8,6 +8,7 @@ import { useSound } from "../audio/SoundProvider";
 import { useAudioObservation } from "../audio/useAudioObservation";
 import { quizAudioCues } from "../audio/events";
 import { useFeedbackAdvance } from "./useFeedbackAdvance";
+import { AnswerMotion, AnswerSplash, type AnswerTone } from "./AnswerSplash";
 import { QuestionCountdown } from "./QuestionCountdown";
 import React, {
   ComponentRef,
@@ -37,9 +38,18 @@ import {
   useReducedMotion,
 } from "../../components/ui";
 import { gameQuestion } from "../../content/questions/registry";
+import {
+  questionActivity,
+  stageActivity,
+} from "../../domain/journey/activities";
+import { ActivityPill } from "../journey/ActivityPill";
+import { HintCard } from "./HintCard";
+import { HINTS_PER_ROUND, removedOptions } from "../../domain/journey/hints";
+import { ActivityAnswer } from "../journey/ActivityAnswer";
 import { useDuel } from "../../storage/DuelProvider";
 import { useGame } from "../../storage/GameProvider";
 import {
+  premiumPalette,
   colors as c,
   radius,
   shadows,
@@ -94,9 +104,11 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
   const next = () => (demo ? command("next") : solo.next());
   const abandon = () => (demo ? duel.act({ type: "cancel" }) : solo.abandon());
   const theme = useTheme();
+  const paint = premiumPalette(theme.dark);
   const reduced = useReducedMotion();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const [leave, setLeave] = useState(false);
+  const [hinted, setHinted] = useState<readonly string[]>([]);
   const disablePrevention = usePreventRemove(!!session, () => setLeave(true));
   // Each mounted demo round retains its language too; unavailable English never falls back to Turkish.
   const demoQuestionLanguage = useRoundLanguage(
@@ -175,6 +187,11 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             }),
       );
   }, [chosen, question, demo]);
+  const answered = !!chosen;
+  useEffect(() => {
+    // On small screens the revealed answer would sit under the reply panel.
+    if (answered) scroll.current?.scrollToEnd({ animated: !reduced });
+  }, [answered, reduced]);
   const goNext = async () => {
     if (!session || !chosen || finishing) return;
     if (session.cursor === 9) {
@@ -275,30 +292,56 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
         {leaveDialog}
       </View>
     );
+  const journey = demo ? undefined : session.journey;
+  const activity = journey
+    ? questionActivity(stageActivity(journey.stage), session.cursor, question)
+    : !demo && session.activity
+      ? questionActivity(session.activity, session.cursor, question)
+      : "quiz";
+  const hint = hinted.includes(question.id);
+  const removed =
+    activity === "quiz" && hint && !chosen ? removedOptions(question) : [];
+  const feedback: AnswerTone = demo
+    ? "locked"
+    : chosen?.timedOut
+      ? "timeout"
+      : chosen?.option === question.correct
+        ? "right"
+        : "wrong";
   const score =
     session.answers.filter(
       (a) => gameQuestion(session, a.questionId)?.correct === a.option,
     ).length * 100;
   return (
-    <View style={{ flex: 1, backgroundColor: theme.background }}>
+    <View style={{ flex: 1, backgroundColor: paint.canvas }}>
       <Stack.Screen options={{ gestureEnabled: false }} />
-      <View style={styles.header}>
+      <View style={[styles.header, { backgroundColor: theme.background }]}>
         <View style={s.row}>
           <IconButton
             name="chevron-left"
             label={t("quiz.leave.label")}
             onPress={() => setLeave(true)}
           />
-          <Txt
-            size={15}
-            weight="semibold"
-            numberOfLines={1}
-            style={{ flex: 1, textAlign: "center" }}
-          >
-            {demo
-              ? t("quiz.demo.player", { slot: role === "a" ? "A" : "B" })
-              : t("quiz.subtitle")}
-          </Txt>
+          <View style={{ flex: 1, minWidth: 0, paddingHorizontal: 4 }}>
+            <ActivityPill
+              activity={
+                journey
+                  ? stageActivity(journey.stage)
+                  : (!demo && session.activity) || "quiz"
+              }
+              label={
+                demo
+                  ? t("quiz.demo.player", { slot: role === "a" ? "A" : "B" })
+                  : journey
+                    ? stageActivity(journey.stage) === "quiz"
+                      ? t("journey.stage", { stage: journey.stage })
+                      : `${t("journey.stage", { stage: journey.stage })} · ${t(`activity.${stageActivity(journey.stage)}`)}`
+                    : session.activity
+                      ? t(`activity.${session.activity}`)
+                      : t("quiz.subtitle")
+              }
+            />
+          </View>
           <IconButton
             name="x"
             label={t("quiz.leave.open")}
@@ -309,7 +352,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
       <View
         style={[
           styles.progressDeck,
-          { backgroundColor: theme.card, borderColor: theme.border },
+          { backgroundColor: theme.background, borderColor: theme.border },
         ]}
       >
         <View
@@ -323,7 +366,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
           ]}
         >
           <View>
-            <Txt weight="semibold" size={14} tabular>
+            <Txt weight="bold" size={16} color={paint.onStage} tabular>
               {t("quiz.question", { number: session.cursor + 1 })}
             </Txt>
           </View>
@@ -342,7 +385,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
               }
             />
           ) : (
-            <Txt size={12} color={theme.muted}>
+            <Txt size={12} color={paint.stageMuted}>
               {t("quiz.demo")}
             </Txt>
           )}
@@ -369,7 +412,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                 key={id}
                 style={{
                   flex: 1,
-                  height: 6,
+                  height: 5,
                   borderRadius: radius.pill,
                   backgroundColor: fill,
                 }}
@@ -381,7 +424,11 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
       <ScrollView
         ref={scroll}
         style={{ flex: 1 }}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, !!chosen && styles.answered]}
+        // On short screens the right option may sit under the reply.
+        onContentSizeChange={() => {
+          if (chosen) scroll.current?.scrollToEnd({ animated: !reduced });
+        }}
       >
         {language !== questionLanguage && (
           <Txt size={12} accessibilityRole="alert">
@@ -393,158 +440,159 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
         <View
           style={[
             styles.question,
-            { backgroundColor: theme.card, borderColor: theme.border },
+            {
+              backgroundColor: theme.violetSurface,
+              borderColor: "transparent",
+            },
           ]}
         >
           <Txt
             accessibilityRole="header"
             accessibilityLiveRegion="polite"
             size={21}
-            weight="medium"
+            weight="bold"
+            face="body"
             color={theme.text}
-            style={{ lineHeight: 29, alignSelf: "stretch" }}
+            style={{ lineHeight: 31, alignSelf: "stretch" }}
           >
             {question.text}
           </Txt>
         </View>
-        <View style={{ gap: space.sm }}>
-          {question.options.map((option, i) => {
-            const correct = !demo && !!chosen && i === question.correct;
-            const wrong = !demo && !!chosen && chosen.option === i && !correct;
-            const demoSelected = demo && chosen?.option === i;
-            const background = correct
-              ? theme.successSurface
-              : wrong
-                ? theme.dangerSurface
-                : theme.card;
-            const border = correct
-              ? theme.success
-              : wrong
-                ? theme.danger
-                : demoSelected
-                  ? theme.accent
-                  : theme.border;
-            const textColor = theme.text;
-            const markInk = theme.dark ? c.navy : c.white;
-            return (
-              <Tap
-                key={`${question.id}-${i}`}
-                label={`${"ABCD"[i]}. ${option}${chosen && !demo ? (correct ? t("quiz.option.correct") : wrong ? t("quiz.option.wrong") : "") : ""}`}
-                disabled={
-                  !!chosen ||
-                  (session.timingVersion !== undefined &&
-                    session.questionOpenedAt === undefined)
-                }
-                selected={chosen?.option === i}
-                sound={false}
-                onPress={() => answer(i)}
-                style={{ opacity: 1, borderRadius: radius.md }}
-              >
-                <View
-                  style={[
-                    styles.answer,
-                    {
-                      backgroundColor: background,
-                      borderColor: border,
-                      borderWidth: correct || wrong ? 2 : 1,
-                    },
-                  ]}
+        {activity !== "quiz" ? (
+          <ActivityAnswer
+            key={question.id}
+            activity={activity}
+            question={question}
+            language={questionLanguage}
+            chosen={chosen?.option}
+            disabled={
+              session.timingVersion !== undefined &&
+              session.questionOpenedAt === undefined
+            }
+            hinted={hint}
+            onAnswer={answer}
+          />
+        ) : (
+          <View style={{ gap: space.sm }}>
+            {question.options.map((option, i) => {
+              const correct = !demo && !!chosen && i === question.correct;
+              const wrong =
+                !demo && !!chosen && chosen.option === i && !correct;
+              const demoSelected = demo && chosen?.option === i;
+              const background = correct
+                ? theme.successSurface
+                : wrong
+                  ? theme.dangerSurface
+                  : paint.paper;
+              const border = correct
+                ? theme.success
+                : wrong
+                  ? theme.danger
+                  : demoSelected
+                    ? theme.accent
+                    : paint.edge;
+              const textColor = correct ? theme.success : theme.text;
+              const markInk = theme.dark ? c.navy : c.white;
+              return (
+                <AnswerMotion
+                  key={`${question.id}-${i}`}
+                  tone={correct ? "right" : wrong ? "wrong" : null}
                 >
-                  <View
-                    style={[
-                      styles.letter,
-                      {
-                        backgroundColor: correct
-                          ? theme.success
-                          : wrong
-                            ? theme.danger
-                            : theme.panel,
-                        borderColor: correct || wrong ? border : theme.border,
-                      },
-                    ]}
+                  <Tap
+                    label={`${"ABCD"[i]}. ${option}${chosen && !demo ? (correct ? t("quiz.option.correct") : wrong ? t("quiz.option.wrong") : "") : ""}`}
+                    disabled={
+                      !!chosen ||
+                      removed.includes(i) ||
+                      (session.timingVersion !== undefined &&
+                        session.questionOpenedAt === undefined)
+                    }
+                    selected={chosen?.option === i}
+                    sound={false}
+                    onPress={() => answer(i)}
+                    style={{
+                      opacity: removed.includes(i) ? 0.18 : 1,
+                      borderRadius: 18,
+                    }}
                   >
-                    <Txt
-                      size={14}
-                      weight="semibold"
-                      color={correct || wrong ? markInk : theme.muted}
+                    <View
+                      style={[
+                        styles.answer,
+                        {
+                          backgroundColor: background,
+                          borderColor: border,
+                          borderWidth: correct || wrong ? 2 : 1,
+                        },
+                      ]}
                     >
-                      {"ABCD"[i]}
-                    </Txt>
-                  </View>
-                  <Txt
-                    size={16}
-                    weight="medium"
-                    color={textColor}
-                    style={{ flex: 1, minWidth: 0 }}
-                  >
-                    {option}
-                  </Txt>
-                  {(correct || wrong) && (
-                    <Icon
-                      name={correct ? "check-circle" : "x-circle"}
-                      color={correct ? theme.success : theme.danger}
-                      size={22}
-                    />
-                  )}
-                </View>
-              </Tap>
-            );
-          })}
-        </View>
+                      <View
+                        style={[
+                          styles.letter,
+                          {
+                            backgroundColor: correct
+                              ? theme.success
+                              : wrong
+                                ? theme.danger
+                                : theme.panel,
+                            borderColor:
+                              correct || wrong ? border : theme.panel,
+                          },
+                        ]}
+                      >
+                        <Txt
+                          size={14}
+                          weight="semibold"
+                          color={correct || wrong ? markInk : theme.muted}
+                        >
+                          {"ABCD"[i]}
+                        </Txt>
+                      </View>
+                      <Txt
+                        size={16}
+                        weight="medium"
+                        color={textColor}
+                        style={{ flex: 1, minWidth: 0 }}
+                      >
+                        {option}
+                      </Txt>
+                      {(correct || wrong) && (
+                        <Icon
+                          name={correct ? "check-circle" : "x-circle"}
+                          color={correct ? textColor : theme.danger}
+                          size={22}
+                        />
+                      )}
+                    </View>
+                  </Tap>
+                </AnswerMotion>
+              );
+            })}
+          </View>
+        )}
+        {!demo &&
+          !chosen &&
+          !hint &&
+          hinted.filter((id) => session.questionIds.includes(id)).length <
+            HINTS_PER_ROUND &&
+          (activity === "quiz" ||
+            activity === "blank" ||
+            activity === "word") && (
+            <HintCard
+              key={`hint:${question.id}`}
+              kind={activity === "word" ? "letters" : "options"}
+              clock={solo.questionClock}
+              onEarned={() => setHinted((ids) => [...ids, question.id])}
+            />
+          )}
         {demo && duel.error && (
           <Txt accessibilityRole="alert" color={c.danger}>
             {language === "tr" ? duel.error : t("quiz.error")}
           </Txt>
         )}
-        {chosen && (
-          <View
-            accessibilityLiveRegion="polite"
-            testID="answer-feedback"
-            style={{
-              marginTop: 12,
-              padding: 12,
-              borderRadius: 14,
-              backgroundColor: theme.card,
-              borderWidth: 1,
-              borderColor: theme.border,
-              flexDirection: "row",
-              gap: 8,
-              alignItems: "center",
-            }}
-          >
-            <Icon
-              name={
-                chosen.timedOut
-                  ? "clock"
-                  : chosen.option === question.correct && !demo
-                    ? "check-circle"
-                    : "info"
-              }
-              color={
-                chosen.timedOut
-                  ? theme.goldInk
-                  : !demo && chosen.option !== question.correct
-                    ? theme.danger
-                    : theme.success
-              }
-              size={20}
-            />
-            <Txt size={14} weight="semibold" style={{ flex: 1 }}>
-              {demo
-                ? t("quiz.feedback.demo")
-                : chosen.timedOut
-                  ? t("quiz.feedback.timeout")
-                  : chosen.option === question.correct
-                    ? t("quiz.feedback.correct")
-                    : t("quiz.feedback.wrong")}
-            </Txt>
-          </View>
-        )}
       </ScrollView>
       <View
         style={[
           styles.dock,
-          { backgroundColor: theme.background, borderColor: theme.border },
+          { backgroundColor: paint.canvas, borderColor: paint.edge },
         ]}
       >
         <View
@@ -576,10 +624,29 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
           </Txt>
         </View>
       </View>
+      {chosen && (
+        <AnswerSplash
+          key={`${session.id}:${session.cursor}`}
+          tone={feedback}
+          title={t(`quiz.feedback.${feedbackText[feedback]}`)}
+          points={
+            feedback === "right"
+              ? t("quiz.feedback.points", { points: 100 })
+              : undefined
+          }
+          reduced={reduced}
+        />
+      )}
       {leaveDialog}
     </View>
   );
 }
+const feedbackText = {
+  right: "correct",
+  wrong: "wrong",
+  timeout: "timeout",
+  locked: "demo",
+} as const;
 const styles = StyleSheet.create({
   header: {
     paddingHorizontal: space.md,
@@ -591,8 +658,9 @@ const styles = StyleSheet.create({
     paddingTop: space.md,
     paddingBottom: space.lg,
     marginTop: 0,
-    borderRadius: radius.lg,
-    borderWidth: 1,
+    overflow: "hidden",
+    borderRadius: 22,
+    borderWidth: 1.5,
     marginHorizontal: 16,
     marginBottom: 10,
   },
@@ -607,16 +675,20 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: 16,
-    paddingBottom: 16,
+    // The part of the reply panel that rises above the bottom bar.
+    paddingBottom: 56,
     width: "100%",
     maxWidth: 680,
     alignSelf: "center",
   },
+  answered: { paddingBottom: 84 },
   question: {
-    minHeight: 120,
-    borderRadius: radius.card,
-    borderWidth: 1,
-    padding: space.xl,
+    minHeight: 160,
+    borderRadius: 24,
+    borderWidth: 0,
+    paddingHorizontal: 20,
+    paddingVertical: 22,
+    boxShadow: "none",
     justifyContent: "center",
     marginBottom: space.lg,
   },
@@ -632,18 +704,18 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: space.md,
-    minHeight: 56,
+    minHeight: 60,
     paddingHorizontal: 12,
     paddingVertical: 12,
-    borderRadius: radius.md,
+    borderRadius: 18,
   },
   letter: {
-    width: 30,
-    minHeight: 30,
-    borderRadius: radius.pill,
+    width: 32,
+    minHeight: 32,
+    borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 1,
+    borderWidth: 1.5,
     flexShrink: 0,
   },
   explanation: {
@@ -667,7 +739,7 @@ const styles = StyleSheet.create({
     backgroundColor: c.cream,
     borderRadius: radius.sm,
     padding: space.md,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: c.creamBorder,
   },
   dock: {

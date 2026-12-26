@@ -1,9 +1,9 @@
+import { GameIllustration } from "../../components/game/GameIllustration";
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useState } from "react";
 import { Linking, View } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
-import { Avatar, Medal, Pattern } from "../../components/game/Artwork";
+import { Avatar } from "../../components/game/Artwork";
 import {
   Button,
   Card,
@@ -22,7 +22,7 @@ import { CONTENT_CHANNEL } from "../../content/questions";
 import { demoPlayers, Role, terminal } from "../../domain/duel/machine";
 import { stats } from "../../domain/game/engine";
 import { useDuel } from "../../storage/DuelProvider";
-import { colors as c, gradients, radius, useTheme } from "../../theme/tokens";
+import { colors as c, radius, useTheme } from "../../theme/tokens";
 
 export function DuelScreen() {
   const { language, t } = useLanguage();
@@ -83,25 +83,22 @@ export function DuelScreen() {
           />
         </Card>
         <Chip icon="tool">{t("demo.local")}</Chip>
-        <LinearGradient
-          colors={state === "completed" ? gradients.reward : gradients.hero}
+        <View
           style={{
             borderRadius: radius.card,
             padding: 22,
             overflow: "hidden",
             gap: 18,
+            backgroundColor: theme.violetSurface,
           }}
         >
-          <View pointerEvents="none" style={{ position: "absolute", inset: 0 }}>
-            <Pattern opacity={0.08} />
-          </View>
           {state === "completed" ? (
             <View style={{ alignItems: "center", gap: 8 }}>
-              <Medal size={122} />
+              <GameIllustration name="success" size={148} />
               <Txt
                 size={27}
                 weight="heavy"
-                color={c.gold}
+                color={theme.accent}
                 style={{ textAlign: "center" }}
               >
                 {match?.outcome?.winner === "tie"
@@ -113,31 +110,36 @@ export function DuelScreen() {
                           : t("demo.playerB"),
                     })}
               </Txt>
-              <Txt color={c.white} style={{ textAlign: "center" }}>
+              <Txt color={theme.text} style={{ textAlign: "center" }}>
                 {t("demo.resultDetail")}
               </Txt>
             </View>
           ) : (
             <>
+              <GameIllustration
+                name="social"
+                size={160}
+                style={{ height: 104, alignSelf: "center" }}
+              />
               <View style={[s.row, { justifyContent: "space-around" }]}>
                 <View style={{ alignItems: "center", gap: 8 }}>
                   <Avatar size={62} variant={1} />
-                  <Txt color={c.white} weight="bold">
+                  <Txt color={theme.text} weight="bold">
                     {t("demo.playerA")}
                   </Txt>
                 </View>
-                <Txt color={c.gold} size={27} weight="heavy">
+                <Txt color={theme.accent} size={27} weight="heavy">
                   VS
                 </Txt>
                 <View style={{ alignItems: "center", gap: 8 }}>
                   <Avatar size={62} variant={2} />
-                  <Txt color={c.white} weight="bold">
+                  <Txt color={theme.text} weight="bold">
                     {t("demo.playerB")}
                   </Txt>
                 </View>
               </View>
               <Txt
-                color={c.white}
+                color={theme.text}
                 weight="heavy"
                 size={23}
                 style={{ textAlign: "center" }}
@@ -145,7 +147,7 @@ export function DuelScreen() {
                 {t("demo.ten")}
               </Txt>
               <Txt
-                color={c.tealLight}
+                color={theme.muted}
                 size={13}
                 style={{ textAlign: "center" }}
               >
@@ -153,7 +155,7 @@ export function DuelScreen() {
               </Txt>
             </>
           )}
-        </LinearGradient>
+        </View>
         {error && (
           <Card style={{ gap: 12 }}>
             <Txt accessibilityRole="alert" color={c.danger}>

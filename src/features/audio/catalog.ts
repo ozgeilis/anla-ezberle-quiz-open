@@ -12,7 +12,12 @@ export const effectDuration = {
   levelUp: 1150,
 } as const;
 export type SoundEffect = keyof typeof effectDuration;
-export type SoundName = SoundEffect;
+/** Long tracks with a voice of their own, beside the one effect voice. */
+export const soundLoops = ["ticking", "ney"] as const;
+export type SoundLoop = (typeof soundLoops)[number];
+export type SoundName = SoundEffect | SoundLoop;
+export const isLoop = (name: SoundName): name is SoundLoop =>
+  (soundLoops as readonly string[]).includes(name);
 export const isCelebration = (name: SoundEffect) =>
   ["completed", "perfect", "badge", "levelUp"].includes(name);
 export const effectPriority = (name: SoundEffect) =>

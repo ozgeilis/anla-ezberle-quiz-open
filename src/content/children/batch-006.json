@@ -1,0 +1,1810 @@
+[
+  {
+    "id": "kids-0301",
+    "topic": "belief",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Allah'ın birliğine ve Hz. Muhammed'in elçiliğine tanıklık bildiren söze ne denir?",
+        "options": ["Kelime-i şehadet", "Kamet", "İftar", "Telbiye"],
+        "explanation": "Kelime-i şehadet, Allah'ın birliğine ve Hz. Muhammed'in O'nun kulu ve elçisi olduğuna tanıklıktır."
+      },
+      "en": {
+        "question": "What is the testimony of Allah's oneness and Muhammad's messengership called?",
+        "options": ["The Shahadah", "The Iqamah", "Iftar", "The Talbiyah"],
+        "explanation": "The Shahadah testifies to Allah's oneness and Muhammad being His servant and messenger."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://islamansiklopedisi.org.tr/kelime-i-sehadet",
+        "locator": "TDV Encyclopedia — Shahadah"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0302",
+    "topic": "belief",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Lâ ilâhe illallah sözü hangi anlama gelir?",
+        "options": [
+          "Her insan bir ilâhtır",
+          "Allah'tan başka ilâh yoktur",
+          "İbadete gerek yoktur",
+          "Allah'ın benzeri vardır"
+        ],
+        "explanation": "Bu söz, Allah'tan başka ilâh olmadığını bildirir."
+      },
+      "en": {
+        "question": "What does La ilaha illallah mean?",
+        "options": [
+          "Every person is a god",
+          "There is no god but Allah",
+          "Worship is unnecessary",
+          "Allah has an equal"
+        ],
+        "explanation": "This statement affirms that there is no god but Allah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://islamansiklopedisi.org.tr/kelime-i-tevhid",
+        "locator": "TDV Encyclopedia — Tawhid declaration"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0303",
+    "topic": "belief",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Muhammedün resûlullah sözü neyi bildirir?",
+        "options": [
+          "Muhammed'in Allah'ı yarattığını",
+          "Muhammed'in Allah'ın ortağı olduğunu",
+          "Muhammed'in Allah'ın elçisi olduğunu",
+          "Muhammed'in hiç insan olmadığını"
+        ],
+        "explanation": "Bu söz, Hz. Muhammed'in Allah'ın elçisi olduğunu anlatır."
+      },
+      "en": {
+        "question": "What does Muhammadun rasulullah affirm?",
+        "options": [
+          "Muhammad created Allah",
+          "Muhammad is Allah's partner",
+          "Muhammad is Allah's messenger",
+          "Muhammad was never human"
+        ],
+        "explanation": "It affirms that Prophet Muhammad is Allah's messenger."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/48/29",
+        "locator": "Qur'an 48:29"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0304",
+    "topic": "belief",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Allah'ın Semî‘ ismi hangi özelliğini anlatır?",
+        "options": [
+          "İşitmek için insan yardımına ihtiyaç duymasını",
+          "Bazı sözleri unutmasını",
+          "Yalnız bağıranları duymasını",
+          "Her şeyi işitmesini"
+        ],
+        "explanation": "Semî‘, Allah'ın her şeyi işittiğini anlatan ismidir."
+      },
+      "en": {
+        "question": "What does Allah's name As-Sami describe?",
+        "options": [
+          "His needing human help to hear",
+          "His forgetting some words",
+          "His hearing only people who shout",
+          "His hearing all things"
+        ],
+        "explanation": "As-Sami means the All-Hearing."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/42/11",
+        "locator": "Qur'an 42:11"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0305",
+    "topic": "belief",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Allah'ın Basîr ismi ne demektir?",
+        "options": [
+          "Her şeyi gören",
+          "Yalnız gündüz gören",
+          "Yardımla görebilen",
+          "Görmek için ışık arayan"
+        ],
+        "explanation": "Basîr, Allah'ın her şeyi gördüğünü anlatır."
+      },
+      "en": {
+        "question": "What does Allah's name Al-Basir mean?",
+        "options": [
+          "The All-Seeing",
+          "One who sees only by day",
+          "One who needs help to see",
+          "One who looks for light to see"
+        ],
+        "explanation": "Al-Basir means the All-Seeing."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/42/11",
+        "locator": "Qur'an 42:11"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0306",
+    "topic": "prayer",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Günlük namazların sırasında sabah namazını hangisi izler?",
+        "options": [
+          "İkindi namazı",
+          "Öğle namazı",
+          "Akşam namazı",
+          "Yatsı namazı"
+        ],
+        "explanation": "Günlük farz namazların sırasında sabahtan sonra öğle gelir."
+      },
+      "en": {
+        "question": "Which daily obligatory Salah comes after Fajr?",
+        "options": ["Asr", "Zuhr", "Maghrib", "Isha"],
+        "explanation": "In the order of the five daily prayers, Zuhr follows Fajr."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/muslim:612a",
+        "locator": "Sahih Muslim 612a"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0307",
+    "topic": "prayer",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Öğle ile akşam namazı arasındaki günlük namaz hangisidir?",
+        "options": ["Sabah", "Yatsı", "İkindi", "Bayram"],
+        "explanation": "İkindi namazı, öğle ile akşam namazları arasındadır."
+      },
+      "en": {
+        "question": "Which daily Salah comes between Zuhr and Maghrib?",
+        "options": ["Fajr", "Isha", "Asr", "Eid prayer"],
+        "explanation": "Asr comes between Zuhr and Maghrib."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/muslim:612a",
+        "locator": "Sahih Muslim 612a"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0308",
+    "topic": "prayer",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Akşam namazından sonra gelen günlük farz namaz hangisidir?",
+        "options": ["Öğle", "İkindi", "Cuma", "Yatsı"],
+        "explanation": "Akşam namazını yatsı namazı izler."
+      },
+      "en": {
+        "question": "Which daily obligatory Salah follows Maghrib?",
+        "options": ["Zuhr", "Asr", "Jumuah", "Isha"],
+        "explanation": "Isha follows Maghrib in the daily prayer order."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/muslim:612a",
+        "locator": "Sahih Muslim 612a"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0309",
+    "topic": "prayer",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Namazda secdeden kalkınca kısa süre nasıl durulur?",
+        "options": ["Sakince oturulur", "Koşulur", "Zıplanır", "Bağırılır"],
+        "explanation": "Secdeden sonra acele etmeden, sakin bir oturuş yapılır."
+      },
+      "en": {
+        "question": "How do we pause after rising from Sujud in Salah?",
+        "options": ["Sit calmly", "Run", "Jump", "Shout"],
+        "explanation": "After prostration, we sit calmly rather than hurry."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:757",
+        "locator": "Sahih al-Bukhari 757"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0310",
+    "topic": "prayer",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Cemaatle namazda imam rükûya gittiğinde nasıl davranırız?",
+        "options": [
+          "Onu geçmek için yarışırız",
+          "Ona uyarak rükûya gideriz",
+          "Namazı oyuna çeviririz",
+          "Bilerek ters hareket yaparız"
+        ],
+        "explanation": "Cemaatle namazda imamın hareketlerine uyar, onunla yarışmayız."
+      },
+      "en": {
+        "question": "In congregational Salah, what do we do when the Imam bows?",
+        "options": [
+          "Race to get ahead of him",
+          "Follow him into Ruku",
+          "Turn the prayer into a game",
+          "Deliberately do the opposite"
+        ],
+        "explanation": "In congregational Salah, we follow the Imam rather than race ahead."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:722",
+        "locator": "Sahih al-Bukhari 722"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0311",
+    "topic": "cleanliness",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Abdestte suyla ilk yıkanan yerlerden biri hangisidir?",
+        "options": [
+          "Ayakkabının tabanı",
+          "Saç uçları",
+          "Eller",
+          "Elbisenin eteği"
+        ],
+        "explanation": "Abdeste başlarken eller yıkanır."
+      },
+      "en": {
+        "question": "Which part is washed at the beginning of Wudu?",
+        "options": [
+          "The soles of shoes",
+          "The ends of hair",
+          "The hands",
+          "The hem of clothes"
+        ],
+        "explanation": "The hands are washed at the beginning of Wudu."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:159",
+        "locator": "Sahih al-Bukhari 159"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0312",
+    "topic": "cleanliness",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Abdestte başı mesh ederken ellerimiz nasıl olur?",
+        "options": ["Tamamen kuru", "Boyayla kaplı", "Çamurlu", "Islak"],
+        "explanation": "Başı mesh ederken ıslak eller kullanılır."
+      },
+      "en": {
+        "question": "How are our hands when wiping the head in Wudu?",
+        "options": ["Completely dry", "Covered in paint", "Muddy", "Wet"],
+        "explanation": "Wet hands are used to wipe the head in Wudu."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:159",
+        "locator": "Sahih al-Bukhari 159"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0313",
+    "topic": "cleanliness",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Ellerimizi sabunlarken parmak aralarını ne yaparız?",
+        "options": [
+          "Onları da ovalarız",
+          "Özellikle kirli bırakırız",
+          "Boyayla örteriz",
+          "Hiç su değdirmeyiz"
+        ],
+        "explanation": "El yıkarken parmak aralarını da sabunla ovalarız."
+      },
+      "en": {
+        "question": "What do we do with the spaces between our fingers when washing hands?",
+        "options": [
+          "Rub them with soap too",
+          "Deliberately leave them dirty",
+          "Cover them with paint",
+          "Never let water touch them"
+        ],
+        "explanation": "We also rub between our fingers with soap when washing hands."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://www.cdc.gov/clean-hands/about/index.html",
+        "locator": "CDC — Handwashing"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0314",
+    "topic": "cleanliness",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Ellerimizi düzenli yıkamak kimin sağlığını korumaya yardımcı olur?",
+        "options": [
+          "Yalnız oyuncakların",
+          "Hem bizim hem çevremizdekilerin",
+          "Yalnız giysilerin",
+          "Hiç kimsenin"
+        ],
+        "explanation": "El yıkamak mikropların yayılmasını azaltarak bizi ve çevremizdekileri korumaya yardımcı olur."
+      },
+      "en": {
+        "question": "Whom can regular handwashing help protect?",
+        "options": [
+          "Only toys",
+          "Ourselves and people around us",
+          "Only clothes",
+          "Nobody"
+        ],
+        "explanation": "Handwashing helps reduce the spread of germs, protecting us and people around us."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://www.unicef.org/parenting/health/how-to-teach-your-kids-handwashing",
+        "locator": "UNICEF — Handwashing for children"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0315",
+    "topic": "cleanliness",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Yiyecek ve içecek kaplarını kullanmadığımızda hangi alışkanlık öğütlenir?",
+        "options": [
+          "İçlerine çöp atmak",
+          "Bilerek kirletmek",
+          "Üstlerini örtmek",
+          "Hepsini yere dökmek"
+        ],
+        "explanation": "Peygamberimiz yiyecek ve içecek kaplarının örtülmesini öğütlemiştir."
+      },
+      "en": {
+        "question": "Which habit is taught for food and drink containers when not in use?",
+        "options": [
+          "Put rubbish into them",
+          "Make them dirty deliberately",
+          "Cover them",
+          "Pour everything onto the floor"
+        ],
+        "explanation": "Prophet Muhammad taught people to cover food and drink containers."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:5623",
+        "locator": "Sahih al-Bukhari 5623"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0316",
+    "topic": "fasting",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Birinin Kur'an okuyuşunu diğerlerinin takip ederek dinlemesine ne denir?",
+        "options": ["Tavaf", "Kamet", "Vakfe", "Mukabele"],
+        "explanation": "Mukabelede Kur'an okuyuşu takip edilir; bu gelenek Ramazan'da da yaygındır."
+      },
+      "en": {
+        "question": "What is following and listening to another person's recitation of the Qur'an called?",
+        "options": ["Tawaf", "Iqamah", "Wuquf", "Muqabalah"],
+        "explanation": "Muqabalah involves following a recitation of the Qur'an and is common in Ramadan."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://islamansiklopedisi.org.tr/mukabele--kuran",
+        "locator": "TDV Encyclopedia — Muqabalah"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0317",
+    "topic": "fasting",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Peygamberimizin Ramazan'ın son on gününde mescitte ibadete ayrılmasına ne denir?",
+        "options": ["İtikâf", "İftar", "Sa‘y", "Ezan"],
+        "explanation": "Peygamberimiz Ramazan'ın son on gününde itikâf yapardı."
+      },
+      "en": {
+        "question": "What is the worship retreat Prophet Muhammad observed in the mosque during Ramadan's last ten days called?",
+        "options": ["Itikaf", "Iftar", "Sa'i", "Adhan"],
+        "explanation": "Prophet Muhammad observed Itikaf during the last ten days of Ramadan."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:2026",
+        "locator": "Sahih al-Bukhari 2026"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0318",
+    "topic": "fasting",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Hicrî takvimde Ramazan'dan sonra hangi ay gelir?",
+        "options": ["Muharrem", "Şevval", "Recep", "Şaban"],
+        "explanation": "Ramazan dokuzuncu, onu izleyen Şevval ise onuncu aydır."
+      },
+      "en": {
+        "question": "Which Hijri month follows Ramadan?",
+        "options": ["Muharram", "Shawwal", "Rajab", "Shaban"],
+        "explanation": "Ramadan is the ninth month, followed by Shawwal, the tenth."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://islamansiklopedisi.org.tr/sevval",
+        "locator": "TDV Encyclopedia — Shawwal"
+      },
+      {
+        "url": "https://islamansiklopedisi.org.tr/ramazan",
+        "locator": "TDV Encyclopedia — Ramadan"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0319",
+    "topic": "fasting",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Gönüllü oruçla ilgili hadiste Peygamberimiz doğduğu gün olarak hangi günü belirtmiştir?",
+        "options": ["Salı", "Çarşamba", "Pazartesi", "Cuma"],
+        "explanation": "Hadiste Peygamberimiz pazartesi gününü doğduğu gün olarak belirtir."
+      },
+      "en": {
+        "question": "In a hadith about voluntary fasting, which day did Prophet Muhammad identify as the day he was born?",
+        "options": ["Tuesday", "Wednesday", "Monday", "Friday"],
+        "explanation": "In the hadith, Prophet Muhammad identifies Monday as the day of his birth."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/muslim:1162e",
+        "locator": "Sahih Muslim 1162e"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0320",
+    "topic": "fasting",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "İbadet ederken bedenimizin dinlenme ihtiyacını ne yapmalıyız?",
+        "options": [
+          "Her zaman yok saymalıyız",
+          "Hiç uyumamaya çalışmalıyız",
+          "Sağlığımızı bilerek bozmalıyız",
+          "Onu da gözetmeliyiz"
+        ],
+        "explanation": "Peygamberimiz bedenin ve ailenin haklarının da gözetilmesini onaylamıştır."
+      },
+      "en": {
+        "question": "What should we do about our body's need for rest while practising worship?",
+        "options": [
+          "Always ignore it",
+          "Try never to sleep",
+          "Deliberately harm our health",
+          "Respect that need too"
+        ],
+        "explanation": "Prophet Muhammad affirmed that the rights of one's body and family must also be respected."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:1968",
+        "locator": "Sahih al-Bukhari 1968"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0321",
+    "topic": "worship",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Dinen sorumlu kişilerden yapılması kesin olarak istenen davranışa ne denir?",
+        "options": ["Farz", "Haram", "İsraf", "Gıybet"],
+        "explanation": "Farz, dinen yapılması kesin olarak istenen davranıştır."
+      },
+      "en": {
+        "question": "What is an act that religion definitively requires of those accountable called?",
+        "options": ["Fard", "Haram", "Wastefulness", "Backbiting"],
+        "explanation": "Fard is an act definitively required of those who are religiously accountable."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://islamansiklopedisi.org.tr/farz",
+        "locator": "TDV Encyclopedia — Fard"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0322",
+    "topic": "worship",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Peygamberimizin söz, davranış ve onaylarının ortak adı nedir?",
+        "options": ["İftar", "Sünnet", "Minare", "Mushaf"],
+        "explanation": "Bu anlamıyla sünnet, Peygamberimizin sözlerini, davranışlarını ve onaylarını anlatır."
+      },
+      "en": {
+        "question": "What is the collective term for Prophet Muhammad's sayings, actions and approvals?",
+        "options": ["Iftar", "Sunnah", "Minaret", "Mushaf"],
+        "explanation": "In this sense, Sunnah refers to Prophet Muhammad's sayings, actions and approvals."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://islamansiklopedisi.org.tr/sunnet--peygamber",
+        "locator": "TDV Encyclopedia — Sunnah"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0323",
+    "topic": "worship",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Dinen yapılmasına izin verilen davranış için hangi söz kullanılır?",
+        "options": ["Haram", "Gıybet", "Helâl", "İftira"],
+        "explanation": "Helâl, dinen izin verilen demektir."
+      },
+      "en": {
+        "question": "Which word describes something permitted in religion?",
+        "options": ["Haram", "Backbiting", "Halal", "Slander"],
+        "explanation": "Halal means religiously permitted."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://islamansiklopedisi.org.tr/helal",
+        "locator": "TDV Encyclopedia — Halal"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0324",
+    "topic": "worship",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Dinin yapılmasını yasakladığı davranışa ne denir?",
+        "options": ["Helâl", "İkram", "Teşekkür", "Haram"],
+        "explanation": "Haram, dinin yapılmasını yasakladığı davranıştır."
+      },
+      "en": {
+        "question": "What is an act prohibited by religion called?",
+        "options": ["Halal", "Hospitality", "Gratitude", "Haram"],
+        "explanation": "Haram means religiously prohibited."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://islamansiklopedisi.org.tr/haram",
+        "locator": "TDV Encyclopedia — Haram"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0325",
+    "topic": "worship",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "İnsanlara yararı sürerken sevabı devam eden hayra ne denir?",
+        "options": ["Sadaka-i câriye", "Gıybet", "Kibir", "İsraf"],
+        "explanation": "Sadaka-i câriye, insanlara faydası sürüp sevabı devam eden hayırdır."
+      },
+      "en": {
+        "question": "What is charity whose benefit and reward continue called?",
+        "options": [
+          "Sadaqah jariyah",
+          "Backbiting",
+          "Arrogance",
+          "Wastefulness"
+        ],
+        "explanation": "Sadaqah jariyah is ongoing charity whose benefit and reward continue."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/muslim:1631",
+        "locator": "Sahih Muslim 1631"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0326",
+    "topic": "prophet",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "İlk müezzin olarak tanınan sahabi kimdir?",
+        "options": ["Hz. Ebû Bekir", "Hz. Bilâl", "Hz. Ömer", "Hz. Osman"],
+        "explanation": "Hz. Bilâl, ilk müezzin olarak tanınır."
+      },
+      "en": {
+        "question": "Which companion is known as the first Muezzin?",
+        "options": ["Abu Bakr", "Bilal", "Umar", "Uthman"],
+        "explanation": "Bilal is known as the first Muezzin."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://islamansiklopedisi.org.tr/muezzin",
+        "locator": "TDV Encyclopedia — Muezzin"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0327",
+    "topic": "prophet",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Peygamberimiz hangi işi yaptığını anlatmıştır?",
+        "options": [
+          "Gemi kaptanlığı",
+          "Marangozluk",
+          "Koyun çobanlığı",
+          "Zırh ustalığı"
+        ],
+        "explanation": "Peygamberimiz Mekkelilerin koyunlarına çobanlık yaptığını anlatmıştır."
+      },
+      "en": {
+        "question": "Which work did Prophet Muhammad say he had done?",
+        "options": [
+          "Captaining a ship",
+          "Carpentry",
+          "Herding sheep",
+          "Making armour"
+        ],
+        "explanation": "Prophet Muhammad described tending sheep for the people of Makkah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:2262",
+        "locator": "Sahih al-Bukhari 2262"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0328",
+    "topic": "prophet",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Peygamberimiz namazda bir çocuğun ağladığını duyunca ne yapabildiğini anlatmıştır?",
+        "options": [
+          "Çocuğa bağırmak",
+          "Aileyi küçük düşürmek",
+          "Bilerek daha da uzatmak",
+          "Annesi zorlanmasın diye namazı kısa tutmak"
+        ],
+        "explanation": "Peygamberimiz çocuğun annesi sıkıntı çekmesin diye namazı kısa tutabildiğini anlatmıştır."
+      },
+      "en": {
+        "question": "What did Prophet Muhammad describe doing when he heard a child crying during Salah?",
+        "options": [
+          "Shout at the child",
+          "Humiliate the family",
+          "Deliberately make the prayer longer",
+          "Shorten the prayer to avoid troubling the mother"
+        ],
+        "explanation": "He described shortening Salah so the child's mother would not be troubled."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:707",
+        "locator": "Sahih al-Bukhari 707"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0329",
+    "topic": "prophet",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Peygamberimizin yanında çocuk yaşta bulunup ondan güzel davranışlar öğrenen sahabilerden biri kimdir?",
+        "options": [
+          "Enes bin Malik",
+          "Ebû Bekir",
+          "Ömer bin Hattab",
+          "Osman bin Affan"
+        ],
+        "explanation": "Enes bin Malik, çocuk yaşlardan itibaren Peygamberimizin yanında bulunmuştur."
+      },
+      "en": {
+        "question": "Which companion spent time with Prophet Muhammad from childhood and learned from him?",
+        "options": [
+          "Anas ibn Malik",
+          "Abu Bakr",
+          "Umar ibn al-Khattab",
+          "Uthman ibn Affan"
+        ],
+        "explanation": "Anas ibn Malik spent time with Prophet Muhammad from childhood."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/muslim:2309a",
+        "locator": "Sahih Muslim 2309a"
+      },
+      {
+        "url": "https://islamansiklopedisi.org.tr/enes-b-malik",
+        "locator": "TDV Encyclopedia — Anas ibn Malik"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0330",
+    "topic": "prophet",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Peygamberimize ve Mekke'den gelen muhacirlere yardım eden Medineli Müslümanlara ne denir?",
+        "options": ["Muhacir", "Ensar", "Havari", "Müezzin"],
+        "explanation": "Ensar, Medine'de Peygamberimize ve muhacirlere yardım eden Müslümanlardır."
+      },
+      "en": {
+        "question": "What are the Muslims of Madinah who helped the Prophet and the migrants called?",
+        "options": [
+          "The Muhajirun",
+          "The Ansar",
+          "The disciples",
+          "The Muezzins"
+        ],
+        "explanation": "The Ansar were the Muslims of Madinah who helped the Prophet and the migrants."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://islamansiklopedisi.org.tr/ensar",
+        "locator": "TDV Encyclopedia — Ansar"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0331",
+    "topic": "prophets",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Hz. Yunus duasında yaptığı yanlışa karşı nasıl davranmıştır?",
+        "options": [
+          "Yanlışını övmüştür",
+          "Herkese hakaret etmiştir",
+          "Yanlışını kabul edip Allah'a yönelmiştir",
+          "Hiçbir şeyi düzeltmek istememiştir"
+        ],
+        "explanation": "Hz. Yunus duasında yanlışını kabul ederek Allah'a yönelmiştir."
+      },
+      "en": {
+        "question": "How did Prophet Yunus respond to his wrongdoing in his supplication?",
+        "options": [
+          "He praised it",
+          "He insulted everyone",
+          "He acknowledged it and turned to Allah",
+          "He refused to put anything right"
+        ],
+        "explanation": "Yunus acknowledged his wrongdoing and turned to Allah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/21/87",
+        "locator": "Qur'an 21:87"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0332",
+    "topic": "prophets",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Hz. Musa görevine başlarken Allah'tan ne dilemiştir?",
+        "options": [
+          "İnsanları aldatmayı",
+          "Yalanın yayılmasını",
+          "İyiliğin engellenmesini",
+          "İşinin kolaylaştırılmasını"
+        ],
+        "explanation": "Hz. Musa, Allah'tan işini kolaylaştırmasını dilemiştir."
+      },
+      "en": {
+        "question": "What did Prophet Musa ask Allah for as he began his task?",
+        "options": [
+          "Help in deceiving people",
+          "The spread of lies",
+          "The prevention of good",
+          "Ease in carrying out his task"
+        ],
+        "explanation": "Musa asked Allah to make his task easy."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/20/26",
+        "locator": "Qur'an 20:25-26"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0333",
+    "topic": "prophets",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Hz. İbrahim kendisi ve çocukları için hangi ibadeti sürdürebilmeyi dilemiştir?",
+        "options": ["Namazı", "İsrafı", "Gıybeti", "Hileyi"],
+        "explanation": "Hz. İbrahim, kendisinin ve soyundan gelenlerin namazı sürdürmesini dilemiştir."
+      },
+      "en": {
+        "question": "Which worship did Prophet Ibrahim ask that he and his descendants keep up?",
+        "options": ["Salah", "Wastefulness", "Backbiting", "Cheating"],
+        "explanation": "Ibrahim asked that he and his descendants keep up Salah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/14/40",
+        "locator": "Qur'an 14:40"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0334",
+    "topic": "prophets",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Hz. Yusuf kardeşlerine kavuştuğunda nasıl bir tutum göstermiştir?",
+        "options": [
+          "Sürekli hakaret etmiştir",
+          "Bağışlayıcı davranmıştır",
+          "Onlarla alay etmiştir",
+          "Yalnız intikam istemiştir"
+        ],
+        "explanation": "Hz. Yusuf kardeşlerine bağışlayıcı davranmış ve onlar için Allah'tan af dilemiştir."
+      },
+      "en": {
+        "question": "How did Prophet Yusuf respond when reunited with his brothers?",
+        "options": [
+          "With constant insults",
+          "With forgiveness",
+          "With mockery",
+          "Only with a wish for revenge"
+        ],
+        "explanation": "Yusuf forgave his brothers and asked Allah to forgive them."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/12/92",
+        "locator": "Qur'an 12:92"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0335",
+    "topic": "prophets",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Kur'an'da Hz. Âdem ve eşinin yerleştirildiği yer nasıl adlandırılır?",
+        "options": ["Mekke", "Arafat", "Cennet", "Mina"],
+        "explanation": "Kur'an, Hz. Âdem ve eşinin cennete yerleştirildiğini anlatır."
+      },
+      "en": {
+        "question": "What does the Qur'an call the place where Adam and his wife were told to live?",
+        "options": ["Makkah", "Arafat", "Paradise", "Mina"],
+        "explanation": "The Qur'an describes Adam and his wife dwelling in Paradise."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/2/35",
+        "locator": "Qur'an 2:35"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0336",
+    "topic": "manners",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Arkadaşımız sınavda kopya çekmesine yardım etmemizi isterse hangi seçim doğrudur?",
+        "options": [
+          "Kopyayı saklamak",
+          "Başkasının cevabını çalmak",
+          "Öğretmene yalan söylemek",
+          "Kopyaya yardım etmeyip dürüst çalışmayı önermek"
+        ],
+        "explanation": "İyilikte yardımlaşırız; yanlış bir işe yardım etmeyiz."
+      },
+      "en": {
+        "question": "What should we do if a friend asks us to help them cheat in a test?",
+        "options": [
+          "Hide the cheating",
+          "Steal someone else's answer",
+          "Lie to the teacher",
+          "Refuse to help cheat and suggest honest study"
+        ],
+        "explanation": "We help one another in good, rather than help with wrongdoing."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/5/2",
+        "locator": "Qur'an 5:2"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0337",
+    "topic": "manners",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Bir arkadaşımızın fotoğrafını paylaşmadan önce ne yapmalıyız?",
+        "options": [
+          "İznini istemeliyiz",
+          "Onu utandıracak şekilde hemen paylaşmalıyız",
+          "İzin vermemesini yok saymalıyız",
+          "Gizlice herkese göndermeliyiz"
+        ],
+        "explanation": "Başkalarının mahremiyetine saygı duyar, fotoğrafını izinsiz paylaşmayız."
+      },
+      "en": {
+        "question": "What should we do before sharing a friend's photo?",
+        "options": [
+          "Ask their permission",
+          "Share it immediately to embarrass them",
+          "Ignore their refusal",
+          "Secretly send it to everyone"
+        ],
+        "explanation": "We respect other people's privacy and do not share their photos without permission."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/49/12",
+        "locator": "Qur'an 49:12"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0338",
+    "topic": "manners",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Kendini başkalarından üstün görmeyip insanları küçümsememeye ne denir?",
+        "options": ["Kibir", "Tevazu", "İftira", "İsraf"],
+        "explanation": "Tevazu, kendini üstün görmeden alçak gönüllü davranmaktır."
+      },
+      "en": {
+        "question": "What is not considering oneself superior to others called?",
+        "options": ["Arrogance", "Humility", "Slander", "Wastefulness"],
+        "explanation": "Humility means not looking down on others or considering oneself superior."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/31/18",
+        "locator": "Qur'an 31:18"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0339",
+    "topic": "manners",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Boş bir odanın ışıklarını gereksiz yere açık bırakmak neye örnektir?",
+        "options": ["Cömertliğe", "Teşekküre", "İsrafa", "Temizliğe"],
+        "explanation": "Gereksiz yere kaynak tüketmek israftır; enerjiye de özen gösteririz."
+      },
+      "en": {
+        "question": "What is leaving lights on unnecessarily in an empty room an example of?",
+        "options": ["Generosity", "Gratitude", "Wastefulness", "Cleanliness"],
+        "explanation": "Using resources unnecessarily is wasteful, so we take care with energy too."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/17/26",
+        "locator": "Qur'an 17:26"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0340",
+    "topic": "manners",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Yeterli bilgi olmadan arkadaşımızı suçlamak yerine hangi davranış uygundur?",
+        "options": [
+          "Her şüpheyi kesin bilgi saymak",
+          "Suçlamayı hemen herkese yaymak",
+          "Arkadaşımıza hakaret etmek",
+          "Önce doğruyu güvenli biçimde öğrenmeye çalışmak"
+        ],
+        "explanation": "Yeterli bilgi olmadan kötü zanla suçlamayız; gerekiyorsa güvenilir bir yetişkinden yardım isteriz."
+      },
+      "en": {
+        "question": "What should we do instead of accusing a friend without enough information?",
+        "options": [
+          "Treat every suspicion as certain fact",
+          "Spread the accusation immediately",
+          "Insult our friend",
+          "Try to find out the truth safely first"
+        ],
+        "explanation": "We do not accuse people on unfounded suspicion; we ask a trusted adult for help when needed."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/49/12",
+        "locator": "Qur'an 49:12"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0341",
+    "topic": "quran",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Kur'an'ı tertil ile okumak nasıl okumaktır?",
+        "options": [
+          "Acele etmeden, açık ve ölçülü okumak",
+          "Kelimeleri atlayarak okumak",
+          "Harfleri bilerek karıştırmak",
+          "Yalnız hız yarışı yapmak"
+        ],
+        "explanation": "Tertil, Kur'an'ı açık, ölçülü ve özenli okumaktır."
+      },
+      "en": {
+        "question": "What does reciting the Qur'an with Tartil mean?",
+        "options": [
+          "Reciting clearly and at a measured pace",
+          "Skipping words",
+          "Deliberately mixing up letters",
+          "Only racing for speed"
+        ],
+        "explanation": "Tartil is clear, careful and measured recitation of the Qur'an."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/73/4",
+        "locator": "Qur'an 73:4"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0342",
+    "topic": "quran",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Kur'an'ın anlamını başka bir dilde anlatan çeviriye Türkçede ne denir?",
+        "options": ["Minber", "Meal", "Kamet", "Rekât"],
+        "explanation": "Meal, Kur'an'ın anlamını başka bir dile aktaran çeviriyi anlatır."
+      },
+      "en": {
+        "question": "Which Turkish term is used for a translation of the Qur'an's meanings?",
+        "options": ["Minbar", "Meal", "Iqamah", "Rakah"],
+        "explanation": "Meal is the Turkish term for a translation of the Qur'an's meanings."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://islamansiklopedisi.org.tr/meal",
+        "locator": "TDV Encyclopedia — Translation of meanings"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0343",
+    "topic": "quran",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Kur'an ayetlerinin anlamını açıklayıp yorumlayan çalışmaya ne denir?",
+        "options": ["İftar", "Ezan", "Tefsir", "Tavaf"],
+        "explanation": "Tefsir, Kur'an ayetlerini açıklamayı ve yorumlamayı amaçlar."
+      },
+      "en": {
+        "question": "What is an explanation and interpretation of Qur'anic verses called?",
+        "options": ["Iftar", "Adhan", "Tafsir", "Tawaf"],
+        "explanation": "Tafsir explains and interprets Qur'anic verses."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://islamansiklopedisi.org.tr/tefsir",
+        "locator": "TDV Encyclopedia — Tafsir"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0344",
+    "topic": "quran",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Bismillâhirrahmânirrahîm cümlesinin adı nedir?",
+        "options": ["Kamet", "Telbiye", "Hutbe", "Besmele"],
+        "explanation": "Bismillâhirrahmânirrahîm cümlesine besmele denir."
+      },
+      "en": {
+        "question": "What is the phrase Bismillahir-Rahmanir-Rahim called?",
+        "options": [
+          "The Iqamah",
+          "The Talbiyah",
+          "The Khutbah",
+          "The Basmalah"
+        ],
+        "explanation": "Bismillahir-Rahmanir-Rahim is known as the Basmalah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://islamansiklopedisi.org.tr/besmele",
+        "locator": "TDV Encyclopedia — Basmalah"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0345",
+    "topic": "quran",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Kur'an'ın en uzun suresi hangisidir?",
+        "options": ["Bakara", "İhlâs", "Felak", "Nâs"],
+        "explanation": "Bakara, Kur'an'ın en uzun suresidir."
+      },
+      "en": {
+        "question": "Which is the longest surah in the Qur'an?",
+        "options": ["Al-Baqarah", "Al-Ikhlas", "Al-Falaq", "An-Nas"],
+        "explanation": "Al-Baqarah is the longest surah in the Qur'an."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://islamansiklopedisi.org.tr/bakara-suresi",
+        "locator": "TDV Encyclopedia — Al-Baqarah"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0346",
+    "topic": "daily",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Yemek yiyip içtikten sonra Allah'a hamdetmek için hangi sözü söyleriz?",
+        "options": [
+          "İyi yolculuklar",
+          "Elhamdülillâh",
+          "Günaydın",
+          "Hoş geldiniz"
+        ],
+        "explanation": "Yemekten sonra Elhamdülillâh diyerek Allah'a hamdederiz."
+      },
+      "en": {
+        "question": "What do we say to praise Allah after eating and drinking?",
+        "options": [
+          "Have a good journey",
+          "Alhamdulillah",
+          "Good morning",
+          "Welcome"
+        ],
+        "explanation": "We praise Allah after eating and drinking by saying Alhamdulillah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/muslim:2734a",
+        "locator": "Sahih Muslim 2734a"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0347",
+    "topic": "daily",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Peygamberimizin yolculuk duasında ne istenir?",
+        "options": [
+          "Başkalarının zarar görmesi",
+          "Yolcuların aldatılması",
+          "Yolculukta iyilik ve kolaylık",
+          "İnsanlarla kavga etmek"
+        ],
+        "explanation": "Yolculuk duasında Allah'tan iyilik ve yolculuğun kolaylaşması istenir."
+      },
+      "en": {
+        "question": "What is asked for in Prophet Muhammad's travel supplication?",
+        "options": [
+          "Harm to other people",
+          "Deceiving travellers",
+          "Goodness and ease on the journey",
+          "Fighting with people"
+        ],
+        "explanation": "The travel supplication asks Allah for goodness and ease on the journey."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/muslim:1342",
+        "locator": "Sahih Muslim 1342"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0348",
+    "topic": "daily",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Evde birinin özel alanına girmeden önce hangi davranış uygundur?",
+        "options": [
+          "Kapıyı zorlamak",
+          "Gizlice fotoğraf çekmek",
+          "İzin verilmemesini yok saymak",
+          "İzin istemek"
+        ],
+        "explanation": "Evde de birbirimizin özel alanına saygı gösteririz."
+      },
+      "en": {
+        "question": "What is appropriate before entering someone's private space at home?",
+        "options": [
+          "Force the door",
+          "Secretly take photos",
+          "Ignore a refusal",
+          "Ask permission"
+        ],
+        "explanation": "We respect one another's private space at home too."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/24/58",
+        "locator": "Qur'an 24:58"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0349",
+    "topic": "daily",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Gelecekte yapacağımız iyi bir iş için Allah dilerse anlamında ne deriz?",
+        "options": ["İnşallah", "Elveda", "Günaydın", "Hoş geldin"],
+        "explanation": "İnşallah, Allah dilerse demektir."
+      },
+      "en": {
+        "question": "What do we say to mean if Allah wills about a good future plan?",
+        "options": ["InshaAllah", "Farewell", "Good morning", "Welcome"],
+        "explanation": "InshaAllah means if Allah wills."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/18/24",
+        "locator": "Qur'an 18:23-24"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0350",
+    "topic": "daily",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Gördüğümüz bir güzellik için Allah'ın dilemesini hatırlatan hangi sözü kullanırız?",
+        "options": ["İyi geceler", "Maşallah", "Güle güle", "Günaydın"],
+        "explanation": "Maşallah, Allah'ın dilediği olmuştur anlamını taşır."
+      },
+      "en": {
+        "question": "Which expression recalls Allah's will when we appreciate something good?",
+        "options": ["Good night", "MashaAllah", "Goodbye", "Good morning"],
+        "explanation": "MashaAllah means this is what Allah has willed."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/18/39",
+        "locator": "Qur'an 18:39"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  }
+]

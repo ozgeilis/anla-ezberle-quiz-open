@@ -3,13 +3,19 @@ import type { FullscreenAd } from "./runtime.types";
 
 export const INTERSTITIAL_LOAD_TIMEOUT_MS = 30_000;
 export const INTERSTITIAL_OPEN_TIMEOUT_MS = 10_000;
+// Google interstitials expire after one hour. Retire a held creative a little
+// earlier, so a later show never spends an impression attempt on an expired ad.
+export const INTERSTITIAL_TTL_MS = 55 * 60_000;
 
-// iOS: each attempt owns a fresh SDK object. A dismissed creative is never
+// Production: each attempt owns a fresh SDK object. A dismissed creative is never
 // reused, and late events from retired objects cannot change the next attempt.
 export function createInterstitialCycle(
   createPort: () => InterstitialPort,
   onReady: (ready: boolean) => void,
   canLoad: () => boolean,
+  // Load-only gate: false while no upcoming round can show the ad.
+  wantsAd: () => boolean = () => true,
+  now: () => number = Date.now,
 ): FullscreenAd {
   let port: InterstitialPort | null = null;
   let subscriptions: (() => void)[] = [];
@@ -18,6 +24,7 @@ export function createInterstitialCycle(
     showing = false,
     opened = false,
     disposed = false;
+  let loadedAt = 0;
   let complete: ((shown: boolean) => void) | null = null;
   let deadline: ReturnType<typeof setTimeout> | undefined;
   function clearDeadline() {
@@ -44,8 +51,13 @@ export function createInterstitialCycle(
     // The provider rechecks consent generation, foreground, route and quiz.
     if (preload && !disposed) queueMicrotask(load);
   }
+  function expired() {
+    return ready && now() - loadedAt >= INTERSTITIAL_TTL_MS;
+  }
   function load() {
-    if (disposed || showing || ready || loading || !canLoad()) return;
+    if (expired()) retire(false);
+    if (disposed || showing || ready || loading || !canLoad() || !wantsAd())
+      return;
     loading = true;
     try {
       const next = createPort();
@@ -65,6 +77,7 @@ export function createInterstitialCycle(
         clearDeadline();
         loading = false;
         ready = true;
+        loadedAt = now();
         onReady(true);
       });
       listen("opened", () => {
@@ -85,6 +98,7 @@ export function createInterstitialCycle(
   return {
     load,
     show() {
+      if (expired()) retire(false);
       if (disposed || !ready || showing || !port || !canLoad())
         return Promise.resolve(false);
       const current = port;

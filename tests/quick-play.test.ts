@@ -1,10 +1,8 @@
+import { playBank } from "../src/content/play";
+import { journeyQuestion } from "../src/content/puzzles/lookup";
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-  questions,
-  questionById,
-  BANK_VERSION,
-} from "../src/content/questions";
+import { questions, BANK_VERSION } from "../src/content/questions";
 import { questionsV73 } from "../src/content/questions/questions-v73";
 import { quickPlayCounts } from "../src/domain/game/quick-play";
 import { getXpRangeForLevel } from "../src/domain/scoring/levels";
@@ -66,17 +64,17 @@ const countsOf = (ids: readonly string[]) =>
   Object.fromEntries(
     (["easy", "medium", "hard"] as const).map((d) => [
       d,
-      ids.filter((id) => questionById.get(id)!.difficulty === d).length,
+      ids.filter((id) => journeyQuestion(id)!.difficulty === d).length,
     ]),
   );
 function assertIndependent(ids: readonly string[]) {
   assert.equal(ids.length, 10);
   assert.equal(new Set(ids).size, 10);
   assert.equal(
-    new Set(ids.map((id) => questionById.get(id)!.categoryId)).size,
+    new Set(ids.map((id) => journeyQuestion(id)!.categoryId)).size,
     4,
   );
-  const keys = ids.flatMap((id) => selectionConceptKeys(questionById.get(id)!));
+  const keys = ids.flatMap((id) => selectionConceptKeys(journeyQuestion(id)!));
   assert.equal(keys.length, new Set(keys).size);
 }
 
@@ -122,7 +120,7 @@ test("one-tap quick play needs no category and mixes four v74 categories with th
     assert.ok(session.questionIds.every((id) => !seen.has(id)));
     const rank = { easy: 0, medium: 1, hard: 2 };
     const sequence = session.questionIds.map(
-      (id) => rank[questionById.get(id)!.difficulty],
+      (id) => rank[journeyQuestion(id)!.difficulty],
     );
     assert.deepEqual(sequence, [...sequence].sort());
     assert.equal(JSON.stringify(history), before);
@@ -203,16 +201,16 @@ test("quick selector fails closed on a missing category, duplicates or exhaustio
   );
   const history = historyWithXp(1000);
   const exhausted = [
-    { ...history[0]!, questionIds: questions.map((q) => q.id) },
+    { ...history[0]!, questionIds: playBank().map((q) => q.id) },
   ];
-  assert.throws(
-    () =>
-      createSession("mixed", undefined, at, {
-        quickPlay: true,
-        history: exhausted,
-      }),
-    /yeni soru kalmadı/,
-  );
+  // Owner decision, 23 Dec 2026: a finished bank never blocks Quick Play. The
+  // round is marked as a replay, so it earns no XP twice.
+  const again = createSession("mixed", undefined, at, {
+    quickPlay: true,
+    history: exhausted,
+  });
+  assert.equal(again.replay, true);
+  assert.equal(new Set(again.questionIds).size, 10);
 });
 
 test("final targeted review retains 3000 IDs and all reviewed keys; only evidence-backed options and difficulty are refined", () => {
@@ -220,7 +218,7 @@ test("final targeted review retains 3000 IDs and all reviewed keys; only evidenc
   assert.equal(new Set(review.sampleIds).size, 56);
   assert.equal(review.targetedChanges.length, 8);
   for (const item of review.targetedChanges) {
-    const q = questionById.get(item.id)!;
+    const q = journeyQuestion(item.id)!;
     assert.equal(q.categoryId, item.before.categoryId);
     assert.equal(q.correctOptionId, item.before.correctOptionId);
     assert.deepEqual(

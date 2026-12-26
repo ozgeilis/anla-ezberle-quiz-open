@@ -84,6 +84,7 @@ export const resultMessages = {
       "Paylaşım tamamlanamadı. Aşağıdaki metni seçip kopyalayabilirsin.",
     "result.share.message":
       "{app}’de {score} puan kazandım! {correct}/{total} doğru · {time}. Bilgini sına, öğren, ilerle!",
+    "result.levelUp.title": "Seviye atladın!",
     "result.levelUp": "Seviye atladın! Seviye {level} · {title}",
     "result.stage": "{title} aşaması",
     "result.playerTitle.1": "Yeni yolcu",
@@ -179,6 +180,7 @@ export const resultMessages = {
       "Sharing could not be completed. You can select and copy the text below.",
     "result.share.message":
       "I scored {score} points in {app}! {correct}/{total} correct · {time}. Test your knowledge, learn and progress!",
+    "result.levelUp.title": "Level up!",
     "result.levelUp": "Level up! Level {level} · {title}",
     "result.stage": "{title} stage",
     "result.playerTitle.1": "New Traveller",

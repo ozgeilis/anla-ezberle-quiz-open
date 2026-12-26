@@ -3,13 +3,13 @@ import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useState } from "react";
 import { Animated, Platform, View } from "react-native";
 import { Tap, Txt, useReducedMotion } from "../../components/ui";
-import { useTheme } from "../../theme/tokens";
+import { LinearGradient } from "expo-linear-gradient";
+import { actionGradients } from "../../theme/palette";
 import { useAchievements } from "./AchievementProvider";
 import { BadgeArt } from "./BadgeArt";
 export function RewardBanner() {
   const { t: tr, language } = useLanguage();
   const { reward, dismiss } = useAchievements(),
-    theme = useTheme(),
     reduced = useReducedMotion(),
     [scale] = useState(() => new Animated.Value(1));
   useEffect(() => {
@@ -34,10 +34,19 @@ export function RewardBanner() {
     <Animated.View
       style={{
         transform: [{ scale: reduced ? 1 : scale }],
-        padding: 8,
-        backgroundColor: theme.goldSurface,
+        marginHorizontal: 12,
+        marginVertical: 8,
+        borderRadius: 22,
+        overflow: "hidden",
+        boxShadow: "0px 8px 18px rgba(60, 32, 170, 0.35)",
       }}
     >
+      <LinearGradient
+        colors={actionGradients.violet}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }}
+      />
       <Tap
         label={tr("badges.reward.close")}
         onPress={dismiss}
@@ -45,24 +54,40 @@ export function RewardBanner() {
           flexDirection: "row",
           alignItems: "center",
           gap: 12,
-          padding: 8,
+          paddingHorizontal: 14,
+          paddingVertical: 10,
         }}
       >
-        <BadgeArt badge={reward[0]} earned size={55} />
+        <View
+          style={{
+            width: 54,
+            height: 54,
+            borderRadius: 27,
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: "#FFFFFF",
+          }}
+        >
+          <BadgeArt
+            badge={{ ...reward[0], tier: undefined }}
+            earned
+            size={42}
+          />
+        </View>
         <View style={{ flex: 1, gap: 3 }}>
           <Txt
             accessibilityLiveRegion="polite"
+            size={16}
             weight="heavy"
-            color={theme.goldInk}
+            color="#FFFFFF"
           >
             {tr("badges.reward.new", {
               title: badgeCopy(reward[0], language).title,
             })}
             {reward.length > 1 ? ` +${reward.length - 1}` : ""}
           </Txt>
-          <Txt size={12} color={theme.text}>
-            {badgeCopy(reward[0], language).description}{" "}
-            {tr("badges.reward.added")}
+          <Txt size={13} color="#E9E3FF">
+            {badgeCopy(reward[0], language).description}
           </Txt>
         </View>
       </Tap>

@@ -1,3 +1,7 @@
+import {
+  validJourneyRef,
+  matchesJourneyManifest,
+} from "../domain/journey/catalog";
 import { questionLimitMs } from "../domain/game/question-clock";
 import { isGameStage, stageDefinition } from "../domain/game/stages";
 import { isAvatarId } from "../domain/profile/avatars";
@@ -6,6 +10,8 @@ import {
   isPlayCategory,
 } from "../domain/game/play-categories";
 import { categories } from "../content/questions";
+import { freeActivities } from "../domain/journey/activities";
+import { journeyQuestion } from "../content/puzzles/lookup";
 import {
   gameQuestion,
   knownQuestion,
@@ -87,6 +93,25 @@ export function validRecord(value: unknown): value is GameRecord {
       g.stage !== undefined)
   )
     return false;
+  if (
+    g.activity !== undefined &&
+    (!freeActivities.some((a) => a === g.activity) ||
+      g.bankVersion !== 74 ||
+      g.mode !== "mixed" ||
+      g.journey !== undefined ||
+      g.quickPlay !== undefined ||
+      g.focus !== undefined ||
+      g.playCategory !== undefined ||
+      g.learningTopic !== undefined ||
+      g.difficulty !== undefined ||
+      g.stage !== undefined)
+  )
+    return false;
+  if (
+    g.extraQuest !== undefined &&
+    (g.extraQuest !== true || g.activity === undefined)
+  )
+    return false;
   if (g.mode === "focus" && !categories.some((c) => c.id === g.focus))
     return false;
   if (g.mode !== "focus" && g.focus !== undefined) return false;
@@ -126,6 +151,46 @@ export function validRecord(value: unknown): value is GameRecord {
     )
   )
     return false;
+  if (
+    g.journey !== undefined &&
+    (!validJourneyRef(g.journey) ||
+      g.bankVersion !== 74 ||
+      g.mode !== "mixed" ||
+      g.focus !== undefined ||
+      g.difficulty !== undefined ||
+      g.stage !== undefined ||
+      g.quickPlay !== undefined ||
+      g.learningTopic !== undefined ||
+      g.playCategory !== undefined ||
+      !matchesJourneyManifest(g.journey, g.questionIds as string[]))
+  )
+    return false;
+  if (
+    g.journey === undefined &&
+    g.activity !== "puzzle" &&
+    g.questionIds.some((id) => String(id).startsWith("pz-"))
+  )
+    return false;
+  if (g.rescue !== undefined) {
+    const rescue = g.rescue;
+    if (
+      g.journey === undefined ||
+      !object(rescue) ||
+      typeof rescue.questionId !== "string" ||
+      g.questionIds.includes(rescue.questionId) ||
+      !timestamp(rescue.at)
+    )
+      return false;
+    const asked = journeyQuestion(rescue.questionId);
+    if (
+      !asked ||
+      !(
+        rescue.optionId === null ||
+        asked.options.some((o) => o.id === rescue.optionId)
+      )
+    )
+      return false;
+  }
   const learningTopic = g.learningTopic;
   if (
     g.quickPlay === true &&
@@ -253,9 +318,19 @@ export function validRecord(value: unknown): value is GameRecord {
         a.at < a.openedAt ||
         (a.timedOut === true
           ? a.option !== -1 ||
-            a.at !== a.openedAt + questionLimitMs(g.timingVersion as 1 | 2)
+            a.at !==
+              a.openedAt +
+                questionLimitMs(
+                  g.timingVersion as 1 | 2,
+                  a.questionId as string,
+                )
           : a.option === -1 ||
-            a.at >= a.openedAt + questionLimitMs(g.timingVersion as 1 | 2))
+            a.at >=
+              a.openedAt +
+                questionLimitMs(
+                  g.timingVersion as 1 | 2,
+                  a.questionId as string,
+                ))
       )
         return false;
     } else if (

@@ -9,6 +9,8 @@ import {
 } from "../../theme/tokens";
 import { Tap } from "./Pressable";
 import { Icon, IconName, Txt } from "./primitives";
+import { LinearGradient } from "expo-linear-gradient";
+import { actionGradients } from "../../theme/palette";
 import { s } from "./styles";
 export function Button({
   title,
@@ -29,7 +31,15 @@ export function Button({
   onPress: () => unknown;
   icon?: IconName;
   trailing?: IconName;
-  variant?: "orange" | "mustard" | "green" | "blue" | "outline" | "danger";
+  variant?:
+    | "orange"
+    | "mustard"
+    | "green"
+    | "blue"
+    | "outline"
+    | "danger"
+    | "coral"
+    | "violet";
   compact?: boolean;
   fill?: boolean;
   disabled?: boolean;
@@ -68,24 +78,43 @@ export function Button({
     }
   };
   const goldAction = variant === "orange" || variant === "mustard";
-  // Solid brand fills: gold for the primary game action, deep green for
-  // standard actions, red only for destructive ones.
+  // Existing action semantics retained; one solid turquoise primary family.
   const fill_ = disabled
     ? theme.panel
-    : goldAction
-      ? brandColors.gold
-      : variant === "danger"
-        ? brandColors.danger
-        : theme.dark
-          ? brandColors.green
-          : brandColors.deepGreen;
+    : variant === "coral"
+      ? "#FF7557"
+      : variant === "violet"
+        ? "#6A45E8"
+        : goldAction
+          ? brandColors.gold
+          : variant === "danger"
+            ? brandColors.danger
+            : theme.primary;
   const textColor = disabled
     ? theme.muted
-    : variant === "outline"
-      ? theme.text
-      : goldAction
-        ? brandColors.dark
-        : c.white;
+    : variant === "coral" ||
+        variant === "violet" ||
+        variant === "green" ||
+        variant === "blue"
+      ? c.white
+      : variant === "outline"
+        ? theme.text
+        : goldAction
+          ? brandColors.dark
+          : variant === "danger"
+            ? c.white
+            : theme.onPrimary;
+  const gradient = disabled
+    ? null
+    : variant === "coral"
+      ? actionGradients.coral
+      : variant === "violet"
+        ? actionGradients.violet
+        : goldAction
+          ? actionGradients.sun
+          : variant === "green" || variant === "blue"
+            ? actionGradients.teal
+            : null;
   const content = (
     <View
       style={[
@@ -124,8 +153,8 @@ export function Button({
         ))
       )}
       <Txt
-        weight="semibold"
-        size={compact ? 13 : typeScale.action}
+        weight="bold"
+        size={compact ? 14 : typeScale.action}
         color={textColor}
         style={{ flexShrink: 1, textAlign: "center" }}
       >
@@ -151,7 +180,7 @@ export function Button({
                 : variant === "outline"
                   ? theme.border
                   : "transparent",
-          backgroundColor: variant === "outline" ? theme.card : fill_,
+          backgroundColor: variant === "outline" ? "transparent" : fill_,
           opacity: 1,
           boxShadow: disabled
             ? "none"
@@ -165,6 +194,13 @@ export function Button({
         compact && { minHeight: 44, borderRadius: 16 },
       ]}
     >
+      {gradient && (
+        <LinearGradient
+          colors={gradient}
+          pointerEvents="none"
+          style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }}
+        />
+      )}
       {content}
     </Tap>
   );
@@ -190,7 +226,7 @@ export function IconButton({
         {
           backgroundColor: light ? "rgba(255,255,255,0.1)" : theme.card,
           borderColor: light ? "rgba(255,255,255,0.18)" : theme.border,
-          borderWidth: 1,
+          borderWidth: 1.5,
         },
       ]}
     >

@@ -3,7 +3,8 @@ import React from "react";
 import { ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Avatar } from "../../components/game/Artwork";
-import { Card, Icon, Tap, TextAction, Txt } from "../../components/ui";
+import { Icon, Tap, TextAction, Txt } from "../../components/ui";
+import { homeTile } from "../../theme/palette";
 import { useTheme } from "../../theme/tokens";
 import { useProfileFriends } from "./useProfileFriends";
 export function FriendsPreview() {
@@ -11,9 +12,19 @@ export function FriendsPreview() {
   const router = useRouter();
   const { friends, loading, error, signedIn } = useProfileFriends(),
     t = useTheme();
+  const tile = homeTile("blue", t.dark);
   const open = () => router.push("/online/players");
   return (
-    <Card style={{ padding: 14, gap: 12 }}>
+    <View
+      style={{
+        padding: 16,
+        gap: 12,
+        borderRadius: 26,
+        borderWidth: 2,
+        borderColor: tile.edge,
+        backgroundColor: tile.fill,
+      }}
+    >
       <View
         style={{
           flexDirection: "row",
@@ -23,8 +34,10 @@ export function FriendsPreview() {
         }}
       >
         <Txt
-          size={18}
-          weight="semibold"
+          size={21}
+          face="display"
+          weight="bold"
+          color={tile.ink}
           accessibilityRole="header"
           style={{ flexGrow: 1 }}
         >
@@ -33,7 +46,7 @@ export function FriendsPreview() {
         <TextAction title={tr("profile.viewAll")} onPress={open} />
       </View>
       {loading && (
-        <Txt size={13} color={t.muted}>
+        <Txt size={13} color={tile.ink}>
           {tr("profile.friends.loading")}
         </Txt>
       )}
@@ -68,7 +81,7 @@ export function FriendsPreview() {
         </ScrollView>
       )}
       {!loading && !error && !friends.length && (
-        <Txt size={13} color={t.muted}>
+        <Txt size={13} color={tile.ink}>
           {signedIn
             ? tr("profile.friends.first")
             : tr("profile.friends.signIn")}
@@ -78,17 +91,20 @@ export function FriendsPreview() {
         label={tr("profile.friends.addLabel")}
         onPress={open}
         style={{
-          minHeight: 44,
+          minHeight: 48,
           flexDirection: "row",
           alignItems: "center",
+          justifyContent: "center",
           gap: 8,
+          borderRadius: 24,
+          backgroundColor: "#2F62D9",
         }}
       >
-        <Icon name="user-plus" color={t.accent} size={20} />
-        <Txt size={13} weight="semibold" color={t.accent}>
+        <Icon name="user-plus" color="#FFFFFF" size={20} />
+        <Txt size={15} weight="bold" color="#FFFFFF">
           {tr("profile.friends.add")}
         </Txt>
       </Tap>
-    </Card>
+    </View>
   );
 }

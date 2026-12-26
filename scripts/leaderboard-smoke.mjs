@@ -40,6 +40,15 @@ async function shot(p, name) {
     cards.every((r) => r.left >= 0 && r.right <= v.width),
     name + " clipped rank card",
   );
+  const podiumFits = await p.evaluate(() => {
+    const panel = document.querySelector('[data-testid="ranking-podium"]');
+    if (!panel) return true;
+    const right = panel.getBoundingClientRect().right;
+    return [...panel.children].every(
+      (e) => e.getBoundingClientRect().right <= right + 1,
+    );
+  });
+  assert(podiumFits, name + " podium column leaves its panel");
   await p.screenshot({ path: join(root, name + ".png") });
 }
 async function login(p, email = "player-a@example.invalid") {
@@ -53,7 +62,7 @@ try {
   for (const width of [320, 390, 430, 1024])
     for (const mode of ["light", "dark"]) {
       const context = await browser.newContext({
-        locale: "tr-TR",
+          locale: "tr-TR",
           viewport: { width, height: width > 600 ? 1000 : 844 },
           colorScheme: mode,
           reducedMotion: "reduce",
@@ -85,17 +94,14 @@ try {
       );
       await login(p);
       await p.goto(origin + "/ranking", { waitUntil: "networkidle" });
-      await p.getByText("Senin Sıran · 60", { exact: true }).waitFor();
+      await p
+        .getByTestId("ranking-own")
+        .getByText("60", { exact: true })
+        .waitFor();
       await shot(p, `${mode}-${width}-global`);
       assert.equal(
         await p.getByRole("button", { name: /XP, profilini aç$/ }).count(),
-        50,
-      );
-      await button(p, "Daha Fazla").click();
-      await p.getByRole("button", { name: /^60\. Ayşe/ }).waitFor();
-      assert.equal(
-        await p.getByRole("button", { name: /XP, profilini aç$/ }).count(),
-        60,
+        10,
       );
       assert.equal(await button(p, "Daha Fazla").count(), 0);
       await p.getByRole("button", { name: /^1\. Test Oyuncu 1,/ }).click();
@@ -104,24 +110,25 @@ try {
         .getByRole("dialog", { name: "Oyuncu Profili" })
         .getByText("@test_1", { exact: true })
         .waitFor();
+      await p.getByText("İlk Galibiyet", { exact: true }).waitFor();
+      await shot(p, `${mode}-${width}-player`);
       await button(p, "Pencereyi kapat").click();
+      // Nobody is asked to opt in; an account left out joins with one tap.
+      assert.equal(await p.getByRole("switch").count(), 0);
+      assert.equal(await button(p, "Sıralamaya katıl").count(), 0);
+      f.state.optIn = false;
+      await button(p, "Sıralamayı yenile").click();
+      await button(p, "Sıralamaya katıl").waitFor();
+      assert.equal(await p.getByTestId("ranking-own").count(), 0);
       f.state.failPreference = true;
-      await p.getByRole("switch", { name: "Sıralamaya katıl" }).click();
+      await button(p, "Sıralamaya katıl").click();
       await p.getByRole("alert").waitFor();
-      assert.equal(
-        await p.getByRole("switch", { name: "Sıralamaya katıl" }).isChecked(),
-        true,
-      );
       assert.equal(f.state.preferenceWrites, 1);
       f.state.failPreference = false;
-      await p.getByRole("switch", { name: "Sıralamaya katıl" }).click();
-      await p
-        .getByText("Katılım kapalı · Kişisel rekorların korunur", {
-          exact: true,
-        })
-        .waitFor();
-      assert.equal(await p.getByText(/Senin Sıran/).count(), 0);
-      await shot(p, `${mode}-${width}-opt-out`);
+      await button(p, "Sıralamaya katıl").click();
+      await p.getByTestId("ranking-own").waitFor();
+      assert.equal(await button(p, "Sıralamaya katıl").count(), 0);
+      await shot(p, `${mode}-${width}-joined`);
       await p.getByRole("tab", { name: "Arkadaşlarım", exact: true }).click();
       await p
         .getByText("Henüz sıralamada arkadaşın yok.", { exact: true })

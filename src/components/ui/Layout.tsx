@@ -11,8 +11,8 @@ export function Chip({
 }: React.PropsWithChildren<{ icon?: IconName; style?: StyleProp<ViewStyle> }>) {
   return (
     <View style={[s.chip, style]}>
-      {icon && <Icon name={icon} color={c.darkGold} size={13} />}
-      <Txt size={12} weight="semibold" color={c.darkGold}>
+      {icon && <Icon name={icon} color="#FFD450" size={14} />}
+      <Txt size={13} weight="bold" color={c.white}>
         {children}
       </Txt>
     </View>
@@ -63,10 +63,10 @@ export function Page({
       ref={scroll}
       style={{ flex: 1, backgroundColor: theme.background }}
       contentContainerStyle={{
-        padding: 16,
+        padding: 24,
         paddingBottom: 24,
         width: "100%",
-        maxWidth: 900,
+        maxWidth: 760,
         alignSelf: "center",
       }}
       keyboardShouldPersistTaps="handled"
@@ -76,7 +76,7 @@ export function Page({
           s.row,
           {
             marginTop: 0,
-            marginBottom: 16,
+            marginBottom: 24,
             gap: 12,
             justifyContent: "space-between",
           },
@@ -93,7 +93,7 @@ export function Page({
             {title}
           </Txt>
           {subtitle && (
-            <Txt size={13} color={theme.muted} style={{ marginTop: 2 }}>
+            <Txt size={13} color={theme.muted} style={{ marginTop: 6 }}>
               {subtitle}
             </Txt>
           )}

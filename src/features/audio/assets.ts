@@ -11,4 +11,6 @@ export const soundAssets: Record<SoundName, number> = {
   badge: require("../../../assets/audio/badge.wav"),
   levelUp: require("../../../assets/audio/levelUp.wav"),
   tick: require("../../../assets/audio/tick.wav"),
+  ticking: require("../../../assets/audio/ticking.mp3"),
+  ney: require("../../../assets/audio/ney.mp3"),
 };

@@ -1,11 +1,10 @@
 import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { View } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
 import { Avatar } from "../../components/game/Artwork";
 import { Icon, Tap, Txt } from "../../components/ui";
 import { avatarCatalog } from "../../domain/profile/avatars";
-import { colors as c, gradients, shadows, useTheme } from "../../theme/tokens";
+import { colors as c, shadows, useTheme } from "../../theme/tokens";
 
 export function AvatarChoices({
   selectedAvatar,
@@ -22,10 +21,10 @@ export function AvatarChoices({
   const theme = useTheme();
   return (
     <>
-      <LinearGradient
-        colors={gradients.hero}
+      <View
         style={{
           padding: 16,
+          backgroundColor: theme.mintSurface,
           borderRadius: 21,
           flexDirection: "row",
           alignItems: "center",
@@ -37,26 +36,26 @@ export function AvatarChoices({
             padding: 4,
             borderRadius: 50,
             borderWidth: 2,
-            borderColor: c.gold,
+            borderColor: theme.accent,
             backgroundColor: "rgba(255,255,255,.12)",
           }}
         >
           <Avatar variant={selectedAvatar} size={76} />
         </View>
         <View style={{ flex: 1, gap: 3 }}>
-          <Txt size={10} color={c.tealLight} weight="bold">
+          <Txt size={10} color={theme.muted} weight="bold">
             {tr("avatar.selected")}
           </Txt>
-          <Txt size={18} color={c.white} weight="heavy">
+          <Txt size={18} color={theme.text} weight="heavy">
             {tr(
               `avatar.${avatarCatalog.find((a) => a.id === selectedAvatar)?.id ?? 0}`,
             )}
           </Txt>
-          <Txt size={12} color={c.gold}>
+          <Txt size={12} color={theme.accent}>
             {tr("avatar.choice")}
           </Txt>
         </View>
-      </LinearGradient>
+      </View>
       <View
         accessibilityRole="radiogroup"
         accessibilityLabel={tr("avatar.selection")}
@@ -84,8 +83,8 @@ export function AvatarChoices({
                 padding: 6,
                 alignItems: "center",
                 justifyContent: "center",
-                backgroundColor: selected ? theme.goldSurface : theme.card,
-                borderColor: selected ? theme.goldBorder : theme.border,
+                backgroundColor: selected ? theme.mintSurface : theme.card,
+                borderColor: selected ? theme.accent : theme.border,
                 borderWidth: 2,
                 boxShadow: selected ? shadows.selected : shadows.card,
               }}

@@ -1,104 +1,118 @@
-import { useLanguage } from "../../localization/LanguageProvider";
-import { localizedSubjectTitle } from "../../localization/subject-presentation";
 import React from "react";
 import { View } from "react-native";
-import { Card, Icon, s, Txt } from "../../components/ui";
-import { IconMedallion, JewelStat } from "../../components/ui/visuals";
+import { useLanguage } from "../../localization/LanguageProvider";
+import { localizedSubjectTitle } from "../../localization/subject-presentation";
+import { Icon, Txt } from "../../components/ui";
+import { GameIllustration } from "../../components/game/GameIllustration";
 import { categoryName } from "../../content/questions";
 import { formatTime, stats } from "../../domain/game/engine";
 import { learningTopicName } from "../../domain/game/learning";
 import { profileSummary } from "../profile/summary";
 import { progress } from "../../domain/scoring/progress";
 import { useGame } from "../../storage/GameProvider";
-import { colors as c, useTheme } from "../../theme/tokens";
+import { useTheme } from "../../theme/tokens";
+
+/** Existing records and reward calculations, presented as a calm score sheet. */
 export function PersonalRecords() {
   const { t: tr, language, locale } = useLanguage();
   const { data } = useGame();
-  const theme = useTheme();
+  const t = useTheme();
   const p = progress(data.games);
   const summary = profileSummary(data.games);
+  const metrics = [
+    ["best", p.best.toLocaleString(locale), "award"],
+    ["completed", data.games.length.toLocaleString(locale), "flag"],
+    ["xp", p.xp.toLocaleString(locale), "star"],
+    [
+      "accuracy",
+      summary.accuracy === null
+        ? tr("ranking.records.none")
+        : new Intl.NumberFormat(locale, {
+            style: "percent",
+            maximumFractionDigits: 1,
+          }).format(summary.accuracy / 100),
+      "target",
+    ],
+  ] as const;
+  const records = data.games.slice(-30).reverse();
   return (
-    <View style={{ gap: 12 }}>
-      <View
-        style={{
-          flexDirection: "row",
-          flexWrap: "wrap",
-          gap: 10,
-          marginTop: 18,
-        }}
-      >
-        <JewelStat
-          twoColumns
-          title={tr("ranking.records.best")}
-          value={p.best.toLocaleString(locale)}
-          icon="award"
-        />
-        <JewelStat
-          twoColumns
-          title={tr("ranking.records.completed")}
-          value={data.games.length.toLocaleString(locale)}
-          icon="flag"
-          blue
-        />
-        <JewelStat
-          twoColumns
-          title={tr("ranking.records.xp")}
-          value={p.xp.toLocaleString(locale)}
-          icon="star"
-        />
-        <JewelStat
-          twoColumns
-          title={tr("ranking.records.accuracy")}
-          value={
-            summary.accuracy === null
-              ? tr("ranking.records.none")
-              : new Intl.NumberFormat(locale, {
-                  style: "percent",
-                  maximumFractionDigits: 1,
-                }).format(summary.accuracy / 100)
-          }
-          icon="target"
-          blue
-        />
+    <View style={{ gap: 24, marginTop: 12 }}>
+      <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+        {metrics.map(([key, value, icon]) => (
+          <View
+            key={key}
+            style={{
+              width: "50%",
+              minWidth: 0,
+              paddingVertical: 16,
+              paddingHorizontal: 4,
+              gap: 8,
+              borderBottomWidth: 1,
+              borderColor: t.border,
+            }}
+          >
+            <View
+              style={{ flexDirection: "row", gap: 6, alignItems: "center" }}
+            >
+              <Icon name={icon} size={15} color={t.accent} />
+              <Txt size={12} color={t.muted} style={{ flex: 1 }}>
+                {tr(`ranking.records.${key}`)}
+              </Txt>
+            </View>
+            <Txt
+              size={28}
+              face="display"
+              weight="semibold"
+              tabular
+              style={{ lineHeight: 40 }}
+            >
+              {value}
+            </Txt>
+          </View>
+        ))}
       </View>
       <Txt
         accessibilityRole="header"
         size={21}
-        weight="heavy"
-        style={{ marginTop: 26, marginBottom: 16 }}
+        face="display"
+        weight="semibold"
       >
         {tr("ranking.records.title")}
       </Txt>
-      {data.games.length === 0 && (
-        <Card style={{ gap: 10 }}>
-          <Icon name="flag" color={c.emerald} />
-          <Txt weight="heavy" size={18}>
+      {!records.length ? (
+        <View style={{ gap: 10, alignItems: "center", paddingVertical: 20 }}>
+          <GameIllustration name="encourage" size={100} />
+          <Txt weight="semibold" size={18}>
             {tr("ranking.records.empty")}
           </Txt>
-          <Txt color={theme.muted}>{tr("ranking.records.emptyDetail")}</Txt>
-        </Card>
-      )}
-      <View style={{ gap: 12 }}>
-        {data.games
-          .slice(-30)
-          .reverse()
-          .map((game) => {
-            const summary = stats(game);
+          <Txt color={t.muted} style={{ textAlign: "center" }}>
+            {tr("ranking.records.emptyDetail")}
+          </Txt>
+        </View>
+      ) : (
+        <View
+          style={{
+            backgroundColor: t.card,
+            borderRadius: 22,
+            paddingHorizontal: 16,
+          }}
+        >
+          {records.map((game, index) => {
+            const result = stats(game);
             return (
-              <Card
+              <View
                 key={game.id}
-                style={[
-                  s.row,
-                  {
-                    justifyContent: "space-between",
-                    gap: 12,
-                    alignItems: "flex-start",
-                  },
-                ]}
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 14,
+                  paddingVertical: 18,
+                  borderTopWidth: index ? 1 : 0,
+                  borderColor: t.border,
+                }}
               >
-                <IconMedallion name="book-open" size={42} tone="mint" />
-                <View style={{ flex: 1, minWidth: 0, gap: 8 }}>
-                  <Txt weight="heavy" size={16}>
+                <View style={{ flex: 1, minWidth: 0, gap: 7 }}>
+                  <Txt size={15} weight="semibold">
                     {game.learningTopic
                       ? localizedSubjectTitle(
                           language,
@@ -114,66 +128,49 @@ export function PersonalRecords() {
                           : tr("ranking.records.mixed")}
                   </Txt>
                   {game.stage && (
-                    <Txt size={12} color={theme.accent}>
+                    <Txt size={12} color={t.accent}>
                       {tr("result.stage", { title: tr(`stage.${game.stage}`) })}
                     </Txt>
                   )}
-                  <View style={[s.row, { flexWrap: "wrap", gap: 8 }]}>
-                    <View style={[s.row, { gap: 4 }]}>
-                      <Icon name="calendar" size={13} color={theme.muted} />
-                      <Txt size={12} color={theme.muted}>
-                        {new Date(game.completedAt).toLocaleDateString(locale, {
-                          timeZone: "Europe/Istanbul",
-                          day: "numeric",
-                          month: "short",
-                          year: "numeric",
-                        })}
-                      </Txt>
-                    </View>
-                    <View style={[s.row, { gap: 4 }]}>
-                      <Icon
-                        name="check-circle"
-                        size={13}
-                        color={theme.accent}
-                      />
-                      <Txt size={12} color={theme.muted}>
-                        {tr("ranking.records.correct", {
-                          correct: summary.correct,
-                        })}
-                      </Txt>
-                    </View>
-                    <View style={[s.row, { gap: 4 }]}>
-                      <Icon name="clock" size={13} color={theme.muted} />
-                      <Txt size={12} color={theme.muted}>
-                        {formatTime(summary.seconds)}
-                      </Txt>
-                    </View>
-                  </View>
+                  <Txt size={12} color={t.muted}>
+                    {new Date(game.completedAt).toLocaleDateString(locale, {
+                      timeZone: "Europe/Istanbul",
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                    })}
+                  </Txt>
+                  <Txt size={11} color={t.muted}>
+                    {tr("ranking.records.correct", { correct: result.correct })}{" "}
+                    · {formatTime(result.seconds)}
+                  </Txt>
                 </View>
                 <View
-                  style={{
-                    alignItems: "center",
-                    gap: 3,
-                    backgroundColor: c.teal,
-                    paddingHorizontal: 10,
-                    paddingVertical: 9,
-                    borderRadius: 16,
-                  }}
+                  style={{ alignItems: "flex-end", gap: 2, maxWidth: "32%" }}
                 >
-                  <Icon name="bar-chart-2" size={17} color={c.gold} />
-                  <Txt size={23} weight="heavy" color={c.white}>
-                    {summary.score}
+                  <Txt
+                    size={27}
+                    face="display"
+                    weight="semibold"
+                    color={t.accent}
+                    tabular
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.7}
+                  >
+                    {result.score.toLocaleString(locale)}
                   </Txt>
-                  <Txt size={10} color={c.tealLight}>
+                  <Txt size={11} color={t.muted}>
                     {tr("ranking.records.points")}
                   </Txt>
                 </View>
-              </Card>
+              </View>
             );
           })}
-      </View>
+        </View>
+      )}
       {data.games.length > 30 && (
-        <Txt size={12} color={theme.muted} style={{ marginTop: 16 }}>
+        <Txt size={12} color={t.muted}>
           {tr("ranking.records.retained", { count: data.games.length })}
         </Txt>
       )}

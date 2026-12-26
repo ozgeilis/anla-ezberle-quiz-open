@@ -30,6 +30,9 @@ function resolveAdBuild(env) {
         ? {
             banner: env.ADMOB_IOS_BANNER_ID,
             interstitial: env.ADMOB_IOS_INTERSTITIAL_ID,
+            ...(env.ADMOB_IOS_REWARDED_ID
+              ? { rewarded: env.ADMOB_IOS_REWARDED_ID }
+              : {}),
           }
         : null;
     if (mode === "live") {
@@ -51,7 +54,7 @@ function resolveAdBuild(env) {
           throw Error(
             "Revenue requires matching iOS banner and interstitial unit IDs",
           );
-      if (units.banner === units.interstitial)
+      if (new Set(Object.values(units)).size !== Object.keys(units).length)
         throw Error("iOS banner and interstitial units must be distinct");
     }
     return {
@@ -93,6 +96,9 @@ function resolveAdBuild(env) {
       : {
           banner: env.ADMOB_ANDROID_BANNER_ID,
           interstitial: env.ADMOB_ANDROID_INTERSTITIAL_ID,
+          ...(env.ADMOB_ANDROID_REWARDED_ID
+            ? { rewarded: env.ADMOB_ANDROID_REWARDED_ID }
+            : {}),
         };
     if (units) {
       for (const id of Object.values(units))
@@ -101,10 +107,12 @@ function resolveAdBuild(env) {
             "Android revenue requires matching registered Android units",
           );
       if (
-        units.banner === units.interstitial ||
-        [env.ADMOB_IOS_BANNER_ID, env.ADMOB_IOS_INTERSTITIAL_ID].some(
-          (id) => id && Object.values(units).includes(id),
-        )
+        new Set(Object.values(units)).size !== Object.keys(units).length ||
+        [
+          env.ADMOB_IOS_BANNER_ID,
+          env.ADMOB_IOS_INTERSTITIAL_ID,
+          env.ADMOB_IOS_REWARDED_ID,
+        ].some((id) => id && Object.values(units).includes(id))
       )
         throw Error(
           "Android units must be distinct and must not reuse iOS units",

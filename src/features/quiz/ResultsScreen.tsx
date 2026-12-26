@@ -1,3 +1,4 @@
+import { journeyGameStars } from "../../domain/journey/progress";
 import { useLanguage } from "../../localization/LanguageProvider";
 import {
   localizedPlayerTitle,
@@ -9,6 +10,9 @@ import React, { useEffect, useState } from "react";
 import { Platform, Share, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Button, Chip, Dialog, TextAction, Txt } from "../../components/ui";
+import { canRescue } from "../../domain/journey/rescue";
+import { LastChanceCard } from "../journey/LastChanceCard";
+import { LevelUpCard } from "../results/LevelUpCard";
 import { ResultExperience } from "../results/ResultExperience";
 import { formatTime, stats } from "../../domain/game/engine";
 import { progress } from "../../domain/scoring/progress";
@@ -86,21 +90,15 @@ export function ResultsScreen() {
       result.difficulty,
       result.learningTopic,
       result.stage,
-      { playCategory: result.playCategory, quickPlay: result.quickPlay },
+      {
+        playCategory: result.playCategory,
+        quickPlay: result.quickPlay,
+        journeyStage: result.journey?.stage,
+        activity: result.activity,
+      },
     );
     if (started) router.replace("/quiz");
-    else
-      router.replace({
-        pathname: "/categories",
-        params: {
-          ...(result.playCategory ? { playCategory: result.playCategory } : {}),
-          ...(result.learningTopic
-            ? { topic: result.learningTopic }
-            : { category: result.focus ?? "mixed" }),
-          ...(result.stage ? { stage: result.stage } : {}),
-          ...(result.difficulty ? { difficulty: result.difficulty } : {}),
-        },
-      });
+    else router.replace("/");
   };
   const exit = (navigate: () => void) =>
     leaveResults(
@@ -129,6 +127,8 @@ export function ResultsScreen() {
     <>
       <ResultExperience
         key={result.id}
+        journeyStage={result.journey?.stage}
+        journeyStars={result.journey ? journeyGameStars(result) : 0}
         correct={summary.correct}
         total={total}
         wrong={summary.wrong}
@@ -139,13 +139,14 @@ export function ResultsScreen() {
         isRecord={isRecord}
         onHome={home}
       >
+        {result.journey && saved && !saving && canRescue(result) && (
+          <LastChanceCard />
+        )}
         {levelUp && (
-          <Chip icon="star">
-            {t("result.levelUp", {
-              level: progress(data.games).level,
-              title: localizedPlayerTitle(progress(data.games).level, language),
-            })}
-          </Chip>
+          <LevelUpCard
+            level={progress(data.games).level}
+            title={localizedPlayerTitle(progress(data.games).level, language)}
+          />
         )}
         {result.stage && (
           <Chip icon="award">
@@ -153,7 +154,7 @@ export function ResultsScreen() {
           </Chip>
         )}
         {repeatedSet && (
-          <Txt size={13} color="#D9F3E9">
+          <Txt size={13} color={theme.muted}>
             {t("result.repeat")}
           </Txt>
         )}
@@ -165,10 +166,34 @@ export function ResultsScreen() {
             onPress={() => void saveResult()}
           />
         )}
+        {result.journey &&
+          saved &&
+          journeyGameStars(result) > 0 &&
+          result.journey.stage < 100 && (
+            <Button
+              title={t("journey.next")}
+              trailing="arrow-right"
+              disabled={saving}
+              onPress={() => {
+                // The map opens the lock; the player then steps in from there.
+                const next = result.journey!.stage + 1;
+                router.dismissAll();
+                router.replace({
+                  pathname: "/journey",
+                  params: { next: String(next), from: result.id },
+                });
+              }}
+            />
+          )}
         <Button
-          title={t("result.replay")}
-          variant="mustard"
-          icon="play"
+          title={t(result.journey ? "journey.retry" : "result.replay")}
+          variant={
+            result.journey &&
+            (journeyGameStars(result) > 0 || canRescue(result))
+              ? "outline"
+              : "mustard"
+          }
+          icon={result.journey ? "rotate-ccw" : "play"}
           disabled={saving || !saved}
           onPress={() => exit(replay)}
         />
@@ -181,7 +206,7 @@ export function ResultsScreen() {
         <Txt
           accessibilityLiveRegion="polite"
           size={13}
-          color="#D0E8DF"
+          color={theme.muted}
           style={{ textAlign: "center" }}
         >
           {saving
@@ -191,12 +216,12 @@ export function ResultsScreen() {
               : t("result.notSaved")}
         </Txt>
         <TextAction
-          color="#D9F3E9"
+          color={theme.muted}
           title={t("result.review")}
           onPress={() => router.push("/results/review")}
         />
         <TextAction
-          color="#D9F3E9"
+          color={theme.muted}
           title={t("result.more")}
           onPress={() => setOptionsOpen(true)}
         />

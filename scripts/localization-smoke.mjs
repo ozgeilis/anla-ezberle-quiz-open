@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { mkdir, writeFile } from "node:fs/promises";
 import { readFileSync, readdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 const require = createRequire(import.meta.url);
 const { chromium } = require(
@@ -31,6 +32,25 @@ const allEnglishRows = readdirSync("src/localization/questions")
 const reviewedPrompts = new Map(
   allEnglishRows.map((row) => [row.question, row]),
 );
+// Easy and added questions carry their own English text and are still drafts:
+// they are compared with that text and reported apart from the reviewed bank.
+const played = spawnSync(
+  process.execPath,
+  [
+    "--import",
+    "tsx",
+    "-e",
+    'import {stageBank} from "./src/content/play.ts"; import {localizeQuestion} from "./src/localization/questions/catalog.ts"; process.stdout.write(JSON.stringify(stageBank("production","en").map(q=>{const e=localizeQuestion(q,"en",74);return {question:e.question,options:e.options.map(o=>({text:o.text}))}})))',
+  ],
+  { encoding: "utf8", maxBuffer: 1e8 },
+);
+assert.equal(played.status, 0, played.stderr);
+const draftPrompts = new Map(
+  JSON.parse(played.stdout)
+    .filter((row) => !reviewedPrompts.has(row.question))
+    .map((row) => [row.question, row]),
+);
+let draftsShown = 0;
 const sourceEnglishReady =
   allEnglishRows.length === 3000 &&
   allEnglishRows.every(
@@ -114,10 +134,7 @@ try {
     });
     await page.goto(`${origin}/achievements`);
     await page.getByRole("heading", { name: "Badges", exact: true }).waitFor();
-    await page
-      .getByText("Qur'an · First Discovery", { exact: true })
-      .first()
-      .waitFor();
+    await page.getByText("First Hill", { exact: true }).first().waitFor();
     await page
       .getByText("Rozetler", { exact: true })
       .waitFor({ state: "hidden" });
@@ -149,7 +166,7 @@ try {
       .waitFor();
     await page.getByText("Your language preference", { exact: true }).waitFor();
     await page
-      .getByText("Last updated: 24 December 2026", { exact: true })
+      .getByText("Last updated: 26 December 2026", { exact: true })
       .waitFor();
     await page
       .getByText("Data processed for online services", { exact: true })
@@ -388,16 +405,16 @@ try {
           .getByLabel("Time remaining: 20 seconds", { exact: true })
           .waitFor();
         const prompt = (await page.getByRole("heading").allTextContents()).find(
-          (text) => reviewedPrompts.has(text),
+          (text) => reviewedPrompts.has(text) || draftPrompts.has(text),
         );
-        assert(
-          prompt,
-          "A rendered English prompt must match the reviewed bank",
-        );
-        const reviewed = reviewedPrompts.get(prompt);
-        assert(
-          reviewed.review.contentApproved && reviewed.review.sourceCompared,
-        );
+        assert(prompt, "A rendered English prompt must match its bank text");
+        const reviewed =
+          reviewedPrompts.get(prompt) ?? draftPrompts.get(prompt);
+        if (reviewed.review)
+          assert(
+            reviewed.review.contentApproved && reviewed.review.sourceCompared,
+          );
+        else draftsShown++;
         const optionLabels = await choices.allTextContents();
         for (const option of reviewed.options)
           assert(optionLabels.some((label) => label.includes(option.text)));
@@ -488,7 +505,9 @@ try {
     JSON.stringify(
       {
         checks,
-        fullEnglishReady: sourceEnglishReady,
+        reviewedBankReady: sourceEnglishReady,
+        draftPromptsShown: draftsShown,
+        fullEnglishReady: sourceEnglishReady && !draftsShown,
         storeSubmissionVerified: false,
         physicalDeviceTested: false,
       },

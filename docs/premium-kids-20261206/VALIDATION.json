@@ -1,0 +1,553 @@
+{
+  "date": "2026-12-06",
+  "base": "84fbe5b56530dcc79c1cb5e136e6b6209b3035f1",
+  "typeScript": "passed",
+  "eslint": "passed, zero warnings",
+  "targetedTests": {
+    "regressionRun": {
+      "passed": 65,
+      "failed": 0
+    },
+    "finalViewAndContentRun": {
+      "passed": 9,
+      "failed": 0
+    },
+    "uniquePassingTests": 66
+  },
+  "canonicalAdultBank": "unchanged; v71/v72/v73/v74 check passed",
+  "adultQuestions": 3000,
+  "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+  "children": {
+    "authoredBilingual": 1000,
+    "sourceTranslationLanguageCompared": 1000,
+    "pendingReview": 0,
+    "notAuthored": 0,
+    "target": 1000,
+    "independentExpertApproved": 0,
+    "releaseGateExitCode": 0,
+    "contentGateOnly": true,
+    "overallProductReleaseReady": false
+  },
+  "expoExport": {
+    "ios": "passed JS/Hermes bundle resolution",
+    "android": "passed JS/Hermes bundle resolution",
+    "web": "passed JS/assets export",
+    "isNativeBuildOrDeviceAcceptance": false
+  },
+  "physicalDevice": {
+    "ios": "not performed",
+    "android": "not performed"
+  },
+  "simulatorNativeUI": "not performed",
+  "liveWrites": false,
+  "mainMerge": false,
+  "storeSubmission": false,
+  "finalChildViewSmoke": "catalogue, question, return challenge and adult return rendered after component extraction; 5 stored child rounds + adult 30 XP retained",
+  "exportSourceCommit": "514867d9651fd012832511719679dc03ff4acd23",
+  "childAdvertisingRequest": {
+    "currentOwnerDecisionDate": "2026-12-07",
+    "productTarget": "no advertising in the child section; supersedes previous request for child ads",
+    "runtimeEnabled": false,
+    "ageSelectionAdded": false,
+    "adultAdvertisingChanged": false,
+    "runtimeChangeRequiredForThisDecision": false,
+    "newTestsOrBuildsForThisDecision": false,
+    "wholeAppSdkPrivacyAndNativeAcceptance": "still not verified; no compliance exemption claimed",
+    "previousRequestHistorical": {
+      "productTarget": "requested by owner; supersedes ad-free as the final product goal",
+      "runtimeEnabled": false,
+      "ageSelectionAdded": false,
+      "blocker": "Google Play mixed-audience advertising age-screening requirement conflicts with current no-age-selection instruction; whole-app SDK boundary and exact native SDK eligibility not verified",
+      "changes": "TR/EN copy and review plan only; adult ad runtime unchanged",
+      "typeScript": "passed",
+      "changedSourceEslint": "passed, zero warnings",
+      "gitDiffCheck": "passed",
+      "newTestsAdded": 0,
+      "childAdNativeOrNetworkAcceptance": "not performed",
+      "previousLargeTextFixCi": "profile-ui passed on 588c9ae; run 47670292150"
+    }
+  },
+  "followUp": {
+    "typeScript": "passed after hero copy, score line-height and second 50-question bilingual batch",
+    "eslint": "passed, zero warnings on changed source/check files",
+    "focusedTests": "14 passed: child integrity/history/gates/review-fingerprint drift/source-label localization, profile identity and contrast",
+    "ci": "Follow GitHub Actions for the current PR head; browser harness expectations updated to existing main labels and v74.",
+    "browserRecapture": "not performed: local browser access disabled; earlier screenshots predate hero copy edit and batch 002"
+  },
+  "contentBatches003004": {
+    "addedBilingual": 100,
+    "authoredTotal": 250,
+    "comparedTotal": 250,
+    "perTopicCompared": 25,
+    "target": 1000,
+    "notAuthored": 750,
+    "independentExpertApproved": 0,
+    "typeScript": "passed",
+    "changedSourceEslint": "passed, zero warnings",
+    "childrenAudit": "passed, zero errors; releaseReady false",
+    "focusedTests": {
+      "passed": 7,
+      "failed": 0,
+      "scope": "content integrity, TR/EN key alignment, five rounds in memory, local history, review fingerprint drift, source labels and adult-bank preservation"
+    },
+    "previous150Records": "batch-001.json and batch-002.json verified byte-for-byte unchanged against parent",
+    "browserOrNativeAcceptanceForTheseBatches": "not performed",
+    "lastObservedCi": {
+      "source": "f48441c",
+      "completedWorkflows": 10,
+      "passed": 10,
+      "doesNotCertifyNewHead": true
+    }
+  },
+  "contentBatches005007": {
+    "addedBilingual": 150,
+    "authoredTotal": 400,
+    "comparedTotal": 400,
+    "perTopicCompared": 40,
+    "target": 1000,
+    "notAuthored": 600,
+    "independentExpertApproved": 0,
+    "typeScript": "passed",
+    "changedSourceEslint": "passed, zero warnings",
+    "childrenAudit": "passed, zero errors; releaseReady false",
+    "focusedTests": {
+      "passed": 7,
+      "failed": 0,
+      "scope": "400-record integrity, TR/EN keys, five rounds in memory per language, local history, editorial hash drift, localized attributions and adult-bank preservation"
+    },
+    "priorBatchByteChecks": [
+      {
+        "file": "src/content/children/batch-001.json",
+        "sha256": "c66e2fce1210f56d9115dc007bf53f744283b6376fbc52b00b7cd7e601f2ec41",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-002.json",
+        "sha256": "d387fda374b79c4dddc655888df0cd9ec7872514dde696f7512de24330939503",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-003.json",
+        "sha256": "2afbb0b1ee2edb9c335c0a1f2199d9eea345f361908fd3d972685425a8c7d69a",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-004.json",
+        "sha256": "d18b5cd7d8c6195eaaf2c3e7253d18475ca2e06a58203c7a953ddeeb13f10a2f",
+        "unchanged": true
+      }
+    ],
+    "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+    "releaseGateExitCode": 1,
+    "browserOrNativeAcceptanceForTheseBatches": "not performed",
+    "lastObservedCi": {
+      "source": "f2ef9de5e953465621587fc81f16b7223dff966a",
+      "completedWorkflows": 10,
+      "passed": 10,
+      "doesNotCertifyNewHead": true
+    }
+  },
+  "contentBatches008009": {
+    "addedBilingual": 100,
+    "authoredTotal": 500,
+    "comparedTotal": 500,
+    "perTopicCompared": 50,
+    "target": 1000,
+    "notAuthored": 500,
+    "independentExpertApproved": 0,
+    "typeScript": "passed",
+    "changedSourceEslint": "passed, zero warnings",
+    "childrenAudit": "passed, zero errors; releaseReady false",
+    "focusedTests": {
+      "passed": 7,
+      "failed": 0,
+      "scope": "500-record integrity, TR/EN keys, five rounds in memory per language, local history, editorial hash drift, localized attributions and adult-bank preservation"
+    },
+    "priorBatchByteChecks": [
+      {
+        "file": "src/content/children/batch-001.json",
+        "sha256": "c66e2fce1210f56d9115dc007bf53f744283b6376fbc52b00b7cd7e601f2ec41",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-002.json",
+        "sha256": "d387fda374b79c4dddc655888df0cd9ec7872514dde696f7512de24330939503",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-003.json",
+        "sha256": "2afbb0b1ee2edb9c335c0a1f2199d9eea345f361908fd3d972685425a8c7d69a",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-004.json",
+        "sha256": "d18b5cd7d8c6195eaaf2c3e7253d18475ca2e06a58203c7a953ddeeb13f10a2f",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-005.json",
+        "sha256": "c5b74892c908953c8333126a6f53b370638f3ae866c14c9d4f78f74f54d5199c",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-006.json",
+        "sha256": "cdacb8d73030a825db4d9d2c3221cac672848f73d20fdfb8a2130c8bcb1a64af",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-007.json",
+        "sha256": "19aea6b5ee59bc2ecad61216d06ea88bac171353eca3ecbecf6fda2fed1905f4",
+        "unchanged": true
+      }
+    ],
+    "prior400EditorialEntries": "unchanged",
+    "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+    "releaseGateExitCode": 1,
+    "releaseGateReason": "target of 1,000 source/translation/language-compared candidates incomplete",
+    "browserOrNativeAcceptanceForTheseBatches": "not performed",
+    "lastObservedCi": {
+      "source": "dc87e5526946749e8e261ee891a325c15966f365",
+      "completedWorkflows": 10,
+      "passed": 10,
+      "doesNotCertifyNewHead": true
+    }
+  },
+  "contentBatches010012": {
+    "addedBilingual": 150,
+    "authoredTotal": 650,
+    "comparedTotal": 650,
+    "perTopicCompared": 65,
+    "target": 1000,
+    "notAuthored": 350,
+    "independentExpertApproved": 0,
+    "typeScript": "passed",
+    "changedSourceEslint": "passed, zero warnings",
+    "childrenAudit": "passed, zero errors; releaseReady false",
+    "focusedTests": {
+      "passed": 7,
+      "failed": 0,
+      "scope": "650-record integrity, TR/EN keys, five ten-question rounds in memory per language, local history, editorial hash drift, localized attributions and adult-bank preservation"
+    },
+    "previousSource": "06d96d47657f5fe1ddb90851f2cfba85b2639807",
+    "priorBatchByteChecks": [
+      {
+        "file": "src/content/children/batch-001.json",
+        "sha256": "c66e2fce1210f56d9115dc007bf53f744283b6376fbc52b00b7cd7e601f2ec41",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-002.json",
+        "sha256": "d387fda374b79c4dddc655888df0cd9ec7872514dde696f7512de24330939503",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-003.json",
+        "sha256": "2afbb0b1ee2edb9c335c0a1f2199d9eea345f361908fd3d972685425a8c7d69a",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-004.json",
+        "sha256": "d18b5cd7d8c6195eaaf2c3e7253d18475ca2e06a58203c7a953ddeeb13f10a2f",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-005.json",
+        "sha256": "c5b74892c908953c8333126a6f53b370638f3ae866c14c9d4f78f74f54d5199c",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-006.json",
+        "sha256": "cdacb8d73030a825db4d9d2c3221cac672848f73d20fdfb8a2130c8bcb1a64af",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-007.json",
+        "sha256": "19aea6b5ee59bc2ecad61216d06ea88bac171353eca3ecbecf6fda2fed1905f4",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-008.json",
+        "sha256": "00ac4676ad9640b6eb67a903c03ba6b6466955f7739893bd330636613e292aea",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-009.json",
+        "sha256": "6680db8fdfda36231323473dd48d2a944d8ad6e12f0d6fb687e8f3d04b136eeb",
+        "unchanged": true
+      }
+    ],
+    "prior500EditorialEntries": "unchanged",
+    "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+    "ids": "kids-0001 through kids-0650; unique and consecutive",
+    "releaseGateExitCode": 1,
+    "releaseGateReason": "target of 1,000 source/translation/language-compared candidates incomplete",
+    "browserOrNativeAcceptanceForTheseBatches": "not performed",
+    "lastObservedCi": {
+      "source": "06d96d47657f5fe1ddb90851f2cfba85b2639807",
+      "completedWorkflows": 10,
+      "passed": 10,
+      "doesNotCertifyNewHead": true
+    }
+  },
+  "contentBatches013015": {
+    "addedBilingual": 150,
+    "authoredTotal": 800,
+    "comparedTotal": 800,
+    "perTopicCompared": 80,
+    "target": 1000,
+    "notAuthored": 200,
+    "independentExpertApproved": 0,
+    "typeScript": "passed",
+    "changedSourceEslint": "passed, zero warnings",
+    "childrenAudit": "passed, zero errors; releaseReady false",
+    "focusedTests": {
+      "passed": 7,
+      "failed": 0,
+      "scope": "800-record integrity, TR/EN answer identity, five ten-question rounds in memory per language, history, editorial hash drift, fully localized attributions and adult-bank preservation"
+    },
+    "previousSource": "a032a01a3484b688f0dd541eb80e52bb55d4515a",
+    "priorBatchByteChecks": [
+      {
+        "file": "src/content/children/batch-001.json",
+        "sha256": "c66e2fce1210f56d9115dc007bf53f744283b6376fbc52b00b7cd7e601f2ec41",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-002.json",
+        "sha256": "d387fda374b79c4dddc655888df0cd9ec7872514dde696f7512de24330939503",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-003.json",
+        "sha256": "2afbb0b1ee2edb9c335c0a1f2199d9eea345f361908fd3d972685425a8c7d69a",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-004.json",
+        "sha256": "d18b5cd7d8c6195eaaf2c3e7253d18475ca2e06a58203c7a953ddeeb13f10a2f",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-005.json",
+        "sha256": "c5b74892c908953c8333126a6f53b370638f3ae866c14c9d4f78f74f54d5199c",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-006.json",
+        "sha256": "cdacb8d73030a825db4d9d2c3221cac672848f73d20fdfb8a2130c8bcb1a64af",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-007.json",
+        "sha256": "19aea6b5ee59bc2ecad61216d06ea88bac171353eca3ecbecf6fda2fed1905f4",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-008.json",
+        "sha256": "00ac4676ad9640b6eb67a903c03ba6b6466955f7739893bd330636613e292aea",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-009.json",
+        "sha256": "6680db8fdfda36231323473dd48d2a944d8ad6e12f0d6fb687e8f3d04b136eeb",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-010.json",
+        "sha256": "b43e6232fe16bcb2350ba4ad0f095237cc77f0130bce1ad6bf7dceb45cef99c9",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-011.json",
+        "sha256": "c6f7bc284da4e8521df698550183f98c7e4d676c678bffbeee9c0c4479002e8f",
+        "unchanged": true
+      },
+      {
+        "file": "src/content/children/batch-012.json",
+        "sha256": "8b63db1517de23ef994a3461fc497c1416f04a57414601ca65a435bf56562995",
+        "unchanged": true
+      }
+    ],
+    "prior650EditorialEntries": "unchanged",
+    "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+    "ids": "kids-0001 through kids-0800; unique and consecutive",
+    "releaseGateExitCode": 1,
+    "releaseGateReason": "1,000-question target incomplete; 200 not authored",
+    "browserOrNativeAcceptanceForTheseBatches": "not performed",
+    "lastObservedCi": {
+      "source": "a032a01a3484b688f0dd541eb80e52bb55d4515a",
+      "completedWorkflows": 10,
+      "passed": 10,
+      "doesNotCertifyNewHead": true
+    }
+  },
+  "contentBatches016017": {
+    "addedBilingual": 100,
+    "authoredTotal": 900,
+    "comparedTotal": 900,
+    "perTopicCompared": 90,
+    "notAuthored": 100,
+    "independentExpertApproved": 0,
+    "typeScript": "passed",
+    "changedSourceEslint": "passed, zero warnings",
+    "childrenAudit": "passed, zero errors; releaseReady false",
+    "focusedTests": {
+      "passed": 7,
+      "failed": 0,
+      "scope": "integrity, shared TR/EN keys, in-memory rounds, history, review fingerprints, localized attribution and adult-bank preservation"
+    },
+    "previousSource": "31dad97c51628b9b6e99d5a7e8e544c72cb675f3",
+    "previous800Records": "15 batch files byte-identical; first 800 ledger entries unchanged",
+    "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+    "releaseGateExitCode": 1,
+    "newNativeBrowserOrDeviceAcceptance": "not performed",
+    "lastObservedCi": {
+      "source": "31dad97c51628b9b6e99d5a7e8e544c72cb675f3",
+      "completedWorkflows": 10,
+      "passed": 10,
+      "doesNotCertifyNewHead": true
+    }
+  },
+  "contentBatches018019": {
+    "addedBilingual": 100,
+    "authoredTotal": 1000,
+    "comparedTotal": 1000,
+    "perTopicCompared": 100,
+    "notAuthored": 0,
+    "independentExpertApproved": 0,
+    "typeScript": "passed",
+    "changedSourceEslint": "passed, zero warnings",
+    "childrenAudit": {
+      "errors": 0,
+      "authored": 1000,
+      "playable": 1000,
+      "contentCompletenessGate": true,
+      "doesNotCertifyAppRelease": true
+    },
+    "contentOnlyReleaseGateExitCode": 0,
+    "focusedTests": {
+      "passed": 7,
+      "failed": 0,
+      "fiveRoundsScope": "in memory per language, not a physical device",
+      "incomplete999RecordCompletenessGuard": "passed"
+    },
+    "previousSource": "7459b4c",
+    "previous900Records": "17 batch files byte-identical; first 900 ledger entries unchanged",
+    "adultV74Sha256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+    "newBrowserNativeDeviceOrSdkNetworkAcceptance": "not performed",
+    "overallProductReleaseReady": false,
+    "remaining": [
+      "whole-app child SDK/identifier and store audience/privacy assessment",
+      "native iOS/Android acceptance",
+      "independent editorial/educator assessment not performed"
+    ]
+  },
+  "lastObservedRuntimeCi": {
+    "source": "8ed03301f4a4868200b691e97124287685f84cc8",
+    "completedWorkflows": 10,
+    "passed": 10,
+    "observedDate": "2026-12-07",
+    "documentationDecisionUpdateDoesNotChangeRuntime": true
+  },
+  "visualPolish20261207": {
+    "base": "918e42e7b767698a3e2dc1d4e17ab2264ee10249",
+    "typeScript": "passed",
+    "changedSourceEslint": "passed, zero warnings",
+    "focusedTests": {
+      "passed": 37,
+      "failed": 0,
+      "paletteRecheckAfterFinalColourAdjustment": 5
+    },
+    "browser": "actual local guest prototype; no backend credentials or ads",
+    "screenshots": [
+      {
+        "file": "badges-en-dark-768.jpg",
+        "bytes": 77144,
+        "sha256": "aff51dbdc015a03a4071ad9cf85d1bb3149ffd4fc39a21592e3e0e5d8e7ff47a"
+      },
+      {
+        "file": "badges-en-light-320.jpg",
+        "bytes": 35427,
+        "sha256": "69637f99a92e2dc6573a3214b251680a5f18d725457d80ec78237ddf30df7138"
+      },
+      {
+        "file": "badges-tr-light-390.jpg",
+        "bytes": 37171,
+        "sha256": "afdc80d1cfe9a52f8c18b56f5082cee43ee35972dfcf3c93e11b91e4b6bd36df"
+      },
+      {
+        "file": "home-en-dark-390.jpg",
+        "bytes": 42186,
+        "sha256": "2c3c0441d0dcf7bf8e54f4117ec0db3c843c5a61a7d6ef77ec45d802927ddbdc"
+      },
+      {
+        "file": "home-en-light-320.jpg",
+        "bytes": 38180,
+        "sha256": "806d325f926ea8fea5c7738723e7ff688305493f960fa60b056cac49aa5a5c31"
+      },
+      {
+        "file": "home-tr-light-390.jpg",
+        "bytes": 41420,
+        "sha256": "2413dd7f283117d2d793e26b4aaabde3843e33b95268aead23068b24ddc8a274"
+      },
+      {
+        "file": "profile-en-dark-768.jpg",
+        "bytes": 49850,
+        "sha256": "b7d18fdfa44e2288b7caf6b525dca7984000572ed7a329150d09075eb06e41f5"
+      },
+      {
+        "file": "profile-en-light-320.jpg",
+        "bytes": 32914,
+        "sha256": "dd2de319014d06f960585eb6fcd6f226457f870cb4c04ce04c7e38feba77b328"
+      },
+      {
+        "file": "profile-tr-light-390.jpg",
+        "bytes": 35784,
+        "sha256": "f35a502ec6033e895d880892508bdf46963987d13c310f8639d915cc17636f7f"
+      },
+      {
+        "file": "quiz-en-light-320.jpg",
+        "bytes": 31688,
+        "sha256": "7af05e463e694f532cf2abfada74ab3842ca93c0abcfc7b5810f5a4223ff81b8"
+      }
+    ],
+    "localCompletedRound": {
+      "games": 1,
+      "score": 200,
+      "xp": 20,
+      "persistedAfterReloadAndLocaleThemeChange": true
+    },
+    "quizStateAndAdLogicUnchanged": true,
+    "adultBankSHA256": "f78feafbf0f8c140200fcaa5c1f1e2be0a6845783c8d1922c9bb30380735600c",
+    "nativeDeviceAcceptance": "not performed for this visual follow-up",
+    "knownExistingDevWarnings": [
+      "ResultExperience SVG accessible=false web DOM warning",
+      "usePreventRemove warning after finish"
+    ],
+    "newNativeDependencies": 0,
+    "nativeBuildOrStoreAction": false,
+    "firstCiFollowUp": {
+      "source": "945921fa86ff31ebf98abcb6432d0783d41b7f5b",
+      "profileUiGroups": "12 passed; later home subcheck expected obsolete four distinct 3px top borders",
+      "homeCardAcceptanceFix": "test-only shared visible 1px edge; fixture, layout, action and history assertions retained",
+      "v74BuildSqlAndQuickPlay": "passed",
+      "authEmailFixture": "not run: SMTP Docker image download failed with toomanyrequests: Rate exceeded",
+      "followUpRuntimeChanges": false,
+      "latestCiStatus": "see PR; not assumed successful"
+    },
+    "largeTextFollowUp": {
+      "observedOn": "a8ffa3c609dae9d0a804745f3c433f83fc40947f",
+      "failure": "home card tabular values clip vertically by 2px at 150% browser text stress",
+      "fix": "explicit 40px line height for 28px home values and profile statistics",
+      "testToleranceOrFontScalingChanged": false,
+      "refreshedProfiles": [
+        "profile-tr-light-390.jpg",
+        "profile-en-light-320.jpg",
+        "profile-en-dark-768.jpg"
+      ],
+      "v74IsolatedAuthAcceptanceOnObservedSource": "passed",
+      "nativeDynamicTypeAcceptance": "not performed",
+      "latestCiStatus": "see PR; not assumed successful"
+    }
+  }
+}

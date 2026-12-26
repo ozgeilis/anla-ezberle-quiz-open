@@ -1,5 +1,11 @@
+import { arabicMessages } from "./ar-messages";
+import { azerbaijaniMessages } from "./az-messages";
+import type { Language } from "./language";
+import { journeyMessages } from "./journey-messages";
+import { premiumMessages } from "./premium-messages";
 import { demoMessages } from "./demo-messages";
 import { liveMessages } from "./live-messages";
+import { meclisMessages } from "./meclis-messages";
 import { shellMessages } from "./shell-messages";
 import { rankingMessages } from "./ranking-messages";
 import { playerMessages } from "./player-messages";
@@ -19,6 +25,8 @@ import { catalogueMessages } from "./catalogue-messages";
 /** Stable presentation keys. Game IDs, backend keys and error codes stay unchanged. */
 export const messages = {
   tr: {
+    ...journeyMessages.tr,
+    ...premiumMessages.tr,
     ...demoMessages.tr,
     ...catalogueMessages.tr,
     ...authMessages.tr,
@@ -27,6 +35,7 @@ export const messages = {
     ...rankingMessages.tr,
     ...shellMessages.tr,
     ...liveMessages.tr,
+    ...meclisMessages.tr,
     ...onlineViewMessages.tr,
     ...resultMessages.tr,
     ...quizMessages.tr,
@@ -40,7 +49,7 @@ export const messages = {
     "settings.profile.title": "Profil",
     "settings.profile.subtitle": "Profilini ve avatarını düzenle",
     "settings.sound.title": "Ses",
-    "settings.sound.subtitle": "Ses efektlerini ayarla",
+    "settings.sound.subtitle": "Müziği ve sesleri ayarla",
     "settings.theme.title": "Tema",
     "settings.theme.subtitle": "Açık, koyu veya sistem temasını seç",
     "settings.account.title": "Hesap",
@@ -71,7 +80,7 @@ export const messages = {
     "settings.visibility": "Profil görünürlüğünü yönet",
     "settings.help.legacy": "Anla & Ezberle bilgi oyunu",
     "settings.help.body":
-      "Kategori ve zorluğu seç, yarışmanı tamamla. Çevrimiçi oyun için doğrulanmış hesabınla giriş yap. Hesap silme ve gizlilik bilgileri uygulama kurulmadan da web sitemizde açılabilir.",
+      "Yolculukta bölümleri sırayla geç, yıldızları topla. Çevrimiçi oyun için doğrulanmış hesabınla giriş yap. Hesap silme ve gizlilik bilgileri uygulama kurulmadan da web sitemizde açılabilir.",
     "settings.support": "Destek",
     "settings.support.email":
       "kovynelstudio@gmail.com adresine e-posta gönderebilirsin.",
@@ -117,7 +126,7 @@ export const messages = {
     "home.help.rules":
       "Her turda 10 soru var. Her soru için 20 saniye; doğru yanıt 100, yanlış veya cevapsız yanıt 0 puan. Açıklama sırasında sayaç durur.",
     "home.help.xp":
-      "Yeni soru setindeki her doğru cevap 10 yerel XP kazandırır. İlk seviye için 100 XP gerekir; sonraki seviyelerde hedef kademeli artar. Yalnız biten turlar kaydedilir.",
+      "Yeni soru setindeki her doğru cevap 10 yerel XP kazandırır. İlk seviye için 100 XP gerekir; sonraki seviyelerde hedef kademeli artar. Bugünün üç görevini bitirince 50 XP daha kazanırsın. Yalnız biten turlar kaydedilir.",
     "home.help.review":
       "Yanıtlarını sonuç ekranından açıklamalarıyla inceleyebilirsin.",
     "common.understood": "Anladım",
@@ -127,6 +136,7 @@ export const messages = {
     "language.detail": "Uygulamanın dilini seç",
     "language.tr": "Türkçe",
     "language.en": "English",
+    "language.az": "Azərbaycanca",
     "language.saveError":
       "Dil tercihi kaydedilemedi. Mevcut dilin korundu; tekrar deneyebilirsin.",
     "language.readError":
@@ -138,6 +148,8 @@ export const messages = {
       "İngilizce geliştirme önizlemesidir. Çevirilerin son incelemesi ve tüm oyun akışlarının kabulü henüz tamamlanmadı.",
   },
   en: {
+    ...journeyMessages.en,
+    ...premiumMessages.en,
     ...demoMessages.en,
     ...catalogueMessages.en,
     ...authMessages.en,
@@ -146,6 +158,7 @@ export const messages = {
     ...rankingMessages.en,
     ...shellMessages.en,
     ...liveMessages.en,
+    ...meclisMessages.en,
     ...onlineViewMessages.en,
     ...resultMessages.en,
     ...quizMessages.en,
@@ -159,7 +172,7 @@ export const messages = {
     "settings.profile.title": "Profile",
     "settings.profile.subtitle": "Edit your profile and avatar",
     "settings.sound.title": "Sound",
-    "settings.sound.subtitle": "Adjust sound effects",
+    "settings.sound.subtitle": "Adjust music and sounds",
     "settings.theme.title": "Theme",
     "settings.theme.subtitle": "Choose light, dark or system theme",
     "settings.account.title": "Account",
@@ -191,7 +204,7 @@ export const messages = {
     "settings.help.legacy":
       "The knowledge game originally called Anla & Ezberle",
     "settings.help.body":
-      "Choose a category and difficulty, then complete your quiz. Sign in with a verified account to play online. Account deletion and privacy information are also available on our website without installing the app.",
+      "Clear the journey stage by stage and collect the stars. Sign in with a verified account to play online. Account deletion and privacy information are also available on our website without installing the app.",
     "settings.support": "Support",
     "settings.support.email": "You can email kovynelstudio@gmail.com.",
     "settings.missing": "This settings section could not be found.",
@@ -236,7 +249,7 @@ export const messages = {
     "home.help.rules":
       "Each round has 10 questions and each question has 20 seconds. A correct answer earns 100 points; a wrong or unanswered question earns 0. The timer pauses during the explanation.",
     "home.help.xp":
-      "Each correct answer in a new question set earns 10 local XP. The first level requires 100 XP, and the target gradually increases at later levels. Only completed rounds are saved.",
+      "Each correct answer in a new question set earns 10 local XP. The first level requires 100 XP, and the target gradually increases at later levels. Finishing today's three quests adds 50 XP. Only completed rounds are saved.",
     "home.help.review":
       "Review your answers and their explanations on the results screen.",
     "common.understood": "Got it",
@@ -246,6 +259,7 @@ export const messages = {
     "language.detail": "Choose the app language",
     "language.tr": "Türkçe",
     "language.en": "English",
+    "language.az": "Azərbaycanca",
     "language.saveError":
       "Your language preference could not be saved. The current language was kept; you can try again.",
     "language.readError":
@@ -260,11 +274,17 @@ export const messages = {
 } as const;
 export type MessageKey = keyof typeof messages.tr;
 export function translate(
-  language: keyof typeof messages,
+  language: Language,
   key: MessageKey,
   values: Readonly<Record<string, string | number>> = {},
 ): string {
-  return messages[language][key].replace(/\{(\w+)\}/g, (token, name: string) =>
+  const text =
+    language === "ar"
+      ? (arabicMessages[key] ?? messages.en[key])
+      : language === "az"
+        ? (azerbaijaniMessages[key] ?? messages.tr[key])
+        : messages[language][key];
+  return text.replace(/\{(\w+)\}/g, (token, name: string) =>
     Object.hasOwn(values, name) ? String(values[name]) : token,
   );
 }

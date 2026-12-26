@@ -1,4 +1,5 @@
 import React from "react";
+import { Platform } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
 import { Icon, type IconName } from "../../components/ui";
 export type StatIcon = IconName | "gamepad" | "flame";
@@ -25,7 +26,7 @@ export function StatGlyph({
         width={size}
         height={size}
         viewBox="0 0 24 24"
-        accessible={false}
+        accessible={Platform.OS === "web" ? undefined : false}
         aria-hidden
       >
         <Path
@@ -43,7 +44,7 @@ export function StatGlyph({
         width={size}
         height={size}
         viewBox="0 0 24 24"
-        accessible={false}
+        accessible={Platform.OS === "web" ? undefined : false}
         aria-hidden
       >
         <Path

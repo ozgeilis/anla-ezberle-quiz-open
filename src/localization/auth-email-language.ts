@@ -1,4 +1,4 @@
-import { isLanguage, type Language } from "./language";
+import { isLanguage, serverLanguage, type Language } from "./language";
 
 export const AUTH_EMAIL_LANGUAGE_PARAM = "email_language";
 
@@ -6,7 +6,7 @@ export const AUTH_EMAIL_LANGUAGE_PARAM = "email_language";
 export function authEmailLanguageUrl(base: string, language: Language) {
   if (!isLanguage(language)) throw Error("Unsupported email language");
   const url = new URL(base);
-  url.searchParams.set(AUTH_EMAIL_LANGUAGE_PARAM, language);
+  url.searchParams.set(AUTH_EMAIL_LANGUAGE_PARAM, serverLanguage(language));
   return url.toString();
 }
 

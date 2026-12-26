@@ -288,7 +288,7 @@ export function Avatar({
 }) {
   if (!isAvatarId(variant)) variant = 0;
   if (variant >= 4) return <Portrait id={variant} size={size} />;
-  const backgrounds = [c.mint, c.paleGold, c.sky, c.dangerBg];
+  const backgrounds = ["#A9E8DC", "#FFD98A", "#A9CDFF", "#FFC2B0"];
   return (
     <Svg width={size} height={size} viewBox="0 0 64 64" aria-hidden={true}>
       <Circle
@@ -301,12 +301,17 @@ export function Avatar({
       />
       <Path
         d="M10 60 Q13 40 32 40 Q51 40 54 60"
-        fill={[c.teal, c.deepBlue, c.deepCoral, c.emerald][variant]}
+        fill={["#0A9A91", "#2F62D9", "#D6452F", "#6A48F0"][variant]}
       />
-      <Circle cx="32" cy="29" r="17" fill={c.sand} />
+      <Circle
+        cx="32"
+        cy="29"
+        r="17"
+        fill={["#F3C9A4", "#E3AC80", "#F3C9A4", "#C98B62"][variant]}
+      />
       <Path
         d="M15 26 Q11 10 31 9 Q48 8 49 27 Q37 23 35 17 Q28 26 15 26Z"
-        fill={c.navy}
+        fill={["#2B2230", "#3B2418", "#241C2B", "#1E1722"][variant]}
       />
       <Circle cx="26" cy="30" r="1.8" fill={c.navy} />
       <Circle cx="38" cy="30" r="1.8" fill={c.navy} />

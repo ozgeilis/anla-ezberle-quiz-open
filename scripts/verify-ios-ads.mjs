@@ -71,6 +71,7 @@ export function validateIosAds(
       for (const [key, expectedId] of [
         ["banner", expected.bannerId],
         ["interstitial", expected.interstitialId],
+        ...(expected.rewardedId ? [["rewarded", expected.rewardedId]] : []),
       ]) {
         assert.match(expectedId ?? "", /^ca-app-pub-\d{16}\/\d{10}$/);
         assert.equal(

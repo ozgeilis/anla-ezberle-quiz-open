@@ -16,6 +16,7 @@ export function resolveRuntimeAds(
   const units = (ios ? build?.iosUnits : build?.androidUnits) as {
     banner?: string;
     interstitial?: string;
+    rewarded?: string;
   } | null;
   const liveUnitsValid =
     units &&
@@ -49,6 +50,13 @@ export function resolveRuntimeAds(
     underAgeOfConsent: androidRelease,
     roundEndPlacement: ios || androidRelease,
     bannerUnitId: mode === "live" ? units?.banner : undefined,
+    // Optional: without a registered live unit the last question stays free.
+    rewardedUnitId:
+      mode === "live" &&
+      typeof units?.rewarded === "string" &&
+      /^ca-app-pub-\d{16}\/\d{10}$/.test(units.rewarded)
+        ? units.rewarded
+        : undefined,
     interstitialUnitId: mode === "live" ? units?.interstitial : undefined,
     // Keep test/live local records separate. Neither record is UMP/ATT consent;
     // the SDK privacy state is checked before initializing/loading ads.

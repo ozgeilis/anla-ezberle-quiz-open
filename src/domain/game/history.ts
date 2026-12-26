@@ -17,7 +17,10 @@ function historyIndex(games: readonly GameRecord[]) {
   const ids = new Set<string>(),
     keys = new Set<string>();
   for (const game of games)
-    for (const id of game.questionIds) {
+    for (const id of [
+      ...game.questionIds,
+      ...(game.rescue ? [game.rescue.questionId] : []),
+    ]) {
       ids.add(id);
       // Both snapshots matter: subsequent source corrections cannot erase exposure.
       for (const q of [
@@ -39,4 +42,23 @@ export function unseenQuestionPool(
   return pool.filter(
     (q) => !ids.has(q.id) && factKeys(q).every((k) => !keys.has(k)),
   );
+}
+/** True for a question, or another wording of its fact, already asked. */
+export function seenQuestions(games: readonly GameRecord[]) {
+  if (!games.length) return () => false;
+  const { ids, keys } = historyIndex(games);
+  return (q: Question) => ids.has(q.id) || factKeys(q).some((k) => keys.has(k));
+}
+/** When nothing is new, keep the longest possible run of rounds repeat-free. */
+export function recentlyUnseenPool(
+  pool: readonly Question[],
+  games: readonly GameRecord[],
+  enough: (pool: readonly Question[]) => boolean,
+) {
+  for (const rounds of [160, 120, 80, 60, 40, 30, 20, 10]) {
+    if (rounds > games.length) continue;
+    const rest = unseenQuestionPool(pool, games.slice(-rounds));
+    if (enough(rest)) return rest;
+  }
+  return [...pool];
 }
