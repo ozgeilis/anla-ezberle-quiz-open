@@ -55,6 +55,8 @@ export const privacyMessages = {
       "Kendin seçmezsen hesabına adından türetilmeyen, rastgele numaralı bir kullanıcı adı verilir. Bunu Profil Detayları’ndan değiştirebilirsin.",
     "privacy.meclis.body":
       "Bilgi Meclisi’ne hesapsız katılırken yalnız takma ad ve avatar istenir; bunları ve puanını odadaki herkes görür. Takma ad, avatar ve verilen cevaplar oda süresi dolduktan sonra, en geç beş saat içinde silinir. Kötüye kullanımı önlemek için ağ adresin yalnız geri çevrilemeyen bir özet olarak kısa süre tutulur. Kendi yazdığın yarışmalar sen silene veya hesabını silene kadar saklanır; katılanlar soruları görür. Şikâyet edilen bir yarışmanın soruları inceleme için saklanır. Takma ad olarak gerçek adını soyadını yazmamanı öneririz.",
+    "privacy.ranking.body":
+      "Hesabıyla oynayan herkes sıralamada yer alır. Avatarın, görünen adın, kullanıcı adın, XP’in ve oyun sayın listelenir. Genel sıralamada görünmek istemezsen Profil Detayları’ndaki “Oyuncu aramada bulunabilirim” seçeneğini kapatabilirsin; kabul ettiğin arkadaşların seni görmeye devam eder.",
     "privacy.solo.body":
       "Hesabına giriş yaptığında, bu cihazda tamamladığın tek oyunculu turların tur kimliği, kazandığın XP ve bitiş zamanı genel ve haftalık sıralama için sunucumuza gönderilir. Giriş yapmadan önce oynadığın turlar da buna dahildir. Sorular ve verdiğin yanıtlar gönderilmez. Bu kayıtlar hesabını sildiğinde silinir.",
     "privacy.ads.rewarded":
@@ -117,6 +119,8 @@ export const privacyMessages = {
       "If you do not choose one, your account receives a username with a random number that is not based on your name. You can change it in Profile Details.",
     "privacy.meclis.body":
       "Joining a Knowledge Circle without an account asks only for a nickname and an avatar; everyone in the room sees them and your score. The nickname, avatar and answers are deleted after the room expires, within five hours at the latest. To prevent abuse, your network address is kept briefly and only as a one-way digest. Quizzes you write are stored until you delete them or your account; participants see the questions. The questions of a reported quiz are kept for review. We suggest not using your full name as a nickname.",
+    "privacy.ranking.body":
+      "Everyone who plays with an account appears in the rankings. Your avatar, display name, username, XP and number of games are listed. To stay out of the global ranking, turn off “Let others find me in player searches” in Profile Details; friends you accepted will still see you.",
     "privacy.solo.body":
       "When you sign in to your account, the round ID, the XP you earned and the finishing time of the solo rounds completed on this device are sent to our server for the all-time and weekly rankings. This includes rounds played before you signed in. Questions and your answers are not sent. These records are deleted when you delete your account.",
     "privacy.ads.rewarded":

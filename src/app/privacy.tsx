@@ -35,7 +35,7 @@ export default function PrivacyScreen() {
         <Txt>{t("privacy.apple")}</Txt>
         <Txt weight="heavy">{t("privacy.visibility.title")}</Txt>
         <Txt>{t("privacy.visibility.body")}</Txt>
-        <Txt>{t("ranking.participation.detail")}</Txt>
+        <Txt>{t("privacy.ranking.body")}</Txt>
         <Txt>{t("privacy.solo.body")}</Txt>
         <Txt>{t("privacy.meclis.body")}</Txt>
         <Txt>{t("privacy.username.body")}</Txt>

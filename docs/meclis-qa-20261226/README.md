@@ -19,6 +19,9 @@ Main, canlı Supabase ve mağazalar bu çalışmada değiştirilmez.
   değişmez. Yeni ödüllü UI testi yalnız HTTP cevabındaki reklam servis portunu
   taklit eder; dosyadaki veya native paketteki reklam kodunu değiştirmez.
 
+- Main’de önceden yayımlanan sıralama gizlilik paragrafları çalışma dalına alındı;
+  Meclis/ipucu ekleri ve 26 Aralık tarihi korundu. Main dalı değiştirilmedi.
+
 ## Gerçekleştirilen otomatik kontroller
 
 | Kontrol            | Sonuç / sınırı                                                                                                                   |
