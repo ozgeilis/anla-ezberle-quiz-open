@@ -38,6 +38,7 @@ jobs:
             xcrun simctl launch "$ID" "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' build/Build/Products/Release-iphonesimulator/Harf.app/Info.plist)"
             sleep 20; xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/out/$T.png"; xcrun simctl shutdown "$ID"
           done
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: harf, path: "${{ runner.temp }}/out" }
+      - name: Print small copies
+        run: |
+          cd "$RUNNER_TEMP/out"
+          for f in *.png; do sips -Z 700 -s format jpeg -s formatOptions 60 "$f" --out k.jpg >/dev/null; echo "RESIM $f"; base64 -i k.jpg | fold -w 180 | sed 's/^/B64 /'; done
