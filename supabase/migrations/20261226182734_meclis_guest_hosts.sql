@@ -1,7 +1,7 @@
 -- A Meclis can be opened without an account. The phone keeps a random key and
 -- only its hash is stored, exactly like a guest player's secret.
 -- Writing own questions still needs an account, so reported texts have an owner.
--- Prepared only: applying it to the hosted database needs the owner's approval.
+-- Applied to the hosted database on 26 December 2026 with the owner's approval.
 DO $guest_hosts$
 DECLARE f text;edit text[];
  edits text[][]:=ARRAY[
