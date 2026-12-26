@@ -226,7 +226,7 @@ try {
     }
   }
   const empty = await browser.newContext({
-    locale: "tr-TR",
+        locale: "tr-TR",
     viewport: { width: 390, height: 844 },
   });
   const emptyPage = await empty.newPage();

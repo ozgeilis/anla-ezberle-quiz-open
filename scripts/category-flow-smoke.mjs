@@ -175,7 +175,7 @@ export async function categoryFlowSmoke(page, root) {
 
 export async function corruptHistorySmoke(browser, root) {
   const context = await browser.newContext({
-    locale: "tr-TR",
+        locale: "tr-TR",
     viewport: { width: 390, height: 844 },
   });
   await context.addInitScript(() =>

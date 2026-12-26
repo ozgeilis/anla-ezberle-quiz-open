@@ -224,7 +224,7 @@ try {
   // branded loading page or show a blank/unreadable shell.
   {
     const ctx = await browser.newContext({
-      locale: "tr-TR",
+        locale: "tr-TR",
       viewport: { width: 320, height: 844 },
       reducedMotion: "reduce",
     });

@@ -102,7 +102,7 @@ const pass = (name) => {
 const contexts = [];
 async function context(width, theme, user) {
   const c = await browser.newContext({
-    locale: "tr-TR",
+        locale: "tr-TR",
     viewport: { width, height: width > 700 ? 1000 : 844 },
     colorScheme: theme,
     reducedMotion: "reduce",

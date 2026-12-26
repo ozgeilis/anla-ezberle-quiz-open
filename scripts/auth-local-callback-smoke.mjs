@@ -25,9 +25,7 @@ const browser = await chromium.launch({
   args: ["--no-first-run"],
 });
 const page = await browser.newPage({
-  locale: "tr-TR",
-  viewport: { width: 390, height: 844 },
-});
+        locale: "tr-TR", viewport: { width: 390, height: 844 } });
 const email = "web-" + randomUUID() + "@example.invalid",
   password = "Qa8!" + randomUUID();
 let serverUser;
@@ -91,7 +89,7 @@ try {
   await page.goto(origin + "/online/auth");
   await page.waitForURL("**/profile", { timeout: 10000 });
   const other = await browser.newPage({
-    locale: "tr-TR",
+        locale: "tr-TR",
     viewport: { width: 390, height: 844 },
   });
   await other.goto(link);
