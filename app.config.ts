@@ -9,8 +9,8 @@ export default function ({ config }: ConfigContext): ExpoConfig {
   const ios = resolveIosBuild(process.env, config.ios?.bundleIdentifier);
   const locales =
     process.env.EXPO_PUBLIC_ARABIC === "preview"
-      ? ["tr", "en", "ar"]
-      : ["tr", "en"];
+      ? ["tr", "en", "az", "ar"]
+      : ["tr", "en", "az"];
   const releaseVersion = process.env.RELEASE_APP_VERSION;
   if (
     releaseVersion &&
@@ -48,6 +48,7 @@ export default function ({ config }: ConfigContext): ExpoConfig {
       ...config.locales,
       tr: "./src/localization/native/tr.json",
       en: "./src/localization/native/en.json",
+      az: "./src/localization/native/az.json",
     },
     ...((["production", "qa"].includes(
       process.env.ANDROID_BUILD_TARGET ?? "",

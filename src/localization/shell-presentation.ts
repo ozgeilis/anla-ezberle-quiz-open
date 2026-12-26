@@ -7,7 +7,7 @@ export function presentShellText(language: Language, text: string) {
   for (const key of Object.keys(shellMessages.tr)) {
     const id = key as keyof typeof shellMessages.tr;
     if (text === shellMessages.tr[id] || text === shellMessages.en[id])
-      return shellMessages.en[id];
+      return translate(language, id);
   }
   if (
     text === translate("tr", "language.unavailable") ||

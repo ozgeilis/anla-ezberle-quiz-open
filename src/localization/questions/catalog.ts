@@ -154,6 +154,7 @@ import prophets from "./en-sample-prophets.json";
 import history from "./en-sample-history.json";
 import general from "./en-sample-general.json";
 import { addedById } from "../../content/added";
+import { azerbaijaniText } from "../../content/az";
 import { easyById } from "../../content/easy";
 import { puzzleById } from "../../content/puzzles";
 import type { Language } from "../language";
@@ -419,6 +420,20 @@ export function localizeQuestion(
   allowDraft = false,
 ): Question {
   if (language === "tr") return source;
+  if (language === "az" && !puzzleById.has(source.id)) {
+    const own = azerbaijaniText(source.id);
+    // Never reached in a round; an old record may still show Turkish.
+    if (!own) return source;
+    return {
+      ...source,
+      question: own.question,
+      explanation: own.explanation,
+      options: source.options.map((option, i) => ({
+        ...option,
+        text: own.options[i]!,
+      })) as unknown as Question["options"],
+    };
+  }
   const puzzle = puzzleById.get(source.id);
   if (puzzle) {
     const local = puzzle.locales[language];
@@ -489,6 +504,8 @@ export function localizeOnlineQuestion(
   allowDraft = false,
 ): OnlineQuestion {
   if (language === "tr") return question;
+  const own = language === "az" ? azerbaijaniText(canonical.id) : undefined;
+  if (language === "az" && !own) return question;
   if (
     question.id !== canonical.id ||
     question.version !== canonical.version ||
@@ -502,7 +519,15 @@ export function localizeOnlineQuestion(
     )
   )
     throw new TranslationUnavailable(question.id);
-  const value = translation(canonical, bankVersion, allowDraft);
+  const value = own
+    ? {
+        question: own.question,
+        options: canonical.options.map((o, i) => ({
+          id: o.id,
+          text: own.options[i]!,
+        })),
+      }
+    : translation(canonical, bankVersion, allowDraft);
   return {
     ...question,
     prompt: value.question,

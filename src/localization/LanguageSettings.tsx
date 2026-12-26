@@ -59,11 +59,7 @@ export function LanguageSettings() {
                 key={value}
                 role="radio"
                 selected={active}
-                label={
-                  value === "ar"
-                    ? "العربية"
-                    : t(value === "tr" ? "language.tr" : "language.en")
-                }
+                label={value === "ar" ? "العربية" : t(`language.${value}`)}
                 disabled={busy}
                 onPress={() => {
                   setBusy(true);

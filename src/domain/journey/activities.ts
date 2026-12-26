@@ -125,7 +125,7 @@ export function trueFalseAnswer(q: ActivityQuestion, saysTrue: boolean) {
 }
 /** Explicit Turkish casing: engines differ in locale support. */
 export function upper(text: string, language: Language) {
-  return language === "tr"
+  return language === "tr" || language === "az"
     ? text.replace(/i/g, "İ").replace(/ı/g, "I").toUpperCase()
     : text.toUpperCase();
 }
@@ -148,7 +148,9 @@ export function letterPuzzle(
     ? "ابترسلمنويهد"
     : language === "tr"
       ? "AEİILNRKSMTU"
-      : "AEIOLNRKSMTU";
+      : language === "az"
+        ? "AƏİILNRDSMTB"
+        : "AEIOLNRKSMTU";
   let seed = hashText(`word:${q.id}`);
   const next = (limit: number) => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;

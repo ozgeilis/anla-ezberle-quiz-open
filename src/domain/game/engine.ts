@@ -26,8 +26,8 @@ import {
 } from "./history";
 import { activityPool, freshJourneyQuestions } from "../journey/fresh";
 import { freeActivities, type FreeActivity } from "../journey/activities";
-import { withEasyQuestions } from "../../content/easy";
-import { playBank } from "../../content/play";
+import { playBank, stageBank } from "../../content/play";
+import type { Language } from "../../localization/language";
 import { puzzles } from "../../content/puzzles";
 import {
   PLAY_CATEGORY_VERSION,
@@ -573,6 +573,8 @@ export function createSession(
   options: {
     timed?: boolean;
     channel?: ContentChannel;
+    /** Rounds draw only from what exists in the reader's language. */
+    language?: Language;
     recentIds?: readonly string[];
     random?: () => number;
     difficulty?: Difficulty;
@@ -670,7 +672,7 @@ export function createSession(
       options.journeyStage !== undefined)
   )
     throw new Error("Bu oyun türü şu anda başlatılamıyor.");
-  const available = playBank(options.channel);
+  const available = playBank(options.channel, options.language);
   const subjectQuestions = options.playCategory
     ? categoryPool(available, options.playCategory)
     : options.learningTopic
@@ -730,13 +732,13 @@ export function createSession(
   const pool = journey
     ? freshJourneyQuestions(
         journey,
-        withEasyQuestions(available),
+        stageBank(options.channel, options.language),
         options.history ?? [],
       )
     : options.activity
       ? activityQuestions(
           options.activity,
-          withEasyQuestions(available),
+          stageBank(options.channel, options.language),
           options.history ?? [],
           random,
         )

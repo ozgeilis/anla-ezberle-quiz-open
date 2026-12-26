@@ -52,7 +52,8 @@ new74-history-191 new74-history-212 new74-history-224 new74-history-232
 new74-history-233 new74-history-238 new74-history-263 new74-history-326
 ez-0033 ez-0148 ez-0159 ez-0277 ez-0476 ez-0484 ez-0485 ez-0489 ez-0490
 ez-0541 ez-0546 ez-0547 ez-0590 ez-0759 ez-0876 ez-0877 ez-0878 ez-0879
-ez-0903 ez-0904 ez-0905 ez-0948 ez-1002 ez-1011 ez-1012 ez-1013`;
+ez-0903 ez-0904 ez-0905 ez-0948 ez-1002 ez-1011 ez-1012 ez-1013
+ez-0017 ez-0050 ez-0181 ez-0872 ez-0875 ez-1014 q63-konya-sircali new74-history-017 new74-history-097 new74-history-159 new74-history-164 new74-history-184 new74-history-248 new74-history-308 new74-history-328 new74-history-329 new74-history-337 new74-history-339`;
 /** The wording gave the answer away, or the wrong options were not serious. */
 const tooEasy = `
 new74-general-006 new74-general-149 new74-general-150 new74-general-152
@@ -82,7 +83,7 @@ ez-0908 ez-0909 ez-0910 ez-0922 ez-0925 ez-0934 ez-0935 ez-0941 ez-0946
 ez-0947 ez-0950 ez-0951 ez-0953 ez-0956 ez-0957 ez-0963 ez-0964 ez-0965
 ez-0966 ez-0967 ez-0968 ez-0969 ez-0970 ez-0971 ez-0972 ez-0974 ez-0977
 ez-0978 ez-0979 ez-0981 ez-0984 ez-0985 ez-0986 ez-0989 ez-0991 ez-0993
-ez-0994 ez-0995 ez-0996 ez-1017 ez-1034`;
+ez-0994 ez-0995 ez-0996 ez-1017 ez-1034 ez-0171 ez-0163`;
 export const retiredQuestions: ReadonlySet<string> = new Set(
   [oneSource, local, tooEasy].flatMap((list) => list.trim().split(/\s+/)),
 );

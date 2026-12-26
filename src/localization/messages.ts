@@ -1,4 +1,5 @@
 import { arabicMessages } from "./ar-messages";
+import { azerbaijaniMessages } from "./az-messages";
 import type { Language } from "./language";
 import { journeyMessages } from "./journey-messages";
 import { premiumMessages } from "./premium-messages";
@@ -133,6 +134,7 @@ export const messages = {
     "language.detail": "Uygulamanın dilini seç",
     "language.tr": "Türkçe",
     "language.en": "English",
+    "language.az": "Azərbaycanca",
     "language.saveError":
       "Dil tercihi kaydedilemedi. Mevcut dilin korundu; tekrar deneyebilirsin.",
     "language.readError":
@@ -254,6 +256,7 @@ export const messages = {
     "language.detail": "Choose the app language",
     "language.tr": "Türkçe",
     "language.en": "English",
+    "language.az": "Azərbaycanca",
     "language.saveError":
       "Your language preference could not be saved. The current language was kept; you can try again.",
     "language.readError":
@@ -275,7 +278,9 @@ export function translate(
   const text =
     language === "ar"
       ? (arabicMessages[key] ?? messages.en[key])
-      : messages[language][key];
+      : language === "az"
+        ? (azerbaijaniMessages[key] ?? messages.tr[key])
+        : messages[language][key];
   return text.replace(/\{(\w+)\}/g, (token, name: string) =>
     Object.hasOwn(values, name) ? String(values[name]) : token,
   );

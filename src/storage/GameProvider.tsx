@@ -285,6 +285,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
         const created = createSession(mode, focus, Date.now(), {
           timed: true,
           channel: CONTENT_CHANNEL,
+          language,
           difficulty,
           playCategory:
             options?.playCategory ??

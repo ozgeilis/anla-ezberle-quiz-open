@@ -3,7 +3,8 @@
 // fact the journey already asks. New questions come first, then spare ones.
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
-import { addedById, addedQuestions } from "../src/content/added";
+import { addedQuestions } from "../src/content/added";
+import { inAzerbaijani } from "../src/content/az";
 import { easyQuestions } from "../src/content/easy";
 import { journeyQuestion } from "../src/content/puzzles/lookup";
 import { questions, type Question } from "../src/content/questions";
@@ -23,17 +24,14 @@ const manifest = JSON.parse(readFileSync(path, "utf8")) as {
 const answer = (q: Question) =>
   q.options.find((o) => o.id === q.correctOptionId)!.text;
 const views = (q: Question) => {
-  const own = addedById.get(q.id);
   const correct = q.options.findIndex((o) => o.id === q.correctOptionId);
-  const texts = (["tr", "en"] as const).map((language) => {
+  const texts = (["tr", "en", "az"] as const).map((language) => {
     const local = localizeQuestion(q, language, 74);
     return {
       options: local.options.map((o) => o.text),
       explanation: local.explanation,
     };
   });
-  if (own)
-    texts.push({ ...own.locales.az, options: [...own.locales.az.options] });
   return texts.map((text) => ({ id: q.id, correct, ...text }));
 };
 const fits = (q: Question, activity: string) =>
@@ -58,7 +56,7 @@ const pool = [
   ...addedQuestions,
   ...[...easyQuestions].sort((a, b) => short(a) - short(b)),
   ...[...bank].sort((a, b) => short(a) - short(b)),
-].filter((q) => !planned.has(q.id));
+].filter((q) => !planned.has(q.id) && inAzerbaijani(q));
 let swapped = 0;
 const scarce = ["word", "blank", "truefalse", "mixed", "quiz"];
 for (const stage of [...manifest.stages].sort(

@@ -2,19 +2,28 @@ import type { CategoryId, Question } from "../questions/model";
 import type { Language } from "../../localization/language";
 import { puzzleFacts, type PuzzleFacts, type PuzzleTopic } from "./facts";
 import { surahs } from "./surahs";
+import words from "./az-words.json";
+
+const azerbaijani = (turkish: string) =>
+  (words as Record<string, string>)[turkish.trim()] ?? turkish;
 
 export type PuzzleKind = PuzzleFacts["kind"];
 /** Ordering and matching puzzles kept outside the 3,000-question bank. */
 export interface Puzzle extends Question {
   readonly kind: PuzzleKind;
   readonly locales: Record<
-    Language | "ar",
+    Language,
     { question: string; options: readonly string[]; explanation: string }
   >;
 }
-const languages = ["tr", "en", "ar"] as const;
+const languages = ["tr", "en", "ar", "az"] as const;
 type Text = Record<(typeof languages)[number], string>;
-const text = (tr: string, en: string, ar: string): Text => ({ tr, en, ar });
+const text = (tr: string, en: string, ar: string): Text => ({
+  tr,
+  en,
+  ar,
+  az: azerbaijani(tr),
+});
 const oldest = text(
   "Olayları eskiden yeniye sırala.",
   "Put the events in order, earliest first.",
@@ -241,8 +250,14 @@ function factId(facts: PuzzleFacts) {
 }
 function build(facts: PuzzleFacts): Puzzle {
   const topic = topics[facts.topic];
-  const cell = (row: string, language: number) =>
-    row.split("|")[language]!.trim();
+  // Azerbaijani follows the Turkish cell word for word, from its own list.
+  const cell = (row: string, language: number) => {
+    const cells = row.split("|");
+    if (language < 3) return cells[language]!.trim();
+    const [items, count] = cells[0]!.trim().split("@");
+    const own = items!.split("=").map(azerbaijani).join("=");
+    return count ? `${own}@${count}` : own;
+  };
   const locales = Object.fromEntries(
     languages.map((language, l) => {
       const arrow = language === "ar" ? " ← " : " → ";
