@@ -14,8 +14,11 @@ import { pushRequest } from "./api";
 import * as device from "./device";
 import { usePendingPush } from "./usePendingPush";
 import { useLanguage } from "../../localization/LanguageProvider";
-import { createPushRegistrationQueue } from "../../localization/push-registration";
-import type { Language } from "../../localization/language";
+import {
+  createPushRegistrationQueue,
+  registerWithFallback,
+} from "../../localization/push-registration";
+import { pushLanguage, type PushLanguage } from "../../localization/language";
 import {
   defaultPushPreferences,
   enableOnDevice,
@@ -90,7 +93,7 @@ const PushController = React.memo(function PushController({
   const alive = useRef(true),
     lock = useRef(false),
     version = useRef(0);
-  const registeredLanguage = useRef<Language | null>(null);
+  const registeredLanguage = useRef<PushLanguage | null>(null);
   const [registrationQueue] = useState(() =>
     createPushRegistrationQueue({ language, active: languageReady }),
   );
@@ -101,10 +104,11 @@ const PushController = React.memo(function PushController({
     (operation: "register" | "enable", registration: object) =>
       registrationQueue.register(async (locale) => {
         if (!actor) throw Error("A signed-in push owner is required");
-        const value = await pushRequest<PushSettingsSnapshot>(
-          actor,
-          operation,
-          { ...registration, language: locale },
+        const value = await registerWithFallback(locale, (language) =>
+          pushRequest<PushSettingsSnapshot>(actor, operation, {
+            ...registration,
+            language,
+          }),
         );
         registeredLanguage.current = locale;
         return value;
@@ -165,7 +169,7 @@ const PushController = React.memo(function PushController({
       !actor ||
       !registered ||
       !languageReady ||
-      registeredLanguage.current === language ||
+      registeredLanguage.current === pushLanguage(language) ||
       !device.nativePushSupported ||
       !effectivePush(preferences, permission, available)
     )

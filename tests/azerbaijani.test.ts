@@ -5,7 +5,7 @@ import { availableQuestions, stageBank } from "../src/content/play";
 import { puzzles } from "../src/content/puzzles";
 import { journeyQuestion } from "../src/content/puzzles/lookup";
 import { easyQuestions } from "../src/content/easy";
-import { questions } from "../src/content/questions";
+import { playableQuestions, questions } from "../src/content/questions";
 import { createSession, type GameRecord } from "../src/domain/game/engine";
 import { letterPuzzle, upper } from "../src/domain/journey/activities";
 import { JOURNEY_SIZE, journeyStage } from "../src/domain/journey/catalog";
@@ -14,6 +14,7 @@ import { azerbaijaniMessages } from "../src/localization/az-messages";
 import {
   deviceLanguage,
   isLanguage,
+  pushLanguage,
   serverLanguage,
 } from "../src/localization/language";
 import {
@@ -28,10 +29,11 @@ const turkish =
   /(^|[\s“(])(ve|için|hangi|hangisi|hangisidir|nedir\?|kaç|kaçtır|değil|değildir|olarak ne denir|Hz\. Muhammed|namazı kılınır)(?=[\s,.?!”)]|$)/u;
 const values = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
 
-test("an Azerbaijani phone opens in Azerbaijani; servers answer it in Turkish", () => {
+test("an Azerbaijani phone opens in Azerbaijani; e-mails answer it in Turkish", () => {
   assert.equal(deviceLanguage(["az-Latn-AZ", "ru-RU"]), "az");
   assert(isLanguage("az"));
   assert.equal(serverLanguage("az"), "tr");
+  assert.equal(pushLanguage("az"), "az");
 });
 
 test("the Azerbaijani interface keeps every value and has no Turkish left", () => {
@@ -107,6 +109,13 @@ test("Azerbaijani rounds draw only questions that exist in Azerbaijani", () => {
         const q = journeyQuestion(id)!;
         assert.notEqual(localizeQuestion(q, "az", 74).question, q.question);
       }
+});
+
+test("every question an online game can ask has an Azerbaijani text", () => {
+  // Left out on purpose: it is about Azerbaijan itself, or differs by school.
+  const kept = new Set(["ez-0641", "ez-0697"]);
+  for (const q of [...availableQuestions, ...playableQuestions("production")])
+    assert(azerbaijaniText(q.id) || kept.has(q.id), q.id);
 });
 
 test("letter puzzles use Azerbaijani letters and capitals", () => {

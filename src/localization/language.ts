@@ -31,8 +31,12 @@ export const formatLocale: Record<Language, string> = {
   ar: "ar-u-nu-latn",
 };
 /**
- * Servers, e-mails and push messages exist in Turkish and English only; an
- * Azerbaijani reader follows Turkish far more easily.
+ * Servers and e-mails exist in Turkish and English only; an Azerbaijani
+ * reader follows Turkish far more easily.
  */
 export const serverLanguage = (language: Language): "tr" | "en" =>
   language === "tr" || language === "az" ? "tr" : "en";
+/** Push notifications are also written in Azerbaijani. */
+export type PushLanguage = "tr" | "en" | "az";
+export const pushLanguage = (language: Language): PushLanguage =>
+  language === "az" ? "az" : serverLanguage(language);
