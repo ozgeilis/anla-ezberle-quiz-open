@@ -156,7 +156,7 @@ try {
     "/prepare?playCategory=quran_dualar&difficulty=easy",
     "/online/players",
     "/achievements",
-    "/ranking",
+    // The ranking is a tab of its own, so it has no way back to offer.
   ]) {
     await p.goto(origin + path);
     await p

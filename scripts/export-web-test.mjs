@@ -112,6 +112,7 @@ if (result.status === 0) {
     "figtree-600",
     "figtree-700",
     "figtree-800",
+    "elmessiri-700",
     "cairo-500",
     "cairo-600",
     "cairo-700",
@@ -149,13 +150,13 @@ if (result.status === 0) {
     expectedFonts.some((font) => !exportedFonts.includes(font))
   )
     throw new Error(
-      "Expected ten loaded Figtree/Cairo/Jakarta fonts and Feather icons",
+      "Expected eleven loaded Figtree/El Messiri/Cairo/Jakarta fonts and Feather icons",
     );
   writeFileSync("dist/web-assets.json", JSON.stringify(manifest));
   mkdirSync("dist/licenses", { recursive: true });
   for (const file of readdirSync("docs/licenses"))
     copyFileSync(join("docs/licenses", file), join("dist/licenses", file));
-  for (const family of ["figtree", "cairo", "plusjakartasans"])
+  for (const family of ["figtree", "elmessiri", "cairo", "plusjakartasans"])
     copyFileSync(
       `assets/fonts/trivia/${family}-OFL.txt`,
       `dist/licenses/${family}-OFL.txt`,
