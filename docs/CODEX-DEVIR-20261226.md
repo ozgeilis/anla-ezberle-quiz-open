@@ -2,7 +2,7 @@
 
 > **Güncelleme, 26 Aralık 2026 19.05:** Kullanıcının onayıyla migration canlıya kuruldu (`20261226160336`), işlevler
 > denenen kaynakla özet eşleşmesiyle doğrulandı ve `enabled=true` yapıldı. Ek görev hedefi 6 doğru oldu.
-> Gerçek iki cihazlı oda, Realtime ve kare kod denemesi henüz yapılmadı.
+> Dal 19.20'de PR #42 ile `main`'e birleştirildi. Gerçek iki cihazlı oda, Realtime ve kare kod denemesi henüz yapılmadı.
 
 Dal: `fix/journey-ui-polish-20261223` (yalnız bu dalda çalış). Önce `AGENTS.md` ve bu dosyayı oku.
 Kullanıcı Türkçe konuşur; kısa ve sade Türkçe yanıt ver.
