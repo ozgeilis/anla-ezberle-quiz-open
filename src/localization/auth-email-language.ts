@@ -12,5 +12,7 @@ export function authEmailLanguageUrl(base: string, language: Language) {
 
 export const productionAuthEmailBases = [
   "anla-ezberle-quiz://online/auth",
+  "https://islami-quiz.vercel.app/online/auth",
+  // The first web address stays open for installed apps and saved links.
   "https://anla-ezberle-quiz.vercel.app/online/auth",
 ] as const;

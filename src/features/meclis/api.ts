@@ -14,17 +14,21 @@ interface Player {
 interface InRoom {
   roomId: string;
   token?: string;
+  hostKey?: string;
 }
 /** Every request the room understands, with its reply. */
 interface Operations {
   peek: [{ code: string }, MeclisRoom];
-  join: [{ code: string } & Player, MeclisRoom];
+  join: [{ code: string; hostKey?: string } & Player, MeclisRoom];
   get: [InRoom, MeclisRoom];
   answer: [InRoom & { position: number; choice: number }, MeclisRoom];
   team: [InRoom & { team: number }, MeclisRoom];
   leave: [InRoom, MeclisRoom];
   report: [InRoom, MeclisRoom];
-  create: [{ requestId: string } & MeclisSettings, MeclisRoom];
+  create: [
+    { requestId: string; hostKey?: string } & MeclisSettings,
+    MeclisRoom,
+  ];
   restart: [InRoom & MeclisSettings, MeclisRoom];
   start: [InRoom, MeclisRoom];
   next: [InRoom & { phase: string; position: number }, MeclisRoom];

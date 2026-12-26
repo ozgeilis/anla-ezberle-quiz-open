@@ -26,7 +26,7 @@ $$;
 DO $$DECLARE r jsonb;v jsonb;room uuid;code text;req jsonb;a text=pg_temp.tok(1);b text=pg_temp.tok(2);c text=pg_temp.tok(3);n integer;pid uuid;BEGIN
  -- Who may host.
  PERFORM pg_temp.as_user(0);
- PERFORM pg_temp.err(pg_temp.call('create',pg_temp.setup('{}')),'SIGN_IN_REQUIRED','guest cannot host');
+ PERFORM pg_temp.err(pg_temp.call('create',pg_temp.setup('{}')),'SIGN_IN_REQUIRED','a guest without a key cannot host');
  PERFORM pg_temp.err(pg_temp.call('quiz_list','{}'),'SIGN_IN_REQUIRED','guest has no quizzes');
  PERFORM pg_temp.as_user(1);
  -- Settings and content are checked.
@@ -137,6 +137,41 @@ DO $$DECLARE r jsonb;v jsonb;room uuid;code text;req jsonb;a text=pg_temp.tok(1)
   PERFORM pg_temp.must(pg_temp.call('get',v) ? 'error','bad id '||v::text);
  END LOOP;
  PERFORM pg_temp.err(pg_temp.call('nothing',jsonb_build_object('roomId',room,'token',pg_temp.tok(200))),'INVALID_REQUEST','unknown operation');
+END$$;
+-- A phone without an account hosts with its own key.
+DO $$DECLARE r jsonb;room uuid;old uuid;code text;req jsonb;k text=pg_temp.tok(900);other text=pg_temp.tok(901);t text=pg_temp.tok(902);v jsonb;n integer;BEGIN
+ PERFORM pg_temp.as_user(0);
+ PERFORM set_config('request.headers','{"cf-connecting-ip":"203.0.113.90"}',true);
+ PERFORM pg_temp.err(pg_temp.call('create',pg_temp.setup('{"hostKey":"short"}')),'INVALID_REQUEST','weak host key');
+ PERFORM pg_temp.err(pg_temp.call('create',pg_temp.setup(jsonb_build_object('hostKey',k,'custom',true))),'SIGN_IN_REQUIRED','own questions need an account');
+ PERFORM pg_temp.err(pg_temp.call('quiz_list',jsonb_build_object('hostKey',k)),'SIGN_IN_REQUIRED','a key opens no quiz list');
+ PERFORM pg_temp.err(pg_temp.call('quiz_save',jsonb_build_object('hostKey',k,'id',gen_random_uuid(),'title','x','questions',(SELECT q FROM quiz))),'SIGN_IN_REQUIRED','a key saves no quiz');
+ req=pg_temp.setup(jsonb_build_object('hostKey',k));
+ r=pg_temp.call('create',req);room=(r->>'id')::uuid;code=r->>'code';
+ PERFORM pg_temp.must((r->>'host')::boolean AND r->>'phase'='lobby','a guest opens a room');
+ PERFORM pg_temp.must(position(k IN r::text)=0 AND NOT EXISTS(SELECT 1 FROM quiz_private.meclis_rooms WHERE id=room AND(host_id IS NOT NULL OR host_key_hash IS NULL)),'only the hash is kept');
+ PERFORM pg_temp.must(pg_temp.call('create',req)->>'id'=room::text,'guest create is idempotent');
+ PERFORM pg_temp.must(NOT(pg_temp.call('get',jsonb_build_object('roomId',room))->>'host')::boolean,'without the key there is no host');
+ PERFORM pg_temp.must(NOT(pg_temp.call('join',jsonb_build_object('code',code,'token',t,'name','Elif','avatar',1))->>'host')::boolean,'a player is not the host');
+ FOR v IN SELECT * FROM jsonb_array_elements('["start","next","remove","close"]') LOOP
+  PERFORM pg_temp.err(pg_temp.call(v#>>'{}',jsonb_build_object('roomId',room,'token',t)),'SIGN_IN_REQUIRED','no key '||v::text);
+  PERFORM pg_temp.err(pg_temp.call(v#>>'{}',jsonb_build_object('roomId',room,'hostKey',other)),'HOST_ONLY','other key '||v::text);
+  PERFORM pg_temp.err(pg_temp.call(v#>>'{}',jsonb_build_object('roomId',room,'hostKey',t)),'HOST_ONLY','player secret '||v::text);
+ END LOOP;
+ PERFORM pg_temp.as_user(2);
+ PERFORM pg_temp.err(pg_temp.call('start',jsonb_build_object('roomId',room)),'HOST_ONLY','an account cannot take a guest room');
+ -- Signing in during the game does not lose the room.
+ PERFORM pg_temp.must(pg_temp.call('start',jsonb_build_object('roomId',room,'hostKey',k))->>'phase'='ready','the key still works after signing in');
+ PERFORM pg_temp.as_user(0);PERFORM set_config('request.headers','{"cf-connecting-ip":"203.0.113.90"}',true);
+ PERFORM pg_temp.must(pg_temp.call('next',jsonb_build_object('roomId',room,'hostKey',k,'phase','ready','position',1))->>'phase'='answer','guest host steps on');
+ old=room;r=pg_temp.call('create',pg_temp.setup(jsonb_build_object('hostKey',k)));room=(r->>'id')::uuid;
+ PERFORM pg_temp.must((SELECT phase='closed' FROM quiz_private.meclis_rooms WHERE id=old),'one open room per phone');
+ PERFORM pg_temp.must((SELECT count(*) FROM quiz_private.meclis_rooms WHERE phase<>'closed' AND host_key_hash IS NOT NULL)=1,'other hosts are untouched');
+ PERFORM pg_temp.must(pg_temp.call('close',jsonb_build_object('roomId',room,'hostKey',k))->>'phase'='closed','guest host closes');
+ FOR n IN 1..70 LOOP r=pg_temp.call('create',pg_temp.setup(jsonb_build_object('hostKey',pg_temp.tok(2000+n))));END LOOP;
+ PERFORM pg_temp.err(r,'RATE_LIMIT','fresh keys do not avoid the limit');
+ DELETE FROM quiz_private.meclis_rooms WHERE host_key_hash IS NOT NULL;
+ PERFORM pg_temp.as_user(1);
 END$$;
 -- Own quizzes belong to their owner.
 DO $$DECLARE r jsonb;q uuid=gen_random_uuid();n integer;BEGIN

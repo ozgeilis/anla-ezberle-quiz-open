@@ -30,7 +30,7 @@ export function useMeclisRoom(seat: Seat, first: MeclisRoom | null) {
     reading = useRef(false),
     again = useRef(false),
     alive = useRef(true);
-  const { roomId, token } = seat;
+  const { roomId, token, hostKey } = seat;
   const accept = useCallback((next: MeclisRoom) => {
     if (!alive.current || !isNewer(next, latest.current)) return;
     // The reply that travelled fastest gives the truest server clock.
@@ -50,7 +50,7 @@ export function useMeclisRoom(seat: Seat, first: MeclisRoom | null) {
     try {
       do {
         again.current = false;
-        accept(await meclisRequest("get", { roomId, token }));
+        accept(await meclisRequest("get", { roomId, token, hostKey }));
       } while (again.current && alive.current);
     } catch (e) {
       if (!alive.current) return;
@@ -60,7 +60,7 @@ export function useMeclisRoom(seat: Seat, first: MeclisRoom | null) {
     } finally {
       reading.current = false;
     }
-  }, [accept, roomId, token]);
+  }, [accept, hostKey, roomId, token]);
   useEffect(() => {
     alive.current = true;
     const start = setTimeout(() => void refresh(), 0);
@@ -178,7 +178,13 @@ export function useMeclisRoom(seat: Seat, first: MeclisRoom | null) {
       for (;;) {
         try {
           accept(
-            await meclisRequest("answer", { roomId, token, position, choice }),
+            await meclisRequest("answer", {
+              roomId,
+              token,
+              hostKey,
+              position,
+              choice,
+            }),
           );
           return;
         } catch (e) {
@@ -194,7 +200,7 @@ export function useMeclisRoom(seat: Seat, first: MeclisRoom | null) {
         }
       }
     },
-    [accept, pending, refresh, roomId, token],
+    [accept, hostKey, pending, refresh, roomId, token],
   );
   const choice =
     room?.me?.choice ??

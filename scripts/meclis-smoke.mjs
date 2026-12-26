@@ -126,7 +126,7 @@ async function login(d) {
   await d.page.goto(origin + "/meclis", { waitUntil: "networkidle" });
   await d.page.getByRole("heading", { name: "Bilgi Meclisi" }).waitFor();
   await shot(d, `${d.name}-entry`);
-  await d.page.getByRole("button", { name: /^Meclis Kur/ }).click();
+  await d.page.getByRole("button", { name: /^Kendi Sorularım/ }).click();
   await d.page
     .getByLabel("E-posta", { exact: true })
     .fill("player-a@example.invalid");
@@ -312,9 +312,13 @@ try {
   await button(tv, "Meclisi Kapat").last().click();
   await a.page.getByText("Bu meclis kapandı", { exact: false }).waitFor();
   await tv.page.getByRole("heading", { name: "Bilgi Meclisi" }).waitFor();
-  // The host plays too when every phone shows the question.
+  // No account needed: this phone hosts and plays, each screen on its own.
   const solo = await device("host-phone", 390, 844);
-  await login(solo);
+  await solo.page.goto(origin + "/meclis", { waitUntil: "networkidle" });
+  await solo.page
+    .getByText("Kurmak ve katılmak için hesap gerekmez.")
+    .waitFor();
+  await shot(solo, "host-phone-entry");
   await solo.page.getByRole("button", { name: /^Meclis Kur/ }).click();
   await solo.page.getByRole("radio", { name: /^Her telefonda/ }).click();
   await shot(solo, "host-phone-setup");
@@ -331,6 +335,14 @@ try {
     .click();
   await visible(solo, "meclis-verdict");
   await shot(solo, "host-phone-right");
+  assert.equal((await roomNow()).host_id, null, "a guest hosts");
+  // Still the host after the app was closed.
+  await solo.page.goto(origin + "/meclis");
+  await solo.page.getByRole("button", { name: /^Oyuna Dön$/i }).click();
+  await button(solo, "Çık").click();
+  await button(solo, "Meclisi Kapat").last().click();
+  await solo.page.getByRole("heading", { name: "Bilgi Meclisi" }).waitFor();
+  assert.equal((await roomNow()).phase, "closed");
   assert.deepEqual(errors, []);
   console.log("meclis smoke: ok");
 } catch (e) {

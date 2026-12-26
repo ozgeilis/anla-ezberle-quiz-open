@@ -7,9 +7,18 @@ export interface Seat {
   /** Missing on a screen that only shows the game. */
   token?: string;
   host: boolean;
+  /** Proves a host who has no account. */
+  hostKey?: string;
 }
+/** What every request about this room says about the phone. */
+export const seatProof = ({ roomId, token, hostKey }: Seat) => ({
+  roomId,
+  token,
+  hostKey,
+});
 const SEAT = "@anla-ezberle-quiz/meclis/seat/v1";
 const NAME = "@anla-ezberle-quiz/meclis/name/v1";
+const HOST_KEY = "@anla-ezberle-quiz/meclis/host-key/v1";
 const RECENT = "@anla-ezberle-quiz/meclis/recent/v1";
 async function read<T>(
   key: string,
@@ -30,6 +39,16 @@ export const newToken = async () =>
   Array.from(await getRandomBytesAsync(32), (byte) =>
     byte.toString(16).padStart(2, "0"),
   ).join("");
+const isSecret = (v: unknown): v is string =>
+  typeof v === "string" && /^[0-9a-f]{64}$/.test(v);
+/** One key per phone, so a new room closes the previous one of this host. */
+export async function loadHostKey() {
+  const saved = await read(HOST_KEY, isSecret);
+  if (saved) return saved;
+  const key = await newToken();
+  await write(HOST_KEY, key);
+  return key;
+}
 const isSeat = (v: unknown): v is Seat =>
   !!v &&
   typeof v === "object" &&
@@ -39,7 +58,8 @@ const isSeat = (v: unknown): v is Seat =>
   typeof v.code === "string" &&
   "host" in v &&
   typeof v.host === "boolean" &&
-  (!("token" in v) || /^[0-9a-f]{64}$/.test(String(v.token)));
+  (!("token" in v) || isSecret(v.token)) &&
+  (!("hostKey" in v) || isSecret(v.hostKey));
 export const loadSeat = () => read(SEAT, isSeat);
 export const saveSeat = (seat: Seat) => write(SEAT, seat);
 export const clearSeat = () =>

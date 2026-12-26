@@ -81,7 +81,9 @@ Bu klasördeki hiçbir şey mağazaya gönderilmedi. Gönderim, imzalı derleme 
 - Ney müziği ve Ayarlar'da ayrı anahtarı; süre sesi tek düzenli kayıt. Tarayıcıda denendi, telefonda denenmedi.
 - Azerice: arayüz, 100 bölüm, bulmacalar, kategori soruları. 3.000 çevrimiçi sorunun tamamı ve cihazdaki bankanın 2 soru dışında tümü Azerice. Çeviriyi ana dili Azerice olan biri okumadı.
 - Bildirimler Azerice: `20261226172321_push_azerbaijani_language.sql` ve `push-dispatch` 26 Aralık 2026 onayıyla canlıya kuruldu.
-- E-postalar Azerice: şablonlar hazır (`supabase/templates/localization/`), Supabase panelinde yapıştırılmadı. **Sıra önemli:** izinli adreslere dört `email_language=az` adresi eklenmeden web sitesi veya uygulama yayımlanmaz; yoksa Azerice kullananın e-posta bağlantısı uygulamaya dönmez.
-- Bilgi Meclisi: 30 kişiye kadar canlı oda, ortak ekran, hesapsız katılım, takımlar, kendi sorularını yazma. Sunucu adımı (`20261226160336_bilgi_meclisi.sql`) 26 Aralık 2026 onayıyla canlıya kuruldu ve açıldı. Davet karesi web sitesini açar: önce web sürümü yayımlanmalı.
+- E-postalar üç dilde ve uygulama renklerinde: 26 Aralık 2026'da onayla Supabase'e kondu; gönderen adı "İslami Quiz". Eski metinler Git geçmişinde (`ab02895`).
+- Site adresi `islami-quiz.vercel.app` Vercel'de eklendi; eski adres yüklü uygulamalar için açık kalır, yönlendirilmez. Kalan: `redirect-allowlist.json` adresleri ve yeni şablonlar Supabase'e, `online-duel` ve `account-delete` işlevleri canlıya, sonra web yayını. Bunlar bitmeden yeni adres duyurulmaz ve mağaza bağlantıları değiştirilmez.
+- Bilgi Meclisi hesapsız kurulabilir (`20261226183000_meclis_guest_hosts.sql`, onay bekler). Kendi sorusunu yazmak hesap ister.
+- Bilgi Meclisi: 30 kişiye kadar canlı oda, ortak ekran, hesapsız kurma ve katılım, takımlar, kendi sorularını yazma. Sunucu adımı (`20261226160336_bilgi_meclisi.sql`) 26 Aralık 2026 onayıyla canlıya kuruldu ve açıldı. Davet karesi web sitesini açar: önce web sürümü yayımlanmalı.
 - Ödüllü reklam: soruda iki yanlışı silme, bulmacada harf ipucu (tur başına en çok 2) ve günlük ek görev (+50 XP). Reklam yoksa kart görünmez. Telefonda denenmedi.
 - Gizlilik sayfası değişti (takma ad, ipucu reklamı). Mağaza gizlilik yanıtlarına misafir takma adı ve oda cevapları eklenmeli.

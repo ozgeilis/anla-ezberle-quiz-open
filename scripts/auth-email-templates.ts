@@ -81,7 +81,7 @@ ${Object.entries(lines)
 /**
  * The dashboard refuses subjects over 255 characters, too few for the full
  * addresses. The address length says where its two-letter language stands; any
- * other address keeps the Turkish subject.
+ * other address, the old web one included, keeps the Turkish subject.
  */
 const SUBJECT_LIMIT = 255;
 function subjectFor(kind: Kind, bases: readonly string[]) {
@@ -135,11 +135,11 @@ export function buildAuthEmailTemplates(
     `{{ if ${sentTo("en")} }}${draw("en")}{{ else if ${sentTo("az")} }}${draw("az")}{{ else }}${draw("tr")}{{ end }}`;
   return {
     confirmation: {
-      subject: subjectFor("confirmation", bases),
+      subject: subjectFor("confirmation", bases.slice(0, 2)),
       html: localized((l) => letter(l, "confirmation")),
     },
     recovery: {
-      subject: subjectFor("recovery", bases),
+      subject: subjectFor("recovery", bases.slice(0, 2)),
       html: localized((l) => letter(l, "recovery")),
     },
   };
