@@ -1,18 +1,20 @@
+import React, { useCallback, useEffect, useState } from "react";
+import { TextInput, View } from "react-native";
+import { useFocusEffect, useRouter } from "expo-router";
+import { Avatar } from "../../components/game/Artwork";
+import { Button, Icon, Page, Tap, Txt } from "../../components/ui";
+import { bareInput } from "../../components/ui/styles";
+import { getLevelFromXp } from "../../domain/scoring/levels";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { presentSocialText } from "../../localization/social-presentation";
-import { PlayerSafetyActions } from "./safety/PlayerSafetyActions";
-import { getLevelFromXp } from "../../domain/scoring/levels";
-import { PublicAchievements } from "../achievements/PublicAchievements";
-import { useInbox } from "./InboxProvider";
-import React, { useEffect, useRef, useState } from "react";
-import { TextInput, View } from "react-native";
-import { useRouter } from "expo-router";
-import { Avatar } from "../../components/game/Artwork";
-import { Button, Card, Page, Txt } from "../../components/ui";
-import { useTheme } from "../../theme/tokens";
-import { useOnlineAuth } from "./OnlineProvider";
+import { fonts, useTheme } from "../../theme/tokens";
+import { SettingRow, SettingsGroup } from "../settings/SettingsLayout";
 import { onlineMessage, onlineRequest } from "./client";
-import { Friendship, SocialPlayer } from "./types";
+import { useInbox } from "./InboxProvider";
+import { useOnlineAuth } from "./OnlineProvider";
+import { rememberPlayer } from "./seen-players";
+import type { Friendship, SocialPlayer } from "./types";
+import { useFriendAction } from "./useFriendAction";
 import { searchUsername } from "./usernames";
 
 export function PlayersScreen() {
@@ -20,7 +22,7 @@ export function PlayersScreen() {
   return <Players key={session?.user.id ?? "guest"} />;
 }
 function Players() {
-  const { language, t: tr } = useLanguage();
+  const { language, locale, t: tr } = useLanguage();
   const router = useRouter();
   const theme = useTheme();
   const inbox = useInbox();
@@ -33,11 +35,8 @@ function Players() {
   const [searchNotice, setSearchNotice] = useState(
     "Aramak için en az 3 küçük harf, rakam veya alt çizgi yaz.",
   );
-  const [notice, setNotice] = useState("");
-  const [busy, setBusy] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [revision, setRevision] = useState(0);
-  const lock = useRef(false);
   useEffect(() => {
     if (!actor || !inbox.ready) return;
     let alive = true;
@@ -45,6 +44,8 @@ function Players() {
       .then((value) => {
         if (alive) {
           setFriends(value.friendships);
+          for (const f of value.friendships)
+            if (f.player) rememberPlayer(f.player);
           setLoaded(true);
           setError("");
         }
@@ -71,6 +72,7 @@ function Players() {
       )
         .then((value) => {
           if (alive) {
+            value.players.forEach(rememberPlayer);
             setPlayers(value.players);
             setSearchNotice(
               value.players.length
@@ -88,265 +90,348 @@ function Players() {
       clearTimeout(timer);
     };
   }, [actor, query, revision, inbox.ready]);
-  const action = async (
-    operation: "friend_send" | "friend_accept" | "friend_remove",
-    body: object,
-  ) => {
-    if (!actor || lock.current) return;
-    lock.current = true;
-    setBusy(true);
-    setError("");
-    setNotice("");
-    try {
-      await onlineRequest(operation, body, actor);
-      setNotice(
-        operation === "friend_send"
-          ? "Arkadaşlık isteği gönderildi."
-          : operation === "friend_accept"
-            ? "Arkadaşlık isteği kabul edildi."
-            : "Arkadaşlık kaydı kaldırıldı.",
-      );
+  // A friendship may have changed on the player's own page.
+  useFocusEffect(
+    useCallback(() => {
       setRevision((n) => n + 1);
-    } catch (e) {
-      setError(onlineMessage(e));
-    } finally {
-      lock.current = false;
-      setBusy(false);
-    }
+    }, []),
+  );
+  const friend = useFriendAction(actor, () => setRevision((n) => n + 1));
+  const open = (player: SocialPlayer) => {
+    rememberPlayer(player);
+    router.push({
+      pathname: "/online/player/[id]",
+      params: { id: player.id },
+    });
   };
-  const playerInfo = (player: SocialPlayer) => (
-    <View style={{ gap: 8 }}>
-      <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
-        <Avatar variant={player.avatar} size={48} />
-        <View style={{ flex: 1, gap: 4 }}>
-          <Txt weight="heavy">{player.name}</Txt>
-          <Txt color={theme.accent}>@{player.username}</Txt>
-          <Txt size={12} color={theme.muted}>
-            {tr("players.xp", {
-              level: getLevelFromXp(player.xp),
-              xp: player.xp,
-            })}
-          </Txt>
-          <PublicAchievements player={player} />
+  const requests = friends.filter((f) => f.state === "pending" && f.incoming);
+  const accepted = friends.filter((f) => f.state === "accepted");
+  const sent = friends.filter((f) => f.state === "pending" && !f.incoming);
+  const searching = searchUsername(query).length > 0;
+  /** One person per row; the row itself opens their profile. */
+  const row = (
+    key: string,
+    player: SocialPlayer | null,
+    trailing?: React.ReactNode,
+  ) => (
+    <View
+      key={key}
+      style={{
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 6,
+        paddingHorizontal: 12,
+      }}
+    >
+      {player ? (
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <Tap
+            label={tr("players.open", { name: player.name })}
+            onPress={() => open(player)}
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 12,
+              minHeight: 72,
+              paddingHorizontal: 4,
+              paddingVertical: 10,
+            }}
+          >
+            <Avatar variant={player.avatar} size={50} />
+            <View style={{ flex: 1, minWidth: 0, gap: 1 }}>
+              <Txt size={16} weight="bold" numberOfLines={1}>
+                {player.name}
+              </Txt>
+              <Txt size={13} color={theme.muted} numberOfLines={1}>
+                @{player.username}
+              </Txt>
+              <Txt
+                size={13}
+                weight="semibold"
+                color={theme.accent}
+                numberOfLines={1}
+                tabular
+              >
+                {tr("player.level", { level: getLevelFromXp(player.xp) })} ·{" "}
+                {player.xp.toLocaleString(locale)} XP
+              </Txt>
+            </View>
+          </Tap>
         </View>
-      </View>
-      <PlayerSafetyActions
-        key={`${actor}:${player.id}`}
-        actor={actor}
-        player={player}
-        onBlocked={() => {
-          setPlayers((items) => items.filter((p) => p.id !== player.id));
-          setFriends((items) =>
-            items.filter((f) => f.player?.id !== player.id),
-          );
-          setRevision((n) => n + 1);
-          void inbox.refresh();
-        }}
-      />
+      ) : (
+        <Txt style={{ flex: 1, padding: 16 }} color={theme.muted}>
+          {tr("players.unavailable")}
+        </Txt>
+      )}
+      {trailing}
     </View>
   );
+  const round = (
+    icon: "user-plus" | "zap" | "check" | "x",
+    label: string,
+    color: string,
+    disabled: boolean,
+    onPress: () => void,
+  ) => (
+    <Tap
+      label={label}
+      disabled={disabled}
+      onPress={onPress}
+      style={{
+        width: 44,
+        height: 44,
+        borderRadius: 22,
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: color,
+      }}
+    >
+      <Icon name={icon} size={20} color="#FFFFFF" />
+    </Tap>
+  );
+  const tag = (text: string) => (
+    <Txt
+      size={13}
+      weight="semibold"
+      color={theme.muted}
+      style={{ maxWidth: 110, textAlign: "center" }}
+    >
+      {text}
+    </Txt>
+  );
   return (
-    <Page title={tr("players.title")} subtitle={tr("players.subtitle")}>
-      <Button
-        title={tr("players.profile")}
-        variant="outline"
-        icon="arrow-left"
-        onPress={() => router.replace("/profile")}
-      />
+    <Page title={tr("players.title")}>
       {!actor ? (
-        <Card style={{ marginTop: 18, gap: 12 }}>
-          <Txt>{tr("players.signIn")}</Txt>
-          <Button
-            title={tr("players.signInButton")}
-            onPress={() => router.push("/online")}
-          />
-        </Card>
-      ) : (
-        <View style={{ gap: 18, marginTop: 18 }}>
-          <TextInput
-            accessibilityLabel={tr("players.search.label")}
-            value={query}
-            onChangeText={(value) => {
-              setQuery(value);
-              setPlayers([]);
-              setSearchNotice(
-                /^[a-z0-9_]{3,20}$/.test(searchUsername(value))
-                  ? "Aranıyor…"
-                  : "Aramak için en az 3 küçük harf, rakam veya alt çizgi yaz.",
-              );
-            }}
-            autoCapitalize="none"
-            autoCorrect={false}
-            maxLength={21}
-            placeholder={tr("players.search.placeholder")}
-            placeholderTextColor={theme.muted}
+        <View style={{ gap: 16, alignItems: "center", paddingTop: 24 }}>
+          <View
             style={{
-              fontSize: 16,
-              minHeight: 54,
-              borderRadius: 18,
-              borderWidth: 1,
-              borderColor: theme.goldBorder,
-              padding: 14,
-              color: theme.text,
-              backgroundColor: theme.panel,
+              width: 88,
+              height: 88,
+              borderRadius: 44,
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: "#6A45E8",
             }}
-          />
-          <Txt accessibilityLiveRegion="polite" size={13} color={theme.muted}>
-            {presentSocialText(language, searchNotice)}
-          </Txt>
-          {players.map((player) => {
-            const existing = friends.find((f) => f.player?.id === player.id);
-            return (
-              <Card
-                key={player.id}
-                style={{ gap: 12, backgroundColor: theme.mintSurface }}
-              >
-                {playerInfo(player)}
-                <Button
-                  title={tr("players.challenge")}
-                  icon="zap"
-                  variant="orange"
-                  disabled={inbox.busy}
-                  onPress={() =>
-                    void inbox.sendChallenge(player.id).then((c) => {
-                      if (c) router.push("/online/invitations");
-                    })
-                  }
-                />
-                {existing ? (
-                  <Txt size={13}>
-                    {existing.state === "accepted"
-                      ? tr("players.friend.confirmed")
-                      : existing.incoming
-                        ? tr("players.friend.incomingNotice")
-                        : tr("players.friend.sent")}
-                  </Txt>
-                ) : (
-                  <Button
-                    title={tr("players.friend.add")}
-                    icon="user-plus"
-                    disabled={busy || !loaded}
-                    onPress={() =>
-                      void action("friend_send", { playerId: player.id })
-                    }
-                  />
-                )}
-              </Card>
-            );
-          })}
-          <Button
-            title={tr("players.blocked")}
-            variant="outline"
-            onPress={() => router.push("/online/blocked")}
-          />
-          <Txt accessibilityRole="header" size={22} weight="heavy">
-            {tr("players.friends")}
-          </Txt>
-          <Button
-            title={tr("players.refresh")}
-            icon="refresh-cw"
-            variant="outline"
-            disabled={busy}
-            onPress={() => setRevision((n) => n + 1)}
-          />
-          {!!error && (
-            <Txt accessibilityRole="alert">
-              {presentSocialText(language, error)}
-            </Txt>
-          )}
-          {!!notice && (
-            <Txt accessibilityLiveRegion="polite">
-              {presentSocialText(language, notice)}
-            </Txt>
-          )}
-          {!loaded && !error && <Txt>{tr("players.friends.loading")}</Txt>}
-          {loaded && !friends.length && (
-            <Txt color={theme.muted}>{tr("players.friends.empty")}</Txt>
-          )}
-          {friends.map((f) => (
-            <Card
-              key={f.id}
-              style={{
-                gap: 12,
-                backgroundColor:
-                  f.state === "accepted"
-                    ? theme.mintSurface
-                    : theme.goldSurface,
-              }}
-            >
-              {f.player ? (
-                playerInfo(f.player)
-              ) : (
-                <Txt>{tr("players.unavailable")}</Txt>
-              )}
-              <Txt size={13}>
-                {f.state === "accepted"
-                  ? tr("players.friend")
-                  : f.incoming
-                    ? tr("players.friend.incoming")
-                    : tr("players.friend.waiting")}
-              </Txt>
-              {f.state === "accepted" && f.player && (
-                <Button
-                  title={tr("players.challenge")}
-                  icon="zap"
-                  variant="orange"
-                  disabled={inbox.busy}
-                  onPress={() =>
-                    void inbox.sendChallenge(f.player!.id).then((c) => {
-                      if (c) router.push("/online/invitations");
-                    })
-                  }
-                />
-              )}
-              {f.state === "pending" && f.incoming && (
-                <Button
-                  title={tr("players.accept")}
-                  disabled={busy}
-                  onPress={() =>
-                    void action("friend_accept", { friendshipId: f.id })
-                  }
-                />
-              )}
-              <Button
-                title={
-                  f.state === "accepted"
-                    ? tr("players.remove")
-                    : f.incoming
-                      ? tr("players.decline")
-                      : tr("players.cancel")
-                }
-                variant="outline"
-                disabled={busy}
-                onPress={() =>
-                  void action("friend_remove", { friendshipId: f.id })
-                }
-              />
-            </Card>
-          ))}
-          <Card style={{ gap: 12 }}>
-            <Txt size={13} color={theme.muted}>
-              {tr("players.inviteDetail")}
-            </Txt>
+          >
+            <Icon name="users" size={40} color="#FFFFFF" />
+          </View>
+          <Txt style={{ textAlign: "center" }}>{tr("players.signIn")}</Txt>
+          <View style={{ alignSelf: "stretch" }}>
             <Button
-              title={tr("players.inbox", { count: inbox.unreadCount })}
-              icon="bell"
-              onPress={() => router.push("/online/inbox")}
-            />
-            {!!inbox.error && (
-              <Txt accessibilityRole="alert">
-                {presentSocialText(language, inbox.error)}
-              </Txt>
-            )}
-            <Button
-              title={tr("players.online")}
-              icon="users"
+              title={tr("players.signInButton")}
               onPress={() => router.push("/online")}
             />
-          </Card>
-          <Txt size={12} color={theme.muted}>
-            {tr("players.xpDetail")}
-          </Txt>
+          </View>
+        </View>
+      ) : (
+        <View style={{ gap: 22 }}>
+          <View style={{ gap: 8 }}>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 10,
+                minHeight: 54,
+                paddingHorizontal: 16,
+                borderRadius: 27,
+                borderWidth: 1.5,
+                borderColor: theme.border,
+                backgroundColor: theme.card,
+              }}
+            >
+              <Icon name="search" size={20} color={theme.muted} />
+              <TextInput
+                accessibilityLabel={tr("players.search.label")}
+                value={query}
+                onChangeText={(value) => {
+                  setQuery(value);
+                  setPlayers([]);
+                  setSearchNotice(
+                    /^[a-z0-9_]{3,20}$/.test(searchUsername(value))
+                      ? "Aranıyor…"
+                      : "Aramak için en az 3 küçük harf, rakam veya alt çizgi yaz.",
+                  );
+                }}
+                autoCapitalize="none"
+                autoCorrect={false}
+                maxLength={21}
+                placeholder={tr("players.search.label")}
+                placeholderTextColor={theme.muted}
+                style={{
+                  ...bareInput,
+                  flex: 1,
+                  minWidth: 0,
+                  minHeight: 50,
+                  fontFamily: fonts.regular,
+                  fontSize: 16,
+                  color: theme.text,
+                }}
+              />
+            </View>
+            {searching && (
+              <Txt
+                accessibilityLiveRegion="polite"
+                size={13}
+                color={theme.muted}
+                style={{ paddingHorizontal: 16 }}
+              >
+                {presentSocialText(language, searchNotice)}
+              </Txt>
+            )}
+          </View>
+          {!!players.length && (
+            <SettingsGroup inset={78}>
+              {players.map((player) => {
+                const existing = friends.find(
+                  (f) => f.player?.id === player.id,
+                );
+                return row(
+                  player.id,
+                  player,
+                  existing
+                    ? tag(
+                        existing.state === "accepted"
+                          ? tr("players.friend.confirmed")
+                          : existing.incoming
+                            ? tr("players.friend.incoming")
+                            : tr("players.friend.sent"),
+                      )
+                    : round(
+                        "user-plus",
+                        `${player.name}: ${tr("players.friend.add")}`,
+                        "#6A45E8",
+                        friend.busy || !loaded,
+                        () =>
+                          void friend.run("friend_send", {
+                            playerId: player.id,
+                          }),
+                      ),
+                );
+              })}
+            </SettingsGroup>
+          )}
+          {!!friend.notice && (
+            <Txt accessibilityLiveRegion="polite" weight="semibold">
+              {presentSocialText(language, friend.notice)}
+            </Txt>
+          )}
+          {!!(error || friend.error || inbox.error) && (
+            <View style={{ gap: 10 }}>
+              <Txt accessibilityRole="alert" color={theme.danger}>
+                {presentSocialText(
+                  language,
+                  error || friend.error || inbox.error,
+                )}
+              </Txt>
+              {!!error && (
+                <Button
+                  title={tr("common.retry")}
+                  variant="outline"
+                  onPress={() => setRevision((n) => n + 1)}
+                />
+              )}
+            </View>
+          )}
+          {!!requests.length && (
+            <SettingsGroup title={tr("players.requests")} inset={78}>
+              {requests.map((f) =>
+                row(
+                  f.id,
+                  f.player,
+                  <>
+                    {round(
+                      "check",
+                      `${f.player?.name ?? ""}: ${tr("players.accept")}`,
+                      "#178A4C",
+                      friend.busy,
+                      () =>
+                        void friend.run("friend_accept", {
+                          friendshipId: f.id,
+                        }),
+                    )}
+                    {round(
+                      "x",
+                      `${f.player?.name ?? ""}: ${tr("players.decline")}`,
+                      "#54617D",
+                      friend.busy,
+                      () =>
+                        void friend.run("friend_remove", {
+                          friendshipId: f.id,
+                        }),
+                    )}
+                  </>,
+                ),
+              )}
+            </SettingsGroup>
+          )}
+          {!loaded && !error && (
+            <Txt color={theme.muted}>{tr("players.friends.loading")}</Txt>
+          )}
+          {loaded && !accepted.length && (
+            <Txt color={theme.muted} style={{ textAlign: "center" }}>
+              {tr("players.friends.empty")}
+            </Txt>
+          )}
+          {!!accepted.length && (
+            <SettingsGroup title={tr("players.friends")} inset={78}>
+              {accepted.map((f) =>
+                row(
+                  f.id,
+                  f.player,
+                  f.player &&
+                    round(
+                      "zap",
+                      `${f.player.name}: ${tr("players.challenge")}`,
+                      "#E8432E",
+                      inbox.busy,
+                      () =>
+                        void inbox.sendChallenge(f.player!.id).then((c) => {
+                          if (c) router.push("/online/invitations");
+                        }),
+                    ),
+                ),
+              )}
+            </SettingsGroup>
+          )}
+          {!!sent.length && (
+            <SettingsGroup title={tr("players.friend.waiting")} inset={78}>
+              {sent.map((f) =>
+                row(
+                  f.id,
+                  f.player,
+                  round(
+                    "x",
+                    `${f.player?.name ?? ""}: ${tr("players.cancel")}`,
+                    "#54617D",
+                    friend.busy,
+                    () =>
+                      void friend.run("friend_remove", { friendshipId: f.id }),
+                  ),
+                ),
+              )}
+            </SettingsGroup>
+          )}
+          <SettingsGroup>
+            <SettingRow
+              icon="bell"
+              color="coral"
+              title={tr("socialProfile.inbox")}
+              value={inbox.unreadCount ? `${inbox.unreadCount}` : undefined}
+              onPress={() => router.push("/online/inbox")}
+            />
+            <SettingRow
+              icon="globe"
+              color="blue"
+              title={tr("players.online")}
+              onPress={() => router.push("/online")}
+            />
+            <SettingRow
+              icon="slash"
+              color="slate"
+              title={tr("players.blocked")}
+              onPress={() => router.push("/online/blocked")}
+            />
+          </SettingsGroup>
         </View>
       )}
     </Page>

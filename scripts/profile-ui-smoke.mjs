@@ -94,10 +94,7 @@ try {
             3,
           );
           await p
-            .getByRole("button", {
-              name: "Deniz, arkadaşlarını aç",
-              exact: true,
-            })
+            .getByRole("button", { name: "Deniz, profilini aç", exact: true })
             .waitFor();
           assert.equal(
             await p.getByText("Çevrimiçi", { exact: true }).count(),
@@ -135,6 +132,40 @@ try {
           await p
             .getByRole("button", { name: "Pencereyi kapat", exact: true })
             .click();
+        }
+        if (populated) {
+          // A friend opens as a page of their own, not as the friends list.
+          await p.goto(origin + "/profile");
+          await p
+            .getByRole("button", { name: "Deniz, profilini aç", exact: true })
+            .click();
+          await p.waitForURL("**/online/player/*");
+          await p.getByTestId("player-page").waitFor();
+          await p.getByText("@deniz_bilgi", { exact: true }).waitFor();
+          await p
+            .getByRole("button", { name: "Meydan Oku", exact: true })
+            .waitFor();
+          await shot(p, name + "-friend");
+          // The same address opened cold still finds the friend.
+          await p.reload();
+          await p.getByTestId("player-page").waitFor();
+          await p
+            .getByRole("button", { name: "Arkadaşlıktan Çıkar", exact: true })
+            .click();
+          await p
+            .getByRole("dialog", { name: "Arkadaşlıktan Çıkar" })
+            .waitFor();
+          assert.equal(f.state.friendState, "accepted");
+          await p
+            .getByRole("button", {
+              name: "Arkadaşlıktan çıkarmayı onayla",
+              exact: true,
+            })
+            .click();
+          await p
+            .getByText("Arkadaşlık kaydı kaldırıldı.", { exact: true })
+            .waitFor();
+          assert.equal(f.state.friendState, null);
         }
         checks.push(name);
         await ctx.close();

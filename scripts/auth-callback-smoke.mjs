@@ -42,7 +42,7 @@ try {
   });
   assert(!error && data.properties?.action_link, "Recovery link generation");
   page = await browser.newPage({
-        locale: "tr-TR",
+    locale: "tr-TR",
     viewport: { width: 390, height: 844 },
     reducedMotion: "reduce",
   });

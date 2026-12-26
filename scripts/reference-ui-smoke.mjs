@@ -29,7 +29,7 @@ export async function referenceUiSmoke(browser, root) {
   ];
   for (const state of states) {
     const context = await browser.newContext({
-        locale: "tr-TR",
+      locale: "tr-TR",
       viewport: { width: state.width, height: state.height },
       colorScheme: state.colorScheme,
       reducedMotion: "reduce",

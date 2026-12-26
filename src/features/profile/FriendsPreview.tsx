@@ -6,6 +6,7 @@ import { Avatar } from "../../components/game/Artwork";
 import { Icon, Tap, TextAction, Txt } from "../../components/ui";
 import { homeTile } from "../../theme/palette";
 import { useTheme } from "../../theme/tokens";
+import { rememberPlayer } from "../online/seen-players";
 import { useProfileFriends } from "./useProfileFriends";
 export function FriendsPreview() {
   const { t: tr } = useLanguage();
@@ -64,8 +65,14 @@ export function FriendsPreview() {
           {friends.slice(0, 5).map((f) => (
             <Tap
               key={f.id}
-              label={tr("profile.friends.open", { name: f.player!.name })}
-              onPress={open}
+              label={tr("players.open", { name: f.player!.name })}
+              onPress={() => {
+                rememberPlayer(f.player!);
+                router.push({
+                  pathname: "/online/player/[id]",
+                  params: { id: f.player!.id },
+                });
+              }}
               style={{ width: 64, alignItems: "center", gap: 6 }}
             >
               <Avatar variant={f.player!.avatar} size={48} />

@@ -1,5 +1,8 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { radius, shadows, space } from "../../theme/tokens";
+/** Text fields draw their own frame; the browser must not add a second one. */
+export const bareInput: object =
+  Platform.OS === "web" ? { outlineStyle: "none" } : {};
 export const s = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 8 },
   card: {

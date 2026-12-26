@@ -1,7 +1,24 @@
 /** Player and safety view copy; account/search/moderation rules and request bodies stay canonical. */
 export const playerMessages = {
   tr: {
-    "players.title": "Oyuncu Ara",
+    "settings.version": "Sürüm {version}",
+    "profile.saved": "Profilin Kaydedildi",
+    "avatar.title": "Avatarını seç",
+    "socialProfile.field": "Kullanıcı adı",
+    "players.open": "{name}, profilini aç",
+    "players.requests": "Arkadaşlık istekleri",
+    "playerPage.you": "Sen",
+    "playerPage.even": "Puanlarınız eşit!",
+    "playerPage.ahead": "{xp} XP öndesin",
+    "playerPage.behind": "Yakalamana {xp} XP var",
+    "playerPage.rank": "Sırası",
+    "playerPage.xp": "Toplam XP",
+    "playerPage.week": "Bu hafta",
+    "playerPage.missing": "Bu oyuncunun profili şu an görülemiyor.",
+    "playerPage.removeDetail":
+      "{name} arkadaş listenden çıkarılacak. İstersen sonra yeniden istek gönderebilirsin.",
+    "playerPage.removeConfirm": "Arkadaşlıktan çıkarmayı onayla",
+    "players.title": "Arkadaşlar",
     "players.subtitle": "Birlikte keşfet, yeni arkadaşlar edin.",
     "players.profile": "Profilime dön",
     "players.signIn":
@@ -118,7 +135,24 @@ export const playerMessages = {
     "safety.unblock": "Engeli Kaldır",
   },
   en: {
-    "players.title": "Find Players",
+    "settings.version": "Version {version}",
+    "profile.saved": "Profile Saved",
+    "avatar.title": "Choose your avatar",
+    "socialProfile.field": "Username",
+    "players.open": "{name}, open profile",
+    "players.requests": "Friend requests",
+    "playerPage.you": "You",
+    "playerPage.even": "You are level on points!",
+    "playerPage.ahead": "You are {xp} XP ahead",
+    "playerPage.behind": "{xp} XP to catch up",
+    "playerPage.rank": "Rank",
+    "playerPage.xp": "Total XP",
+    "playerPage.week": "This week",
+    "playerPage.missing": "This player's profile cannot be shown right now.",
+    "playerPage.removeDetail":
+      "{name} will leave your friends list. You can send a new request later.",
+    "playerPage.removeConfirm": "Confirm removing friend",
+    "players.title": "Friends",
     "players.subtitle": "Explore together and make new friends.",
     "players.profile": "Back to my profile",
     "players.signIn":

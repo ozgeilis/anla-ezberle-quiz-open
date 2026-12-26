@@ -36,7 +36,7 @@ let syntheticId;
 let page;
 try {
   page = await browser.newPage({
-        locale: "tr-TR",
+    locale: "tr-TR",
     viewport: { width: 390, height: 844 },
     reducedMotion: "reduce",
   });
@@ -257,7 +257,7 @@ try {
   }
   checks.push("forgot-password layout fits 320px, 390px and tablet web");
   const dark = await browser.newContext({
-        locale: "tr-TR",
+    locale: "tr-TR",
     viewport: { width: 390, height: 844 },
     colorScheme: "dark",
     reducedMotion: "reduce",

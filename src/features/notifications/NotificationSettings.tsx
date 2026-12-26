@@ -1,44 +1,24 @@
 import { useLanguage } from "../../localization/LanguageProvider";
 import { presentNotificationText } from "../../localization/notification-presentation";
 import React, { useState } from "react";
-import { Linking, Switch, View } from "react-native";
+import { Linking } from "react-native";
 import { useRouter } from "expo-router";
-import { Button, Card, Dialog, Icon, IconName, Txt } from "../../components/ui";
+import { Button, Dialog, type IconName, Txt } from "../../components/ui";
+import {
+  type RowColor,
+  SettingsGroup,
+  SwitchRow,
+} from "../settings/SettingsLayout";
 import { useTheme } from "../../theme/tokens";
 import { useOnlineAuth } from "../online/OnlineProvider";
 import { usePush } from "./PushProvider";
 import { effectivePush, PushKind } from "./model";
 import { nativePushSupported } from "./device";
-const kinds: {
-  key: PushKind;
-  title: string;
-  description: string;
-  icon: IconName;
-}[] = [
-  {
-    key: "friends",
-    title: "Arkadaşlık İstekleri",
-    description: "Yeni arkadaşlık isteği geldiğinde haber al.",
-    icon: "user-plus",
-  },
-  {
-    key: "invites",
-    title: "Oyun Davetleri",
-    description: "Arkadaşların seni yarışmaya davet ettiğinde haber al.",
-    icon: "send",
-  },
-  {
-    key: "results",
-    title: "Maç Sonuçları",
-    description: "Çevrimiçi yarışmanın sonucu hazır olduğunda haber al.",
-    icon: "award",
-  },
-  {
-    key: "rooms",
-    title: "Oda Bildirimleri",
-    description: "Katıldığın odada oyun başladığında haber al.",
-    icon: "users",
-  },
+const kinds: { key: PushKind; icon: IconName; color: RowColor }[] = [
+  { key: "friends", icon: "user-plus", color: "violet" },
+  { key: "invites", icon: "send", color: "blue" },
+  { key: "results", icon: "award", color: "gold" },
+  { key: "rooms", icon: "users", color: "teal" },
 ];
 export function NotificationSettings() {
   const { t: tr, language } = useLanguage();
@@ -51,76 +31,41 @@ export function NotificationSettings() {
   const effective =
     effectivePush(push.preferences, push.permission, push.available) &&
     push.registered;
-  const row = (
-    title: string,
-    description: string,
-    icon: IconName,
-    value: boolean,
-    disabled: boolean,
-    change: (v: boolean) => void,
-  ) => (
-    <View
-      key={title}
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 10,
-        paddingVertical: 14,
-        borderBottomWidth: 1,
-        borderColor: t.border,
-      }}
-    >
-      <Icon name={icon} size={19} color={t.accent} />
-      <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
-        <Txt weight="bold" size={14}>
-          {title}
-        </Txt>
-        <Txt size={12} color={t.muted}>
-          {description}
-        </Txt>
-      </View>
-      <Switch
-        accessibilityLabel={title}
-        accessibilityHint={description}
-        disabled={disabled}
-        value={value}
-        onValueChange={change}
-        trackColor={{ false: t.border, true: disabled ? t.border : t.accent }}
-      />
-    </View>
-  );
   return (
     <>
-      <Card style={{ gap: 4 }}>
-        {row(
-          tr("notifications.push.title"),
-          tr("notifications.push.detail"),
-          "bell",
-          effective,
-          !session ||
+      <SettingsGroup>
+        <SwitchRow
+          icon="bell"
+          color="coral"
+          title={tr("notifications.push.title")}
+          value={effective}
+          disabled={
+            !session ||
             !push.ready ||
             push.busy ||
             !nativePushSupported ||
-            !push.available,
-          (v) => {
+            !push.available
+          }
+          onChange={(v) => {
             if (v) setExplain(true);
             else void push.save({ enabled: false });
-          },
-        )}
-        {kinds.map((k) =>
-          row(
-            tr(`notifications.${k.key}.title`),
-            tr(`notifications.${k.key}.detail`),
-            k.icon,
-            push.preferences[k.key],
-            !session || !push.ready || push.busy || !effective,
-            (v) => void push.save({ [k.key]: v }),
-          ),
-        )}
-      </Card>
-      <Txt size={12} color={t.muted}>
-        {tr("notifications.preferences")}
-      </Txt>
+          }}
+        />
+      </SettingsGroup>
+      <SettingsGroup>
+        {kinds.map((k) => (
+          <SwitchRow
+            key={k.key}
+            icon={k.icon}
+            color={k.color}
+            title={tr(`notifications.${k.key}.title`)}
+            subtitle={tr(`notifications.${k.key}.detail`)}
+            value={push.preferences[k.key]}
+            disabled={!session || !push.ready || push.busy || !effective}
+            onChange={(v) => void push.save({ [k.key]: v })}
+          />
+        ))}
+      </SettingsGroup>
       {!session && (
         <>
           <Txt>{tr("notifications.signIn")}</Txt>

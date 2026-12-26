@@ -123,7 +123,7 @@ try {
     }
   // Complete a real fresh daily round: no seeded achievements, no repeat-popup on reload.
   const fresh = await browser.newContext({
-        locale: "tr-TR",
+    locale: "tr-TR",
     viewport: { width: 390, height: 844 },
     reducedMotion: "reduce",
   });
@@ -233,7 +233,7 @@ try {
   );
   assert.equal((await api("achievement_self", { xp: 100000 })).status, 400);
   const account = await browser.newContext({
-        locale: "tr-TR",
+    locale: "tr-TR",
     viewport: { width: 390, height: 844 },
     reducedMotion: "reduce",
   });

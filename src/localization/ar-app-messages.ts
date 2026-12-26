@@ -305,7 +305,7 @@ export const arabicAppMessages: Partial<Record<MessageKey, string>> = {
   "inbox.copy.turn_ready.summary": "اطّلع على حالة مباراتك.",
   "inbox.copy.match_completed.title": "نتيجة مبارزتك جاهزة",
   "inbox.copy.match_completed.summary": "راجع نتيجة المباراة المكتملة.",
-  "players.title": "ابحث عن لاعبين",
+  "players.title": "الأصدقاء",
   "players.subtitle": "اكتشفوا معًا وكوّن صداقات جديدة.",
   "players.profile": "العودة إلى ملفي",
   "players.signIn":

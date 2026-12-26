@@ -229,7 +229,7 @@ export const arabicProfileMessages: Texts = {
   "profile.friends.signIn": "اربط حسابك لترى أصدقاءك.",
   "profile.friends.add": "أضف صديقًا",
   "profile.friends.addLabel": "إضافة صديق",
-  "profile.details": "تفاصيل الملف",
+  "profile.details": "تعديل الملف",
   "profile.guest": "لاعب ضيف",
   "profile.avatar.change": "غيّر صورتك الرمزية",
   "profile.name": "الاسم / الاسم الظاهر",

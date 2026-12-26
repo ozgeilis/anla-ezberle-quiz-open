@@ -1,12 +1,172 @@
-import { presentPreferenceText } from "../../localization/preference-presentation";
+import React, { useRef, useState } from "react";
+import { Platform, View } from "react-native";
+import { Button, Icon, type IconName, Tap, Txt } from "../../components/ui";
+import { isRightToLeft } from "../../localization/language";
 import { useLanguage } from "../../localization/LanguageProvider";
-import React from "react";
-import { Platform, Switch, View } from "react-native";
-import { Button, Card, Icon, Tap, Txt } from "../../components/ui";
-import { colors as c, useTheme } from "../../theme/tokens";
+import { presentPreferenceText } from "../../localization/preference-presentation";
+import { useTheme } from "../../theme/tokens";
+import {
+  type RowColor,
+  rowColors,
+  SettingRow,
+  SettingsGroup,
+  SwitchRow,
+} from "../settings/SettingsLayout";
 import { useSound } from "./SoundProvider";
-export function SoundSettings() {
+
+const step = (value: number) =>
+  Math.max(0, Math.min(1, Math.round(value * 10) / 10));
+
+/** Drag anywhere on the track, or use the two speakers beside it. */
+function VolumeRow({
+  title,
+  value,
+  color,
+  disabled,
+  onChange,
+}: {
+  title: string;
+  value: number;
+  color: RowColor;
+  disabled: boolean;
+  onChange: (value: number) => void;
+}) {
   const { t: tr, language, locale } = useLanguage();
+  const t = useTheme();
+  const width = useRef(1);
+  const [dragged, setDragged] = useState<number | null>(null);
+  const shown = dragged ?? value;
+  const percent = new Intl.NumberFormat(locale, {
+    style: "percent",
+    maximumFractionDigits: 0,
+  }).format(shown);
+  const at = (x: number) => {
+    const part = x / width.current;
+    return step(isRightToLeft(language) ? 1 - part : part);
+  };
+  const speaker = (
+    icon: IconName,
+    label: string,
+    by: number,
+    blocked: boolean,
+  ) => (
+    <Tap
+      label={label}
+      onPress={() => onChange(step(value + by))}
+      disabled={disabled || blocked}
+      style={{
+        width: 44,
+        height: 44,
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <Icon name={icon} size={20} color={t.muted} />
+    </Tap>
+  );
+  return (
+    <View
+      style={{
+        flexDirection: "row",
+        alignItems: "center",
+        paddingHorizontal: 8,
+        paddingVertical: 8,
+      }}
+    >
+      {speaker("volume", tr("sound.decrease", { title }), -0.1, value <= 0)}
+      <View
+        accessible
+        accessibilityRole="adjustable"
+        accessibilityLabel={title}
+        accessibilityValue={{
+          min: 0,
+          max: 100,
+          now: Math.round(value * 100),
+        }}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(value * 100)}
+        aria-valuetext={percent}
+        accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
+        onAccessibilityAction={(e) => {
+          if (!disabled)
+            onChange(
+              step(
+                value + (e.nativeEvent.actionName === "increment" ? 0.1 : -0.1),
+              ),
+            );
+        }}
+        onLayout={(e) => {
+          width.current = Math.max(1, e.nativeEvent.layout.width);
+        }}
+        onStartShouldSetResponder={() => !disabled}
+        onMoveShouldSetResponder={() => !disabled}
+        onResponderTerminationRequest={() => false}
+        onResponderGrant={(e) => setDragged(at(e.nativeEvent.locationX))}
+        onResponderMove={(e) => setDragged(at(e.nativeEvent.locationX))}
+        onResponderRelease={() => {
+          if (dragged !== null && dragged !== value) onChange(dragged);
+          setDragged(null);
+        }}
+        onResponderTerminate={() => setDragged(null)}
+        style={{ flex: 1, height: 44, justifyContent: "center" }}
+      >
+        <View
+          pointerEvents="none"
+          style={{
+            height: 8,
+            borderRadius: 4,
+            backgroundColor: t.track,
+          }}
+        >
+          <View
+            style={{
+              width: `${shown * 100}%`,
+              height: 8,
+              borderRadius: 4,
+              backgroundColor: rowColors[color],
+            }}
+          />
+        </View>
+        {/* Two growing spacers place the knob, so it follows the reading direction. */}
+        <View
+          pointerEvents="none"
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            flexDirection: "row",
+          }}
+        >
+          <View style={{ flex: shown }} />
+          <View
+            style={{
+              width: 26,
+              height: 26,
+              borderRadius: 13,
+              backgroundColor: "#FFFFFF",
+              boxShadow: "0px 2px 6px rgba(17,28,54,0.30)",
+            }}
+          />
+          <View style={{ flex: 1 - shown }} />
+        </View>
+      </View>
+      {speaker("volume-2", tr("sound.increase", { title }), 0.1, value >= 1)}
+      <Txt
+        size={14}
+        weight="bold"
+        color={t.muted}
+        tabular
+        style={{ width: 48, textAlign: "center" }}
+      >
+        {percent}
+      </Txt>
+    </View>
+  );
+}
+
+export function SoundSettings() {
+  const { t: tr, language } = useLanguage();
   const {
       preferences: p,
       ready,
@@ -19,218 +179,72 @@ export function SoundSettings() {
     } = useSound(),
     t = useTheme();
   const disabled = !ready || saving;
-  const toggle = (
-    title: string,
-    enabled: boolean,
-    change: (v: boolean) => void,
-    icon: "volume-2" | "music",
-  ) => (
-    <View
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 12,
-        paddingVertical: 8,
-      }}
-    >
-      <View
-        style={{
-          backgroundColor: t.mintSurface,
-          padding: 12,
-          borderRadius: 16,
-        }}
-      >
-        <Icon name={icon} color={t.accent} size={23} />
-      </View>
-      <Txt weight="bold" style={{ flex: 1 }}>
-        {title}
-      </Txt>
-      <Switch
-        accessibilityLabel={title}
-        value={enabled}
-        disabled={disabled}
-        onValueChange={(v) => {
-          activate();
-          change(v);
-        }}
-        trackColor={{ false: t.border, true: c.emerald }}
-        thumbColor={c.white}
-      />
-    </View>
-  );
-  const volume = (
-    title: string,
-    value: number,
-    key: "effectsVolume" | "musicVolume",
-  ) => {
-    const adjust = (by: number) => {
-      activate();
-      void save({
-        [key]: Math.max(0, Math.min(1, Math.round((value + by) * 10) / 10)),
-      });
-    };
-    return (
-      <View style={{ gap: 9, paddingVertical: 8 }}>
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            gap: 12,
-          }}
-        >
-          <Txt size={13} weight="bold" style={{ flex: 1 }}>
-            {title}
-          </Txt>
-          <Txt size={14} weight="heavy" color={t.accent}>
-            {new Intl.NumberFormat(locale, {
-              style: "percent",
-              maximumFractionDigits: 0,
-            }).format(value)}
-          </Txt>
-        </View>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-          <Tap
-            label={tr("sound.decrease", { title })}
-            onPress={() => adjust(-0.1)}
-            disabled={disabled || value <= 0}
-            style={{
-              width: 44,
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 14,
-              backgroundColor: t.mintSurface,
-            }}
-          >
-            <Icon name="minus" color={t.accent} />
-          </Tap>
-          <View
-            accessibilityRole="adjustable"
-            accessibilityLabel={title}
-            accessibilityValue={{
-              min: 0,
-              max: 100,
-              now: Math.round(value * 100),
-            }}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(value * 100)}
-            aria-valuetext={new Intl.NumberFormat(locale, {
-              style: "percent",
-              maximumFractionDigits: 0,
-            }).format(value)}
-            accessibilityActions={[
-              { name: "increment" },
-              { name: "decrement" },
-            ]}
-            onAccessibilityAction={(e) => {
-              if (!disabled)
-                adjust(e.nativeEvent.actionName === "increment" ? 0.1 : -0.1);
-            }}
-            style={{
-              flex: 1,
-              height: 12,
-              borderRadius: 8,
-              overflow: "hidden",
-              backgroundColor: t.border,
-            }}
-          >
-            <View
-              style={{
-                width: `${value * 100}%`,
-                height: "100%",
-                borderRadius: 8,
-                backgroundColor: c.emerald,
-              }}
-            />
-          </View>
-          <Tap
-            label={tr("sound.increase", { title })}
-            onPress={() => adjust(0.1)}
-            disabled={disabled || value >= 1}
-            style={{
-              width: 44,
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 14,
-              backgroundColor: t.mintSurface,
-            }}
-          >
-            <Icon name="plus" color={t.accent} />
-          </Tap>
-        </View>
-      </View>
-    );
+  const change = (patch: Parameters<typeof save>[0]) => {
+    activate();
+    void save(patch);
   };
   return (
-    <Card style={{ gap: 10 }}>
-      <Txt accessibilityRole="header" size={21} weight="heavy">
-        {tr("sound.music")}
-      </Txt>
-      <Txt size={13} color={t.muted}>
-        {tr("sound.music.hint")}
-      </Txt>
-      {toggle(
-        tr("sound.music"),
-        p.musicEnabled,
-        (v) => {
-          void save({ musicEnabled: v });
-        },
-        "music",
-      )}
-      {volume(tr("sound.music.volume"), p.musicVolume, "musicVolume")}
-      <View style={{ height: 1, backgroundColor: t.border }} />
-      <Txt accessibilityRole="header" size={21} weight="heavy">
-        {tr("sound.effects")}
-      </Txt>
-      <Txt size={13} color={t.muted}>
-        {tr("sound.hint")}
-      </Txt>
-      {toggle(
-        tr("sound.effects"),
-        p.effectsEnabled,
-        (v) => {
-          void save({ effectsEnabled: v });
-        },
-        "volume-2",
-      )}
-      {volume(tr("sound.volume"), p.effectsVolume, "effectsVolume")}
-      <Button
-        title={tr("sound.try")}
-        variant="outline"
-        icon="volume-2"
-        compact
-        disabled={disabled || !p.effectsEnabled || p.effectsVolume === 0}
-        onPress={() => {
-          activate();
-          play("correct");
-        }}
-      />
-      {saving && (
-        <Txt size={12} color={t.muted} accessibilityLiveRegion="polite">
-          {tr("sound.saving")}
-        </Txt>
-      )}
+    <>
+      <SettingsGroup title={tr("sound.music")}>
+        <SwitchRow
+          icon="music"
+          color="violet"
+          title={tr("sound.music")}
+          value={p.musicEnabled}
+          disabled={disabled}
+          onChange={(musicEnabled) => change({ musicEnabled })}
+        />
+        <VolumeRow
+          title={tr("sound.music.volume")}
+          color="violet"
+          value={p.musicVolume}
+          disabled={disabled}
+          onChange={(musicVolume) => change({ musicVolume })}
+        />
+      </SettingsGroup>
+      <SettingsGroup
+        title={tr("sound.effects")}
+        footer={tr(Platform.OS === "web" ? "sound.web" : "sound.silent")}
+      >
+        <SwitchRow
+          icon="volume-2"
+          color="pink"
+          title={tr("sound.effects")}
+          value={p.effectsEnabled}
+          disabled={disabled}
+          onChange={(effectsEnabled) => change({ effectsEnabled })}
+        />
+        <VolumeRow
+          title={tr("sound.volume")}
+          color="pink"
+          value={p.effectsVolume}
+          disabled={disabled}
+          onChange={(effectsVolume) => change({ effectsVolume })}
+        />
+        <SettingRow
+          icon="play"
+          color="teal"
+          title={tr("sound.try")}
+          disabled={disabled || !p.effectsEnabled || p.effectsVolume === 0}
+          onPress={() => {
+            activate();
+            play("correct");
+          }}
+          trailing={<View />}
+        />
+      </SettingsGroup>
       {!!error && (
-        <Txt
-          size={13}
-          color={t.dark ? c.softCoral : c.danger}
-          accessibilityRole="alert"
-        >
+        <Txt size={14} color={t.danger} accessibilityRole="alert">
           {presentPreferenceText(language, error)}
         </Txt>
       )}
       {!ready && (
         <Button
           title={tr("sound.retry")}
-          compact
           variant="outline"
           onPress={() => void retry()}
         />
       )}
-      <Txt size={12} color={t.muted}>
-        {tr("sound.background")}{" "}
-        {Platform.OS === "web" ? tr("sound.web") : tr("sound.silent")}
-      </Txt>
-    </Card>
+    </>
   );
 }

@@ -25,7 +25,7 @@ await mkdir(output, { recursive: true });
 try {
   for (const source of ["inbox", "room", "foreign"]) {
     const context = await browser.newContext({
-        locale: "tr-TR",
+      locale: "tr-TR",
       viewport: { width: 390, height: 844 },
       reducedMotion: "reduce",
     });

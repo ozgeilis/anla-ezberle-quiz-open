@@ -62,7 +62,7 @@ export const preferenceMessages = {
     "avatar.choice": "Seçim tamamen senin.",
     "avatar.syncHint":
       "Çevrimiçi arkadaşların da görsün istersen, kaydettikten sonra Ayarlar’daki “Avatarını çevrimiçi eşitle” ile uygula.",
-    "profile.details": "Profil Detayları",
+    "profile.details": "Profili Düzenle",
     "profile.guest": "Misafir Oyuncu",
     "profile.avatar.change": "Avatarını değiştir",
     "profile.name": "İsim / Görünen Ad",
@@ -160,7 +160,7 @@ export const preferenceMessages = {
     "avatar.choice": "The choice is entirely yours.",
     "avatar.syncHint":
       "To let your online friends see it too, save it and then use “Sync your avatar online” in Settings.",
-    "profile.details": "Profile Details",
+    "profile.details": "Edit Profile",
     "profile.guest": "Guest Player",
     "profile.avatar.change": "Change your avatar",
     "profile.name": "Name / Display Name",
