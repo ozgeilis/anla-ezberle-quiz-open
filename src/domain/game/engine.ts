@@ -66,6 +66,8 @@ export interface Session extends GameContent {
   journey?: JourneyRef;
   /** A round of one activity, open to the whole bank. */
   activity?: FreeActivity;
+  /** Today's extra quest, opened with an ad. */
+  extraQuest?: true;
   quickPlay?: true;
   timingVersion?: TimingVersion;
   questionOpenedAt?: number;
@@ -586,6 +588,7 @@ export function createSession(
     quickPlay?: boolean;
     journeyStage?: number;
     activity?: FreeActivity;
+    extraQuest?: boolean;
   } = {},
 ): Session {
   if (
@@ -777,6 +780,9 @@ export function createSession(
       ? { journey: { version: JOURNEY_VERSION, stage: journey.id } }
       : {}),
     ...(options.activity ? { activity: options.activity } : {}),
+    ...(options.activity && options.extraQuest
+      ? { extraQuest: true as const }
+      : {}),
     ...(options.quickPlay ? { quickPlay: true as const } : {}),
     ...(options.playCategory
       ? {

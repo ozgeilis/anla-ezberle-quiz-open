@@ -5,6 +5,7 @@ import { journeyMessages } from "./journey-messages";
 import { premiumMessages } from "./premium-messages";
 import { demoMessages } from "./demo-messages";
 import { liveMessages } from "./live-messages";
+import { meclisMessages } from "./meclis-messages";
 import { shellMessages } from "./shell-messages";
 import { rankingMessages } from "./ranking-messages";
 import { playerMessages } from "./player-messages";
@@ -34,6 +35,7 @@ export const messages = {
     ...rankingMessages.tr,
     ...shellMessages.tr,
     ...liveMessages.tr,
+    ...meclisMessages.tr,
     ...onlineViewMessages.tr,
     ...resultMessages.tr,
     ...quizMessages.tr,
@@ -156,6 +158,7 @@ export const messages = {
     ...rankingMessages.en,
     ...shellMessages.en,
     ...liveMessages.en,
+    ...meclisMessages.en,
     ...onlineViewMessages.en,
     ...resultMessages.en,
     ...quizMessages.en,

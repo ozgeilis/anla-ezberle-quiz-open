@@ -43,6 +43,8 @@ import {
   stageActivity,
 } from "../../domain/journey/activities";
 import { ActivityPill } from "../journey/ActivityPill";
+import { HintCard } from "./HintCard";
+import { HINTS_PER_ROUND, removedOptions } from "../../domain/journey/hints";
 import { ActivityAnswer } from "../journey/ActivityAnswer";
 import { useDuel } from "../../storage/DuelProvider";
 import { useGame } from "../../storage/GameProvider";
@@ -106,6 +108,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
   const reduced = useReducedMotion();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const [leave, setLeave] = useState(false);
+  const [hinted, setHinted] = useState<readonly string[]>([]);
   const disablePrevention = usePreventRemove(!!session, () => setLeave(true));
   // Each mounted demo round retains its language too; unavailable English never falls back to Turkish.
   const demoQuestionLanguage = useRoundLanguage(
@@ -295,6 +298,9 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
     : !demo && session.activity
       ? questionActivity(session.activity, session.cursor, question)
       : "quiz";
+  const hint = hinted.includes(question.id);
+  const removed =
+    activity === "quiz" && hint && !chosen ? removedOptions(question) : [];
   const feedback: AnswerTone = demo
     ? "locked"
     : chosen?.timedOut
@@ -463,6 +469,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
               session.timingVersion !== undefined &&
               session.questionOpenedAt === undefined
             }
+            hinted={hint}
             onAnswer={answer}
           />
         ) : (
@@ -495,13 +502,17 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                     label={`${"ABCD"[i]}. ${option}${chosen && !demo ? (correct ? t("quiz.option.correct") : wrong ? t("quiz.option.wrong") : "") : ""}`}
                     disabled={
                       !!chosen ||
+                      removed.includes(i) ||
                       (session.timingVersion !== undefined &&
                         session.questionOpenedAt === undefined)
                     }
                     selected={chosen?.option === i}
                     sound={false}
                     onPress={() => answer(i)}
-                    style={{ opacity: 1, borderRadius: 18 }}
+                    style={{
+                      opacity: removed.includes(i) ? 0.18 : 1,
+                      borderRadius: 18,
+                    }}
                   >
                     <View
                       style={[
@@ -557,6 +568,21 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             })}
           </View>
         )}
+        {!demo &&
+          !chosen &&
+          !hint &&
+          hinted.filter((id) => session.questionIds.includes(id)).length <
+            HINTS_PER_ROUND &&
+          (activity === "quiz" ||
+            activity === "blank" ||
+            activity === "word") && (
+            <HintCard
+              key={`hint:${question.id}`}
+              kind={activity === "word" ? "letters" : "options"}
+              clock={solo.questionClock}
+              onEarned={() => setHinted((ids) => [...ids, question.id])}
+            />
+          )}
         {demo && duel.error && (
           <Txt accessibilityRole="alert" color={c.danger}>
             {language === "tr" ? duel.error : t("quiz.error")}

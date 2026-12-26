@@ -12,6 +12,7 @@ on:
       - "tests/sql/leaderboard.sql"
       - "tests/sql/leaderboard-defaults.sql"
       - "tests/sql/leaderboard-weekly.sql"
+      - "tests/sql/meclis.sql"
       - "scripts/leaderboard-*.mjs"
       - "scripts/fixtures/leaderboard-http.mjs"
       - ".github/workflows/leaderboard.yml"
@@ -96,6 +97,7 @@ jobs:
         run: |
           docker exec -i supabase_db_anla-ezberle-quiz-dev-local psql -U postgres -d postgres -v ON_ERROR_STOP=1 < tests/sql/leaderboard.sql
           docker exec -i supabase_db_anla-ezberle-quiz-dev-local psql -U postgres -d postgres -v ON_ERROR_STOP=1 < tests/sql/leaderboard-weekly.sql
+          docker exec -i supabase_db_anla-ezberle-quiz-dev-local psql -U postgres -d postgres -v ON_ERROR_STOP=1 < tests/sql/meclis.sql
       - name: Rollback-only Google hook and reauthentication SQL
         run: docker exec -i supabase_db_anla-ezberle-quiz-dev-local psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 < supabase/tests/google_auth.sql
       - name: Ephemeral local identities

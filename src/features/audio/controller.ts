@@ -24,7 +24,14 @@ interface Cue {
 }
 /** Behind a question the music steps back, so reading stays easy. */
 const ROUND_MUSIC = 0.45;
-const roundRoutes = ["/quiz", "/last-chance", "/duel/play", "/live", "/online"];
+const roundRoutes = [
+  "/quiz",
+  "/last-chance",
+  "/duel/play",
+  "/live",
+  "/online",
+  "/meclis",
+];
 // One short effect voice, plus the clock and the music as steady loops of
 // their own. No audio timer affects game time or state.
 export class SoundController {

@@ -13,6 +13,7 @@ import { useLanguage } from "../../localization/LanguageProvider";
 import { useGameLibrary } from "../../storage/GameProvider";
 import { homeTile } from "../../theme/palette";
 import { useTheme } from "../../theme/tokens";
+import { ExtraQuest } from "./ExtraQuest";
 import { activityLook } from "../journey/ActivityAnswer";
 
 const looks = {
@@ -31,12 +32,9 @@ export function HomeQuests({ today }: { today: string }) {
     { data, start } = useGameLibrary(),
     router = useRouter(),
     theme = useTheme();
-  const quests = useMemo(
-    () =>
-      // Noon keeps the calendar day whatever the phone's own time zone is.
-      dailyQuests(data.games, questDay(Date.parse(`${today}T09:00:00Z`))),
-    [data.games, today],
-  );
+  // Noon keeps the calendar day whatever the phone's own time zone is.
+  const day = questDay(Date.parse(`${today}T09:00:00Z`));
+  const quests = useMemo(() => dailyQuests(data.games, day), [data.games, day]);
   const complete = questsDone(quests);
   const open = (quest: Quest) => {
     if (quest.id === "stage") return router.push("/journey");
@@ -176,6 +174,7 @@ export function HomeQuests({ today }: { today: string }) {
           </Tap>
         );
       })}
+      <ExtraQuest day={day} />
     </View>
   );
 }

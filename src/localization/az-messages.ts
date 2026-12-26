@@ -1,8 +1,10 @@
 import type { MessageKey } from "./messages";
 import { azerbaijaniAccountMessages } from "./az-account-messages";
+import { meclisMessages } from "./meclis-messages";
 /** Azerbaijani interface; a key missing here is shown in Turkish. */
 export const azerbaijaniMessages: Partial<Record<MessageKey, string>> = {
   ...azerbaijaniAccountMessages,
+  ...meclisMessages.az,
   "activity.quiz": "Bilik Yarışı",
   "activity.word": "Hərf Oyunu",
   "activity.blank": "Boşluq Doldur",
@@ -12,6 +14,11 @@ export const azerbaijaniMessages: Partial<Record<MessageKey, string>> = {
   "activity.place": "{position}-ci yer",
   "activity.match.chosen": "{item} seçildi, cütünü seç",
   "home.games": "Oyunlar",
+  "quests.extra": "Əlavə Tapşırıq",
+  "hint.options": "İki səhv variantı sil",
+  "hint.letters": "Hərf köməyi",
+  "hint.dismissed": "Reklam sona qədər baxılmadı.",
+  "hint.unavailable": "Reklam indi açılmadı.",
   "quests.title": "Bugünkü Tapşırıqlar",
   "quests.bonus": "+{xp} XP",
   "quests.stage": "Yolçuluqda {count} mərhələ keç",

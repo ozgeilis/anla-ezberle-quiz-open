@@ -71,6 +71,8 @@ function AppShell({
   const { ready } = useGameDisplay();
   const { ready: languageReady } = useLanguage();
   const theme = useTheme();
+  // Bilgi Meclisi paints to every edge, also on a television.
+  const stage = (useSegments() as string[])[0] === "meclis";
   useEffect(() => {
     if (
       fontsReady &&
@@ -91,20 +93,21 @@ function AppShell({
         style={{ flex: 1, backgroundColor: theme.dark ? c.navy : c.canvas }}
       >
         <SafeAreaView
+          edges={stage ? [] : ["top", "right", "bottom", "left"]}
           style={{
             flex: 1,
             width: "100%",
-            maxWidth: SHELL_WIDTH,
+            maxWidth: stage ? undefined : SHELL_WIDTH,
             alignSelf: "center",
             backgroundColor: theme.background,
             boxShadow: "0px 0px 40px rgba(5,44,39,0.08)",
           }}
         >
-          <StatusBar style={theme.dark ? "light" : "dark"} />
+          <StatusBar style={theme.dark || stage ? "light" : "dark"} />
           <LanguagePreviewNotice />
           <StorageNotice />
-          <InboxBanner />
-          <RewardBanner />
+          {!stage && <InboxBanner />}
+          {!stage && <RewardBanner />}
           <GameAudioEvents />
           <ProgressOwner />
           <SoloSync />

@@ -406,7 +406,10 @@ test("v1 tamamlanmış kayıtlar göç gerektirmeden eski anahtarla okunur; yeni
   assert.equal(stats(next.games[0]!).score, 600);
   // Catalog replacement models a later edit; scoring resolves the immutable bank registry.
   const catalog = questionById as Map<string, Question>;
-  const original = catalog.get(current.questionIds[0]!)!;
+  // A round may also hold easy questions, which live outside this catalog.
+  const original = catalog.get(
+    current.questionIds.find((id) => catalog.has(id))!,
+  )!;
   try {
     catalog.set(original.id, {
       ...original,

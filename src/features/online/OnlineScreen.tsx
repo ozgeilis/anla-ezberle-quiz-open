@@ -106,6 +106,8 @@ export function OnlineScreen() {
   // Legacy asynchronous invitations keep priority.
   if (session && returnTo === "live" && !invite && !match)
     return <Redirect href="/live" />;
+  if (session && returnTo === "meclis" && !invite && !match)
+    return <Redirect href="/meclis" />;
   return <OnlineAccountScreen key={session?.user.id ?? "guest"} />;
 }
 function OnlineAccountScreen() {

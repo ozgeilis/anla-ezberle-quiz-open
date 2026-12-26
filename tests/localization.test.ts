@@ -549,7 +549,7 @@ test("privacy retains original paragraphs and retention limits with dated langua
     const k = key as keyof typeof privacyMessages.tr;
     // Keep the original snapshot intact; only the addendum's date changes.
     if (k === "privacy.updated") {
-      assert.equal(privacyMessages.tr[k], "Son güncelleme: 24 Aralık 2026");
+      assert.equal(privacyMessages.tr[k], "Son güncelleme: 26 Aralık 2026");
       assert.equal(privacyMessages.en[k], "Last updated: 24 December 2026");
       continue;
     }

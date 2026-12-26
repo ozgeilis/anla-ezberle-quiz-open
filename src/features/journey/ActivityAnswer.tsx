@@ -14,6 +14,7 @@ import {
   type ActivityQuestion,
   type StageActivity,
 } from "../../domain/journey/activities";
+import { givenTiles, removedOptions } from "../../domain/journey/hints";
 import type { Language } from "../../localization/language";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { homeTile } from "../../theme/palette";
@@ -41,6 +42,7 @@ export function ActivityAnswer({
   language,
   chosen,
   disabled,
+  hinted = false,
   onAnswer,
 }: {
   activity: Exclude<Activity, "quiz">;
@@ -48,14 +50,18 @@ export function ActivityAnswer({
   language: Language;
   chosen?: number;
   disabled: boolean;
+  /** Two wrong options gone, or two letters put in place. */
+  hinted?: boolean;
   onAnswer: (option: number) => void;
 }) {
   if (activity === "word")
     return (
-      <LetterPuzzle {...{ question, language, chosen, disabled, onAnswer }} />
+      <LetterPuzzle
+        {...{ question, language, chosen, disabled, hinted, onAnswer }}
+      />
     );
   if (activity === "blank")
-    return <FillBlank {...{ question, chosen, disabled, onAnswer }} />;
+    return <FillBlank {...{ question, chosen, disabled, hinted, onAnswer }} />;
   if (activity === "order")
     return <OrderItems {...{ question, chosen, disabled, onAnswer }} />;
   if (activity === "match")
@@ -71,6 +77,7 @@ function LetterPuzzle({
   language,
   chosen,
   disabled,
+  hinted,
   onAnswer,
 }: Props & { language: Language }) {
   const { t } = useLanguage(),
@@ -83,6 +90,14 @@ function LetterPuzzle({
   );
   const [picked, setPicked] = useState<number[]>([]),
     [tries, setTries] = useState(TRIES);
+  const [given, setGiven] = useState<number[]>([]);
+  if (hinted && !given.length) {
+    const placed = givenTiles({ answer, tiles }, picked);
+    if (placed.length) {
+      setGiven(placed);
+      setPicked(placed);
+    }
+  }
   const [shake] = useState(() => new Animated.Value(0));
   const done = chosen !== undefined;
   const violet = homeTile("violet", theme.dark);
@@ -99,7 +114,7 @@ function LetterPuzzle({
     setTries(left);
     if (!left) return onAnswer((question.correct + 1) % 4);
     play("wrong");
-    const reset = () => setPicked([]);
+    const reset = () => setPicked(given);
     if (reduced) return reset();
     shake.setValue(0);
     Animated.timing(shake, {
@@ -218,7 +233,7 @@ function LetterPuzzle({
           <Tries count={tries} />
           <Tap
             label={t("activity.word.undo")}
-            disabled={!picked.length || disabled}
+            disabled={picked.length <= given.length || disabled}
             onPress={() => setPicked(picked.slice(0, -1))}
             style={{
               width: 48,
@@ -236,12 +251,13 @@ function LetterPuzzle({
     </View>
   );
 }
-function FillBlank({ question, chosen, disabled, onAnswer }: Props) {
+function FillBlank({ question, chosen, disabled, hinted, onAnswer }: Props) {
   const theme = useTheme(),
     { t } = useLanguage();
   const sentence = blankSentence(question);
   if (!sentence) return null;
   const done = chosen !== undefined;
+  const removed = hinted && !done ? removedOptions(question) : [];
   const shown = done ? question.options[question.correct] : null;
   return (
     <View testID="activity-blank" style={{ gap: 18 }}>
@@ -277,11 +293,15 @@ function FillBlank({ question, chosen, disabled, onAnswer }: Props) {
             >
               <Tap
                 label={`${"ABCD"[i]}. ${option}`}
-                disabled={done || disabled}
+                disabled={done || disabled || removed.includes(i)}
                 sound={false}
                 onPress={() => onAnswer(i)}
                 style={{
-                  opacity: done && !right && !wrong ? 0.45 : 1,
+                  opacity: removed.includes(i)
+                    ? 0.18
+                    : done && !right && !wrong
+                      ? 0.45
+                      : 1,
                   minHeight: 52,
                   paddingHorizontal: 18,
                   paddingVertical: 12,

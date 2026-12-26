@@ -1,3 +1,4 @@
+import { MeclisCard } from "../meclis/MeclisCard";
 import { useRoundLanguage } from "../../localization/useRoundLanguage";
 import {
   englishContentReady,
@@ -419,6 +420,7 @@ function LiveController({
             {presentLiveText(language, notice)}
           </Txt>
         )}
+        {!room && <MeclisCard />}
         {!actor ? (
           <Jewel>
             <GameIllustration

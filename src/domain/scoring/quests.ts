@@ -65,3 +65,21 @@ export function questDays(games: readonly GameRecord[]) {
 /** Fifty XP for each day on which all three goals were met. */
 export const questBonus = (games: readonly GameRecord[]) =>
   questDays(games).length * QUEST_BONUS_XP;
+/** One more goal a day for those who open it: another game than the quest's. */
+export const EXTRA_QUEST_TARGET = 7;
+export const extraQuestGame = (day: number) => questGame(day + 2);
+/** Days on which the extra quest was met, with the round that met it. */
+export function extraQuestDays(games: readonly GameRecord[]) {
+  const days = new Map<number, number>();
+  for (const g of games) {
+    if (!g.extraQuest || stats(g).correct < EXTRA_QUEST_TARGET) continue;
+    const day = questDay(g.completedAt);
+    if (!days.has(day)) days.set(day, g.completedAt);
+  }
+  return [...days].map(([day, completedAt]) => ({ day, completedAt }));
+}
+/** The server knows quests by a five-digit number; extra ones start here. */
+export const EXTRA_QUEST_NUMBER = 50_000;
+/** Every quest reward of the player, in XP. */
+export const questXp = (games: readonly GameRecord[]) =>
+  questBonus(games) + extraQuestDays(games).length * QUEST_BONUS_XP;
