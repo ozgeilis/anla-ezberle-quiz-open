@@ -1,7 +1,7 @@
 -- Adds Arabic ('ar') to the push languages a device may register.
 -- Account/session guards, RLS, grants, budgets and push_worker are unchanged.
 -- Deploy the push-dispatch function that knows 'ar' BEFORE applying this file.
--- Not applied to the live project: needs the owner's approval.
+-- Applied to the live project on 2026-12-27 with the owner's approval.
 DO $push_arabic$
 DECLARE settings text; before_azerbaijani text; next_definition text;
 BEGIN
