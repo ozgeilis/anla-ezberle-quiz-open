@@ -1,3 +1,4 @@
+import "./fixtures/ci-browser-diagnostics.mjs";
 // Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Real browser games in isolated CI state. No result override or test route in the app.
 import assert from "node:assert/strict";
@@ -32,7 +33,7 @@ const browser = await chromium.launch({
 });
 try {
   const ctx = await browser.newContext({
-        locale: "tr-TR",
+    locale: "tr-TR",
     viewport: { width: 390, height: 844 },
     colorScheme: "light",
     reducedMotion: "reduce",
@@ -40,12 +41,16 @@ try {
   await ctx.route("https://**/*", (r) => r.abort());
   const page = await ctx.newPage(),
     errors = [];
+  page.setDefaultTimeout(30_000);
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(`${origin}/`, { waitUntil: "domcontentloaded" });
   await page.getByTestId("studio-intro").waitFor();
   await page.screenshot({ path: join(root, "studio-cold-start.png") });
   await page
-    .getByRole("button", { name: "Oyuna Başla", exact: true })
+    .getByRole("button", {
+      name: "Hemen Oyna, kategorilerden karışık 10 soru",
+      exact: true,
+    })
     .waitFor();
   const history = [];
   for (const [right, title, tier] of [
@@ -140,7 +145,10 @@ try {
     .getByRole("button", { name: "Ana Sayfaya Dön", exact: true })
     .click();
   await page
-    .getByRole("button", { name: "Oyuna Başla", exact: true })
+    .getByRole("button", {
+      name: "Hemen Oyna, kategorilerden karışık 10 soru",
+      exact: true,
+    })
     .waitFor();
   assert.equal(
     await page.getByTestId("studio-intro").count(),
@@ -151,13 +159,17 @@ try {
   await page
     .getByRole("heading", { name: "Kategoriler", exact: true })
     .waitFor();
+  // Home also has a Categories section heading now. Wait for the actual
+  // catalogue, not the departing home's heading during tab navigation.
+  await page.getByTestId("category-scroll").waitFor();
   const cards = page.getByRole("radio", {
     name: /^(Kur'an ve Dualar|Peygamberimizin Hayatı ve Sahabe|Peygamber Kıssaları|İbadet ve Fıkıh|İman ve Ahlak|İslam Tarihi ve Medeniyeti)\./,
   });
+  await cards.first().waitFor();
   assert.equal(await cards.count(), 6);
   assert.equal(
     Object.keys(answers).length,
-    1500,
+    3000,
     "Canonical bank remains complete",
   );
   for (const card of await cards.all()) {

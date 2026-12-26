@@ -9,7 +9,7 @@ import { View } from "react-native";
 import { Tap, Txt } from "../../components/ui";
 import { ProgressMeter } from "../../components/ui/visuals";
 import type { BadgeState } from "../../domain/achievements/evaluate";
-import { useTheme } from "../../theme/tokens";
+import { premiumPalette, useTheme } from "../../theme/tokens";
 import { BadgeArt } from "./BadgeArt";
 export const BadgeCard = React.memo(function BadgeCard({
   badge: b,
@@ -21,6 +21,7 @@ export const BadgeCard = React.memo(function BadgeCard({
   const { t: tr, language } = useLanguage();
   const t = useTheme(),
     state = localizedBadgeState(b, language);
+  const paint = premiumPalette(t.dark);
   return (
     <Tap
       fill
@@ -32,22 +33,29 @@ export const BadgeCard = React.memo(function BadgeCard({
       onPress={onPress}
       style={{
         flex: 1,
-        borderRadius: 18,
-        padding: 12,
+        borderRadius: 24,
+        padding: 16,
         gap: 8,
         borderWidth: 1,
-        borderColor: b.earned ? t.goldBorder : t.border,
-        backgroundColor: b.earned ? t.goldSurface : t.card,
+        borderColor: b.earned ? t.accent : paint.edge,
+        backgroundColor: paint.paper,
       }}
     >
       <View testID={`badge-${b.id}`} style={{ flex: 1, gap: 8 }}>
-        <View style={{ alignItems: "center" }}>
-          <BadgeArt badge={b} earned={b.earned} size={72} />
+        <View
+          style={{
+            alignItems: "center",
+            paddingVertical: 10,
+            borderRadius: 16,
+            backgroundColor: "transparent",
+          }}
+        >
+          <BadgeArt badge={b} earned={b.earned} size={80} />
         </View>
-        <Txt size={14} weight="semibold">
+        <Txt size={14} weight="bold">
           {badgeCopy(b, language).title}
         </Txt>
-        <Txt size={11} color={t.muted}>
+        <Txt size={12} color={paint.muted}>
           {badgeCopy(b, language).description}
         </Txt>
         <View style={{ marginTop: "auto", gap: 4 }}>
@@ -58,7 +66,7 @@ export const BadgeCard = React.memo(function BadgeCard({
             value={Math.round(b.fraction * 100)}
             max={100}
           />
-          <Txt size={11} color={t.muted}>
+          <Txt size={12} color={paint.muted}>
             {localizedBadgeProgress(b, language)} · {state.label}
           </Txt>
         </View>

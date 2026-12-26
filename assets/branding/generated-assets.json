@@ -1,6 +1,6 @@
 {
-  "source": "assets/branding/islami-quiz-logo.png",
-  "sourceSha256": "2cd7ffd67f3173fc049ec545ecb8764259d39dadad02f0f682893320b27cbd2a",
+  "source": "assets/branding/islami-quiz-logo-ui-20261207.png",
+  "sourceSha256": "f9e2643366abbe1ca69b5f556900cdf7a8c7aee445d1334e9fee2b28913a8032",
   "sourceSize": [
     1254,
     1254
@@ -20,7 +20,7 @@
         1024
       ],
       "mode": "RGB",
-      "sha256": "4ef879c583a64d7ce6ef092fd2920dccc21862c7dabc198535e42008b672d6fe"
+      "sha256": "43d07e72a1a991335fe8b5eb32bb47baad358388231a82669828e45055d5961e"
     },
     "assets/images/adaptive-foreground.png": {
       "size": [
@@ -28,7 +28,7 @@
         1024
       ],
       "mode": "RGBA",
-      "sha256": "40c07d62f45266985f136e36e1e3eac00eaea1729600b5870ed9ea03bf92c4e0"
+      "sha256": "d24916cf51359bd0c9f3f87ce70f893d3a2ab48a8787b489f563992d27663862"
     },
     "assets/images/splash-mark.png": {
       "size": [
@@ -36,7 +36,7 @@
         1024
       ],
       "mode": "RGB",
-      "sha256": "4ef879c583a64d7ce6ef092fd2920dccc21862c7dabc198535e42008b672d6fe"
+      "sha256": "43d07e72a1a991335fe8b5eb32bb47baad358388231a82669828e45055d5961e"
     },
     "assets/images/favicon.png": {
       "size": [
@@ -44,7 +44,15 @@
         64
       ],
       "mode": "RGB",
-      "sha256": "f860102bd626fe7237e750579e11984b9c6e959419bba353159ef5db07e08cc4"
+      "sha256": "a3bd668d213e170c8bd396e0c017922f299cefdd890b854ea745abb27edda6ea"
+    },
+    "assets/images/brand-mark.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGB",
+      "sha256": "46ae93c961b2a2c61c0a2922ac641a4b4293bdd2f5e4182d87c182da38b17041"
     },
     "store/google-play/icon-512.png": {
       "size": [
@@ -52,7 +60,7 @@
         512
       ],
       "mode": "RGBA",
-      "sha256": "220d45fbad08f0b6ebf962dd3ae18b17e9487ad0df985b32ab3177e4d636818d"
+      "sha256": "9b03349b050aa7fdcec86ea12b3d8cb2ba33ebc7e641e7c337ce26e8e7172efa"
     },
     "assets/store/play-store-icon-512.png": {
       "size": [
@@ -60,7 +68,7 @@
         512
       ],
       "mode": "RGBA",
-      "sha256": "220d45fbad08f0b6ebf962dd3ae18b17e9487ad0df985b32ab3177e4d636818d"
+      "sha256": "9b03349b050aa7fdcec86ea12b3d8cb2ba33ebc7e641e7c337ce26e8e7172efa"
     }
   }
 }

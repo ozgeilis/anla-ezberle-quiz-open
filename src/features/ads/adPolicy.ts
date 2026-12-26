@@ -34,6 +34,20 @@ export function parseAdPreferences(raw: string | null): AdPreferences {
       : [],
   };
 }
+/**
+ * Request an interstitial only when the next completed round can show it.
+ * Production iOS/Android show on every second saved round. Avoid requesting
+ * a creative before an odd round that may never reach the ad placement.
+ */
+export function nextRoundMayShowInterstitial(
+  platform: string,
+  roundEndPlacement: boolean,
+  completedRounds: number,
+) {
+  if (platform === "ios" || roundEndPlacement)
+    return (completedRounds + 1) % 2 === 0;
+  return completedRounds + 1 >= 3;
+}
 export function canOfferInterstitial(input: {
   platform?: string;
   roundEndPlacement?: boolean;
@@ -62,12 +76,11 @@ export function canOfferInterstitial(input: {
     !input.playing &&
     !input.busy &&
     !p.consumedResults.includes(input.resultId) &&
-    (input.platform === "ios"
+    (input.platform === "ios" || input.roundEndPlacement
       ? input.completedRounds % 2 === 0
-      : input.roundEndPlacement ||
-        (input.completedRounds >= 3 &&
-          input.monotonicElapsedMs >= AD_INTERVAL_MS &&
-          (p.lastPresentedAt === 0 ||
-            input.now - p.lastPresentedAt >= AD_INTERVAL_MS)))
+      : input.completedRounds >= 3 &&
+        input.monotonicElapsedMs >= AD_INTERVAL_MS &&
+        (p.lastPresentedAt === 0 ||
+          input.now - p.lastPresentedAt >= AD_INTERVAL_MS))
   );
 }

@@ -3,7 +3,6 @@ import { View, useWindowDimensions } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import Svg, { Path } from "react-native-svg";
 import { Icon, type IconName, Tap, Txt, s } from "./index";
-import { Pattern } from "../game/Artwork";
 import { collection } from "../../theme/collection";
 import {
   colors as c,
@@ -136,9 +135,6 @@ export function IllustratedPanel({
         minHeight,
       }}
     >
-      <View pointerEvents="none" style={{ position: "absolute", inset: 0 }}>
-        <Pattern color={c.tealLight} opacity={0.08} />
-      </View>
       <View style={[s.row, { gap: compact ? 10 : 18, alignItems: "center" }]}>
         <View style={{ flex: 1, minWidth: 0, gap: 10 }}>{children}</View>
         {artwork && (
@@ -164,42 +160,31 @@ export function JewelStat({
   blue?: boolean;
   twoColumns?: boolean;
 }) {
+  const theme = useTheme();
   return (
-    <LinearGradient
-      colors={blue ? ["#126FAD", "#184677"] : ["#067B70", "#07505A"]}
+    <View
       style={{
         flex: 1,
         flexBasis: twoColumns ? "45%" : 90,
         minWidth: 0,
         borderRadius: radius.md,
-        padding: 14,
+        padding: 16,
+        backgroundColor: blue ? theme.violetSurface : theme.mintSurface,
         gap: 7,
-        borderWidth: 1,
+        borderWidth: 0,
         borderColor: blue ? "#5EB7F1" : "#26BEA9",
-        boxShadow: collection.glow,
+        boxShadow: "none",
         overflow: "hidden",
       }}
     >
-      <View
-        pointerEvents="none"
-        style={{
-          position: "absolute",
-          top: -20,
-          right: -20,
-          width: 90,
-          height: 90,
-          borderRadius: 45,
-          backgroundColor: collection.glass,
-        }}
-      />
-      <Icon name={icon} color={c.gold} size={22} />
-      <Txt size={27} weight="heavy" color={c.white}>
+      <Icon name={icon} color={theme.accent} size={22} />
+      <Txt size={27} weight="heavy" color={theme.text}>
         {value}
       </Txt>
-      <Txt size={12} color={collection.secondary}>
+      <Txt size={12} color={theme.muted}>
         {title}
       </Txt>
-    </LinearGradient>
+    </View>
   );
 }
 
@@ -224,21 +209,6 @@ export function DifficultyTile({
   const paint = tone ? difficultyPalette(tone, theme.dark) : null;
   const content = (
     <>
-      {!!paint && (
-        <View pointerEvents="none" style={{ position: "absolute", inset: 0 }}>
-          <Pattern color={paint.edge} opacity={0.12} />
-          <View
-            style={{
-              position: "absolute",
-              top: 2,
-              left: 12,
-              right: 12,
-              height: 1,
-              backgroundColor: "rgba(255,255,255,0.65)",
-            }}
-          />
-        </View>
-      )}
       <View
         style={[
           s.row,
@@ -247,13 +217,13 @@ export function DifficultyTile({
       >
         <Icon
           name={selected ? "check-circle" : icon}
-          color={paint?.icon ?? (selected ? theme.goldInk : theme.accent)}
+          color={paint?.icon ?? (selected ? theme.accent : theme.accent)}
           size={small ? 18 : 23}
         />
         <Txt
           weight="heavy"
           size={small ? 14 : 17}
-          color={paint?.ink ?? (selected ? theme.goldInk : theme.text)}
+          color={paint?.ink ?? (selected ? theme.accent : theme.text)}
         >
           {title}
         </Txt>
@@ -282,7 +252,7 @@ export function DifficultyTile({
         borderColor: selected
           ? theme.goldBorder
           : (paint?.edge ?? theme.border),
-        backgroundColor: selected ? theme.goldSurface : theme.card,
+        backgroundColor: selected ? theme.mintSurface : theme.card,
         boxShadow: selected ? shadows.selected : shadows.card,
         overflow: "hidden",
       }}
@@ -354,20 +324,6 @@ export function HomeSummaryCard({
         boxShadow: shadows.card,
       }}
     >
-      <View
-        pointerEvents="none"
-        aria-hidden
-        accessible={false}
-        style={{
-          position: "absolute",
-          top: 0,
-          bottom: 0,
-          right: -8,
-          width: 70,
-        }}
-      >
-        <Pattern color={edge} opacity={0.22} />
-      </View>
       {tone === "badges" && (
         <View
           pointerEvents="none"

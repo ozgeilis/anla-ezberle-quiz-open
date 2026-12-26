@@ -1,0 +1,1830 @@
+[
+  {
+    "id": "kids-0101",
+    "topic": "belief",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Allah'ın insanlar gibi uyumaya ihtiyacı var mıdır?",
+        "options": [
+          "Hayır, yoktur",
+          "Evet, her gece",
+          "Yalnız kışın",
+          "Yalnız gündüz"
+        ],
+        "explanation": "Allah'ın uyumaya ihtiyacı yoktur."
+      },
+      "en": {
+        "question": "Does Allah need sleep as people do?",
+        "options": [
+          "No, He does not",
+          "Yes, every night",
+          "Only in winter",
+          "Only during the day"
+        ],
+        "explanation": "Allah does not need sleep."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/2/255",
+        "locator": "Qur'an 2:255; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0102",
+    "topic": "belief",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Allah'a bütünüyle benzeyen bir varlık var mıdır?",
+        "options": [
+          "Evet, bir insan",
+          "Hayır, yoktur",
+          "Evet, Güneş",
+          "Evet, Ay"
+        ],
+        "explanation": "Allah'ın eşi ve benzeri yoktur."
+      },
+      "en": {
+        "question": "Is there any being exactly like Allah?",
+        "options": [
+          "Yes, a human",
+          "No, there is not",
+          "Yes, the sun",
+          "Yes, the moon"
+        ],
+        "explanation": "Nothing is equal or comparable to Allah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/42/11",
+        "locator": "Qur'an 42:11; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0103",
+    "topic": "belief",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Rahmân ve Rahîm isimleri Allah'ın hangi özelliğini hatırlatır?",
+        "options": [
+          "Uyku ihtiyacını",
+          "Yorgunluğunu",
+          "Merhametini",
+          "Unutkanlığını"
+        ],
+        "explanation": "Bu isimler Allah'ın merhametini anlatır."
+      },
+      "en": {
+        "question": "What do Allah's names Ar-Rahman and Ar-Rahim remind us of?",
+        "options": [
+          "A need for sleep",
+          "Tiredness",
+          "His mercy",
+          "Forgetfulness"
+        ],
+        "explanation": "These names describe Allah's mercy."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/1/3",
+        "locator": "Qur'an 1:3; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0104",
+    "topic": "belief",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "İslam inancına göre gökleri ve yeri yaratan kimdir?",
+        "options": ["Bir hükümdar", "Bir tüccar", "Bir öğrenci", "Allah"],
+        "explanation": "Gökleri ve yeri yaratan Allah'tır."
+      },
+      "en": {
+        "question": "In Islam, who created the heavens and the earth?",
+        "options": ["A ruler", "A merchant", "A student", "Allah"],
+        "explanation": "Allah is the Creator of the heavens and the earth."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/42/11",
+        "locator": "Qur'an 42:11; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0105",
+    "topic": "belief",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Kur'an'a göre Allah'ı anmak kalbe ne verir?",
+        "options": ["Huzur", "Kibir", "Kıskançlık", "Başkalarına öfke"],
+        "explanation": "Allah'ı anmak kalbe huzur verir."
+      },
+      "en": {
+        "question": "According to the Qur'an, what does remembering Allah bring to the heart?",
+        "options": ["Comfort", "Arrogance", "Jealousy", "Anger towards others"],
+        "explanation": "Remembering Allah brings comfort to the heart."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/13/28",
+        "locator": "Qur'an 13:28; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0106",
+    "topic": "prayer",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Günlük farz namaz kaç vakittir?",
+        "options": ["On", "Beş", "İki", "Üç"],
+        "explanation": "Günlük farz namaz beş vakittir. Çocuklar namazı aileleriyle öğrenebilir."
+      },
+      "en": {
+        "question": "How many daily obligatory prayers are there?",
+        "options": ["Ten", "Five", "Two", "Three"],
+        "explanation": "There are five daily obligatory prayers. Children can learn Salah with their families."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:46",
+        "locator": "Sahih al-Bukhari 46; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0107",
+    "topic": "prayer",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Namaza çağırmak için okunan çağrının adı nedir?",
+        "options": ["Zekât", "Tavaf", "Ezan", "İftar"],
+        "explanation": "Ezan, insanları namaza davet eder."
+      },
+      "en": {
+        "question": "What is the call inviting people to Salah called?",
+        "options": ["Zakat", "Tawaf", "Adhan", "Iftar"],
+        "explanation": "The Adhan calls people to Salah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:631",
+        "locator": "Sahih al-Bukhari 631; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0108",
+    "topic": "prayer",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Cemaatle namazı kıldıran kişiye ne denir?",
+        "options": ["Mimar", "Terzi", "Çiftçi", "İmam"],
+        "explanation": "İmam, cemaatle kılınan namaza önderlik eder."
+      },
+      "en": {
+        "question": "What is the person who leads the prayer called?",
+        "options": ["Architect", "Tailor", "Farmer", "Imam"],
+        "explanation": "An imam leads people in congregational Salah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:631",
+        "locator": "Sahih al-Bukhari 631; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0109",
+    "topic": "prayer",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Namazı kılarken kimin öğrettiği örneği izleriz?",
+        "options": [
+          "Peygamberimizin",
+          "Bir oyun karakterinin",
+          "Bir yarışmacının",
+          "Bir masal kahramanının"
+        ],
+        "explanation": "Peygamberimiz namazı nasıl kılacağımızı öğretmiştir."
+      },
+      "en": {
+        "question": "Whose example do we follow when learning how to pray Salah?",
+        "options": [
+          "Prophet Muhammad's",
+          "A game character's",
+          "A contestant's",
+          "A fairy-tale hero's"
+        ],
+        "explanation": "Prophet Muhammad taught people how to pray Salah."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:631",
+        "locator": "Sahih al-Bukhari 631; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0110",
+    "topic": "prayer",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Cemaatle namazda safları nasıl tutmaya çalışırız?",
+        "options": ["Gelişigüzel", "Düzgün", "Zikzak", "Birbirini iterek"],
+        "explanation": "Safları düzgün tutmak namaz adabındandır."
+      },
+      "en": {
+        "question": "How should we arrange the rows in congregational Salah?",
+        "options": ["Randomly", "Straight", "In zigzags", "By pushing others"],
+        "explanation": "Keeping the rows straight is part of praying well together."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:723",
+        "locator": "Sahih al-Bukhari 723; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0111",
+    "topic": "cleanliness",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Misvak hangi temizliğe yardımcı olur?",
+        "options": ["Ayakkabıları", "Pencereleri", "Dişleri", "Giysileri"],
+        "explanation": "Misvak diş temizliği için kullanılır."
+      },
+      "en": {
+        "question": "What does a siwak help to clean?",
+        "options": ["Shoes", "Windows", "Teeth", "Clothes"],
+        "explanation": "A siwak is used to clean the teeth."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:887",
+        "locator": "Sahih al-Bukhari 887; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0112",
+    "topic": "cleanliness",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Uykudan kalkınca su kabına el uzatmadan önce ne yapmak öğütlenir?",
+        "options": [
+          "Kabı devirmek",
+          "Suyu kirletmek",
+          "Yüzümüze boya sürmek",
+          "Elleri yıkamak"
+        ],
+        "explanation": "Peygamberimiz uykudan kalkınca elleri yıkamayı öğütlemiştir."
+      },
+      "en": {
+        "question": "What are we taught to do before putting our hands into a water container after waking up?",
+        "options": [
+          "Tip the container over",
+          "Dirty the water",
+          "Paint our face",
+          "Wash our hands"
+        ],
+        "explanation": "Prophet Muhammad taught people to wash their hands after waking up."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:162",
+        "locator": "Sahih al-Bukhari 162; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0113",
+    "topic": "cleanliness",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Abdest alırken burnun temizliği için ne kullanılır?",
+        "options": ["Su", "Boya", "Yapıştırıcı", "Yağ"],
+        "explanation": "Abdestte burna nazikçe su alınarak temizlik yapılır."
+      },
+      "en": {
+        "question": "What is used to rinse the nose during Wudu?",
+        "options": ["Water", "Paint", "Glue", "Oil"],
+        "explanation": "Water is used gently to rinse the nose during Wudu."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:162",
+        "locator": "Sahih al-Bukhari 162; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0114",
+    "topic": "cleanliness",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Yolda kırık cam görürsek güvenli olan davranış hangisidir?",
+        "options": [
+          "Üzerine basmak",
+          "Bir yetişkinden güvenle kaldırmasını istemek",
+          "Çıplak elle toplamak",
+          "Arkadaşına fırlatmak"
+        ],
+        "explanation": "Yoldaki zararı gidermek iyiliktir; keskin cisimler için yetişkinden yardım isteriz."
+      },
+      "en": {
+        "question": "What is the safe thing to do if we see broken glass on a path?",
+        "options": [
+          "Step on it",
+          "Ask an adult to remove it safely",
+          "Pick it up with bare hands",
+          "Throw it at a friend"
+        ],
+        "explanation": "Removing harm from a path is good. Ask an adult for help with sharp objects."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/muslim:35b",
+        "locator": "Sahih Muslim 35b; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0115",
+    "topic": "cleanliness",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Peygamberimiz temizliğin önemini hangi iman benzetmesiyle anlatır?",
+        "options": [
+          "İmandan ayrı ve gereksiz",
+          "Yalnız bir oyun",
+          "İmanın yarısı",
+          "İmanın düşmanı"
+        ],
+        "explanation": "Hadiste temizlik ve arınmanın imanın yarısı olduğu öğretilir."
+      },
+      "en": {
+        "question": "How did Prophet Muhammad describe the importance of purification in relation to faith?",
+        "options": [
+          "Separate from faith and useless",
+          "Only a game",
+          "Half of faith",
+          "The enemy of faith"
+        ],
+        "explanation": "The hadith describes cleanliness and purification as half of faith."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/muslim:223",
+        "locator": "Sahih Muslim 223; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0116",
+    "topic": "fasting",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Oruç için imsak öncesinde yenilen öğünün adı nedir?",
+        "options": ["İftar", "Kuşluk yemeği", "Akşam çayı", "Sahur"],
+        "explanation": "Sahur, oruç tutulacak günün imsak vaktinden önce yenilen öğündür."
+      },
+      "en": {
+        "question": "What is the meal eaten before dawn for fasting called?",
+        "options": ["Iftar", "Brunch", "Evening tea", "Suhur"],
+        "explanation": "Suhur is the meal eaten before dawn ahead of a day of fasting."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:1923",
+        "locator": "Sahih al-Bukhari 1923; passage compared 2026-12-06"
+      },
+      {
+        "url": "https://quran.com/2/187",
+        "locator": "Qur'an 2:187; dawn/nightfall limits only"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0117",
+    "topic": "fasting",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Akşam vakti orucu açmaya ne denir?",
+        "options": ["İftar", "Sahur", "Ezan", "Tavaf"],
+        "explanation": "Orucu akşam vaktinde açmaya iftar denir."
+      },
+      "en": {
+        "question": "What is breaking the fast at sunset called?",
+        "options": ["Iftar", "Suhur", "Adhan", "Tawaf"],
+        "explanation": "Breaking the fast at sunset is called Iftar."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:1957",
+        "locator": "Sahih al-Bukhari 1957; passage compared 2026-12-06"
+      },
+      {
+        "url": "https://quran.com/2/187",
+        "locator": "Qur'an 2:187; dawn/nightfall limits only"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0118",
+    "topic": "fasting",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Oruçlu kişiye sataşılırsa hangi davranış öğütlenir?",
+        "options": [
+          "Bağırarak yarışmak",
+          "Kavgaya katılmamak",
+          "Hakaret etmek",
+          "İtmek"
+        ],
+        "explanation": "Oruçlu kişi kırıcı sözlerden ve kavgadan kaçınır. Zorbalıkta güvendiğin bir yetişkinden yardım iste."
+      },
+      "en": {
+        "question": "What is a fasting person taught to do if someone tries to start an argument?",
+        "options": [
+          "Compete by shouting",
+          "Avoid joining the argument",
+          "Insult them",
+          "Push them"
+        ],
+        "explanation": "A fasting person avoids hurtful words and quarrels. Ask a trusted adult for help with bullying."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:1904",
+        "locator": "Sahih al-Bukhari 1904; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0119",
+    "topic": "fasting",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Peygamberimizin Ramazan'da özellikle artan güzel davranışı hangisiydi?",
+        "options": ["Alaycılık", "Kabalık", "Cömertlik", "Cimrilik"],
+        "explanation": "Peygamberimizin Ramazan'daki cömertliği örnek olarak anlatılır."
+      },
+      "en": {
+        "question": "Which good quality of Prophet Muhammad was especially noticeable in Ramadan?",
+        "options": ["Mockery", "Rudeness", "Generosity", "Stinginess"],
+        "explanation": "Prophet Muhammad's generosity during Ramadan is described as an example."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:6",
+        "locator": "Sahih al-Bukhari 6; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0120",
+    "topic": "fasting",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Peygamberimiz Ramazan'da Cebrail ile hangi kitabı tekrar ederdi?",
+        "options": [
+          "Bir atlası",
+          "Bir sözlüğü",
+          "Bir masal kitabını",
+          "Kur'an'ı"
+        ],
+        "explanation": "Peygamberimiz Ramazan'da Cebrail ile Kur'an'ı tekrar ederdi."
+      },
+      "en": {
+        "question": "Which book did Prophet Muhammad review with Jibril during Ramadan?",
+        "options": [
+          "An atlas",
+          "A dictionary",
+          "A book of fairy tales",
+          "The Qur'an"
+        ],
+        "explanation": "Prophet Muhammad reviewed the Qur'an with Jibril during Ramadan."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:6",
+        "locator": "Sahih al-Bukhari 6; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0121",
+    "topic": "worship",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "İslam'ın temel şartları kaç tanedir?",
+        "options": ["Beş", "İki", "Üç", "Dokuz"],
+        "explanation": "İslam'ın beş temel şartı vardır."
+      },
+      "en": {
+        "question": "How many pillars of Islam are there?",
+        "options": ["Five", "Two", "Three", "Nine"],
+        "explanation": "Islam has five pillars."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:8",
+        "locator": "Sahih al-Bukhari 8; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0122",
+    "topic": "worship",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Birine güler yüz göstermek değersiz bir iş midir?",
+        "options": [
+          "Yalnız ödül alınırsa değerlidir",
+          "Hayır, güzel bir iyiliktir",
+          "Evet, her zaman",
+          "Yalnız para verilirse değerlidir"
+        ],
+        "explanation": "Güler yüzle karşılamak da küçümsenmemesi gereken bir iyiliktir."
+      },
+      "en": {
+        "question": "Is greeting someone with a cheerful face a worthless act?",
+        "options": [
+          "It matters only with a prize",
+          "No, it is a good deed",
+          "Yes, always",
+          "It matters only with money"
+        ],
+        "explanation": "Meeting someone with a cheerful face is a good deed that should not be dismissed."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/muslim:2626",
+        "locator": "Sahih Muslim 2626; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0123",
+    "topic": "worship",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Parası olmayan biri de güzel bir sözle iyilik yapabilir mi?",
+        "options": [
+          "Yalnız hediye alırsa",
+          "Yalnız kalabalıkta",
+          "Evet",
+          "Hayır, yalnız zenginler yapabilir"
+        ],
+        "explanation": "Güzel bir söz söylemek de sadaka olarak anlatılır."
+      },
+      "en": {
+        "question": "Can someone without money do good by saying something kind?",
+        "options": [
+          "Only after receiving a gift",
+          "Only in a crowd",
+          "Yes",
+          "No, only rich people can"
+        ],
+        "explanation": "A kind word is also described as a form of charity."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/muslim:1009",
+        "locator": "Sahih Muslim 1009; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0124",
+    "topic": "worship",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Yükünü taşımakta zorlanan birine güvenle yardım etmek nasıl bir davranıştır?",
+        "options": [
+          "Alay etme",
+          "Hile yapma",
+          "İsraf",
+          "İyilik ve yardımlaşma"
+        ],
+        "explanation": "Gücümüzün yettiği bir işte yardım etmek güzel bir davranıştır."
+      },
+      "en": {
+        "question": "What kind of act is safely helping someone who struggles with their bags?",
+        "options": ["Mocking", "Cheating", "Waste", "Kindness and helping"],
+        "explanation": "Helping with a task we can safely manage is a good deed."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/muslim:1009",
+        "locator": "Sahih Muslim 1009; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0125",
+    "topic": "worship",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "İki kişi arasında adilce barış sağlamak hangi güzel davranışa örnektir?",
+        "options": [
+          "Sadaka sayılan bir iyiliğe",
+          "Kışkırtmaya",
+          "Hileye",
+          "İftiraya"
+        ],
+        "explanation": "İnsanlar arasında adil davranmak ve barışa yardım etmek iyiliktir."
+      },
+      "en": {
+        "question": "What is making peace fairly between two people an example of?",
+        "options": [
+          "A good deed counted as charity",
+          "Provocation",
+          "Cheating",
+          "False accusation"
+        ],
+        "explanation": "Being fair and helping people make peace are good deeds."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/muslim:1009",
+        "locator": "Sahih Muslim 1009; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0126",
+    "topic": "prophet",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "İlk vahyin geldiği mağaranın adı nedir?",
+        "options": ["Bir saray odası", "Hira", "Sevr", "Ashâb-ı Kehf"],
+        "explanation": "İlk vahiy Hira mağarasında gelmiştir."
+      },
+      "en": {
+        "question": "What is the name of the cave where the first revelation came?",
+        "options": [
+          "A palace room",
+          "Hira",
+          "Thawr",
+          "The Cave of the Sleepers"
+        ],
+        "explanation": "The first revelation came in the cave of Hira."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:3",
+        "locator": "Sahih al-Bukhari 3; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0127",
+    "topic": "prophet",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "İlk vahiyden sonra Peygamberimizi teselli eden eşi kimdi?",
+        "options": ["Hz. Âsiye", "Hz. Hacer", "Hz. Hatice", "Hz. Meryem"],
+        "explanation": "Hz. Hatice, Peygamberimizi dinlemiş ve ona destek olmuştur."
+      },
+      "en": {
+        "question": "Which wife comforted Prophet Muhammad after the first revelation?",
+        "options": ["Asiyah", "Hajar", "Khadijah", "Maryam"],
+        "explanation": "Khadijah listened to Prophet Muhammad and supported him."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:3",
+        "locator": "Sahih al-Bukhari 3; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0128",
+    "topic": "prophet",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Peygamberimize vahyi getiren meleğin adı nedir?",
+        "options": ["Mikâil", "İsrafil", "Mâlik", "Cebrail"],
+        "explanation": "Cebrail, Allah'ın vahyini Peygamberimize ulaştırmıştır."
+      },
+      "en": {
+        "question": "What is the name of the angel who brought revelation to Prophet Muhammad?",
+        "options": ["Mikail", "Israfil", "Malik", "Jibril"],
+        "explanation": "Jibril brought Allah's revelation to Prophet Muhammad."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:3",
+        "locator": "Sahih al-Bukhari 3; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0129",
+    "topic": "prophet",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Peygamberimiz dinimizi öğretirken neyi öğütlemiştir?",
+        "options": [
+          "Kolaylaştırmayı",
+          "Gereksiz yere zorlaştırmayı",
+          "İnsanları küçümsemeyi",
+          "Öğrenenleri korkutmayı"
+        ],
+        "explanation": "Peygamberimiz kolaylaştırmayı ve güzel haberler vermeyi öğütlemiştir."
+      },
+      "en": {
+        "question": "What did Prophet Muhammad teach about helping people learn religion?",
+        "options": [
+          "Make things easier",
+          "Make things needlessly hard",
+          "Belittle people",
+          "Frighten learners"
+        ],
+        "explanation": "Prophet Muhammad taught people to make things easier and give encouragement."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:69",
+        "locator": "Sahih al-Bukhari 69; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0130",
+    "topic": "prophet",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Peygamberimizin çocuklara sevgi göstermesi bize neyi öğretir?",
+        "options": [
+          "Çocukları önemsememeyi",
+          "Şefkatli olmayı",
+          "Kaba olmayı",
+          "Alay etmeyi"
+        ],
+        "explanation": "Peygamberimiz çocuklara sevgi ve merhamet göstermiştir."
+      },
+      "en": {
+        "question": "What does Prophet Muhammad's affection towards children teach us?",
+        "options": ["Ignore children", "Be caring", "Be rude", "Mock others"],
+        "explanation": "Prophet Muhammad showed children love and mercy."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:5997",
+        "locator": "Sahih al-Bukhari 5997; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0131",
+    "topic": "prophets",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Hz. Musa'nın elindeki hangi eşya Allah'ın izniyle yılana dönüşmüştü?",
+        "options": ["Bir çanta", "Bir kitap", "Asası", "Tacının taşı"],
+        "explanation": "Hz. Musa'nın asası Allah'ın izniyle yılana dönüşmüştür. Bu bir mucizedir."
+      },
+      "en": {
+        "question": "Which object in Prophet Musa's hand became a snake by Allah's permission?",
+        "options": ["A bag", "A book", "His staff", "A stone from his crown"],
+        "explanation": "Prophet Musa's staff became a snake by Allah's permission. This was a miracle."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/20/17-21",
+        "locator": "Qur'an 20:17-21; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0132",
+    "topic": "prophets",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Allah'ın ateşi serin ve güvenli kıldığı peygamber kimdir?",
+        "options": ["Hz. Yusuf", "Hz. Nuh", "Hz. Harun", "Hz. İbrahim"],
+        "explanation": "Bu, Hz. İbrahim'in kıssasındaki bir mucizedir. Ateşle oynamak tehlikelidir."
+      },
+      "en": {
+        "question": "For which prophet did Allah make the fire cool and safe?",
+        "options": [
+          "Prophet Yusuf",
+          "Prophet Nuh",
+          "Prophet Harun",
+          "Prophet Ibrahim"
+        ],
+        "explanation": "This was a miracle in Prophet Ibrahim's story. Playing with fire is dangerous."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/21/69",
+        "locator": "Qur'an 21:69; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0133",
+    "topic": "prophets",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Hz. Davud'a verilen kutsal kitabın adı nedir?",
+        "options": ["Zebur", "İncil", "Kur'an", "Bir atlas"],
+        "explanation": "Allah, Hz. Davud'a Zebur'u vermiştir."
+      },
+      "en": {
+        "question": "What is the name of the scripture given to Prophet Dawud?",
+        "options": ["The Zabur", "The Injil", "The Qur'an", "An atlas"],
+        "explanation": "Allah gave Prophet Dawud the Zabur, also known as the Psalms."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/4/163",
+        "locator": "Qur'an 4:163; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0134",
+    "topic": "prophets",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "İncil hangi peygambere verilmiştir?",
+        "options": ["Hz. Harun", "Hz. İsa", "Hz. Nuh", "Hz. Yunus"],
+        "explanation": "Allah, Hz. İsa'ya İncil'i vermiştir."
+      },
+      "en": {
+        "question": "To which prophet was the Injil given?",
+        "options": [
+          "Prophet Harun",
+          "Prophet Isa",
+          "Prophet Nuh",
+          "Prophet Yunus"
+        ],
+        "explanation": "Allah gave Prophet Isa the Injil, the Gospel."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/5/46",
+        "locator": "Qur'an 5:46; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0135",
+    "topic": "prophets",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Hz. Süleyman kuşları kontrol ederken hangi kuşu görememişti?",
+        "options": ["Güvercin", "Kırlangıç", "Hüthüt", "Serçe"],
+        "explanation": "Kıssada Hz. Süleyman'ın Hüthüt kuşunu aradığı anlatılır."
+      },
+      "en": {
+        "question": "Which bird did Prophet Sulayman notice was missing when he inspected the birds?",
+        "options": ["A pigeon", "A swallow", "The hoopoe", "A sparrow"],
+        "explanation": "The story describes Prophet Sulayman looking for the hoopoe."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/27/20",
+        "locator": "Qur'an 27:20; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0136",
+    "topic": "manners",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Peygamberimize göre öfke anında güçlü olan kişi ne yapar?",
+        "options": [
+          "Herkesi iter",
+          "En yüksek sesle bağırır",
+          "Eşyaları kırar",
+          "Kendini kontrol eder"
+        ],
+        "explanation": "Öfkemizi yönetmek gerçek bir güçtür. Zorlanırsan güvendiğin bir yetişkinden destek iste."
+      },
+      "en": {
+        "question": "According to Prophet Muhammad, what does a strong person do when angry?",
+        "options": [
+          "Pushes everyone",
+          "Shouts the loudest",
+          "Breaks things",
+          "Controls themself"
+        ],
+        "explanation": "Managing anger is a real strength. Ask a trusted adult for support if you need it."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:6114",
+        "locator": "Sahih al-Bukhari 6114; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0137",
+    "topic": "manners",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Doğruyu söyleme alışkanlığına ne denir?",
+        "options": ["Dürüstlük", "Hile", "Kibir", "İsraf"],
+        "explanation": "Peygamberimiz doğru sözlü olmayı öğütlemiştir."
+      },
+      "en": {
+        "question": "What is the habit of telling the truth called?",
+        "options": ["Honesty", "Cheating", "Arrogance", "Waste"],
+        "explanation": "Prophet Muhammad taught people to be truthful."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:6094",
+        "locator": "Sahih al-Bukhari 6094; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0138",
+    "topic": "manners",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Hatasını düzeltmeye çalışan birine karşı hangi davranış güzeldir?",
+        "options": [
+          "Onunla alay etmek",
+          "Affedici olmak",
+          "Sürekli aşağılamak",
+          "Hatasını herkese yaymak"
+        ],
+        "explanation": "Affetmek güzel bir davranıştır. Bu, güvende olmaktan vazgeçmek demek değildir."
+      },
+      "en": {
+        "question": "What is a good response to someone who is trying to put right a mistake?",
+        "options": [
+          "Mock them",
+          "Be forgiving",
+          "Keep putting them down",
+          "Tell everyone about their mistake"
+        ],
+        "explanation": "Forgiveness is a good quality. It does not mean giving up your safety."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/24/22",
+        "locator": "Qur'an 24:22; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0139",
+    "topic": "manners",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Bir olaya tanık olduğumuzda arkadaşımız için gerçeği değiştirmeli miyiz?",
+        "options": [
+          "Yalnız ödül alırsak",
+          "Kimse görmediyse evet",
+          "Hayır, doğruyu söylemeliyiz",
+          "Evet, her zaman"
+        ],
+        "explanation": "Adalet için, sevdiğimiz biri söz konusu olsa da doğruyu söyleriz."
+      },
+      "en": {
+        "question": "If we witness an event, should we change the truth to favour a friend?",
+        "options": [
+          "Only for a reward",
+          "Yes, if nobody saw us",
+          "No, we should tell the truth",
+          "Yes, always"
+        ],
+        "explanation": "To be fair, we tell the truth even when someone we like is involved."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/4/135",
+        "locator": "Qur'an 4:135; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0140",
+    "topic": "manners",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "İki arkadaşımız tartışırken güvenli biçimde hangisini desteklemeliyiz?",
+        "options": [
+          "Birbirlerine hakaret etmelerini",
+          "Kavgayı büyütmelerini",
+          "Eşyaları kırmalarını",
+          "Barışmalarını"
+        ],
+        "explanation": "Barışa yardımcı olmak güzeldir. Fiziksel kavga varsa bir yetişkinden yardım isteriz."
+      },
+      "en": {
+        "question": "When two friends disagree, what should we safely encourage?",
+        "options": [
+          "Insulting each other",
+          "Making the fight worse",
+          "Breaking things",
+          "Making peace"
+        ],
+        "explanation": "Helping people make peace is good. Ask an adult for help if there is physical fighting."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/49/10",
+        "locator": "Qur'an 49:10; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0141",
+    "topic": "quran",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Felak suresinin adındaki felak kelimesi neyi anlatır?",
+        "options": [
+          "Sabahın aydınlığını",
+          "Gece yarısını",
+          "Bir dağın adını",
+          "Bir şehrin adını"
+        ],
+        "explanation": "Felak, sabahın aydınlanmasını anlatır."
+      },
+      "en": {
+        "question": "What does the word Falaq in the name of Surah Al-Falaq refer to?",
+        "options": [
+          "Daybreak",
+          "Midnight",
+          "The name of a mountain",
+          "The name of a city"
+        ],
+        "explanation": "Falaq refers to daybreak."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/113/1",
+        "locator": "Qur'an 113:1; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0142",
+    "topic": "quran",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Fâtiha suresinde Allah'tan bizi hangi yola iletmesini isteriz?",
+        "options": [
+          "Zorbalık yoluna",
+          "Doğru yola",
+          "Hile yoluna",
+          "Kibir yoluna"
+        ],
+        "explanation": "Fâtiha'da Allah'tan doğru yola iletmesini dileriz."
+      },
+      "en": {
+        "question": "In Surah Al-Fatihah, what path do we ask Allah to guide us along?",
+        "options": [
+          "A path of bullying",
+          "The straight path",
+          "A path of cheating",
+          "A path of arrogance"
+        ],
+        "explanation": "In Al-Fatihah, we ask Allah to guide us along the straight path."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/1/6",
+        "locator": "Qur'an 1:6; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0143",
+    "topic": "quran",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Mâide suresine adını veren mâide ne demektir?",
+        "options": ["Bir dağ", "Bir kuş", "Yemek sofrası", "Bir gemi"],
+        "explanation": "Mâide, yemek bulunan sofra anlamındadır."
+      },
+      "en": {
+        "question": "What does Ma'idah, the word that gives Surah Al-Ma'idah its name, mean?",
+        "options": [
+          "A mountain",
+          "A bird",
+          "A table spread with food",
+          "A ship"
+        ],
+        "explanation": "Ma'idah means a table spread with food."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/5/112",
+        "locator": "Qur'an 5:112; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0144",
+    "topic": "quran",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Bakara suresinin adındaki bakara hangi hayvanı anlatır?",
+        "options": ["Kedi", "At", "Koyun", "İnek"],
+        "explanation": "Bakara kelimesi inek anlamına gelir."
+      },
+      "en": {
+        "question": "Which animal does Baqarah in the name of Surah Al-Baqarah refer to?",
+        "options": ["A cat", "A horse", "A sheep", "A cow"],
+        "explanation": "Baqarah means a cow."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/2/67",
+        "locator": "Qur'an 2:67; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0145",
+    "topic": "quran",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Tîn suresinin ilk ayetinde hangi iki besin anılır?",
+        "options": [
+          "İncir ve zeytin",
+          "Elma ve armut",
+          "Pirinç ve mercimek",
+          "Ekmek ve peynir"
+        ],
+        "explanation": "Tîn suresinin başında incir ve zeytin anılır."
+      },
+      "en": {
+        "question": "Which two foods are mentioned at the start of Surah At-Tin?",
+        "options": [
+          "Figs and olives",
+          "Apples and pears",
+          "Rice and lentils",
+          "Bread and cheese"
+        ],
+        "explanation": "Figs and olives are mentioned at the start of At-Tin."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/95/1",
+        "locator": "Qur'an 95:1; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0146",
+    "topic": "daily",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Yemeğe başlarken Allah'ın adını anmak için ne deriz?",
+        "options": ["Günaydın", "Bismillah", "Güle güle", "İyi geceler"],
+        "explanation": "Yemeğe Allah'ın adını anarak başlamak öğütlenir."
+      },
+      "en": {
+        "question": "What do we say to mention Allah's name when starting a meal?",
+        "options": ["Good morning", "Bismillah", "Goodbye", "Good night"],
+        "explanation": "We are taught to begin eating by mentioning Allah's name."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:5376",
+        "locator": "Sahih al-Bukhari 5376; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0147",
+    "topic": "daily",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o3",
+    "correct": 2,
+    "text": {
+      "tr": {
+        "question": "Peygamberimiz yemek yerken hangi elimizi kullanmayı öğretmiştir?",
+        "options": [
+          "Yalnız parmak uçlarımızı",
+          "Başkasının elini",
+          "Sağ elimizi",
+          "Yalnız iki elimizi birden"
+        ],
+        "explanation": "Yemekte sağ eli kullanmak öğretilir; fiziksel bir engeli olan kişileri ayıplamayız."
+      },
+      "en": {
+        "question": "Which hand did Prophet Muhammad teach us to use when eating?",
+        "options": [
+          "Only our fingertips",
+          "Someone else's hand",
+          "Our right hand",
+          "Both hands together only"
+        ],
+        "explanation": "We are taught to eat with the right hand. We do not shame people with a physical limitation."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:5376",
+        "locator": "Sahih al-Bukhari 5376; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0148",
+    "topic": "daily",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o4",
+    "correct": 3,
+    "text": {
+      "tr": {
+        "question": "Ortak tabaktan yerken önce hangi bölümden almak öğütlenir?",
+        "options": [
+          "Başkalarının önünden",
+          "Tabağı karıştırarak",
+          "En uzaktaki bölümden",
+          "Önümüzdeki bölümden"
+        ],
+        "explanation": "Ortak tabakta önümüzden yemek, başkalarının hakkına saygı göstermeye yardımcı olur."
+      },
+      "en": {
+        "question": "When sharing a dish, which part are we taught to eat from first?",
+        "options": [
+          "The part in front of someone else",
+          "By stirring the whole dish",
+          "The farthest part",
+          "The part nearest to us"
+        ],
+        "explanation": "Eating from the part nearest to us helps us respect others sharing the dish."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://sunnah.com/bukhari:5376",
+        "locator": "Sahih al-Bukhari 5376; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0149",
+    "topic": "daily",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o1",
+    "correct": 0,
+    "text": {
+      "tr": {
+        "question": "Ziyaret ettiğimiz evde kimse yoksa izinsiz içeri girmeli miyiz?",
+        "options": [
+          "Hayır",
+          "Evet, kapı açıksa",
+          "Evet, ev güzelse",
+          "Evet, kısa kalacaksak"
+        ],
+        "explanation": "Evde kimse olmasa da giriş için izin gerekir."
+      },
+      "en": {
+        "question": "If no one is home when we visit, should we enter without permission?",
+        "options": [
+          "No",
+          "Yes, if the door is open",
+          "Yes, if the house is nice",
+          "Yes, if we stay briefly"
+        ],
+        "explanation": "Permission is still needed to enter a home even if nobody is there."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/24/28",
+        "locator": "Qur'an 24:28; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  },
+  {
+    "id": "kids-0150",
+    "topic": "daily",
+    "optionIds": ["o1", "o2", "o3", "o4"],
+    "correctOptionId": "o2",
+    "correct": 1,
+    "text": {
+      "tr": {
+        "question": "Bir oyunda kurallar herkese eşit uygulanmalı mı?",
+        "options": [
+          "Yalnız en sevdiğimize",
+          "Evet",
+          "Yalnız en güçlüye",
+          "Yalnız en zengine"
+        ],
+        "explanation": "Adil olmak, oyunlarda da insanlara ayrıcalık yapmamayı gerektirir."
+      },
+      "en": {
+        "question": "Should the rules of a game be applied fairly to everyone?",
+        "options": [
+          "Only to our favourite person",
+          "Yes",
+          "Only to the strongest",
+          "Only to the richest"
+        ],
+        "explanation": "Being fair also means not giving unfair advantages in games."
+      }
+    },
+    "sources": [
+      {
+        "url": "https://quran.com/4/135",
+        "locator": "Qur'an 4:135; passage compared 2026-12-06"
+      }
+    ],
+    "review": {
+      "source": "compared",
+      "translation": "compared",
+      "age": "reviewed",
+      "independentExpert": false
+    }
+  }
+]

@@ -1,3 +1,4 @@
+import { GameIllustration } from "../../components/game/GameIllustration";
 import { useRoundLanguage } from "../../localization/useRoundLanguage";
 import {
   localizedMatchQuestion,
@@ -28,12 +29,10 @@ import React, {
   useState,
 } from "react";
 import { Platform, Share, TextInput, View } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
 import * as Linking from "expo-linking";
 import { randomUUID } from "expo-crypto";
 import { Redirect, useRouter, useLocalSearchParams } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Avatar, Pattern } from "../../components/game/Artwork";
 import {
   Button,
   Card,
@@ -45,7 +44,7 @@ import {
   Txt,
   s,
 } from "../../components/ui";
-import { colors as c, gradients, radius, useTheme } from "../../theme/tokens";
+import { colors as c, radius, useTheme } from "../../theme/tokens";
 import {
   OnlineError,
   onlineConfigured,
@@ -448,40 +447,32 @@ function OnlineAccountScreen() {
             : t("auth.online.verified")}
         </Chip>
         {!match && auth.session && (
-          <LinearGradient
-            colors={gradients.hero}
+          <View
             style={{
               borderRadius: radius.card,
               padding: 24,
               gap: 14,
+              backgroundColor: theme.violetSurface,
               overflow: "hidden",
             }}
           >
-            <View
-              pointerEvents="none"
-              style={{ position: "absolute", inset: 0 }}
-            >
-              <Pattern opacity={0.08} />
-            </View>
-            <View style={[s.row, { justifyContent: "center", gap: 24 }]}>
-              <Avatar size={40} variant={1} />
-              <Txt size={22} weight="heavy" color={c.gold}>
-                VS
-              </Txt>
-              <Avatar size={40} variant={2} />
-            </View>
+            <GameIllustration
+              name="social"
+              size={180}
+              style={{ height: 120, alignSelf: "center" }}
+            />
             <Txt
               size={22}
               weight="heavy"
-              color={c.white}
+              color={theme.text}
               style={{ textAlign: "center" }}
             >
               {t("online.view.hero.title")}
             </Txt>
-            <Txt color={c.tealLight} style={{ textAlign: "center" }}>
+            <Txt color={theme.muted} style={{ textAlign: "center" }}>
               {t("online.view.hero.detail")}
             </Txt>
-          </LinearGradient>
+          </View>
         )}
         {!match && auth.session && (
           <Card>
@@ -525,7 +516,12 @@ function OnlineAccountScreen() {
         ) : !auth.ready ? (
           <Txt>{t("auth.session.checking")}</Txt>
         ) : !auth.session ? (
-          <Card style={{ gap: 12 }}>
+          <Card style={{ gap: 16 }}>
+            <GameIllustration
+              name="social"
+              size={130}
+              style={{ alignSelf: "center", height: 94 }}
+            />
             <Txt size={18} weight="bold">
               {t("app.title")}
             </Txt>
@@ -1023,10 +1019,10 @@ function OnlineAccountScreen() {
                     )}
                     {match.state === "completed" && (
                       <>
-                        <LinearGradient
-                          colors={gradients.reward}
+                        <View
                           style={{
                             padding: 24,
+                            backgroundColor: theme.mintSurface,
                             borderRadius: radius.card,
                             alignItems: "center",
                             gap: 12,
@@ -1045,7 +1041,7 @@ function OnlineAccountScreen() {
                                 total={match.questions.length}
                               />
                             ))}
-                          <Txt weight="heavy" size={22} color={c.gold}>
+                          <Txt weight="heavy" size={22} color={theme.accent}>
                             {match.result?.winner === "tie"
                               ? t("online.view.tie")
                               : t("online.view.winner", {
@@ -1053,8 +1049,8 @@ function OnlineAccountScreen() {
                                     match.result?.winner.toUpperCase() ?? "",
                                 })}
                           </Txt>
-                          <Txt color={c.white}>{t("online.view.final")}</Txt>
-                        </LinearGradient>
+                          <Txt color={theme.text}>{t("online.view.final")}</Txt>
+                        </View>
                         {match.players.map((p) => (
                           <Card key={p.slot} style={{ gap: 6 }}>
                             <Txt weight="heavy" size={19}>

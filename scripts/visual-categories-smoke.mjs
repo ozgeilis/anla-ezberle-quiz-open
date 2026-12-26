@@ -56,7 +56,7 @@ try {
       );
       assert.equal(
         categories.reduce((sum, c) => sum + c.questions.length, 0),
-        1500,
+        3000,
       );
       async function verifyCards(level) {
         for (let i = 0; i < cards.length; i++) {
@@ -130,7 +130,7 @@ try {
     "kurban_bayrami",
   ]) {
     const ctx = await browser.newContext({
-        locale: "tr-TR",
+      locale: "tr-TR",
       viewport: { width: 320, height: 844 },
     });
     await ctx.route("https://**/*", (r) => r.abort());
@@ -181,7 +181,7 @@ try {
       await ctx.close();
     }
   const ctx = await browser.newContext({
-        locale: "tr-TR",
+    locale: "tr-TR",
     viewport: { width: 320, height: 844 },
   });
   await ctx.route("https://**/*", (r) => r.abort());
@@ -213,7 +213,7 @@ try {
         layoutGroups: 8,
         categoryDifficultyChecks: 18,
         realCategoryDifficultyStarts: realStarts,
-        bankTotal: 1500,
+        bankTotal: 3000,
         lockedCollections: 0,
         hiddenCollections: 9,
         corruptHistoryPreserved: true,

@@ -2,29 +2,29 @@
  * İslami Quiz brand palette. Keys are kept stable so every existing screen
  * resolves to the new brand values; legacy names map to their closest role.
  *
- * Brand core: deep green #073D35, dark #052C27, secondary green #126052,
- * gold #CDA85E, soft gold #E7D3A6, light bg #F7F6F2, surface #FFFFFF,
- * dark surface #10352F, text #162721, secondary text #697771, divider #E5E9E5.
+ * Emerald #075E68 / #075E68, deep teal #172D36, warm gold #F3C754.
+ * Light canvas #F9F8F4 and dark card #243D47. Semantic foregrounds
+ * remain contrast-tested; accent colour is never the only state indicator.
  */
 export const brandColors = {
-  deepGreen: "#073D35",
-  dark: "#052C27",
-  green: "#126052",
-  gold: "#CDA85E",
-  softGold: "#E7D3A6",
-  lightBg: "#F7F6F2",
+  deepGreen: "#075E68",
+  dark: "#172D36",
+  green: "#075E68",
+  gold: "#F3C754",
+  softGold: "#F7E6AE",
+  lightBg: "#F9F8F4",
   surface: "#FFFFFF",
-  darkSurface: "#10352F",
-  text: "#162721",
+  darkSurface: "#243D47",
+  text: "#202C34",
   /** Brand #697771 darkened slightly: the original is 4.3:1 on #F7F6F2 (fails AA). */
-  textMuted: "#5D6A65",
-  divider: "#E5E9E5",
+  textMuted: "#59686D",
+  divider: "#E1E4DF",
   /** Text-safe gold for light surfaces (≥4.5:1 on white). */
-  goldInk: "#7A5B1E",
-  success: "#1D7A4C",
-  successDark: "#7FD4A6",
-  danger: "#B3362C",
-  dangerDark: "#F2A39B",
+  goldInk: "#71521C",
+  success: "#12654F",
+  successDark: "#8FD9BB",
+  danger: "#B2453C",
+  dangerDark: "#FFB2A7",
 } as const;
 
 export const colors = {
@@ -55,7 +55,7 @@ export const colors = {
   nightSurface: brandColors.darkSurface,
   nightCard: "#164239",
   nightText: "#F3F1EA",
-  nightMuted: "#A7B7B0",
+  nightMuted: "#B7C7CC",
   sky: "#A9D6C8",
   sand: brandColors.softGold,
   bronze: "#A57A35",
@@ -79,26 +79,26 @@ export function themePalette(dark: boolean) {
     card: dark ? brandColors.darkSurface : brandColors.surface,
     text: dark ? colors.nightText : brandColors.text,
     muted: dark ? colors.nightMuted : brandColors.textMuted,
-    border: dark ? "#24504A" : brandColors.divider,
+    border: dark ? "#3D5962" : brandColors.divider,
     /** Quiet inset surface (grouped rows, inputs, tracks). */
-    panel: dark ? "#0C302A" : "#F0F1EC",
-    goldSurface: dark ? "#2F3420" : "#F6EFDF",
+    panel: dark ? "#1D343D" : "#EFEFEB",
+    goldSurface: dark ? "#3B3927" : "#F5ECD5",
     goldInk: dark ? brandColors.softGold : brandColors.goldInk,
     goldBorder: dark ? "#8F7A49" : brandColors.gold,
     accent: dark ? colors.tealLight : brandColors.green,
-    mintSurface: dark ? "#163F37" : colors.softMint,
+    mintSurface: dark ? "#24434B" : colors.softMint,
     roseSurface: dark ? "#3A2A25" : colors.softRose,
     violetSurface: dark ? "#2B3236" : colors.softViolet,
     success: dark ? brandColors.successDark : brandColors.success,
     danger: dark ? brandColors.dangerDark : brandColors.danger,
     pattern: dark ? colors.tealLight : brandColors.green,
     /** Primary action fill and its foreground. */
-    primary: dark ? brandColors.gold : brandColors.deepGreen,
+    primary: dark ? "#A1DADF" : brandColors.deepGreen,
     onPrimary: dark ? brandColors.dark : brandColors.surface,
     /** Answer feedback surfaces. */
     successSurface: dark ? "#173F2C" : "#E5F2EA",
     dangerSurface: dark ? "#45231F" : "#F8E7E4",
-    track: dark ? "#24504A" : "#E3E6E1",
+    track: dark ? "#3D5962" : "#E3E6E1",
   };
 }
 export type ThemePalette = ReturnType<typeof themePalette>;
@@ -114,13 +114,13 @@ export function homePalette(dark: boolean) {
     score: dark
       ? ([brandColors.darkSurface, brandColors.darkSurface] as const)
       : ([brandColors.surface, brandColors.surface] as const),
-    scoreBorder: dark ? "#24504A" : brandColors.divider,
+    scoreBorder: dark ? "#3D5962" : brandColors.divider,
     scoreInk: dark ? colors.nightText : brandColors.text,
     scoreIcon: dark ? colors.tealLight : brandColors.green,
     badges: dark
       ? ([brandColors.darkSurface, brandColors.darkSurface] as const)
       : ([brandColors.surface, brandColors.surface] as const),
-    badgeBorder: dark ? "#24504A" : brandColors.divider,
+    badgeBorder: dark ? "#3D5962" : brandColors.divider,
     badgeInk: dark ? colors.nightText : brandColors.text,
     badgeIcon: dark ? brandColors.softGold : brandColors.goldInk,
     nav: dark ? brandColors.darkSurface : brandColors.surface,
@@ -143,7 +143,7 @@ export function difficultyPalette(
     medium: {
       gradient: dark
         ? (["#3A3622", "#3A3622"] as const)
-        : (["#F6EFDF", "#F6EFDF"] as const),
+        : (["#F5ECD5", "#F5ECD5"] as const),
       edge: dark ? "#9C8550" : brandColors.gold,
       ink: dark ? brandColors.softGold : brandColors.goldInk,
       icon: dark ? brandColors.softGold : brandColors.goldInk,
@@ -158,4 +158,52 @@ export function difficultyPalette(
     },
   };
   return tones[tone];
+}
+
+/** Small accents get a brighter foreground on dark surfaces, without changing the brand text. */
+export function homeActionTone(id: string, dark: boolean) {
+  const tones: Record<string, { edge: string; light: string; dark: string }> = {
+    daily: { edge: "#BD653E", light: "#A14C2C", dark: "#EFAC8C" },
+    social: { edge: "#7764A4", light: "#6B548F", dark: "#C7B6ED" },
+    score: { edge: "#167C83", light: "#14666B", dark: "#8AD3D7" },
+    badges: { edge: "#A57B27", light: "#71521C", dark: "#F7E6AE" },
+  };
+  const tone = tones[id] ?? tones.score!;
+  return { edge: tone.edge, icon: dark ? tone.dark : tone.light };
+}
+
+/** Deliberately separate learning surfaces: never colour the adult app with this palette. */
+export const childPalette = {
+  ink: "#203E32",
+  muted: "#516549",
+  edge: "#CEDBBE",
+  background: "#F7F5E9",
+  card: "#FFFDF5",
+  panel: "#DFEACC",
+  accent: "#497542",
+  success: "#6C9149",
+  wrong: "#B46E4F",
+  feedback: "#EEE9D2",
+  error: "#8C352F",
+  gradient: ["#E3EDCC", "#F3E6BC"],
+} as const;
+
+/** Material palette for the adult editorial surfaces; never used by child UI. */
+export function premiumPalette(dark: boolean) {
+  const p = themePalette(dark);
+  return {
+    canvas: p.background,
+    paper: p.card,
+    inset: p.panel,
+    edge: p.border,
+    ink: p.text,
+    muted: p.muted,
+    goldInk: p.goldInk,
+    stage: dark
+      ? (["#243D47", "#243D47", "#243D47"] as const)
+      : (["#E6F2EF", "#E6F2EF", "#E6F2EF"] as const),
+    onStage: p.text,
+    stageMuted: p.muted,
+    stageEdge: p.border,
+  };
 }

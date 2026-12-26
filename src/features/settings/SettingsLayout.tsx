@@ -17,7 +17,8 @@ export function SettingsGroup({
     <View style={{ gap: 8 }} testID={testID}>
       {title && (
         <Txt
-          size={13}
+          size={17}
+          face="display"
           weight="semibold"
           color={t.muted}
           accessibilityRole="header"
@@ -30,8 +31,8 @@ export function SettingsGroup({
         style={{
           backgroundColor: t.card,
           borderColor: t.border,
-          borderWidth: 1,
-          borderRadius: 16,
+          borderWidth: 0,
+          borderRadius: 18,
           overflow: "hidden",
         }}
       >
@@ -79,9 +80,9 @@ export function SettingRow({
     <>
       <View
         style={{
-          width: 32,
-          height: 32,
-          borderRadius: 10,
+          width: 38,
+          height: 38,
+          borderRadius: 12,
           backgroundColor: tone === "danger" ? t.dangerSurface : t.mintSurface,
           alignItems: "center",
           justifyContent: "center",
@@ -123,8 +124,8 @@ export function SettingRow({
     </>
   );
   const style = {
-    minHeight: 56,
-    paddingHorizontal: 12,
+    minHeight: 66,
+    paddingHorizontal: 16,
     paddingVertical: 10,
     flexDirection: "row" as const,
     alignItems: "center" as const,
@@ -154,14 +155,14 @@ export function SettingsFrame({
     <View style={{ flex: 1, backgroundColor: t.background }}>
       <View
         style={{
-          paddingHorizontal: 16,
+          paddingHorizontal: 24,
           paddingTop: 12,
           paddingBottom: 8,
           flexDirection: "row",
           gap: 12,
           alignItems: "center",
           width: "100%",
-          maxWidth: 720,
+          maxWidth: 760,
           alignSelf: "center",
         }}
       >
@@ -181,7 +182,7 @@ export function SettingsFrame({
             height: 44,
             alignItems: "center",
             justifyContent: "center",
-            borderRadius: 22,
+            borderRadius: 18,
             borderWidth: 1,
             borderColor: t.border,
             backgroundColor: t.card,
@@ -191,6 +192,7 @@ export function SettingsFrame({
         </Tap>
         <Txt
           size={26}
+          face="display"
           weight="semibold"
           accessibilityRole="header"
           numberOfLines={2}
@@ -202,11 +204,12 @@ export function SettingsFrame({
       <ScrollView
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{
-          padding: 16,
+          paddingHorizontal: 24,
+          paddingTop: 16,
           paddingBottom: 32,
           gap: 20,
           width: "100%",
-          maxWidth: 720,
+          maxWidth: 760,
           alignSelf: "center",
         }}
       >

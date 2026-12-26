@@ -1,3 +1,4 @@
+import { premiumMessages } from "./premium-messages";
 import { demoMessages } from "./demo-messages";
 import { liveMessages } from "./live-messages";
 import { shellMessages } from "./shell-messages";
@@ -19,6 +20,7 @@ import { catalogueMessages } from "./catalogue-messages";
 /** Stable presentation keys. Game IDs, backend keys and error codes stay unchanged. */
 export const messages = {
   tr: {
+    ...premiumMessages.tr,
     ...demoMessages.tr,
     ...catalogueMessages.tr,
     ...authMessages.tr,
@@ -138,6 +140,7 @@ export const messages = {
       "İngilizce geliştirme önizlemesidir. Çevirilerin son incelemesi ve tüm oyun akışlarının kabulü henüz tamamlanmadı.",
   },
   en: {
+    ...premiumMessages.en,
     ...demoMessages.en,
     ...catalogueMessages.en,
     ...authMessages.en,

@@ -1,11 +1,11 @@
+import { GameIllustration } from "../../components/game/GameIllustration";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { presentSocialText } from "../../localization/social-presentation";
 import { getLevelFromXp } from "../../domain/scoring/levels";
 import React, { useState } from "react";
-import { View, Switch, useWindowDimensions } from "react-native";
+import { View, Switch } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
-import { LinearGradient } from "expo-linear-gradient";
-import { Avatar, Medal } from "../../components/game/Artwork";
+import { Avatar } from "../../components/game/Artwork";
 import {
   Button,
   Card,
@@ -16,7 +16,7 @@ import {
   Txt,
 } from "../../components/ui";
 import { SettingsButton } from "../../components/ui/SettingsButton";
-import { colors as c, gradients, shadows, useTheme } from "../../theme/tokens";
+import { useTheme } from "../../theme/tokens";
 import { PublicAchievements } from "../achievements/PublicAchievements";
 import { onlineConfigured } from "../online/client";
 import { useOnlineAuth } from "../online/OnlineProvider";
@@ -46,34 +46,35 @@ export function RankingScreen() {
       right={<SettingsButton />}
       subtitle={tr("ranking.subtitle")}
     >
-      <LinearGradient
-        colors={gradients.hero}
+      <View
         style={{
-          borderRadius: 16,
-          padding: 16,
-          overflow: "hidden",
-          minHeight: 96,
-          marginBottom: 18,
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 14,
+          paddingVertical: 4,
+          marginBottom: 16,
         }}
       >
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-          <View style={{ flex: 1, gap: 8 }}>
-            <Txt color={c.paleGold} size={12} weight="semibold">
-              {tr("ranking.hero.eyebrow")}
-            </Txt>
-            <Txt color={c.white} size={18} weight="semibold">
-              {tr("ranking.hero.title")}
-            </Txt>
-            <Txt color={c.paleGold} size={13}>
-              {tr("ranking.hero.detail")}
-            </Txt>
-          </View>
-          <Medal size={48} />
+        <View style={{ flex: 1, gap: 8 }}>
+          <Txt size={22} face="display" weight="semibold">
+            {tr("ranking.hero.title")}
+          </Txt>
+          <Txt size={13} color={theme.muted}>
+            {tr("ranking.hero.detail")}
+          </Txt>
         </View>
-      </LinearGradient>
+        <GameIllustration name="progress" size={88} />
+      </View>
       <View
         accessibilityRole="tablist"
-        style={{ flexDirection: "row", gap: 6, marginBottom: 18 }}
+        style={{
+          flexDirection: "row",
+          gap: 4,
+          padding: 4,
+          backgroundColor: theme.panel,
+          borderRadius: 18,
+          marginBottom: 18,
+        }}
       >
         {sections.map(([key, title]) => (
           <Tap
@@ -87,10 +88,8 @@ export function RankingScreen() {
               minHeight: 48,
               paddingHorizontal: 5,
               paddingVertical: 9,
-              borderRadius: 12,
-              borderWidth: 1,
-              borderColor: section === key ? theme.accent : theme.border,
-              backgroundColor: section === key ? theme.mintSurface : theme.card,
+              borderRadius: 14,
+              backgroundColor: section === key ? theme.card : "transparent",
               alignItems: "center",
               justifyContent: "center",
             }}
@@ -101,7 +100,7 @@ export function RankingScreen() {
               color={section === key ? theme.accent : theme.text}
               style={{ textAlign: "center" }}
             >
-              {tr(title)}
+              {tr(key === "personal" ? "ranking.section.personalShort" : title)}
             </Txt>
           </Tap>
         ))}
@@ -160,14 +159,12 @@ function Gate({
   const router = useRouter();
   const t = useTheme();
   return (
-    <Card style={{ gap: 14, alignItems: "center", padding: 24 }}>
+    <View style={{ gap: 14, paddingVertical: 24 }}>
       <Icon name="shield" size={32} color={t.accent} />
-      <Txt size={21} weight="heavy" style={{ textAlign: "center" }}>
+      <Txt size={21} face="display" weight="semibold">
         {title}
       </Txt>
-      <Txt color={t.muted} style={{ textAlign: "center" }}>
-        {text}
-      </Txt>
+      <Txt color={t.muted}>{text}</Txt>
       {action && (
         <>
           <Button
@@ -182,7 +179,7 @@ function Gate({
           />
         </>
       )}
-    </Card>
+    </View>
   );
 }
 function OnlineRanking({
@@ -399,6 +396,7 @@ function OnlineRanking({
     </View>
   );
 }
+/** Real ranked entries only: no invented places or decorative podium bars. */
 function Podium({
   entries,
   onPlayer,
@@ -406,94 +404,98 @@ function Podium({
   entries: LeaderboardEntry[];
   onPlayer: (p: SocialPlayer) => void;
 }) {
-  const { t: tr } = useLanguage();
-  const t = useTheme(),
-    { width } = useWindowDimensions();
+  const { t: tr, locale } = useLanguage();
+  const t = useTheme();
   if (!entries.length) return null;
   return (
     <View
       style={{
-        flexDirection: "row",
-        gap: 8,
-        alignItems: "flex-end",
-        marginVertical: 8,
+        paddingHorizontal: 16,
+        backgroundColor: t.card,
+        borderRadius: 24,
       }}
     >
       {[...entries]
-        .sort((a, b) =>
-          entries.length === 3
-            ? [2, 1, 3].indexOf(a.rank) - [2, 1, 3].indexOf(b.rank)
-            : a.rank - b.rank,
-        )
-        .map((e) => {
-          const paint =
-            e.rank === 1
-              ? (["#FFE79C", "#F7B72E"] as const)
-              : e.rank === 2
-                ? (["#F0FAFF", "#A9CDE5"] as const)
-                : (["#FFD6AA", "#DF8D4D"] as const);
-          return (
-            <Tap
-              fill
-              key={e.player.id}
-              label={tr("ranking.player.label", {
-                rank: e.rank,
-                name: e.player.name,
-                username: e.player.username,
-                xp: e.player.xp,
-              })}
-              onPress={() => onPlayer(e.player)}
+        .sort((a, b) => a.rank - b.rank)
+        .map((e, index) => (
+          <Tap
+            key={e.player.id}
+            label={tr("ranking.player.label", {
+              rank: e.rank,
+              name: e.player.name,
+              username: e.player.username,
+              xp: e.player.xp,
+            })}
+            onPress={() => onPlayer(e.player)}
+            style={{
+              minHeight: 88,
+              paddingVertical: 16,
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 12,
+              borderTopWidth: index ? 1 : 0,
+              borderColor: t.border,
+            }}
+          >
+            <View
               style={{
-                flex: 1,
-                minWidth: 0,
-                borderRadius: 18,
-                borderWidth: 2,
-                borderColor: paint[1],
-                overflow: "hidden",
-                backgroundColor: t.card,
-                boxShadow: shadows.card,
+                width: 30,
+                height: 36,
+                borderRadius: 10,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor:
+                  e.rank === 1
+                    ? t.goldSurface
+                    : e.rank === 2
+                      ? t.violetSurface
+                      : t.roseSurface,
               }}
             >
-              <LinearGradient
-                colors={paint}
-                style={{
-                  alignItems: "center",
-                  paddingVertical: e.rank === 1 ? 12 : 8,
-                  paddingHorizontal: 6,
-                  gap: 10,
-                }}
+              <Txt
+                size={19}
+                face="display"
+                weight="semibold"
+                color={e.rank === 1 ? t.goldInk : t.text}
+                tabular
               >
-                <Icon name="award" color="#613500" size={20} />
-                <Txt weight="heavy" size={16} color="#173B46">
-                  {e.rank}.
-                </Txt>
-                <Avatar variant={e.player.avatar} size={36} />
-              </LinearGradient>
-              <View style={{ padding: 9, gap: 4, alignItems: "center" }}>
-                <Txt
-                  size={width < 360 ? 12 : 14}
-                  weight="heavy"
-                  numberOfLines={2}
-                  style={{ textAlign: "center" }}
-                >
-                  {e.player.name}
-                </Txt>
-                <Txt size={10} color={t.muted} numberOfLines={1}>
-                  @{e.player.username}
-                </Txt>
-                <Txt size={14} weight="semibold" color={t.accent}>
-                  {e.player.xp} XP
-                </Txt>
-                <Txt size={10} color={t.muted}>
-                  {tr("ranking.player.summary", {
-                    level: getLevelFromXp(e.player.xp),
-                    games: e.games,
-                  })}
-                </Txt>
-              </View>
-            </Tap>
-          );
-        })}
+                {e.rank}
+              </Txt>
+            </View>
+            <Avatar variant={e.player.avatar} size={44} />
+            <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
+              <Txt size={15} weight="semibold" numberOfLines={2}>
+                {e.player.name}
+              </Txt>
+              <Txt size={11} color={t.muted} numberOfLines={1}>
+                @{e.player.username}
+              </Txt>
+              <Txt size={10} color={t.muted}>
+                {tr("ranking.player.summary", {
+                  level: getLevelFromXp(e.player.xp),
+                  games: e.games,
+                })}
+              </Txt>
+            </View>
+            <View style={{ alignItems: "flex-end", gap: 2, maxWidth: "32%" }}>
+              <Txt
+                size={21}
+                face="display"
+                weight="semibold"
+                color={t.accent}
+                tabular
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.7}
+              >
+                {e.player.xp.toLocaleString(locale)}
+              </Txt>
+              <Txt size={10} color={t.muted}>
+                XP
+              </Txt>
+            </View>
+          </Tap>
+        ))}
     </View>
   );
 }
@@ -506,7 +508,7 @@ function RankRow({
   own: boolean;
   onPress: () => void;
 }) {
-  const { t: tr } = useLanguage();
+  const { t: tr, locale } = useLanguage();
   const t = useTheme();
   return (
     <Tap
@@ -521,20 +523,28 @@ function RankRow({
         flexDirection: "row",
         alignItems: "center",
         gap: 10,
-        padding: 12,
-        minHeight: 64,
-        borderRadius: 16,
-        borderWidth: own ? 2 : 1,
-        borderColor: own ? c.gold : t.border,
-        backgroundColor: own ? t.mintSurface : t.card,
+        paddingHorizontal: 12,
+        paddingVertical: 14,
+        minHeight: 76,
+        borderRadius: own ? 16 : 0,
+        borderBottomWidth: 1,
+        borderColor: t.border,
+        backgroundColor: own ? t.mintSurface : "transparent",
       }}
     >
-      <Txt weight="heavy" size={16} style={{ minWidth: 26 }}>
+      <Txt
+        face="display"
+        weight="semibold"
+        size={18}
+        color={own ? t.accent : t.muted}
+        tabular
+        style={{ width: 28, textAlign: "center" }}
+      >
         {e.rank}
       </Txt>
       <Avatar variant={e.player.avatar} size={36} />
-      <View style={{ flex: 1, minWidth: 0 }}>
-        <Txt weight="heavy" numberOfLines={1}>
+      <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
+        <Txt size={14} weight="semibold" numberOfLines={2}>
           {e.player.name}
         </Txt>
         <Txt size={11} color={t.muted} numberOfLines={1}>
@@ -542,9 +552,23 @@ function RankRow({
           {tr("player.level", { level: getLevelFromXp(e.player.xp) })}
         </Txt>
       </View>
-      <Txt size={14} weight="heavy" color={t.accent}>
-        {e.player.xp} XP
-      </Txt>
+      <View style={{ alignItems: "flex-end", maxWidth: "32%" }}>
+        <Txt
+          size={18}
+          face="display"
+          weight="semibold"
+          color={t.accent}
+          tabular
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.7}
+        >
+          {e.player.xp.toLocaleString(locale)}
+        </Txt>
+        <Txt size={10} color={t.muted}>
+          XP
+        </Txt>
+      </View>
     </Tap>
   );
 }

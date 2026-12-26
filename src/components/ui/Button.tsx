@@ -68,24 +68,23 @@ export function Button({
     }
   };
   const goldAction = variant === "orange" || variant === "mustard";
-  // Solid brand fills: gold for the primary game action, deep green for
-  // standard actions, red only for destructive ones.
+  // Existing action semantics retained; one solid turquoise primary family.
   const fill_ = disabled
     ? theme.panel
     : goldAction
       ? brandColors.gold
       : variant === "danger"
         ? brandColors.danger
-        : theme.dark
-          ? brandColors.green
-          : brandColors.deepGreen;
+        : theme.primary;
   const textColor = disabled
     ? theme.muted
     : variant === "outline"
       ? theme.text
       : goldAction
         ? brandColors.dark
-        : c.white;
+        : variant === "danger"
+          ? c.white
+          : theme.onPrimary;
   const content = (
     <View
       style={[
@@ -151,7 +150,7 @@ export function Button({
                 : variant === "outline"
                   ? theme.border
                   : "transparent",
-          backgroundColor: variant === "outline" ? theme.card : fill_,
+          backgroundColor: variant === "outline" ? "transparent" : fill_,
           opacity: 1,
           boxShadow: disabled
             ? "none"

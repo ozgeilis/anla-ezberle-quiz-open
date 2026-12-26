@@ -63,10 +63,10 @@ export function Page({
       ref={scroll}
       style={{ flex: 1, backgroundColor: theme.background }}
       contentContainerStyle={{
-        padding: 16,
+        padding: 24,
         paddingBottom: 24,
         width: "100%",
-        maxWidth: 900,
+        maxWidth: 760,
         alignSelf: "center",
       }}
       keyboardShouldPersistTaps="handled"
@@ -76,7 +76,7 @@ export function Page({
           s.row,
           {
             marginTop: 0,
-            marginBottom: 16,
+            marginBottom: 24,
             gap: 12,
             justifyContent: "space-between",
           },
@@ -93,7 +93,7 @@ export function Page({
             {title}
           </Txt>
           {subtitle && (
-            <Txt size={13} color={theme.muted} style={{ marginTop: 2 }}>
+            <Txt size={13} color={theme.muted} style={{ marginTop: 6 }}>
               {subtitle}
             </Txt>
           )}

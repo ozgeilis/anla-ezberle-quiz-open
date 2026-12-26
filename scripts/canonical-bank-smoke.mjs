@@ -84,7 +84,7 @@ try {
         JSON.parse(localStorage.getItem("@anla-ezberle-quiz/progress/v1")),
       );
       const game = data.games[0];
-      assert.equal(game.bankVersion, 73);
+      assert.equal(game.bankVersion, 74);
       assert.equal(game.questionIds.length, 10);
       assert.equal(new Set(game.questionIds).size, 10);
       assert(
@@ -93,7 +93,7 @@ try {
         ),
       );
       await p.screenshot({
-        path: join(root, `v73-result-${width}-${theme}.png`),
+        path: join(root, `v74-result-${width}-${theme}.png`),
       });
       await p.reload();
       assert.deepEqual(
@@ -107,7 +107,7 @@ try {
       checks.push({
         width,
         theme,
-        bankVersion: 73,
+        bankVersion: 74,
         questions: 10,
         savedAndReloaded: true,
         timerStartsAt20: true,

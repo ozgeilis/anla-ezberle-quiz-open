@@ -1,23 +1,15 @@
-import { useLanguage } from "../../localization/LanguageProvider";
 import React from "react";
 import { Image, Text, View } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
 import { Avatar } from "../../components/game/Artwork";
-import { Icon } from "../../components/ui";
+import { gameArt } from "../../components/game/GameIllustration";
+import { useLanguage } from "../../localization/LanguageProvider";
 import { useGame } from "../../storage/GameProvider";
 import { usePlayerIdentity } from "../online/SocialIdentityProvider";
-import {
-  brandColors,
-  colors as c,
-  fonts,
-  gradients,
-  themePalette,
-} from "../../theme/tokens";
+import { displayFonts, fonts, themePalette } from "../../theme/tokens";
 import { progress } from "../../domain/scoring/progress";
 import { visibleDisplayName } from "./identity-display";
 
-const brandMark = require("../../../assets/images/brand-mark.png");
-
+/** A non-interactive miniature of the actual home art direction. */
 export function ThemePreview({
   dark,
   compact = false,
@@ -25,91 +17,16 @@ export function ThemePreview({
   dark: boolean;
   compact?: boolean;
 }) {
-  const { t: tr } = useLanguage();
+  const { t } = useLanguage();
   const palette = themePalette(dark);
   const { data } = useGame();
   const { displayName } = usePlayerIdentity();
   const p = progress(data.games);
-  const caption = { fontFamily: fonts.bold, fontSize: 10, color: palette.text };
-  if (compact)
-    return (
-      <View
-        accessible={false}
-        aria-hidden
-        importantForAccessibility="no-hide-descendants"
-        style={{
-          width: 92,
-          height: 96,
-          borderRadius: 12,
-          padding: 7,
-          gap: 5,
-          backgroundColor: palette.background,
-          borderWidth: 1,
-          borderColor: palette.border,
-          overflow: "hidden",
-        }}
-      >
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-          <Avatar variant={data.profile.avatar} size={17} />
-          <View style={{ flex: 1 }}>
-            <Text numberOfLines={1} style={{ ...caption, fontSize: 7 }}>
-              {visibleDisplayName(displayName, tr("social.player"))}
-            </Text>
-            <Text style={{ ...caption, fontSize: 6, color: palette.accent }}>
-              {tr("player.level", { level: p.level })}
-            </Text>
-          </View>
-        </View>
-        <View
-          style={{
-            height: 44,
-            borderRadius: 7,
-            overflow: "hidden",
-            backgroundColor: brandColors.deepGreen,
-            justifyContent: "flex-end",
-            padding: 4,
-          }}
-        >
-          <Image
-            source={brandMark}
-            accessible={false}
-            style={{
-              position: "absolute",
-              right: 4,
-              top: 4,
-              width: 28,
-              height: 28,
-              borderRadius: 6,
-            }}
-          />
-          <Text
-            numberOfLines={1}
-            style={{
-              fontFamily: fonts.heavy,
-              fontSize: 8,
-              color: c.white,
-              textShadowColor: c.deepTeal,
-              textShadowRadius: 2,
-            }}
-          >
-            {tr("app.title")}
-          </Text>
-        </View>
-        <View
-          style={{
-            height: 10,
-            borderRadius: 4,
-            backgroundColor: c.gold,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Text style={{ fontFamily: fonts.bold, fontSize: 5, color: c.navy }}>
-            {tr("prepare.start")}
-          </Text>
-        </View>
-      </View>
-    );
+  const caption = {
+    fontFamily: fonts.medium,
+    fontSize: compact ? 7 : 11,
+    color: palette.text,
+  };
   return (
     <View
       accessible={false}
@@ -117,114 +34,77 @@ export function ThemePreview({
       importantForAccessibility="no-hide-descendants"
       aria-hidden
       style={{
-        width: "100%",
-        borderRadius: 18,
-        padding: 12,
-        gap: 9,
+        width: compact ? 92 : "100%",
+        borderRadius: compact ? 12 : 18,
+        padding: compact ? 7 : 16,
+        gap: compact ? 5 : 12,
         backgroundColor: palette.background,
         borderWidth: 1,
         borderColor: palette.border,
         overflow: "hidden",
       }}
     >
-      <View style={{ flexDirection: "row", gap: 7, alignItems: "center" }}>
-        <Avatar variant={data.profile.avatar} size={29} />
-        <View style={{ flex: 1 }}>
-          <Text style={caption}>{tr("player.hello")}!</Text>
-          <Text numberOfLines={1} style={{ ...caption, color: palette.accent }}>
-            {visibleDisplayName(displayName, tr("social.player"))}
-          </Text>
-        </View>
-        <Icon name="star" size={16} color={palette.goldInk} />
-      </View>
-      <LinearGradient
-        colors={gradients.hero}
-        style={{
-          minHeight: 124,
-          borderRadius: 14,
-          padding: 12,
-          justifyContent: "center",
-          overflow: "hidden",
-        }}
-      >
-        <Image
-          source={brandMark}
-          accessible={false}
-          style={{
-            position: "absolute",
-            right: 12,
-            top: 12,
-            width: 40,
-            height: 40,
-            borderRadius: 10,
-          }}
-        />
-        <Text style={{ fontFamily: fonts.heavy, fontSize: 15, color: c.white }}>
-          {tr("app.title.primary")}
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
+        <Avatar variant={data.profile.avatar} size={compact ? 17 : 28} />
+        <Text numberOfLines={1} style={[caption, { flex: 1 }]}>
+          {visibleDisplayName(displayName, t("social.player"))}
         </Text>
-        <Text style={{ fontFamily: fonts.heavy, fontSize: 24, color: c.gold }}>
-          {tr("app.title.secondary")}
-        </Text>
-        <Text
-          style={{ ...caption, color: c.white, fontSize: 9, marginBottom: 9 }}
-        >
-          {tr("app.slogan")}
-        </Text>
-        <LinearGradient
-          colors={gradients.mustard}
-          style={{
-            borderRadius: 10,
-            minHeight: 29,
-            alignItems: "center",
-            justifyContent: "center",
-            flexDirection: "row",
-            gap: 5,
-          }}
-        >
-          <Icon name="play-circle" size={14} color={c.navy} />
-          <Text style={{ ...caption, color: c.navy }}>
-            {tr("prepare.start")}
-          </Text>
-        </LinearGradient>
-      </LinearGradient>
-      <View style={{ flexDirection: "row", gap: 7 }}>
-        <View
-          style={{
-            flex: 1,
-            padding: 8,
-            borderRadius: 10,
-            borderWidth: 1,
-            borderColor: palette.goldBorder,
-            backgroundColor: palette.goldSurface,
-          }}
-        >
-          <Text style={{ ...caption, color: palette.goldInk }}>
-            {tr("player.level", { level: p.level })}
-          </Text>
-        </View>
-        <View
-          style={{
-            flex: 1,
-            padding: 8,
-            borderRadius: 10,
-            borderWidth: 1,
-            borderColor: palette.border,
-            backgroundColor: palette.card,
-          }}
-        >
-          <Text style={caption}>{p.xp} XP</Text>
-        </View>
       </View>
       <View
         style={{
-          height: 3,
-          width: "36%",
-          alignSelf: "center",
-          borderRadius: 3,
-          backgroundColor: brandColors.deepGreen,
-          opacity: 0.8,
+          minHeight: compact ? 50 : 126,
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 4,
         }}
-      />
+      >
+        <View style={{ flex: 1, gap: 6 }}>
+          <Text
+            style={{
+              fontFamily: displayFonts.semibold,
+              color: palette.text,
+              fontSize: compact ? 9 : 22,
+            }}
+          >
+            {t("premium.headline")}
+          </Text>
+          {!compact && (
+            <Text style={[caption, { color: palette.muted }]}>
+              {t("premium.detail")}
+            </Text>
+          )}
+        </View>
+        <Image
+          source={gameArt.hero}
+          resizeMode="contain"
+          style={{ width: compact ? 40 : 112, height: compact ? 50 : 126 }}
+        />
+      </View>
+      <View
+        style={{
+          minHeight: compact ? 14 : 34,
+          borderRadius: compact ? 4 : 10,
+          backgroundColor: palette.primary,
+          alignItems: "center",
+          justifyContent: "center",
+          padding: 4,
+        }}
+      >
+        <Text
+          style={[
+            caption,
+            { fontFamily: fonts.semibold, color: palette.onPrimary },
+          ]}
+        >
+          {t("home.play")}
+        </Text>
+      </View>
+      {!compact && (
+        <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+          <Text style={caption}>{t("player.level", { level: p.level })}</Text>
+          <Text style={caption}>{p.xp} XP</Text>
+        </View>
+      )}
     </View>
   );
 }

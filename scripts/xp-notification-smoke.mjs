@@ -1,3 +1,4 @@
+import "./fixtures/ci-browser-diagnostics.mjs";
 // Existing Turkish acceptance explicitly selects Turkish; bilingual cases are separate.
 // Actual app UI with synthetic HTTP fixtures only; never hosted data or push.
 import assert from "node:assert/strict";
@@ -129,6 +130,7 @@ try {
         },
       );
       const p = await ctx.newPage();
+      p.setDefaultTimeout(30_000);
       p.on("pageerror", (e) => errors.push(e.message));
       await login(p);
       await layout(p);
@@ -241,9 +243,9 @@ try {
       await p.goto(origin + "/online/inbox", { waitUntil: "networkidle" });
       f.state.failInbox = true;
       await p.reload({ waitUntil: "networkidle" });
-      await button(p, "Yeniden Dene").waitFor();
+      await button(p, "Tekrar dene").waitFor();
       f.state.failInbox = false;
-      await button(p, "Yeniden Dene").click();
+      await button(p, "Tekrar dene").click();
       await p.getByText("Arkadaşlık kabul edildi", { exact: true }).waitFor();
       f.state.notifications = [];
       f.state.challenges = [];

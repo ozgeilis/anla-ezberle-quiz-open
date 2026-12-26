@@ -70,7 +70,10 @@ test("native splash and adaptive icon have real high-resolution assets and light
   assert.equal(splash[1].backgroundColor, "#FFFFFF");
   assert.equal(splash[1].dark.backgroundColor, "#FFFFFF");
   assert.equal(splash[1].imageWidth, 240);
-  assert.equal(config.expo.android.adaptiveIcon.backgroundColor, "#FFFFFF");
+  assert.equal(
+    config.expo.android.adaptiveIcon.backgroundColor,
+    assets.backgroundColor,
+  );
   const png = (file: string, size: number) => {
     const b = readFileSync(file);
     assert.equal(b.subarray(1, 4).toString(), "PNG");
@@ -85,6 +88,7 @@ test("native splash and adaptive icon have real high-resolution assets and light
   ])
     png(file, 1024);
   png(assets.outputs.playStore, 512);
+  png(assets.outputs.brandMark, 128);
   png(assets.outputs.playStoreAlias, 512);
   const iosIcon = readFileSync(assets.outputs.icon);
   assert.equal(iosIcon[25], 2, "iOS uses opaque RGB, never alpha");

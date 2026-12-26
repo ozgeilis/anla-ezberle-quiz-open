@@ -120,7 +120,7 @@ if (
       "Narrow beta-only approval cannot authorize an iOS production build",
     );
     assert.equal(process.env.IOS_ADS_MODE, "live");
-    assert.equal(process.env.RELEASE_APP_VERSION, "0.1.3");
+    assert.equal(process.env.RELEASE_APP_VERSION, "0.1.4");
   }
   if (process.env.IOS_PUBLIC_BETA_CANDIDATE === "1") {
     iosApproval.validatePublicBetaCandidate(

@@ -65,7 +65,7 @@ try {
     }
   {
     const context = await browser.newContext({
-        locale: "tr-TR",
+      locale: "tr-TR",
       viewport: { width: 320, height: 844 },
       reducedMotion: "reduce",
     });
@@ -102,7 +102,7 @@ try {
     "cancel",
   ]) {
     const context = await browser.newContext({
-        locale: "tr-TR",
+      locale: "tr-TR",
       viewport: { width: 390, height: 844 },
       reducedMotion: "reduce",
     });
@@ -269,7 +269,7 @@ try {
         "Google-linked deletion UI (email identity is not proof of a password): two confirmations, OTP instead of password, code-send status never implies erasure, rejected proof cannot claim success (mock)",
       );
     } else {
-      await button(p, "Tekrar Dene").waitFor();
+      await button(p, "Tekrar dene").waitFor();
       assert.equal(new URL(p.url()).search, "");
       assert.equal(new URL(p.url()).hash, "");
       assert(
@@ -297,7 +297,7 @@ try {
   }
   {
     const context = await browser.newContext({
-        locale: "tr-TR",
+      locale: "tr-TR",
       viewport: { width: 320, height: 844 },
       reducedMotion: "reduce",
     });

@@ -1,8 +1,12 @@
+import { topicVisuals } from "../src/features/categories/category-visuals";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   difficultyPalette,
+  premiumPalette,
   homePalette,
+  homeActionTone,
+  childPalette,
   themePalette,
 } from "../src/theme/palette";
 
@@ -64,6 +68,51 @@ test("home pastel gradients and difficulty tones keep readable AA text in both t
         );
         assert.ok(contrast(paint.icon, surface) >= 3, `${tone}: icon contrast`);
       }
+    }
+  }
+});
+
+test("new adult card icons and category text stay readable at every gradient stop", () => {
+  for (const dark of [false, true]) {
+    for (const id of ["daily", "social", "score", "badges"]) {
+      assert.ok(
+        contrast(
+          homeActionTone(id, dark).icon,
+          themePalette(dark).mintSurface,
+        ) >= 3,
+      );
+    }
+  }
+  for (const topic of Object.values(topicVisuals))
+    for (const fill of topic.colors)
+      assert.ok(contrast("#FFFFFF", fill) >= 4.5);
+});
+
+test("child learning text retains AA contrast on its warm surfaces", () => {
+  for (const fill of [
+    childPalette.background,
+    childPalette.card,
+    childPalette.panel,
+    ...childPalette.gradient,
+  ]) {
+    assert.ok(contrast(childPalette.ink, fill) >= 4.5);
+    assert.ok(contrast(childPalette.muted, fill) >= 4.5);
+  }
+});
+
+test("adult canvas and theme-aware game surfaces keep AA text contrast", () => {
+  for (const dark of [false, true]) {
+    const p = premiumPalette(dark);
+    for (const surface of [p.canvas, p.paper, p.inset]) {
+      assert.ok(contrast(p.ink, surface) >= 4.5);
+      assert.ok(contrast(p.muted, surface) >= 4.5);
+      assert.ok(contrast(p.goldInk, surface) >= 4.5);
+    }
+    for (const surface of p.stage) {
+      assert.ok(contrast(p.onStage, surface) >= 4.5);
+      assert.ok(contrast(p.stageMuted, surface) >= 4.5);
+      assert.ok(contrast(themePalette(dark).success, surface) >= 3);
+      assert.ok(contrast(themePalette(dark).danger, surface) >= 3);
     }
   }
 });
