@@ -230,6 +230,8 @@ export const azerbaijaniAccountMessages: Partial<Record<MessageKey, string>> = {
   "privacy.title": "Məxfilik Siyasəti",
   "privacy.username.body":
     "Özün seçməsən, hesabına adından götürülməyən, təsadüfi nömrəli istifadəçi adı verilir. Bunu Profil Təfərrüatlarından dəyişə bilərsən.",
+  "privacy.ranking.body":
+    "Hesabı ilə oynayan hər kəs sıralamada yer alır. Avatarın, görünən adın, istifadəçi adın, XP-n və oyun sayın siyahıda göstərilir. Ümumi sıralamada görünmək istəmirsənsə, Profil Təfərrüatlarında “Oyunçu axtarışında tapıla bilərəm” seçimini bağlaya bilərsən; qəbul etdiyin dostların səni görməyə davam edir.",
   "privacy.meclis.body":
     "Bilik Məclisinə hesabsız qoşulanda yalnız ləqəb və avatar istənir; bunları və xalını otaqdakı hər kəs görür. Ləqəb, avatar və verilən cavablar otağın vaxtı bitəndən sonra, ən geci beş saat ərzində silinir. Sui-istifadənin qarşısını almaq üçün şəbəkə ünvanın yalnız geri çevrilə bilməyən xülasə kimi qısa müddət saxlanılır. Özün yazdığın yarışlar sən onları və ya hesabını silənə qədər saxlanılır; iştirakçılar sualları görür. Şikayət edilən yarışın sualları yoxlama üçün saxlanılır. Ləqəb kimi tam adını yazmamağı tövsiyə edirik.",
   "privacy.solo.body":
