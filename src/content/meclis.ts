@@ -1,5 +1,7 @@
+import type { Language } from "../localization/language";
 import { localizeQuestion } from "../localization/questions/catalog";
 import type { MeclisQuestion } from "../domain/meclis/model";
+import { inArabic } from "./ar";
 import { stageBank } from "./play";
 import type { Question } from "./questions";
 export const meclisThemes = [
@@ -27,12 +29,13 @@ const subjects: Record<Exclude<MeclisTheme, "mixed" | "family">, RegExp> = {
 const readable = (q: Question) =>
   q.question.length <= 130 && q.options.every((o) => o.text.length <= 48);
 const pools = new Map<MeclisTheme, readonly Question[]>();
-/** Short, memorable questions that exist in all three languages. */
+/** Short, memorable questions that exist in every language. */
 export function meclisPool(theme: MeclisTheme): readonly Question[] {
   let pool = pools.get(theme);
   if (!pool) {
     pool = stageBank("production", "az").filter(
       (q) =>
+        inArabic(q) &&
         readable(q) &&
         !reference.test(q.question) &&
         (theme === "family"
@@ -58,7 +61,7 @@ export function meclisQuestion(
   random: () => number,
 ): MeclisQuestion {
   const order = shuffled([0, 1, 2, 3], random);
-  const text = (language: "tr" | "en" | "az") => {
+  const text = (language: Language) => {
     const q = localizeQuestion(question, language, 74);
     return {
       q: q.question,
@@ -67,7 +70,7 @@ export function meclisQuestion(
     };
   };
   return {
-    t: { tr: text("tr"), en: text("en"), az: text("az") },
+    t: { tr: text("tr"), en: text("en"), az: text("az"), ar: text("ar") },
     c: order.findIndex(
       (i) => question.options[i]!.id === question.correctOptionId,
     ),

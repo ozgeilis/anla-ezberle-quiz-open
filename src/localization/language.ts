@@ -36,7 +36,5 @@ export const formatLocale: Record<Language, string> = {
  */
 export const serverLanguage = (language: Language): "tr" | "en" =>
   language === "tr" || language === "az" ? "tr" : "en";
-/** Notifications and e-mails are also written in Azerbaijani. */
-export type MessageLanguage = "tr" | "en" | "az";
-export const messageLanguage = (language: Language): MessageLanguage =>
-  language === "az" ? "az" : serverLanguage(language);
+/** Notifications and e-mails are written in every language of the app. */
+export type MessageLanguage = Language;

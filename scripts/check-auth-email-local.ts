@@ -97,7 +97,7 @@ async function main() {
     return [
       base,
       recovery.toString(),
-      ...(["tr", "en", "az"] as const).flatMap((language) => [
+      ...(["tr", "en", "az", "ar"] as const).flatMap((language) => [
         authEmailLanguageUrl(base, language),
         authEmailLanguageUrl(recovery.toString(), language),
       ]),
@@ -252,9 +252,11 @@ async function main() {
       { language: "tr", base: bases[1]!, legacy: false },
       { language: "az", base: bases[0]!, legacy: false },
       { language: "az", base: bases[1]!, legacy: false },
+      { language: "ar", base: bases[0]!, legacy: false },
+      { language: "ar", base: bases[1]!, legacy: false },
       { language: "tr", base: bases[0]!, legacy: true },
     ].entries()) {
-      const language = item.language as "tr" | "en" | "az";
+      const language = item.language as "tr" | "en" | "az" | "ar";
       const auth = client();
       const email = `email-${suffix}-${index}@example.invalid`;
       const signupPassword = randomBytes(24).toString("base64url");
@@ -302,11 +304,12 @@ async function main() {
         kind: "confirmation" | "recovery",
       ) => {
         stage = `${language} ${kind} HTML language`;
-        assert(message.HTML.includes(`<html lang="${language}">`));
+        assert(message.HTML.includes(`<html lang="${language}" dir=`));
         const expected = {
           en: ["Verify my email address", "Reset my password"],
           tr: ["E-posta adresimi doğrula", "Şifremi yenile"],
           az: ["E-poçt ünvanımı təsdiqlə", "Şifrəmi yenilə"],
+          ar: ["تأكيد بريدي الإلكتروني", "تغيير كلمة المرور"],
         }[language][kind === "confirmation" ? 0 : 1]!;
         assert(message.HTML.includes(expected));
         stage = `${language} ${kind} subject rendering`;
@@ -318,6 +321,7 @@ async function main() {
                   en: ["Verify your email", "Reset your password"],
                   tr: ["E-postanı doğrula", "Şifreni yenile"],
                   az: ["E-poçtunu təsdiqlə", "Şifrəni yenilə"],
+                  ar: ["أكّد بريدك", "كلمة مرور جديدة"],
                 }[language][kind === "confirmation" ? 0 : 1]
               }`,
         );

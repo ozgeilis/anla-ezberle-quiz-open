@@ -23,6 +23,8 @@ on:
       - "supabase/tests/push_language_localization.sql"
       - "supabase/migrations/*push_azerbaijani_language.sql"
       - "supabase/tests/push_azerbaijani_language.sql"
+      - "supabase/migrations/*push_arabic_language.sql"
+      - "supabase/tests/push_arabic_language.sql"
       - "supabase/functions/push-dispatch/**"
       - "docs/localization-20261129/push-language-rollback.sql"
       - "docs/localization-20261129/live-content-scope-rollback.sql"
