@@ -312,9 +312,14 @@ async function main() {
         stage = `${language} ${kind} subject rendering`;
         assert(
           !message.Subject.includes("{{") &&
-            message.Subject.includes(
-              language === "en" ? "Islamic Quiz" : "İslami Quiz",
-            ),
+            message.Subject ===
+              `İslami Quiz — ${
+                {
+                  en: ["Verify your email", "Reset your password"],
+                  tr: ["E-postanı doğrula", "Şifreni yenile"],
+                  az: ["E-poçtunu təsdiqlə", "Şifrəni yenilə"],
+                }[language][kind === "confirmation" ? 0 : 1]
+              }`,
         );
         const link = message.HTML.match(/href="([^"]+)"/)?.[1]?.replaceAll(
           "&amp;",

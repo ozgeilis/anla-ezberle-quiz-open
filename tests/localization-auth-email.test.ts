@@ -131,7 +131,7 @@ test("Azerbaijani accounts get Azerbaijani letters from an allowed address", () 
     assert(own.includes(JSON.stringify(url)) && own.includes('lang="az"'));
     assert.match(own, /Keçid yalnız bir dəfə işləyir/);
     assert.doesNotMatch(own, /Bağlantı|şifre |e-posta/i);
-    assert.match(subject, /əni yenilə|ünvanını təsdiqlə/);
+    assert.match(subject, /əni yenilə|E-poçtunu təsdiqlə/);
   }
 });
 

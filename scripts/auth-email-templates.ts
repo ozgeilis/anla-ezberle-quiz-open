@@ -78,6 +78,36 @@ ${Object.entries(lines)
   );
 }
 
+/**
+ * The dashboard refuses subjects over 255 characters, too few for the full
+ * addresses. The address length says where its two-letter language stands; any
+ * other address keeps the Turkish subject.
+ */
+const SUBJECT_LIMIT = 255;
+function subjectFor(kind: Kind, bases: readonly string[]) {
+  const lengths = [
+    ...new Set(
+      bases.map((base) => {
+        const url = new URL(base);
+        if (kind === "recovery") url.searchParams.set("purpose", "recovery");
+        return authEmailLanguageUrl(url.toString(), "az").length;
+      }),
+    ),
+  ];
+  const find = lengths
+    .map(
+      (n, i) =>
+        `${i ? "{{else " : "{{"}if eq $n ${n}}}{{$l = slice $r ${n - 2}}}`,
+    )
+    .join("");
+  const [tr, en, az] = (["tr", "en", "az"] as const).map((l) =>
+    copy[l][kind].subject.replace(/^.* — /, ""),
+  );
+  const subject = `{{$r:=.RedirectTo}}{{$n:=len $r}}{{$l:=""}}${find}{{end}}İslami Quiz — {{if eq $l "en"}}${en}{{else if eq $l "az"}}${az}{{else}}${tr}{{end}}`;
+  if (subject.length > SUBJECT_LIMIT) throw Error("Email subject is too long");
+  return subject;
+}
+
 /** Uses only Go built-ins supported by Supabase Auth. No user metadata writes. */
 export function buildAuthEmailTemplates(
   bases: readonly string[] = productionAuthEmailBases,
@@ -105,11 +135,11 @@ export function buildAuthEmailTemplates(
     `{{ if ${sentTo("en")} }}${draw("en")}{{ else if ${sentTo("az")} }}${draw("az")}{{ else }}${draw("tr")}{{ end }}`;
   return {
     confirmation: {
-      subject: localized((l) => copy[l].confirmation.subject),
+      subject: subjectFor("confirmation", bases),
       html: localized((l) => letter(l, "confirmation")),
     },
     recovery: {
-      subject: localized((l) => copy[l].recovery.subject),
+      subject: subjectFor("recovery", bases),
       html: localized((l) => letter(l, "recovery")),
     },
   };
