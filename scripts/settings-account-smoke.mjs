@@ -224,50 +224,42 @@ try {
       const box = await request.boundingBox();
       assert(box.height >= 64 && box.height <= 115);
       await shot(p, `${mode}-${width}-compact-inbox`);
+      // News about a friend opens that player's own page. A failed read mark
+      // neither blocks the page nor loses the unread state.
+      const inbox = () =>
+        p.goto(origin + "/online/inbox", { waitUntil: "networkidle" });
+      const playerPage = async () => {
+        await p.waitForURL((url) => url.pathname.startsWith("/online/player/"));
+        await p.getByTestId("player-page").waitFor();
+        await p.getByText("@deniz_bilgi", { exact: true }).waitFor();
+      };
       f.state.failRead = true;
       await request.click();
-      await p.getByRole("dialog", { name: "Yeni arkadaşlık isteği" }).waitFor();
-      assert(new URL(p.url()).pathname === "/online/inbox");
-      await p.getByText(/Okundu bilgisi güncellenemedi/).waitFor();
+      await playerPage();
       assert.equal(f.state.unread, 3);
       f.state.failRead = false;
-      await button(p, "Okundu bilgisini yeniden dene").click();
-      await p
-        .getByText(/Okundu bilgisi güncellenemedi/)
-        .waitFor({ state: "hidden" });
+      await inbox();
+      await request.click();
+      await playerPage();
+      await p.waitForTimeout(300);
       assert.equal(f.state.unread, 2);
-      await shot(p, `${mode}-${width}-notification-detail`);
-      const modal = await p
-        .getByRole("dialog", { name: "Yeni arkadaşlık isteği", exact: true })
-        .boundingBox();
-      assert(
-        modal.width <= 380 && modal.height < 650,
-        "Friend dialog must remain compact",
-      );
-      await button(p, "Profili Gör").click();
-      await p
-        .getByText("Seviye 3 · 300 çevrimiçi XP", { exact: true })
-        .waitFor();
       await shot(p, `${mode}-${width}-notification-profile`);
-      await button(p, "Bildirime Dön").click();
       await button(p, "Kabul Et").dblclick();
       await p
         .getByText("Arkadaşlık isteği kabul edildi.", { exact: true })
-        .first()
+        .last()
         .waitFor();
       assert.equal(f.state.friendState, "accepted");
-      await button(p, "Pencereyi kapat").click();
+      await inbox();
       const writes = f.state.readWrites;
       await p
         .getByRole("button", {
           name: /^Arkadaşlık kabul edildi\. Deniz.*okundu/,
         })
         .click();
-      await p
-        .getByText("Arkadaşlık isteği kabul edilmiş.", { exact: true })
-        .waitFor();
+      await playerPage();
       assert.equal(f.state.readWrites, writes);
-      await button(p, "Pencereyi kapat").click();
+      await inbox();
       const invites = p.getByRole("button", {
         name: /^Oyun daveti.*okunmamış/,
       });
