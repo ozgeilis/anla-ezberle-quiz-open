@@ -56,12 +56,54 @@ const copy = {
       "Open your room and join the quiz.",
     ],
   },
+  az: {
+    friend_request: [
+      "Yeni dostluq istəyin var!",
+      "Gələn istəyə bax və cavab ver.",
+    ],
+    friend_accepted: [
+      "Dostluq istəyin qəbul edildi!",
+      "Dostunla oyunları kəşf et.",
+    ],
+    challenge_received: [
+      "Bir dostun səni yarışa dəvət etdi!",
+      "Dəvətin təfərrüatlarına bax.",
+    ],
+    challenge_accepted: [
+      "Oyun dəvətin qəbul edildi!",
+      "Yarışın vəziyyətinə bax.",
+    ],
+    match_completed: [
+      "Yarışınız başa çatdı. Nəticəyə bax!",
+      "Yarışın nəticəsinə tətbiqdə bax.",
+    ],
+    turn_ready: ["Yarışda növbə səndədir!", "Yarışın son vəziyyətinə bax."],
+    room_started: [
+      "Qoşulduğun otaqda oyun başladı!",
+      "Otağını aç və yarışa qoşul.",
+    ],
+  },
+  ar: {
+    friend_request: ["لديك طلب صداقة جديد!", "اطّلع على الطلب ثم أجب عنه."],
+    friend_accepted: ["قُبل طلب صداقتك!", "اكتشف الألعاب مع صديقك."],
+    challenge_received: ["دعاك صديق إلى مسابقة!", "اطّلع على تفاصيل الدعوة."],
+    challenge_accepted: ["قُبلت دعوتك إلى اللعب!", "اطّلع على حال المسابقة."],
+    match_completed: [
+      "انتهت مسابقتكما. شاهد النتيجة!",
+      "راجع نتيجة المباراة في التطبيق.",
+    ],
+    turn_ready: ["حان دورك في المسابقة!", "اطّلع على آخر حال المباراة."],
+    room_started: ["بدأت اللعبة في غرفتك!", "افتح غرفتك وشارك في المسابقة."],
+  },
 } as const;
+
+const isPushLanguage = (value: string): value is keyof typeof copy =>
+  Object.hasOwn(copy, value);
 
 /** Only server event kinds; legacy jobs omit language and retain their Turkish copy. */
 export function pushCopy(kind: string, language: unknown) {
   const locale = language === undefined ? "tr" : language;
-  if (locale !== "tr" && locale !== "en") return undefined;
+  if (typeof locale !== "string" || !isPushLanguage(locale)) return undefined;
   return Object.hasOwn(copy[locale], kind)
     ? copy[locale][kind as keyof typeof copy.tr]
     : undefined;

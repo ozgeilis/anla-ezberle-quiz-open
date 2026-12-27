@@ -1,5 +1,7 @@
 export const AD_PREFERENCES_KEY = "@anla-ezberle-quiz/ads/v1";
 export const AD_INTERVAL_MS = 5 * 60_000;
+/** Every saved round counts: stages, daily and quick games alike. */
+export const ROUNDS_PER_INTERSTITIAL = 3;
 export interface AdPreferences {
   // Historical test preference retained for storage compatibility, not consent.
   testAdsAllowed: boolean;
@@ -36,8 +38,8 @@ export function parseAdPreferences(raw: string | null): AdPreferences {
 }
 /**
  * Request an interstitial only when the next completed round can show it.
- * Production iOS/Android show on every second saved round. Avoid requesting
- * a creative before an odd round that may never reach the ad placement.
+ * Production iOS/Android show on every third saved round. Avoid requesting
+ * a creative before a round that can never reach the ad placement.
  */
 export function nextRoundMayShowInterstitial(
   platform: string,
@@ -45,7 +47,7 @@ export function nextRoundMayShowInterstitial(
   completedRounds: number,
 ) {
   if (platform === "ios" || roundEndPlacement)
-    return (completedRounds + 1) % 2 === 0;
+    return (completedRounds + 1) % ROUNDS_PER_INTERSTITIAL === 0;
   return completedRounds + 1 >= 3;
 }
 export function canOfferInterstitial(input: {
@@ -77,7 +79,7 @@ export function canOfferInterstitial(input: {
     !input.busy &&
     !p.consumedResults.includes(input.resultId) &&
     (input.platform === "ios" || input.roundEndPlacement
-      ? input.completedRounds % 2 === 0
+      ? input.completedRounds % ROUNDS_PER_INTERSTITIAL === 0
       : input.completedRounds >= 3 &&
         input.monotonicElapsedMs >= AD_INTERVAL_MS &&
         (p.lastPresentedAt === 0 ||

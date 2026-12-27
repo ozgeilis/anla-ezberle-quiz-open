@@ -2,11 +2,22 @@ import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState, Platform } from "react-native";
 import { onlineMessage, onlineRequest } from "../online/client";
-import type { LeaderboardResult } from "../online/types";
+import { useGame } from "../../storage/GameProvider";
+import type { LeaderboardResult, RankingPeriod } from "../online/types";
 import { mergeRankedEntries } from "./leaderboard";
+import { syncSoloRounds } from "./solo-sync";
 /** The global board is a top ten; nobody without points takes a place on it. */
 export const GLOBAL_PLACES = 10;
-export function useLeaderboard(actor: string, scope: "global" | "friends") {
+export function useLeaderboard(
+  actor: string,
+  scope: "global" | "friends",
+  period: RankingPeriod,
+) {
+  const { getSnapshot } = useGame();
+  const snapshot = useRef(getSnapshot);
+  useEffect(() => {
+    snapshot.current = getSnapshot;
+  }, [getSnapshot]);
   const [value, setValue] = useState<LeaderboardResult | null>(null),
     [status, setStatus] = useState<
       "loading" | "ready" | "refreshing" | "more" | "saving" | "error"
@@ -26,6 +37,7 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
         "leaderboard",
         {
           scope,
+          period,
           limit: scope === "global" ? GLOBAL_PLACES : 50,
           ...(cursor ? { cursor } : {}),
         },
@@ -35,7 +47,7 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
         scope === "global"
           ? {
               ...received,
-              entries: received.entries.filter((e) => e.player.xp > 0),
+              entries: received.entries.filter((e) => e.xp > 0),
               nextCursor: null,
             }
           : received;
@@ -52,7 +64,7 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
         setError("");
       }
     },
-    [actor, scope],
+    [actor, scope, period],
   );
   const load = useCallback(
     async (cursor: LeaderboardResult["nextCursor"] = null) => {
@@ -61,6 +73,10 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
       setStatus(cursor ? "more" : "refreshing");
       setError("");
       try {
+        // The list should already count the round that was just finished.
+        const local = snapshot.current();
+        if (!cursor && local.owner === actor)
+          await syncSoloRounds(actor, local.data.games);
         await fetchList(cursor);
       } catch (e) {
         if (alive.current) {
@@ -71,7 +87,7 @@ export function useLeaderboard(actor: string, scope: "global" | "friends") {
         lock.current = false;
       }
     },
-    [fetchList],
+    [actor, fetchList],
   );
   useEffect(() => {
     const foreground = AppState.addEventListener("change", (s) => {

@@ -206,6 +206,7 @@ if (
       mode: process.env.IOS_ADS_MODE,
       bannerId: process.env.ADMOB_IOS_BANNER_ID,
       interstitialId: process.env.ADMOB_IOS_INTERSTITIAL_ID,
+      rewardedId: process.env.ADMOB_IOS_REWARDED_ID,
     }),
   );
   if (output) writeFileSync(output, JSON.stringify(evidence, null, 2) + "\n");

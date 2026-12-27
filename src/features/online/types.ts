@@ -19,7 +19,12 @@ export interface OnlineMatch {
   expiresAt: string;
   manifestHash: string;
   ruleVersion: number;
-  scope: "synthetic_test" | "owner_approved_v13" | "bank-v72" | "bank-v73" | "bank-v74";
+  scope:
+    | "synthetic_test"
+    | "owner_approved_v13"
+    | "bank-v72"
+    | "bank-v73"
+    | "bank-v74";
   slot: "a" | "b";
   serverNow?: string;
   answerSeconds?: 20 | null;
@@ -73,6 +78,7 @@ export type OnlineOperation =
   | "leaderboard"
   | "leaderboard_self"
   | "leaderboard_settings"
+  | "solo_sync"
   | RoomOperation
   | "achievement_self"
   | "achievement_settings"
@@ -171,9 +177,12 @@ export interface PlayerInbox {
   challenges: DirectChallenge[];
 }
 
+export type RankingPeriod = "all" | "week";
 export interface LeaderboardEntry {
   rank: number;
   games: number;
+  /** Points of the shown period; player.xp is always the total. */
+  xp: number;
   player: SocialPlayer;
 }
 export interface LeaderboardCursor {
@@ -186,6 +195,8 @@ export interface LeaderboardResult {
   nextCursor: LeaderboardCursor | null;
   asOf: string;
   scope: "global" | "friends";
+  period: RankingPeriod;
+  weekEndsAt: string;
   self: {
     optIn: boolean;
     discoverable: boolean;

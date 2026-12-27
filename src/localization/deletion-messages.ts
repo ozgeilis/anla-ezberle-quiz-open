@@ -85,6 +85,11 @@ export const deletionMessages = {
     "delete.apple.retrySame": "Silme doğrulanamadı. Aynı işlemi yeniden dene.",
     "delete.apple.retry": "Silme doğrulanamadı. Yeniden dene.",
     "account.online": "Çevrimiçi hesabın",
+    "progress.owner.title": "Bu ilerleme senin mi?",
+    "progress.owner.message":
+      "Bu telefonda {games} oyunluk, {xp} XP'lik bir ilerleme var. Başka bir hesapla oynadıysan “Hayır” de; ilerleme silinmez, o hesapla girdiğinde yeniden sorulur.",
+    "progress.owner.yes": "Evet, bu hesabın",
+    "progress.owner.no": "Hayır, baştan başla",
     "account.guest": "Misafir Oyuncu",
     "account.verified": "E-posta doğrulandı",
     "account.unverified": "E-posta doğrulamanı tamamla",
@@ -93,7 +98,7 @@ export const deletionMessages = {
     "account.signOut": "Hesaptan Çık",
     "account.signedOut": "Oturum Kapatıldı",
     "account.localPreserved":
-      "Yerel oyun kayıtların, XP ve rozetlerin korunuyor.",
+      "İlerlemen, XP ve rozetlerin bu telefonda hesabına ayrılmış olarak korunuyor.",
     "account.signOut.failed": "Çıkış tamamlanamadı",
     "account.connection": "Bağlantını kontrol edip yeniden dene.",
     "account.localGuest":
@@ -192,6 +197,11 @@ export const deletionMessages = {
       "Deletion could not be confirmed. Retry the same action.",
     "delete.apple.retry": "Deletion could not be confirmed. Try again.",
     "account.online": "Your Online Account",
+    "progress.owner.title": "Is this progress yours?",
+    "progress.owner.message":
+      "This phone has progress from {games} games, worth {xp} XP. If you played with another account, choose No. Nothing is deleted; you will be asked again when you sign in with that account.",
+    "progress.owner.yes": "Yes, this account's",
+    "progress.owner.no": "No, start fresh",
     "account.guest": "Guest Player",
     "account.verified": "Email verified",
     "account.unverified": "Complete email verification",
@@ -200,7 +210,7 @@ export const deletionMessages = {
     "account.signOut": "Sign Out",
     "account.signedOut": "Signed Out",
     "account.localPreserved":
-      "Your local game records, XP and badges are preserved.",
+      "Your progress, XP and badges stay on this phone, kept for your account.",
     "account.signOut.failed": "Sign-Out Could Not Be Completed",
     "account.connection": "Check your connection and try again.",
     "account.localGuest":

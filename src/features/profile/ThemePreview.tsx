@@ -34,7 +34,7 @@ export function ThemePreview({
       importantForAccessibility="no-hide-descendants"
       aria-hidden
       style={{
-        width: compact ? 92 : "100%",
+        width: "100%",
         borderRadius: compact ? 12 : 18,
         padding: compact ? 7 : 16,
         gap: compact ? 5 : 12,
@@ -55,29 +55,30 @@ export function ThemePreview({
           minHeight: compact ? 50 : 126,
           flexDirection: "row",
           alignItems: "center",
+          justifyContent: "center",
           gap: 4,
         }}
       >
-        <View style={{ flex: 1, gap: 6 }}>
-          <Text
-            style={{
-              fontFamily: displayFonts.semibold,
-              color: palette.text,
-              fontSize: compact ? 9 : 22,
-            }}
-          >
-            {t("journey.begin")}
-          </Text>
-          {!compact && (
+        {!compact && (
+          <View style={{ flex: 1, gap: 6 }}>
+            <Text
+              style={{
+                fontFamily: displayFonts.semibold,
+                color: palette.text,
+                fontSize: 22,
+              }}
+            >
+              {t("journey.begin")}
+            </Text>
             <Text style={[caption, { color: palette.muted }]}>
               {t("journey.of", { stage: 1, total: 100 })}
             </Text>
-          )}
-        </View>
+          </View>
+        )}
         <Image
           source={journeyArt.hero}
           resizeMode="contain"
-          style={{ width: compact ? 40 : 112, height: compact ? 50 : 126 }}
+          style={{ width: compact ? 58 : 112, height: compact ? 50 : 126 }}
         />
       </View>
       <View

@@ -48,16 +48,16 @@ const round = (n: number) =>
       stage: "beginner",
     }),
   );
-test("catalog has exactly 112 unique non-authority achievements with preserved legacy IDs", () => {
-  assert.equal(badgeCatalog.length, 112);
-  assert.equal(new Set(badgeCatalog.map((b) => b.id)).size, 112);
-  assert.equal(new Set(badgeCatalog.map((b) => b.title)).size, 112);
+test("catalog has exactly 114 unique non-authority achievements with preserved legacy IDs", () => {
+  assert.equal(badgeCatalog.length, 114);
+  assert.equal(new Set(badgeCatalog.map((b) => b.id)).size, 114);
+  assert.equal(new Set(badgeCatalog.map((b) => b.title)).size, 114);
   for (const [group, count] of [
     ["category", 40],
     ["seasonal", 18],
     ["general", 12],
     ["social", 12],
-    ["journey", 30],
+    ["journey", 32],
   ] as const)
     assert.equal(badgeCatalog.filter((b) => b.group === group).length, count);
   assert.deepEqual(
@@ -320,7 +320,7 @@ test("journey awards follow stages, stars, activities and the longest run of day
 });
 test("subject awards leave the album unless they were already earned", () => {
   const fresh = albumBadges(achievements([]));
-  assert.equal(fresh.length, 69);
+  assert.equal(fresh.length, 71);
   assert(!fresh.some(isRetiredBadge));
   assert(!isRetiredBadge(nextAchievement(achievements([]))!));
   const held = albumBadges(achievements([round(3)]));

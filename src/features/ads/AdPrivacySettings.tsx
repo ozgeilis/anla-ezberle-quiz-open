@@ -2,50 +2,48 @@ import { useLanguage } from "../../localization/LanguageProvider";
 import { presentAdPrivacyText } from "../../localization/ad-privacy-presentation";
 import React from "react";
 import { Platform } from "react-native";
-import { Button, Card, Txt } from "../../components/ui";
-import { useTheme } from "../../theme/tokens";
+import { SettingRow, SettingsGroup } from "../settings/SettingsLayout";
 import { useAds } from "./AdProvider";
 import { adConfig } from "./adConfig";
 
 export function AdPrivacySettings() {
   const { t, language } = useLanguage();
-  const ads = useAds(),
-    theme = useTheme();
+  const ads = useAds();
   if (!ads.enabled) return null;
+  const status = ads.busy
+    ? t("ads.privacy.checking")
+    : presentAdPrivacyText(language, ads.error) ||
+      (ads.ready ? t("ads.privacy.ready") : t("ads.privacy.notReady"));
   return (
-    <Card style={{ gap: 12 }}>
-      <Txt weight="bold">{t("ads.privacy.title")}</Txt>
-      <Txt size={12}>
-        {adConfig.mode === "live"
-          ? t("ads.privacy.live")
-          : t("ads.privacy.test")}{" "}
-        {t("ads.privacy.placement")}
-      </Txt>
-      <Button
+    <SettingsGroup
+      title={t("ads.privacy.title")}
+      footer={[
+        t(adConfig.mode === "live" ? "ads.privacy.live" : "ads.privacy.test"),
+        t("ads.privacy.placement"),
+        t("ads.privacy.data"),
+        Platform.OS === "ios" ? t("ads.privacy.att") : "",
+        t("ads.privacy.revoke"),
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      <SettingRow
+        icon="sliders"
+        color="violet"
         title={t("ads.privacy.prepare")}
+        subtitle={status}
         disabled={ads.busy}
         onPress={ads.prepareConsent}
-        variant="outline"
       />
       {ads.privacyOptionsRequired && (
-        <Button
+        <SettingRow
+          icon="settings"
+          color="slate"
           title={t("ads.privacy.options")}
           disabled={ads.busy}
           onPress={ads.openPrivacyOptions}
-          variant="outline"
         />
       )}
-      <Txt size={12} color={theme.muted}>
-        {t("ads.privacy.data")}
-        {Platform.OS === "ios" ? ` ${t("ads.privacy.att")}` : ""}{" "}
-        {t("ads.privacy.revoke")}
-      </Txt>
-      <Txt size={12} accessibilityLiveRegion="polite" color={theme.muted}>
-        {ads.busy
-          ? t("ads.privacy.checking")
-          : presentAdPrivacyText(language, ads.error) ||
-            (ads.ready ? t("ads.privacy.ready") : t("ads.privacy.notReady"))}
-      </Txt>
-    </Card>
+    </SettingsGroup>
   );
 }

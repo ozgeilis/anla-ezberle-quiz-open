@@ -1,9 +1,11 @@
 import { arabicMessages } from "./ar-messages";
+import { azerbaijaniMessages } from "./az-messages";
 import type { Language } from "./language";
 import { journeyMessages } from "./journey-messages";
 import { premiumMessages } from "./premium-messages";
 import { demoMessages } from "./demo-messages";
 import { liveMessages } from "./live-messages";
+import { meclisMessages } from "./meclis-messages";
 import { shellMessages } from "./shell-messages";
 import { rankingMessages } from "./ranking-messages";
 import { playerMessages } from "./player-messages";
@@ -33,6 +35,7 @@ export const messages = {
     ...rankingMessages.tr,
     ...shellMessages.tr,
     ...liveMessages.tr,
+    ...meclisMessages.tr,
     ...onlineViewMessages.tr,
     ...resultMessages.tr,
     ...quizMessages.tr,
@@ -46,7 +49,7 @@ export const messages = {
     "settings.profile.title": "Profil",
     "settings.profile.subtitle": "Profilini ve avatarını düzenle",
     "settings.sound.title": "Ses",
-    "settings.sound.subtitle": "Ses efektlerini ayarla",
+    "settings.sound.subtitle": "Müziği ve sesleri ayarla",
     "settings.theme.title": "Tema",
     "settings.theme.subtitle": "Açık, koyu veya sistem temasını seç",
     "settings.account.title": "Hesap",
@@ -133,6 +136,7 @@ export const messages = {
     "language.detail": "Uygulamanın dilini seç",
     "language.tr": "Türkçe",
     "language.en": "English",
+    "language.az": "Azərbaycanca",
     "language.saveError":
       "Dil tercihi kaydedilemedi. Mevcut dilin korundu; tekrar deneyebilirsin.",
     "language.readError":
@@ -154,6 +158,7 @@ export const messages = {
     ...rankingMessages.en,
     ...shellMessages.en,
     ...liveMessages.en,
+    ...meclisMessages.en,
     ...onlineViewMessages.en,
     ...resultMessages.en,
     ...quizMessages.en,
@@ -167,7 +172,7 @@ export const messages = {
     "settings.profile.title": "Profile",
     "settings.profile.subtitle": "Edit your profile and avatar",
     "settings.sound.title": "Sound",
-    "settings.sound.subtitle": "Adjust sound effects",
+    "settings.sound.subtitle": "Adjust music and sounds",
     "settings.theme.title": "Theme",
     "settings.theme.subtitle": "Choose light, dark or system theme",
     "settings.account.title": "Account",
@@ -254,6 +259,7 @@ export const messages = {
     "language.detail": "Choose the app language",
     "language.tr": "Türkçe",
     "language.en": "English",
+    "language.az": "Azərbaycanca",
     "language.saveError":
       "Your language preference could not be saved. The current language was kept; you can try again.",
     "language.readError":
@@ -275,7 +281,9 @@ export function translate(
   const text =
     language === "ar"
       ? (arabicMessages[key] ?? messages.en[key])
-      : messages[language][key];
+      : language === "az"
+        ? (azerbaijaniMessages[key] ?? messages.tr[key])
+        : messages[language][key];
   return text.replace(/\{(\w+)\}/g, (token, name: string) =>
     Object.hasOwn(values, name) ? String(values[name]) : token,
   );

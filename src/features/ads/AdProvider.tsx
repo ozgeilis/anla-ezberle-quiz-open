@@ -40,12 +40,27 @@ interface AdContextValue {
   completeRound(resultId: string): Promise<void>;
   /** A rewarded ad is loaded and may be offered on the current result. */
   rewardReady: boolean;
+  /** The last request brought no ad. */
+  rewardFailed: boolean;
   prepareReward(): void;
-  showReward(): Promise<"earned" | "dismissed" | "unavailable">;
+  /** Shows the ads one after another; only the player's own tap calls it. */
+  showRewards(count: number): Promise<RewardOutcome>;
+}
+export interface RewardOutcome {
+  watched: number;
+  outcome: "earned" | "dismissed" | "unavailable";
+}
+interface RewardSlot {
+  ad: FullscreenAd;
+  state: "loading" | "ready" | "failed";
 }
 const Context = createContext<AdContextValue | null>(null);
 // transition() runs from a press handler, never during render.
 const wallClock = () => Date.now();
+/** A paid-for chance is never held hostage by a missing next ad. */
+export const NEXT_AD_WAIT_MS = 10_000;
+const pause = (ms: number) =>
+  new Promise<void>((resolve) => setTimeout(resolve, ms));
 const elapsedSince = (start: number | null) =>
   start === null ? Infinity : performance.now() - start;
 export function AdProvider({ children }: React.PropsWithChildren) {
@@ -64,7 +79,9 @@ export function AdProvider({ children }: React.PropsWithChildren) {
   const [adReady, setAdReady] = useState(false);
   const adReadyRef = useRef(false);
   const [rewardReady, setRewardReady] = useState(false);
-  const reward = useRef<FullscreenAd | null>(null);
+  const [rewardFailed, setRewardFailed] = useState(false);
+  const reward = useRef<RewardSlot | null>(null),
+    nextReward = useRef<RewardSlot | null>(null);
   const completedRound = useRef<string | null>(null);
   const roundEnd = useRef(createRoundEndAdBreak());
   const [readyRuntime, setReadyRuntime] = useState<AdsRuntime | null>(null);
@@ -111,7 +128,8 @@ export function AdProvider({ children }: React.PropsWithChildren) {
       lifecycleGeneration.value++;
       subscription.remove();
       full.current?.dispose();
-      reward.current?.dispose();
+      reward.current?.ad.dispose();
+      nextReward.current?.ad.dispose();
       setInterrupted(false);
     };
   }, [setInterrupted]);
@@ -126,9 +144,11 @@ export function AdProvider({ children }: React.PropsWithChildren) {
     setAdReady(false);
     full.current?.dispose();
     full.current = null;
-    reward.current?.dispose();
-    reward.current = null;
+    reward.current?.ad.dispose();
+    nextReward.current?.ad.dispose();
+    reward.current = nextReward.current = null;
     setRewardReady(false);
+    setRewardFailed(false);
   }
   async function consent(interactive: boolean, privacy = false) {
     const blocked = consentBlockMessage(
@@ -347,28 +367,88 @@ export function AdProvider({ children }: React.PropsWithChildren) {
   }
   // Requested only once a player can actually be offered the last question.
   function prepareReward() {
+    const failed = reward.current?.state === "failed";
     if (
-      reward.current ||
+      (reward.current && !failed) ||
       !runtime.current ||
       !current.current.ready ||
       !current.current.foreground ||
       (adConfig.mode === "live" && !adConfig.rewardedUnitId)
     )
       return;
-    reward.current = runtime.current.rewarded(setRewardReady);
-    reward.current.load();
+    if (failed) reward.current?.ad.dispose();
+    const slot = requestReward(runtime.current, reward);
+    slot.ad.load();
   }
-  async function showReward() {
-    const ad = reward.current;
-    if (!ad || !rewardReady || lock.current) return "unavailable" as const;
+  function requestReward(
+    source: AdsRuntime,
+    place: React.RefObject<RewardSlot | null>,
+  ) {
+    const update = (state: RewardSlot["state"]) => {
+      slot.state = state;
+      // A waiting next ad speaks up only once it becomes the current one.
+      if (reward.current === slot) publishReward(slot);
+    };
+    const slot: RewardSlot = {
+      state: "loading",
+      ad: source.rewarded(
+        (value) => update(value ? "ready" : "loading"),
+        () => update("failed"),
+      ),
+    };
+    place.current = slot;
+    if (place === reward) publishReward(slot);
+    return slot;
+  }
+  function publishReward(slot: RewardSlot | null) {
+    setRewardReady(slot?.state === "ready");
+    setRewardFailed(slot?.state === "failed");
+  }
+  /** Waits for a requested ad, but never longer than a player should. */
+  async function whenReady(slot: RewardSlot) {
+    const start = performance.now();
+    while (
+      alive.current &&
+      slot.state !== "failed" &&
+      performance.now() - start < NEXT_AD_WAIT_MS
+    ) {
+      if (slot.state === "ready" && AppState.currentState === "active")
+        return true;
+      await pause(150);
+    }
+    return false;
+  }
+  // One tap agrees to the number of ads named on the card; they follow each
+  // other, and a missing later ad never takes away what was already watched.
+  async function showRewards(count: number): Promise<RewardOutcome> {
+    if (reward.current?.state !== "ready" || lock.current)
+      return { watched: 0, outcome: "unavailable" };
     lock.current = true;
     setBusy(true);
     setInterrupted(true);
+    let watched = 0;
     try {
-      return (await ad.show()) ? ("earned" as const) : ("dismissed" as const);
+      while (watched < count) {
+        const slot: RewardSlot | null = reward.current;
+        if (!slot || !(await whenReady(slot)))
+          return { watched, outcome: watched ? "earned" : "unavailable" };
+        const shown = slot.ad.show();
+        if (watched + 1 < count && runtime.current && !nextReward.current)
+          requestReward(runtime.current, nextReward).ad.load();
+        const earned = await shown;
+        slot.ad.dispose();
+        if (reward.current === slot) {
+          reward.current = nextReward.current;
+          nextReward.current = null;
+          publishReward(reward.current);
+        }
+        if (!earned) return { watched, outcome: "dismissed" };
+        watched++;
+        // The closing ad must leave the screen before the next one opens.
+        if (watched < count) await pause(700);
+      }
+      return { watched, outcome: "earned" };
     } finally {
-      ad.dispose();
-      if (reward.current === ad) reward.current = null;
       setInterrupted(false);
       lock.current = false;
       if (alive.current) setBusy(false);
@@ -393,8 +473,9 @@ export function AdProvider({ children }: React.PropsWithChildren) {
         transition,
         completeRound,
         rewardReady,
+        rewardFailed,
         prepareReward,
-        showReward,
+        showRewards,
       }}
     >
       {children}

@@ -34,6 +34,7 @@ export interface DeletionDependencies {
 }
 export function deletionHandler(deps: DeletionDependencies) {
   const origins = new Set([
+    "https://islami-quiz.vercel.app",
     "https://anla-ezberle-quiz.vercel.app",
     "http://localhost:8121",
     "http://127.0.0.1:8121",

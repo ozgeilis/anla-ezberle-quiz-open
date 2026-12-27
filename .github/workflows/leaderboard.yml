@@ -2,7 +2,8 @@ name: Dogrulanmis siralama kabulü
 on:
   workflow_dispatch:
   pull_request:
-    branches: [main, feat/ios-store-readiness-20261101, feat/premium-kids-20261206]
+    branches:
+      [main, feat/ios-store-readiness-20261101, feat/premium-kids-20261206]
     paths:
       - "src/features/ranking/**"
       - "src/features/online/**"
@@ -10,8 +11,12 @@ on:
       - "supabase/**"
       - "tests/sql/leaderboard.sql"
       - "tests/sql/leaderboard-defaults.sql"
+      - "tests/sql/leaderboard-weekly.sql"
+      - "tests/sql/meclis.sql"
       - "scripts/leaderboard-*.mjs"
       - "scripts/fixtures/leaderboard-http.mjs"
+      - "scripts/rewarded-ui-smoke.mts"
+      - "scripts/fixtures/rewarded-ui.mjs"
       - ".github/workflows/leaderboard.yml"
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -53,11 +58,15 @@ jobs:
         run: pnpm exec tsx scripts/journey-smoke.mjs
       - name: Activity stages and last chance
         run: pnpm exec tsx scripts/journey-activities-smoke.mts
+      - name: Rewarded hints and extra quest (simulated ad service only)
+        run: pnpm exec tsx scripts/rewarded-ui-smoke.mts
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: leaderboard-ui
-          path: artifacts/leaderboard-ui/
+          path: |
+            artifacts/leaderboard-ui/
+            artifacts/rewarded-ui/
           retention-days: 1
           if-no-files-found: ignore
   leaderboard-sql-edge:
@@ -91,7 +100,10 @@ jobs:
           node scripts/ranking-defaults-rollback-ci.mjs | docker exec -i supabase_db_anla-ezberle-quiz-dev-local psql -U postgres -d postgres -v ON_ERROR_STOP=1
           docker exec -i supabase_db_anla-ezberle-quiz-dev-local psql -U postgres -d postgres -v ON_ERROR_STOP=1 < tests/sql/leaderboard-defaults.sql
       - name: Rollback-only SQL acceptance
-        run: docker exec -i supabase_db_anla-ezberle-quiz-dev-local psql -U postgres -d postgres -v ON_ERROR_STOP=1 < tests/sql/leaderboard.sql
+        run: |
+          docker exec -i supabase_db_anla-ezberle-quiz-dev-local psql -U postgres -d postgres -v ON_ERROR_STOP=1 < tests/sql/leaderboard.sql
+          docker exec -i supabase_db_anla-ezberle-quiz-dev-local psql -U postgres -d postgres -v ON_ERROR_STOP=1 < tests/sql/leaderboard-weekly.sql
+          docker exec -i supabase_db_anla-ezberle-quiz-dev-local psql -U postgres -d postgres -v ON_ERROR_STOP=1 < tests/sql/meclis.sql
       - name: Rollback-only Google hook and reauthentication SQL
         run: docker exec -i supabase_db_anla-ezberle-quiz-dev-local psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 < supabase/tests/google_auth.sql
       - name: Ephemeral local identities

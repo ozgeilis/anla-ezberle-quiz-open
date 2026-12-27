@@ -110,10 +110,11 @@ try {
               status: 200,
               contentType: "application/json",
               body: JSON.stringify({
-                entries: [{ rank: 4, games: 4, player }],
+                entries: [{ rank: 4, games: 4, xp: player.xp, player }],
                 nextCursor: null,
                 asOf: new Date().toISOString(),
                 scope: body.scope,
+                period: body.period,
                 self: {
                   optIn: true,
                   discoverable: true,
@@ -158,11 +159,9 @@ try {
       await p
         .getByRole("button", { name: /^Arkadaşlık isteği\..*Ayrıntıları aç$/ })
         .click();
-      await button(p, "Profili Gör").click();
-      await p
-        .getByText("Seviye 3 · 300 çevrimiçi XP", { exact: true })
-        .waitFor();
-      await button(p, "Pencereyi kapat").click();
+      await p.getByTestId("player-page").waitFor();
+      await p.getByText("@deniz_bilgi", { exact: true }).waitFor();
+      await p.goto(origin + "/online/inbox", { waitUntil: "networkidle" });
       const accept = button(p, "Deniz: arkadaşlık isteğini kabul et");
       await accept.dblclick();
       await p.getByText("Arkadaşlık kabul edildi", { exact: true }).waitFor();
@@ -229,12 +228,13 @@ try {
         fullPage: true,
       });
       await p.goto(origin + "/ranking", { waitUntil: "networkidle" });
-      await p.getByText("@deniz_bilgi · Seviye 3", { exact: true }).waitFor();
       await p
         .getByRole("button", { name: /4\. Deniz Bilgi Yolcusu.*profilini aç/ })
         .click();
       await p
-        .getByText("Seviye 3 · 300 doğrulanmış XP", { exact: true })
+        .getByRole("dialog")
+        .getByText(/Seviye 3/)
+        .first()
         .waitFor();
       await p.screenshot({
         path: join(output, `leaderboard-xp-${width}-${theme}.png`),

@@ -83,9 +83,11 @@ async function login(page, email = "player-a@example.invalid") {
 }
 try {
   // Authenticated screenshots/actions use only disposable in-memory HTTP fixtures.
-  for (const width of process.env.UI_WIDTHS
-    ? process.env.UI_WIDTHS.split(",").map(Number)
-    : [320, 360, 390, 430, 1024])
+  for (const width of process.env.SETTINGS_FLOWS_ONLY === "1"
+    ? []
+    : process.env.UI_WIDTHS
+      ? process.env.UI_WIDTHS.split(",").map(Number)
+      : [320, 360, 390, 430, 1024])
     for (const mode of ["light", "dark"]) {
       const context = await createContext({
         viewport: { width, height: width > 600 ? 1000 : 844 },
@@ -222,49 +224,42 @@ try {
       const box = await request.boundingBox();
       assert(box.height >= 64 && box.height <= 115);
       await shot(p, `${mode}-${width}-compact-inbox`);
+      // News about a friend opens that player's own page. A failed read mark
+      // neither blocks the page nor loses the unread state.
+      const inbox = () =>
+        p.goto(origin + "/online/inbox", { waitUntil: "networkidle" });
+      const playerPage = async () => {
+        await p.waitForURL((url) => url.pathname.startsWith("/online/player/"));
+        await p.getByTestId("player-page").waitFor();
+        await p.getByText("@deniz_bilgi", { exact: true }).waitFor();
+      };
       f.state.failRead = true;
       await request.click();
-      await p.getByRole("dialog", { name: "Yeni arkadaşlık isteği" }).waitFor();
-      assert(new URL(p.url()).pathname === "/online/inbox");
-      await p.getByText(/Okundu bilgisi güncellenemedi/).waitFor();
+      await playerPage();
       assert.equal(f.state.unread, 3);
       f.state.failRead = false;
-      await button(p, "Okundu bilgisini yeniden dene").click();
-      await p
-        .getByText(/Okundu bilgisi güncellenemedi/)
-        .waitFor({ state: "hidden" });
+      await inbox();
+      await request.click();
+      await playerPage();
+      await p.waitForTimeout(300);
       assert.equal(f.state.unread, 2);
-      await shot(p, `${mode}-${width}-notification-detail`);
-      const modal = await p
-        .getByRole("dialog", { name: "Yeni arkadaşlık isteği", exact: true })
-        .boundingBox();
-      assert(
-        modal.width <= 380 && modal.height < 650,
-        "Friend dialog must remain compact",
-      );
-      await button(p, "Profili Gör").click();
-      await p
-        .getByText("Seviye 3 · 300 çevrimiçi XP", { exact: true })
-        .waitFor();
       await shot(p, `${mode}-${width}-notification-profile`);
-      await button(p, "Bildirime Dön").click();
       await button(p, "Kabul Et").dblclick();
       await p
         .getByText("Arkadaşlık isteği kabul edildi.", { exact: true })
+        .last()
         .waitFor();
       assert.equal(f.state.friendState, "accepted");
-      await button(p, "Pencereyi kapat").click();
+      await inbox();
       const writes = f.state.readWrites;
       await p
         .getByRole("button", {
           name: /^Arkadaşlık kabul edildi\. Deniz.*okundu/,
         })
         .click();
-      await p
-        .getByText("Arkadaşlık isteği kabul edilmiş.", { exact: true })
-        .waitFor();
+      await playerPage();
       assert.equal(f.state.readWrites, writes);
-      await button(p, "Pencereyi kapat").click();
+      await inbox();
       const invites = p.getByRole("button", {
         name: /^Oyun daveti.*okunmamış/,
       });
@@ -306,9 +301,11 @@ try {
       );
       await context.close();
     }
-  for (const width of process.env.UI_WIDTHS
-    ? process.env.UI_WIDTHS.split(",").map(Number)
-    : [320, 375, 390, 430, 1024, 1440])
+  for (const width of process.env.SETTINGS_FLOWS_ONLY === "1"
+    ? []
+    : process.env.UI_WIDTHS
+      ? process.env.UI_WIDTHS.split(",").map(Number)
+      : [320, 375, 390, 430, 1024, 1440])
     for (const mode of ["light", "dark"]) {
       const context = await createContext({
         viewport: { width, height: width > 600 ? 900 : 844 },
@@ -335,7 +332,7 @@ try {
             .getByRole("tablist", { name: "Ana gezinme" })
             .getByRole("tab")
             .count(),
-          5,
+          4,
         );
         const bounds = await gear.boundingBox();
         assert(
@@ -446,10 +443,8 @@ try {
     .fill("bilgiyolcusu");
   await page.getByText("Kullanıcı adı uygun ✓", { exact: true }).waitFor();
   assert.equal(state.writes, 0);
-  await button(page, "Çevrimiçi profili kaydet").dblclick();
-  await page
-    .getByRole("dialog", { name: "Kullanıcı Adın Kaydedildi" })
-    .waitFor();
+  await button(page, "Kaydet").dblclick();
+  await page.getByRole("dialog", { name: "Profilin Kaydedildi" }).waitFor();
   assert.equal(state.writes, 1);
   await shot(page, "username-saved");
   await closeFeedback(page);
@@ -457,7 +452,7 @@ try {
   await page.goto(`${origin}/profile`, { waitUntil: "networkidle" });
   await page.getByText("Ayşe", { exact: true }).waitFor();
   await page.goto(origin, { waitUntil: "networkidle" });
-  await page.getByText("Ayşe", { exact: true }).waitFor();
+  await page.getByText("Merhaba, Ayşe", { exact: true }).waitFor();
   await page
     .getByRole("button", {
       name: "Davetler ve Bildirimler, 3 okunmamış",
@@ -466,7 +461,7 @@ try {
     .waitFor();
   await shot(page, "home-username-unread");
   await page.reload({ waitUntil: "networkidle" });
-  await page.getByText("Ayşe", { exact: true }).waitFor();
+  await page.getByText("Merhaba, Ayşe", { exact: true }).waitFor();
   await page
     .getByRole("button", {
       name: "Davetler ve Bildirimler, 3 okunmamış",
@@ -483,7 +478,7 @@ try {
     .getByLabel("Benzersiz kullanıcı adı", { exact: true })
     .fill("taken_elsewhere");
   await page.getByText("Kullanıcı adı uygun ✓", { exact: true }).waitFor();
-  await button(page, "Çevrimiçi profili kaydet").click();
+  await button(page, "Kaydet").click();
   await page.getByRole("dialog", { name: "Profil Kaydedilemedi" }).waitFor();
   await page
     .getByText("Bu kullanıcı adı alınmış. Başka bir ad dene.", { exact: true })
@@ -494,14 +489,14 @@ try {
   await page.getByText("Ayşe", { exact: true }).waitFor();
   await page.goto(`${origin}/settings/profile`, { waitUntil: "networkidle" });
   await page.getByLabel("Görünen ad", { exact: true }).fill("Ayşe Nur");
-  await button(page, "Görünen Adı Kaydet").click();
-  await page.getByRole("dialog", { name: "Görünen Adın Kaydedildi" }).waitFor();
+  await button(page, "Kaydet").click();
+  await page.getByRole("dialog", { name: "Profilin Kaydedildi" }).waitFor();
   assert.equal(state.nameWrites, 1);
   assert.equal(state.username, "bilgiyolcusu");
   await closeFeedback(page);
   state.failName = true;
   await page.getByLabel("Görünen ad", { exact: true }).fill("Kaydedilmeyen");
-  await button(page, "Görünen Adı Kaydet").click();
+  await button(page, "Kaydet").click();
   await page.getByRole("dialog", { name: "İsim Kaydedilemedi" }).waitFor();
   await closeFeedback(page);
   await page.goto(`${origin}/profile`, { waitUntil: "networkidle" });
@@ -509,7 +504,7 @@ try {
   await page.getByText("@bilgiyolcusu", { exact: true }).waitFor();
   await shot(page, "profile-separate-identity");
   await page.goto(origin, { waitUntil: "networkidle" });
-  await page.getByText("Ayşe Nur", { exact: true }).waitFor();
+  await page.getByText("Merhaba, Ayşe Nur", { exact: true }).waitFor();
   await page.goto(`${origin}/settings/profile`, { waitUntil: "networkidle" });
   await shot(page, "settings-separate-fields");
   await page.goto(`${origin}/settings/account`, { waitUntil: "networkidle" });
@@ -517,7 +512,7 @@ try {
   await page.getByRole("dialog", { name: "Oturum Kapatıldı" }).waitFor();
   await closeFeedback(page);
   await page.goto(origin, { waitUntil: "networkidle" });
-  await page.getByText("Oyuncu", { exact: true }).waitFor();
+  await page.getByText("Merhaba, Oyuncu", { exact: true }).waitFor();
   assert.equal(
     await page.getByText("@bilgiyolcusu", { exact: true }).count(),
     0,
@@ -624,69 +619,51 @@ try {
     await button(page, "Tema").click();
     await page.getByRole("heading", { name: "Tema", exact: true }).waitFor();
     assert.equal(await page.getByRole("radio").count(), 3);
-    const color = await page
-      .getByRole("heading", { name: "Tema", exact: true })
-      .evaluate((el) => getComputedStyle(el).color);
-    await page
-      .getByRole("radio", { name: "Koyu Tema ön izlemesi", exact: true })
-      .click();
-    assert.equal(
-      await page
+    const ink = () =>
+      page
         .getByRole("heading", { name: "Tema", exact: true })
-        .evaluate((el) => getComputedStyle(el).color),
-      color,
+        .evaluate((el) => getComputedStyle(el).color);
+    const look = (name) => page.getByRole("radio", { name, exact: true });
+    const chosen = async (name) =>
+      assert.equal(await look(name).getAttribute("aria-checked"), "true");
+    const light = await ink();
+    await chosen("Sistem temasını izle");
+    // A tap applies and stores the look, as phone settings do.
+    await look("Koyu Tema ön izlemesi").click();
+    await page.waitForFunction(
+      (before) =>
+        [...document.querySelectorAll('[role="heading"],h1,h2')].some(
+          (el) =>
+            el.textContent === "Tema" && getComputedStyle(el).color !== before,
+        ),
+      light,
     );
-    await button(page, "Vazgeç").click();
-    await button(page, "Tema").click();
-    assert.equal(
-      await page
-        .getByRole("radio", { name: "Sistem temasını izle", exact: true })
-        .getAttribute("aria-checked"),
-      "true",
-    );
-    await page
-      .getByRole("radio", { name: "Koyu Tema ön izlemesi", exact: true })
-      .click();
-    await button(page, "Kaydet").click();
+    await chosen("Koyu Tema ön izlemesi");
+    await button(page, "Ayarlardan geri dön").click();
     await page.getByRole("heading", { name: "Ayarlar", exact: true }).waitFor();
     await page.reload({ waitUntil: "networkidle" });
     await button(page, "Tema").click();
-    assert.equal(
-      await page
-        .getByRole("radio", { name: "Koyu Tema ön izlemesi", exact: true })
-        .getAttribute("aria-checked"),
-      "true",
-    );
-    await page
-      .getByRole("radio", { name: "Açık Tema ön izlemesi", exact: true })
-      .click();
+    await chosen("Koyu Tema ön izlemesi");
     await page.evaluate(() => {
       window.__settingsOriginalWrite = Storage.prototype.setItem;
       Storage.prototype.setItem = function () {
         throw new DOMException("Synthetic test quota", "QuotaExceededError");
       };
     });
-    await button(page, "Kaydet").click();
-    await page.getByText(/Kaydedilemedi. Önceki tercihin korundu/).waitFor();
+    await look("Açık Tema ön izlemesi").click();
+    const failed = page.getByText(/^Kaydedilemedi\. Önceki tercihin korundu/);
+    await failed.waitFor();
+    await chosen("Koyu Tema ön izlemesi");
     await shot(page, "theme-save-failure-keeps-old-theme");
     await page.evaluate(() => {
       Storage.prototype.setItem = window.__settingsOriginalWrite;
       delete window.__settingsOriginalWrite;
     });
-    await button(page, "Vazgeç").click();
-    await button(page, "Tema").click();
-    assert.equal(
-      await page
-        .getByRole("radio", { name: "Koyu Tema ön izlemesi", exact: true })
-        .getAttribute("aria-checked"),
-      "true",
-    );
-    await page
-      .getByRole("radio", { name: "Sistem temasını izle", exact: true })
-      .click();
-    await button(page, "Kaydet").click();
+    await look("Sistem temasını izle").click();
+    await failed.waitFor({ state: "hidden" });
+    await chosen("Sistem temasını izle");
     checks.push(
-      "settings menu: seven real detail routes, preference-only notifications, three theme previews, cancel/reopen, persistence, storage failure rollback",
+      "settings menu: seven real detail routes, preference-only notifications, three theme previews applied at once, persistence, storage failure rollback",
     );
     await context.close();
   }

@@ -209,14 +209,17 @@ export function Podium({
         );
         const xp = (
           <Txt
-            size={first ? 16 : 14}
+            // Five and six digits still have to fit a small phone's step.
+            size={e.xp >= 100_000 ? 12 : first && e.xp < 10_000 ? 16 : 14}
+            adjustsFontSizeToFit
+            minimumFontScale={0.8}
             weight="semibold"
             color={stacked ? theme.text : metal.ink}
             numberOfLines={1}
             maxFontSizeMultiplier={1.4}
             tabular
           >
-            {e.player.xp.toLocaleString(locale)} XP
+            {e.xp.toLocaleString(locale)} XP
           </Txt>
         );
         return (
@@ -227,7 +230,7 @@ export function Podium({
                 rank: e.rank,
                 name: e.player.name,
                 username: e.player.username,
-                xp: e.player.xp,
+                xp: e.xp,
               })}
               onPress={() => onPlayer(e)}
               style={

@@ -1,3 +1,5 @@
+import { playBank } from "../src/content/play";
+import { journeyQuestion } from "../src/content/puzzles/lookup";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
@@ -130,12 +132,10 @@ test("each broad category completes a scoped round and validates a new versioned
       ),
     );
     assert(
-      s.questionIds.every(
-        (id) => questionById.get(id)!.difficulty === "medium",
-      ),
+      s.questionIds.every((id) => journeyQuestion(id)!.difficulty === "medium"),
     );
     const keys = s.questionIds.flatMap((id) =>
-      selectionConceptKeys(questionById.get(id)!),
+      selectionConceptKeys(journeyQuestion(id)!),
     );
     assert.equal(new Set(keys).size, keys.length);
     const g = complete(s);
@@ -375,7 +375,8 @@ test("Karma never revives an exhausted old broad quota; bank-v1 wording remains 
   assert(assessFreshRound(bank, {}, history).canStart);
   const s = createSession("mixed", undefined, time, { history });
   assert.equal(s.questionIds.length, 10);
-  assert(s.questionIds.every((id) => fresh.some((q) => q.id === id)));
+  const open = unseenQuestionPool(playBank(), history);
+  assert(s.questionIds.every((id) => open.some((q) => q.id === id)));
   const changed = [...bankV1.values()].find(
     (q) => q.text !== questionById.get(q.id)?.question,
   )!;

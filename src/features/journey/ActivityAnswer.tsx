@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Animated, View } from "react-native";
 import { Icon, Tap, Txt, useReducedMotion } from "../../components/ui";
 import type { IconName } from "../../components/ui/primitives";
@@ -14,12 +14,14 @@ import {
   type ActivityQuestion,
   type StageActivity,
 } from "../../domain/journey/activities";
+import { givenTiles, removedOptions } from "../../domain/journey/hints";
 import type { Language } from "../../localization/language";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { homeTile } from "../../theme/palette";
 import { useTheme } from "../../theme/tokens";
 import { useSound } from "../audio/SoundProvider";
 import { AnswerMotion } from "../quiz/AnswerSplash";
+import { Arrive } from "../../components/game/Arrive";
 
 /** One look per activity, shared by the map, the sheet and the question. */
 export const activityLook: Record<
@@ -33,6 +35,7 @@ export const activityLook: Record<
   puzzle: { icon: "link", color: "#0A8F5B", light: "#13AB70" },
   mixed: { icon: "award", color: "#B86800", light: "#D98200" },
 };
+/** The third mistake ends the question, so two are allowed. */
 const TRIES = 3;
 export function ActivityAnswer({
   activity,
@@ -40,6 +43,7 @@ export function ActivityAnswer({
   language,
   chosen,
   disabled,
+  hinted = false,
   onAnswer,
 }: {
   activity: Exclude<Activity, "quiz">;
@@ -47,14 +51,18 @@ export function ActivityAnswer({
   language: Language;
   chosen?: number;
   disabled: boolean;
+  /** Two wrong options gone, or two letters put in place. */
+  hinted?: boolean;
   onAnswer: (option: number) => void;
 }) {
   if (activity === "word")
     return (
-      <LetterPuzzle {...{ question, language, chosen, disabled, onAnswer }} />
+      <LetterPuzzle
+        {...{ question, language, chosen, disabled, hinted, onAnswer }}
+      />
     );
   if (activity === "blank")
-    return <FillBlank {...{ question, chosen, disabled, onAnswer }} />;
+    return <FillBlank {...{ question, chosen, disabled, hinted, onAnswer }} />;
   if (activity === "order")
     return <OrderItems {...{ question, chosen, disabled, onAnswer }} />;
   if (activity === "match")
@@ -70,18 +78,27 @@ function LetterPuzzle({
   language,
   chosen,
   disabled,
+  hinted,
   onAnswer,
 }: Props & { language: Language }) {
   const { t } = useLanguage(),
     { play } = useSound(),
     theme = useTheme(),
     reduced = useReducedMotion();
-  const { answer, tiles } = useMemo(
+  const { answer, tiles, rtl } = useMemo(
     () => letterPuzzle(question, language),
     [question, language],
   );
   const [picked, setPicked] = useState<number[]>([]),
     [tries, setTries] = useState(TRIES);
+  const [given, setGiven] = useState<number[]>([]);
+  if (hinted && !given.length) {
+    const placed = givenTiles({ answer, tiles }, picked);
+    if (placed.length) {
+      setGiven(placed);
+      setPicked(placed);
+    }
+  }
   const [shake] = useState(() => new Animated.Value(0));
   const done = chosen !== undefined;
   const violet = homeTile("violet", theme.dark);
@@ -98,7 +115,7 @@ function LetterPuzzle({
     setTries(left);
     if (!left) return onAnswer((question.correct + 1) % 4);
     play("wrong");
-    const reset = () => setPicked([]);
+    const reset = () => setPicked(given);
     if (reduced) return reset();
     shake.setValue(0);
     Animated.timing(shake, {
@@ -117,6 +134,7 @@ function LetterPuzzle({
         style={{
           alignSelf: "stretch",
           flexDirection: "row",
+          direction: rtl ? "rtl" : "ltr",
           justifyContent: "center",
           gap: 6,
           transform: [
@@ -152,14 +170,19 @@ function LetterPuzzle({
                   : theme.card,
             }}
           >
-            <Txt
-              face="display"
-              size={24}
-              weight="bold"
-              maxFontSizeMultiplier={1.1}
-            >
-              {letter}
-            </Txt>
+            {/* An empty text must not be drawn here: iOS measures it as an "I" of
+                zero width and remembers that, so a real I would stay blank. */}
+            {!!letter && (
+              <Txt
+                face="display"
+                size={24}
+                weight="bold"
+                maxFontSizeMultiplier={1.1}
+                style={{ alignSelf: "stretch", textAlign: "center" }}
+              >
+                {letter}
+              </Txt>
+            )}
           </View>
         ))}
       </Animated.View>
@@ -175,58 +198,44 @@ function LetterPuzzle({
         {tiles.map((letter, i) => {
           const used = picked.includes(i);
           return (
-            <Tap
-              key={i}
-              label={t("activity.word.letter", { letter })}
-              disabled={done || disabled || used}
-              onPress={() => pick(i)}
-              style={{
-                width: 58,
-                height: 58,
-                borderRadius: 18,
-                alignItems: "center",
-                justifyContent: "center",
-                opacity: used || done ? 0.28 : 1,
-                backgroundColor: "#6A48F0",
-                borderBottomWidth: 4,
-                borderColor: "#4527BE",
-              }}
-            >
-              <Txt
-                face="display"
-                size={25}
-                weight="bold"
-                color="#FFFFFF"
-                maxFontSizeMultiplier={1.1}
+            <Arrive key={i} order={i} count={tiles.length}>
+              <Tap
+                label={t("activity.word.letter", { letter })}
+                disabled={done || disabled || used}
+                onPress={() => pick(i)}
+                style={{
+                  width: 58,
+                  height: 58,
+                  borderRadius: 18,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  opacity: used || done ? 0.28 : 1,
+                  backgroundColor: "#6A48F0",
+                  borderBottomWidth: 4,
+                  borderColor: "#4527BE",
+                }}
               >
-                {letter}
-              </Txt>
-            </Tap>
+                <Txt
+                  face="display"
+                  size={25}
+                  weight="bold"
+                  color="#FFFFFF"
+                  maxFontSizeMultiplier={1.1}
+                  style={{ alignSelf: "stretch", textAlign: "center" }}
+                >
+                  {letter}
+                </Txt>
+              </Tap>
+            </Arrive>
           );
         })}
       </View>
       {!done && (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 16 }}>
-          <View
-            accessible
-            accessibilityLabel={t("activity.word.tries", { count: tries })}
-            style={{ flexDirection: "row", gap: 6 }}
-          >
-            {Array.from({ length: TRIES }, (_, i) => (
-              <View
-                key={i}
-                style={{
-                  width: 12,
-                  height: 12,
-                  borderRadius: 6,
-                  backgroundColor: i < tries ? "#F0533F" : theme.track,
-                }}
-              />
-            ))}
-          </View>
+          <Tries count={tries} />
           <Tap
             label={t("activity.word.undo")}
-            disabled={!picked.length || disabled}
+            disabled={picked.length <= given.length || disabled}
             onPress={() => setPicked(picked.slice(0, -1))}
             style={{
               width: 48,
@@ -244,12 +253,13 @@ function LetterPuzzle({
     </View>
   );
 }
-function FillBlank({ question, chosen, disabled, onAnswer }: Props) {
+function FillBlank({ question, chosen, disabled, hinted, onAnswer }: Props) {
   const theme = useTheme(),
     { t } = useLanguage();
   const sentence = blankSentence(question);
   if (!sentence) return null;
   const done = chosen !== undefined;
+  const removed = hinted && !done ? removedOptions(question) : [];
   const shown = done ? question.options[question.correct] : null;
   return (
     <View testID="activity-blank" style={{ gap: 18 }}>
@@ -279,44 +289,47 @@ function FillBlank({ question, chosen, disabled, onAnswer }: Props) {
             wrong = done && chosen === i && !right;
           const tile = homeTile("coral", theme.dark);
           return (
-            <AnswerMotion
-              key={i}
-              tone={right ? "right" : wrong ? "wrong" : null}
-            >
-              <Tap
-                label={`${"ABCD"[i]}. ${option}`}
-                disabled={done || disabled}
-                sound={false}
-                onPress={() => onAnswer(i)}
-                style={{
-                  opacity: done && !right && !wrong ? 0.45 : 1,
-                  minHeight: 52,
-                  paddingHorizontal: 18,
-                  paddingVertical: 12,
-                  borderRadius: 18,
-                  borderWidth: 2,
-                  justifyContent: "center",
-                  borderColor: right
-                    ? theme.success
-                    : wrong
-                      ? theme.danger
-                      : tile.edge,
-                  backgroundColor: right
-                    ? theme.successSurface
-                    : wrong
-                      ? theme.dangerSurface
-                      : tile.fill,
-                }}
-              >
-                <Txt
-                  size={17}
-                  weight="bold"
-                  color={right || wrong ? theme.text : tile.ink}
+            <Arrive key={i} order={i}>
+              <AnswerMotion tone={right ? "right" : wrong ? "wrong" : null}>
+                <Tap
+                  label={`${"ABCD"[i]}. ${option}`}
+                  disabled={done || disabled || removed.includes(i)}
+                  sound={false}
+                  onPress={() => onAnswer(i)}
+                  style={{
+                    opacity: removed.includes(i)
+                      ? 0.18
+                      : done && !right && !wrong
+                        ? 0.45
+                        : 1,
+                    minHeight: 52,
+                    paddingHorizontal: 18,
+                    paddingVertical: 12,
+                    borderRadius: 18,
+                    borderWidth: 2,
+                    justifyContent: "center",
+                    borderColor: right
+                      ? theme.success
+                      : wrong
+                        ? theme.danger
+                        : tile.edge,
+                    backgroundColor: right
+                      ? theme.successSurface
+                      : wrong
+                        ? theme.dangerSurface
+                        : tile.fill,
+                  }}
                 >
-                  {option}
-                </Txt>
-              </Tap>
-            </AnswerMotion>
+                  <Txt
+                    size={17}
+                    weight="bold"
+                    color={right || wrong ? theme.text : tile.ink}
+                  >
+                    {option}
+                  </Txt>
+                </Tap>
+              </AnswerMotion>
+            </Arrive>
           );
         })}
       </View>
@@ -332,78 +345,84 @@ function TrueFalse({ question, chosen, disabled, onAnswer }: Props) {
   const blue = homeTile("blue", theme.dark);
   return (
     <View testID="activity-truefalse" style={{ gap: 16 }}>
-      <AnswerMotion tone={done ? "right" : null}>
-        <View
-          accessible
-          accessibilityLabel={
-            done
-              ? t("activity.correct", {
-                  answer: question.options[question.correct] ?? "",
-                })
-              : question.options[option]
-          }
-          style={{
-            padding: 20,
-            borderRadius: 24,
-            borderWidth: 2,
-            gap: 6,
-            borderColor: done ? theme.success : blue.edge,
-            backgroundColor: done ? theme.successSurface : blue.fill,
-            alignItems: "center",
-          }}
-        >
-          {done && !truth && (
-            <Txt
-              size={16}
-              weight="medium"
-              color={theme.danger}
-              style={{
-                textAlign: "center",
-                textDecorationLine: "line-through",
-              }}
-            >
-              {question.options[option]}
-            </Txt>
-          )}
-          <Txt
-            face="display"
-            size={22}
-            weight="bold"
-            color={done ? theme.success : blue.ink}
-            style={{ textAlign: "center" }}
+      <Arrive order={0}>
+        <AnswerMotion tone={done ? "right" : null}>
+          <View
+            accessible
+            accessibilityLabel={
+              done
+                ? t("activity.correct", {
+                    answer: question.options[question.correct] ?? "",
+                  })
+                : question.options[option]
+            }
+            style={{
+              padding: 20,
+              borderRadius: 24,
+              borderWidth: 2,
+              gap: 6,
+              borderColor: done ? theme.success : blue.edge,
+              backgroundColor: done ? theme.successSurface : blue.fill,
+              alignItems: "center",
+            }}
           >
-            {question.options[done ? question.correct : option]}
-          </Txt>
-        </View>
-      </AnswerMotion>
+            {done && !truth && (
+              <Txt
+                size={16}
+                weight="medium"
+                color={theme.danger}
+                style={{
+                  textAlign: "center",
+                  textDecorationLine: "line-through",
+                }}
+              >
+                {question.options[option]}
+              </Txt>
+            )}
+            <Txt
+              face="display"
+              size={22}
+              weight="bold"
+              color={done ? theme.success : blue.ink}
+              style={{ textAlign: "center" }}
+            >
+              {question.options[done ? question.correct : option]}
+            </Txt>
+          </View>
+        </AnswerMotion>
+      </Arrive>
       <View style={{ flexDirection: "row", gap: 12 }}>
         {([true, false] as const).map((value) => {
           const right = value === truth;
           return (
-            <Tap
-              fill
+            <Arrive
               key={String(value)}
-              label={t(value ? "activity.true" : "activity.false")}
-              disabled={done || disabled}
-              sound={false}
-              onPress={() => onAnswer(trueFalseAnswer(question, value))}
-              style={{
-                minHeight: 92,
-                borderRadius: 24,
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 6,
-                opacity: done && !right ? 0.35 : 1,
-                backgroundColor: value ? "#0A9A63" : "#E8402E",
-                borderBottomWidth: 5,
-                borderColor: value ? "#067046" : "#B22A1B",
-              }}
+              order={value ? 1 : 2}
+              style={{ flex: 1 }}
             >
-              <Icon name={value ? "check" : "x"} size={30} color="#FFFFFF" />
-              <Txt size={18} weight="bold" color="#FFFFFF">
-                {t(value ? "activity.true" : "activity.false")}
-              </Txt>
-            </Tap>
+              <Tap
+                label={t(value ? "activity.true" : "activity.false")}
+                disabled={done || disabled}
+                sound={false}
+                onPress={() => onAnswer(trueFalseAnswer(question, value))}
+                style={{
+                  minHeight: 92,
+                  borderRadius: 24,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 6,
+                  opacity: done && !right ? 0.35 : 1,
+                  backgroundColor: value ? "#0A9A63" : "#E8402E",
+                  borderBottomWidth: 5,
+                  borderColor: value ? "#067046" : "#B22A1B",
+                }}
+              >
+                <Icon name={value ? "check" : "x"} size={30} color="#FFFFFF" />
+                <Txt size={18} weight="bold" color="#FFFFFF">
+                  {t(value ? "activity.true" : "activity.false")}
+                </Txt>
+              </Tap>
+            </Arrive>
           );
         })}
       </View>
@@ -411,27 +430,80 @@ function TrueFalse({ question, chosen, disabled, onAnswer }: Props) {
   );
 }
 
-/** Remaining tries, shared by the puzzles that allow a slip. */
+/**
+ * One circle per allowed mistake, shared by every puzzle that has tries. A
+ * mistake turns its circle into a red cross, and the words say what is left.
+ */
 function Tries({ count }: { count: number }) {
   const { t } = useLanguage(),
-    theme = useTheme();
+    theme = useTheme(),
+    reduced = useReducedMotion();
+  const allowed = TRIES - 1,
+    left = Math.max(0, count - 1),
+    last = !left;
+  const [pop] = useState(() => new Animated.Value(1));
+  useEffect(() => {
+    if (left === allowed || reduced) return;
+    pop.setValue(1.6);
+    Animated.spring(pop, {
+      toValue: 1,
+      friction: 4,
+      useNativeDriver: false,
+    }).start();
+  }, [left, allowed, reduced, pop]);
+  const text = last
+    ? t("activity.tries.last")
+    : t(left === 1 ? "activity.tries.one" : "activity.tries.many", {
+        count: left,
+      });
   return (
     <View
+      testID="activity-tries"
       accessible
-      accessibilityLabel={t("activity.word.tries", { count })}
-      style={{ flexDirection: "row", justifyContent: "center", gap: 6 }}
+      accessibilityLiveRegion="polite"
+      accessibilityLabel={text}
+      style={{
+        alignSelf: "center",
+        flexShrink: 1,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 10,
+        paddingVertical: 8,
+        paddingLeft: 10,
+        paddingRight: 16,
+        borderRadius: 24,
+        borderWidth: 2,
+        borderColor: last ? theme.danger : theme.border,
+        backgroundColor: last ? theme.dangerSurface : theme.card,
+      }}
     >
-      {Array.from({ length: TRIES }, (_, i) => (
-        <View
-          key={i}
-          style={{
-            width: 12,
-            height: 12,
-            borderRadius: 6,
-            backgroundColor: i < count ? "#F0533F" : theme.track,
-          }}
-        />
-      ))}
+      {Array.from({ length: allowed }, (_, i) => {
+        const used = i >= left;
+        return (
+          <Animated.View
+            key={i}
+            style={{
+              width: 28,
+              height: 28,
+              borderRadius: 14,
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: used ? "#E8402E" : "#0A9A63",
+              transform: [{ scale: i === left ? pop : 1 }],
+            }}
+          >
+            <Icon name={used ? "x" : "check"} size={18} color="#FFFFFF" />
+          </Animated.View>
+        );
+      })}
+      <Txt
+        size={15}
+        weight="bold"
+        color={last ? theme.danger : theme.text}
+        style={{ flexShrink: 1 }}
+      >
+        {text}
+      </Txt>
     </View>
   );
 }
@@ -476,9 +548,9 @@ function OrderItems({ question, chosen, disabled, onAnswer }: Props) {
               flexDirection: "row",
               alignItems: "center",
               gap: 12,
-              minHeight: 50,
+              minHeight: 46,
               paddingHorizontal: 12,
-              paddingVertical: 8,
+              paddingVertical: 6,
               borderRadius: 16,
               borderWidth: 2,
               borderStyle: i < settled ? "solid" : "dashed",
@@ -505,17 +577,22 @@ function OrderItems({ question, chosen, disabled, onAnswer }: Props) {
                 {i + 1}
               </Txt>
             </View>
-            <Txt
-              size={16}
-              weight="bold"
-              color={green.ink}
-              accessibilityLabel={
-                i < settled ? item : t("activity.place", { position: i + 1 })
-              }
-              style={{ flex: 1 }}
-            >
-              {i < settled ? item : ""}
-            </Txt>
+            {i < settled ? (
+              <Txt
+                size={16}
+                weight="bold"
+                color={green.ink}
+                style={{ flex: 1 }}
+              >
+                {item}
+              </Txt>
+            ) : (
+              <View
+                accessible
+                accessibilityLabel={t("activity.place", { position: i + 1 })}
+                style={{ flex: 1, height: 24 }}
+              />
+            )}
           </View>
         ))}
       </View>
@@ -532,32 +609,37 @@ function OrderItems({ question, chosen, disabled, onAnswer }: Props) {
             {shown
               .filter((item) => item >= placed)
               .map((item) => (
-                <Tap
+                <Arrive
                   key={item}
-                  label={items[item]!}
-                  disabled={disabled}
-                  sound={false}
-                  onPress={() => tap(item)}
-                  style={{
-                    minHeight: 50,
-                    paddingHorizontal: 16,
-                    paddingVertical: 11,
-                    borderRadius: 18,
-                    borderBottomWidth: 4,
-                    justifyContent: "center",
-                    borderColor: slip === item ? red.edge : "#067046",
-                    backgroundColor: slip === item ? red.fill : "#0A8F5B",
-                  }}
+                  order={shown.indexOf(item)}
+                  count={items.length}
                 >
-                  <Txt
-                    size={16}
-                    weight="bold"
-                    color={slip === item ? red.ink : "#FFFFFF"}
-                    style={{ textAlign: "center" }}
+                  <Tap
+                    label={items[item]!}
+                    disabled={disabled}
+                    sound={false}
+                    onPress={() => tap(item)}
+                    style={{
+                      minHeight: 50,
+                      paddingHorizontal: 16,
+                      paddingVertical: 11,
+                      borderRadius: 18,
+                      borderBottomWidth: 4,
+                      justifyContent: "center",
+                      borderColor: slip === item ? red.edge : "#067046",
+                      backgroundColor: slip === item ? red.fill : "#0A8F5B",
+                    }}
                   >
-                    {items[item]}
-                  </Txt>
-                </Tap>
+                    <Txt
+                      size={16}
+                      weight="bold"
+                      color={slip === item ? red.ink : "#FFFFFF"}
+                      style={{ textAlign: "center" }}
+                    >
+                      {items[item]}
+                    </Txt>
+                  </Tap>
+                </Arrive>
               ))}
           </View>
           <Tries count={tries} />
@@ -620,53 +702,58 @@ function MatchPairs({ question, chosen, disabled, onAnswer }: Props) {
               const tone = homeTile(pairTones[pair % 4]!, theme.dark);
               const text = pairs[pair]![side];
               return (
-                <Tap
+                <Arrive
                   key={pair}
-                  label={
-                    active ? t("activity.match.chosen", { item: text }) : text
-                  }
-                  selected={active}
-                  disabled={matched || disabled}
-                  sound={false}
-                  onPress={() => tap(side, pair)}
-                  style={{
-                    opacity: 1,
-                    height: 72,
-                    paddingHorizontal: 9,
-                    paddingVertical: 6,
-                    borderRadius: 18,
-                    borderWidth: active ? 3 : 2,
-                    alignItems: "center",
-                    justifyContent: "center",
-                    borderColor: matched
-                      ? tone.edge
-                      : wrong
-                        ? red.edge
-                        : active
-                          ? theme.accent
-                          : theme.border,
-                    backgroundColor: matched
-                      ? tone.fill
-                      : wrong
-                        ? red.fill
-                        : active
-                          ? theme.mintSurface
-                          : theme.card,
-                  }}
+                  order={sides[side].indexOf(pair) * 2 + side}
+                  count={pairs.length * 2}
                 >
-                  <Txt
-                    size={side ? 14 : 15}
-                    weight="bold"
-                    color={matched ? tone.ink : wrong ? red.ink : theme.text}
-                    numberOfLines={3}
-                    adjustsFontSizeToFit
-                    minimumFontScale={0.75}
-                    maxFontSizeMultiplier={1.2}
-                    style={{ textAlign: "center" }}
+                  <Tap
+                    label={
+                      active ? t("activity.match.chosen", { item: text }) : text
+                    }
+                    selected={active}
+                    disabled={matched || disabled}
+                    sound={false}
+                    onPress={() => tap(side, pair)}
+                    style={{
+                      opacity: 1,
+                      height: 72,
+                      paddingHorizontal: 9,
+                      paddingVertical: 6,
+                      borderRadius: 18,
+                      borderWidth: active ? 3 : 2,
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderColor: matched
+                        ? tone.edge
+                        : wrong
+                          ? red.edge
+                          : active
+                            ? theme.accent
+                            : theme.border,
+                      backgroundColor: matched
+                        ? tone.fill
+                        : wrong
+                          ? red.fill
+                          : active
+                            ? theme.mintSurface
+                            : theme.card,
+                    }}
                   >
-                    {text}
-                  </Txt>
-                </Tap>
+                    <Txt
+                      size={side ? 14 : 15}
+                      weight="bold"
+                      color={matched ? tone.ink : wrong ? red.ink : theme.text}
+                      numberOfLines={3}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.75}
+                      maxFontSizeMultiplier={1.2}
+                      style={{ textAlign: "center" }}
+                    >
+                      {text}
+                    </Txt>
+                  </Tap>
+                </Arrive>
               );
             })}
           </View>

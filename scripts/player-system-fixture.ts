@@ -7,7 +7,7 @@ import {
   finishSession,
 } from "../src/domain/game/engine";
 import { gameQuestion } from "../src/content/questions/registry";
-import { availableQuestions } from "../src/content/questions";
+import { availableQuestions } from "../src/content/play";
 import { parseData } from "../src/storage/schema";
 const fixture = JSON.parse(
   readFileSync("/tmp/premium-ui-fixture.json", "utf8"),

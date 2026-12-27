@@ -8,10 +8,10 @@ import React, {
 } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AppState, I18nManager, Platform } from "react-native";
+import { reloadAppAsync } from "expo";
 import { getLocales } from "expo-localization";
 import {
   deviceLanguage,
-  arabicEnabled,
   formatLocale,
   isRightToLeft,
   LANGUAGE_STORAGE_KEY,
@@ -77,12 +77,17 @@ export function LanguageProvider({ children }: React.PropsWithChildren) {
     return () => sub.remove();
   }, [manual]);
   useEffect(() => {
-    if (Platform.OS === "web" || !arabicEnabled) return;
-    // Native layout direction is fixed at launch. A phone set to Arabic opens
-    // right to left at once; a manual switch settles at the next launch.
-    I18nManager.allowRTL(true);
-    I18nManager.forceRTL(isRightToLeft(language));
-  }, [language]);
+    if (Platform.OS === "web" || !ready) return;
+    // Native layout direction is fixed at launch and belongs to the chosen
+    // language, not the phone: Turkish on an Arabic phone stays left to right.
+    // With both flags equal the next launch always matches, so this restarts
+    // the app's screens at most once per change of direction.
+    const rightToLeft = isRightToLeft(language);
+    I18nManager.allowRTL(rightToLeft);
+    I18nManager.forceRTL(rightToLeft);
+    if (I18nManager.isRTL !== rightToLeft)
+      void reloadAppAsync("Layout direction").catch(() => undefined);
+  }, [language, ready]);
   useEffect(() => {
     if (Platform.OS === "web") {
       document.documentElement.lang = language;

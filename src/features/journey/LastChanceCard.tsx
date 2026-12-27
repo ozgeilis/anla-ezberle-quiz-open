@@ -5,22 +5,47 @@ import { View } from "react-native";
 import { Button, Icon, Txt } from "../../components/ui";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { actionGradients } from "../../theme/palette";
-import { useAds } from "../ads/AdProvider";
+import { NEXT_AD_WAIT_MS, useAds } from "../ads/AdProvider";
+import { LAST_CHANCE_ADS, lastChanceOffer } from "./lastChanceAds";
 /** Optional and user-started. No ad available means the chance is simply free. */
 export function LastChanceCard() {
   const { t } = useLanguage(),
     router = useRouter(),
     ads = useAds();
   const [message, setMessage] = useState("");
+  const [watched, setWatched] = useState(0),
+    [started, setStarted] = useState(false),
+    [running, setRunning] = useState(false),
+    [waitedOut, setWaitedOut] = useState(false);
+  const left = LAST_CHANCE_ADS - watched;
+  const offer = lastChanceOffer({
+    watched,
+    started,
+    ready: ads.rewardReady,
+    waitedOut: waitedOut || ads.rewardFailed,
+  });
   const prepare = useEffectEvent(() => ads.prepareReward());
   useEffect(() => {
     if (!ads.busy) prepare();
   }, [ads.ready, ads.busy]);
+  useEffect(() => {
+    if (offer !== "loading" || ads.busy) return;
+    const timer = setTimeout(() => setWaitedOut(true), NEXT_AD_WAIT_MS);
+    return () => clearTimeout(timer);
+  }, [offer, ads.busy]);
   const open = async () => {
     setMessage("");
-    const outcome = await ads.showReward();
-    if (outcome === "dismissed") setMessage(t("rescue.dismissed"));
-    else router.push("/last-chance");
+    if (offer === "free") return router.push("/last-chance");
+    // Set first, so the free button never flashes while the next ad loads.
+    setStarted(true);
+    setRunning(true);
+    setWaitedOut(false);
+    const result = await ads.showRewards(left);
+    setRunning(false);
+    setWatched(watched + result.watched);
+    if (result.outcome === "dismissed")
+      return setMessage(t("rescue.dismissed"));
+    router.push("/last-chance");
   };
   return (
     <LinearGradient
@@ -55,13 +80,20 @@ export function LastChanceCard() {
           <Txt size={15} weight="medium" color="#EDE8FF">
             {t("rescue.detail")}
           </Txt>
+          {offer === "watch" && (
+            <Txt size={14} weight="medium" color="#EDE8FF">
+              {t(left === 1 ? "rescue.terms.one" : "rescue.terms", {
+                count: left,
+              })}
+            </Txt>
+          )}
         </View>
       </View>
       <Button
-        title={t(ads.rewardReady ? "rescue.watch" : "rescue.free")}
-        icon={ads.rewardReady ? "play" : undefined}
+        title={t(`rescue.${running ? "loading" : offer}`)}
+        icon={offer === "watch" && !running ? "play" : undefined}
         variant="mustard"
-        disabled={ads.busy}
+        disabled={ads.busy || offer === "loading"}
         onPress={open}
       />
       {!!message && (

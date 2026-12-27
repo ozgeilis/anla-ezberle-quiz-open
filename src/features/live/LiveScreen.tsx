@@ -1,3 +1,5 @@
+import { Arrive } from "../../components/game/Arrive";
+import { MeclisCard } from "../meclis/MeclisCard";
 import { useRoundLanguage } from "../../localization/useRoundLanguage";
 import {
   englishContentReady,
@@ -419,6 +421,7 @@ function LiveController({
             {presentLiveText(language, notice)}
           </Txt>
         )}
+        {!room && <MeclisCard />}
         {!actor ? (
           <Jewel>
             <GameIllustration
@@ -988,65 +991,79 @@ function LiveController({
                         correct = room.review?.correctOptionId === option.id,
                         wrong = !!room.review && chosen && !correct;
                       return (
-                        <Tap
-                          key={`${room.position}:${option.id}`}
-                          label={tr("live.answer.label", {
-                            letter: String.fromCharCode(65 + i),
-                            text: option.text,
-                            chosen: chosen ? tr("live.chosen.suffix") : "",
-                            correct: correct ? tr("live.correct.suffix") : "",
-                          })}
-                          disabled={
-                            live.busy ||
-                            !!room.answer ||
-                            !!live.pending ||
-                            room.phase !== "answer" ||
-                            live.stale ||
-                            live.now >= Date.parse(room.deadline!)
-                          }
-                          selected={chosen}
-                          onPress={() => void live.send(option.id)}
-                          style={{
-                            borderRadius: 20,
-                            overflow: "hidden",
-                            borderWidth: chosen || correct ? 2 : 1,
-                            borderColor: correct
-                              ? theme.success
-                              : wrong
-                                ? theme.danger
-                                : chosen
-                                  ? theme.accent
-                                  : theme.border,
-                            opacity: 1,
-                            boxShadow: shadows.card,
-                          }}
-                        >
-                          <View
+                        <Arrive key={`${room.position}:${option.id}`} order={i}>
+                          <Tap
+                            label={tr("live.answer.label", {
+                              letter: String.fromCharCode(65 + i),
+                              text: option.text,
+                              chosen: chosen ? tr("live.chosen.suffix") : "",
+                              correct: correct ? tr("live.correct.suffix") : "",
+                            })}
+                            disabled={
+                              live.busy ||
+                              !!room.answer ||
+                              !!live.pending ||
+                              room.phase !== "answer" ||
+                              live.stale ||
+                              live.now >= Date.parse(room.deadline!)
+                            }
+                            selected={chosen}
+                            onPress={() => void live.send(option.id)}
                             style={{
-                              padding: 14,
-                              backgroundColor: correct
+                              borderRadius: 20,
+                              overflow: "hidden",
+                              borderWidth: chosen || correct ? 2 : 1,
+                              borderColor: correct
                                 ? theme.success
                                 : wrong
-                                  ? theme.dangerSurface
-                                  : theme.card,
-                              minHeight: 64,
-                              flexDirection: "row",
-                              alignItems: "center",
-                              gap: 13,
+                                  ? theme.danger
+                                  : chosen
+                                    ? theme.accent
+                                    : theme.border,
+                              opacity: 1,
+                              boxShadow: shadows.card,
                             }}
                           >
                             <View
                               style={{
-                                width: 34,
-                                height: 34,
-                                borderRadius: 17,
-                                alignItems: "center",
-                                justifyContent: "center",
+                                padding: 14,
                                 backgroundColor: correct
                                   ? theme.success
-                                  : theme.panel,
+                                  : wrong
+                                    ? theme.dangerSurface
+                                    : theme.card,
+                                minHeight: 64,
+                                flexDirection: "row",
+                                alignItems: "center",
+                                gap: 13,
                               }}
                             >
+                              <View
+                                style={{
+                                  width: 34,
+                                  height: 34,
+                                  borderRadius: 17,
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  backgroundColor: correct
+                                    ? theme.success
+                                    : theme.panel,
+                                }}
+                              >
+                                <Txt
+                                  color={
+                                    correct
+                                      ? theme.dark
+                                        ? c.navy
+                                        : c.white
+                                      : theme.text
+                                  }
+                                  size={14}
+                                  weight="heavy"
+                                >
+                                  {String.fromCharCode(65 + i)}
+                                </Txt>
+                              </View>
                               <Txt
                                 color={
                                   correct
@@ -1055,46 +1072,33 @@ function LiveController({
                                       : c.white
                                     : theme.text
                                 }
-                                size={14}
-                                weight="heavy"
+                                weight="bold"
+                                size={15}
+                                style={{ flex: 1 }}
                               >
-                                {String.fromCharCode(65 + i)}
+                                {option.text}
                               </Txt>
+                              {(correct || chosen) && (
+                                <Icon
+                                  name={
+                                    correct
+                                      ? "check-circle"
+                                      : wrong
+                                        ? "x-circle"
+                                        : "lock"
+                                  }
+                                  color={
+                                    correct
+                                      ? theme.dark
+                                        ? c.navy
+                                        : c.white
+                                      : theme.text
+                                  }
+                                />
+                              )}
                             </View>
-                            <Txt
-                              color={
-                                correct
-                                  ? theme.dark
-                                    ? c.navy
-                                    : c.white
-                                  : theme.text
-                              }
-                              weight="bold"
-                              size={15}
-                              style={{ flex: 1 }}
-                            >
-                              {option.text}
-                            </Txt>
-                            {(correct || chosen) && (
-                              <Icon
-                                name={
-                                  correct
-                                    ? "check-circle"
-                                    : wrong
-                                      ? "x-circle"
-                                      : "lock"
-                                }
-                                color={
-                                  correct
-                                    ? theme.dark
-                                      ? c.navy
-                                      : c.white
-                                    : theme.text
-                                }
-                              />
-                            )}
-                          </View>
-                        </Tap>
+                          </Tap>
+                        </Arrive>
                       );
                     })}
                   </View>

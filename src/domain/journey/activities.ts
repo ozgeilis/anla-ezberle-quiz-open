@@ -32,6 +32,14 @@ const LETTERS = /^\p{L}{3,9}$/u;
 const isLetter = (value: string | undefined) => !!value && /\p{L}/u.test(value);
 export const wordEligible = (q: ActivityQuestion) =>
   LETTERS.test(q.options[q.correct] ?? "");
+/** An option as written, and as it reads inside a sentence (Turkish or English). */
+const spellings = (option: string) => {
+  const first = option.charAt(0),
+    rest = option.slice(1);
+  const lower =
+    first === "İ" ? ["i"] : first === "I" ? ["ı", "i"] : [first.toLowerCase()];
+  return [...new Set([option, ...lower.map((letter) => letter + rest)])];
+};
 /** A sourced explanation sentence that names the answer and no other option. */
 export function blankSentence(q: ActivityQuestion) {
   const answer = q.options[q.correct] ?? "";
@@ -40,12 +48,15 @@ export function blankSentence(q: ActivityQuestion) {
     if (sentence.length > 170 || sentence.length < answer.length + 15) continue;
     if (q.options.some((o, i) => i !== q.correct && sentence.includes(o)))
       continue;
-    const at = sentence.indexOf(answer);
+    const found = spellings(answer).flatMap((form) => {
+      const first = sentence.indexOf(form);
+      return first < 0 ? [] : [first, sentence.indexOf(form, first + 1)];
+    });
+    const at = Math.max(...found);
     if (
-      at < 0 ||
+      found.filter((index) => index >= 0).length !== 1 ||
       isLetter(sentence[at - 1]) ||
-      isLetter(sentence[at + answer.length]) ||
-      sentence.indexOf(answer, at + 1) >= 0
+      isLetter(sentence[at + answer.length])
     )
       continue;
     return {
@@ -73,7 +84,8 @@ export function questionActivity(
     stage === "mixed"
       ? (["quiz", "truefalse", "word", "blank"] as const)[index % 4]!
       : stage === "puzzle"
-        ? "word"
+        ? // Only rounds saved before these stages became puzzles alone.
+          "word"
         : stage;
   if (wanted === "word" && !wordEligible(q)) return "quiz";
   if (wanted === "blank" && !blankSentence(q)) return "quiz";
@@ -113,22 +125,32 @@ export function trueFalseAnswer(q: ActivityQuestion, saysTrue: boolean) {
 }
 /** Explicit Turkish casing: engines differ in locale support. */
 export function upper(text: string, language: Language) {
-  return language === "tr"
+  return language === "tr" || language === "az"
     ? text.replace(/i/g, "İ").replace(/ı/g, "I").toUpperCase()
     : text.toUpperCase();
 }
 export interface LetterPuzzle {
   answer: string[];
   tiles: string[];
+  /** Arabic words fill from the right, whatever the screen's language is. */
+  rtl: boolean;
 }
+const ARABIC_LETTERS = /[\u0600-\u06ff]/u;
 export function letterPuzzle(
   q: ActivityQuestion,
   language: Language,
 ): LetterPuzzle {
   const answer = [...upper(q.options[q.correct] ?? "", language)];
-  const pool = { tr: "AEİILNRKSMTU", en: "AEIOLNRKSMTU", ar: "ابترسلمنويهد" }[
-    language
-  ];
+  // Easy questions have no Arabic yet, so an Arabic screen can ask for a Latin
+  // word: the extra tiles must come from the same alphabet as the answer.
+  const rtl = ARABIC_LETTERS.test(answer.join(""));
+  const pool = rtl
+    ? "ابترسلمنويهد"
+    : language === "tr"
+      ? "AEİILNRKSMTU"
+      : language === "az"
+        ? "AƏİILNRDSMTB"
+        : "AEIOLNRKSMTU";
   let seed = hashText(`word:${q.id}`);
   const next = (limit: number) => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -142,5 +164,5 @@ export function letterPuzzle(
     const j = next(i + 1);
     [tiles[i], tiles[j]] = [tiles[j]!, tiles[i]!];
   }
-  return { answer, tiles };
+  return { answer, tiles, rtl };
 }

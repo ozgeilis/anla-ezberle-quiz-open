@@ -15,7 +15,12 @@ const { chromium } = require(
 const origin = process.env.SETTINGS_ORIGIN ?? "http://127.0.0.1:8117";
 const root = "artifacts/leaderboard-ui/journey";
 await mkdir(root, { recursive: true });
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.SETTINGS_BROWSER_CHANNEL
+    ? { channel: process.env.SETTINGS_BROWSER_CHANNEL }
+    : {}),
+});
 const checks = [];
 let last;
 async function shot(page, name) {

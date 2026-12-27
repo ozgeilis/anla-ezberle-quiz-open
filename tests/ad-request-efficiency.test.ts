@@ -46,7 +46,7 @@ function driver() {
 }
 
 for (const platform of ["ios", "android"])
-  test(`${platform} requests an interstitial only before every second round`, () => {
+  test(`${platform} requests an interstitial only before every third round`, () => {
     for (let completed = 0; completed < 8; completed++) {
       const wants = nextRoundMayShowInterstitial(platform, true, completed);
       const shows = canOfferInterstitial({

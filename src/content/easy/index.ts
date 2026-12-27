@@ -1,4 +1,5 @@
 import type { CategoryId, Question } from "../questions/model";
+import { isRetired } from "../retired";
 import rows from "./easy-v1.json";
 
 /** Short, everyday questions kept outside the 3,000-question bank. */
@@ -10,7 +11,8 @@ export interface EasyQuestion extends Question {
   };
 }
 const option = (text: string, i: number) => ({ id: `o${i + 1}`, text });
-export const easyQuestions: readonly EasyQuestion[] = rows.map((row) => {
+/** Every row ever released, so saved games keep their questions. */
+const released: readonly EasyQuestion[] = rows.map((row) => {
   const [question, explanation, ...options] = row.tr as string[];
   const [enQuestion, enExplanation, ...enOptions] = row.en as string[];
   return {
@@ -45,7 +47,10 @@ export const easyQuestions: readonly EasyQuestion[] = rows.map((row) => {
   };
 });
 export const easyById: ReadonlyMap<string, EasyQuestion> = new Map(
-  easyQuestions.map((q) => [q.id, q]),
+  released.map((q) => [q.id, q]),
+);
+export const easyQuestions: readonly EasyQuestion[] = released.filter(
+  (q) => !isRetired(q.id),
 );
 export const isEasyQuestion = (id: string) => id.startsWith("ez-");
 const joined = new WeakMap<readonly Question[], readonly Question[]>();

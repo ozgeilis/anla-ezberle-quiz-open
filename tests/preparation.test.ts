@@ -1,3 +1,4 @@
+import { journeyQuestion } from "../src/content/puzzles/lookup";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
@@ -50,7 +51,8 @@ test("both entry orders require two explicit choices, allow changes and handle i
     false, // Selecting two subjects simultaneously is invalid.
   );
   assert.equal(
-    preparationStatus(bank, { ...a, category: "mixed", topic: undefined }).canStart,
+    preparationStatus(bank, { ...a, category: "mixed", topic: undefined })
+      .canStart,
     true, // The visible Karma control explicitly clears the old topic.
   );
   assert.equal(
@@ -113,9 +115,7 @@ test("v14 preparation and actual selection agree for every category/difficulty a
           { channel: "prototype", difficulty, random: random(seed) },
         );
         assert.equal(session.bankVersion, 74);
-        independent(
-          session.questionIds.map((id) => bank.find((q) => q.id === id)!),
-        );
+        independent(session.questionIds.map((id) => journeyQuestion(id)!));
       }
     }
   }

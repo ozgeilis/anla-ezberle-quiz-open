@@ -1,3 +1,4 @@
+import { journeyQuestion } from "../src/content/puzzles/lookup";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
@@ -110,7 +111,7 @@ test("new mixed, daily and category rounds display v74, finish and restore with 
     assert.equal(session.bankVersion, 74);
     for (let i = 0; i < 10; i++) {
       const view = gameQuestion(session, session.questionIds[i]!)!;
-      const source = questions.find((q) => q.id === view.id)!;
+      const source = journeyQuestion(view.id)!;
       assert.equal(view.text, source.question);
       assert.equal(
         view.options[view.correct],
@@ -122,9 +123,9 @@ test("new mixed, daily and category rounds display v74, finish and restore with 
     }
     const record = finishSession(session);
     assert.equal(stats(record).score, 1000);
-      assert(!validRecord({ ...record, bankVersion: 75 }));
-      if (record.playCategory)
-        assert(!validRecord({ ...record, playCategoryVersion: 1 }));
+    assert(!validRecord({ ...record, bankVersion: 75 }));
+    if (record.playCategory)
+      assert(!validRecord({ ...record, playCategoryVersion: 1 }));
     const restored = parseData(
       JSON.stringify({ ...emptyData(), games: [record] }),
     );

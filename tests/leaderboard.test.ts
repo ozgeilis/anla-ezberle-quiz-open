@@ -6,6 +6,7 @@ import type { LeaderboardEntry } from "../src/features/online/types";
 const entry = (id: string, rank: number, xp = 0): LeaderboardEntry => ({
   rank,
   games: 1,
+  xp,
   player: { id, username: id, name: id, avatar: 0, xp, level: 1 },
 });
 test("global participation does not override visibility and zero-XP completed games qualify", () => {
