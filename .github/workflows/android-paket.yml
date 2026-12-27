@@ -1,0 +1,79 @@
+name: Android 0.2.2 imzasiz paket
+# Store bundle without a store signature: the owner's Mac signs it with the
+# upload key, which never leaves her computer. Without the two repository
+# secrets this only proves that the build works; it is not a usable package.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ci/android-paket-022]
+permissions:
+  contents: write
+env:
+  EXPO_NO_DOTENV: "1"
+  EXPO_NO_TELEMETRY: "1"
+  EXPO_PUBLIC_SUPABASE_URL: https://mqyuihiobkomjfipxehj.supabase.co
+  EAS_BUILD_PLATFORM: android
+  EAS_BUILD_PROFILE: android-production
+  VERSION_CODE: "13"
+jobs:
+  android:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 11.25.0
+      - run: pnpm install --frozen-lockfile
+      - name: Same settings as the android-production profile
+        env:
+          FIREBASE: ${{ secrets.ANDROID_GOOGLE_SERVICES }}
+          CLIENT_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          node -e '
+            const b = require("./eas.json").build;
+            const env = { ...b.production.env, ...b["android-production"].env };
+            for (const [k, v] of Object.entries(env)) console.log(k + "=" + v);
+          ' >> "$GITHUB_ENV"
+          F="$RUNNER_TEMP/google-services.json"
+          if [ -n "$FIREBASE" ] && [ -n "$CLIENT_KEY" ]; then
+            printf '%s' "$FIREBASE" > "$F"; REAL=1
+          else
+            echo '{"project_info":{"project_number":"123456789012","project_id":"made-up-for-ci"},"client":[{"client_info":{"mobilesdk_app_id":"1:123456789012:android:0123456789abcdef","android_client_info":{"package_name":"com.kovynelstudio.anlaezberle"}},"api_key":[{"current_key":"made-up-for-ci"}]}],"configuration_version":"1"}' > "$F"
+            CLIENT_KEY=sb_publishable_ci_fixture_only; REAL=0
+          fi
+          { echo "GOOGLE_SERVICES_JSON=$F"; echo "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$CLIENT_KEY"; echo "REAL=$REAL"; } >> "$GITHUB_ENV"
+          echo "real values: $REAL"
+      - name: Bundle
+        env:
+          NODE_ENV: production
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          pnpm exec expo prebuild --platform android --no-install
+          sed -i "s/versionCode [0-9]*/versionCode $VERSION_CODE/" android/app/build.gradle
+          grep -nE "versionCode|versionName|applicationId|google-services" android/app/build.gradle
+          cd android && ./gradlew :app:bundleRelease --no-daemon --console=plain > "$RUNNER_TEMP/gradle.log" 2>&1 \
+            || { grep -nE "error|FAILED|What went wrong" -A6 "$RUNNER_TEMP/gradle.log" | tail -60; exit 1; }
+          tail -5 "$RUNNER_TEMP/gradle.log"
+      - name: Check and hand over
+        run: |
+          mkdir "$RUNNER_TEMP/paket" && cd "$RUNNER_TEMP/paket"
+          cp "$GITHUB_WORKSPACE"/android/app/build/outputs/bundle/release/app-release.aab imzasiz.aab
+          zip -qd imzasiz.aab "META-INF/*.SF" "META-INF/*.RSA" "META-INF/*.DSA" "META-INF/MANIFEST.MF" || true
+          unzip -l imzasiz.aab | grep -E "base/lib/[^/]+/libhermes|META-INF|index.android.bundle|dex/"
+          unzip -p imzasiz.aab base/assets/app.config | node -e 'const c=JSON.parse(require("fs").readFileSync(0));console.log(c.version,c.extra.ads.mode,c.extra.ads.androidUnits)'
+          unzip -p imzasiz.aab base/manifest/AndroidManifest.xml | strings | grep -iE "permission\.|AD_ID|ADSERVICES" | sort -u
+          unzip -p imzasiz.aab base/assets/index.android.bundle > "$RUNNER_TEMP/js"
+          (cd "$GITHUB_WORKSPACE" && node scripts/verify-native-client-config.mjs "$RUNNER_TEMP/js")
+          sha256sum imzasiz.aab | cut -d" " -f1 | tee sha256.txt; ls -la
+          if [ "$REAL" != 1 ]; then echo "Trial build only; nothing handed over."; exit 0; fi
+          split -b 40m imzasiz.aab imzasiz.aab. && rm imzasiz.aab
+          git init -q && git config user.name ci && git config user.email ci@example.invalid
+          git add . && git commit -qm "Unsigned Android bundle from run $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/gecici/android-paket-022
