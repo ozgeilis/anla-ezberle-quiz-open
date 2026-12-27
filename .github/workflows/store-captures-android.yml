@@ -93,7 +93,8 @@ jobs:
             $TOOLS/yerel-cekim.sh android "$1" emulator-5554 "$RUNNER_TEMP/akis" "$RUNNER_TEMP/ham"
           }
           adb shell monkey -p com.kovynelstudio.anlaezberle 1 > /dev/null; sleep 20
-          one play-telefon 1080x1956 380
+          one play-tablet-7 1080x1920 288
+          one play-tablet-10 1440x2560 288
           grep -c . "$RUNNER_TEMP/sunucu.log"; tail -5 "$RUNNER_TEMP/sunucu.log"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
@@ -108,4 +109,4 @@ jobs:
           for d in ham; do [ -d "$d" ] && cp -R "$d"/. paket/; done
           rm -rf paket/gunluk; find paket -type f ! -name "*.png" -delete
           cd paket && git init -q && git add -A && git -c user.name=ci -c user.email=ci@example.invalid commit -qm "Raw store captures from run $GITHUB_RUN_ID"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/gecici/android-022
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/gecici/android-tablet-022
