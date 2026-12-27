@@ -107,9 +107,7 @@ for (const language of ["tr", "en"] as const) {
     "- waitForAnimationToEnd:\n    timeout: 6000",
     // iOS may offer to keep the password a moment after signing in.
     ...(platform === "ios"
-      ? [
-          `- tapOn:\n    text: "Not Now|Şimdi Değil|Sonra"\n    optional: true`,
-        ]
+      ? [`- tapOn:\n    text: "Not Now|Şimdi Değil|Sonra"\n    optional: true`]
       : []),
     shot("giris-sonrasi"),
     go("/journey"),
