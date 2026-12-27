@@ -41,6 +41,16 @@ jobs:
             for (const [k, v] of Object.entries(env)) console.log(k + "=" + v);
           ' >> "$GITHUB_ENV"
           F="$RUNNER_TEMP/google-services.json"
+          # The two values may have been pasted into each other's field.
+          if [[ "$FIREBASE" == sb_publishable_* && "$CLIENT_KEY" == *project_info* ]]; then
+            T=$FIREBASE; FIREBASE=$CLIENT_KEY; CLIENT_KEY=$T; echo "swapped"
+          fi
+          kind() { case "$1" in "") echo empty;; sb_publishable_*) echo key;; *project_info*) echo firebase;; *) echo other;; esac; }
+          echo "KIND first=$(kind "$FIREBASE") second=$(kind "$CLIENT_KEY")"
+          [ "$(kind "$FIREBASE")" = firebase ] && [ "$(kind "$CLIENT_KEY")" = key ]
+          # Hide the single values too, not only the whole pasted text.
+          printf '%s' "$FIREBASE" | node -e 'const c=JSON.parse(require("fs").readFileSync(0));for(const x of c.client)for(const k of x.api_key??[])console.log("::add-mask::"+k.current_key)'
+          echo "::add-mask::$CLIENT_KEY"
           if [ -n "$FIREBASE" ] && [ -n "$CLIENT_KEY" ]; then
             printf '%s' "$FIREBASE" > "$F"; REAL=1
           else
