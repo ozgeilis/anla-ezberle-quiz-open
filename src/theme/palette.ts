@@ -107,6 +107,7 @@ export const actionGradients = {
   coral: ["#FF7A5C", "#E8402E"],
   sun: ["#FFD450", "#FFAE17"],
   violet: ["#7D5CFF", "#5231D6"],
+  leaf: ["#18AE60", "#08873F"],
 } as const;
 /** Saturated tiles for the home actions; ink stays AA on its own fill. */
 export function homeTile(

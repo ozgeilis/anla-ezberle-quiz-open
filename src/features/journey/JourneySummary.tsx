@@ -71,6 +71,8 @@ export function JourneySummary({ hero = false }: { hero?: boolean }) {
         title={t("journey.continue")}
         trailing="arrow-right"
         variant={hero ? "coral" : "green"}
+        // The road stays the first thing to press, above Quick Play.
+        style={hero ? { minHeight: 64, justifyContent: "center" } : undefined}
         onPress={() => router.push("/journey")}
       />
       {!hero && (
