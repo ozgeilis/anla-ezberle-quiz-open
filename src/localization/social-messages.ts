@@ -55,9 +55,7 @@ export const socialMessages = {
     "challenge.status.accepted": "Davet kabul edildi",
     "challenge.status.declined": "Davet reddedildi",
     "challenge.status.cancelled": "Davet iptal edildi",
-    "inbox.detail.playerProfile": "Oyuncu Profili",
     "inbox.detail.duelInvite": "Düello daveti",
-    "inbox.detail.back": "Bildirime Dön",
     "inbox.detail.loading": "Ayrıntılar yükleniyor…",
     "inbox.detail.friendMissing":
       "Arkadaşlık kaydı artık bulunamıyor veya bu hesaba açık değil. Bu bildirimden işlem yapılamaz.",
@@ -168,9 +166,7 @@ export const socialMessages = {
     "challenge.status.accepted": "Invitation accepted",
     "challenge.status.declined": "Invitation declined",
     "challenge.status.cancelled": "Invitation cancelled",
-    "inbox.detail.playerProfile": "Player Profile",
     "inbox.detail.duelInvite": "Duel Invitation",
-    "inbox.detail.back": "Back to Notification",
     "inbox.detail.loading": "Loading details…",
     "inbox.detail.friendMissing":
       "The friendship record no longer exists or is not accessible to this account. No action can be taken from this notification.",

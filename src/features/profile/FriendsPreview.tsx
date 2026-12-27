@@ -6,11 +6,12 @@ import { Avatar } from "../../components/game/Artwork";
 import { Icon, Tap, TextAction, Txt } from "../../components/ui";
 import { homeTile } from "../../theme/palette";
 import { useTheme } from "../../theme/tokens";
-import { rememberPlayer } from "../online/seen-players";
+import { useOpenPlayer } from "../online/useOpenPlayer";
 import { useProfileFriends } from "./useProfileFriends";
 export function FriendsPreview() {
   const { t: tr } = useLanguage();
   const router = useRouter();
+  const openPlayer = useOpenPlayer();
   const { friends, loading, error, signedIn } = useProfileFriends(),
     t = useTheme();
   const tile = homeTile("blue", t.dark);
@@ -66,13 +67,7 @@ export function FriendsPreview() {
             <Tap
               key={f.id}
               label={tr("players.open", { name: f.player!.name })}
-              onPress={() => {
-                rememberPlayer(f.player!);
-                router.push({
-                  pathname: "/online/player/[id]",
-                  params: { id: f.player!.id },
-                });
-              }}
+              onPress={() => openPlayer(f.player!)}
               style={{ width: 64, alignItems: "center", gap: 6 }}
             >
               <Avatar variant={f.player!.avatar} size={48} />

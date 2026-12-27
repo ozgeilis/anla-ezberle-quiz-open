@@ -115,7 +115,10 @@ export function PlayerProfileScreen({ playerId }: { playerId: string }) {
   const inbox = useInbox();
   const page = usePlayerPage(playerId);
   const { actor, player, friendship, standing } = page;
-  const friend = useFriendAction(actor, page.reload);
+  const friend = useFriendAction(actor, () => {
+    page.reload();
+    void inbox.refresh();
+  });
   const [removing, setRemoving] = useState(false);
   const back = () =>
     router.canGoBack() ? router.back() : router.replace("/online/players");

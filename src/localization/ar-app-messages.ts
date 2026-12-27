@@ -255,9 +255,7 @@ export const arabicAppMessages: Partial<Record<MessageKey, string>> = {
   "inbox.time.minutes": "{count} د",
   "inbox.time.hours": "{count} س",
   "inbox.time.days": "{count} يوم",
-  "inbox.detail.playerProfile": "ملف اللاعب",
   "inbox.detail.duelInvite": "دعوة إلى مبارزة",
-  "inbox.detail.back": "العودة إلى الإشعار",
   "inbox.detail.loading": "جارٍ تحميل التفاصيل…",
   "inbox.detail.friendMissing":
     "لم يعد سجل الصداقة موجودًا أو لا يمكن لهذا الحساب الوصول إليه. لا يمكن اتخاذ إجراء من هذا الإشعار.",

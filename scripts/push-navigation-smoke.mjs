@@ -23,7 +23,7 @@ const browser = await chromium.launch({
 });
 await mkdir(output, { recursive: true });
 try {
-  for (const source of ["inbox", "room", "foreign"]) {
+  for (const source of ["inbox", "friend", "room", "foreign"]) {
     const context = await browser.newContext({
         locale: "tr-TR",
       viewport: { width: 390, height: 844 },
@@ -31,13 +31,35 @@ try {
     });
     const fixture = setup();
     fixture.state.username = "ayse_34";
+    if (source === "friend")
+      fixture.state.notifications = [
+        {
+          id,
+          kind: "friend_request",
+          referenceId: "ci-friend",
+          createdAt: "2026-10-22T10:00:00Z",
+          read: false,
+        },
+      ];
     await fixture.install(context);
     let targetCalls = 0;
     await context.route(
       "http://127.0.0.1:55431/rest/v1/rpc/push_settings",
       async (route) => {
-        if (route.request().postDataJSON()?.operation !== "target")
-          return route.fallback();
+        const { operation } = route.request().postDataJSON() ?? {};
+        if (source === "friend" && operation === "notification")
+          return route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify({
+              id,
+              kind: "friend_request",
+              referenceId: "ci-friend",
+              createdAt: new Date().toISOString(),
+              read: false,
+            }),
+          });
+        if (operation !== "target") return route.fallback();
         targetCalls++;
         // Failed and malformed responses must both use an internal, source-specific fallback.
         return route.fulfill({
@@ -85,6 +107,26 @@ try {
         "Foreign account notification never queries a target",
       );
       assert.equal(new URL(page.url()).pathname, "/settings");
+    } else if (source === "friend") {
+      // News about a friend lands on that player's own page, ready to answer.
+      await page.waitForURL((url) =>
+        url.pathname.startsWith("/online/player/"),
+      );
+      await page.getByTestId("player-page").waitFor();
+      await page.getByText("@deniz_bilgi", { exact: true }).waitFor();
+      await page.screenshot({ path: join(output, "friend-request.png") });
+      await page.getByRole("button", { name: "Kabul Et", exact: true }).click();
+      await page
+        .getByText("Arkadaşlık isteği kabul edildi.", { exact: true })
+        .waitFor();
+      assert.equal(fixture.state.friendState, "accepted");
+      // The notification list opens the same page.
+      await page.goto(origin + "/online/inbox", { waitUntil: "networkidle" });
+      await page.getByText("Deniz", { exact: false }).first().click();
+      await page.waitForURL((url) =>
+        url.pathname.startsWith("/online/player/"),
+      );
+      await page.getByTestId("player-page").waitFor();
     } else {
       const expected =
         source === "room" ? "/live" : "/online/notification/" + id;

@@ -15,6 +15,7 @@ import { useOnlineAuth } from "./OnlineProvider";
 import { rememberPlayer } from "./seen-players";
 import type { Friendship, SocialPlayer } from "./types";
 import { useFriendAction } from "./useFriendAction";
+import { useOpenPlayer } from "./useOpenPlayer";
 import { searchUsername } from "./usernames";
 
 export function PlayersScreen() {
@@ -97,13 +98,7 @@ function Players() {
     }, []),
   );
   const friend = useFriendAction(actor, () => setRevision((n) => n + 1));
-  const open = (player: SocialPlayer) => {
-    rememberPlayer(player);
-    router.push({
-      pathname: "/online/player/[id]",
-      params: { id: player.id },
-    });
-  };
+  const open = useOpenPlayer();
   const requests = friends.filter((f) => f.state === "pending" && f.incoming);
   const accepted = friends.filter((f) => f.state === "accepted");
   const sent = friends.filter((f) => f.state === "pending" && !f.incoming);

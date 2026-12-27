@@ -1046,9 +1046,7 @@ export const azerbaijaniMessages: Partial<Record<MessageKey, string>> = {
   "inbox.time.minutes": "{count} dəq",
   "inbox.time.hours": "{count} saat",
   "inbox.time.days": "{count} gün",
-  "inbox.detail.playerProfile": "Oyunçu Profili",
   "inbox.detail.duelInvite": "Duel dəvəti",
-  "inbox.detail.back": "Bildirişə Qayıt",
   "inbox.detail.loading": "Təfərrüatlar yüklənir…",
   "inbox.detail.friendMissing":
     "Dostluq qeydi artıq tapılmır və ya bu hesaba açıq deyil. Bu bildirişdən əməliyyat aparmaq olmur.",
