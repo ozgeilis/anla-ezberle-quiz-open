@@ -1,13 +1,6 @@
 export type Language = "tr" | "en" | "az" | "ar";
 export const LANGUAGE_STORAGE_KEY = "islami-quiz-language-v1";
-/**
- * Arabic is offered only in builds that ask for it. Until every question and
- * screen is translated and reviewed, Arabic phones keep getting English.
- */
-export const arabicEnabled = process.env.EXPO_PUBLIC_ARABIC === "preview";
-export const languages: readonly Language[] = arabicEnabled
-  ? ["tr", "en", "az", "ar"]
-  : ["tr", "en", "az"];
+export const languages: readonly Language[] = ["tr", "en", "az", "ar"];
 
 export function isLanguage(value: unknown): value is Language {
   return languages.some((language) => language === value);
@@ -36,7 +29,5 @@ export const formatLocale: Record<Language, string> = {
  */
 export const serverLanguage = (language: Language): "tr" | "en" =>
   language === "tr" || language === "az" ? "tr" : "en";
-/** Notifications and e-mails are also written in Azerbaijani. */
-export type MessageLanguage = "tr" | "en" | "az";
-export const messageLanguage = (language: Language): MessageLanguage =>
-  language === "az" ? "az" : serverLanguage(language);
+/** Notifications and e-mails are written in every language of the app. */
+export type MessageLanguage = Language;

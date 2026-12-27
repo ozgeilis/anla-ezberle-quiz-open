@@ -4,13 +4,14 @@ import {
   notificationCopyFor,
   presentSocialText,
 } from "../../localization/social-presentation";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { View, useWindowDimensions } from "react-native";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import { Button, Card, Icon, Page, TextAction, Txt } from "../../components/ui";
 import { useTheme } from "../../theme/tokens";
 import { useOnlineAuth } from "./OnlineProvider";
 import { useInbox } from "./InboxProvider";
+import { useOpenPlayer } from "./useOpenPlayer";
 import { NotificationDetail } from "./NotificationDetail";
 import { newestFirst, type InboxSelection } from "./notifications";
 import { NotificationCard } from "./notification-cards/NotificationCard";
@@ -59,6 +60,10 @@ function NotificationList({ invitations }: { invitations: boolean }) {
     .sort()
     .join(",");
   const friends = useInboxFriends(actor, references);
+  const openPlayer = useOpenPlayer();
+  // A request may have been answered on the player's own page.
+  const { reload } = friends;
+  useFocusEffect(useCallback(() => reload(), [reload]));
   useEffect(() => {
     alive.current = true;
     const timer = setInterval(() => setNow(Date.now()), 1000);
@@ -221,7 +226,11 @@ function NotificationList({ invitations }: { invitations: boolean }) {
                       time={time}
                       unread={!n.read}
                       busy={friends.busy || friends.loading}
-                      onOpen={onOpen}
+                      onOpen={() => {
+                        if (!friend?.player) return onOpen();
+                        if (!n.read) void inbox.read(n.id);
+                        openPlayer(friend.player);
+                      }}
                       onReply={async (accept) => {
                         if (!friend) return;
                         const saved = await friends.reply(friend, accept);

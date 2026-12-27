@@ -4,18 +4,16 @@ import {
   localizedChallengeStatus,
   presentSocialText,
 } from "../../localization/social-presentation";
-import { PlayerSafetyActions } from "./safety/PlayerSafetyActions";
 import { replyFriendRequest } from "./friendRequests";
-import { getLevelFromXp } from "../../domain/scoring/levels";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
 import { Avatar } from "../../components/game/Artwork";
 import { Button, Dialog, TextAction, Txt } from "../../components/ui";
 import { useTheme } from "../../theme/tokens";
-import { PublicAchievements } from "../achievements/PublicAchievements";
 import { useOnlineAuth } from "./OnlineProvider";
 import { useInbox } from "./InboxProvider";
+import { useOpenPlayer } from "./useOpenPlayer";
 import { onlineMessage, onlineRequest } from "./client";
 import { challengeStatus, InboxSelection } from "./notifications";
 import type { Friendship, OnlineMatch } from "./types";
@@ -34,6 +32,7 @@ export function NotificationDetail({
     theme = useTheme();
   const actor = session?.user.id;
   const read = inbox.read;
+  const openPlayer = useOpenPlayer();
   const n = selection.kind === "notification" ? selection.notification : null;
   const friendKind =
     n?.kind === "friend_request" || n?.kind === "friend_accepted";
@@ -51,7 +50,6 @@ export function NotificationDetail({
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false),
-    [showProfile, setShowProfile] = useState(false),
     [readState, setRead] = useState(n && !n.read ? "pending" : "done"),
     [now, setNow] = useState(() => Date.now());
   const lock = useRef(false),
@@ -178,138 +176,136 @@ export function NotificationDetail({
     gap: 8,
   };
   return (
-    <Dialog
-      back
-      visible
-      title={showProfile ? tr("inbox.detail.playerProfile") : title}
-      onClose={onClose}
-      scrollable
-    >
-      {showProfile && player ? (
-        <View style={{ gap: 12, alignItems: "center" }}>
-          <Avatar variant={player.avatar} size={64} />
-          <Txt size={18} weight="bold" style={{ textAlign: "center" }}>
-            {player.name}
+    <Dialog back visible title={title} onClose={onClose} scrollable>
+      <View style={{ gap: 12 }}>
+        {loading && (
+          <Txt size={14} color={theme.muted}>
+            {tr("inbox.detail.loading")}
           </Txt>
-          <Txt size={12} color={theme.muted}>
-            @{player.username}
+        )}
+        {!!player && (
+          <View style={{ alignItems: "center", gap: 4 }}>
+            <Avatar variant={player.avatar} size={60} />
+            <Txt size={18} weight="bold" style={{ textAlign: "center" }}>
+              {player.name}
+            </Txt>
+            <Txt size={12} color={theme.muted}>
+              @{player.username}
+            </Txt>
+          </View>
+        )}
+        {friendKind && !loading && !friend && !notice && !error && (
+          <Txt size={14} color={theme.muted}>
+            {tr("inbox.detail.friendMissing")}
           </Txt>
-          <Txt size={14}>
-            {tr("inbox.detail.onlineProgress", {
-              level: getLevelFromXp(player.xp),
-              xp: player.xp,
-            })}
+        )}
+        {friend && (
+          <Txt size={14} style={{ textAlign: "center" }}>
+            {friend.state === "accepted"
+              ? tr("inbox.detail.friendAccepted")
+              : friend.incoming
+                ? tr("inbox.detail.friendIncoming")
+                : tr("inbox.detail.friendWaiting")}
           </Txt>
-          <PublicAchievements player={player} />
-          <PlayerSafetyActions
-            key={`${actor}:${player.id}`}
-            actor={actor}
-            player={player}
-            onBlocked={() => {
-              void inbox.refresh();
+        )}
+        {friend?.state === "pending" && friend.incoming && (
+          <View style={actionRow}>
+            <Button
+              fill
+              compact
+              title={tr("social.decline")}
+              variant="outline"
+              disabled={busy || loading}
+              onPress={() => void friendReply(false)}
+            />
+            <Button
+              fill
+              compact
+              title={tr("social.accept")}
+              disabled={busy || loading}
+              loading={busy}
+              onPress={() => void friendReply(true)}
+            />
+          </View>
+        )}
+        {!!challengeId && !challenge && (
+          <Txt size={14} color={theme.muted}>
+            {tr("inbox.detail.inviteMissing")}
+          </Txt>
+        )}
+        {!!status && (
+          <Txt size={14} weight="semibold" style={{ textAlign: "center" }}>
+            {status.title}
+          </Txt>
+        )}
+        {status?.canReply && (
+          <View style={actionRow}>
+            <Button
+              fill
+              compact
+              title={tr("social.decline")}
+              accessibilityLabel={tr("inbox.detail.declineDuel")}
+              variant="outline"
+              disabled={busy || inbox.busy}
+              onPress={() => void challengeReply("decline")}
+            />
+            <Button
+              fill
+              compact
+              title={tr("social.accept")}
+              accessibilityLabel={tr("inbox.detail.acceptDuel")}
+              disabled={busy || inbox.busy}
+              loading={busy || inbox.busy}
+              onPress={() => void challengeReply("accept")}
+            />
+          </View>
+        )}
+        {status?.canCancel && (
+          <TextAction
+            title={tr("inbox.detail.cancelDuel")}
+            disabled={busy || inbox.busy}
+            onPress={() => void challengeReply("cancel")}
+          />
+        )}
+        {challenge?.matchId && (
+          <Button
+            title={
+              challenge.matchState === "completed"
+                ? tr("inbox.detail.results")
+                : tr("inbox.detail.match")
+            }
+            disabled={busy}
+            onPress={() => {
               onClose();
+              router.push({
+                pathname: "/online",
+                params: { match: challenge.matchId! },
+              });
             }}
           />
-          <TextAction
-            title={tr("inbox.detail.back")}
-            onPress={() => setShowProfile(false)}
-          />
-        </View>
-      ) : (
-        <View style={{ gap: 12 }}>
-          {loading && (
-            <Txt size={14} color={theme.muted}>
-              {tr("inbox.detail.loading")}
+        )}
+        {match && (
+          <View style={{ gap: 12 }}>
+            <Txt size={14} weight="semibold">
+              {match.state === "completed"
+                ? tr("inbox.detail.completed")
+                : match.state === "expired"
+                  ? tr("inbox.detail.expired")
+                  : match.state === "cancelled"
+                    ? tr("inbox.detail.cancelled")
+                    : tr("inbox.detail.incomplete")}
             </Txt>
-          )}
-          {!!player && (
-            <View style={{ alignItems: "center", gap: 4 }}>
-              <Avatar variant={player.avatar} size={60} />
-              <Txt size={18} weight="bold" style={{ textAlign: "center" }}>
-                {player.name}
+            {match.players.map((p) => (
+              <Txt size={14} key={p.slot}>
+                {p.name}
+                {match.state === "completed" && p.score !== null
+                  ? ` · ${tr("inbox.detail.score", { score: p.score })}`
+                  : ""}
               </Txt>
-              <Txt size={12} color={theme.muted}>
-                @{player.username}
-              </Txt>
-            </View>
-          )}
-          {friendKind && !loading && !friend && !notice && !error && (
-            <Txt size={14} color={theme.muted}>
-              {tr("inbox.detail.friendMissing")}
-            </Txt>
-          )}
-          {friend && (
-            <Txt size={14} style={{ textAlign: "center" }}>
-              {friend.state === "accepted"
-                ? tr("inbox.detail.friendAccepted")
-                : friend.incoming
-                  ? tr("inbox.detail.friendIncoming")
-                  : tr("inbox.detail.friendWaiting")}
-            </Txt>
-          )}
-          {friend?.state === "pending" && friend.incoming && (
-            <View style={actionRow}>
-              <Button
-                fill
-                compact
-                title={tr("social.decline")}
-                variant="outline"
-                disabled={busy || loading}
-                onPress={() => void friendReply(false)}
-              />
-              <Button
-                fill
-                compact
-                title={tr("social.accept")}
-                disabled={busy || loading}
-                loading={busy}
-                onPress={() => void friendReply(true)}
-              />
-            </View>
-          )}
-          {!!challengeId && !challenge && (
-            <Txt size={14} color={theme.muted}>
-              {tr("inbox.detail.inviteMissing")}
-            </Txt>
-          )}
-          {!!status && (
-            <Txt size={14} weight="semibold" style={{ textAlign: "center" }}>
-              {status.title}
-            </Txt>
-          )}
-          {status?.canReply && (
-            <View style={actionRow}>
-              <Button
-                fill
-                compact
-                title={tr("social.decline")}
-                accessibilityLabel={tr("inbox.detail.declineDuel")}
-                variant="outline"
-                disabled={busy || inbox.busy}
-                onPress={() => void challengeReply("decline")}
-              />
-              <Button
-                fill
-                compact
-                title={tr("social.accept")}
-                accessibilityLabel={tr("inbox.detail.acceptDuel")}
-                disabled={busy || inbox.busy}
-                loading={busy || inbox.busy}
-                onPress={() => void challengeReply("accept")}
-              />
-            </View>
-          )}
-          {status?.canCancel && (
-            <TextAction
-              title={tr("inbox.detail.cancelDuel")}
-              disabled={busy || inbox.busy}
-              onPress={() => void challengeReply("cancel")}
-            />
-          )}
-          {challenge?.matchId && (
+            ))}
             <Button
               title={
-                challenge.matchState === "completed"
+                match.state === "completed"
                   ? tr("inbox.detail.results")
                   : tr("inbox.detail.match")
               }
@@ -318,99 +314,62 @@ export function NotificationDetail({
                 onClose();
                 router.push({
                   pathname: "/online",
-                  params: { match: challenge.matchId! },
+                  params: { match: match.id },
                 });
               }}
             />
-          )}
-          {match && (
-            <View style={{ gap: 12 }}>
-              <Txt size={14} weight="semibold">
-                {match.state === "completed"
-                  ? tr("inbox.detail.completed")
-                  : match.state === "expired"
-                    ? tr("inbox.detail.expired")
-                    : match.state === "cancelled"
-                      ? tr("inbox.detail.cancelled")
-                      : tr("inbox.detail.incomplete")}
-              </Txt>
-              {match.players.map((p) => (
-                <Txt size={14} key={p.slot}>
-                  {p.name}
-                  {match.state === "completed" && p.score !== null
-                    ? ` · ${tr("inbox.detail.score", { score: p.score })}`
-                    : ""}
-                </Txt>
-              ))}
-              <Button
-                title={
-                  match.state === "completed"
-                    ? tr("inbox.detail.results")
-                    : tr("inbox.detail.match")
-                }
-                disabled={busy}
-                onPress={() => {
-                  onClose();
-                  router.push({
-                    pathname: "/online",
-                    params: { match: match.id },
-                  });
-                }}
-              />
-            </View>
-          )}
-          {!!player && (
-            <TextAction
-              title={tr("inbox.detail.profile")}
-              disabled={busy}
-              onPress={() => setShowProfile(true)}
-            />
-          )}
-          {!!notice && (
-            <Txt
-              size={13}
-              accessibilityLiveRegion="polite"
-              color={theme.success}
-            >
-              {presentSocialText(language, notice)}
+          </View>
+        )}
+        {!!player && (
+          <TextAction
+            title={tr("inbox.detail.profile")}
+            disabled={busy}
+            onPress={() => {
+              onClose();
+              openPlayer(player);
+            }}
+          />
+        )}
+        {!!notice && (
+          <Txt size={13} accessibilityLiveRegion="polite" color={theme.success}>
+            {presentSocialText(language, notice)}
+          </Txt>
+        )}
+        {!!error && (
+          <View style={{ gap: 4 }}>
+            <Txt size={13} accessibilityRole="alert" color={theme.danger}>
+              {presentSocialText(language, error)}
             </Txt>
-          )}
-          {!!error && (
-            <View style={{ gap: 4 }}>
-              <Txt size={13} accessibilityRole="alert" color={theme.danger}>
-                {presentSocialText(language, error)}
-              </Txt>
-              <TextAction
-                title={tr("inbox.detail.refresh")}
-                disabled={busy || loading}
-                onPress={() =>
-                  void action(async () => {
-                    await inbox.refresh();
-                    await load();
-                  })
-                }
-              />
-            </View>
-          )}
-          {readState === "failed" && (
-            <View style={{ gap: 4 }}>
-              <Txt size={12} accessibilityRole="alert" color={theme.danger}>
-                {tr("inbox.detail.readFailed")}
-              </Txt>
-              <TextAction
-                title={tr("inbox.detail.retryRead")}
-                onPress={() => {
-                  if (!n) return;
-                  setRead("pending");
-                  void read(n.id).then((ok) => {
-                    if (alive.current) setRead(ok ? "done" : "failed");
-                  });
-                }}
-              />
-            </View>
-          )}
-        </View>
-      )}
+            <TextAction
+              title={tr("inbox.detail.refresh")}
+              disabled={busy || loading}
+              onPress={() =>
+                void action(async () => {
+                  await inbox.refresh();
+                  await load();
+                })
+              }
+            />
+          </View>
+        )}
+        {readState === "failed" && (
+          <View style={{ gap: 4 }}>
+            <Txt size={12} accessibilityRole="alert" color={theme.danger}>
+              {tr("inbox.detail.readFailed")}
+            </Txt>
+            <TextAction
+              title={tr("inbox.detail.retryRead")}
+              onPress={() => {
+                if (!n) return;
+                setRead("pending");
+                void read(n.id).then((ok) => {
+                  if (alive.current) setRead(ok ? "done" : "failed");
+                });
+              }}
+            />
+          </View>
+        )}
+      </View>
     </Dialog>
   );
 }

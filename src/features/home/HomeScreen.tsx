@@ -51,7 +51,7 @@ export function HomeScreen() {
           title={t("journey.quick")}
           accessibilityLabel={t("home.play.label")}
           icon="play"
-          variant="outline"
+          variant="leaf"
           onPress={() => {
             if (
               start("mixed", undefined, undefined, undefined, undefined, {

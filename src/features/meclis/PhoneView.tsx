@@ -3,7 +3,6 @@ import { View } from "react-native";
 import { Icon, Txt } from "../../components/ui";
 import { meclisText, type MeclisRoom } from "../../domain/meclis/model";
 import { useLanguage } from "../../localization/LanguageProvider";
-import { meclisAnswers } from "../../theme/meclis";
 import {
   AnswerTile,
   Face,
@@ -11,7 +10,6 @@ import {
   INK,
   Panel,
   Pop,
-  Shape,
   SOFT_INK,
   TeamBadge,
   TimerRing,
@@ -81,70 +79,6 @@ function Lobby({
         </View>
       )}
     </View>
-  );
-}
-/** Only colours and shapes: the question is on the big screen. */
-function Pad({
-  room,
-  onChoose,
-}: {
-  room: MeclisRoom;
-  onChoose: (index: number) => void;
-}) {
-  const options = Object.values(room.question?.t ?? {})[0]?.o?.length ?? 4;
-  const rows =
-    options > 2 ? [[0, 1], [2, 3].filter((i) => i < options)] : [[0], [1]];
-  return (
-    <View testID="meclis-pad" style={{ flex: 1, minHeight: 330, gap: 12 }}>
-      {rows.map((row) => (
-        <View key={row[0]} style={{ flex: 1, flexDirection: "row", gap: 12 }}>
-          {row.map((i) => (
-            <AnswerTile
-              key={i}
-              index={i}
-              size="giant"
-              onPress={() => onChoose(i)}
-            />
-          ))}
-        </View>
-      ))}
-    </View>
-  );
-}
-function Sent({ choice }: { choice: number }) {
-  const { t } = useLanguage();
-  const look = meclisAnswers[choice]!;
-  return (
-    <Pop style={{ alignItems: "center", gap: 16 }}>
-      <View
-        testID="meclis-sent"
-        style={{
-          width: 148,
-          height: 148,
-          borderRadius: 44,
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: look.fill,
-          borderWidth: 5,
-          borderColor: "#FFFFFF",
-        }}
-      >
-        <Shape name={look.shape} size={84} color={look.ink} />
-      </View>
-      <Txt
-        size={28}
-        face="display"
-        weight="bold"
-        color={INK}
-        accessibilityLiveRegion="polite"
-        style={{ textAlign: "center" }}
-      >
-        {t("meclis.sent")}
-      </Txt>
-      <Txt size={17} weight="semibold" color={SOFT_INK}>
-        {t("meclis.sent.detail")}
-      </Txt>
-    </Pop>
   );
 }
 /** Right or wrong, how many points, and where that leaves me. */
@@ -238,7 +172,11 @@ function Verdict({ room }: { room: MeclisRoom }) {
     </View>
   );
 }
-/** A player's phone in every phase of the game. */
+/**
+ * A player's phone in every phase of the game. It always carries the question
+ * and its answers in words, also beside a shared screen: a guest may sit too
+ * far away, or in another house.
+ */
 export function PhoneView({
   room,
   now,
@@ -260,30 +198,8 @@ export function PhoneView({
     case "lobby":
       return <Lobby room={room} onTeam={onTeam} />;
     case "ready":
-      if (!room.sharedScreen)
-        return <ReadyView room={room} left={until(room.phaseEnds)} />;
-      return (
-        <View style={{ alignItems: "center", gap: 14 }}>
-          <QuestionNumber room={room} />
-          <Icon name="monitor" size={84} color={INK} />
-          <Txt
-            size={30}
-            face="display"
-            weight="bold"
-            color={INK}
-            style={{ textAlign: "center" }}
-          >
-            {t("meclis.look")}
-          </Txt>
-        </View>
-      );
+      return <ReadyView room={room} left={until(room.phaseEnds)} />;
     case "answer":
-      if (room.sharedScreen)
-        return choice === null ? (
-          <Pad room={room} onChoose={onChoose} />
-        ) : (
-          <Sent choice={choice} />
-        );
       return (
         <View style={{ gap: 16 * k }}>
           <View

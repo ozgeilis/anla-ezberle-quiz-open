@@ -159,11 +159,9 @@ try {
       await p
         .getByRole("button", { name: /^Arkadaşlık isteği\..*Ayrıntıları aç$/ })
         .click();
-      await button(p, "Profili Gör").click();
-      await p
-        .getByText("Seviye 3 · 300 çevrimiçi XP", { exact: true })
-        .waitFor();
-      await button(p, "Pencereyi kapat").click();
+      await p.getByTestId("player-page").waitFor();
+      await p.getByText("@deniz_bilgi", { exact: true }).waitFor();
+      await p.goto(origin + "/online/inbox", { waitUntil: "networkidle" });
       const accept = button(p, "Deniz: arkadaşlık isteğini kabul et");
       await accept.dblclick();
       await p.getByText("Arkadaşlık kabul edildi", { exact: true }).waitFor();

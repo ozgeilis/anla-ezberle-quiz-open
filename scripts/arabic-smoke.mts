@@ -1,5 +1,5 @@
-// Preview build only (EXPO_PUBLIC_ARABIC=preview): an Arabic phone opens in
-// Arabic, right to left, and the first stages play in Arabic.
+// An Arabic phone opens in Arabic, right to left, and the first stages play in
+// Arabic.
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -94,5 +94,5 @@ for (const path of ["profile", "achievements", "settings/theme"]) {
     );
   if (english.length) console.log(name, english);
 }
-console.log("Arabic preview: ok");
+console.log("Arabic: ok");
 await browser.close();

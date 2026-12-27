@@ -65,8 +65,12 @@ test("every server notification kind has English text without changing the autho
       kind,
     );
     assert.notDeepEqual(own, pushCopy(kind, "tr"));
+    const arabic = pushCopy(kind, "ar");
+    assert.equal(arabic?.length, 2);
+    for (const s of arabic!)
+      assert(/\p{Script=Arabic}/u.test(s) && !/[a-z]/i.test(s), kind);
   }
-  for (const invalid of ["fr", "EN", null, true, {}, 1])
+  for (const invalid of ["fr", "EN", "constructor", null, true, {}, 1])
     assert.equal(pushCopy("friend_request", invalid), undefined);
   assert.equal(pushCopy("toString", "en"), undefined);
   const sent: Record<string, unknown>[] = [];
@@ -128,6 +132,10 @@ test("an Azerbaijani phone registers for Azerbaijani notifications, Turkish on a
   const old = refuse("P0001");
   assert.equal(await registerWithFallback("az", old.send), "tr");
   assert.deepEqual(old.sent, ["az", "tr"]);
+  const arabic = refuse("P0001");
+  const sent = arabic.sent;
+  await assert.rejects(registerWithFallback("ar", arabic.send), /refused/);
+  assert.deepEqual(sent, ["ar", "en"]);
   const offline = refuse("UNAVAILABLE");
   await assert.rejects(registerWithFallback("az", offline.send), /refused/);
   assert.deepEqual(offline.sent, ["az"]);

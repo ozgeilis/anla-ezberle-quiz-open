@@ -37,7 +37,7 @@ test("every ready topic fills a game with complete questions", () => {
     );
     assert.equal(new Set(ids).size, ids.length, `${theme} repeats`);
     for (const { t, c } of questions)
-      for (const language of ["tr", "en", "az"] as const) {
+      for (const language of ["tr", "en", "az", "ar"] as const) {
         const text = t[language]!;
         assert(text.q.trim() && text.q.length <= 240, text.q);
         assert.equal(text.o.length, 4);

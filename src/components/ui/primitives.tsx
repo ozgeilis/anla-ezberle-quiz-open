@@ -106,14 +106,20 @@ export function Txt({
     </Text>
   );
 }
+/** The phone's last answer: a new screen need not wait for it again. */
+let systemReduces = true;
 export function useReducedMotion() {
   const { profile } = useGameDisplay();
-  const [system, setSystem] = useState(true);
+  const [system, setSystem] = useState(systemReduces);
   useEffect(() => {
-    void AccessibilityInfo.isReduceMotionEnabled().then(setSystem);
+    const learn = (reduces: boolean) => {
+      systemReduces = reduces;
+      setSystem(reduces);
+    };
+    void AccessibilityInfo.isReduceMotionEnabled().then(learn);
     const listener = AccessibilityInfo.addEventListener(
       "reduceMotionChanged",
-      setSystem,
+      learn,
     );
     return () => listener.remove();
   }, []);

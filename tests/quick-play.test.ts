@@ -1,10 +1,11 @@
-import { playBank } from "../src/content/play";
+import { stageBank } from "../src/content/play";
+import { isEasyQuestion } from "../src/content/easy";
 import { journeyQuestion } from "../src/content/puzzles/lookup";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { questions, BANK_VERSION } from "../src/content/questions";
 import { questionsV73 } from "../src/content/questions/questions-v73";
-import { quickPlayCounts } from "../src/domain/game/quick-play";
+import { quickPlayMix } from "../src/domain/game/quick-play";
 import { getXpRangeForLevel } from "../src/domain/scoring/levels";
 import { rewardSummary } from "../src/domain/scoring/rewards";
 import {
@@ -60,13 +61,17 @@ function historyWithXp(xp: number): GameRecord[] {
   return history;
 }
 
-const countsOf = (ids: readonly string[]) =>
-  Object.fromEntries(
-    (["easy", "medium", "hard"] as const).map((d) => [
-      d,
-      ids.filter((id) => journeyQuestion(id)!.difficulty === d).length,
-    ]),
-  );
+const mixOf = (ids: readonly string[]) => {
+  const count = (fits: (id: string) => boolean) => ids.filter(fits).length;
+  const bank = (d: string) =>
+    count((id) => !isEasyQuestion(id) && journeyQuestion(id)!.difficulty === d);
+  return {
+    everyday: count(isEasyQuestion),
+    easy: bank("easy"),
+    medium: bank("medium"),
+    hard: bank("hard"),
+  };
+};
 function assertIndependent(ids: readonly string[]) {
   assert.equal(ids.length, 10);
   assert.equal(new Set(ids).size, 10);
@@ -78,21 +83,20 @@ function assertIndependent(ids: readonly string[]) {
   assert.equal(keys.length, new Set(keys).size);
 }
 
-test("quick-play XP policy uses existing level thresholds, starts easy and adds at most one harder slot per level", () => {
-  assert.deepEqual(quickPlayCounts(0), { easy: 10, medium: 0, hard: 0 });
+test("quick play keeps half of every round everyday and at most one question hard", () => {
+  const start = { everyday: 7, easy: 3, medium: 0, hard: 0 };
+  assert.deepEqual(quickPlayMix(0), start);
   for (const invalid of [-1, NaN, Infinity])
-    assert.deepEqual(quickPlayCounts(invalid), quickPlayCounts(0));
-  let previous = quickPlayCounts(0);
+    assert.deepEqual(quickPlayMix(invalid), start);
+  let previous = quickPlayMix(0);
   for (let level = 1; level <= 100; level++) {
-    const counts = quickPlayCounts(getXpRangeForLevel(level).min);
-    assert.equal(counts.easy + counts.medium + counts.hard, 10);
-    assert.ok(counts.easy >= 1 && counts.hard <= 3);
-    assert.ok(
-      counts.medium >= previous.medium && counts.medium - previous.medium <= 1,
-    );
-    assert.ok(counts.hard >= previous.hard && counts.hard - previous.hard <= 1);
-    if (level < 10) assert.equal(counts.hard, 0);
-    previous = counts;
+    const mix = quickPlayMix(getXpRangeForLevel(level).min);
+    assert.equal(mix.everyday + mix.easy + mix.medium + mix.hard, 10);
+    assert.ok(mix.everyday >= 5 && mix.everyday <= previous.everyday);
+    assert.ok(mix.easy >= 1);
+    assert.ok(mix.medium <= 3 && mix.medium - previous.medium <= 1);
+    assert.equal(mix.hard, level >= 20 ? 1 : 0);
+    previous = mix;
   }
 });
 
@@ -112,17 +116,17 @@ test("one-tap quick play needs no category and mixes four v74 categories with th
     assert.equal(session.learningTopic, undefined);
     assert.equal(session.quickPlay, true);
     assertIndependent(session.questionIds);
-    assert.deepEqual(
-      countsOf(session.questionIds),
-      quickPlayCounts(rewards.xp),
-    );
+    assert.deepEqual(mixOf(session.questionIds), quickPlayMix(rewards.xp));
     const seen = new Set(history.flatMap((g) => g.questionIds));
     assert.ok(session.questionIds.every((id) => !seen.has(id)));
+    // Everyday ones are spread out; between them the round still climbs.
     const rank = { easy: 0, medium: 1, hard: 2 };
-    const sequence = session.questionIds.map(
-      (id) => rank[journeyQuestion(id)!.difficulty],
-    );
-    assert.deepEqual(sequence, [...sequence].sort());
+    const climb = session.questionIds
+      .filter((id) => !isEasyQuestion(id))
+      .map((id) => rank[journeyQuestion(id)!.difficulty]);
+    assert.deepEqual(climb, [...climb].sort());
+    assert.ok(isEasyQuestion(session.questionIds[0]!));
+    assert.ok(session.questionIds.slice(5).some(isEasyQuestion));
     assert.equal(JSON.stringify(history), before);
     assert.deepEqual(progress(history), rewards);
   }
@@ -141,7 +145,7 @@ test("six quick rounds preserve unseen facts, the 20-second clock, saved profile
       history: data.games,
     });
     assertIndependent(s.questionIds);
-    assert.deepEqual(countsOf(s.questionIds), quickPlayCounts(before));
+    assert.deepEqual(mixOf(s.questionIds), quickPlayMix(before));
     assert.equal(s.timingVersion, 2);
     for (const id of s.questionIds) {
       assert.ok(!seen.has(id));
@@ -170,7 +174,7 @@ test("six quick rounds preserve unseen facts, the 20-second clock, saved profile
 });
 
 test("quick selector fails closed on a missing category, duplicates or exhaustion without borrowing harder/replayed facts", () => {
-  const easy = quickPlayCounts(0);
+  const easy = { easy: 10, medium: 0, hard: 0 };
   assert.throws(
     () =>
       selectQuickPlayQuestions(
@@ -201,7 +205,7 @@ test("quick selector fails closed on a missing category, duplicates or exhaustio
   );
   const history = historyWithXp(1000);
   const exhausted = [
-    { ...history[0]!, questionIds: playBank().map((q) => q.id) },
+    { ...history[0]!, questionIds: stageBank().map((q) => q.id) },
   ];
   // Owner decision, 23 Dec 2026: a finished bank never blocks Quick Play. The
   // round is marked as a replay, so it earns no XP twice.
@@ -228,4 +232,28 @@ test("final targeted review retains 3000 IDs and all reviewed keys; only evidenc
     assert.equal(item.sourceRechecked, true);
     assert.equal(new Set(q.options.map((o) => o.text)).size, 4);
   }
+});
+
+test("when the everyday questions run out, ordinary easy ones keep the round gentle and new", () => {
+  const history = historyWithXp(getXpRangeForLevel(20).min);
+  const session = createSession("mixed", undefined, at + 10000, {
+    quickPlay: true,
+    history: [
+      ...history,
+      {
+        ...history[0]!,
+        questionIds: stageBank()
+          .map((q) => q.id)
+          .filter(isEasyQuestion),
+      },
+    ],
+  });
+  assert.equal(session.replay, undefined);
+  assertIndependent(session.questionIds);
+  assert.deepEqual(mixOf(session.questionIds), {
+    everyday: 0,
+    easy: 6,
+    medium: 3,
+    hard: 1,
+  });
 });

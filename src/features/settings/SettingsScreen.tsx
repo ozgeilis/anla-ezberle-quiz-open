@@ -1,17 +1,22 @@
 import { useLanguage } from "../../localization/LanguageProvider";
-import { LanguageSettings } from "../../localization/LanguageSettings";
+import {
+  languageNames,
+  LanguageSettings,
+} from "../../localization/LanguageSettings";
 import React, { useState } from "react";
-import { Linking, View } from "react-native";
+import Constants from "expo-constants";
+import { LinearGradient } from "expo-linear-gradient";
+import { Image, Linking, View } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { Avatar } from "../../components/game/Artwork";
-import { Button, Card, Icon, Tap, Txt } from "../../components/ui";
+import { Button, Icon, Tap, Txt } from "../../components/ui";
 import { Feedback, FeedbackDialog } from "../../components/ui/FeedbackDialog";
 import { useGame } from "../../storage/GameProvider";
 import { useTheme } from "../../theme/tokens";
+import { getLevelProgress } from "../../domain/scoring/levels";
 import { progress } from "../../domain/scoring/progress";
 import { useOnlineAuth } from "../online/OnlineProvider";
 import { usePlayerIdentity } from "../online/SocialIdentityProvider";
-import { PersonalizationDialog } from "../profile/Personalization";
 import { SoundSettings } from "../audio/SoundSettings";
 import { AdPrivacySettings } from "../ads/AdPrivacySettings";
 import { NotificationSettings } from "../notifications/NotificationSettings";
@@ -19,16 +24,21 @@ import { ProfileAchievements } from "../achievements/ProfileAchievements";
 import { brand } from "../../branding/identity";
 import { SettingRow, SettingsFrame, SettingsGroup } from "./SettingsLayout";
 import { useSound } from "../audio/SoundProvider";
-import { visibleDisplayName } from "../profile/identity-display";
+import { visibleDisplayName, visibleHandle } from "../profile/identity-display";
 import { ProfileSettings } from "./ProfileSettings";
 import { AccountSettings } from "./AccountSettings";
-export { SettingRow, SettingsFrame, SettingsGroup } from "./SettingsLayout";
+import { ThemeSettings } from "./ThemeSettings";
 
 export const settingSections = {
   profile: {
     title: "Profil",
     subtitle: "Profilini ve avatarını düzenle",
     icon: "user",
+  },
+  language: {
+    title: "Dil / Language",
+    subtitle: "Uygulamanın dilini seç",
+    icon: "globe",
   },
   sound: {
     title: "Ses",
@@ -86,27 +96,28 @@ function SettingsContent({
   setFeedback: React.Dispatch<React.SetStateAction<Feedback | null>>;
 }) {
   const router = useRouter();
-  const { t: translate } = useLanguage();
-  const sectionText = (value: SettingSection) => ({
-    ...settingSections[value],
-    title: translate(`settings.${value}.title`),
-    subtitle: translate(`settings.${value}.subtitle`),
-  });
+  const { t: translate, language, locale } = useLanguage();
+  const sectionTitle = (value: SettingSection) =>
+    value === "language"
+      ? translate("language.title")
+      : translate(`settings.${value}.title`);
   const { data } = useGame(),
     identity = usePlayerIdentity(),
     { session } = useOnlineAuth(),
     sound = useSound(),
     t = useTheme();
-  const back = () =>
-    router.canGoBack() ? router.back() : router.replace("/settings");
-  const p = progress(data.games);
+  const p = getLevelProgress(progress(data.games).xp);
   if (section === "theme")
     return (
-      <PersonalizationDialog
-        kind="appearance"
-        presentation="screen"
-        onClose={back}
-      />
+      <SettingsFrame title={translate("settings.theme.title")}>
+        <ThemeSettings />
+      </SettingsFrame>
+    );
+  if (section === "language")
+    return (
+      <SettingsFrame title={translate("language.title")}>
+        <LanguageSettings />
+      </SettingsFrame>
     );
   if (section === "profile") return <ProfileSettings />;
   if (section === "notifications")
@@ -123,69 +134,123 @@ function SettingsContent({
     );
   const heading =
     section && section in settingSections
-      ? sectionText(section as SettingSection).title
+      ? sectionTitle(section as SettingSection)
       : translate("nav.settings");
+  const handle = visibleHandle(identity.self?.profile.username);
+  const version = translate("settings.version", {
+    version: Constants.expoConfig?.version ?? "",
+  });
   const navigate = (s: SettingSection) =>
     router.push({ pathname: "/settings/[section]", params: { section: s } });
   return (
     <SettingsFrame title={heading}>
       {!section && (
         <>
-          <SettingsGroup
-            title={translate("settings.group.account")}
-            testID="settings-group-account"
+          <Tap
+            label={translate("settings.profile.open")}
+            onPress={() => navigate("profile")}
+            style={{
+              borderRadius: 24,
+              boxShadow: "0px 8px 20px rgba(60,38,150,0.26)",
+            }}
           >
-            <Tap
-              label={translate("settings.profile.open")}
-              onPress={() => navigate("profile")}
+            <LinearGradient
+              colors={t.dark ? ["#5A3BD6", "#2E1F86"] : ["#7B55F5", "#4A2CC4"]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
               style={{
-                minHeight: 64,
-                paddingHorizontal: 12,
-                paddingVertical: 10,
                 flexDirection: "row",
                 alignItems: "center",
-                gap: 12,
+                gap: 14,
+                padding: 16,
+                borderRadius: 24,
               }}
             >
-              <Avatar variant={data.profile.avatar} size={40} />
-              <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
-                <Txt size={16} weight="semibold" numberOfLines={1}>
+              <View
+                style={{
+                  padding: 3,
+                  borderRadius: 40,
+                  backgroundColor: "#FFD23F",
+                }}
+              >
+                <Avatar variant={data.profile.avatar} size={60} />
+              </View>
+              <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
+                <Txt
+                  size={20}
+                  face="display"
+                  weight="bold"
+                  color="#FFFFFF"
+                  numberOfLines={1}
+                >
                   {visibleDisplayName(
                     identity.displayName,
                     translate("social.player"),
                   )}
                 </Txt>
-                <Txt size={13} color={t.muted} tabular>
-                  {translate("player.level", { level: p.level })} · {p.xp} XP
+                {handle && (
+                  <Txt
+                    size={14}
+                    weight="semibold"
+                    color="#E4DCFF"
+                    numberOfLines={1}
+                  >
+                    {handle}
+                  </Txt>
+                )}
+                <Txt size={14} weight="semibold" color="#FFD23F" tabular>
+                  {translate("player.level", { level: p.level })} ·{" "}
+                  {progress(data.games).xp.toLocaleString(locale)} XP
                 </Txt>
               </View>
-              <Icon name="chevron-right" size={18} color={t.muted} />
-            </Tap>
+              <Icon name="chevron-right" size={22} color="#FFFFFF" />
+            </LinearGradient>
+          </Tap>
+          <SettingsGroup
+            title={translate("settings.group.account")}
+            testID="settings-group-account"
+          >
             <SettingRow
               icon="shield"
-              title={sectionText("account").title}
+              color="blue"
+              title={sectionTitle("account")}
               value={translate(
                 session ? "settings.value.signedIn" : "settings.value.guest",
               )}
               onPress={() => navigate("account")}
+            />
+            <SettingRow
+              icon="users"
+              color="violet"
+              title={translate("players.friends")}
+              onPress={() => router.push("/online/players")}
             />
           </SettingsGroup>
           <SettingsGroup
             title={translate("settings.group.app")}
             testID="settings-group-app"
           >
-            <LanguageSettings />
             <SettingRow
-              icon="sun"
-              title={sectionText("theme").title}
+              icon="globe"
+              color="blue"
+              title={sectionTitle("language")}
+              value={languageNames[language]}
+              onPress={() => navigate("language")}
+            />
+            <SettingRow
+              icon="moon"
+              color="slate"
+              title={sectionTitle("theme")}
               value={translate(`appearance.${data.profile.theme}`)}
               onPress={() => navigate("theme")}
             />
             <SettingRow
               icon="volume-2"
-              title={sectionText("sound").title}
+              color="pink"
+              title={sectionTitle("sound")}
               value={translate(
-                sound.preferences.effectsEnabled
+                sound.preferences.effectsEnabled ||
+                  sound.preferences.musicEnabled
                   ? "settings.value.on"
                   : "settings.value.off",
               )}
@@ -193,17 +258,9 @@ function SettingsContent({
             />
             <SettingRow
               icon="bell"
-              title={sectionText("notifications").title}
+              color="coral"
+              title={sectionTitle("notifications")}
               onPress={() => navigate("notifications")}
-            />
-          </SettingsGroup>
-          <SettingsGroup
-            title={translate("settings.group.privacy")}
-            testID="settings-group-privacy"
-          >
-            <SettingRow
-              {...sectionText("privacy")}
-              onPress={() => navigate("privacy")}
             />
           </SettingsGroup>
           <SettingsGroup
@@ -211,61 +268,90 @@ function SettingsContent({
             testID="settings-group-support"
           >
             <SettingRow
-              {...sectionText("help")}
+              icon="lock"
+              color="green"
+              title={sectionTitle("privacy")}
+              onPress={() => navigate("privacy")}
+            />
+            <SettingRow
+              icon="help-circle"
+              color="gold"
+              title={sectionTitle("help")}
               onPress={() => navigate("help")}
             />
           </SettingsGroup>
+          <Txt size={13} color={t.muted} style={{ textAlign: "center" }}>
+            {version}
+          </Txt>
         </>
       )}
       {section === "account" && <AccountSettings setFeedback={setFeedback} />}
       {section === "privacy" && (
         <>
           <AdPrivacySettings />
-          <ProfileAchievements editable />
-          <Card style={{ gap: 12 }}>
-            <Txt weight="semibold" accessibilityRole="header">
-              {translate("settings.data.title")}
-            </Txt>
-            <Txt size={14} color={t.muted}>
-              {translate("settings.data.body")}
-            </Txt>
-            <Button
+          <ProfileAchievements />
+          <SettingsGroup
+            title={translate("settings.data.title")}
+            footer={translate("settings.data.body")}
+          >
+            <SettingRow
+              icon="file-text"
+              color="green"
               title={translate("settings.privacy.open")}
-              variant="outline"
               onPress={() => router.push("/privacy")}
             />
-            <Button
+            <SettingRow
+              icon="eye"
+              color="blue"
               title={translate("settings.visibility")}
-              variant="outline"
               onPress={() => navigate("profile")}
             />
-          </Card>
+          </SettingsGroup>
         </>
       )}
       {section === "help" && (
-        <Card style={{ gap: 12 }}>
-          <Txt size={18} weight="semibold" accessibilityRole="header">
-            {translate("app.title")}
-          </Txt>
-          <Txt size={13} color={t.muted}>
-            {brand.developer} · {translate("settings.help.legacy")}
-          </Txt>
-          <Txt>{translate("settings.help.body")}</Txt>
-          <Button
-            title="kovynelstudio@gmail.com"
-            icon="mail"
-            variant="outline"
-            onPress={() =>
-              void Linking.openURL("mailto:kovynelstudio@gmail.com").catch(() =>
-                setFeedback({
-                  tone: "information",
-                  title: translate("settings.support"),
-                  message: translate("settings.support.email"),
-                }),
-              )
-            }
-          />
-        </Card>
+        <>
+          <View style={{ alignItems: "center", gap: 10, paddingVertical: 12 }}>
+            <Image
+              source={require("../../../assets/images/brand-mark.png")}
+              accessible={false}
+              accessibilityIgnoresInvertColors
+              style={{ width: 84, height: 84, borderRadius: 22 }}
+            />
+            <Txt
+              size={22}
+              face="display"
+              weight="bold"
+              accessibilityRole="header"
+              style={{ textAlign: "center" }}
+            >
+              {translate("app.title")}
+            </Txt>
+            <Txt size={14} color={t.muted} style={{ textAlign: "center" }}>
+              {brand.developer} · {version}
+            </Txt>
+          </View>
+          <SettingsGroup
+            title={translate("settings.support")}
+            footer={translate("settings.help.body")}
+          >
+            <SettingRow
+              icon="mail"
+              color="teal"
+              title="kovynelstudio@gmail.com"
+              onPress={() =>
+                void Linking.openURL("mailto:kovynelstudio@gmail.com").catch(
+                  () =>
+                    setFeedback({
+                      tone: "information",
+                      title: translate("settings.support"),
+                      message: translate("settings.support.email"),
+                    }),
+                )
+              }
+            />
+          </SettingsGroup>
+        </>
       )}
       {section && !(section in settingSections) && (
         <>

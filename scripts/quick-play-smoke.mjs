@@ -9,7 +9,8 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(
   join(process.env.RUNNER_TEMP, "visual-node/node_modules/playwright"),
 );
-const { availableQuestions: questions } = require("../src/content/play.ts");
+const { stageBank } = require("../src/content/play.ts");
+const questions = stageBank();
 const byText = new Map(questions.map((q) => [q.question, q]));
 const byId = new Map(questions.map((q) => [q.id, q]));
 const output = resolve("artifacts/quick-play");
@@ -99,7 +100,7 @@ try {
       await quick.click();
       await p.waitForURL((url) => url.pathname === "/quiz");
       const seen = [];
-      const completeRound = async (easyCount, capture = false) => {
+      const completeRound = async (capture = false) => {
         for (let i = 1; i <= 10; i++) {
           await p.getByText(`Soru ${i} / 10`, { exact: true }).waitFor();
           await p.getByLabel("Kalan süre 20 saniye", { exact: true }).waitFor();
@@ -108,7 +109,7 @@ try {
           );
           const q = byText.get(stem);
           assert.ok(q, "Rendered question must come from the current bank");
-          assert.equal(q.difficulty, i <= easyCount ? "easy" : "medium");
+          assert.equal(q.difficulty, "easy");
           assert.ok(!seen.includes(q.id));
           seen.push(q.id);
           console.log(`QUESTION ${width}/${theme}: ${i}/10 ${q.id}`);
@@ -134,7 +135,7 @@ try {
           .getByText("Sonucun bu cihazda kaydedildi. ✓", { exact: true })
           .waitFor();
       };
-      await completeRound(10, true);
+      await completeRound(true);
       await p.screenshot({
         path: join(output, `result-${width}-${theme}.png`),
       });
@@ -150,13 +151,15 @@ try {
         4,
       );
       assert.deepEqual(game.questionIds, seen);
+      // Everyday questions carry the first rounds.
+      assert.equal(seen.filter((id) => id.startsWith("ez-")).length, 7);
       assert.equal(game.answers.length, 10);
       if (width === 390 && theme === "light") {
         await p
           .getByRole("button", { name: "Tekrar Oyna", exact: true })
           .click();
         await p.waitForURL((url) => url.pathname === "/quiz");
-        await completeRound(9);
+        await completeRound();
         before = await p.evaluate(() =>
           JSON.parse(localStorage.getItem("@anla-ezberle-quiz/progress/v1")),
         );

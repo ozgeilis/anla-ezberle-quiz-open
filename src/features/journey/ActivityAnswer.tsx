@@ -21,6 +21,7 @@ import { homeTile } from "../../theme/palette";
 import { useTheme } from "../../theme/tokens";
 import { useSound } from "../audio/SoundProvider";
 import { AnswerMotion } from "../quiz/AnswerSplash";
+import { Arrive } from "../../components/game/Arrive";
 
 /** One look per activity, shared by the map, the sheet and the question. */
 export const activityLook: Record<
@@ -197,34 +198,35 @@ function LetterPuzzle({
         {tiles.map((letter, i) => {
           const used = picked.includes(i);
           return (
-            <Tap
-              key={i}
-              label={t("activity.word.letter", { letter })}
-              disabled={done || disabled || used}
-              onPress={() => pick(i)}
-              style={{
-                width: 58,
-                height: 58,
-                borderRadius: 18,
-                alignItems: "center",
-                justifyContent: "center",
-                opacity: used || done ? 0.28 : 1,
-                backgroundColor: "#6A48F0",
-                borderBottomWidth: 4,
-                borderColor: "#4527BE",
-              }}
-            >
-              <Txt
-                face="display"
-                size={25}
-                weight="bold"
-                color="#FFFFFF"
-                maxFontSizeMultiplier={1.1}
-                style={{ alignSelf: "stretch", textAlign: "center" }}
+            <Arrive key={i} order={i} count={tiles.length}>
+              <Tap
+                label={t("activity.word.letter", { letter })}
+                disabled={done || disabled || used}
+                onPress={() => pick(i)}
+                style={{
+                  width: 58,
+                  height: 58,
+                  borderRadius: 18,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  opacity: used || done ? 0.28 : 1,
+                  backgroundColor: "#6A48F0",
+                  borderBottomWidth: 4,
+                  borderColor: "#4527BE",
+                }}
               >
-                {letter}
-              </Txt>
-            </Tap>
+                <Txt
+                  face="display"
+                  size={25}
+                  weight="bold"
+                  color="#FFFFFF"
+                  maxFontSizeMultiplier={1.1}
+                  style={{ alignSelf: "stretch", textAlign: "center" }}
+                >
+                  {letter}
+                </Txt>
+              </Tap>
+            </Arrive>
           );
         })}
       </View>
@@ -287,48 +289,47 @@ function FillBlank({ question, chosen, disabled, hinted, onAnswer }: Props) {
             wrong = done && chosen === i && !right;
           const tile = homeTile("coral", theme.dark);
           return (
-            <AnswerMotion
-              key={i}
-              tone={right ? "right" : wrong ? "wrong" : null}
-            >
-              <Tap
-                label={`${"ABCD"[i]}. ${option}`}
-                disabled={done || disabled || removed.includes(i)}
-                sound={false}
-                onPress={() => onAnswer(i)}
-                style={{
-                  opacity: removed.includes(i)
-                    ? 0.18
-                    : done && !right && !wrong
-                      ? 0.45
-                      : 1,
-                  minHeight: 52,
-                  paddingHorizontal: 18,
-                  paddingVertical: 12,
-                  borderRadius: 18,
-                  borderWidth: 2,
-                  justifyContent: "center",
-                  borderColor: right
-                    ? theme.success
-                    : wrong
-                      ? theme.danger
-                      : tile.edge,
-                  backgroundColor: right
-                    ? theme.successSurface
-                    : wrong
-                      ? theme.dangerSurface
-                      : tile.fill,
-                }}
-              >
-                <Txt
-                  size={17}
-                  weight="bold"
-                  color={right || wrong ? theme.text : tile.ink}
+            <Arrive key={i} order={i}>
+              <AnswerMotion tone={right ? "right" : wrong ? "wrong" : null}>
+                <Tap
+                  label={`${"ABCD"[i]}. ${option}`}
+                  disabled={done || disabled || removed.includes(i)}
+                  sound={false}
+                  onPress={() => onAnswer(i)}
+                  style={{
+                    opacity: removed.includes(i)
+                      ? 0.18
+                      : done && !right && !wrong
+                        ? 0.45
+                        : 1,
+                    minHeight: 52,
+                    paddingHorizontal: 18,
+                    paddingVertical: 12,
+                    borderRadius: 18,
+                    borderWidth: 2,
+                    justifyContent: "center",
+                    borderColor: right
+                      ? theme.success
+                      : wrong
+                        ? theme.danger
+                        : tile.edge,
+                    backgroundColor: right
+                      ? theme.successSurface
+                      : wrong
+                        ? theme.dangerSurface
+                        : tile.fill,
+                  }}
                 >
-                  {option}
-                </Txt>
-              </Tap>
-            </AnswerMotion>
+                  <Txt
+                    size={17}
+                    weight="bold"
+                    color={right || wrong ? theme.text : tile.ink}
+                  >
+                    {option}
+                  </Txt>
+                </Tap>
+              </AnswerMotion>
+            </Arrive>
           );
         })}
       </View>
@@ -344,78 +345,84 @@ function TrueFalse({ question, chosen, disabled, onAnswer }: Props) {
   const blue = homeTile("blue", theme.dark);
   return (
     <View testID="activity-truefalse" style={{ gap: 16 }}>
-      <AnswerMotion tone={done ? "right" : null}>
-        <View
-          accessible
-          accessibilityLabel={
-            done
-              ? t("activity.correct", {
-                  answer: question.options[question.correct] ?? "",
-                })
-              : question.options[option]
-          }
-          style={{
-            padding: 20,
-            borderRadius: 24,
-            borderWidth: 2,
-            gap: 6,
-            borderColor: done ? theme.success : blue.edge,
-            backgroundColor: done ? theme.successSurface : blue.fill,
-            alignItems: "center",
-          }}
-        >
-          {done && !truth && (
-            <Txt
-              size={16}
-              weight="medium"
-              color={theme.danger}
-              style={{
-                textAlign: "center",
-                textDecorationLine: "line-through",
-              }}
-            >
-              {question.options[option]}
-            </Txt>
-          )}
-          <Txt
-            face="display"
-            size={22}
-            weight="bold"
-            color={done ? theme.success : blue.ink}
-            style={{ textAlign: "center" }}
+      <Arrive order={0}>
+        <AnswerMotion tone={done ? "right" : null}>
+          <View
+            accessible
+            accessibilityLabel={
+              done
+                ? t("activity.correct", {
+                    answer: question.options[question.correct] ?? "",
+                  })
+                : question.options[option]
+            }
+            style={{
+              padding: 20,
+              borderRadius: 24,
+              borderWidth: 2,
+              gap: 6,
+              borderColor: done ? theme.success : blue.edge,
+              backgroundColor: done ? theme.successSurface : blue.fill,
+              alignItems: "center",
+            }}
           >
-            {question.options[done ? question.correct : option]}
-          </Txt>
-        </View>
-      </AnswerMotion>
+            {done && !truth && (
+              <Txt
+                size={16}
+                weight="medium"
+                color={theme.danger}
+                style={{
+                  textAlign: "center",
+                  textDecorationLine: "line-through",
+                }}
+              >
+                {question.options[option]}
+              </Txt>
+            )}
+            <Txt
+              face="display"
+              size={22}
+              weight="bold"
+              color={done ? theme.success : blue.ink}
+              style={{ textAlign: "center" }}
+            >
+              {question.options[done ? question.correct : option]}
+            </Txt>
+          </View>
+        </AnswerMotion>
+      </Arrive>
       <View style={{ flexDirection: "row", gap: 12 }}>
         {([true, false] as const).map((value) => {
           const right = value === truth;
           return (
-            <Tap
-              fill
+            <Arrive
               key={String(value)}
-              label={t(value ? "activity.true" : "activity.false")}
-              disabled={done || disabled}
-              sound={false}
-              onPress={() => onAnswer(trueFalseAnswer(question, value))}
-              style={{
-                minHeight: 92,
-                borderRadius: 24,
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 6,
-                opacity: done && !right ? 0.35 : 1,
-                backgroundColor: value ? "#0A9A63" : "#E8402E",
-                borderBottomWidth: 5,
-                borderColor: value ? "#067046" : "#B22A1B",
-              }}
+              order={value ? 1 : 2}
+              style={{ flex: 1 }}
             >
-              <Icon name={value ? "check" : "x"} size={30} color="#FFFFFF" />
-              <Txt size={18} weight="bold" color="#FFFFFF">
-                {t(value ? "activity.true" : "activity.false")}
-              </Txt>
-            </Tap>
+              <Tap
+                label={t(value ? "activity.true" : "activity.false")}
+                disabled={done || disabled}
+                sound={false}
+                onPress={() => onAnswer(trueFalseAnswer(question, value))}
+                style={{
+                  minHeight: 92,
+                  borderRadius: 24,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 6,
+                  opacity: done && !right ? 0.35 : 1,
+                  backgroundColor: value ? "#0A9A63" : "#E8402E",
+                  borderBottomWidth: 5,
+                  borderColor: value ? "#067046" : "#B22A1B",
+                }}
+              >
+                <Icon name={value ? "check" : "x"} size={30} color="#FFFFFF" />
+                <Txt size={18} weight="bold" color="#FFFFFF">
+                  {t(value ? "activity.true" : "activity.false")}
+                </Txt>
+              </Tap>
+            </Arrive>
           );
         })}
       </View>
@@ -602,32 +609,37 @@ function OrderItems({ question, chosen, disabled, onAnswer }: Props) {
             {shown
               .filter((item) => item >= placed)
               .map((item) => (
-                <Tap
+                <Arrive
                   key={item}
-                  label={items[item]!}
-                  disabled={disabled}
-                  sound={false}
-                  onPress={() => tap(item)}
-                  style={{
-                    minHeight: 50,
-                    paddingHorizontal: 16,
-                    paddingVertical: 11,
-                    borderRadius: 18,
-                    borderBottomWidth: 4,
-                    justifyContent: "center",
-                    borderColor: slip === item ? red.edge : "#067046",
-                    backgroundColor: slip === item ? red.fill : "#0A8F5B",
-                  }}
+                  order={shown.indexOf(item)}
+                  count={items.length}
                 >
-                  <Txt
-                    size={16}
-                    weight="bold"
-                    color={slip === item ? red.ink : "#FFFFFF"}
-                    style={{ textAlign: "center" }}
+                  <Tap
+                    label={items[item]!}
+                    disabled={disabled}
+                    sound={false}
+                    onPress={() => tap(item)}
+                    style={{
+                      minHeight: 50,
+                      paddingHorizontal: 16,
+                      paddingVertical: 11,
+                      borderRadius: 18,
+                      borderBottomWidth: 4,
+                      justifyContent: "center",
+                      borderColor: slip === item ? red.edge : "#067046",
+                      backgroundColor: slip === item ? red.fill : "#0A8F5B",
+                    }}
                   >
-                    {items[item]}
-                  </Txt>
-                </Tap>
+                    <Txt
+                      size={16}
+                      weight="bold"
+                      color={slip === item ? red.ink : "#FFFFFF"}
+                      style={{ textAlign: "center" }}
+                    >
+                      {items[item]}
+                    </Txt>
+                  </Tap>
+                </Arrive>
               ))}
           </View>
           <Tries count={tries} />
@@ -690,53 +702,58 @@ function MatchPairs({ question, chosen, disabled, onAnswer }: Props) {
               const tone = homeTile(pairTones[pair % 4]!, theme.dark);
               const text = pairs[pair]![side];
               return (
-                <Tap
+                <Arrive
                   key={pair}
-                  label={
-                    active ? t("activity.match.chosen", { item: text }) : text
-                  }
-                  selected={active}
-                  disabled={matched || disabled}
-                  sound={false}
-                  onPress={() => tap(side, pair)}
-                  style={{
-                    opacity: 1,
-                    height: 72,
-                    paddingHorizontal: 9,
-                    paddingVertical: 6,
-                    borderRadius: 18,
-                    borderWidth: active ? 3 : 2,
-                    alignItems: "center",
-                    justifyContent: "center",
-                    borderColor: matched
-                      ? tone.edge
-                      : wrong
-                        ? red.edge
-                        : active
-                          ? theme.accent
-                          : theme.border,
-                    backgroundColor: matched
-                      ? tone.fill
-                      : wrong
-                        ? red.fill
-                        : active
-                          ? theme.mintSurface
-                          : theme.card,
-                  }}
+                  order={sides[side].indexOf(pair) * 2 + side}
+                  count={pairs.length * 2}
                 >
-                  <Txt
-                    size={side ? 14 : 15}
-                    weight="bold"
-                    color={matched ? tone.ink : wrong ? red.ink : theme.text}
-                    numberOfLines={3}
-                    adjustsFontSizeToFit
-                    minimumFontScale={0.75}
-                    maxFontSizeMultiplier={1.2}
-                    style={{ textAlign: "center" }}
+                  <Tap
+                    label={
+                      active ? t("activity.match.chosen", { item: text }) : text
+                    }
+                    selected={active}
+                    disabled={matched || disabled}
+                    sound={false}
+                    onPress={() => tap(side, pair)}
+                    style={{
+                      opacity: 1,
+                      height: 72,
+                      paddingHorizontal: 9,
+                      paddingVertical: 6,
+                      borderRadius: 18,
+                      borderWidth: active ? 3 : 2,
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderColor: matched
+                        ? tone.edge
+                        : wrong
+                          ? red.edge
+                          : active
+                            ? theme.accent
+                            : theme.border,
+                      backgroundColor: matched
+                        ? tone.fill
+                        : wrong
+                          ? red.fill
+                          : active
+                            ? theme.mintSurface
+                            : theme.card,
+                    }}
                   >
-                    {text}
-                  </Txt>
-                </Tap>
+                    <Txt
+                      size={side ? 14 : 15}
+                      weight="bold"
+                      color={matched ? tone.ink : wrong ? red.ink : theme.text}
+                      numberOfLines={3}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.75}
+                      maxFontSizeMultiplier={1.2}
+                      style={{ textAlign: "center" }}
+                    >
+                      {text}
+                    </Txt>
+                  </Tap>
+                </Arrive>
               );
             })}
           </View>

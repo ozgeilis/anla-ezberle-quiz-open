@@ -3,7 +3,7 @@ import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
 import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, usePreventRemove, useRouter } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
-import { Platform, Share, View } from "react-native";
+import { Platform, Share, View, useWindowDimensions } from "react-native";
 import { Button, Dialog, Icon, Tap, Txt } from "../../components/ui";
 import {
   isMeclisCode,
@@ -74,12 +74,18 @@ export function MeclisScreen() {
     { displayName } = usePlayerIdentity(),
     { session } = useOnlineAuth();
   const { t } = useLanguage();
+  // Tablets, televisions and computers start as the shared screen.
+  const { width, height } = useWindowDimensions(),
+    large = Math.min(width, height) >= 600;
   // A room full of guests should not all wear the same face.
   const [guestAvatar] = useState(
     () => avatarCatalog[Math.floor(Math.random() * avatarCatalog.length)]!.id,
   );
   const [step, setStep] = useState<Step>({ at: "entry" }),
-    [choice, setChoice] = useState<SetupChoice>(firstChoice),
+    [choice, setChoice] = useState<SetupChoice>(() => ({
+      ...firstChoice,
+      sharedScreen: large,
+    })),
     [who, setWho] = useState<GuestName | null>(null),
     [seat, setSeat] = useState<Seat | null>(null);
   useEffect(() => {
@@ -108,6 +114,17 @@ export function MeclisScreen() {
     setSeat(null);
     setStep({ at: "entry" });
   };
+  const joinOwn = async (room: MeclisRoom, token: string, hostKey?: string) => {
+    const player = { ...name, name: cleanName(name.name) };
+    const joined = await meclisRequest("join", {
+      code: room.code,
+      token,
+      hostKey,
+      ...player,
+    });
+    void saveName(player);
+    return joined;
+  };
   const openRoom = async (settings: MeclisSettings, again?: Seat) => {
     try {
       if (again) {
@@ -115,7 +132,11 @@ export function MeclisScreen() {
           ...seatProof(again),
           ...settings,
         });
-        enter(again, room);
+        // Until now this device was only the screen; its owner plays along.
+        if (!settings.sharedScreen && !again.token) {
+          const token = await newToken();
+          enter({ ...again, token }, await joinOwn(room, token, again.hostKey));
+        } else enter(again, room);
         return null;
       }
       const hostKey = session ? undefined : await loadHostKey();
@@ -132,15 +153,8 @@ export function MeclisScreen() {
       };
       if (!settings.sharedScreen) {
         const token = await newToken();
-        const player = { ...name, name: cleanName(name.name) };
-        room = await meclisRequest("join", {
-          code: room.code,
-          token,
-          hostKey,
-          ...player,
-        });
+        room = await joinOwn(room, token, hostKey);
         mine.token = token;
-        void saveName(player);
       }
       enter(mine, room);
       return null;
@@ -165,6 +179,7 @@ export function MeclisScreen() {
           who={name}
           onWho={setWho}
           again={!!step.again}
+          playing={!!step.again?.token}
           onBack={() =>
             step.again
               ? setStep({ at: "room", seat: step.again, room: null })

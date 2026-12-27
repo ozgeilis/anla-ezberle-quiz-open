@@ -36,7 +36,8 @@ export const firstChoice: SetupChoice = {
   theme: "mixed",
   count: 10,
   seconds: 20,
-  sharedScreen: true,
+  // A phone in the hand plays; only a large screen starts as the shared one.
+  sharedScreen: false,
   autoNext: true,
   teams: 0,
   names: ["", "", "", ""],
@@ -48,6 +49,7 @@ export function Setup({
   who,
   onWho,
   again,
+  playing,
   onBack,
   onOpen,
 }: {
@@ -59,6 +61,8 @@ export function Setup({
   onWho: (who: GuestName) => void;
   /** The players are already in the room. */
   again: boolean;
+  /** This device already has a player of its own. */
+  playing: boolean;
   onBack: () => void;
   onOpen: (settings: MeclisSettings) => Promise<string | null>;
 }) {
@@ -75,7 +79,7 @@ export function Setup({
     : meclisPool(choice.theme).length;
   const counts = MECLIS_COUNTS.filter((n) => n <= available);
   const count = Math.min(choice.count, counts.at(-1) ?? available);
-  const asksName = !choice.sharedScreen && !again;
+  const asksName = !choice.sharedScreen && !playing;
   const open = async () => {
     if (busy) return;
     if (asksName && !validName(who.name))

@@ -17,7 +17,8 @@ import {
   stageDefinition,
 } from "./stages";
 import { selectionConceptKeys } from "./concepts";
-import { quickPlayCounts } from "./quick-play";
+import { quickPlayMix, type QuickPlayMix } from "./quick-play";
+import { isEasyQuestion } from "../../content/easy";
 import { rewardSummary } from "../scoring/rewards";
 import {
   recentlyUnseenPool,
@@ -386,6 +387,86 @@ export function selectQuickPlayQuestions(
   );
 }
 
+/** A verse number or a long text cannot be weighed up in twenty seconds. */
+const plain = (q: Question) =>
+  q.question.length <= 90 &&
+  !/\d+\/\d+/.test(q.question) &&
+  q.options.every((o) => o.text.length <= 32);
+
+/**
+ * Everyday questions first claim their places; the rest prefers questions that
+ * read quickly. Both spread over the subjects and never repeat a fact. When a
+ * nearly finished bank cannot fill this exactly, the strict selector decides.
+ */
+export function selectQuickPlayMix(
+  pool: readonly Question[],
+  mix: QuickPlayMix,
+  recentIds: readonly string[] = [],
+  random = Math.random,
+): Question[] {
+  const recent = new Set(recentIds),
+    used = new Set<string>(),
+    chosen: Question[] = [];
+  const mixed = shuffle(pool, random);
+  const draw = (size: number, fits: (q: Question) => boolean) => {
+    const eligible = mixed.filter(fits);
+    for (let n = 0; n < size; n++) {
+      const cost = (q: Question) =>
+        chosen.filter((c) => c.categoryId === q.categoryId).length +
+        (plain(q) ? 0 : 20) +
+        (recent.has(q.id) ? 100 : 0);
+      let best: Question | undefined,
+        lowest = Infinity;
+      for (const q of eligible) {
+        const price = cost(q);
+        if (
+          price < lowest &&
+          !selectionConceptKeys(q).some((key) => used.has(key))
+        ) {
+          best = q;
+          lowest = price;
+        }
+      }
+      if (!best) return;
+      chosen.push(best);
+      for (const key of selectionConceptKeys(best)) used.add(key);
+    }
+  };
+  draw(mix.everyday, (q) => isEasyQuestion(q.id));
+  const everyday = chosen.length;
+  // Out of new everyday questions: ordinary easy ones take their places.
+  draw(
+    mix.easy + mix.everyday - everyday,
+    (q) => q.difficulty === "easy" && !isEasyQuestion(q.id),
+  );
+  draw(mix.medium, (q) => q.difficulty === "medium");
+  draw(mix.hard, (q) => q.difficulty === "hard");
+  if (
+    chosen.length !== 10 ||
+    new Set(chosen.map((q) => q.categoryId)).size !== categories.length
+  )
+    return selectQuickPlayQuestions(
+      pool,
+      {
+        easy: mix.everyday + mix.easy,
+        medium: mix.medium,
+        hard: mix.hard,
+      },
+      recentIds,
+      random,
+    );
+  // An everyday question returns every other turn instead of all at the start.
+  const others = 10 - everyday;
+  const place = (i: number) =>
+    i < everyday
+      ? (i * 10) / everyday
+      : ((i - everyday + 1) * 10) / others - 0.5;
+  return chosen
+    .map((q, i) => ({ q, at: place(i) }))
+    .sort((a, b) => a.at - b.at)
+    .map(({ q }) => q);
+}
+
 // Difficulty rounds use all four subject areas, without demanding a rigid
 // 3/3/2/2 split that might exclude a sparse difficulty/category pairing.
 export function selectDifficultyQuestions(
@@ -457,9 +538,9 @@ export function selectStageQuestions(
 }
 
 let sequence = 0;
-function canFillQuickPlay(pool: readonly Question[], counts: DifficultyCounts) {
+function canFillQuickPlay(pool: readonly Question[], mix: QuickPlayMix) {
   try {
-    selectQuickPlayQuestions(pool, counts, [], () => 0.5);
+    selectQuickPlayMix(pool, mix, [], () => 0.5);
     return true;
   } catch {
     return false;
@@ -680,37 +761,39 @@ export function createSession(
     ? categoryPool(available, options.playCategory)
     : options.learningTopic
       ? learningTopicPool(available, options.learningTopic)
-      : available;
-  const quickCounts = options.quickPlay
-    ? quickPlayCounts(rewardSummary(options.history ?? []))
+      : options.quickPlay
+        ? stageBank(options.channel, options.language)
+        : available;
+  const quickMix = options.quickPlay
+    ? quickPlayMix(rewardSummary(options.history ?? []))
     : undefined;
   const status =
     journey || options.activity
       ? { exhausted: false }
-      : quickCounts
+      : quickMix
         ? {
             exhausted: !canFillQuickPlay(
               unseenQuestionPool(subjectQuestions, options.history ?? []),
-              quickCounts,
+              quickMix,
             ),
           }
         : !key && options.history?.length
           ? assessFreshRound(subjectQuestions, options, options.history)
           : { exhausted: false };
-  if (!key && !quickCounts && status.exhausted && !options.allowReplay)
+  if (!key && !quickMix && status.exhausted && !options.allowReplay)
     throw new NewQuestionsExhaustedError();
   // Quick Play never stops: once everything is new to nobody, the questions
   // of the most recent rounds stay out for as long as the bank allows.
   const replay =
     !key &&
     status.exhausted &&
-    (options.allowReplay === true || quickCounts !== undefined);
+    (options.allowReplay === true || quickMix !== undefined);
   const allQuestions = key
     ? subjectQuestions
     : replay
       ? recentlyUnseenPool(subjectQuestions, options.history ?? [], (p) =>
-          quickCounts
-            ? canFillQuickPlay(p, quickCounts)
+          quickMix
+            ? canFillQuickPlay(p, quickMix)
             : assessFreshRound(p, options).canStart,
         )
       : unseenQuestionPool(subjectQuestions, options.history ?? []);
@@ -745,13 +828,8 @@ export function createSession(
           options.history ?? [],
           random,
         )
-      : quickCounts
-        ? selectQuickPlayQuestions(
-            allQuestions,
-            quickCounts,
-            options.recentIds,
-            random,
-          )
+      : quickMix
+        ? selectQuickPlayMix(allQuestions, quickMix, options.recentIds, random)
         : options.stage
           ? selectStageQuestions(
               allQuestions,

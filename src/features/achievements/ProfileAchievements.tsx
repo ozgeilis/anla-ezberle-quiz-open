@@ -4,28 +4,20 @@ import {
 } from "../../localization/badge-presentation";
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useRef, useState } from "react";
-import { Switch, View } from "react-native";
-import { useRouter } from "expo-router";
-import { Button, Card, Txt } from "../../components/ui";
+import { View } from "react-native";
+import { Tap, Txt } from "../../components/ui";
 import { useTheme } from "../../theme/tokens";
-import { useGame } from "../../storage/GameProvider";
 import { useAchievements } from "./AchievementProvider";
-import { showcaseBadges } from "./presentation";
+import { SettingsGroup, SwitchRow } from "../settings/SettingsLayout";
 import { BadgeArt } from "./BadgeArt";
-export function ProfileAchievements({
-  editable = false,
-}: {
-  editable?: boolean;
-}) {
+/** Which online badges other players may see. */
+export function ProfileAchievements() {
   const { t: tr, language } = useLanguage();
-  const router = useRouter();
-  const { data } = useGame(),
-    { badges, social, saveSharing, error } = useAchievements(),
+  const { badges, social, saveSharing, error } = useAchievements(),
     theme = useTheme();
   const [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");
   const lock = useRef(false);
-  const preview = showcaseBadges(badges, data.showcase ?? []);
   const earned = badges.filter((b) => b.earned);
   const save = async (shared: boolean, ids: string[]) => {
     if (lock.current) return;
@@ -41,71 +33,77 @@ export function ProfileAchievements({
       setBusy(false);
     }
   };
+  if (!social) return null;
+  const online = earned.filter((b) => b.group === "social");
   return (
-    <Card
-      style={{ gap: 12, marginBottom: 0, backgroundColor: theme.mintSurface }}
-    >
-      <Txt size={18} weight="bold">
-        {tr("badges.showcase")} · {earned.length} / {badges.length}
-      </Txt>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
-        {preview.map((b) => (
-          <View
-            key={b.id}
-            style={{ flex: 1, minWidth: 80, alignItems: "center", gap: 5 }}
+    <>
+      <SettingsGroup
+        title={tr("badges.social.collection")}
+        footer={tr("badges.social.privacy", { count: social.earned.length })}
+      >
+        <SwitchRow
+          icon="award"
+          color="gold"
+          title={tr("badges.social.share")}
+          value={social.shared}
+          disabled={busy}
+          onChange={(v) => void save(v, social.showcase)}
+        />
+      </SettingsGroup>
+      {!!online.length && (
+        <View style={{ gap: 10 }}>
+          <Txt
+            size={14}
+            weight="semibold"
+            color={theme.muted}
+            style={{ paddingHorizontal: 16 }}
           >
-            <BadgeArt badge={b} earned size={65} />
-            <Txt size={11} style={{ textAlign: "center" }}>
-              {badgeCopy(b, language).title}
-            </Txt>
-          </View>
-        ))}
-      </View>
-      {!preview.length && (
-        <Txt color={theme.muted}>{tr("badges.showcase.choose")}</Txt>
-      )}
-      <Button
-        title={tr("badges.album.open")}
-        variant="outline"
-        onPress={() => router.push("/achievements")}
-      />
-      {social && editable && (
-        <>
-          <Txt weight="bold">{tr("badges.social.collection")}</Txt>
-          <Txt size={12} color={theme.muted}>
-            {tr("badges.social.privacy", { count: social.earned.length })}
+            {tr("badges.social.choose")}
           </Txt>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-            <Txt style={{ flex: 1 }}>{tr("badges.social.share")}</Txt>
-            <Switch
-              accessibilityLabel={tr("badges.social.share")}
-              disabled={busy}
-              value={social.shared}
-              onValueChange={(v) => void save(v, social.showcase)}
-            />
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+            {online.map((b) => {
+              const chosen = social.showcase.includes(b.id);
+              const { title } = badgeCopy(b, language);
+              return (
+                <Tap
+                  key={b.id}
+                  label={`${chosen ? "✓ " : ""}${title}`}
+                  selected={chosen}
+                  disabled={busy}
+                  onPress={() => {
+                    const next = chosen
+                      ? social.showcase.filter((id) => id !== b.id)
+                      : [...social.showcase, b.id];
+                    if (next.length > 3) {
+                      setMessage(tr("badges.social.limit"));
+                      return;
+                    }
+                    void save(social.shared, next);
+                  }}
+                  style={{
+                    width: 104,
+                    alignItems: "center",
+                    gap: 6,
+                    padding: 10,
+                    borderRadius: 20,
+                    borderWidth: 2.5,
+                    borderColor: chosen ? "#6A45E8" : "transparent",
+                    backgroundColor: theme.card,
+                  }}
+                >
+                  <BadgeArt badge={b} earned size={58} />
+                  <Txt
+                    size={12}
+                    weight="semibold"
+                    style={{ textAlign: "center" }}
+                  >
+                    {title}
+                  </Txt>
+                </Tap>
+              );
+            })}
           </View>
-          <Txt size={12}>{tr("badges.social.choose")}</Txt>
-          {badges
-            .filter((b) => b.group === "social" && b.earned)
-            .map((b) => (
-              <Button
-                key={b.id}
-                title={`${social.showcase.includes(b.id) ? "✓ " : ""}${badgeCopy(b, language).title}`}
-                variant="outline"
-                disabled={busy}
-                onPress={() => {
-                  const next = social.showcase.includes(b.id)
-                    ? social.showcase.filter((id) => id !== b.id)
-                    : [...social.showcase, b.id];
-                  if (next.length > 3) {
-                    setMessage(tr("badges.social.limit"));
-                    return;
-                  }
-                  void save(social.shared, next);
-                }}
-              />
-            ))}
-        </>
+        </View>
       )}
       {!!error && (
         <Txt accessibilityRole="alert">{presentBadgeText(language, error)}</Txt>
@@ -115,6 +113,6 @@ export function ProfileAchievements({
           {presentBadgeText(language, message)}
         </Txt>
       )}
-    </Card>
+    </>
   );
 }

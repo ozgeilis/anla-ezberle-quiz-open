@@ -1,4 +1,4 @@
 {
-  "confirmation": "{{$r:=.RedirectTo}}{{$n:=len $r}}{{$l:=\"\"}}{{if eq $n 49}}{{$l = slice $r 47}}{{else if eq $n 60}}{{$l = slice $r 58}}{{end}}İslami Quiz — {{if eq $l \"en\"}}Verify your email{{else if eq $l \"az\"}}E-poçtunu təsdiqlə{{else}}E-postanı doğrula{{end}}",
-  "recovery": "{{$r:=.RedirectTo}}{{$n:=len $r}}{{$l:=\"\"}}{{if eq $n 66}}{{$l = slice $r 64}}{{else if eq $n 77}}{{$l = slice $r 75}}{{end}}İslami Quiz — {{if eq $l \"en\"}}Reset your password{{else if eq $l \"az\"}}Şifrəni yenilə{{else}}Şifreni yenile{{end}}"
+  "confirmation": "{{$l:=slice (printf \"%99s\" .RedirectTo) 97}}İslami Quiz — {{if eq $l \"en\"}}Verify your email{{else if eq $l \"az\"}}E-poçtunu təsdiqlə{{else if eq $l \"ar\"}}أكّد بريدك{{else}}E-postanı doğrula{{end}}",
+  "recovery": "{{$l:=slice (printf \"%99s\" .RedirectTo) 97}}İslami Quiz — {{if eq $l \"en\"}}Reset your password{{else if eq $l \"az\"}}Şifrəni yenilə{{else if eq $l \"ar\"}}كلمة مرور جديدة{{else}}Şifreni yenile{{end}}"
 }

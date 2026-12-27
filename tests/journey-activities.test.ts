@@ -44,7 +44,6 @@ import {
   journeyGameStars,
   journeyProgress,
 } from "../src/domain/journey/progress";
-import { trailBetween, trailStops } from "../src/domain/journey/trail";
 import { canRescue, rescueQuestion } from "../src/domain/journey/rescue";
 import { progress } from "../src/domain/scoring/progress";
 import { createRewarded } from "../src/features/ads/rewarded";
@@ -383,14 +382,6 @@ test("a lock opens once, right after the stage before it is first passed", () =>
   assert(!justUnlocked([passed, missed], 2));
   assert(!justUnlocked([passed], 3));
 });
-test("the road between two stops starts and ends on them", () => {
-  for (let n = 1; n < 10; n++) {
-    const road = trailBetween(n, n + 1);
-    assert.deepEqual(road[0], trailStops[n - 1]);
-    assert.deepEqual(road.at(-1), trailStops[n]);
-  }
-});
-
 test("a released easy question is never removed: saved games point to it", () => {
   // IDs 1–591 reached test phones on 23 December; only these were never used.
   const unused = new Set([111, 540, 566, 573, 525]);

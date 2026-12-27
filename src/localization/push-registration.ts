@@ -1,6 +1,6 @@
 import {
   isLanguage,
-  messageLanguage,
+  serverLanguage,
   type Language,
   type MessageLanguage,
 } from "./language";
@@ -19,7 +19,7 @@ export function createPushRegistrationQueue(initial: {
         const value = current;
         if (!value.active || !isLanguage(value.language))
           throw Error("Push registration is no longer active");
-        return send(messageLanguage(value.language));
+        return send(value.language);
       });
     pending = task.then(
       () => undefined,
@@ -39,8 +39,8 @@ export function createPushRegistrationQueue(initial: {
 }
 
 /**
- * A server that does not know Azerbaijani yet refuses the whole registration
- * (P0001); Turkish keeps notifications working there.
+ * A server that does not know Azerbaijani or Arabic yet refuses the whole
+ * registration (P0001); Turkish or English keeps notifications working there.
  */
 export async function registerWithFallback<T>(
   language: MessageLanguage,
@@ -50,7 +50,8 @@ export async function registerWithFallback<T>(
     return await send(language);
   } catch (e) {
     const refused = e instanceof Error && "code" in e && e.code === "P0001";
-    if (language !== "az" || !refused) throw e;
-    return send("tr");
+    const known = serverLanguage(language);
+    if (language === known || !refused) throw e;
+    return send(known);
   }
 }

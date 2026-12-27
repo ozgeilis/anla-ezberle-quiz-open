@@ -57,13 +57,13 @@ function complete(
   }
   return finishSession(s);
 }
-test("100 distinct, independent stages start gently and grow harder", () => {
+test("150 distinct, independent stages start gently and grow harder", () => {
   assert.equal(questions.length, 3000);
   assert.equal(manifest.version, 1);
-  assert.equal(manifest.stages.length, 100);
+  assert.equal(manifest.stages.length, 150);
   const all = manifest.stages.flatMap((s) => s.questionIds);
-  assert.equal(new Set(all).size, 1000);
-  assert.equal(all.filter(puzzleKind).length, 100);
+  assert.equal(new Set(all).size, 1500);
+  assert.equal(all.filter(puzzleKind).length, 150);
   assert(!all.some(isRetired));
   for (const [i, s] of manifest.stages.entries()) {
     assert.equal(s.id, i + 1);
@@ -86,10 +86,15 @@ test("100 distinct, independent stages start gently and grow harder", () => {
       );
       assert.equal(level("hard"), 0, `stage ${s.id}`);
     }
+    // Past the hundredth: harder than the start, but never a wall.
+    if (s.id > 100 && s.id % 10 !== 9) {
+      assert(level("hard") >= 1 && level("hard") <= 2, `stage ${s.id}`);
+      assert(level("easy") >= 4, `stage ${s.id}`);
+    }
     if (s.id <= 20) assert.equal(level("easy"), 10, `stage ${s.id}`);
   }
   assert.equal(journeyStage(0), undefined);
-  assert.equal(journeyStage(101), undefined);
+  assert.equal(journeyStage(151), undefined);
   assert.equal(journeyStage(NaN), undefined);
 });
 test("stars use accuracy boundaries; failed stages stay locked and invalid modes cannot bypass the route", () => {
@@ -100,7 +105,7 @@ test("stars use accuracy boundaries; failed stages stay locked and invalid modes
   const failed = complete(1, [], 5);
   assert.ok(validRecord(failed));
   assert.equal(journeyProgress([failed]).unlocked, 1);
-  for (const stage of [0, 2, 100, 101, NaN, 1.5])
+  for (const stage of [0, 2, 150, 151, NaN, 1.5])
     assert.throws(() =>
       createSession("mixed", undefined, at, { journeyStage: stage }),
     );
@@ -111,9 +116,9 @@ test("stars use accuracy boundaries; failed stages stay locked and invalid modes
     createSession("mixed", undefined, at, { journeyStage: 1, quickPlay: true }),
   );
 });
-test("all 100 stages complete through the real timed engine, survive parse, and retain TR/EN option/answer identity", () => {
+test("all 150 stages complete through the real timed engine, survive parse, and retain TR/EN option/answer identity", () => {
   let data = emptyData();
-  for (let stage = 1; stage <= 100; stage++) {
+  for (let stage = 1; stage <= 150; stage++) {
     const game = complete(stage, data.games);
     assert.ok(validRecord(game), `stage ${stage}`);
     for (const id of game.questionIds) {
@@ -128,8 +133,8 @@ test("all 100 stages complete through the real timed engine, survive parse, and 
   }
   const loaded = parseData(JSON.stringify(data));
   assert.deepEqual(loaded, data);
-  assert.equal(journeyProgress(loaded.games).completed, 100);
-  assert.equal(journeyProgress(loaded.games).stars, 300);
+  assert.equal(journeyProgress(loaded.games).completed, 150);
+  assert.equal(journeyProgress(loaded.games).stars, 450);
   assert.equal(journeyProgress(loaded.games).finished, true);
 });
 test("replay never downgrades stars, double completion is idempotent, and invalid metadata fails closed", () => {
@@ -145,7 +150,7 @@ test("replay never downgrades stars, double completion is idempotent, and invali
   assert.equal(progress(after.games).xp, progress(before.games).xp);
   assert.equal(JSON.stringify(before), raw);
   assert.equal(
-    validRecord({ ...best, journey: { version: 1, stage: 101 } }),
+    validRecord({ ...best, journey: { version: 1, stage: 151 } }),
     false,
   );
   assert.equal(

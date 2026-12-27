@@ -1,7 +1,7 @@
 import { journeyQuestion } from "../../content/puzzles/lookup";
 import manifest from "../../content/journey-v1.json";
 export const JOURNEY_VERSION = 1 as const;
-export const JOURNEY_SIZE = 100;
+export const JOURNEY_SIZE = 150;
 export const CHAPTER_SIZE = 10;
 export type JourneyRef = { version: typeof JOURNEY_VERSION; stage: number };
 export function journeyStage(stage: number) {

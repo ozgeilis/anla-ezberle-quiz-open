@@ -1,10 +1,12 @@
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useState } from "react";
 import { useRouter } from "expo-router";
-import { Button, Card, Txt } from "../../components/ui";
+import { View } from "react-native";
+import { Icon, Txt } from "../../components/ui";
 import type { Feedback } from "../../components/ui/FeedbackDialog";
 import { useTheme } from "../../theme/tokens";
 import { useOnlineAuth } from "../online/OnlineProvider";
+import { SettingRow, SettingsGroup } from "./SettingsLayout";
 
 export function AccountSettings({
   setFeedback,
@@ -16,100 +18,121 @@ export function AccountSettings({
   const auth = useOnlineAuth(),
     t = useTheme();
   const [busy, setBusy] = useState(false);
+  const verified = !!auth.session?.user.email_confirmed_at;
+  const signOut = () => {
+    setBusy(true);
+    void auth
+      .signOut()
+      .then(() =>
+        setFeedback({
+          tone: "information",
+          title: translate("account.signedOut"),
+          message: translate("account.localPreserved"),
+        }),
+      )
+      .catch(() =>
+        setFeedback({
+          tone: "error",
+          title: translate("account.signOut.failed"),
+          message: translate("account.connection"),
+        }),
+      )
+      .finally(() => setBusy(false));
+  };
   return (
     <>
-      <Card style={{ gap: 12 }}>
-        <Txt size={18} weight="semibold" accessibilityRole="header">
-          {auth.session
-            ? translate("account.online")
-            : translate("account.guest")}
-        </Txt>
-        {auth.session ? (
-          <>
-            <Txt numberOfLines={1} ellipsizeMode="middle">
+      {auth.session ? (
+        <>
+          <View
+            style={{
+              alignItems: "center",
+              gap: 8,
+              padding: 20,
+              borderRadius: 20,
+              backgroundColor: t.card,
+            }}
+          >
+            <View
+              style={{
+                width: 60,
+                height: 60,
+                borderRadius: 30,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: verified ? "#178A4C" : "#C77700",
+              }}
+            >
+              <Icon
+                name={verified ? "check" : "mail"}
+                size={28}
+                color="#FFFFFF"
+              />
+            </View>
+            <Txt
+              size={17}
+              weight="bold"
+              numberOfLines={1}
+              ellipsizeMode="middle"
+              style={{ maxWidth: "100%" }}
+            >
               {auth.session.user.email}
             </Txt>
-            <Txt size={13} color={t.muted}>
-              {auth.session.user.email_confirmed_at
-                ? translate("account.verified")
-                : translate("account.unverified")}
+            <Txt size={14} color={t.muted}>
+              {translate(verified ? "account.verified" : "account.unverified")}
             </Txt>
-            <Button
+          </View>
+          <SettingsGroup>
+            <SettingRow
+              icon="key"
+              color="blue"
               title={translate("account.resetPassword")}
-              variant="outline"
               onPress={() => router.push("/online/forgot-password")}
             />
-            <Button
-              title={
-                busy
-                  ? translate("account.signingOut")
-                  : translate("account.signOut")
-              }
-              variant="outline"
+            {!verified && (
+              <SettingRow
+                icon="mail"
+                color="gold"
+                title={translate("account.verifyEmail")}
+                onPress={() => router.push("/online/verify-email")}
+              />
+            )}
+            <SettingRow
+              icon="log-out"
+              color="slate"
+              title={translate(busy ? "account.signingOut" : "account.signOut")}
               disabled={busy}
-              onPress={() => {
-                setBusy(true);
-                void auth
-                  .signOut()
-                  .then(() =>
-                    setFeedback({
-                      tone: "information",
-                      title: translate("account.signedOut"),
-                      message: translate("account.localPreserved"),
-                    }),
-                  )
-                  .catch(() =>
-                    setFeedback({
-                      tone: "error",
-                      title: translate("account.signOut.failed"),
-                      message: translate("account.connection"),
-                    }),
-                  )
-                  .finally(() => setBusy(false));
-              }}
+              onPress={signOut}
+              trailing={<View />}
             />
-          </>
-        ) : (
-          <>
-            <Txt size={14} color={t.muted}>
-              {translate("account.localGuest")}
-            </Txt>
-            <Button
-              title={translate("account.connect")}
-              onPress={() => router.push("/online")}
-            />
-          </>
-        )}
-        <Button
-          title={translate("account.verifyEmail")}
-          variant="outline"
-          onPress={() => router.push("/online/verify-email")}
-        />
-      </Card>
-      <Card
-        style={{
-          gap: 10,
-          marginTop: 12,
-          borderColor: t.danger,
-          backgroundColor: t.dangerSurface,
-        }}
-      >
-        <Txt
-          size={16}
-          weight="semibold"
-          color={t.danger}
-          accessibilityRole="header"
+          </SettingsGroup>
+        </>
+      ) : (
+        <SettingsGroup
+          title={translate("account.guest")}
+          footer={translate("account.localGuest")}
         >
-          {translate("account.deletion")}
-        </Txt>
-        <Txt size={14}>{translate("account.deletion.detail")}</Txt>
-        <Button
-          title={translate("delete.title")}
+          <SettingRow
+            icon="log-in"
+            color="blue"
+            title={translate("account.connect")}
+            onPress={() => router.push("/online")}
+          />
+          <SettingRow
+            icon="mail"
+            color="gold"
+            title={translate("account.verifyEmail")}
+            onPress={() => router.push("/online/verify-email")}
+          />
+        </SettingsGroup>
+      )}
+      <SettingsGroup footer={translate("account.deletion.detail")}>
+        <SettingRow
           icon="trash-2"
-          variant="danger"
+          tone="danger"
+          title={translate("delete.title")}
           onPress={() => router.push("/account-delete")}
         />
-      </Card>
+      </SettingsGroup>
     </>
   );
 }

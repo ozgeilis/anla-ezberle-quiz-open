@@ -103,10 +103,8 @@ try {
         exact: true,
       })
       .click();
+    await page.getByRole("button", { name: /^Dil \/ Language, / }).click();
     await page.getByRole("radio", { name: "English", exact: true }).click();
-    await page
-      .getByRole("heading", { name: "Settings", exact: true })
-      .waitFor();
     await page.reload();
     await page.getByRole("radio", { name: "English", exact: true }).waitFor();
     assert.equal(
@@ -188,7 +186,7 @@ try {
     });
     await page.goto(`${origin}/settings/sound`);
     await page
-      .getByRole("heading", { name: "Sound Effects", exact: true })
+      .getByRole("heading", { name: "Sound Settings", exact: true })
       .waitFor();
     await page
       .getByRole("button", { name: "Try the sound", exact: true })
@@ -235,9 +233,7 @@ try {
       fullPage: true,
     });
     await page.goto(`${origin}/online/players`);
-    await page
-      .getByRole("heading", { name: "Find Players", exact: true })
-      .waitFor();
+    await page.getByRole("heading", { name: "Friends", exact: true }).waitFor();
     await page
       .getByRole("button", { name: "Sign in to your account", exact: true })
       .waitFor();

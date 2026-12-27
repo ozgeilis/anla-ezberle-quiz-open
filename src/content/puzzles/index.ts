@@ -155,9 +155,9 @@ const topics: Record<
   places: {
     category: "history",
     prompt: text(
-      "Yapıları bulundukları şehirlerle eşleştir.",
-      "Match the landmarks with their cities.",
-      "صِل المعالم بمدنها.",
+      "Yerleri ve yapıları doğru bilgiyle eşleştir.",
+      "Match the places with what fits them.",
+      "صِل الأماكن والمعالم بما يناسبها.",
     ),
     article: "cami",
   },

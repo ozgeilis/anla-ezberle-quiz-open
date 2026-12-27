@@ -18,10 +18,7 @@ import {
   createPushRegistrationQueue,
   registerWithFallback,
 } from "../../localization/push-registration";
-import {
-  messageLanguage,
-  type MessageLanguage,
-} from "../../localization/language";
+import { type MessageLanguage } from "../../localization/language";
 import {
   defaultPushPreferences,
   enableOnDevice,
@@ -172,7 +169,7 @@ const PushController = React.memo(function PushController({
       !actor ||
       !registered ||
       !languageReady ||
-      registeredLanguage.current === messageLanguage(language) ||
+      registeredLanguage.current === language ||
       !device.nativePushSupported ||
       !effectivePush(preferences, permission, available)
     )

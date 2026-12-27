@@ -146,14 +146,13 @@ import generalBatch001 from "./en-batch-general-001.json";
 import historyBatch001 from "./en-batch-history-001.json";
 import prophetsBatch001 from "./en-batch-prophets-001.json";
 import quranBatch001 from "./en-batch-quran-001.json";
-import arabicBatch001 from "./ar-batch-001.json";
-import arabicBatch002 from "./ar-batch-002.json";
 import readiness from "../readiness.json";
 import quran from "./en-sample-quran.json";
 import prophets from "./en-sample-prophets.json";
 import history from "./en-sample-history.json";
 import general from "./en-sample-general.json";
 import { addedById } from "../../content/added";
+import { arabicText } from "../../content/ar";
 import { azerbaijaniText } from "../../content/az";
 import { easyById } from "../../content/easy";
 import { puzzleById } from "../../content/puzzles";
@@ -336,9 +335,6 @@ export const englishTranslations: readonly QuestionTranslation[] = [
   ...prophetsBatch001,
   ...prophetsBatch002,
 ];
-/** Drafts awaiting an Arabic-speaking reviewer; never part of a release count. */
-export const arabicTranslations = [...arabicBatch001, ...arabicBatch002];
-const arabicById = new Map(arabicTranslations.map((row) => [row.id, row]));
 const byId = new Map(englishTranslations.map((row) => [row.id, row]));
 /** Agent source/meaning review is distinct from native and store release acceptance. */
 export function isEnglishContentReviewed(row: QuestionTranslation) {
@@ -412,6 +408,12 @@ function translation(
     throw new TranslationUnavailable(source.id);
   return value;
 }
+const translatedText = (id: string, language: Language) =>
+  language === "az"
+    ? azerbaijaniText(id)
+    : language === "ar"
+      ? arabicText(id)
+      : undefined;
 /** Presentation-only overlay. Identity, answer key, sources, category and difficulty stay canonical. */
 export function localizeQuestion(
   source: Question,
@@ -420,10 +422,12 @@ export function localizeQuestion(
   allowDraft = false,
 ): Question {
   if (language === "tr") return source;
-  if (language === "az" && !puzzleById.has(source.id)) {
-    const own = azerbaijaniText(source.id);
-    // Never reached in a round; an old record may still show Turkish.
-    if (!own) return source;
+  const own = puzzleById.has(source.id)
+    ? undefined
+    : translatedText(source.id, language);
+  // Never reached in a round; an old record may still show Turkish.
+  if (language === "az" && !own && !puzzleById.has(source.id)) return source;
+  if (own) {
     return {
       ...source,
       question: own.question,
@@ -447,26 +451,21 @@ export function localizeQuestion(
       })) as unknown as Question["options"],
     };
   }
-  // Not yet in Arabic: preview builds show these in English.
-  const own = easyById.get(source.id) ?? addedById.get(source.id);
-  if (own) {
-    const local = "en" in own ? own.en : own.locales.en;
+  // Whatever has no Arabic text yet is shown in English.
+  const extra = easyById.get(source.id) ?? addedById.get(source.id);
+  if (extra) {
+    const local = "en" in extra ? extra.en : extra.locales.en;
     return {
-      ...own,
+      ...extra,
       question: local.question,
       explanation: local.explanation,
-      options: own.options.map((option, i) => ({
+      options: extra.options.map((option, i) => ({
         ...option,
         text: local.options[i]!,
       })) as unknown as Question["options"],
     };
   }
-  const arabic = language === "ar" ? arabicById.get(source.id) : undefined;
-  // Arabic builds are previews: an untranslated question stays in English.
-  const value =
-    arabic && bankVersion === 74 && arabic.questionVersion === source.version
-      ? arabic
-      : translation(source, bankVersion, allowDraft);
+  const value = translation(source, bankVersion, allowDraft);
   return {
     ...source,
     question: value.question,
@@ -504,7 +503,7 @@ export function localizeOnlineQuestion(
   allowDraft = false,
 ): OnlineQuestion {
   if (language === "tr") return question;
-  const own = language === "az" ? azerbaijaniText(canonical.id) : undefined;
+  const own = translatedText(canonical.id, language);
   if (language === "az" && !own) return question;
   if (
     question.id !== canonical.id ||
