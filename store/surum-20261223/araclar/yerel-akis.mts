@@ -4,7 +4,6 @@
  * Stage questions keep a fixed order, so every tap can be written in advance.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { journeyQuestion } from "../../../src/content/puzzles/lookup";
 import {
@@ -13,7 +12,7 @@ import {
 } from "../../../src/domain/journey/activities";
 import { journeyStage } from "../../../src/domain/journey/catalog";
 import { localizeQuestion } from "../../../src/localization/questions/catalog";
-import { demoState } from "./ornek-durum.mts";
+import { demoRows, writeRows } from "./ornek-durum.mts";
 const [out, platform] = process.argv.slice(2) as [string, string];
 const app = "com.kovynelstudio.anlaezberle";
 const texts = {
@@ -22,12 +21,14 @@ const texts = {
     email: "E-posta",
     password: "Şifre",
     login: "Giriş yap",
+    resume: "Oyuna Dön",
   },
   en: {
     start: "Start",
     email: "Email",
     password: "Password",
     login: "Sign in",
+    resume: "Back to the Game",
   },
 };
 /** Android labels may end with a hair space, hence the optional last sign. */
@@ -46,19 +47,7 @@ const stages = {
   result: 2,
 };
 for (const [name, stage] of Object.entries(stages)) {
-  const { key, value } = demoState(stage, "Elif");
-  const folder = join(out, "durum", name, "RCTAsyncLocalStorage_V1");
-  mkdirSync(folder, { recursive: true });
-  writeFileSync(join(folder, "manifest.json"), JSON.stringify({ [key]: null }));
-  writeFileSync(
-    join(folder, createHash("md5").update(key).digest("hex")),
-    value,
-  );
-  const quote = (text: string) => `'${text.replaceAll("'", "''")}'`;
-  writeFileSync(
-    join(out, "durum", name, "android.sql"),
-    `CREATE TABLE IF NOT EXISTS catalystLocalStorage (key TEXT PRIMARY KEY, value TEXT NOT NULL);\nINSERT OR REPLACE INTO catalystLocalStorage VALUES (${quote(key)}, ${quote(value)});\n`,
-  );
+  writeRows(join(out, "durum", name), demoRows(stage, "Elif"));
 }
 for (const language of ["tr", "en"] as const) {
   const t = texts[language];
@@ -100,7 +89,7 @@ for (const language of ["tr", "en"] as const) {
       ...(platform === "ios" ? ["- pressKey: Enter"] : []),
       // The heading above the form has the same words as the button.
       tap(exact(t.login), "\n    index: 1"),
-      `- runFlow:\n    when:\n      visible: "Not Now|Şimdi Değil"\n    commands:\n      - tapOn: "Not Now|Şimdi Değil"`,
+      `- runFlow:\n    when:\n      visible: "Not Now|Şimdi Değil|Sonra"\n    commands:\n      - tapOn: "Not Now|Şimdi Değil|Sonra"`,
     ],
     false,
   );
@@ -116,6 +105,10 @@ for (const language of ["tr", "en"] as const) {
     // The session survives between sets, so the form may already be gone.
     `- runFlow:\n    file: "giris.yaml"\n    when:\n      visible: ${y(t.email)}`,
     "- waitForAnimationToEnd:\n    timeout: 6000",
+    // iOS may offer to keep the password a moment after signing in.
+    ...(platform === "ios"
+      ? [`- tapOn:\n    text: "Not Now|Şimdi Değil|Sonra"\n    optional: true`]
+      : []),
     shot("giris-sonrasi"),
     go("/journey"),
     wait(exact(t.start)),
@@ -125,7 +118,7 @@ for (const language of ["tr", "en"] as const) {
     go("/achievements"),
     still("06-rozetler"),
     go("/ranking"),
-    wait("Yusuf Kaya.*"),
+    wait(".*Yusuf Kaya.*"),
     still("07-siralama"),
     go("/profile"),
     wait(".*elif_yolda.*"),
@@ -165,6 +158,13 @@ for (const language of ["tr", "en"] as const) {
     `- extendedWaitUntil:\n    visible: "10 / 10.?"\n    timeout: 25000`,
     "- waitForAnimationToEnd:\n    timeout: 5000",
     still("04-sonuc"),
+  ]);
+  flow("meclis", [
+    go("/meclis"),
+    wait(exact(t.resume)),
+    tap(exact(t.resume)),
+    wait(".*Hira.*"),
+    still("11-meclis"),
   ]);
   flow("dark", [go("/"), still("10-koyu-tema")]);
 }

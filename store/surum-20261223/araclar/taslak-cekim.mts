@@ -10,7 +10,7 @@ import { journeyQuestion } from "../../../src/content/puzzles/lookup";
 import { journeyStage } from "../../../src/domain/journey/catalog";
 import { stageActivity } from "../../../src/domain/journey/activities";
 import { localizeQuestion } from "../../../src/localization/questions/catalog";
-import { demoState } from "./ornek-durum.mts";
+import { demoRows } from "./ornek-durum.mts";
 const { chromium } = createRequire(import.meta.url)(
   join(process.env.RUNNER_TEMP!, "visual-node/node_modules/playwright"),
 );
@@ -29,12 +29,14 @@ const texts = {
     email: "E-posta",
     password: "Şifre",
     login: "Giriş yap",
+    resume: "Oyuna Dön",
   },
   en: {
     start: "Start",
     email: "Email",
     password: "Password",
     login: "Sign in",
+    resume: "Back to the Game",
   },
 };
 const only = process.env.SETS?.split(",");
@@ -46,7 +48,7 @@ for (const [set, view] of Object.entries(sets)) {
       folder = join(raw, set, language);
     mkdirSync(folder, { recursive: true });
     const open = async (stage: number, dark = false) => {
-      const state = demoState(stage, "Elif");
+      const rows = demoRows(stage, "Elif");
       const context = await browser.newContext({
         locale: language === "tr" ? "tr-TR" : "en-GB",
         timezoneId: "Europe/Istanbul",
@@ -56,9 +58,12 @@ for (const [set, view] of Object.entries(sets)) {
         reducedMotion: "reduce",
       });
       await context.addInitScript(
-        ([key, value]: string[]) =>
-          localStorage.getItem(key!) ?? localStorage.setItem(key!, value!),
-        [state.key, state.value],
+        (saved: { key: string; value: string }[]) =>
+          saved.forEach(
+            ({ key, value }) =>
+              localStorage.getItem(key) ?? localStorage.setItem(key, value),
+          ),
+        rows,
       );
       const page = await context.newPage();
       page.setDefaultTimeout(20_000);
@@ -146,9 +151,12 @@ for (const [set, view] of Object.entries(sets)) {
     await play(first("puzzle", 9), "03-eslestirme");
     await play(first("word", 7), "09-harf");
     {
-      const { context, go, shot } = await open(24, true);
-      await go("/");
-      await shot("10-koyu-tema");
+      const { context, page, go, shot } = await open(24);
+      await go("/meclis");
+      await page.getByRole("button", { name: t.resume, exact: true }).click();
+      await page.getByText("Hira").waitFor();
+      await page.waitForTimeout(1500);
+      await shot("11-meclis");
       await context.close();
     }
     {

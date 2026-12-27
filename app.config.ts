@@ -37,6 +37,21 @@ export default function ({ config }: ConfigContext): ExpoConfig {
         "Firebase Android package does not match this build; values withheld.",
       );
   }
+  const measurement = process.env.GOOGLE_SERVICE_INFO_PLIST;
+  if (measurement) {
+    if (!existsSync(measurement))
+      throw Error(
+        "GOOGLE_SERVICE_INFO_PLIST must point to the EAS-managed configuration file.",
+      );
+    if (
+      !readFileSync(measurement, "utf8").includes(
+        `<string>${ios.bundleIdentifier}</string>`,
+      )
+    )
+      throw Error(
+        "Firebase iOS app does not match this build; values withheld.",
+      );
+  }
   return {
     ...config,
     name: config.name!,
@@ -78,12 +93,18 @@ export default function ({ config }: ConfigContext): ExpoConfig {
       bundleIdentifier: ios.bundleIdentifier,
       ...(ios.appleTeamId ? { appleTeamId: ios.appleTeamId } : {}),
       ...(ios.appleAuthentication ? { usesAppleSignIn: true } : {}),
+      ...(measurement ? { googleServicesFile: measurement } : {}),
       // GoogleSignIn requires its reversed client ID as a registered URL scheme.
       ...(ios.googleIosUrlScheme ? { scheme: [ios.googleIosUrlScheme] } : {}),
       infoPlist: {
         ...config.ios?.infoPlist,
         CFBundleDisplayName: config.name!,
         ITSAppUsesNonExemptEncryption: false,
+        // Install counting starts only from InstallMeasurement, after consent,
+        // and neither watches screens nor touches links and notifications.
+        FIREBASE_ANALYTICS_COLLECTION_ENABLED: false,
+        FirebaseAutomaticScreenReportingEnabled: false,
+        FirebaseAppDelegateProxyEnabled: false,
         // Native fallback when none of the OS-preferred languages is supported.
         CFBundleDevelopmentRegion: "en",
         CFBundleAllowMixedLocalizations: true,
