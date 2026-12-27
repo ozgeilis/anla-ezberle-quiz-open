@@ -48,7 +48,7 @@ jobs:
             CLIENT_KEY=sb_publishable_ci_fixture_only; REAL=0
           fi
           { echo "GOOGLE_SERVICES_JSON=$F"; echo "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$CLIENT_KEY"; echo "REAL=$REAL"; } >> "$GITHUB_ENV"
-          echo "real values: $REAL"
+          echo "real values: $REAL"; [ "$REAL" = 1 ]
       - name: Bundle
         env:
           NODE_ENV: production
