@@ -7,7 +7,8 @@ import test from "node:test";
 
 const bundle = "com.kovynelstudio.anlaezberle";
 function iosConfig(plist?: string) {
-  const { GOOGLE_SERVICE_INFO_PLIST: _unset, ...env } = process.env;
+  const env = { ...process.env };
+  delete env.GOOGLE_SERVICE_INFO_PLIST;
   return JSON.parse(
     execFileSync(
       "pnpm",

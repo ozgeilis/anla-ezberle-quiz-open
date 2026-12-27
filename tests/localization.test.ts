@@ -565,6 +565,11 @@ test("privacy retains original paragraphs and retention limits with dated langua
             .replace(
               "Yarışma ve soru sayacı sırasında kendiliğinden reklam açılmaz; yalnız ipucu almak için ödüllü reklamı sen seçersen reklam açılır ve süre durur.",
               "Yarışma ve soru sayacı sırasında reklam gösterilmez.",
+            )
+            // iPhone installs are now counted, only after the consent answer.
+            .replace(
+              /0\.2\.2 sürümünden itibaren, Google izin tercihlerin elverdiğinde,.*izni geri aldığında durur\./,
+              "Google Analytics ve Firebase Analytics etkinleştirilmez.",
             ),
         )
         .digest("hex"),
@@ -597,6 +602,10 @@ test("privacy retains original paragraphs and retention limits with dated langua
   assert.match(
     privacyMessages.en["privacy.ads.iosPolicy"],
     /choose a rewarded ad for a hint, and the timer stops/,
+  );
+  assert.match(
+    privacyMessages.en["privacy.ads.iosSdk"],
+    /Google Analytics for Firebase is used to count which ad an install came from.*Without permission the measurement never starts/,
   );
   assert.match(
     privacyMessages.en["privacy.deletion.apple"],
