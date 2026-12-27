@@ -1,0 +1,66 @@
+name: iPhone 0.2.2 imzasiz paket
+# Native part of the App Store build, unsigned. The owner's Mac adds the game
+# code with the real client configuration and the Firebase file, signs it and
+# exports it. No secrets here, no signing, no store upload.
+on:
+  push:
+    branches: [ci/ios-paket-022]
+permissions:
+  contents: write
+env:
+  EXPO_NO_DOTENV: "1"
+  EXPO_NO_TELEMETRY: "1"
+  EXPO_PUBLIC_SUPABASE_URL: https://mqyuihiobkomjfipxehj.supabase.co
+  EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_fixture_only
+  EAS_BUILD_PLATFORM: ios
+  EAS_BUILD_PROFILE: ios-production
+  NODE_ENV: production
+jobs:
+  ios:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: xcode-27
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 11.25.0
+      - run: NODE_ENV=development pnpm install --frozen-lockfile
+      - name: Same settings as the ios-production profile
+        run: |
+          node -e '
+            const b = require("./eas.json").build;
+            const env = { ...b["ios-testflight"].env, ...b["ios-production"].env };
+            for (const [k, v] of Object.entries(env)) console.log(k + "=" + v);
+          ' | tee -a "$GITHUB_ENV"
+      - name: Archive without signing
+        run: |
+          pnpm exec expo prebuild --platform ios --no-install
+          cd ios && pod install > "$RUNNER_TEMP/pod.log" 2>&1 || { tail -40 "$RUNNER_TEMP/pod.log"; exit 1; }
+          grep -E "^  - (Firebase|GoogleAppMeasurement|Google-Mobile|InstallMeas)" Podfile.lock
+          xcodebuild archive -workspace IslamiQuiz.xcworkspace -scheme IslamiQuiz -configuration Release \
+            -destination "generic/platform=iOS" -archivePath "$RUNNER_TEMP/IslamiQuiz.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= \
+            > "$RUNNER_TEMP/xcodebuild.log" 2>&1 || { grep -E "error|\*\*" "$RUNNER_TEMP/xcodebuild.log" | tail -40; exit 1; }
+          xcodebuild -version
+      - name: Hand over
+        run: |
+          cd "$RUNNER_TEMP"
+          APP=IslamiQuiz.xcarchive/Products/Applications/IslamiQuiz.app
+          ls "$APP" "$APP/Frameworks"; plutil -p "$APP/Info.plist"
+          lipo -archs "$APP/IslamiQuiz"
+          strings "$APP/IslamiQuiz" | grep -c InstallMeasurement
+          find "$APP" -name PrivacyInfo.xcprivacy | wc -l
+          plutil -p "$APP/PrivacyInfo.xcprivacy"
+          node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1]));console.log(c.version,c.extra.ads.mode,c.extra.ads.iosUnits)' "$APP/EXConstants.bundle/app.config"
+          rm -rf IslamiQuiz.xcarchive/dSYMs
+          mkdir paket && tar -cJf - IslamiQuiz.xcarchive | split -b 40m - paket/IslamiQuiz.tar.xz.
+          cat paket/IslamiQuiz.tar.xz.* | shasum -a 256 | cut -d" " -f1 | tee paket/sha256.txt
+          echo "$GITHUB_SHA" > paket/kaynak.txt; ls -la paket
+          cd paket && git init -q && git config user.name ci && git config user.email ci@example.invalid
+          git add . && git commit -qm "Unsigned iPhone archive from run $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/gecici/ios-paket-022
