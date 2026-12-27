@@ -87,12 +87,14 @@ jobs:
           DATA=$(xcrun simctl get_app_container "$ID" $APPID data)
           files() { echo "== files $1"; find "$DATA/Library" -iname "*measurement*" -o -iname "*firebase*" -o -iname "*heartbeat*" | sed "s|$DATA||" | head -30; }
           sleep 40; shot 1; files "before the answer"
-          curl -fsSL https://get.maestro.mobile.dev | bash > /dev/null
+          curl -fsSL https://get.maestro.mobile.dev | bash > /dev/null 2>&1
           printf 'appId: %s\n---\n- tapOn: "Continue"\n- waitForAnimationToEnd\n- tapOn:\n    text: "Ask App Not to Track"\n    optional: true\n' $APPID > "$RUNNER_TEMP/izin.yaml"
           "$HOME/.maestro/bin/maestro" --device "$ID" test "$RUNNER_TEMP/izin.yaml" || true
           sleep 45; shot 2; files "after the answer"
           DB=$(find "$DATA/Library" -name "google-app-measurement.sql" | head -1)
-          [ -n "$DB" ] && { sqlite3 "$DB" .tables; strings "$DB" | grep -oE "first_open|session_start|_f\b|_s\b" | sort | uniq -c; }
+          [ -n "$DB" ] && for T in events raw_events queue user_attributes; do
+            echo "== table $T"; sqlite3 "$DB" "select count(*) from $T"; sqlite3 -header "$DB" "select * from $T limit 12" | strings | cut -c1-200
+          done
           echo "== log"
           xcrun simctl spawn "$ID" log show --last 6m --info --debug --predicate 'process == "IslamiQuiz"' --style compact > "$RUNNER_TEMP/olcum.log" 2>/dev/null || true
           wc -l "$RUNNER_TEMP/olcum.log"
