@@ -174,7 +174,6 @@ try {
     p.setDefaultTimeout(30_000);
     current = p;
     for (const [name, target] of [
-      ["Kategori ve zorluk seç", "/categories"],
       ["Hemen Oyna, kategorilerden karışık 10 soru", "/quiz"],
       ["Arkadaşlarınla Oyna", "/live"],
       ["Son skor ve kişisel geçmiş", "/ranking?section=personal"],

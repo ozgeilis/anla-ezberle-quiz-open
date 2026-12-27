@@ -27,9 +27,10 @@ export function freshJourneyQuestions(
   available: readonly Question[],
   history: readonly GameRecord[],
 ): Question[] {
+  const offered = new Set(available);
   const planned = stage.questionIds.map((id) => {
     const q = journeyQuestion(id);
-    if (!q || (!puzzleKind(id) && !available.includes(q)))
+    if (!q || (!puzzleKind(id) && !offered.has(q)))
       throw new Error("Yolculuk sorusu bu içerik kanalında kullanılamıyor.");
     return q;
   });

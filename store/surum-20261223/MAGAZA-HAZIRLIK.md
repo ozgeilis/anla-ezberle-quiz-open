@@ -71,3 +71,21 @@ Bu klasördeki hiçbir şey mağazaya gönderilmedi. Gönderim, imzalı derleme 
 - İçerik: 3 turda bir reklam, son hak için 2 ödüllü reklam, yeni ana sayfa kartı, tek oyunculu XP'nin sıralamaya sayılması ve haftalık liste.
 - Kaynak `bc26c6e`; 612 test, tip ve lint geçti. Android emülatörü (çalışma 51535094417): 0 hatalı akış, reklamlar kapalı.
 - Denenmeyenler: gerçek telefonda reklamlar, gerçek hesapla XP aktarımı. Mağaza incelemesinden önce TestFlight'ta denenecek.
+- iOS 33 incelemeden çekildi: aynı telefonda hesap değişince ilerleme ortak görünüyordu. iOS 34 her hesabın ilerlemesini ayrı tutar; önce TestFlight'ta denenir, sahibi onaylamadan incelemeye gönderilmez.
+- iOS 34, sahibinin iPhone denemesinden sonra onun onayıyla 24 Aralık 2026'da incelemeye gönderildi.
+
+### Sonraki güncelleme
+
+- Son hak: düğme "Reklam İzle"; bir dokunuşla iki reklam art arda. Telefonda denenmedi.
+- Bulmacada boş kalan I/ı kutusu, hata haklarını gösteren daireler, Eşleştir ve Sırala düzeltmeleri.
+- Ney müziği ve Ayarlar'da ayrı anahtarı; süre sesi tek düzenli kayıt. Tarayıcıda denendi, telefonda denenmedi.
+- Azerice: arayüz, 100 bölüm, bulmacalar, kategori soruları. 3.000 çevrimiçi sorunun tamamı ve cihazdaki bankanın 2 soru dışında tümü Azerice. Çeviriyi ana dili Azerice olan biri okumadı.
+- Bildirimler Azerice: `20261226172321_push_azerbaijani_language.sql` ve `push-dispatch` 26 Aralık 2026 onayıyla canlıya kuruldu.
+- Arapça: arayüz, 100 bölüm, bulmacalar ve oyunda çıkan bütün sorular hazır; 27 Aralık 2026’da uygulamada açıldı (Ayarlar > Dil ve Arapça telefonlar). Mağaza sürümünde henüz yok. Kaldırılmış 205 eski soru yeni oyunlarda çıkmadığı için çevrilmedi. Ana dili Arapça olan biri okumadı.
+- Arapça bildirimler ve e-postalar 27 Aralık 2026’da onayla canlıya kuruldu: `push-dispatch` işlevi, `20261227000100_push_arabic_language.sql`, onay / şifre yenileme / silme kodu ("Magic link or OTP") mektupları ve 4 web adresi. İki `anla-ezberle-quiz://…email_language=ar` adresi ayrıca eklenmedi: liste uzunluk sınırına takıldı, `anla-ezberle-quiz://online/auth?**` kuralı onları kapsıyor. Gerçek telefonda bildirim ve gerçek posta kutusunda mektup denenmedi.
+- E-postalar üç dilde ve uygulama renklerinde: 26 Aralık 2026'da onayla Supabase'e kondu; gönderen adı "İslami Quiz". Eski metinler Git geçmişinde (`ab02895`).
+- Site adresi `islami-quiz.vercel.app` Vercel'de eklendi; eski adres yüklü uygulamalar için açık kalır, yönlendirilmez. Supabase izinleri, şablonlar, `online-duel` ve `account-delete` 26 Aralık 2026 onayıyla canlıda. Mağaza bağlantıları sonraki sürümde değişir.
+- Bilgi Meclisi hesapsız kurulabilir (`20261226182734_meclis_guest_hosts.sql`; canlıda). Kendi sorusunu yazmak hesap ister.
+- Bilgi Meclisi: 30 kişiye kadar canlı oda, ortak ekran, hesapsız kurma ve katılım, takımlar, kendi sorularını yazma. Sunucu adımı (`20261226160336_bilgi_meclisi.sql`) 26 Aralık 2026 onayıyla canlıya kuruldu ve açıldı. Davet karesi web sitesini açar: önce web sürümü yayımlanmalı.
+- Ödüllü reklam: soruda iki yanlışı silme, bulmacada harf ipucu (tur başına en çok 2) ve günlük ek görev (+50 XP). Reklam yoksa kart görünmez. Telefonda denenmedi.
+- Gizlilik sayfası değişti (takma ad, ipucu reklamı). Mağaza gizlilik yanıtlarına misafir takma adı ve oda cevapları eklenmeli.

@@ -1,5 +1,10 @@
 import { stats, type GameRecord } from "../../domain/game/engine";
-import { questDays, QUEST_BONUS_XP } from "../../domain/scoring/quests";
+import {
+  EXTRA_QUEST_NUMBER,
+  extraQuestDays,
+  questDays,
+  QUEST_BONUS_XP,
+} from "../../domain/scoring/quests";
 import { creditedRounds } from "../../domain/scoring/rewards";
 
 /** [id, XP, finished at]. No answers, questions or topics leave the phone. */
@@ -17,6 +22,11 @@ export function soloRounds(games: readonly GameRecord[]): SoloRound[] {
     ]),
     ...questDays(games).map(({ day, completedAt }): SoloRound => [
       `quest-${day}`,
+      QUEST_BONUS_XP,
+      completedAt,
+    ]),
+    ...extraQuestDays(games).map(({ day, completedAt }): SoloRound => [
+      `quest-${EXTRA_QUEST_NUMBER + day}`,
       QUEST_BONUS_XP,
       completedAt,
     ]),

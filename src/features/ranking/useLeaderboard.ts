@@ -5,7 +5,7 @@ import { onlineMessage, onlineRequest } from "../online/client";
 import { useGame } from "../../storage/GameProvider";
 import type { LeaderboardResult, RankingPeriod } from "../online/types";
 import { mergeRankedEntries } from "./leaderboard";
-import { syncSoloRounds } from "./soloSync";
+import { syncSoloRounds } from "./solo-sync";
 /** The global board is a top ten; nobody without points takes a place on it. */
 export const GLOBAL_PLACES = 10;
 export function useLeaderboard(

@@ -152,7 +152,7 @@ try {
         await button(p, "Sıralamayı yenile").click();
         if (n === 0)
           await p
-            .getByText("İlk sıralama sonuçları bekleniyor.", { exact: true })
+            .getByText("Bu haftanın ilk puanını sen al!", { exact: true })
             .waitFor();
         else
           await p

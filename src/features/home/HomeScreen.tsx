@@ -1,4 +1,5 @@
 import { HomeGames } from "./HomeGames";
+import { MeclisCard } from "../meclis/MeclisCard";
 import { HomeQuests } from "./HomeQuests";
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useState } from "react";
@@ -50,7 +51,7 @@ export function HomeScreen() {
           title={t("journey.quick")}
           accessibilityLabel={t("home.play.label")}
           icon="play"
-          variant="outline"
+          variant="leaf"
           onPress={() => {
             if (
               start("mixed", undefined, undefined, undefined, undefined, {
@@ -61,6 +62,7 @@ export function HomeScreen() {
           }}
         />
         <View style={{ gap: 22, marginTop: 10 }}>
+          <MeclisCard />
           <View
             style={{
               flexDirection: fontScale > 1.3 ? "column" : "row",

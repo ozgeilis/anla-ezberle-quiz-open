@@ -39,7 +39,8 @@ export function Button({
     | "outline"
     | "danger"
     | "coral"
-    | "violet";
+    | "violet"
+    | "leaf";
   compact?: boolean;
   fill?: boolean;
   disabled?: boolean;
@@ -85,15 +86,18 @@ export function Button({
       ? "#FF7557"
       : variant === "violet"
         ? "#6A45E8"
-        : goldAction
-          ? brandColors.gold
-          : variant === "danger"
-            ? brandColors.danger
-            : theme.primary;
+        : variant === "leaf"
+          ? "#0B9A4F"
+          : goldAction
+            ? brandColors.gold
+            : variant === "danger"
+              ? brandColors.danger
+              : theme.primary;
   const textColor = disabled
     ? theme.muted
     : variant === "coral" ||
         variant === "violet" ||
+        variant === "leaf" ||
         variant === "green" ||
         variant === "blue"
       ? c.white
@@ -110,11 +114,13 @@ export function Button({
       ? actionGradients.coral
       : variant === "violet"
         ? actionGradients.violet
-        : goldAction
-          ? actionGradients.sun
-          : variant === "green" || variant === "blue"
-            ? actionGradients.teal
-            : null;
+        : variant === "leaf"
+          ? actionGradients.leaf
+          : goldAction
+            ? actionGradients.sun
+            : variant === "green" || variant === "blue"
+              ? actionGradients.teal
+              : null;
   const content = (
     <View
       style={[

@@ -1,3 +1,4 @@
+import { Arrive } from "../../components/game/Arrive";
 import { Redirect, useRouter } from "expo-router";
 import React, { useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
@@ -39,7 +40,12 @@ function LastQuestion({ game }: { game: GameRecord }) {
     { rescueResult, questionLanguage, data } = useGame();
   const [history] = useState(() => data.games);
   const question = useMemo(() => {
-    const canonical = rescueQuestion(game, history, CONTENT_CHANNEL)!;
+    const canonical = rescueQuestion(
+      game,
+      history,
+      CONTENT_CHANNEL,
+      questionLanguage,
+    )!;
     const local = localizeQuestion(canonical, questionLanguage, 74);
     const shift = hashText(game.id) % 4;
     const options = local.options.map(
@@ -142,39 +148,38 @@ function LastQuestion({ game }: { game: GameRecord }) {
             const right = chosen !== undefined && i === question.correct,
               wrong = chosen === i && !right;
             return (
-              <AnswerMotion
-                key={i}
-                tone={right ? "right" : wrong ? "wrong" : null}
-              >
-                <Tap
-                  label={`${"ABCD"[i]}. ${option}`}
-                  disabled={chosen !== undefined}
-                  sound={false}
-                  onPress={() => answer(i)}
-                  style={{
-                    opacity: 1,
-                    minHeight: 58,
-                    padding: 16,
-                    borderRadius: 18,
-                    borderWidth: 2,
-                    justifyContent: "center",
-                    borderColor: right
-                      ? theme.success
-                      : wrong
-                        ? theme.danger
-                        : theme.border,
-                    backgroundColor: right
-                      ? theme.successSurface
-                      : wrong
-                        ? theme.dangerSurface
-                        : theme.card,
-                  }}
-                >
-                  <Txt size={17} weight="medium">
-                    {option}
-                  </Txt>
-                </Tap>
-              </AnswerMotion>
+              <Arrive key={i} order={i}>
+                <AnswerMotion tone={right ? "right" : wrong ? "wrong" : null}>
+                  <Tap
+                    label={`${"ABCD"[i]}. ${option}`}
+                    disabled={chosen !== undefined}
+                    sound={false}
+                    onPress={() => answer(i)}
+                    style={{
+                      opacity: 1,
+                      minHeight: 58,
+                      padding: 16,
+                      borderRadius: 18,
+                      borderWidth: 2,
+                      justifyContent: "center",
+                      borderColor: right
+                        ? theme.success
+                        : wrong
+                          ? theme.danger
+                          : theme.border,
+                      backgroundColor: right
+                        ? theme.successSurface
+                        : wrong
+                          ? theme.dangerSurface
+                          : theme.card,
+                    }}
+                  >
+                    <Txt size={17} weight="medium">
+                      {option}
+                    </Txt>
+                  </Tap>
+                </AnswerMotion>
+              </Arrive>
             );
           })}
         </View>

@@ -75,6 +75,7 @@ interface GameContext {
       quickPlay?: boolean;
       journeyStage?: number;
       activity?: FreeActivity;
+      extraQuest?: boolean;
     },
   ) => boolean;
   startError: string | null;
@@ -264,6 +265,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
         quickPlay?: boolean;
         journeyStage?: number;
         activity?: FreeActivity;
+        extraQuest?: boolean;
       },
     ) => {
       if (!ready || sessionRef.current) return false;
@@ -285,6 +287,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
         const created = createSession(mode, focus, Date.now(), {
           timed: true,
           channel: CONTENT_CHANNEL,
+          language,
           difficulty,
           playCategory:
             options?.playCategory ??
@@ -295,6 +298,7 @@ export function GameProvider({ children }: React.PropsWithChildren) {
           quickPlay: options?.quickPlay,
           journeyStage: options?.journeyStage,
           activity: options?.activity,
+          extraQuest: options?.extraQuest,
         });
         if (resultRef.current) roundLanguages.forget(resultRef.current.id);
         roundLanguages.bind(created.id, language);

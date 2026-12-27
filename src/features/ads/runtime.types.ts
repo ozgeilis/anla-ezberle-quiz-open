@@ -26,6 +26,9 @@ export interface AdsRuntime {
     wantsAd?: () => boolean,
   ): FullscreenAd;
   /** User-initiated only; show() resolves true once the reward is earned. */
-  rewarded(onReady: (ready: boolean) => void): FullscreenAd;
+  rewarded(
+    onReady: (ready: boolean) => void,
+    onFailed?: () => void,
+  ): FullscreenAd;
   Banner: ComponentType<BannerProps>;
 }

@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent } from "react";
 import { AppState } from "react-native";
 import { useGame } from "../../storage/GameProvider";
 import { useOnlineAuth } from "../online/OnlineProvider";
-import { syncSoloRounds } from "./soloSync";
+import { syncSoloRounds } from "./solo-sync";
 /** Signed-in players only, and only the rounds that belong to that account. */
 export function SoloSync() {
   const { data, owner, ready } = useGame(),

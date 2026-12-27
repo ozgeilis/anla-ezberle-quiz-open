@@ -20,6 +20,8 @@ export class QuestionClock {
   private readonly origin: number;
   private readonly wallOrigin: number;
   private elapsed = 0;
+  private held = false;
+  private skipped = 0;
   constructor(
     readonly openedAt: number,
     private readonly monotonic = () => performance.now(),
@@ -31,17 +33,30 @@ export class QuestionClock {
     this.origin = monotonicOrigin ?? monotonic();
     this.wallOrigin = wallClock() - Math.max(0, monotonic() - this.origin);
   }
-  now() {
-    this.elapsed = Math.max(
-      this.elapsed,
+  private total() {
+    return (
       this.initialElapsed +
-        Math.max(
-          0,
-          this.monotonic() - this.origin,
-          this.wallClock() - this.wallOrigin,
-        ),
+      Math.max(
+        0,
+        this.monotonic() - this.origin,
+        this.wallClock() - this.wallOrigin,
+      )
     );
+  }
+  now() {
+    if (!this.held)
+      this.elapsed = Math.max(this.elapsed, this.total() - this.skipped);
     return this.openedAt + this.elapsed;
+  }
+  /** Only while an ad covers the question; the time left is kept exactly. */
+  hold() {
+    this.now();
+    this.held = true;
+  }
+  release() {
+    if (!this.held) return;
+    this.held = false;
+    this.skipped = this.total() - this.elapsed;
   }
   remaining() {
     return Math.max(0, this.limitMs - (this.now() - this.openedAt));

@@ -37,7 +37,7 @@ export function RankingScreen() {
         : "global";
   const auth = useOnlineAuth();
   const [own, setOwn] = useState<LeaderboardResult["self"] | null>(null);
-  const [period, setPeriod] = useState<RankingPeriod>("all");
+  const [period, setPeriod] = useState<RankingPeriod>("week");
   return (
     <View style={{ flex: 1, backgroundColor: theme.background }}>
       <ScrollView
@@ -162,7 +162,7 @@ export function RankingScreen() {
     </View>
   );
 }
-const periods = ["all", "week"] as const;
+const periods = ["week", "all"] as const;
 function PeriodSwitch({
   value,
   onChange,
@@ -301,7 +301,7 @@ function OnlineRanking({
           onJoin={() => void join()}
         />
       )}
-      {value && period === "week" && (
+      {value && period === "week" && Number.isFinite(daysLeft(value)) && (
         <Txt size={14} weight="semibold" color={t.muted}>
           {tr("ranking.week.ends", { days: daysLeft(value) })}
         </Txt>

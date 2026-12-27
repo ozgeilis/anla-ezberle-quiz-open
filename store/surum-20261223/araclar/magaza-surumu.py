@@ -10,16 +10,16 @@ from pathlib import Path
 import datetime, hashlib, json, os, plistlib, shlex, shutil, subprocess, sys, time
 import zipfile
 
-VERSION, IOS_BUILD = "0.2.1", "33"
-COMMIT = "bc26c6e2eb756e22946ff20ce018088d37e328da"
-SOURCE_HASH = "af9931fb33d74692305cb1c9b60a8761bbc7a2853d534db4f01b818028ae1588"  # config/android-release-source.js
-EMULATOR_APK = "4858eac0d0be89accc4bf1fd006719e5019a3c3e14ed8ca84052848bae33a048"  # Ayni kaynaktan, Android emulatorunde denenen paket
+VERSION, IOS_BUILD = "0.2.1", "34"
+COMMIT = "10db803f48ccd0559169303bf1b9d79851c63691"
+SOURCE_HASH = "65fd127dfa82058b0be1408921c2ea457d59c44f824494050d9bf33298a762bb"  # config/android-release-source.js
+EMULATOR_APK = "0b95b66ad39aedce68494a9c8fc3714567f03c46f1c4c1e334a1af28435a0ca9"  # Ayni kaynaktan, Android emulatorunde denenen paket
 REPO = "https://github.com/ozgeilis/anla-ezberle-quiz-open.git"
 BRANCH = "fix/journey-ui-polish-20261223"
 PACKAGE, TEAM = "com.kovynelstudio.anlaezberle", "W7CRC43SHP"
 IDENTITY = "B8275996899529AC629BCF66A33E6D2D60D22E6F"
 # Bu surumde gelen metinler: pakette yoksa eski kod derlenmis demektir.
-NEW_IN_VERSION = ("solo_sync", "ranking.period.week", "Tüm Zamanlar", "Son güncelleme: 24 Aralık 2026")
+NEW_IN_VERSION = ("solo_sync", "progress-owners/v1", "Bu ilerleme senin mi?", "ranking.period.week", "Tüm Zamanlar", "Son güncelleme: 24 Aralık 2026")
 UNITS = "ca-app-pub-9642662711398587/"
 IOS_UNITS = {"banner": UNITS + "3318531464", "interstitial": UNITS + "2611295311", "rewarded": UNITS + "9831494534"}
 ANDROID_UNITS = {"banner": UNITS + "6077280493", "interstitial": UNITS + "8188438512", "rewarded": UNITS + "1645882756"}
@@ -152,7 +152,7 @@ def android():
             approved=True, packageId=PACKAGE, acceptedApkSha256=EMULATOR_APK, acceptedSourceCommit=COMMIT,
             reviewedSourceSha256=SOURCE_HASH, emulatorAccepted=True, physicalDeviceAccepted=False,
             scope=f"One Android {VERSION} production AAB; no Play upload or review submission",
-            acceptanceScope="GitHub emulator run 51535094417: navigation, stage and result flows with ads off; no ad or physical Android test",
+            acceptanceScope="GitHub emulator run 51555350526: navigation, stage and result flows with ads off; no ad or physical Android test",
             approvalState="Owner approved this build at the prompt; gate restored after the request")
         step("Bulutta üretim başlatılıyor")
         try:

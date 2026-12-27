@@ -3,7 +3,7 @@ import React, { useDeferredValue, useMemo, useState } from "react";
 import { View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
 import { Button, Card, Page, TextAction, Txt } from "../../components/ui";
-import { availableQuestions } from "../../content/questions";
+import { availableQuestions } from "../../content/play";
 import { useGame } from "../../storage/GameProvider";
 import { useTheme } from "../../theme/tokens";
 import { CategoryArtwork } from "./CategoryArtwork";

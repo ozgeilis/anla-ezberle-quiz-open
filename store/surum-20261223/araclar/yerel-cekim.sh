@@ -50,7 +50,7 @@ for lang in ${LANGS:-tr en}; do
   out="$raw/$set/$lang"; mkdir -p "$out/seri"
   language $lang; theme light
   [ "$platform" = ios ] && maestro --device "$device" test --debug-output "$raw/gunluk/$set-$lang-isinma" --flatten-debug-output "$flows/akis/$lang/isinma.yaml"
-  for pair in ${FLOWS:-main:main quiz:quiz match:match word:word result:result dark:main}; do
+  for pair in ${FLOWS:-main:main quiz:quiz match:match word:word result:result meclis:main}; do
     name=${pair%%:*}
     state "${pair##*:}"
     [ "$name" = dark ] && theme dark

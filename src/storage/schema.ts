@@ -107,6 +107,11 @@ export function validRecord(value: unknown): value is GameRecord {
       g.stage !== undefined)
   )
     return false;
+  if (
+    g.extraQuest !== undefined &&
+    (g.extraQuest !== true || g.activity === undefined)
+  )
+    return false;
   if (g.mode === "focus" && !categories.some((c) => c.id === g.focus))
     return false;
   if (g.mode !== "focus" && g.focus !== undefined) return false;

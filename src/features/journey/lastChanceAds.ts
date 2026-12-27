@@ -1,17 +1,16 @@
-/** The button states the count up front; every ad needs its own tap. */
+/** One tap starts both; the card says the number before it is accepted. */
 export const LAST_CHANCE_ADS = 2;
-/** A paid-for chance is never held hostage by a missing next ad. */
-export const NEXT_AD_WAIT_MS = 10_000;
 
-export type LastChanceOffer = "watch" | "next" | "loading" | "free";
+export type LastChanceOffer = "watch" | "loading" | "free";
 export function lastChanceOffer(input: {
   watched: number;
   /** An ad was opened on this result, finished or not. */
   started: boolean;
   ready: boolean;
+  /** The next ad took too long, or its request already failed. */
   waitedOut: boolean;
 }): LastChanceOffer {
   if (input.watched >= LAST_CHANCE_ADS) return "free";
-  if (input.ready) return input.watched > 0 ? "next" : "watch";
+  if (input.ready) return "watch";
   return input.started && !input.waitedOut ? "loading" : "free";
 }

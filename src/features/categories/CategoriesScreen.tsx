@@ -4,7 +4,8 @@ import { View } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { Page, TextAction, Txt } from "../../components/ui";
 import { SettingsButton } from "../../components/ui/SettingsButton";
-import { availableQuestions, type Difficulty } from "../../content/questions";
+import { availableQuestions } from "../../content/play";
+import type { Difficulty } from "../../content/questions";
 import { useGameLibrary } from "../../storage/GameProvider";
 import {
   broadPreparationFromParams,

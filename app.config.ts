@@ -7,10 +7,7 @@ import iosSkAdNetworkItems from "./config/ios-skadnetwork.json";
 export default function ({ config }: ConfigContext): ExpoConfig {
   const ads = resolveAdBuild(process.env);
   const ios = resolveIosBuild(process.env, config.ios?.bundleIdentifier);
-  const locales =
-    process.env.EXPO_PUBLIC_ARABIC === "preview"
-      ? ["tr", "en", "ar"]
-      : ["tr", "en"];
+  const locales = ["tr", "en", "az", "ar"];
   const releaseVersion = process.env.RELEASE_APP_VERSION;
   if (
     releaseVersion &&
@@ -40,6 +37,21 @@ export default function ({ config }: ConfigContext): ExpoConfig {
         "Firebase Android package does not match this build; values withheld.",
       );
   }
+  const measurement = process.env.GOOGLE_SERVICE_INFO_PLIST;
+  if (measurement) {
+    if (!existsSync(measurement))
+      throw Error(
+        "GOOGLE_SERVICE_INFO_PLIST must point to the EAS-managed configuration file.",
+      );
+    if (
+      !readFileSync(measurement, "utf8").includes(
+        `<string>${ios.bundleIdentifier}</string>`,
+      )
+    )
+      throw Error(
+        "Firebase iOS app does not match this build; values withheld.",
+      );
+  }
   return {
     ...config,
     name: config.name!,
@@ -48,6 +60,8 @@ export default function ({ config }: ConfigContext): ExpoConfig {
       ...config.locales,
       tr: "./src/localization/native/tr.json",
       en: "./src/localization/native/en.json",
+      az: "./src/localization/native/az.json",
+      ar: "./src/localization/native/ar.json",
     },
     ...((["production", "qa"].includes(
       process.env.ANDROID_BUILD_TARGET ?? "",
@@ -79,12 +93,18 @@ export default function ({ config }: ConfigContext): ExpoConfig {
       bundleIdentifier: ios.bundleIdentifier,
       ...(ios.appleTeamId ? { appleTeamId: ios.appleTeamId } : {}),
       ...(ios.appleAuthentication ? { usesAppleSignIn: true } : {}),
+      ...(measurement ? { googleServicesFile: measurement } : {}),
       // GoogleSignIn requires its reversed client ID as a registered URL scheme.
       ...(ios.googleIosUrlScheme ? { scheme: [ios.googleIosUrlScheme] } : {}),
       infoPlist: {
         ...config.ios?.infoPlist,
         CFBundleDisplayName: config.name!,
         ITSAppUsesNonExemptEncryption: false,
+        // Install counting starts only from InstallMeasurement, after consent,
+        // and neither watches screens nor touches links and notifications.
+        FIREBASE_ANALYTICS_COLLECTION_ENABLED: false,
+        FirebaseAutomaticScreenReportingEnabled: false,
+        FirebaseAppDelegateProxyEnabled: false,
         // Native fallback when none of the OS-preferred languages is supported.
         CFBundleDevelopmentRegion: "en",
         CFBundleAllowMixedLocalizations: true,
@@ -95,7 +115,7 @@ export default function ({ config }: ConfigContext): ExpoConfig {
         "expo-localization",
         {
           supportedLocales: { ios: locales, android: locales },
-          ...(locales.includes("ar") ? { supportsRTL: true } : {}),
+          supportsRTL: true,
         },
       ],
       ...(config.plugins ?? []).map((plugin) => {

@@ -9,6 +9,7 @@ import {
   NotificationsButton,
   SettingsButton,
 } from "../../components/ui/SettingsButton";
+import { isRightToLeft } from "../../localization/language";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { useGameLibrary } from "../../storage/GameProvider";
 import { useTheme } from "../../theme/tokens";
@@ -16,7 +17,7 @@ import { usePlayerIdentity } from "../online/SocialIdentityProvider";
 import { visibleDisplayName } from "../profile/identity-display";
 export function HomeTopBar() {
   const router = useRouter(),
-    { t, locale } = useLanguage(),
+    { t, locale, language } = useLanguage(),
     theme = useTheme();
   const { displayName } = usePlayerIdentity(),
     { data } = useGameLibrary();
@@ -37,11 +38,15 @@ export function HomeTopBar() {
           style={{ width: 32, height: 32, borderRadius: 9 }}
         />
         <Txt
-          size={23}
+          size={isRightToLeft(language) ? 19 : 23}
           face="display"
           weight="semibold"
           accessibilityRole="header"
-          style={{ flex: 1, minWidth: 0, letterSpacing: -0.6 }}
+          style={{
+            flex: 1,
+            minWidth: 0,
+            letterSpacing: isRightToLeft(language) ? 0 : -0.6,
+          }}
         >
           {t("app.title")}
         </Txt>

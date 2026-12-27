@@ -48,6 +48,66 @@ const user = {
   user_metadata: {},
   is_anonymous: false,
 };
+/** A round of Bilgi Meclisi that always waits for this phone's answer. */
+const circle = () => {
+  const now = Date.now(),
+    at = (ms) => new Date(now + ms).toISOString();
+  const people = [
+    ["Zeynep", 4, 2840],
+    ["Yusuf", 1, 2610],
+    ["Elif", 6, 2590],
+    ["Meryem", 7, 2175],
+    ["Bilal", 3, 1980],
+    ["Hatice", 5, 1720],
+  ].map(([name, avatar, score], i) => ({
+    id: `55555555-5555-4555-8555-${String(i + 1).padStart(12, "0")}`,
+    name,
+    avatar,
+    team: null,
+    score,
+    correct: 4 - Math.floor(i / 2),
+    streak: 2,
+    rank: i + 1,
+    previousRank: i + 1,
+  }));
+  return {
+    id: "44444444-4444-4444-8444-444444444444",
+    code: "482913",
+    title: "",
+    theme: "mixed",
+    custom: false,
+    phase: "answer",
+    position: 4,
+    count: 10,
+    seconds: 20,
+    sharedScreen: false,
+    autoNext: true,
+    revision: 12,
+    host: false,
+    serverNow: at(0),
+    phaseAt: at(-6000),
+    phaseEnds: at(14_000),
+    deadline: at(14_000),
+    question: {
+      t: {
+        tr: {
+          q: "İlk vahiy Peygamberimiz’e hangi mağarada geldi?",
+          o: ["Sevr", "Hira", "Uhud", "Safâ"],
+        },
+        en: {
+          q: "In which cave did the first revelation come to the Prophet?",
+          o: ["Thawr", "Hira", "Uhud", "Safa"],
+        },
+      },
+    },
+    teams: [],
+    playerCount: people.length,
+    answered: 3,
+    choices: null,
+    players: people,
+    me: { ...people[2], lastPoints: 0, lastBonus: 0, choice: null },
+  };
+};
 const operations = {
   account_bootstrap: () => ({ ready: true }),
   inbox: () => ({ notifications: [], challenges: [], unreadCount: 0 }),
@@ -117,6 +177,7 @@ createServer(async (request, response) => {
   if (path === "/auth/v1/logout") return reply({});
   if (path.includes("online_service_capabilities"))
     return reply({ registrationEnabled: false });
+  if (path.endsWith("/rpc/meclis_command")) return reply(circle());
   if (path === "/functions/v1/online-duel") {
     const { operation, body } = JSON.parse(text);
     if (operations[operation]) return reply(operations[operation](body ?? {}));

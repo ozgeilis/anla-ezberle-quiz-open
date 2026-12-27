@@ -1,7 +1,7 @@
 // Private local/CI oracle for UI acceptance. Never import this into the app/export.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { availableQuestions } from "../src/content/questions";
+import { availableQuestions } from "../src/content/play";
 import {
   createSession,
   answerQuestion,

@@ -19,7 +19,7 @@ export function QuestionCountdown({
   const { t } = useLanguage();
   const [remaining, setRemaining] = useState(() => clock.remaining());
   const last = useRef(Math.ceil(clock.remaining() / 1000)),
-    { play } = useSound();
+    { setTicking } = useSound();
   const theme = useTheme(),
     reduced = useReducedMotion();
   const { fontScale } = useWindowDimensions();
@@ -34,16 +34,17 @@ export function QuestionCountdown({
         (Platform.OS !== "web" || document.visibilityState !== "hidden");
       if (!ms) {
         setRemaining(0);
+        setTicking(false);
         onExpire();
         return;
       }
-      if (!active) return;
+      if (!active) return setTicking(false);
       setRemaining(ms);
       const second = Math.ceil(ms / 1000);
-      // One quiet tick, never replay missed background seconds or compete with feedback.
+      // The clock's sound begins with a change of the number and then runs by itself.
       if (second !== last.current) {
         last.current = second;
-        play("tick");
+        setTicking(true);
       }
     };
     update();
@@ -51,9 +52,10 @@ export function QuestionCountdown({
     const listener = AppState.addEventListener("change", update);
     return () => {
       clearInterval(timer);
+      setTicking(false);
       listener.remove();
     };
-  }, [clock, stopped, play, reduced, onExpire]);
+  }, [clock, stopped, setTicking, reduced, onExpire]);
   const seconds = Math.ceil(remaining / 1000),
     fraction = remaining / clock.limitMs;
   const ink = !stopped && seconds <= 3 ? theme.danger : theme.accent;

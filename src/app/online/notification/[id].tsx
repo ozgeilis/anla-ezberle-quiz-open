@@ -5,7 +5,13 @@ import { useRouter, useLocalSearchParams } from "expo-router";
 import { Button, Page, Txt } from "../../../components/ui";
 import { NotificationDetail } from "../../../features/online/NotificationDetail";
 import { useOnlineAuth } from "../../../features/online/OnlineProvider";
-import type { PlayerNotification } from "../../../features/online/types";
+import type {
+  Friendship,
+  PlayerNotification,
+} from "../../../features/online/types";
+import { onlineRequest } from "../../../features/online/client";
+import { useInbox } from "../../../features/online/InboxProvider";
+import { useOpenPlayer } from "../../../features/online/useOpenPlayer";
 import { pushRequest } from "../../../features/notifications/api";
 export default function PushNotificationRoute() {
   const { id } = useLocalSearchParams<{ id: string }>(),
@@ -45,9 +51,36 @@ function OwnedNotification({ id }: { id: string }) {
       alive = false;
     };
   }, [actor, id, validId, attempt]);
+  // News about a friend opens that friend's page, not a card about the news.
+  const { read } = useInbox();
+  const openPlayer = useOpenPlayer();
+  const [checked, setChecked] = useState(false);
+  const social =
+    notification?.kind === "friend_request" ||
+    notification?.kind === "friend_accepted";
+  useEffect(() => {
+    let alive = true;
+    if (!actor || !notification || !social) return;
+    void onlineRequest<{ friendships: Friendship[] }>("friends", {}, actor)
+      .then(({ friendships }) => {
+        if (!alive) return;
+        const player = friendships.find(
+          (f) => f.id === notification.referenceId,
+        )?.player;
+        if (!player) return setChecked(true);
+        if (!notification.read) void read(notification.id);
+        openPlayer(player, "replace");
+      })
+      .catch(() => {
+        if (alive) setChecked(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [actor, notification, social, read, openPlayer]);
   const close = () =>
     router.canGoBack() ? router.back() : router.replace("/online/inbox");
-  if (actor && notification)
+  if (actor && notification && (!social || checked))
     return (
       <NotificationDetail
         selection={{ kind: "notification", notification }}
@@ -65,10 +98,7 @@ function OwnedNotification({ id }: { id: string }) {
           />
         </>
       ) : notification ? (
-        <NotificationDetail
-          selection={{ kind: "notification", notification }}
-          onClose={close}
-        />
+        <Txt>{t("shell.inbox.loading")}</Txt>
       ) : (
         <>
           <Txt accessibilityRole={error ? "alert" : undefined}>
