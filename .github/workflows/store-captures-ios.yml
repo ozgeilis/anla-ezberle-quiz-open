@@ -21,6 +21,7 @@ env:
   MAESTRO_CLI_NO_ANALYTICS: "1"
   MAESTRO_DRIVER_STARTUP_TIMEOUT: "240000"
   TOOLS: store/surum-20261223/araclar
+  FLOWS: main:main result:result
 jobs:
   ios:
     if: ${{ github.event.repository.private == false }}
@@ -120,4 +121,4 @@ jobs:
           for d in ham-iphone-6.9 ham-ipad-13; do [ -d "$d" ] && cp -R "$d"/. paket/; done
           rm -rf paket/gunluk; find paket -type f ! -name "*.png" -delete
           cd paket && git init -q && git add -A && git -c user.name=ci -c user.email=ci@example.invalid commit -qm "Raw store captures from run $GITHUB_RUN_ID"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/gecici/ios-022
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/gecici/ios-022b
