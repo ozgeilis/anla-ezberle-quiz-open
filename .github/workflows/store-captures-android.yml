@@ -9,7 +9,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 permissions:
-  contents: read
+  contents: write
 env:
   EXPO_NO_DOTENV: "1"
   EXPO_NO_TELEMETRY: "1"
@@ -101,3 +101,11 @@ jobs:
           name: android-ham
           path: ${{ runner.temp }}/ham
           retention-days: 7
+      - name: Hand over the pictures
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP" && mkdir -p paket
+          for d in ham; do [ -d "$d" ] && cp -R "$d"/. paket/; done
+          rm -rf paket/gunluk; find paket -type f ! -name "*.png" -delete
+          cd paket && git init -q && git add -A && git -c user.name=ci -c user.email=ci@example.invalid commit -qm "Raw store captures from run $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/gecici/android-022
