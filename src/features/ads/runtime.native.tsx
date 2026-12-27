@@ -10,6 +10,7 @@ import { mayUseAdvertisingTracking } from "./tracking";
 import { withAdRequestTimeout } from "./requestTimeout";
 import { authorizeAdConsent } from "./consentAuthorization";
 import { presentPrivacyOptions } from "./consentFlow";
+import { measureInstalls } from "./measurement";
 
 export async function loadAdsRuntime(): Promise<AdsRuntime> {
   // An older installed development client must fail safely, rather than crash
@@ -56,6 +57,7 @@ export async function loadAdsRuntime(): Promise<AdsRuntime> {
       );
       if (interactive) await sdk.AdsConsent.loadAndShowConsentFormIfRequired();
       const decision = await consentDecision(sdk.AdsConsent);
+      await measureInstalls(decision.allowed);
       return authorizeAdConsent(
         decision,
         adConfig.requiresTrackingAuthorization,
@@ -71,6 +73,7 @@ export async function loadAdsRuntime(): Promise<AdsRuntime> {
         () => sdk.AdsConsent.showPrivacyOptionsForm(),
       );
       const decision = await consentDecision(sdk.AdsConsent);
+      await measureInstalls(decision.allowed);
       const authorized = await authorizeAdConsent(
         decision,
         adConfig.requiresTrackingAuthorization,
