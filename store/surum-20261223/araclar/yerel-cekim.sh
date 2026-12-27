@@ -58,7 +58,9 @@ for lang in ${LANGS:-tr en}; do
     if [ "$name" = quiz ]; then
       (n=0; while :; do n=$((n+1)); frame "$out/seri/$(printf %03d $n).png"; done) & burst=$!
     fi
-    (cd "$out" && maestro --device "$device" test --debug-output "$raw/gunluk/$set-$lang-$name" --flatten-debug-output "$flows/akis/$lang/$name.yaml") \
+    once() { (cd "$out" && maestro --device "$device" test --debug-output "$raw/gunluk/$set-$lang-$name" --flatten-debug-output "$flows/akis/$lang/$name.yaml"); }
+    # A busy machine can miss a screen; the second try starts from the same state.
+    once || { state "${pair##*:}"; once; } \
       || { failed=$((failed+1)); echo "FAILED $set $lang $name"; frame "$out/hata-$name.png"; }
     find "$raw/gunluk/$set-$lang-$name" -path "*takeScreenshot*" -name "*.png" -exec cp {} "$out/" \;
     [ -n "$burst" ] && kill $burst
