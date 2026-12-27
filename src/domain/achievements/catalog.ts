@@ -187,7 +187,7 @@ const make = (
   group,
   description: describeRequirements(requirements),
 });
-/** Everything a player can still earn on the road from stage 1 to 100. */
+/** Everything a player can still earn on the road from the first stage to the last. */
 const journeyBadges: readonly BadgeDefinition[] = [
   {
     ...make(
@@ -236,7 +236,7 @@ const journeyBadges: readonly BadgeDefinition[] = [
   {
     ...make(
       "stages_50",
-      "Yolun Yarısı",
+      "Elli Adım",
       "flag",
       "#C2410C",
       [{ metric: "stages", target: 50 }],
@@ -280,7 +280,7 @@ const journeyBadges: readonly BadgeDefinition[] = [
   {
     ...make(
       "stages_90",
-      "Zirveye Doğru",
+      "Kararlı Yolcu",
       "flag",
       "#5B21B6",
       [{ metric: "stages", target: 90 }],
@@ -291,13 +291,35 @@ const journeyBadges: readonly BadgeDefinition[] = [
   {
     ...make(
       "stages_100",
-      "Zirve",
+      "Yüz Bölüm",
       "flag",
       "#B91C1C",
       [{ metric: "stages", target: 100 }],
       "journey",
     ),
     description: "Yolculukta 100 bölüm geç.",
+  },
+  {
+    ...make(
+      "stages_125",
+      "Zirveye Doğru",
+      "flag",
+      "#7E22CE",
+      [{ metric: "stages", target: 125 }],
+      "journey",
+    ),
+    description: "Yolculukta 125 bölüm geç.",
+  },
+  {
+    ...make(
+      "stages_150",
+      "Zirve",
+      "flag",
+      "#C77700",
+      [{ metric: "stages", target: 150 }],
+      "journey",
+    ),
+    description: "Yolculukta 150 bölüm geç.",
   },
   {
     ...make(

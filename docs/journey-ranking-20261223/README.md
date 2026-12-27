@@ -50,7 +50,7 @@ Geri dönüş: [ROLLBACK-RANKING-DEFAULTS.sql](ROLLBACK-RANKING-DEFAULTS.sql).
 ## Görsel ve oyun dilimi (b8457a7 üzerine, inceleme bekliyor)
 
 - Harita, sıralama, sonuç ve ana sayfa kullanıcının 01/02 paftalarına göre yeniden kuruldu. Yazı ailesi Figtree (OFL); Jakarta yalnız bilimsel harfler için kalır.
-- `landscape-vivid.jpg`, mevcut `landscape.png` kaynağından renk/keskinlik işlemiyle türetildi; yeni görsel üretilmedi.
+- 27 Aralık: tek manzara yerine `chapter-01…15.jpg`; hepsi `scripts/paint-journey.py` ile kodla çizildi, dış görsel yok.
 - 40 etkinlik bölümü: her onlukta 3 boşluk doldurma, 5 doğru/yanlış, 7 harf bulmacası, 10 karma final. Hepsi aynı soru kimliği, cevap anahtarı ve kaynaklı açıklamadan türetilir; yeni soru metni yazılmadı. `src/domain/journey/activities.ts`
 - `journey-v1.json` henüz yayımlanmadığı için `scripts/arrange-journey-activities.ts` ile yeniden dizildi. Yayımdan sonra değiştirilmez; yeni sürüm açılır.
 - Eşleştir ve Sırala: `src/content/puzzles`, 159 bulmaca, üç dilde. Kaynak maddeleri tek tek işlenmedi; `reviewStatus: draft`. **Yayından önce editör incelemesi gerekir.** Sûre sırası ve âyet sayıları iki bağımsız veri setiyle karşılaştırıldı.

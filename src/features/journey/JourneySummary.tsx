@@ -3,6 +3,7 @@ import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { Button, Icon, Txt } from "../../components/ui";
 import { useGameLibrary } from "../../storage/GameProvider";
+import { JOURNEY_SIZE } from "../../domain/journey/catalog";
 import { journeyProgress } from "../../domain/journey/progress";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { homeTile } from "../../theme/palette";
@@ -40,7 +41,7 @@ export function JourneySummary({ hero = false }: { hero?: boolean }) {
       </Txt>
       <Txt size={14} color={hero ? theme.accent : tile.ink} weight="bold">
         {hero
-          ? t("journey.of", { stage: p.unlocked, total: 100 })
+          ? t("journey.of", { stage: p.unlocked, total: JOURNEY_SIZE })
           : t("journey.summary", { completed: p.completed })}
       </Txt>
       {hero ? (
@@ -50,7 +51,7 @@ export function JourneySummary({ hero = false }: { hero?: boolean }) {
           accessible
           accessibilityRole="progressbar"
           accessibilityLabel={t("journey.profile")}
-          accessibilityValue={{ min: 0, max: 100, now: p.completed }}
+          accessibilityValue={{ min: 0, max: JOURNEY_SIZE, now: p.completed }}
           style={{
             height: 12,
             backgroundColor: theme.dark ? "rgba(255,255,255,0.18)" : "#FFFFFF",
@@ -60,7 +61,7 @@ export function JourneySummary({ hero = false }: { hero?: boolean }) {
           <View
             style={{
               height: 12,
-              width: `${p.completed}%`,
+              width: `${(p.completed / JOURNEY_SIZE) * 100}%`,
               backgroundColor: theme.accent,
               borderRadius: 8,
             }}

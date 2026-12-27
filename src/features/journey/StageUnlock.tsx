@@ -1,8 +1,7 @@
 import React, { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { Animated, Easing, View } from "react-native";
 import Svg, { Path, Rect } from "react-native-svg";
-import { CHAPTER_SIZE } from "../../domain/journey/catalog";
-import { trailBetween, trailStops } from "../../domain/journey/trail";
+import { stageStop, trailTo } from "../../domain/journey/trail";
 import { useSound } from "../audio/SoundProvider";
 import { JourneyStar } from "./JourneyIcons";
 
@@ -72,13 +71,12 @@ export function StageUnlock({
       second.stop();
     };
   }, [target, reduced, walk, lock, rattle, shackle, burst]);
-  const index = target === null ? 0 : (target - 1) % CHAPTER_SIZE;
-  const road = useMemo(
-    () => (index ? trailBetween(index, index + 1) : null),
-    [index],
-  );
+  const road = useMemo(() => {
+    const line = target === null ? [] : trailTo(target);
+    return line.length > 1 ? line : null;
+  }, [target]);
   if (target === null || reduced) return null;
-  const end = trailStops[index]!;
+  const end = stageStop(target);
   const steps = road?.map((_, i) => i / (road.length - 1));
   const along = (axis: "x" | "y") =>
     walk.interpolate({

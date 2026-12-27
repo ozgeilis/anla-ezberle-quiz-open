@@ -539,42 +539,31 @@ export function AnswerTile({
   picked = false,
   verdict,
   count,
-  size = "row",
   disabled,
 }: {
   index: number;
-  /** Missing on a phone that only has the coloured buttons. */
-  text?: string;
+  text: string;
   onPress?: () => void;
   dim?: boolean;
   picked?: boolean;
   verdict?: "right" | "wrong";
   count?: number;
-  size?: "row" | "giant";
   disabled?: boolean;
 }) {
   const { t } = useLanguage(),
     { k } = useStageSize();
   const look = meclisAnswers[index]!;
   const name = t(`meclis.shape.${look.shape}`);
-  const giant = size === "giant";
   const body = (
     <>
-      <Shape
-        name={look.shape}
-        size={giant ? 84 * k : 34 * k}
-        color={look.ink}
-      />
+      <Shape name={look.shape} size={34 * k} color={look.ink} />
       {text !== undefined && (
         <Txt
-          size={Math.round((giant ? 20 : 17) * k)}
+          size={Math.round(17 * k)}
           weight="heavy"
           color={look.ink}
           maxFontSizeMultiplier={1.3}
-          style={{
-            flex: giant ? undefined : 1,
-            textAlign: giant ? "center" : "left",
-          }}
+          style={{ flex: 1 }}
         >
           {text}
         </Txt>
@@ -594,15 +583,13 @@ export function AnswerTile({
     </>
   );
   const style: ViewStyle = {
-    flex: giant ? 1 : undefined,
-    flexDirection: giant ? "column" : "row",
+    flexDirection: "row",
     alignItems: "center",
-    justifyContent: giant ? "center" : "flex-start",
-    gap: giant ? 10 : 14 * k,
-    minHeight: giant ? 130 : 64 * k,
+    gap: 14 * k,
+    minHeight: 64 * k,
     paddingHorizontal: 16 * k,
     paddingVertical: 10 * k,
-    borderRadius: giant ? 28 : 20 * k,
+    borderRadius: 20 * k,
     backgroundColor: look.fill,
     borderColor: picked || verdict === "right" ? "#FFFFFF" : look.edge,
     borderWidth: picked || verdict === "right" ? 4 : 0,
@@ -613,7 +600,6 @@ export function AnswerTile({
     text === undefined ? name : t("meclis.choice", { shape: name, text });
   return onPress ? (
     <Tap
-      fill={giant}
       label={label}
       selected={picked}
       disabled={disabled}

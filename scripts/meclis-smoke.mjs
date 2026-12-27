@@ -224,22 +224,28 @@ try {
   await tv.page.getByText("Hazır ol!").waitFor();
   await shot(tv, "tv-ready");
   await shot(a, "phone-a-ready");
-  await visible(a, "meclis-pad");
-  await visible(b, "meclis-pad");
-  await visible(c, "meclis-pad");
+  await visible(a, "meclis-choices");
+  await visible(b, "meclis-choices");
+  await visible(c, "meclis-choices");
   await shot(tv, "tv-answer");
   await shot(a, "phone-a-pad");
   await shot(b, "phone-b-pad");
-  const pad = (d, i) =>
-    d.page.getByTestId("meclis-pad").getByRole("button").nth(i);
+  const choices = (d) =>
+    d.page.getByTestId("meclis-choices").getByRole("button");
+  const pad = (d, i) => choices(d).nth(i);
+  // Beside a shared screen every phone still carries the question in words.
+  for (const d of [a, b])
+    await d.page.getByText("Dedemiz hangi şehirde doğdu?").waitFor();
+  await a.page.getByText("Bursa", { exact: true }).waitFor();
+  assert.equal(await choices(tv).count(), 0, "the shared screen is no player");
   const right = await correct();
   await pad(a, right).click();
-  await visible(a, "meclis-sent");
+  await a.page.getByText("Cevabın alındı!").waitFor();
   await shot(a, "phone-a-sent");
   // A phone that loses the network keeps trying and still gets its answer in.
   b.net.down = true;
   await pad(b, (right + 1) % 4).click();
-  await visible(b, "meclis-sent");
+  await b.page.getByText("Cevabın alındı!").waitFor();
   await b.page.waitForTimeout(1200);
   b.net.down = false;
   await tv.page.getByTestId("meclis-answered").getByText("2/3").waitFor();
@@ -257,9 +263,9 @@ try {
   // Reloading in the middle brings the same player back.
   await c.page.goto(origin + "/meclis");
   await c.page.getByRole("button", { name: /^Back to the Game$/i }).click();
-  for (const d of [a, b, c]) await visible(d, "meclis-pad");
+  for (const d of [a, b, c]) await visible(d, "meclis-choices");
   assert.equal(
-    await a.page.getByTestId("meclis-pad").getByRole("button").count(),
+    await a.page.getByTestId("meclis-choices").getByRole("button").count(),
     2,
     "two options, two buttons",
   );
@@ -283,6 +289,7 @@ try {
   await tv.page.getByRole("radio", { name: "Ramazan" }).click();
   await tv.page.getByRole("radio", { name: "Soru sayısı: 5" }).click();
   await tv.page.getByRole("radio", { name: /^Her telefonda/ }).click();
+  await tv.page.getByLabel("Takma adın", { exact: true }).fill("Evin Beyi");
   await button(tv, "Tekrar Oyna").click();
   await a.page.getByText("İçeridesin!").waitFor();
   assert.equal((await roomNow()).code, code, "the code stays");
@@ -294,14 +301,17 @@ try {
   await b.page.getByText("Bu odadan çıkarıldın.").waitFor();
   await shot(b, "phone-b-removed");
   await button(tv, "Başlat").click();
-  const choices = (d) =>
-    d.page.getByTestId("meclis-choices").getByRole("button");
   await choices(c).first().waitFor();
   await shot(c, "phone-c-question");
   await choices(a)
     .nth(await correct())
     .click();
   await shot(a, "phone-a-each-sent");
+  // The former screen plays now, with answers that take a tap.
+  await choices(tv)
+    .nth(await correct())
+    .click();
+  await tv.page.getByText("Cevabın alındı!").waitFor();
   await choices(c)
     .nth(await correct())
     .click();
@@ -320,7 +330,10 @@ try {
     .waitFor();
   await shot(solo, "host-phone-entry");
   await solo.page.getByRole("button", { name: /^Meclis Kur/ }).click();
-  await solo.page.getByRole("radio", { name: /^Her telefonda/ }).click();
+  // A phone starts with its owner in the game.
+  assert(
+    await solo.page.getByRole("radio", { name: /^Her telefonda/ }).isChecked(),
+  );
   await shot(solo, "host-phone-setup");
   await solo.page.getByLabel("Takma adın", { exact: true }).fill("Ayşe");
   await solo.page.getByRole("radio", { name: "Soru sayısı: 5" }).click();
