@@ -18,20 +18,6 @@
       "rms": 0.1346,
       "sha256": "bdd349d209229da100ac2b1fdd68de00ddebef67821ee103588f7bb2ee5a4818"
     },
-    "correct": {
-      "duration": 0.46,
-      "bytes": 22124,
-      "peak": 0.56,
-      "rms": 0.1181,
-      "sha256": "7559445985f24568d52e3366bbf692b0fc75bdd9539c1fa97ecf75f56bba6fd2"
-    },
-    "wrong": {
-      "duration": 0.32,
-      "bytes": 15404,
-      "peak": 0.56,
-      "rms": 0.1564,
-      "sha256": "9964d111dab301c42ac8b633a1ff0af215eb53646bbb997918650540ea99606d"
-    },
     "next": {
       "duration": 0.16,
       "bytes": 7724,
@@ -73,6 +59,20 @@
       "peak": 0.56,
       "rms": 0.1206,
       "sha256": "e17dce6463fcf733ee7e14fc56035e00c9caea3d068ba31c9a09eac409b86994"
+    },
+    "correct": {
+      "duration": 0.78,
+      "bytes": 37484,
+      "peak": 0.56,
+      "rms": 0.1283,
+      "sha256": "d28691aeea7236dd844db85528ce9978c351836ec5d662da0d3dd8e6121fbb3e"
+    },
+    "wrong": {
+      "duration": 0.62,
+      "bytes": 29804,
+      "peak": 0.56,
+      "rms": 0.1926,
+      "sha256": "53d933bda347dd2a19cda89cf6b38a8beb2c68c983891cac1b45d15d8844f842"
     },
     "tick": {
       "duration": 0.12,

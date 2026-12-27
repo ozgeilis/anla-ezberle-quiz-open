@@ -1,3 +1,4 @@
+import { Arrive } from "../../components/game/Arrive";
 import React from "react";
 import { View } from "react-native";
 import { Icon, Txt } from "../../components/ui";
@@ -99,12 +100,9 @@ function Pad({
       {rows.map((row) => (
         <View key={row[0]} style={{ flex: 1, flexDirection: "row", gap: 12 }}>
           {row.map((i) => (
-            <AnswerTile
-              key={i}
-              index={i}
-              size="giant"
-              onPress={() => onChoose(i)}
-            />
+            <Arrive key={i} order={i} style={{ flex: 1 }}>
+              <AnswerTile index={i} size="giant" onPress={() => onChoose(i)} />
+            </Arrive>
           ))}
         </View>
       ))}

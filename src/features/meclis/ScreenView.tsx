@@ -1,3 +1,4 @@
+import { Arrive } from "../../components/game/Arrive";
 import React, { useState } from "react";
 import { View } from "react-native";
 import { Icon, Tap, Txt } from "../../components/ui";
@@ -110,6 +111,9 @@ export function ReadyView({ room, left }: { room: MeclisRoom; left: number }) {
     </View>
   );
 }
+const Still = ({ style, children }: React.ComponentProps<typeof Arrive>) => (
+  <View style={style}>{children}</View>
+);
 /** Four choices in two columns when there is room for them. */
 export function Choices({
   room,
@@ -125,13 +129,19 @@ export function Choices({
   const options = meclisText(room.question?.t ?? {}, language).o ?? [];
   const right = room.question?.c;
   const revealed = room.phase === "reveal";
+  // The answers come in with the question and stay put for the result.
+  const Slot = revealed ? Still : Arrive;
   return (
     <View
       testID="meclis-choices"
       style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 * k }}
     >
       {options.map((text, i) => (
-        <View key={i} style={{ flexGrow: 1, flexBasis: wide ? "47%" : "100%" }}>
+        <Slot
+          key={i}
+          order={i}
+          style={{ flexGrow: 1, flexBasis: wide ? "47%" : "100%" }}
+        >
           <AnswerTile
             index={i}
             text={text}
@@ -145,7 +155,7 @@ export function Choices({
             onPress={onChoose ? () => onChoose(i) : undefined}
             disabled={choice !== null && choice !== undefined}
           />
-        </View>
+        </Slot>
       ))}
     </View>
   );

@@ -135,7 +135,7 @@ try {
       await btn(p, "Efekti dene").click();
       await p.waitForFunction(() =>
         window.__soundProbe.starts.some(
-          (x) => Math.abs(x.duration - 0.46) < 0.01,
+          (x) => Math.abs(x.duration - 0.78) < 0.01,
         ),
       );
       await p.waitForFunction(() => window.__soundProbe.peak > 0.001);
@@ -229,7 +229,7 @@ try {
         await btn(p, "Efekti dene").click();
         await p.waitForFunction(() =>
           window.__soundProbe.starts.some(
-            (x) => Math.abs(x.duration - 0.46) < 0.01,
+            (x) => Math.abs(x.duration - 0.78) < 0.01,
           ),
         );
         await context.setOffline(false);
@@ -272,14 +272,14 @@ try {
             ({ marker, count }) =>
               window.__soundProbe.starts
                 .slice(marker)
-                .filter((x) => Math.abs(x.duration - 0.46) < 0.01).length ===
+                .filter((x) => Math.abs(x.duration - 0.78) < 0.01).length ===
               count,
             { marker, count: i + 1 },
           );
           const after = await state(p),
             answerCount = after.starts.filter(
               (x, index) =>
-                index >= marker && Math.abs(x.duration - 0.46) < 0.01,
+                index >= marker && Math.abs(x.duration - 0.78) < 0.01,
             ).length;
           assert.equal(answerCount, i + 1, "Accepted answer once");
           if (i === 0) {
@@ -351,7 +351,7 @@ try {
         await p.waitForTimeout(5500);
         s = await state(p);
         assert(
-          s.starts.some((x) => Math.abs(x.duration - 0.32) < 0.01),
+          s.starts.some((x) => Math.abs(x.duration - 0.62) < 0.01),
           "Wrong answer feedback",
         );
         assert.equal(
