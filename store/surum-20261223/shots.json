@@ -3,8 +3,8 @@
   "shots": [
     {
       "id": "01-yolculuk",
-      "tr": "100 bölümlük\nbilgi yolculuğu",
-      "en": "A journey of\n100 stages",
+      "tr": "150 bölümlük\nbilgi yolculuğu",
+      "en": "A journey of\n150 stages",
       "bg": ["#0C9C8E", "#065F5B"],
       "play": true
     },
@@ -13,6 +13,20 @@
       "tr": "Kısa sorularla\nadım adım öğren",
       "en": "Learn step by step\nwith short questions",
       "bg": ["#7B55F5", "#3B1FA8"],
+      "play": true
+    },
+    {
+      "id": "11-meclis",
+      "tr": "Aynı soruları\nbirlikte cevapla",
+      "en": "Answer together,\neach on your phone",
+      "bg": ["#C2570A", "#A31457"],
+      "play": true
+    },
+    {
+      "id": "05-ana-sayfa",
+      "tr": "Her gün\nüç yeni görev",
+      "en": "Three quests\nevery day",
+      "bg": ["#3B78EE", "#1E3A9E"],
       "play": true
     },
     {
@@ -31,13 +45,6 @@
       "ink": "#3A2200"
     },
     {
-      "id": "05-ana-sayfa",
-      "tr": "Her gün\nüç yeni görev",
-      "en": "Three quests\nevery day",
-      "bg": ["#3B78EE", "#1E3A9E"],
-      "play": true
-    },
-    {
       "id": "06-rozetler",
       "tr": "Rozet albümünü\ntamamla",
       "en": "Fill your\nbadge album",
@@ -52,13 +59,6 @@
       "play": true
     },
     {
-      "id": "08-profil",
-      "tr": "Seviyeni ve\ngelişimini gör",
-      "en": "See your level\nand progress",
-      "bg": ["#15A34A", "#0F5132"],
-      "play": true
-    },
-    {
       "id": "09-harf",
       "tr": "Harfleri diz,\ncevabı bul",
       "en": "Place the letters,\nfind the answer",
@@ -66,10 +66,10 @@
       "play": false
     },
     {
-      "id": "10-koyu-tema",
-      "tr": "Gündüz açık,\ngece koyu tema",
-      "en": "Light by day,\ndark by night",
-      "bg": ["#334E8A", "#0B1736"],
+      "id": "08-profil",
+      "tr": "Seviyeni ve\ngelişimini gör",
+      "en": "See your level\nand progress",
+      "bg": ["#15A34A", "#0F5132"],
       "play": false
     }
   ]

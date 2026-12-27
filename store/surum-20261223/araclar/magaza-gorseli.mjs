@@ -88,8 +88,8 @@ for (const [name, set] of Object.entries(sets))
     }
 /** Google Play feature graphic: no device, no badge, key words kept central. */
 const feature = {
-  tr: ["İslami Quiz", "100 bölümlük bilgi yolculuğu"],
-  en: ["İslami Quiz", "A journey of 100 stages"],
+  tr: ["İslami Quiz", "150 bölümlük bilgi yolculuğu"],
+  en: ["İslami Quiz", "A journey of 150 stages"],
 };
 for (const [language, [title, line]] of Object.entries(feature)) {
   const page = await browser.newPage({

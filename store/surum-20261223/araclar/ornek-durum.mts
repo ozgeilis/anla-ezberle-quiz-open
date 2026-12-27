@@ -61,20 +61,43 @@ export function demoState(stage = 24, name = "Elif", nowMs = Date.now()) {
   parseData(value);
   return { key: STORAGE_KEY, value };
 }
+/** A phone already seated in the pictured Bilgi Meclisi of the local server. */
+const seat = {
+  key: "@anla-ezberle-quiz/meclis/seat/v1",
+  value: JSON.stringify({
+    roomId: "44444444-4444-4444-8444-444444444444",
+    code: "482913",
+    token: "a".repeat(64),
+    host: false,
+  }),
+};
+export const demoRows = (stage?: number, name?: string) => [
+  demoState(stage, name),
+  seat,
+];
+const quote = (text: string) => `'${text.replaceAll("'", "''")}'`;
+/** What AsyncStorage keeps on an iPhone (a folder) and on Android (SQLite). */
+export function writeRows(out: string, rows: { key: string; value: string }[]) {
+  const ios = join(out, "RCTAsyncLocalStorage_V1");
+  mkdirSync(ios, { recursive: true });
+  // Long values stay beside the manifest, named by the key's MD5.
+  writeFileSync(
+    join(ios, "manifest.json"),
+    JSON.stringify(Object.fromEntries(rows.map(({ key }) => [key, null]))),
+  );
+  for (const { key, value } of rows)
+    writeFileSync(
+      join(ios, createHash("md5").update(key).digest("hex")),
+      value,
+    );
+  writeFileSync(
+    join(out, "android.sql"),
+    `CREATE TABLE IF NOT EXISTS catalystLocalStorage (key TEXT PRIMARY KEY, value TEXT NOT NULL);\n${rows.map(({ key, value }) => `INSERT OR REPLACE INTO catalystLocalStorage VALUES (${quote(key)}, ${quote(value)});`).join("\n")}\n`,
+  );
+}
 if (process.argv[1]?.endsWith("ornek-durum.mts")) {
   const out = process.argv[2];
   if (!out) throw Error("Output folder required");
-  const { key, value } = demoState(Number(process.argv[3] ?? 24));
-  const ios = join(out, "RCTAsyncLocalStorage_V1");
-  mkdirSync(ios, { recursive: true });
-  writeFileSync(join(out, "value.json"), value);
-  // AsyncStorage keeps long values beside the manifest, named by the key's MD5.
-  writeFileSync(join(ios, "manifest.json"), JSON.stringify({ [key]: null }));
-  writeFileSync(join(ios, createHash("md5").update(key).digest("hex")), value);
-  const quote = (text: string) => `'${text.replaceAll("'", "''")}'`;
-  writeFileSync(
-    join(out, "android.sql"),
-    `CREATE TABLE IF NOT EXISTS catalystLocalStorage (key TEXT PRIMARY KEY, value TEXT NOT NULL);\nINSERT OR REPLACE INTO catalystLocalStorage VALUES (${quote(key)}, ${quote(value)});\n`,
-  );
+  writeRows(out, demoRows(Number(process.argv[3] ?? 24)));
   console.log(`Demo state ready in ${out}`);
 }
