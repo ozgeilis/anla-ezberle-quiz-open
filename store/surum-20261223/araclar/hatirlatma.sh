@@ -44,7 +44,7 @@ go='- openLink: "anla-ezberle-quiz://settings/notifications"\n- waitForAnimation
 open(d+'/h4.yaml','w').write(head+go+'- assertVisible: "Hatırlatma Saati.*"\n')
 open(d+'/h5.yaml','w').write(head+'- tapOn: "Sabah, 09:00|Sabah.*"\n- waitForAnimationToEnd:\n    timeout: 4000\n')
 open(d+'/h6.yaml','w').write(head+'- tapOn: "Akşam, 20:00|Akşam.*"\n- waitForAnimationToEnd:\n    timeout: 4000\n')
-open(d+'/h7.yaml','w').write(head+go+'- tapOn:\n    text: "Günlük Hatırlatma.*"\n    index: 0\n- tapOn:\n    point: "88%,18%"\n- waitForAnimationToEnd:\n    timeout: 4000\n')
+open(d+'/h7.yaml','w').write(head+go+'- tapOn:\n    point: "87%,20%"\n- waitForAnimationToEnd:\n    timeout: 4000\n')
 P
 f=$flows/akis/tr
 flow $f/h1.yaml; shot 1-soru
