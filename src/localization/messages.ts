@@ -15,6 +15,7 @@ import { onlineViewMessages } from "./online-view-messages";
 import { socialMessages } from "./social-messages";
 import { onlineErrorMessages } from "./online-error-messages";
 import { notificationMessages } from "./notification-messages";
+import { reminderMessages } from "./reminder-messages";
 import { privacyMessages } from "./privacy-messages";
 import { profileMessages } from "./profile-messages";
 import { adPrivacyMessages } from "./ad-privacy-messages";
@@ -41,6 +42,7 @@ export const messages = {
     ...quizMessages.tr,
     ...onlineErrorMessages.tr,
     ...notificationMessages.tr,
+    ...reminderMessages.tr,
     ...privacyMessages.tr,
     ...profileMessages.tr,
     ...adPrivacyMessages.tr,
@@ -164,6 +166,7 @@ export const messages = {
     ...quizMessages.en,
     ...onlineErrorMessages.en,
     ...notificationMessages.en,
+    ...reminderMessages.en,
     ...privacyMessages.en,
     ...profileMessages.en,
     ...adPrivacyMessages.en,

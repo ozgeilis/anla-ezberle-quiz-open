@@ -19,6 +19,7 @@ import { useOnlineAuth } from "../online/OnlineProvider";
 import { usePlayerIdentity } from "../online/SocialIdentityProvider";
 import { SoundSettings } from "../audio/SoundSettings";
 import { AdPrivacySettings } from "../ads/AdPrivacySettings";
+import { ReminderSettings } from "../reminders/ReminderSettings";
 import { NotificationSettings } from "../notifications/NotificationSettings";
 import { ProfileAchievements } from "../achievements/ProfileAchievements";
 import { brand } from "../../branding/identity";
@@ -123,6 +124,7 @@ function SettingsContent({
   if (section === "notifications")
     return (
       <SettingsFrame title={translate("settings.notifications.heading")}>
+        <ReminderSettings />
         <NotificationSettings />
       </SettingsFrame>
     );

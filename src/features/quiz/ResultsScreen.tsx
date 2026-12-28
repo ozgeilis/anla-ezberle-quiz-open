@@ -1,3 +1,4 @@
+import { JOURNEY_SIZE } from "../../domain/journey/catalog";
 import { journeyGameStars } from "../../domain/journey/progress";
 import { useLanguage } from "../../localization/LanguageProvider";
 import {
@@ -11,6 +12,7 @@ import { Platform, Share, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Button, Chip, Dialog, TextAction, Txt } from "../../components/ui";
 import { canRescue } from "../../domain/journey/rescue";
+import { ReminderAsk } from "../reminders/ReminderAsk";
 import { LastChanceCard } from "../journey/LastChanceCard";
 import { LevelUpCard } from "../results/LevelUpCard";
 import { ResultExperience } from "../results/ResultExperience";
@@ -148,6 +150,7 @@ export function ResultsScreen() {
             title={localizedPlayerTitle(progress(data.games).level, language)}
           />
         )}
+        {saved && !saving && !canRescue(result) && <ReminderAsk />}
         {result.stage && (
           <Chip icon="award">
             {t("result.stage", { title: t(`stage.${result.stage}`) })}
@@ -169,7 +172,7 @@ export function ResultsScreen() {
         {result.journey &&
           saved &&
           journeyGameStars(result) > 0 &&
-          result.journey.stage < 100 && (
+          result.journey.stage < JOURNEY_SIZE && (
             <Button
               title={t("journey.next")}
               trailing="arrow-right"

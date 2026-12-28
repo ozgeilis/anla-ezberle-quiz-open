@@ -3,6 +3,7 @@ import {
   LanguageProvider,
   useLanguage,
 } from "../localization/LanguageProvider";
+import { ReminderProvider } from "../features/reminders/ReminderProvider";
 import { PushProvider } from "../features/notifications/PushProvider";
 import { SoundProvider } from "../features/audio/SoundProvider";
 import { ProgressOwner } from "../features/online/ProgressOwner";
@@ -131,7 +132,9 @@ function AdultProviders({ children }: React.PropsWithChildren) {
         <InboxProvider>
           <SocialIdentityProvider>
             <AchievementProvider>
-              <DuelProvider>{children}</DuelProvider>
+              <ReminderProvider>
+                <DuelProvider>{children}</DuelProvider>
+              </ReminderProvider>
             </AchievementProvider>
           </SocialIdentityProvider>
         </InboxProvider>

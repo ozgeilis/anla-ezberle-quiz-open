@@ -206,6 +206,8 @@ export const azerbaijaniAccountMessages: Partial<Record<MessageKey, string>> = {
     "Bildiriş göndərilməsi hazırda yalnız icazəli qapalı sınaq hesabları üçündür; hamıya açıq deyil. Yalnız istəyin və telefon icazənlə cihazın bildiriş tokeni, bağlı sessiya kimliyi, platforma və hesab üzrə bildiriş seçimləri saxlanır. Göndərmə üçün token və ümumi hadisə mesajı Expo Push Service üzərindən Google FCM və ya Apple APNs ilə emal olunur; e-poçt, şifrə və sual cavabları bildirişə əlavə olunmur. Bu provayderlərin öz saxlama müddətləri ayrıca yoxlanmalıdır. Əsas düyməni bağlamaq alt seçimlərini silmir; sistem icazəsi telefon ayarlarından idarə olunur.",
   "privacy.push.retention":
     "Hesabdan çıxanda bu cihazın bildiriş qeydi bağlanır; hesab silinəndə bağlı tokenlər və seçimlər serverdən silinir. Aktiv göndərici baxımı 90 gündür görünməyən və ya sessiyası etibarsız cihaz qeydlərini və 7 günü keçən bildiriş əməliyyat qeydlərini təmizləyir. Göndərilmiş telefon bildirişi geri qaytarıla bilməz. Provayderin qəbul cavabı həqiqi cihaza çatdırılma zəmanəti deyil.",
+  "privacy.reminders.body":
+    "Gündəlik xatırlatma ayrıdır: yalnız sən açsan, onu telefonunun özü cihazındakı oyun qeydlərinə əsasən qurur. Bunun üçün serverə və ya başqa xidmətə məlumat göndərilmir. Ayarlardan istədiyin vaxt bağlaya bilərsən.",
   "privacy.ads.title": "Reklamlar və reklam sınağı",
   "privacy.ads.web":
     "Bu veb versiyada reklam göstərilmir. Android qapalı sınaq paketləri Google sınaq reklamlarını istifadə edir. Bu çərçivədə Google Analytics və ya Firebase Analytics aktiv edilmir. Reklam SDK-sının aşağıda izah olunan öz texniki ölçmələri bundan ayrıdır.",

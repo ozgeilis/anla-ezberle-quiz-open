@@ -29,6 +29,8 @@ export const privacyMessages = {
       "Push gönderimi şu anda yalnız izinli kapalı test hesapları için kullanılabilir; genel kullanıma açık değildir. Yalnız isteğin ve telefon izninle cihaz bildirim tokenı, bağlı oturum kimliği, platform ve hesap bazlı bildirim tercihleri saklanır. Gönderim için token ve genel olay mesajı Expo Push Service üzerinden Google FCM veya Apple APNs ile işlenir; e-posta, parola ve soru cevapları push mesajına eklenmez. Bu sağlayıcıların kendi kayıt saklama süreleri ayrıca incelenmelidir. Ana anahtarı kapatmak alt tercihlerini silmez; sistem izni ayrıca telefon ayarlarından yönetilir.",
     "privacy.push.retention":
       "Hesaptan çıkışta bu cihazın push kaydı kapatılır; hesap silmede bağlı tokenlar ve tercihler sunucudan kaldırılır. Etkin gönderici bakımı, 90 gündür görülmeyen veya oturumu geçersiz cihaz kayıtlarını ve 7 günü aşan push işlem kayıtlarını temizler. Gönderilmiş bir telefon bildirimi uzaktan geri çağrılamaz. Yalnız sağlayıcı alındısı gerçek cihaz teslimi garantisi değildir.",
+    "privacy.reminders.body":
+      "Günlük hatırlatma ayrıdır: yalnız sen açarsan telefonun kendisi, cihazındaki oyun kayıtlarına bakarak kurar. Bunun için sunucuya veya başka bir hizmete bilgi gönderilmez. Ayarlar’dan istediğin zaman kapatabilirsin.",
     "privacy.ads.title": "Reklamlar ve reklam testi",
     "privacy.ads.web":
       "Bu web sürümünde reklam gösterilmez. Android kapalı test paketleri Google test reklamlarını kullanır. Bu kapsamda Google Analytics veya Firebase Analytics etkinleştirilmez. Reklam SDK’sının aşağıda açıklanan kendi teknik ölçümleri bundan ayrıdır.",
@@ -93,6 +95,8 @@ export const privacyMessages = {
       "Push delivery is currently available only to authorized closed-test accounts; it is not generally available. Only at your request and with phone permission are the device notification token, linked session ID, platform and account-based notification preferences stored. To send notifications, the token and a generic event message are processed through Expo Push Service and Google FCM or Apple APNs; email, passwords and quiz answers are not included in push messages. These providers' own retention periods require separate review. Turning off the master switch does not delete your individual preferences; system permission is managed separately in your phone settings.",
     "privacy.push.retention":
       "Signing out disables this device's push registration; deleting the account removes linked tokens and preferences from the server. Active sender maintenance clears device records not seen for 90 days or with an invalid session, and push processing records older than 7 days. A notification already delivered to a phone cannot be recalled remotely. A provider receipt alone does not guarantee delivery to a physical device.",
+    "privacy.reminders.body":
+      "The daily reminder is separate: only if you turn it on, your phone plans it by itself from the game records on your device. No information is sent to our server or any other service for it. You can turn it off in Settings at any time.",
     "privacy.ads.title": "Advertising and ad testing",
     "privacy.ads.web":
       "No ads are shown in this web version. Android closed-test packages use Google test ads. Google Analytics and Firebase Analytics are not enabled in this scope. The ad SDK's own technical measurements described below are separate.",
