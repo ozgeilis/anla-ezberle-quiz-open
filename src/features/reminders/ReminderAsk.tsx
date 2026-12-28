@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { View } from "react-native";
-import { Button, Icon, TextAction, Txt } from "../../components/ui";
+import { Button, Icon, Txt } from "../../components/ui";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { homeTile } from "../../theme/palette";
 import { useTheme } from "../../theme/tokens";
@@ -24,7 +24,7 @@ export function ReminderAsk() {
     <View
       testID="reminder-ask"
       style={{
-        padding: 16,
+        padding: 14,
         gap: 12,
         borderRadius: 24,
         borderWidth: 1.5,
@@ -35,15 +35,15 @@ export function ReminderAsk() {
       <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
         <View
           style={{
-            width: 50,
-            height: 50,
-            borderRadius: 17,
+            width: 44,
+            height: 44,
+            borderRadius: 15,
             alignItems: "center",
             justifyContent: "center",
             backgroundColor: "#C77700",
           }}
         >
-          <Icon name="bell" size={25} color="#FFFFFF" />
+          <Icon name="bell" size={23} color="#FFFFFF" />
         </View>
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
           <Txt size={18} face="display" weight="bold" color={tile.ink}>
@@ -54,19 +54,24 @@ export function ReminderAsk() {
           </Txt>
         </View>
       </View>
-      <Button
-        title={t("reminders.ask.yes")}
-        icon="bell"
-        variant="mustard"
-        disabled={busy}
-        onPress={() => answer(true)}
-      />
-      <TextAction
-        title={t("reminders.ask.no")}
-        color={tile.ink}
-        disabled={busy}
-        onPress={() => answer(false)}
-      />
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+        <Button
+          title={t("reminders.ask.no")}
+          variant="outline"
+          compact
+          style={{ flex: 2 }}
+          disabled={busy}
+          onPress={() => answer(false)}
+        />
+        <Button
+          title={t("reminders.ask.yes")}
+          variant="mustard"
+          compact
+          style={{ flex: 3 }}
+          disabled={busy}
+          onPress={() => answer(true)}
+        />
+      </View>
     </View>
   );
 }
