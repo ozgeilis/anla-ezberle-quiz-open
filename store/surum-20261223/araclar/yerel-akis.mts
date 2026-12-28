@@ -89,7 +89,7 @@ for (const language of ["tr", "en"] as const) {
       ...(platform === "ios" ? ["- pressKey: Enter"] : []),
       // The heading above the form has the same words as the button.
       tap(exact(t.login), "\n    index: 1"),
-      `- runFlow:\n    when:\n      visible: "Not Now|Şimdi Değil|Sonra"\n    commands:\n      - tapOn: "Not Now|Şimdi Değil|Sonra"`,
+      `- runFlow:\n    when:\n      visible: "Not Now|Şimdi Değil"\n    commands:\n      - tapOn: "Not Now|Şimdi Değil"`,
     ],
     false,
   );
@@ -105,10 +105,6 @@ for (const language of ["tr", "en"] as const) {
     // The session survives between sets, so the form may already be gone.
     `- runFlow:\n    file: "giris.yaml"\n    when:\n      visible: ${y(t.email)}`,
     "- waitForAnimationToEnd:\n    timeout: 6000",
-    // iOS may offer to keep the password a moment after signing in.
-    ...(platform === "ios"
-      ? [`- tapOn:\n    text: "Not Now|Şimdi Değil|Sonra"\n    optional: true`]
-      : []),
     shot("giris-sonrasi"),
     go("/journey"),
     wait(exact(t.start)),
@@ -118,7 +114,7 @@ for (const language of ["tr", "en"] as const) {
     go("/achievements"),
     still("06-rozetler"),
     go("/ranking"),
-    wait(".*Yusuf Kaya.*"),
+    wait("Yusuf Kaya.*"),
     still("07-siralama"),
     go("/profile"),
     wait(".*elif_yolda.*"),
