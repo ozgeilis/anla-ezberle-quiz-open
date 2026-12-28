@@ -55,22 +55,24 @@ export function ReminderAsk() {
         </View>
       </View>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-        <Button
-          title={t("reminders.ask.no")}
-          variant="outline"
-          compact
-          style={{ flex: 2 }}
-          disabled={busy}
-          onPress={() => answer(false)}
-        />
-        <Button
-          title={t("reminders.ask.yes")}
-          variant="mustard"
-          compact
-          style={{ flex: 3 }}
-          disabled={busy}
-          onPress={() => answer(true)}
-        />
+        <View style={{ flex: 2 }}>
+          <Button
+            title={t("reminders.ask.no")}
+            variant="outline"
+            compact
+            disabled={busy}
+            onPress={() => answer(false)}
+          />
+        </View>
+        <View style={{ flex: 3 }}>
+          <Button
+            title={t("reminders.ask.yes")}
+            variant="mustard"
+            compact
+            disabled={busy}
+            onPress={() => answer(true)}
+          />
+        </View>
       </View>
     </View>
   );
