@@ -81,9 +81,7 @@ try {
     await page
       .getByRole("button", {
         name:
-          language === "tr"
-            ? "Hemen Oyna, kategorilerden karışık 10 soru"
-            : "Quick Play, 10 mixed questions from the categories",
+          language === "tr" ? "Yolculuğa Devam Et" : "Continue Your Journey",
         exact: true,
       })
       .waitFor();
@@ -387,8 +385,7 @@ try {
       await page.goto(origin);
       await page
         .getByRole("button", {
-          name: "Quick Play, 10 mixed questions from the categories",
-          exact: true,
+          name: /^Give \d+ correct answers/,
         })
         .click();
       for (let index = 1; index <= 10; index++) {

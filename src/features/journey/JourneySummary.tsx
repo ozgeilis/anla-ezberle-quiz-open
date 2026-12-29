@@ -8,8 +8,7 @@ import { journeyProgress } from "../../domain/journey/progress";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { homeTile } from "../../theme/palette";
 import { useTheme } from "../../theme/tokens";
-import { JourneyArt } from "./JourneyArt";
-export function JourneySummary({ hero = false }: { hero?: boolean }) {
+export function JourneySummary() {
   const { data } = useGameLibrary(),
     { t } = useLanguage(),
     theme = useTheme(),
@@ -21,69 +20,56 @@ export function JourneySummary({ hero = false }: { hero?: boolean }) {
       testID="journey-summary"
       style={{
         gap: 12,
-        padding: hero ? 0 : 18,
+        padding: 18,
         borderRadius: 26,
-        borderWidth: hero ? 0 : 2,
+        borderWidth: 2,
         borderColor: tile.edge,
-        backgroundColor: hero ? "transparent" : tile.fill,
+        backgroundColor: tile.fill,
       }}
     >
       <Txt
-        size={hero ? 26 : 21}
-        color={hero ? undefined : tile.ink}
+        size={21}
+        color={tile.ink}
         face="display"
         weight="bold"
         accessibilityRole="header"
       >
-        {hero
-          ? t(p.completed ? "journey.hero" : "journey.begin")
-          : t("journey.profile")}
+        {t("journey.profile")}
       </Txt>
-      <Txt size={14} color={hero ? theme.accent : tile.ink} weight="bold">
-        {hero
-          ? t("journey.of", { stage: p.unlocked, total: JOURNEY_SIZE })
-          : t("journey.summary", { completed: p.completed })}
+      <Txt size={14} color={tile.ink} weight="bold">
+        {t("journey.summary", { completed: p.completed })}
       </Txt>
-      {hero ? (
-        <JourneyArt style={{ height: 190, marginVertical: -8 }} />
-      ) : (
+      <View
+        accessible
+        accessibilityRole="progressbar"
+        accessibilityLabel={t("journey.profile")}
+        accessibilityValue={{ min: 0, max: JOURNEY_SIZE, now: p.completed }}
+        style={{
+          height: 12,
+          backgroundColor: theme.dark ? "rgba(255,255,255,0.18)" : "#FFFFFF",
+          borderRadius: 8,
+        }}
+      >
         <View
-          accessible
-          accessibilityRole="progressbar"
-          accessibilityLabel={t("journey.profile")}
-          accessibilityValue={{ min: 0, max: JOURNEY_SIZE, now: p.completed }}
           style={{
             height: 12,
-            backgroundColor: theme.dark ? "rgba(255,255,255,0.18)" : "#FFFFFF",
+            width: `${(p.completed / JOURNEY_SIZE) * 100}%`,
+            backgroundColor: theme.accent,
             borderRadius: 8,
           }}
-        >
-          <View
-            style={{
-              height: 12,
-              width: `${(p.completed / JOURNEY_SIZE) * 100}%`,
-              backgroundColor: theme.accent,
-              borderRadius: 8,
-            }}
-          />
-        </View>
-      )}
+        />
+      </View>
       <Button
         title={t("journey.continue")}
         trailing="arrow-right"
-        variant={hero ? "coral" : "green"}
-        // The road stays the first thing to press, above Quick Play.
-        style={hero ? { minHeight: 64, justifyContent: "center" } : undefined}
         onPress={() => router.push("/journey")}
       />
-      {!hero && (
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-          <Icon name="star" size={18} color={theme.goldInk} />
-          <Txt size={14} weight="bold" color={tile.ink}>
-            {t("journey.stars", { stars: p.stars })}
-          </Txt>
-        </View>
-      )}
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+        <Icon name="star" size={18} color={theme.goldInk} />
+        <Txt size={14} weight="bold" color={tile.ink}>
+          {t("journey.stars", { stars: p.stars })}
+        </Txt>
+      </View>
     </View>
   );
 }

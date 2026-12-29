@@ -224,7 +224,7 @@ try {
   // branded loading page or show a blank/unreadable shell.
   {
     const ctx = await browser.newContext({
-        locale: "tr-TR",
+      locale: "tr-TR",
       viewport: { width: 320, height: 844 },
       reducedMotion: "reduce",
     });
@@ -243,10 +243,7 @@ try {
     await p.getByTestId("studio-intro").waitFor();
     await p.waitForTimeout(1800);
     assert(await p.getByTestId("studio-intro").isVisible());
-    assert.equal(
-      await button(p, "Hemen Oyna, kategorilerden karışık 10 soru").count(),
-      0,
-    );
+    assert.equal(await button(p, "Yolculuğa Devam Et").count(), 0);
     assert.equal(
       await p
         .getByTestId("studio-intro")
@@ -254,7 +251,7 @@ try {
       "rgb(0, 0, 0)",
     );
     releaseFonts();
-    await button(p, "Hemen Oyna, kategorilerden karışık 10 soru").waitFor();
+    await button(p, "Yolculuğa Devam Et").waitFor();
     assert.equal(await p.getByTestId("studio-intro").count(), 0);
     await ctx.close();
   }

@@ -1,139 +1,74 @@
-import { HomeGames } from "./HomeGames";
-import { MeclisCard } from "../meclis/MeclisCard";
-import { HomeQuests } from "./HomeQuests";
-import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useEffect, useState } from "react";
-import { ScrollView, View, useWindowDimensions } from "react-native";
-import { useRouter } from "expo-router";
-import { Button, Dialog, TextAction, Txt } from "../../components/ui";
-import { useAchievements } from "../achievements/AchievementProvider";
-import { dateKey, stats } from "../../domain/game/engine";
+import { ScrollView } from "react-native";
+import { Button, Dialog, Txt } from "../../components/ui";
+import { dateKey } from "../../domain/game/engine";
+import { useLanguage } from "../../localization/LanguageProvider";
 import { useGameLibrary } from "../../storage/GameProvider";
 import { premiumPalette, useTheme } from "../../theme/tokens";
-import { HomeActionCard } from "./HomeActionCard";
-import { JourneySummary } from "../journey/JourneySummary";
-import { HomeTopBar } from "./HomeTopBar";
 import { AdBanner } from "../ads/AdBanner";
+import { HomeFacts } from "./HomeFacts";
+import { HomeJourney } from "./HomeJourney";
+import { HomeQuests } from "./HomeQuests";
+import { HomeTopBar } from "./HomeTopBar";
+import { HomeWays } from "./HomeWays";
+import { homeSize } from "./size";
 
+/** The name line needs this height; a banner fits only on tall phones. */
+const NAME_FROM = 600,
+  BANNER_FROM = 740;
+/**
+ * Everything on one screen: the journey fills what the fixed rows leave over.
+ * It only scrolls when the phone's own text size makes the rows outgrow it.
+ */
 export function HomeScreen() {
-  const router = useRouter();
-  const { t } = useLanguage();
-  const { data, start } = useGameLibrary(),
-    theme = useTheme(),
-    { fontScale } = useWindowDimensions();
-  const { badges } = useAchievements();
+  const { t } = useLanguage(),
+    { data } = useGameLibrary(),
+    theme = useTheme();
   const [help, setHelp] = useState(false),
+    [height, setHeight] = useState(0),
     [today, setToday] = useState(() => dateKey());
   useEffect(() => {
     const tick = setInterval(() => setToday(dateKey()), 30_000);
     return () => clearInterval(tick);
   }, []);
-  const daily = data.games.find((g) => g.dailyKey === today),
-    last = data.games.at(-1);
+  const room = homeSize(height);
   return (
     <>
       <ScrollView
         testID="compact-home"
+        onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
+        alwaysBounceVertical={false}
+        overScrollMode="never"
+        showsVerticalScrollIndicator={false}
         style={{ flex: 1, backgroundColor: premiumPalette(theme.dark).canvas }}
         contentContainerStyle={{
+          flexGrow: 1,
           width: "100%",
           maxWidth: 760,
           alignSelf: "center",
-          paddingHorizontal: 24,
-          paddingTop: 12,
-          paddingBottom: 24,
-          gap: 12,
+          paddingHorizontal: 16,
+          paddingTop: room === "small" ? 2 : 8,
+          paddingBottom: room === "small" ? 4 : 8,
+          gap: { small: 5, medium: 7, large: 10 }[room],
         }}
       >
-        <HomeTopBar />
-        <JourneySummary hero />
-        <Button
-          title={t("journey.quick")}
-          accessibilityLabel={t("home.play.label")}
-          icon="play"
-          variant="leaf"
-          onPress={() => {
-            if (
-              start("mixed", undefined, undefined, undefined, undefined, {
-                quickPlay: true,
-              })
-            )
-              router.push("/quiz");
-          }}
-        />
-        <View style={{ gap: 22, marginTop: 10 }}>
-          <MeclisCard />
-          <View
-            style={{
-              flexDirection: fontScale > 1.3 ? "column" : "row",
-              gap: 12,
-            }}
-          >
-            <HomeActionCard
-              id="daily"
-              title={t("home.daily")}
-              icon="calendar"
-              description={
-                daily
-                  ? t("home.daily.completed", { score: stats(daily).score })
-                  : undefined
-              }
-              label={daily ? t("home.daily.review") : t("home.daily.label")}
-              onPress={() => {
-                if (daily)
-                  router.push({
-                    pathname: "/ranking",
-                    params: { section: "personal" },
-                  });
-                else if (start("daily")) router.push("/quiz");
-              }}
+        {height > 0 && (
+          <>
+            <HomeTopBar tight={height < NAME_FROM} />
+            <HomeJourney room={room} />
+            <HomeQuests today={today} room={room} />
+            <HomeWays
+              room={room}
+              daily={data.games.find((g) => g.dailyKey === today)}
             />
-            <HomeActionCard
-              id="social"
-              title={t("home.social")}
-              icon="users"
-              label={t("home.social")}
-              onPress={() => router.push("/live")}
+            <HomeFacts
+              room={room}
+              last={data.games.at(-1)}
+              onHelp={() => setHelp(true)}
             />
-          </View>
-          <HomeQuests today={today} />
-          <HomeGames />
-          <View style={{ gap: 8 }}>
-            <Txt size={18} weight="semibold" accessibilityRole="header">
-              {t("home.progress")}
-            </Txt>
-            <View
-              style={{
-                flexDirection: fontScale > 1.3 ? "column" : "row",
-                gap: 12,
-              }}
-            >
-              <HomeActionCard
-                id="score"
-                title={t("home.score")}
-                icon="target"
-                value={last ? String(stats(last).score) : "—"}
-                label={t("home.score.label")}
-                onPress={() =>
-                  router.push({
-                    pathname: "/ranking",
-                    params: { section: "personal" },
-                  })
-                }
-              />
-              <HomeActionCard
-                id="badges"
-                title={t("nav.badges")}
-                icon="award"
-                value={`${badges.filter((b) => b.earned).length} / ${badges.length}`}
-                label={t("home.badges.label")}
-                onPress={() => router.push("/achievements")}
-              />
-            </View>
-          </View>
-          <TextAction title={t("home.help")} onPress={() => setHelp(true)} />
-          {!help && <AdBanner />}
-        </View>
+            {!help && height >= BANNER_FROM && <AdBanner />}
+          </>
+        )}
       </ScrollView>
       <Dialog
         visible={help}

@@ -29,7 +29,7 @@ export async function referenceUiSmoke(browser, root) {
   ];
   for (const state of states) {
     const context = await browser.newContext({
-        locale: "tr-TR",
+      locale: "tr-TR",
       viewport: { width: state.width, height: state.height },
       colorScheme: state.colorScheme,
       reducedMotion: "reduce",
@@ -65,7 +65,7 @@ export async function referenceUiSmoke(browser, root) {
     await page.goto("http://127.0.0.1:8117/", { waitUntil: "networkidle" });
     await page
       .getByRole("button", {
-        name: "Hemen Oyna, kategorilerden karışık 10 soru",
+        name: "Yolculuğa Devam Et",
         exact: true,
       })
       .waitFor();

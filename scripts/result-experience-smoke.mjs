@@ -48,8 +48,7 @@ try {
   await page.screenshot({ path: join(root, "studio-cold-start.png") });
   await page
     .getByRole("button", {
-      name: "Hemen Oyna, kategorilerden karışık 10 soru",
-      exact: true,
+      name: /^Toplam \d+ doğru cevap ver/,
     })
     .waitFor();
   const history = [];
@@ -146,8 +145,7 @@ try {
     .click();
   await page
     .getByRole("button", {
-      name: "Hemen Oyna, kategorilerden karışık 10 soru",
-      exact: true,
+      name: /^Toplam \d+ doğru cevap ver/,
     })
     .waitFor();
   assert.equal(

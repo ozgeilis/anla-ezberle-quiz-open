@@ -54,51 +54,68 @@ export function ExtraQuest({ day }: { day: number }) {
       colors={actionGradients.violet}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
-      style={{ borderRadius: 22, padding: 14, gap: 12 }}
+      style={{
+        minHeight: 46,
+        borderRadius: 16,
+        paddingHorizontal: 8,
+        paddingVertical: 2,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 8,
+      }}
     >
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
-        <View
-          style={{
-            width: 50,
-            height: 50,
-            borderRadius: 17,
-            alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: done ? "#0A8F5B" : "#FFC533",
-          }}
+      <View
+        style={{
+          width: 28,
+          height: 28,
+          borderRadius: 9,
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: done ? "#0A8F5B" : "#FFC533",
+        }}
+      >
+        <Icon
+          name={done ? "check" : "gift"}
+          size={15}
+          color={done ? "#FFFFFF" : "#4A2C00"}
+        />
+      </View>
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <Txt
+          size={13}
+          face="display"
+          weight="bold"
+          color="#FFFFFF"
+          numberOfLines={1}
+          maxFontSizeMultiplier={1.15}
         >
-          <Icon
-            name={done ? "check" : "gift"}
-            size={25}
-            color={done ? "#FFFFFF" : "#4A2C00"}
-          />
-        </View>
-        <View style={{ flex: 1, gap: 2 }}>
-          <Txt size={17} face="display" weight="bold" color="#FFFFFF">
-            {`${t("quests.extra")} · ${t("quests.bonus", { xp: QUEST_BONUS_XP })}`}
-          </Txt>
-          <Txt size={15} weight="medium" color="#EDE8FF">
-            {t("quests.game", {
+          {`${t("quests.extra")} · ${t("quests.bonus", { xp: QUEST_BONUS_XP })}`}
+        </Txt>
+        <Txt
+          size={11}
+          weight="medium"
+          color="#EDE8FF"
+          numberOfLines={message ? 2 : 1}
+          maxFontSizeMultiplier={1.15}
+          accessibilityRole={message ? "alert" : undefined}
+          style={{ lineHeight: 13 }}
+        >
+          {message ||
+            t("quests.game", {
               game: t(`activity.${activity}`),
               count: EXTRA_QUEST_TARGET,
             })}
-          </Txt>
-        </View>
+        </Txt>
       </View>
       {!done && (ads.rewardReady || running) && (
         <Button
           title={t("rescue.watch")}
           accessibilityLabel={`${t("rescue.watch")}: ${t("quests.extra")}`}
-          icon={running ? undefined : "play"}
           variant="mustard"
+          compact
           disabled={ads.busy || running}
           onPress={() => void open()}
         />
-      )}
-      {!!message && (
-        <Txt accessibilityRole="alert" size={14} color="#FFFFFF">
-          {message}
-        </Txt>
       )}
     </LinearGradient>
   );
