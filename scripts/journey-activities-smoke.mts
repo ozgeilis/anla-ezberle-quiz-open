@@ -200,7 +200,12 @@ for (const [stage, misses] of [
   await setup().install(context);
   const page = await context.newPage();
   await page.goto(origin, { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: /rozet/i }).first().click();
+  // Badges are reached from the profile.
+  await page.getByRole("tab", { name: "Profil", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Tümünü Gör", exact: true })
+    .first()
+    .click();
   await page.waitForURL(origin + "/achievements");
   console.log("badge card: ok");
   await context.close();
