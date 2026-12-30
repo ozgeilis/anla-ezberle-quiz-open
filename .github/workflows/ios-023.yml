@@ -16,7 +16,6 @@ env:
   IOS_REGISTERED_BUNDLE_ID: com.kovynelstudio.anlaezberle
   IOS_APPLE_AUTH: "1"
   ADS_MODE: "off"
-  RELEASE_APP_VERSION: 0.2.3
 jobs:
   build:
     if: ${{ github.event.repository.private == false }}
