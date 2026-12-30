@@ -875,6 +875,8 @@ export const arabicAppMessages: Partial<Record<MessageKey, string>> = {
   "reminders.stage.body": "تابع رحلتك من حيث توقفت.",
   "reminders.round.title": "ما رأيك بجولة قصيرة؟",
   "reminders.round.body": "جدّد معلوماتك مع 10 أسئلة.",
+  "reminders.ramadan.title": "30 يومًا 30 سؤالًا",
+  "reminders.ramadan.body": "سؤال رمضان اليوم بانتظارك.",
   "notifications.channel": "الأصدقاء والألعاب",
   "notifications.error.language": "تعذّر تحديث لغة الإشعارات. حاول مجددًا.",
   "notifications.friends.title": "طلبات الصداقة",

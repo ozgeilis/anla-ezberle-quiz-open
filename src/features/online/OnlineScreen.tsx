@@ -1,3 +1,4 @@
+import { displayExplanation } from "../../localization/questions/explanation";
 import { GameIllustration } from "../../components/game/GameIllustration";
 import { useRoundLanguage } from "../../localization/useRoundLanguage";
 import {
@@ -1121,7 +1122,9 @@ function OnlineAccountScreen() {
                                       )?.text
                                     }
                                   </Txt>
-                                  <Txt>{revealed?.explanation}</Txt>
+                                  <Txt>
+                                    {displayExplanation(revealed?.explanation)}
+                                  </Txt>
                                 </Card>
                               );
                             } catch (error) {

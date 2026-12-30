@@ -41,6 +41,7 @@ export function ReminderProvider({ children }: React.PropsWithChildren) {
   const { language, t } = useLanguage();
   const { games } = useGameLibrary().data;
   const [state, setState] = useState<ReminderState | null>(null);
+  const [askedNow, setAskedNow] = useState(false);
   const [access, setAccess] = useState<ReminderAccess | null>(null);
   // Changes on every return, so the plan always starts from today.
   const [openedAt, setOpenedAt] = useState(() => Date.now());
@@ -99,17 +100,17 @@ export function ReminderProvider({ children }: React.PropsWithChildren) {
     remindersSupported &&
     access === "undetermined" &&
     state !== null &&
+    !askedNow &&
     mayAskPhone(state, games.length);
   const ask = useCallback(async () => {
-    const done: ReminderState = { version: 2, asked: true, visited: true };
-    setState(done);
+    setAskedNow(true);
     try {
-      await store(done);
+      await store({ version: 2, asks: (state?.asks ?? 0) + 1, visited: true });
       setAccess(await askReminderAccess(channel));
     } catch {
       // Without an answer the game simply stays quiet.
     }
-  }, [channel]);
+  }, [channel, state]);
   const value = useMemo(() => ({ wanted, ask }), [wanted, ask]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }

@@ -1,5 +1,5 @@
 import React from "react";
-import { View } from "react-native";
+import { useWindowDimensions, View } from "react-native";
 import { Icon, Tap, Txt, type IconName } from "../../components/ui";
 import { homeTile } from "../../theme/palette";
 import { useTheme } from "../../theme/tokens";
@@ -15,6 +15,7 @@ export function HomeTile({
   color,
   tone,
   room,
+  crowded,
   testID,
   onPress,
 }: {
@@ -26,9 +27,13 @@ export function HomeTile({
   color?: string;
   tone: Parameters<typeof homeTile>[0];
   room: HomeSize;
+  /** Four in the row instead of three: the words need smaller letters. */
+  crowded?: boolean;
   testID?: string;
   onPress: () => void;
 }) {
+  const { width } = useWindowDimensions();
+  const letters = !crowded ? 11 : width < 350 ? 9 : 10;
   const tight = room !== "large";
   const theme = useTheme(),
     tile = homeTile(tone, theme.dark),
@@ -43,7 +48,7 @@ export function HomeTile({
           flex: 1,
           minHeight: { small: 52, medium: 60, large: 74 }[room],
           paddingVertical: { small: 2, medium: 5, large: 8 }[room],
-          paddingHorizontal: 3,
+          paddingHorizontal: crowded ? 1 : 3,
           gap: tight ? 2 : 5,
           alignItems: "center",
           justifyContent: "center",
@@ -68,7 +73,7 @@ export function HomeTile({
           </View>
         )}
         <Txt
-          size={11}
+          size={letters}
           weight="bold"
           maxFontSizeMultiplier={1.15}
           numberOfLines={note ? 1 : 2}

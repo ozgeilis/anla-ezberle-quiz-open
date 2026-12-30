@@ -12,6 +12,8 @@ export const reminderMessages = {
     "reminders.stage.body": "Yolculuğa kaldığın yerden devam et.",
     "reminders.round.title": "Kısa bir tura ne dersin?",
     "reminders.round.body": "10 soruyla bilgini tazele.",
+    "reminders.ramadan.title": "30 Gün 30 Soru",
+    "reminders.ramadan.body": "Bugünün Ramazan sorusu seni bekliyor.",
   },
   en: {
     "reminders.title": "Daily Reminder",
@@ -25,5 +27,7 @@ export const reminderMessages = {
     "reminders.stage.body": "Continue your journey where you left off.",
     "reminders.round.title": "Time for a quick round?",
     "reminders.round.body": "Refresh your knowledge with 10 questions.",
+    "reminders.ramadan.title": "30 Days 30 Questions",
+    "reminders.ramadan.body": "Today's Ramadan question is waiting for you.",
   },
 } as const;

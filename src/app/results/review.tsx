@@ -1,3 +1,4 @@
+import { displayExplanation } from "../../localization/questions/explanation";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { localizedGameQuestion } from "../../localization/questions/game-presentation";
 import { TranslationUnavailable } from "../../localization/questions/catalog";
@@ -96,7 +97,7 @@ export default function Review() {
                   answer: q.options[q.correct] ?? "",
                 })}
               </Txt>
-              <Txt>{q.explanation}</Txt>
+              <Txt>{displayExplanation(q.explanation)}</Txt>
               <Tap
                 label={t("result.review.source", { title: q.source.title })}
                 onPress={() => {

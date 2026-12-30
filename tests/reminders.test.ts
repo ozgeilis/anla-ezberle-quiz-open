@@ -35,7 +35,7 @@ test("a player who played today hears nothing more today", () => {
 test("an opened but unplayed day gets its evening reminder", () => {
   const list = plan(at(10, 12), [at(9, 11)]);
   assert.equal(days(list)[0], 10);
-  assert.equal(list.length, REMINDER_LIMIT);
+  assert.equal(list.length, 9);
 });
 test("no reminder follows shortly after the app was closed", () => {
   assert.equal(days(plan(at(10, 19), []))[0], 11);
@@ -53,6 +53,23 @@ test("only the day that would break it mentions the streak", () => {
   assert(plan(at(10, 21), [at(9, 11)], 3).every((r) => r.kind !== "streak"));
   assert.equal(plan(at(10, 12), [at(10, 11)], 1)[0]!.kind, "quests");
 });
+test("Ramadan has its own question every evening of the first week", () => {
+  const from = (now: Date, streak = 0) =>
+    planReminders({ games: [], streak, now });
+  const list = from(new Date(2027, 1, 10, 12));
+  // Tonight's question was on the open screen already.
+  assert.notEqual(list[0]!.kind, "ramadan");
+  assert.deepEqual(days(list), [10, 11, 12, 13, 14, 15, 16, 17, 18, 24, 3, 12]);
+  assert(list.slice(1, -1).every((r) => r.kind === "ramadan"));
+  assert(list.slice(1, -1).every((r) => r.at.getHours() === 21));
+  // After Eid the ordinary evenings are back.
+  assert.equal(list.at(-1)!.at.getHours(), 20);
+  assert.notEqual(list.at(-1)!.kind, "ramadan");
+  assert(list.length <= REMINDER_LIMIT);
+  assert(from(new Date(2027, 2, 9, 12)).every((r) => r.kind !== "ramadan"));
+  for (const language of languages)
+    assert(!/[{}]/.test(reminderText(language, { kind: "ramadan" }).body));
+});
 test("neighbouring reminders never repeat the same words", () => {
   for (const language of languages) {
     const texts = plan(at(10, 12), [at(10, 11)], 5).map((r) =>
@@ -66,16 +83,17 @@ test("neighbouring reminders never repeat the same words", () => {
     }
   }
 });
-test("the phone is asked once, after a round or on the second visit", () => {
+test("the phone is asked twice at most, after a round or on the second visit", () => {
   assert(!mayAskPhone(firstReminderState, 0));
   assert(mayAskPhone(firstReminderState, 1));
   assert(mayAskPhone({ ...firstReminderState, visited: true }, 0));
-  assert(!mayAskPhone({ version: 2, asked: true, visited: true }, 50));
+  assert(mayAskPhone({ version: 2, asks: 1, visited: true }, 5));
+  assert(!mayAskPhone({ version: 2, asks: 2, visited: true }, 50));
 });
 test("an unreadable note about the question starts afresh", () => {
   for (const raw of [null, "", "null", "[]", '{"version":1,"enabled":true}'])
     assert.deepEqual(parseReminderState(raw), firstReminderState);
-  const saved = { version: 2, asked: true, visited: true } as const;
+  const saved = { version: 2, asks: 1, visited: true } as const;
   assert.deepEqual(parseReminderState(JSON.stringify(saved)), saved);
 });
 test("reminders are on without any setting in the game", () => {

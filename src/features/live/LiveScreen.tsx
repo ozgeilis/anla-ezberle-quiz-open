@@ -1,3 +1,4 @@
+import { displayExplanation } from "../../localization/questions/explanation";
 import { Arrive } from "../../components/game/Arrive";
 import { MeclisCard } from "../meclis/MeclisCard";
 import { useRoundLanguage } from "../../localization/useRoundLanguage";
@@ -83,7 +84,7 @@ function Review({ review }: { review: LiveReview }) {
         {tr("live.learn")}
       </Txt>
       <Txt color={c.ink} size={16}>
-        {review.explanation}
+        {displayExplanation(review.explanation)}
       </Txt>
       {review.sources.map((source, i) => (
         <Tap
