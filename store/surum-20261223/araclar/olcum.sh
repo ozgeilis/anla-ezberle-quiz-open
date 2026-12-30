@@ -13,6 +13,7 @@ seed() { a am force-stop $app; a "mkdir -p $db; rm -f $db/RKStorage*; sqlite3 $d
 seed; adb logcat -c
 cd "$out"
 maestro --device emulator-5554 test --debug-output "$out/gunluk" --flatten-debug-output "$flows/akis/tr/sandik.yaml" || { echo AKIS HATASI; adb exec-out screencap -p > "$out/hata.png"; }
+find "$out" "$flows" "$HOME/.maestro/tests" -name "*sandik-*.png" -exec cp -n {} "$out/" \; 2>/dev/null; ls "$out"
 a am force-stop $app; sleep 2
 echo "KAYIT: $(a "sqlite3 $db/RKStorage \"select value from catalystLocalStorage where key like '%progress/v1'\"" | grep -oE '"chests":\{[^}]*\}')"
 adb logcat -d | grep -E "FATAL|ReactNativeJS.*(Error|Exception)" | head
