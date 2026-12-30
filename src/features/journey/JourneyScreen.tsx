@@ -1,6 +1,8 @@
 import { LinearGradient } from "expo-linear-gradient";
 import React, {
   useCallback,
+  useEffect,
+  useEffectEvent,
   useMemo,
   useRef,
   useState,
@@ -8,12 +10,26 @@ import React, {
 } from "react";
 import { Animated, ScrollView, View, useWindowDimensions } from "react-native";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
-import { Button, Icon, Tap, Txt, useReducedMotion } from "../../components/ui";
+import {
+  Button,
+  Dialog,
+  Icon,
+  Tap,
+  Txt,
+  useReducedMotion,
+} from "../../components/ui";
 import {
   CHAPTER_SIZE,
   JOURNEY_SIZE,
   journeyStage,
 } from "../../domain/journey/catalog";
+import {
+  chestEarned,
+  chestHints,
+  chestOpened,
+  chestPlace,
+  waitingChest,
+} from "../../domain/journey/chests";
 import { justUnlocked, journeyProgress } from "../../domain/journey/progress";
 import {
   SCENE_HEIGHT,
@@ -29,6 +45,9 @@ import { stageActivity } from "../../domain/journey/activities";
 import { ActivityPill } from "./ActivityPill";
 import { activityLook } from "./ActivityAnswer";
 import { ChapterGate } from "./ChapterGate";
+import { ChestArt } from "./ChestArt";
+import { ChestOpening } from "./ChestOpening";
+import { ChestStop } from "./ChestStop";
 import { CompassGlyph, JourneyStar, SummitGlyph } from "./JourneyIcons";
 import { JourneyNode } from "./JourneyNode";
 import { JourneyScene } from "./JourneyScene";
@@ -40,7 +59,7 @@ const EYE = 0.6;
 const LAST_CHAPTER = JOURNEY_SIZE / CHAPTER_SIZE;
 const chapters = Array.from({ length: LAST_CHAPTER }, (_, i) => i + 1);
 export function JourneyScreen() {
-  const { data, start } = useGameLibrary(),
+  const { data, start, openChest } = useGameLibrary(),
     { t } = useLanguage(),
     theme = useTheme(),
     router = useRouter();
@@ -63,6 +82,30 @@ export function JourneyScreen() {
     justUnlocked(data.games, p.unlocked)
       ? p.unlocked
       : null;
+  /** An earned chest is waiting outside the view. */
+  const [chestAway, setChestAway] = useState(false);
+  const [opening, setOpening] = useState<number | null>(null);
+  const [closedChest, setClosedChest] = useState<number | null>(null);
+  const waiting = waitingChest(data, p);
+  const tapChest = async (chest: number) => {
+    if (!chestEarned(chest, p)) setClosedChest(chest);
+    else if (await openChest(chest)) setOpening(chest);
+  };
+  // The chest a round has just earned opens by itself, after the next stop.
+  const earnedNow =
+    !!params.from &&
+    params.from === played &&
+    params.from === data.games.at(-1)?.id &&
+    waiting !== null &&
+    p.unlocked === waiting * CHAPTER_SIZE + 1
+      ? waiting
+      : null;
+  const openEarned = useEffectEvent((chest: number) => void tapChest(chest));
+  useEffect(() => {
+    if (earnedNow === null) return;
+    const timer = setTimeout(() => openEarned(earnedNow), 1100);
+    return () => clearTimeout(timer);
+  }, [earnedNow]);
   const [pop] = useState(() => new Animated.Value(1));
   const opened = useCallback(() => {
     setPlayed(params.from ?? null);
@@ -110,6 +153,7 @@ export function JourneyScreen() {
     }, [p.unlocked, showStage]),
   );
   const nodeSize = Math.max(46, Math.min(84, 130 * scale));
+  const chestSize = Math.round(nodeSize * (view.width < 360 ? 1.08 : 1.25));
   const begin = (stage: number) => {
     if (
       stage <= p.unlocked &&
@@ -145,6 +189,10 @@ export function JourneyScreen() {
         (a, b) =>
           Number(a.stage === p.unlocked) - Number(b.stage === p.unlocked),
       );
+  const drawn = chapters
+    .filter((value) => value === home || Math.abs(value - chapter) <= 1)
+    // The player's own chapter lies on top, with the callout of its stop.
+    .sort((a, b) => Number(a === home) - Number(b === home));
   return (
     <View style={{ flex: 1, backgroundColor: theme.background }}>
       <View
@@ -240,6 +288,10 @@ export function JourneyScreen() {
               LAST_CHAPTER -
               Math.floor((top + view.height * EYE) / sceneHeight);
             const own = sceneTop(home) + stageStop(p.unlocked).y * scale;
+            if (waiting !== null) {
+              const at = sceneTop(waiting) + chestPlace(waiting).y * scale;
+              setChestAway(at < top + 40 || at > top + view.height - 60);
+            }
             setAway(own < top ? "up" : own > top + view.height ? "down" : null);
             setChapter(Math.max(1, Math.min(LAST_CHAPTER, seen)));
           }}
@@ -254,82 +306,14 @@ export function JourneyScreen() {
               backgroundColor: theme.dark ? "#1D3A45" : "#8FBF7A",
             }}
           >
-            {chapters
-              .filter(
-                (value) => value === home || Math.abs(value - chapter) <= 1,
-              )
-              .map((value) => (
-                <View
-                  key={value}
-                  style={{
-                    position: "absolute",
-                    left: 0,
-                    top: sceneTop(value),
-                  }}
-                >
-                  <JourneyScene
-                    chapter={value}
-                    scale={scale}
-                    dark={theme.dark}
-                  />
-                  {stopsOf(value).map(({ point, next, stage }) => {
-                    const stars = p.best[stage] ?? 0;
-                    const state =
-                      stage > p.unlocked || stage === unlocking
-                        ? "locked"
-                        : stars
-                          ? "completed"
-                          : "current";
-                    const half =
-                      Math.round(
-                        state === "current" ? nodeSize * 1.28 : nodeSize,
-                      ) / 2;
-                    return (
-                      <View
-                        key={stage}
-                        style={{
-                          position: "absolute",
-                          left: point.x * scale - half,
-                          top: point.y * scale - half,
-                        }}
-                      >
-                        <JourneyNode
-                          stage={stage}
-                          state={state}
-                          stars={stars}
-                          selected={stage === selected}
-                          size={nodeSize}
-                          hint={t("journey.current")}
-                          hintShift={hintShift(point.x, next?.x)}
-                          label={t("journey.node", {
-                            stage,
-                            status: t(`journey.${state}`),
-                            stars,
-                          })}
-                          activity={stageActivity(stage)}
-                          pop={stage === p.unlocked ? pop : undefined}
-                          onPress={() =>
-                            // A second tap on the chosen stop steps right in.
-                            stage === selected
-                              ? begin(stage)
-                              : setSelected(stage)
-                          }
-                        />
-                      </View>
-                    );
-                  })}
-                  {value === home && (
-                    <StageUnlock
-                      key={params.from}
-                      stage={unlocking}
-                      scale={scale}
-                      size={nodeSize}
-                      reduced={reduced}
-                      onOpen={opened}
-                    />
-                  )}
-                </View>
-              ))}
+            {drawn.map((value) => (
+              <View
+                key={value}
+                style={{ position: "absolute", left: 0, top: sceneTop(value) }}
+              >
+                <JourneyScene chapter={value} scale={scale} dark={theme.dark} />
+              </View>
+            ))}
             {chapters.slice(1).map((value) => (
               <ChapterGate
                 key={value}
@@ -340,6 +324,102 @@ export function JourneyScreen() {
                 stages={chapterStages(value)}
                 locked={value > home}
               />
+            ))}
+            {/* Above every picture: a callout may reach into the next chapter. */}
+            {drawn.map((value) => (
+              <View
+                key={value}
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: sceneTop(value),
+                }}
+              >
+                {stopsOf(value).map(({ point, next, stage }) => {
+                  const stars = p.best[stage] ?? 0;
+                  const state =
+                    stage > p.unlocked || stage === unlocking
+                      ? "locked"
+                      : stars
+                        ? "completed"
+                        : "current";
+                  const half =
+                    Math.round(
+                      state === "current" ? nodeSize * 1.28 : nodeSize,
+                    ) / 2;
+                  return (
+                    <View
+                      key={stage}
+                      style={{
+                        position: "absolute",
+                        left: point.x * scale - half,
+                        top: point.y * scale - half,
+                      }}
+                    >
+                      <JourneyNode
+                        stage={stage}
+                        state={state}
+                        stars={stars}
+                        selected={stage === selected}
+                        size={nodeSize}
+                        hint={t("journey.current")}
+                        hintShift={hintShift(
+                          point.x,
+                          (next ?? chestPlace(value)).x,
+                        )}
+                        label={t("journey.node", {
+                          stage,
+                          status: t(`journey.${state}`),
+                          stars,
+                        })}
+                        activity={stageActivity(stage)}
+                        pop={stage === p.unlocked ? pop : undefined}
+                        onPress={() =>
+                          // A second tap on the chosen stop steps right in.
+                          stage === selected ? begin(stage) : setSelected(stage)
+                        }
+                      />
+                    </View>
+                  );
+                })}
+                <View
+                  style={{
+                    position: "absolute",
+                    left: chestPlace(value).x * scale - chestSize / 2,
+                    top: chestPlace(value).y * scale - chestSize / 2,
+                  }}
+                >
+                  <ChestStop
+                    chest={value}
+                    size={chestSize}
+                    reduced={reduced}
+                    state={
+                      chestOpened(data, value)
+                        ? "open"
+                        : chestEarned(value, p)
+                          ? "ready"
+                          : "locked"
+                    }
+                    note={
+                      chestEarned(value, p)
+                        ? t("chest.open")
+                        : `${Math.max(0, p.unlocked - 1 - (value - 1) * CHAPTER_SIZE)} / ${CHAPTER_SIZE}`
+                    }
+                    label={`${t("chest.title", { stage: value * CHAPTER_SIZE })}, ${t(chestOpened(data, value) ? "chest.opened" : chestEarned(value, p) ? "chest.waiting" : "journey.locked")}`}
+                    onPress={() => void tapChest(value)}
+                  />
+                </View>
+                {value === home && (
+                  <StageUnlock
+                    key={params.from}
+                    stage={unlocking}
+                    scale={scale}
+                    size={nodeSize}
+                    reduced={reduced}
+                    onOpen={opened}
+                  />
+                )}
+              </View>
             ))}
           </View>
         </ScrollView>
@@ -354,6 +434,31 @@ export function JourneyScreen() {
             height: 46,
           }}
         />
+        {waiting !== null && chestAway && !unlocking && (
+          <Tap
+            label={t("chest.waiting")}
+            onPress={() => showStage(waiting * CHAPTER_SIZE, true)}
+            style={{
+              position: "absolute",
+              left: 16,
+              bottom: SHEET_RADIUS + 16,
+              minHeight: 48,
+              paddingLeft: 8,
+              paddingRight: 16,
+              borderRadius: 24,
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 6,
+              backgroundColor: "#E8432E",
+              boxShadow: "0px 5px 14px rgba(20,24,70,0.32)",
+            }}
+          >
+            <ChestArt size={34} state="ready" />
+            <Txt size={15} weight="heavy" color="#FFFFFF">
+              {t("chest.open")}
+            </Txt>
+          </Tap>
+        )}
         {away && (
           <Tap
             label={t("journey.current")}
@@ -474,6 +579,31 @@ export function JourneyScreen() {
           onPress={() => begin(selected)}
         />
       </View>
+      <Dialog
+        visible={closedChest !== null}
+        title={t("chest.title", { stage: (closedChest ?? 1) * CHAPTER_SIZE })}
+        onClose={() => setClosedChest(null)}
+      >
+        <View style={{ alignItems: "center", gap: 12 }}>
+          <ChestArt size={120} state="locked" />
+          <Txt size={17} weight="bold" style={{ textAlign: "center" }}>
+            {t("chest.inside", { count: chestHints(closedChest ?? 1) })}
+          </Txt>
+          <Txt color={theme.muted} style={{ textAlign: "center" }}>
+            {t("chest.left", {
+              left: (closedChest ?? 1) * CHAPTER_SIZE - p.unlocked + 1,
+            })}
+          </Txt>
+        </View>
+      </Dialog>
+      {opening !== null && (
+        <ChestOpening
+          key={opening}
+          chest={opening}
+          reduced={reduced}
+          onClose={() => setOpening(null)}
+        />
+      )}
     </View>
   );
 }

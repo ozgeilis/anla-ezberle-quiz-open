@@ -2,6 +2,7 @@ import {
   validJourneyRef,
   matchesJourneyManifest,
 } from "../domain/journey/catalog";
+import { validChests, type ChestRecord } from "../domain/journey/chests";
 import { questionLimitMs } from "../domain/game/question-clock";
 import { isGameStage, stageDefinition } from "../domain/game/stages";
 import { isAvatarId } from "../domain/profile/avatars";
@@ -32,6 +33,8 @@ export interface Profile {
   theme: "system" | "light" | "dark";
 }
 export interface StoredData {
+  /** Opened journey chests and the free hints already used. */
+  chests?: ChestRecord;
   showcase?: string[];
   version: 1;
   profile: Profile;
@@ -384,6 +387,9 @@ export function parseData(raw: string | null): StoredData {
     .map((g) => g.dailyKey);
   if (new Set(daily).size !== daily.length)
     throw new Error("Günlük yarışma kaydı yinelenmiş.");
+  // A broken note about chests never locks a player out of the rounds.
+  if (data.chests !== undefined && !validChests(data.chests))
+    delete data.chests;
   return data as unknown as StoredData;
 }
 export function appendGame(data: StoredData, game: GameRecord): StoredData {

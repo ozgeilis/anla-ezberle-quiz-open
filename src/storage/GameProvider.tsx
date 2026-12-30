@@ -1,3 +1,8 @@
+import {
+  openChest as openedChest,
+  spendHint as spentHint,
+} from "../domain/journey/chests";
+import { journeyProgress } from "../domain/journey/progress";
 import type { Language } from "../localization/language";
 import { createRoundLanguages } from "../localization/round-language";
 import { useLanguage } from "../localization/LanguageProvider";
@@ -93,6 +98,10 @@ interface GameContext {
     questionId: string,
     optionId: string | null,
   ) => Promise<boolean>;
+  /** Opens an earned chest once; false when nothing was opened. */
+  openChest: (chest: number) => Promise<boolean>;
+  /** Takes one free hint; false when there is none left. */
+  spendHint: () => Promise<boolean>;
   updateShowcase: (ids: string[]) => Promise<boolean>;
   updateProfile: (profile: Partial<Profile>) => Promise<boolean>;
   retryRead: () => Promise<void>;
@@ -101,6 +110,7 @@ const Context = createContext<GameContext | null>(null);
 const LibraryContext = createContext<{
   data: StoredData;
   start: GameContext["start"];
+  openChest: GameContext["openChest"];
 } | null>(null);
 const DisplayContext = createContext<{
   profile: Profile;
@@ -409,6 +419,31 @@ export function GameProvider({ children }: React.PropsWithChildren) {
     }
     return saved;
   };
+  const openChest = useCallback(
+    async (chest: number) => {
+      let opened = false;
+      const saved = await commit((current) => {
+        const next = openedChest(
+          current,
+          journeyProgress(current.games),
+          chest,
+        );
+        opened = next !== current;
+        return next;
+      });
+      return saved && opened;
+    },
+    [commit],
+  );
+  const spendHint = async () => {
+    let spent = false;
+    const saved = await commit((current) => {
+      const next = spentHint(current);
+      spent = next !== current;
+      return next;
+    });
+    return saved && spent;
+  };
   const updateProfile = (profile: Partial<Profile>) =>
     commit((current) => ({
       ...current,
@@ -418,7 +453,10 @@ export function GameProvider({ children }: React.PropsWithChildren) {
     () => ({ profile: data.profile, ready }),
     [data.profile, ready],
   );
-  const library = useMemo(() => ({ data, start }), [data, start]);
+  const library = useMemo(
+    () => ({ data, start, openChest }),
+    [data, start, openChest],
+  );
   return (
     <LibraryContext.Provider value={library}>
       <DisplayContext.Provider value={display}>
@@ -448,6 +486,8 @@ export function GameProvider({ children }: React.PropsWithChildren) {
             saveResult,
             rescueResult,
             getSnapshot,
+            openChest,
+            spendHint,
             updateProfile,
             updateShowcase: (showcase) =>
               commit((current) => ({ ...current, showcase })),

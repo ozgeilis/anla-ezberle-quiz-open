@@ -871,6 +871,12 @@ export const arabicAppMessages: Partial<Record<MessageKey, string>> = {
   "reminders.streak.body": "العب جولة اليوم لتصل إلى {next}.",
   "reminders.game.title": "لعبة اليوم: {game}",
   "reminders.game.body": "الجولة لا تستغرق سوى دقائق. هيا نبدأ!",
+  "reminders.chest.title": "صندوقك التالي قريب",
+  "reminders.chest.body":
+    "المراحل المتبقية: {left}. اجتزها واربح تلميحات مجانية.",
+  "reminders.chestReady.title": "صندوقك بانتظارك!",
+  "reminders.chestReady.body":
+    "افتح الصندوق الذي ربحته وخذ التلميحات المجانية.",
   "reminders.stage.title": "المرحلة {stage} بانتظارك",
   "reminders.stage.body": "تابع رحلتك من حيث توقفت.",
   "reminders.round.title": "ما رأيك بجولة قصيرة؟",
