@@ -88,7 +88,7 @@ jobs:
           printf 'hw.ramSize=4096\nhw.keyboard=yes\ndisk.dataPartition.size=6G\n' >> "$ANDROID_AVD_HOME/magaza.avd/config.ini"
           nohup emulator -avd magaza -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
           timeout 400 adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done' || { tail -30 "$RUNNER_TEMP/emulator.log"; exit 1; }
-          adb root; sleep 5; adb wait-for-device
+          sleep 10; for i in 1 2 3 4 5 6; do adb root && break; sleep 5; adb wait-for-device; done; sleep 5; adb wait-for-device
           adb reverse tcp:55431 tcp:55431
           for s in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $s 0; done
           adb shell cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural || true
