@@ -9,14 +9,12 @@ import React, {
   useState,
 } from "react";
 import { AppState } from "react-native";
-import { planReminders, type ReminderHour } from "../../domain/reminders/plan";
+import { planReminders } from "../../domain/reminders/plan";
 import {
-  answered,
-  defaultReminderPreferences,
-  mayAskForReminders,
-  parseReminderPreferences,
+  mayAskPhone,
+  parseReminderState,
   REMINDER_STORAGE_KEY,
-  type ReminderPreferences,
+  type ReminderState,
 } from "../../domain/reminders/preferences";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { reminderText } from "../../localization/reminder-presentation";
@@ -32,24 +30,18 @@ import {
 import type { ReminderAccess } from "./types";
 
 interface ReminderValue {
-  supported: boolean;
-  /** Switched on and allowed by the phone. */
-  active: boolean;
-  blocked: boolean;
-  hour: ReminderHour;
-  /** The result screen may offer reminders now. */
-  offer: boolean;
-  setEnabled(enabled: boolean): Promise<void>;
-  setHour(hour: ReminderHour): Promise<void>;
+  /** The phone has not been asked yet and this is a good time for it. */
+  wanted: boolean;
+  ask(): Promise<void>;
 }
+const store = (state: ReminderState) =>
+  AsyncStorage.setItem(REMINDER_STORAGE_KEY, JSON.stringify(state));
 const Context = createContext<ReminderValue | null>(null);
 export function ReminderProvider({ children }: React.PropsWithChildren) {
   const { language, t } = useLanguage();
   const { games } = useGameLibrary().data;
-  const [preferences, setPreferences] = useState<ReminderPreferences | null>(
-    null,
-  );
-  const [access, setAccess] = useState<ReminderAccess>("undetermined");
+  const [state, setState] = useState<ReminderState | null>(null);
+  const [access, setAccess] = useState<ReminderAccess | null>(null);
   // Changes on every return, so the plan always starts from today.
   const [openedAt, setOpenedAt] = useState(() => Date.now());
   useEffect(() => {
@@ -58,8 +50,11 @@ export function ReminderProvider({ children }: React.PropsWithChildren) {
     void AsyncStorage.getItem(REMINDER_STORAGE_KEY)
       .catch(() => null)
       .then((raw) => {
-        if (alive) setPreferences(parseReminderPreferences(raw));
-      });
+        const found = parseReminderState(raw);
+        if (alive) setState(found);
+        if (!found.visited) return store({ ...found, visited: true });
+      })
+      .catch(() => undefined);
     const look = () => {
       void reminderAccess()
         .then((value) => {
@@ -79,22 +74,16 @@ export function ReminderProvider({ children }: React.PropsWithChildren) {
       subscription.remove();
     };
   }, []);
-  const save = useCallback(async (next: ReminderPreferences) => {
-    setPreferences(next);
-    await AsyncStorage.setItem(REMINDER_STORAGE_KEY, JSON.stringify(next));
-  }, []);
-  const active = !!preferences?.enabled && access === "granted";
-  const hour = (preferences ?? defaultReminderPreferences).hour;
+  const active = access === "granted";
   const channel = t("reminders.title");
   const queue = useRef(Promise.resolve());
   useEffect(() => {
-    if (!remindersSupported || !preferences) return;
+    if (!remindersSupported) return;
     const now = new Date(openedAt);
     const reminders = active
       ? planReminders({
           games,
           streak: profileSummary(games, now).streak,
-          hour,
           now,
         }).map((reminder) => ({
           at: reminder.at,
@@ -105,31 +94,23 @@ export function ReminderProvider({ children }: React.PropsWithChildren) {
     queue.current = queue.current
       .then(() => replaceReminders(reminders, channel))
       .catch(() => undefined);
-  }, [preferences, active, hour, games, language, channel, openedAt]);
-  const value = useMemo<ReminderValue>(() => {
-    const current = preferences ?? defaultReminderPreferences;
-    return {
-      supported: remindersSupported && !!preferences,
-      active,
-      blocked: access === "denied",
-      hour,
-      offer:
-        remindersSupported &&
-        !!preferences &&
-        access !== "denied" &&
-        mayAskForReminders(preferences, openedAt),
-      setEnabled: async (enabled) => {
-        const allowed = enabled
-          ? await askReminderAccess(channel)
-          : ("granted" as const);
-        if (enabled) setAccess(allowed);
-        await save(
-          answered(current, enabled && allowed === "granted", Date.now()),
-        );
-      },
-      setHour: (next) => save({ ...current, hour: next }),
-    };
-  }, [preferences, active, access, hour, openedAt, channel, save]);
+  }, [active, games, language, channel, openedAt]);
+  const wanted =
+    remindersSupported &&
+    access === "undetermined" &&
+    state !== null &&
+    mayAskPhone(state, games.length);
+  const ask = useCallback(async () => {
+    const done: ReminderState = { version: 2, asked: true, visited: true };
+    setState(done);
+    try {
+      await store(done);
+      setAccess(await askReminderAccess(channel));
+    } catch {
+      // Without an answer the game simply stays quiet.
+    }
+  }, [channel]);
+  const value = useMemo(() => ({ wanted, ask }), [wanted, ask]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 export function useReminders() {

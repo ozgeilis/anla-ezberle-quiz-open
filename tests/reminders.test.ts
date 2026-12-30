@@ -7,10 +7,9 @@ import {
   type Reminder,
 } from "../src/domain/reminders/plan";
 import {
-  answered,
-  defaultReminderPreferences,
-  mayAskForReminders,
-  parseReminderPreferences,
+  firstReminderState,
+  mayAskPhone,
+  parseReminderState,
 } from "../src/domain/reminders/preferences";
 import type { GameRecord } from "../src/domain/game/engine";
 import { languages } from "../src/localization/language";
@@ -24,13 +23,13 @@ const round = (time: Date) =>
     answers: [],
     questionIds: [],
   }) as unknown as GameRecord;
-const plan = (now: Date, played: Date[], streak = 0, hour: 9 | 13 | 20 = 20) =>
-  planReminders({ games: played.map(round), streak, hour, now });
+const plan = (now: Date, played: Date[], streak = 0) =>
+  planReminders({ games: played.map(round), streak, now });
 const days = (list: Reminder[]) => list.map((r) => r.at.getDate());
 
 test("a player who played today hears nothing more today", () => {
   const list = plan(at(10, 12), [at(10, 11)], 1);
-  assert.deepEqual(days(list), [11, 12, 13, 15, 18, 24]);
+  assert.deepEqual(days(list), [11, 12, 13, 15, 18, 24, 31, 9]);
   assert(list.every((r) => r.at.getHours() === 20 && !r.at.getMinutes()));
 });
 test("an opened but unplayed day gets its evening reminder", () => {
@@ -67,25 +66,28 @@ test("neighbouring reminders never repeat the same words", () => {
     }
   }
 });
-test("the question is asked twice at most, a week apart", () => {
-  const day = 86_400_000;
-  let p = defaultReminderPreferences;
-  assert(mayAskForReminders(p, day));
-  p = answered(p, false, day);
-  assert(!mayAskForReminders(p, 7 * day));
-  assert(mayAskForReminders(p, 8 * day));
-  p = answered(p, false, 8 * day);
-  assert(!mayAskForReminders(p, 100 * day));
-  assert(
-    !mayAskForReminders(answered(defaultReminderPreferences, true, 0), day),
-  );
+test("the phone is asked once, after a round or on the second visit", () => {
+  assert(!mayAskPhone(firstReminderState, 0));
+  assert(mayAskPhone(firstReminderState, 1));
+  assert(mayAskPhone({ ...firstReminderState, visited: true }, 0));
+  assert(!mayAskPhone({ version: 2, asked: true, visited: true }, 50));
 });
-test("reminders stay off until the player says yes", () => {
-  assert.equal(parseReminderPreferences(null).enabled, false);
-  for (const raw of ["", "null", "[]", '{"version":1,"enabled":true,"hour":3}'])
-    assert.equal(parseReminderPreferences(raw).enabled, false);
-  const saved = { ...answered(defaultReminderPreferences, true, 5), hour: 9 };
-  assert.deepEqual(parseReminderPreferences(JSON.stringify(saved)), saved);
+test("an unreadable note about the question starts afresh", () => {
+  for (const raw of [null, "", "null", "[]", '{"version":1,"enabled":true}'])
+    assert.deepEqual(parseReminderState(raw), firstReminderState);
+  const saved = { version: 2, asked: true, visited: true } as const;
+  assert.deepEqual(parseReminderState(JSON.stringify(saved)), saved);
+});
+test("reminders are on without any setting in the game", () => {
+  const provider = readFileSync(
+    "src/features/reminders/ReminderProvider.tsx",
+    "utf8",
+  );
+  assert.match(provider, /const active = access === "granted"/);
+  assert.doesNotMatch(
+    readFileSync("src/features/settings/SettingsScreen.tsx", "utf8"),
+    /Reminder/,
+  );
 });
 test("reminders never leave the phone", () => {
   const source = ["schedule.ts", "ReminderProvider.tsx"]

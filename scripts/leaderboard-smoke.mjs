@@ -84,7 +84,7 @@ try {
       // Re-enter an already mounted ranking tab from Home; route params must win.
       await p.getByRole("tab", { name: "Genel", exact: true }).click();
       await p.getByRole("tab", { name: "Ana Sayfa", exact: true }).click();
-      await button(p, "Son skor ve kişisel geçmiş").click();
+      await button(p, /^Son skor ve kişisel geçmiş/).click();
       await p.getByText("Kişisel skor geçmişin", { exact: true }).waitFor();
       assert.equal(
         await p

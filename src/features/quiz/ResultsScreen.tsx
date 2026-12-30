@@ -12,7 +12,7 @@ import { Platform, Share, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Button, Chip, Dialog, TextAction, Txt } from "../../components/ui";
 import { canRescue } from "../../domain/journey/rescue";
-import { ReminderAsk } from "../reminders/ReminderAsk";
+import { NotificationPermission } from "../reminders/NotificationPermission";
 import { LastChanceCard } from "../journey/LastChanceCard";
 import { LevelUpCard } from "../results/LevelUpCard";
 import { ResultExperience } from "../results/ResultExperience";
@@ -150,7 +150,7 @@ export function ResultsScreen() {
             title={localizedPlayerTitle(progress(data.games).level, language)}
           />
         )}
-        {saved && !saving && !canRescue(result) && <ReminderAsk />}
+        {saved && !saving && !canRescue(result) && <NotificationPermission />}
         {result.stage && (
           <Chip icon="award">
             {t("result.stage", { title: t(`stage.${result.stage}`) })}

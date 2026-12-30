@@ -112,7 +112,9 @@ async function phone(entries: Record<string, string>) {
   };
   const play = async () => {
     await page.goto(origin, { waitUntil: "networkidle" });
-    await page.getByRole("button", { name: /^Hemen Oyna/ }).click();
+    await page
+      .getByRole("button", { name: /^Toplam \d+ doğru cevap ver/ })
+      .click();
     for (let i = 1; i <= 10; i++) {
       await page.getByText(`Soru ${i} / 10`, { exact: true }).waitFor();
       await page.getByRole("button", { name: /^A\. / }).first().click();

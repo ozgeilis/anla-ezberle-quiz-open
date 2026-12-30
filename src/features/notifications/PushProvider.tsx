@@ -137,7 +137,21 @@ const PushController = React.memo(function PushController({
       setError("");
       setReady(true);
       if (actor && next.available && device.nativePushSupported) {
-        if (effectivePush(next.preferences, p, next.available)) {
+        if (
+          p === "granted" &&
+          !next.preferences.enabled &&
+          !(await device.startedAutomatically(actor))
+        ) {
+          // On by default; whoever switches it off later is left alone.
+          const started = await registerDevice(
+            "enable",
+            await device.deviceRegistration(),
+          );
+          await device.rememberAutomaticStart(actor);
+          if (!alive.current || v !== version.current) return;
+          setPreferences(started.preferences);
+          setRegistered(true);
+        } else if (effectivePush(next.preferences, p, next.available)) {
           await registerDevice("register", await device.deviceRegistration());
           if (alive.current && v === version.current) setRegistered(true);
         } else {

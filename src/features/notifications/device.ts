@@ -46,6 +46,12 @@ export async function installationId(): Promise<string> {
   });
   return id;
 }
+const startedKey = (actor: string) => `anla-quiz-push-started-${actor}`;
+/** Whether this account was already switched on by itself on this phone. */
+export const startedAutomatically = async (actor: string) =>
+  (await SecureStore.getItemAsync(startedKey(actor))) !== null;
+export const rememberAutomaticStart = (actor: string) =>
+  SecureStore.setItemAsync(startedKey(actor), "1");
 export async function deviceRegistration() {
   if (!nativePushSupported || (await permission()) !== "granted")
     throw Error("Bu cihazda bildirim izni yok.");

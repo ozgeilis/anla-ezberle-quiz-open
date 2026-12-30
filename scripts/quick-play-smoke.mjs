@@ -78,8 +78,7 @@ try {
       p.on("pageerror", (e) => errors.push(e.message));
       await p.goto(origin);
       const quick = p.getByRole("button", {
-        name: "Hemen Oyna, kategorilerden karışık 10 soru",
-        exact: true,
+        name: /^Toplam \d+ doğru cevap ver/,
       });
       await quick.waitFor();
       await p.getByTestId("studio-intro").waitFor({ state: "hidden" });

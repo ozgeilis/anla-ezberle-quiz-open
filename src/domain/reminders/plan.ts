@@ -3,10 +3,10 @@ import { journeyProgress } from "../journey/progress";
 import type { GameRecord } from "../game/engine";
 import { questDay, questGame } from "../scoring/quests";
 
-export const reminderHours = [9, 13, 20] as const;
-export type ReminderHour = (typeof reminderHours)[number];
+/** In the evening, when most people have time for a round. */
+export const REMINDER_HOUR = 20;
 /** Days after today; the pauses grow and then the phone stays silent. */
-const LATER_DAYS = [1, 2, 3, 5, 8, 14] as const;
+const LATER_DAYS = [1, 2, 3, 5, 8, 14, 21, 30] as const;
 export const REMINDER_LIMIT = LATER_DAYS.length + 1;
 /** A reminder minutes after the app was closed would only annoy. */
 const QUIET_MS = 2 * 3_600_000;
@@ -29,13 +29,11 @@ const onDay = (now: Date, days: number, hour: number) =>
 export function planReminders({
   games,
   streak,
-  hour,
   now,
 }: {
   games: readonly GameRecord[];
   /** Consecutive days up to today, or up to yesterday if today is unplayed. */
   streak: number;
-  hour: ReminderHour;
   now: Date;
 }): Reminder[] {
   const start = onDay(now, 0, 0).getTime();
@@ -43,7 +41,7 @@ export function planReminders({
   const { unlocked, finished } = journeyProgress(games);
   const days = playedToday ? LATER_DAYS : [0, ...LATER_DAYS];
   return days
-    .map((day) => onDay(now, day, hour))
+    .map((day) => onDay(now, day, REMINDER_HOUR))
     .filter((at) => at.getTime() - now.getTime() >= QUIET_MS)
     .map((at, index) => ({
       at,
@@ -52,7 +50,7 @@ export function planReminders({
 
   function message(index: number, at: Date): ReminderMessage {
     // Only the day that would break the streak may mention it.
-    const breaks = onDay(now, playedToday ? 1 : 0, hour).getTime();
+    const breaks = onDay(now, playedToday ? 1 : 0, REMINDER_HOUR).getTime();
     if (streak >= 2 && at.getTime() === breaks)
       return { kind: "streak", days: streak };
     switch (index % 4) {

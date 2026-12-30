@@ -69,8 +69,7 @@ async function fresh(ready = true, dark = false) {
   await page.getByTestId("studio-intro").waitFor({ state: "hidden" });
   await page
     .getByRole("button", {
-      name: "Hemen Oyna, kategorilerden karışık 10 soru",
-      exact: true,
+      name: /^Toplam \d+ doğru cevap ver/,
     })
     .waitFor();
   return context;
@@ -161,8 +160,7 @@ try {
     await shot(dark ? "extra-quest-dark" : "extra-quest-light");
     await page
       .getByRole("button", {
-        name: "Hemen Oyna, kategorilerden karışık 10 soru",
-        exact: true,
+        name: /^Toplam \d+ doğru cevap ver/,
       })
       .click();
     await page.getByTestId("hint-card").waitFor();
@@ -244,8 +242,7 @@ try {
     assert.equal(await page.getByTestId("extra-quest").count(), 0);
     await page
       .getByRole("button", {
-        name: "Hemen Oyna, kategorilerden karışık 10 soru",
-        exact: true,
+        name: /^Toplam \d+ doğru cevap ver/,
       })
       .click();
     await page.getByText("Soru 1 / 10", { exact: true }).waitFor();
