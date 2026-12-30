@@ -109,7 +109,8 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
   const paint = premiumPalette(theme.dark);
   const reduced = useReducedMotion();
   // A timed question shows all of its answers at once, on short phones too.
-  const compact = useWindowDimensions().height < 760;
+  const { height } = useWindowDimensions();
+  const compact = height < 760;
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const [leave, setLeave] = useState(false);
   const [hinted, setHinted] = useState<readonly string[]>([]);
@@ -448,6 +449,8 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
           key={`question:${question.id}`}
           style={[
             styles.question,
+            // Room for the hint below the answers.
+            height < 900 && { minHeight: 112, paddingVertical: 16 },
             compact && styles.compactQuestion,
             {
               backgroundColor: theme.violetSurface,
