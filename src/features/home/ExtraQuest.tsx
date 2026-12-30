@@ -8,6 +8,7 @@ import {
   extraQuestDays,
   extraQuestGame,
   QUEST_BONUS_XP,
+  questDay,
 } from "../../domain/scoring/quests";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { useGameLibrary } from "../../storage/GameProvider";
@@ -22,12 +23,14 @@ export function ExtraQuest({ day }: { day: number }) {
   const [running, setRunning] = useState(false),
     [message, setMessage] = useState("");
   const done = extraQuestDays(data.games).some((x) => x.day === day);
+  // Most visits end before the first round; an ad requested then is wasted.
+  const played = data.games.some((g) => questDay(g.completedAt) === day);
   const prepare = useEffectEvent(() => {
-    if (!done) ads.prepareReward();
+    if (!done && played) ads.prepareReward();
   });
   useEffect(() => {
     if (!ads.busy) prepare();
-  }, [ads.ready, ads.busy]);
+  }, [ads.ready, ads.busy, played]);
   if (!done && !ads.rewardReady && !running && !message) return null;
   const activity = extraQuestGame(day);
   const open = async () => {

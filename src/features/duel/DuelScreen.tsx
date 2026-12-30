@@ -1,3 +1,4 @@
+import { displayExplanation } from "../../localization/questions/explanation";
 import { GameIllustration } from "../../components/game/GameIllustration";
 import { useLanguage } from "../../localization/LanguageProvider";
 import React, { useState } from "react";
@@ -440,7 +441,7 @@ export function DuelScreen() {
                               {t("demo.correct")}
                               {q.options[q.correct]}
                             </Txt>
-                            <Txt>{q.explanation}</Txt>
+                            <Txt>{displayExplanation(q.explanation)}</Txt>
                             <Button
                               title={q.source.title}
                               icon="external-link"

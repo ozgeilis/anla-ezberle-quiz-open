@@ -1,3 +1,4 @@
+import { eventIndex } from "../ramadan/event";
 import type { FreeActivity } from "../journey/activities";
 import { journeyProgress } from "../journey/progress";
 import type { GameRecord } from "../game/engine";
@@ -5,9 +6,13 @@ import { questDay, questGame } from "../scoring/quests";
 
 /** In the evening, when most people have time for a round. */
 export const REMINDER_HOUR = 20;
+/** After iftar, for the question of the day in Ramadan. */
+export const RAMADAN_HOUR = 21;
 /** Days after today; the pauses grow and then the phone stays silent. */
 const LATER_DAYS = [1, 2, 3, 5, 8, 14, 21, 30] as const;
-export const REMINDER_LIMIT = LATER_DAYS.length + 1;
+/** In Ramadan every evening of the first week away has its own question. */
+const RAMADAN_DAYS = [1, 2, 3, 4, 5, 6, 7];
+export const REMINDER_LIMIT = new Set([0, ...LATER_DAYS, ...RAMADAN_DAYS]).size;
 /** A reminder minutes after the app was closed would only annoy. */
 const QUIET_MS = 2 * 3_600_000;
 export type ReminderMessage =
@@ -15,7 +20,8 @@ export type ReminderMessage =
   | { kind: "quests" }
   | { kind: "game"; activity: FreeActivity }
   | { kind: "stage"; stage: number }
-  | { kind: "round" };
+  | { kind: "round" }
+  | { kind: "ramadan" };
 export type Reminder = { at: Date } & ReminderMessage;
 
 const onDay = (now: Date, days: number, hour: number) =>
@@ -39,9 +45,17 @@ export function planReminders({
   const start = onDay(now, 0, 0).getTime();
   const playedToday = games.some((g) => g.completedAt >= start);
   const { unlocked, finished } = journeyProgress(games);
-  const days = playedToday ? LATER_DAYS : [0, ...LATER_DAYS];
-  return days
-    .map((day) => onDay(now, day, REMINDER_HOUR))
+  // Today's question has been offered already: the app is open right now.
+  const ramadan = (day: number) =>
+    day > 0 && eventIndex(onDay(now, day, RAMADAN_HOUR)) >= 0;
+  const days = new Set([
+    ...(playedToday ? [] : [0]),
+    ...LATER_DAYS,
+    ...RAMADAN_DAYS.filter(ramadan),
+  ]);
+  return [...days]
+    .sort((a, b) => a - b)
+    .map((day) => onDay(now, day, ramadan(day) ? RAMADAN_HOUR : REMINDER_HOUR))
     .filter((at) => at.getTime() - now.getTime() >= QUIET_MS)
     .map((at, index) => ({
       at,
@@ -51,8 +65,9 @@ export function planReminders({
   function message(index: number, at: Date): ReminderMessage {
     // Only the day that would break the streak may mention it.
     const breaks = onDay(now, playedToday ? 1 : 0, REMINDER_HOUR).getTime();
-    if (streak >= 2 && at.getTime() === breaks)
+    if (streak >= 2 && onDay(at, 0, REMINDER_HOUR).getTime() === breaks)
       return { kind: "streak", days: streak };
+    if (at.getHours() === RAMADAN_HOUR) return { kind: "ramadan" };
     switch (index % 4) {
       case 0:
         return { kind: "quests" };

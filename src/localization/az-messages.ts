@@ -1545,6 +1545,8 @@ export const azerbaijaniMessages: Partial<Record<MessageKey, string>> = {
   "reminders.stage.body": "Yolçuluğa qaldığın yerdən davam et.",
   "reminders.round.title": "Qısa bir tura nə deyirsən?",
   "reminders.round.body": "10 sualla biliyini təzələ.",
+  "reminders.ramadan.title": "30 Gün 30 Sual",
+  "reminders.ramadan.body": "Bugünkü Ramazan sualı səni gözləyir.",
   "notifications.channel": "Dostlar və oyunlar",
   "notifications.error.language": "Bildiriş dili yenilənmədi. Yenidən cəhd et.",
   "notifications.friends.title": "Dostluq İstəkləri",

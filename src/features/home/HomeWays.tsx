@@ -5,6 +5,7 @@ import { stats, type GameRecord } from "../../domain/game/engine";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { useGameLibrary } from "../../storage/GameProvider";
 import { meclisAnswers } from "../../theme/meclis";
+import { RamadanCard, useRamadanDay } from "../ramadan/Card";
 import type { HomeSize } from "./size";
 import { HomeTile } from "./HomeTile";
 
@@ -19,6 +20,7 @@ export function HomeWays({
   const { t } = useLanguage(),
     { start } = useGameLibrary(),
     router = useRouter();
+  const day = useRamadanDay();
   const tight = room !== "large";
   const dot = tight ? 12 : 15;
   return (
@@ -26,6 +28,7 @@ export function HomeWays({
       <HomeTile
         testID="meclis-card"
         room={room}
+        crowded={day >= 0}
         tone="coral"
         title={t("meclis.title")}
         label={`${t("meclis.title")}. ${t("meclis.tagline")}`}
@@ -57,6 +60,7 @@ export function HomeWays({
       <HomeTile
         testID="home-card-daily"
         room={room}
+        crowded={day >= 0}
         tone="gold"
         icon={daily ? "check" : "calendar"}
         color={daily ? "#0A8F5B" : "#C77700"}
@@ -75,6 +79,7 @@ export function HomeWays({
       <HomeTile
         testID="home-card-social"
         room={room}
+        crowded={day >= 0}
         tone="violet"
         icon="users"
         color="#6A45E8"
@@ -82,6 +87,7 @@ export function HomeWays({
         label={t("home.social")}
         onPress={() => router.push("/live")}
       />
+      {day >= 0 && <RamadanCard room={room} day={day} />}
     </View>
   );
 }

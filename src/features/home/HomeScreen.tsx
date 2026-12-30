@@ -5,7 +5,6 @@ import { dateKey } from "../../domain/game/engine";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { useGameLibrary } from "../../storage/GameProvider";
 import { premiumPalette, useTheme } from "../../theme/tokens";
-import { AdBanner } from "../ads/AdBanner";
 import { NotificationPermission } from "../reminders/NotificationPermission";
 import { HomeFacts } from "./HomeFacts";
 import { HomeJourney } from "./HomeJourney";
@@ -14,9 +13,8 @@ import { HomeTopBar } from "./HomeTopBar";
 import { HomeWays } from "./HomeWays";
 import { homeSize } from "./size";
 
-/** The name line needs this height; a banner fits only on tall phones. */
-const NAME_FROM = 600,
-  BANNER_FROM = 740;
+/** The line with the app name needs this height. */
+const NAME_FROM = 600;
 /**
  * Everything on one screen: the journey fills what the fixed rows leave over.
  * It only scrolls when the phone's own text size makes the rows outgrow it.
@@ -67,7 +65,6 @@ export function HomeScreen() {
               last={data.games.at(-1)}
               onHelp={() => setHelp(true)}
             />
-            {!help && height >= BANNER_FROM && <AdBanner />}
           </>
         )}
       </ScrollView>
