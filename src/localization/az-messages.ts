@@ -355,13 +355,16 @@ export const azerbaijaniMessages: Partial<Record<MessageKey, string>> = {
   "result.share": "Paylaş",
   "result.ranking": "Sıralamaya Bax",
   "result.challenge": "Dostunu Yarışa Çağır",
+  "result.card.points": "{score} xal",
+  "result.card.label": "{total} sualdan {correct} doğru, {score} xal",
+  "result.card.stage": "Mərhələ {stage} keçildi!",
+  "result.card.title": "Nəticəm",
+  "result.card.dare": "Sən neçə toplayarsan?",
   "result.share.title": "Nəticəni paylaş",
   "result.share.detail":
     "Yalnız bu nəticə, doğru sayı və vaxt paylaşılır. Profil adı və digər oyunların əlavə olunmur.",
   "result.share.copy": "Nəticəni kopyala",
-  "result.share.open": "Paylaşmanı aç",
   "result.share.copied": "Nəticə məlumatı kopyalandı.",
-  "result.share.opened": "Paylaşma pəncərəsi açıldı.",
   "result.share.failed":
     "Paylaşma tamamlanmadı. Aşağıdakı mətni seçib kopyalaya bilərsən.",
   "result.share.message":

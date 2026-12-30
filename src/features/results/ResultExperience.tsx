@@ -14,7 +14,7 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
-import { Icon, Txt, useReducedMotion } from "../../components/ui";
+import { Icon, IconButton, Txt, useReducedMotion } from "../../components/ui";
 import { BackButton } from "../../components/ui/BackButton";
 import { resultArtwork } from "./artwork";
 import { homeTile } from "../../theme/palette";
@@ -31,6 +31,7 @@ export function ResultExperience({
   isRecord,
   nextLevel,
   onHome,
+  onShare,
   journeyStage,
   journeyStars = 0,
   children,
@@ -46,6 +47,7 @@ export function ResultExperience({
   /** What is still missing for the next level; none at the last one. */
   nextLevel?: { level: number; xp: number; percent: number };
   onHome: () => void;
+  onShare: () => void;
   journeyStage?: number;
   journeyStars?: number;
 }>) {
@@ -110,8 +112,19 @@ export function ResultExperience({
           paddingBottom: 28,
         }}
       >
-        <View style={{ alignItems: "flex-start", minHeight: 44 }}>
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            minHeight: 44,
+          }}
+        >
           <BackButton onPress={onHome} />
+          <IconButton
+            name="share-2"
+            label={t("result.share")}
+            onPress={onShare}
+          />
         </View>
         <View style={{ alignItems: "center", marginTop: 6, paddingBottom: 12 }}>
           {!reduced && confetti > 0 && (
