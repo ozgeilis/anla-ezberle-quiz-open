@@ -20,7 +20,7 @@ python3 - "$flows/akis/tr" <<'P'
 import sys,re
 d=sys.argv[1]; s=open(d+'/result.yaml').read()
 s=s.replace('    permissions: { all: deny }\n','    permissions: { all: unset }\n')
-i=s.index('- evalScript')
+i=s.index('- openLink')
 s=s[:i]+'''- extendedWaitUntil:
     visible: "Allow|İzin ver"
     timeout: 25000
