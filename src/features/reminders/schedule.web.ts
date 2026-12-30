@@ -13,3 +13,6 @@ export async function replaceReminders(
   _channel: string,
 ) {}
 export async function clearShownReminders() {}
+export function onReminderOpened(_opened: () => void) {
+  return () => {};
+}

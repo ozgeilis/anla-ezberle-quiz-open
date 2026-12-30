@@ -575,6 +575,11 @@ test("privacy retains original paragraphs and retention limits with dated langua
             .replace(
               /0\.2\.2 sürümünden itibaren, Google izin tercihlerin elverdiğinde,.*izni geri aldığında durur\./,
               "Google Analytics ve Firebase Analytics etkinleştirilmez.",
+            )
+            // Android counts installs and rounds as well, after the same answer.
+            .replace(
+              /0\.2\.3 sürümünden itibaren, Google izin tercihlerin elverdiğinde,.*izni geri aldığında durur\./,
+              "Google Analytics veya Firebase Analytics açılmaz.",
             ),
         )
         .digest("hex"),
@@ -611,6 +616,10 @@ test("privacy retains original paragraphs and retention limits with dated langua
   assert.match(
     privacyMessages.en["privacy.ads.iosSdk"],
     /Google Analytics for Firebase is used to count which ad an install came from.*Without permission the measurement never starts/,
+  );
+  assert.match(
+    privacyMessages.en["privacy.ads.androidSdk"],
+    /how much the game is played.*quiz answers and score are not sent.*Without permission the measurement does not start/,
   );
   assert.match(
     privacyMessages.en["privacy.deletion.apple"],
