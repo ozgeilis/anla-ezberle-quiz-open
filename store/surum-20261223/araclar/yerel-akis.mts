@@ -181,6 +181,33 @@ for (const language of ["tr", "en"] as const) {
     ]),
     `- extendedWaitUntil:\n    visible: "10 / 10.?"\n    timeout: 25000`,
   ]);
+  flow("paylas", [
+    ...begin,
+    ...questions(1).flatMap(({ question, answer }) => [
+      wait(exact(question)),
+      tap(`[A-D]\\. ${exact(answer)}.*`),
+    ]),
+    `- extendedWaitUntil:\n    visible: "10 / 10.?"\n    timeout: 25000`,
+    "- waitForAnimationToEnd:\n    timeout: 6000",
+    `- tapOn:\n    text: "Allow|İzin ver|İzin Ver|Şimdi değil|Don.t Allow"\n    optional: true`,
+    "- scrollUntilVisible:\n    element: \"Paylaş\"\n    direction: UP",
+    tap("Paylaş"),
+    "- waitForAnimationToEnd:\n    timeout: 4000",
+    shot("sandik-paylas-1"),
+    tap("Paylaş.?", "\n    index: 0"),
+    "- waitForAnimationToEnd:\n    timeout: 8000",
+    shot("sandik-paylas-2"),
+    ...(platform === "ios"
+      ? [
+          `- tapOn:\n    text: "Save Image|Görüntüyü Kaydet|Resmi Kaydet"\n    optional: true`,
+          "- waitForAnimationToEnd:\n    timeout: 6000",
+          shot("sandik-paylas-3"),
+          `- tapOn:\n    text: "Allow|İzin Ver|OK|Tamam"\n    optional: true`,
+          "- waitForAnimationToEnd:\n    timeout: 6000",
+          shot("sandik-paylas-4"),
+        ]
+      : []),
+  ]);
   flow("meclis", [
     go("/meclis"),
     wait(exact(t.resume)),
