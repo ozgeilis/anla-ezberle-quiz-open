@@ -19,12 +19,13 @@ env:
 jobs:
   build:
     if: ${{ github.event.repository.private == false }}
-    runs-on: macos-26
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
         kind: [paket]
+        mac: [macos-26, xcode-27, macos-26-intel]
     env:
       IOS_ADS_MODE: ${{ matrix.kind == 'paket' && 'test' || 'off' }}
       ADMOB_IOS_APP_ID: ${{ matrix.kind == 'paket' && 'ca-app-pub-9642662711398587~9145573216' || '' }}
@@ -63,7 +64,7 @@ jobs:
           echo "e1b9b460274dc62087231bdb420541d7ed2babc6" > paket/kaynak.txt; ls -la paket
           cd paket && git init -q && git config user.name ci && git config user.email ci@example.invalid
           git add . && git commit -qm "Unsigned iPhone test app from run $GITHUB_RUN_ID"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/gecici/ios-023
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/gecici/ios-023-${{ matrix.mac }}
       - name: Simulator
         if: matrix.kind == 'sim'
         run: |
