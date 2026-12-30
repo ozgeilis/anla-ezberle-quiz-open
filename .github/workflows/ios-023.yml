@@ -19,7 +19,7 @@ env:
 jobs:
   build:
     if: ${{ github.event.repository.private == false }}
-    runs-on: xcode-27
+    runs-on: ${{ matrix.kind == 'paket' && 'xcode-27' || 'macos-26' }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
