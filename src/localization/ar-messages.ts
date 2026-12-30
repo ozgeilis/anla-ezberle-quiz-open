@@ -402,11 +402,7 @@ export const arabicMessages: Partial<Record<MessageKey, string>> = {
   "home.social": "العب مع أصدقائك",
   "home.social.detail": "أنشئ غرفة أو انضم إليها",
   "home.progress": "ملخص التقدم",
-  "home.score": "آخر نتيجة",
-  "home.score.label": "آخر نتيجة والسجل الشخصي",
-  "home.badges.label": "الأوسمة المكتسبة",
   "home.help": "كيف ألعب؟",
-  "home.help.title": "تقدّم بالمعرفة!",
   "home.help.rules":
     "في كل جولة 10 أسئلة، ولكل سؤال 20 ثانية. الإجابة الصحيحة بمئة نقطة، والخاطئة أو المتروكة بلا نقاط.",
   "home.help.xp":

@@ -1,12 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { ScrollView } from "react-native";
-import { Button, Dialog, Txt } from "../../components/ui";
 import { dateKey } from "../../domain/game/engine";
-import { useLanguage } from "../../localization/LanguageProvider";
 import { useGameLibrary } from "../../storage/GameProvider";
 import { premiumPalette, useTheme } from "../../theme/tokens";
 import { NotificationPermission } from "../reminders/NotificationPermission";
-import { HomeFacts } from "./HomeFacts";
 import { HomeJourney } from "./HomeJourney";
 import { HomeQuests } from "./HomeQuests";
 import { HomeTopBar } from "./HomeTopBar";
@@ -20,11 +17,9 @@ const NAME_FROM = 600;
  * It only scrolls when the phone's own text size makes the rows outgrow it.
  */
 export function HomeScreen() {
-  const { t } = useLanguage(),
-    { data } = useGameLibrary(),
+  const { data } = useGameLibrary(),
     theme = useTheme();
-  const [help, setHelp] = useState(false),
-    [height, setHeight] = useState(0),
+  const [height, setHeight] = useState(0),
     [today, setToday] = useState(() => dateKey());
   useEffect(() => {
     const tick = setInterval(() => setToday(dateKey()), 30_000);
@@ -60,27 +55,10 @@ export function HomeScreen() {
               room={room}
               daily={data.games.find((g) => g.dailyKey === today)}
             />
-            <HomeFacts
-              room={room}
-              last={data.games.at(-1)}
-              onHelp={() => setHelp(true)}
-            />
           </>
         )}
       </ScrollView>
       <NotificationPermission />
-      <Dialog
-        visible={help}
-        title={t("home.help.title")}
-        onClose={() => setHelp(false)}
-      >
-        <Txt>{t("home.help.rules")}</Txt>
-        <Txt>{t("home.help.xp")}</Txt>
-        <Txt size={13} color={theme.muted}>
-          {t("home.help.review")}
-        </Txt>
-        <Button title={t("common.understood")} onPress={() => setHelp(false)} />
-      </Dialog>
     </>
   );
 }

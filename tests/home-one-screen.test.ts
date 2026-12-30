@@ -16,8 +16,7 @@ test("the journey is the only big button on Home", () => {
 });
 test("every other way in is still on Home", () => {
   assert.match(read("HomeWays"), /"\/meclis"[\s\S]*"daily"[\s\S]*"\/live"/);
-  assert.match(read("HomeFacts"), /"\/ranking"[\s\S]*"\/achievements"/);
-  assert.match(read("HomeScreen"), /<HomeQuests[\s\S]*home\.help\.rules/);
+  assert.match(read("HomeScreen"), /<HomeQuests/);
   assert.match(read("HomeQuests"), /<ExtraQuest/);
 });
 test("shorter phones get smaller rows", () => {

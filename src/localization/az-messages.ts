@@ -761,11 +761,7 @@ export const azerbaijaniMessages: Partial<Record<MessageKey, string>> = {
   "home.social": "Dostlarınla Oyna",
   "home.social.detail": "Otaq qur və ya qoşul",
   "home.progress": "İrəliləyiş Xülasəsi",
-  "home.score": "Son Nəticə",
-  "home.score.label": "Son nəticə və şəxsi tarixçə",
-  "home.badges.label": "Qazanılan nişanlar",
   "home.help": "Necə oynanır?",
-  "home.help.title": "Biliklə irəlilə!",
   "home.help.rules":
     "Hər oyunda 10 sual var. Hər sual üçün 20 saniyə; doğru cavab 100, yanlış və ya cavabsız 0 xaldır. İzah göstərilərkən vaxt dayanır.",
   "home.help.xp":

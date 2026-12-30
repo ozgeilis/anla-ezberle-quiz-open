@@ -120,11 +120,7 @@ export const messages = {
     "home.social": "Arkadaşlarınla Oyna",
     "home.social.detail": "Oda kur veya katıl",
     "home.progress": "İlerleme Özeti",
-    "home.score": "Son Skor",
-    "home.score.label": "Son skor ve kişisel geçmiş",
-    "home.badges.label": "Kazanılan rozetler",
     "home.help": "Nasıl oynanır?",
-    "home.help.title": "Bilgiyle ilerle!",
     "home.help.rules":
       "Her turda 10 soru var. Her soru için 20 saniye; doğru yanıt 100, yanlış veya cevapsız yanıt 0 puan. Açıklama sırasında sayaç durur.",
     "home.help.xp":
@@ -244,11 +240,7 @@ export const messages = {
     "home.social": "Play with Friends",
     "home.social.detail": "Create or join a room",
     "home.progress": "Your Progress",
-    "home.score": "Latest Score",
-    "home.score.label": "Latest score and personal history",
-    "home.badges.label": "Earned badges",
     "home.help": "How to play",
-    "home.help.title": "Grow your knowledge!",
     "home.help.rules":
       "Each round has 10 questions and each question has 20 seconds. A correct answer earns 100 points; a wrong or unanswered question earns 0. The timer pauses during the explanation.",
     "home.help.xp":
