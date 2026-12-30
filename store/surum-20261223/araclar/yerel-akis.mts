@@ -155,6 +155,15 @@ for (const language of ["tr", "en"] as const) {
     "- waitForAnimationToEnd:\n    timeout: 5000",
     still("04-sonuc"),
   ]);
+  // The very first round of a new player, from a phone without any record.
+  flow("ilk", [
+    ...begin,
+    ...questions(1).flatMap(({ question, answer }) => [
+      wait(exact(question)),
+      tap(`[A-D]\\. ${exact(answer)}.*`),
+    ]),
+    `- extendedWaitUntil:\n    visible: "10 / 10.?"\n    timeout: 25000`,
+  ]);
   flow("meclis", [
     go("/meclis"),
     wait(exact(t.resume)),
