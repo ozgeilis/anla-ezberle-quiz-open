@@ -45,6 +45,7 @@ const stages = {
   match: first("puzzle", 9),
   word: first("word", 7),
   result: 2,
+  sandik: 11,
 };
 for (const [name, stage] of Object.entries(stages)) {
   writeRows(join(out, "durum", name), demoRows(stage, "Elif"));
@@ -154,6 +155,22 @@ for (const language of ["tr", "en"] as const) {
     `- extendedWaitUntil:\n    visible: "10 / 10.?"\n    timeout: 25000`,
     "- waitForAnimationToEnd:\n    timeout: 5000",
     still("04-sonuc"),
+  ]);
+  flow("sandik", [
+    go("/journey"),
+    tap(".*Sandığı, Sandığın.*"),
+    shot("sandik-1"),
+    wait("Topla.?"),
+    "- waitForAnimationToEnd:\n    timeout: 4000",
+    shot("sandik-2"),
+    tap("Topla.?"),
+    "- waitForAnimationToEnd:\n    timeout: 4000",
+    shot("sandik-3"),
+    tap(exact(t.start)),
+    wait("Ücretsiz · 3.*"),
+    shot("sandik-4"),
+    tap("Ücretsiz · 3.*"),
+    shot("sandik-5"),
   ]);
   // The very first round of a new player, from a phone without any record.
   flow("ilk", [
