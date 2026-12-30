@@ -19,12 +19,12 @@ env:
 jobs:
   build:
     if: ${{ github.event.repository.private == false }}
-    runs-on: ${{ matrix.kind == 'paket' && 'xcode-27' || 'macos-26' }}
+    runs-on: macos-26
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        kind: [paket, sim]
+        kind: [paket]
     env:
       IOS_ADS_MODE: ${{ matrix.kind == 'paket' && 'test' || 'off' }}
       ADMOB_IOS_APP_ID: ${{ matrix.kind == 'paket' && 'ca-app-pub-9642662711398587~9145573216' || '' }}
