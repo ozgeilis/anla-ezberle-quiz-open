@@ -1,0 +1,71 @@
+args: [-p, com.kovynelstudio.anlaezberle, 1]
+ arg: "-p"
+ arg: "com.kovynelstudio.anlaezberle"
+ arg: "1"
+data="com.kovynelstudio.anlaezberle"
+/home/runner/work/_temp/akis/durum/result/android.sql: 1 file pushed, 0 skipped. 6.1 MB/s (2038 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+Running on magaza
+ > Flow h1
+Launch app "com.kovynelstudio.anlaezberle"... COMPLETED
+Wait for animation to end within 9000 ms... COMPLETED
+Assert that "Allow|İzin ver" is visible... COMPLETED
+IZIN ONCESI ALARMLAR:
+Running on magaza
+ > Flow h3
+Tap on "Allow|İzin ver"... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+EMULATOR SAATI: Wed Dec 30 11:39:27 +03 2026
+AKSAM ALARMLARI:
+origWhen=2026-12-31 20:00:00.000
+origWhen=2027-01-01 20:00:00.000
+origWhen=2027-01-02 20:00:00.000
+origWhen=2027-01-04 20:00:00.000
+origWhen=2027-01-07 20:00:00.000
+origWhen=2027-01-13 20:00:00.000
+origWhen=2027-01-20 20:00:00.000
+origWhen=2027-01-29 20:00:00.000
+SAAT ILERI ALINDI: Thu Dec 31 20:00:05 +03 2026
+BILDIRIM GELDI, 30 sn icinde: Thu Dec 31 20:00:20 +03 2026
+    NotificationRecord(0x0c143ded: pkg=com.kovynelstudio.anlaezberle user=UserHandle{0} id=0 tag=daily-reminder-1 importance=3 key=0|com.kovynelstudio.anlaezberle|0|daily-reminder-1|10209: Notification(channel=reminders shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0xff005f65 vis=PRIVATE))
+                android.title=String (Bugünün görevleri hazır)
+Running on magaza
+ > Flow h8
+Tap on "Bugünün görevleri hazır.*"... COMPLETED
+Wait for animation to end within 9000 ms... COMPLETED
+ONDEKI:     topResumedActivity=ActivityRecord{3f54a0 u0 com.kovynelstudio.anlaezberle/.MainActivity t9}
+KALAN BILDIRIM: 0
+ERTESI GUN YENIDEN KURULAN:
+origWhen=2027-01-01 20:00:00.000
+origWhen=2027-01-02 20:00:00.000
+origWhen=2027-01-03 20:00:00.000
+origWhen=2027-01-05 20:00:00.000
+origWhen=2027-01-08 20:00:00.000
+origWhen=2027-01-14 20:00:00.000
+origWhen=2027-01-21 20:00:00.000
+origWhen=2027-01-30 20:00:00.000
+args: [-p, com.kovynelstudio.anlaezberle, 1]
+ arg: "-p"
+ arg: "com.kovynelstudio.anlaezberle"
+ arg: "1"
+data="com.kovynelstudio.anlaezberle"
+TELEFONDAN KAPATINCA ALARMLAR:
+(son)
+args: [-p, com.kovynelstudio.anlaezberle, 1]
+ arg: "-p"
+ arg: "com.kovynelstudio.anlaezberle"
+ arg: "1"
+data="com.kovynelstudio.anlaezberle"
+args: [-p, com.kovynelstudio.anlaezberle, 1]
+ arg: "-p"
+ arg: "com.kovynelstudio.anlaezberle"
+ arg: "1"
+data="com.kovynelstudio.anlaezberle"
+args: [-p, com.kovynelstudio.anlaezberle, 1]
+ arg: "-p"
+ arg: "com.kovynelstudio.anlaezberle"
+ arg: "1"
+data="com.kovynelstudio.anlaezberle"
