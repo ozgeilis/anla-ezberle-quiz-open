@@ -179,7 +179,7 @@ export const azerbaijaniAccountMessages: Partial<Record<MessageKey, string>> = {
   "auth.notice.storage":
     "Sessiya yaddaşına çıxış yoxdur. Təkbaşına oyun işləyir.",
   "privacy.control": "Məlumatların və hesabın üzərində nəzarət səndədir",
-  "privacy.updated": "Son yenilənmə: 27 dekabr 2026",
+  "privacy.updated": "Son yenilənmə: 30 dekabr 2026",
   "privacy.language.title": "Dil seçimin",
   "privacy.language.body":
     "Dil seçimin cihazında saxlanır. Təsdiq və şifrə sıfırlama məktublarını uyğun dildə göndərmək üçün dil məlumatı Supabase Auth istəyinə əlavə olunur. Hesabında bildirişlər işləyirsə və cihazında açılıbsa, bildiriş mətnlərini hazırlamaq üçün dil məlumatı həmin cihazın Supabase bildiriş qeydində saxlanır. Tətbiq bu seçimi reklam istəklərinə əlavə etmir; reklam SDK-larının emal edə bildiyi məlumatlar aşağıda izah olunur.",
@@ -203,11 +203,11 @@ export const azerbaijaniAccountMessages: Partial<Record<MessageKey, string>> = {
     "Aktiv olduqda əngəlləmə əlaqələri dostluq istəyi və oyun dəvəti göndərməyi məhdudlaşdırmaq üçün saxlanır. Şikayətdə şikayətçi və hədəf hesabın kimliyi, səbəb kodu, istəyə bağlı izah, hədəf oyunçunun görünən adı və istifadəçi adının surəti, vaxt, baxış vəziyyəti və moderator qərarı qeyd olunur. İzaha şifrə, təsdiq kodu və ya lazımsız şəxsi məlumat əlavə etmə. Şikayət qeydlərinə yalnız səlahiyyətli moderator baxa bilər; şikayətçinin kimliyi hədəf oyunçuya göstərilmir. Etiraz və dəstək üçün kovynelstudio@gmail.com ünvanı var. Əngəlləmək və şikayət etmək hesabı, XP-ni və ya oyun tarixçəsini öz-özünə silmir.",
   "privacy.push.title": "Telefon bildirişləri",
   "privacy.push.body":
-    "Bildiriş göndərilməsi hazırda yalnız icazəli qapalı sınaq hesabları üçündür; hamıya açıq deyil. Yalnız istəyin və telefon icazənlə cihazın bildiriş tokeni, bağlı sessiya kimliyi, platforma və hesab üzrə bildiriş seçimləri saxlanır. Göndərmə üçün token və ümumi hadisə mesajı Expo Push Service üzərindən Google FCM və ya Apple APNs ilə emal olunur; e-poçt, şifrə və sual cavabları bildirişə əlavə olunmur. Bu provayderlərin öz saxlama müddətləri ayrıca yoxlanmalıdır. Əsas düyməni bağlamaq alt seçimlərini silmir; sistem icazəsi telefon ayarlarından idarə olunur.",
+    "Bildiriş göndərilməsi hazırda yalnız icazəli qapalı sınaq hesabları üçündür; hamıya açıq deyil. Yalnız hesabına daxil olmusansa və telefonunun bildiriş icazəsi açıqdırsa, cihazın bildiriş tokeni, bağlı sessiya kimliyi, platforma və hesab üzrə bildiriş seçimləri saxlanır. Göndərmə üçün token və ümumi hadisə mesajı Expo Push Service üzərindən Google FCM və ya Apple APNs ilə emal olunur; e-poçt, şifrə və sual cavabları bildirişə əlavə olunmur. Bu provayderlərin öz saxlama müddətləri ayrıca yoxlanmalıdır. Əsas düyməni bağlamaq alt seçimlərini silmir; sistem icazəsi telefon ayarlarından idarə olunur.",
   "privacy.push.retention":
     "Hesabdan çıxanda bu cihazın bildiriş qeydi bağlanır; hesab silinəndə bağlı tokenlər və seçimlər serverdən silinir. Aktiv göndərici baxımı 90 gündür görünməyən və ya sessiyası etibarsız cihaz qeydlərini və 7 günü keçən bildiriş əməliyyat qeydlərini təmizləyir. Göndərilmiş telefon bildirişi geri qaytarıla bilməz. Provayderin qəbul cavabı həqiqi cihaza çatdırılma zəmanəti deyil.",
   "privacy.reminders.body":
-    "Gündəlik xatırlatma ayrıdır: yalnız sən açsan, onu telefonunun özü cihazındakı oyun qeydlərinə əsasən qurur. Bunun üçün serverə və ya başqa xidmətə məlumat göndərilmir. Ayarlardan istədiyin vaxt bağlaya bilərsən.",
+    "Xatırlatma bildirişləri ayrıdır: telefonunun bildiriş icazəsi açıqdırsa, onları telefonunun özü cihazındakı oyun qeydlərinə əsasən qurur. Bunun üçün serverə və ya başqa xidmətə məlumat göndərilmir. Telefonunun bildiriş ayarlarından istədiyin vaxt bağlaya bilərsən.",
   "privacy.ads.title": "Reklamlar və reklam sınağı",
   "privacy.ads.web":
     "Bu veb versiyada reklam göstərilmir. Android qapalı sınaq paketləri Google sınaq reklamlarını istifadə edir. Bu çərçivədə Google Analytics və ya Firebase Analytics aktiv edilmir. Reklam SDK-sının aşağıda izah olunan öz texniki ölçmələri bundan ayrıdır.",

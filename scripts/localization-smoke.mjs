@@ -162,7 +162,7 @@ try {
       .waitFor();
     await page.getByText("Your language preference", { exact: true }).waitFor();
     await page
-      .getByText("Last updated: 27 December 2026", { exact: true })
+      .getByText("Last updated: 30 December 2026", { exact: true })
       .waitFor();
     await page
       .getByText("Data processed for online services", { exact: true })
@@ -445,6 +445,7 @@ try {
       await page
         .getByRole("button", { name: "Return Home", exact: true })
         .click();
+      await page.getByTestId("compact-home").waitFor();
     }
     const progress = await page.evaluate(() =>
       JSON.parse(

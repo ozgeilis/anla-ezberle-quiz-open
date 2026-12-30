@@ -6,6 +6,7 @@ import { useLanguage } from "../../localization/LanguageProvider";
 import { useGameLibrary } from "../../storage/GameProvider";
 import { premiumPalette, useTheme } from "../../theme/tokens";
 import { AdBanner } from "../ads/AdBanner";
+import { NotificationPermission } from "../reminders/NotificationPermission";
 import { HomeFacts } from "./HomeFacts";
 import { HomeJourney } from "./HomeJourney";
 import { HomeQuests } from "./HomeQuests";
@@ -70,6 +71,7 @@ export function HomeScreen() {
           </>
         )}
       </ScrollView>
+      <NotificationPermission />
       <Dialog
         visible={help}
         title={t("home.help.title")}

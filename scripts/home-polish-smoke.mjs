@@ -110,7 +110,7 @@ export async function homePolishSmoke(browser, root, baseline = false) {
       await capture("difficulty");
       await page
         .getByRole("button", {
-          name: "Son skor ve kişisel geçmiş",
+          name: /^Son skor ve kişisel geçmiş/,
           exact: true,
         })
         .scrollIntoViewIfNeeded();
@@ -127,12 +127,12 @@ export async function homePolishSmoke(browser, root, baseline = false) {
       if (!baseline) {
         const scoreCard = await page
           .getByRole("button", {
-            name: "Son skor ve kişisel geçmiş",
+            name: /^Son skor ve kişisel geçmiş/,
             exact: true,
           })
           .boundingBox();
         const badgeCard = await page
-          .getByRole("button", { name: "Kazanılan rozetler", exact: true })
+          .getByRole("button", { name: /^Kazanılan rozetler/, exact: true })
           .boundingBox();
         assert(
           Math.abs(scoreCard.height - badgeCard.height) <= 2,
@@ -177,14 +177,14 @@ export async function homePolishSmoke(browser, root, baseline = false) {
         }
         await page
           .getByRole("button", {
-            name: "Son skor ve kişisel geçmiş",
+            name: /^Son skor ve kişisel geçmiş/,
             exact: true,
           })
           .click();
         await page.waitForURL("**/ranking?section=personal");
         await page.getByRole("tab", { name: "Ana Sayfa", exact: true }).click();
         await page
-          .getByRole("button", { name: "Kazanılan rozetler", exact: true })
+          .getByRole("button", { name: /^Kazanılan rozetler/, exact: true })
           .click();
         await page
           .getByRole("heading", { name: "Rozetler", exact: true })

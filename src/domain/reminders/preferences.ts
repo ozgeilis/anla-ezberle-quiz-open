@@ -1,55 +1,38 @@
-import { reminderHours, type ReminderHour } from "./plan";
-
 export const REMINDER_STORAGE_KEY =
-  "@anla-ezberle-quiz/preferences/reminders/v1";
-/** Asked twice at most, a week apart; afterwards only Settings offers it. */
-const ASK_LIMIT = 2;
-const ASK_AGAIN_MS = 7 * 86_400_000;
-export interface ReminderPreferences {
-  version: 1;
-  enabled: boolean;
-  hour: ReminderHour;
-  /** How often the player has answered the question on the result screen. */
-  answers: number;
-  answeredAt: number;
+  "@anla-ezberle-quiz/preferences/reminders/v2";
+/**
+ * Reminders are on for everyone. The phone itself still asks once on iOS and
+ * Android 13+, and its own settings are where a player switches them off.
+ */
+export interface ReminderState {
+  version: 2;
+  /** The phone's question has been shown; it is never repeated. */
+  asked: boolean;
+  /** Home has been open before, in an earlier run of the app. */
+  visited: boolean;
 }
-export const defaultReminderPreferences: ReminderPreferences = {
-  version: 1,
-  enabled: false,
-  hour: 20,
-  answers: 0,
-  answeredAt: 0,
+export const firstReminderState: ReminderState = {
+  version: 2,
+  asked: false,
+  visited: false,
 };
-export function parseReminderPreferences(
-  raw: string | null,
-): ReminderPreferences {
-  if (raw === null) return defaultReminderPreferences;
+export function parseReminderState(raw: string | null): ReminderState {
   try {
-    const p = JSON.parse(raw) as Partial<ReminderPreferences> | null;
+    const p = JSON.parse(raw ?? "null") as Partial<ReminderState> | null;
     if (
-      p?.version === 1 &&
-      typeof p.enabled === "boolean" &&
-      reminderHours.some((hour) => hour === p.hour) &&
-      Number.isInteger(p.answers) &&
-      Number.isFinite(p.answeredAt)
+      p?.version === 2 &&
+      typeof p.asked === "boolean" &&
+      typeof p.visited === "boolean"
     )
-      return p as ReminderPreferences;
+      return { version: 2, asked: p.asked, visited: p.visited };
   } catch {
-    // Unreadable settings never switch reminders on.
+    // The phone answers from its own memory if it is asked a second time.
   }
-  return { ...defaultReminderPreferences, answers: ASK_LIMIT };
+  return firstReminderState;
 }
-export const mayAskForReminders = (p: ReminderPreferences, now: number) =>
-  !p.enabled &&
-  p.answers < ASK_LIMIT &&
-  (p.answers === 0 || now - p.answeredAt >= ASK_AGAIN_MS);
-export const answered = (
-  p: ReminderPreferences,
-  enabled: boolean,
-  now: number,
-): ReminderPreferences => ({
-  ...p,
-  enabled,
-  answers: p.answers + 1,
-  answeredAt: now,
-});
+/**
+ * Right after the first finished round, or on the second visit for whoever
+ * left without one: a question on the very first screen is mostly refused.
+ */
+export const mayAskPhone = (state: ReminderState, rounds: number) =>
+  !state.asked && (rounds > 0 || state.visited);

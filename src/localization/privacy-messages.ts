@@ -2,7 +2,7 @@
 export const privacyMessages = {
   tr: {
     "privacy.control": "Verilerin ve hesabın üzerinde kontrol sende",
-    "privacy.updated": "Son güncelleme: 27 Aralık 2026",
+    "privacy.updated": "Son güncelleme: 30 Aralık 2026",
     "privacy.language.title": "Dil tercihin",
     "privacy.language.body":
       "Dil tercihin cihazında saklanır. Doğrulama ve şifre sıfırlama e-postalarını seçtiğin dilde göndermek için dil bilgisi Supabase Auth isteğine eklenir. Hesabında bildirimler kullanılabiliyor ve cihazında etkinleştiriliyorsa, bildirim metinlerini seçtiğin dilde hazırlamak için dil bilgisi o cihazın Supabase bildirim kaydında saklanır. Bu tercih uygulama tarafından reklam isteklerine eklenmez; reklam SDK’larının işleyebildiği veriler aşağıda açıklanır.",
@@ -26,11 +26,11 @@ export const privacyMessages = {
       "Etkin olduğunda engelleme ilişkileri, arkadaşlık isteği ve oyun daveti göndermeyi sınırlamak için saklanır. Şikâyette şikâyetçi ve hedef hesap kimliği, neden kodu, isteğe bağlı açıklama, hedef oyuncunun görünen adı ve kullanıcı adı kopyası, zaman, inceleme durumu ve moderatör kararı kaydedilir. Açıklamaya parola, doğrulama kodu veya gereksiz kişisel bilgi ekleme. Şikâyet ve denetim kayıtlarına yalnız yetkili moderatör erişebilir; şikâyetçi kimliği hedef oyuncuya gösterilmez. İtiraz ve destek için kovynelstudio@gmail.com kullanılabilir. Engelleme ve şikâyet etmek hesabı, XP’yi veya oyun geçmişini kendiliğinden silmez.",
     "privacy.push.title": "Telefon bildirimleri",
     "privacy.push.body":
-      "Push gönderimi şu anda yalnız izinli kapalı test hesapları için kullanılabilir; genel kullanıma açık değildir. Yalnız isteğin ve telefon izninle cihaz bildirim tokenı, bağlı oturum kimliği, platform ve hesap bazlı bildirim tercihleri saklanır. Gönderim için token ve genel olay mesajı Expo Push Service üzerinden Google FCM veya Apple APNs ile işlenir; e-posta, parola ve soru cevapları push mesajına eklenmez. Bu sağlayıcıların kendi kayıt saklama süreleri ayrıca incelenmelidir. Ana anahtarı kapatmak alt tercihlerini silmez; sistem izni ayrıca telefon ayarlarından yönetilir.",
+      "Push gönderimi şu anda yalnız izinli kapalı test hesapları için kullanılabilir; genel kullanıma açık değildir. Yalnız hesabına bağlıysan ve telefonunun bildirim izni açıksa cihaz bildirim tokenı, bağlı oturum kimliği, platform ve hesap bazlı bildirim tercihleri saklanır. Gönderim için token ve genel olay mesajı Expo Push Service üzerinden Google FCM veya Apple APNs ile işlenir; e-posta, parola ve soru cevapları push mesajına eklenmez. Bu sağlayıcıların kendi kayıt saklama süreleri ayrıca incelenmelidir. Ana anahtarı kapatmak alt tercihlerini silmez; sistem izni ayrıca telefon ayarlarından yönetilir.",
     "privacy.push.retention":
       "Hesaptan çıkışta bu cihazın push kaydı kapatılır; hesap silmede bağlı tokenlar ve tercihler sunucudan kaldırılır. Etkin gönderici bakımı, 90 gündür görülmeyen veya oturumu geçersiz cihaz kayıtlarını ve 7 günü aşan push işlem kayıtlarını temizler. Gönderilmiş bir telefon bildirimi uzaktan geri çağrılamaz. Yalnız sağlayıcı alındısı gerçek cihaz teslimi garantisi değildir.",
     "privacy.reminders.body":
-      "Günlük hatırlatma ayrıdır: yalnız sen açarsan telefonun kendisi, cihazındaki oyun kayıtlarına bakarak kurar. Bunun için sunucuya veya başka bir hizmete bilgi gönderilmez. Ayarlar’dan istediğin zaman kapatabilirsin.",
+      "Hatırlatma bildirimleri ayrıdır: telefonunun bildirim izni açıksa, bunları telefonun kendisi cihazındaki oyun kayıtlarına bakarak kurar. Bunun için sunucuya veya başka bir hizmete bilgi gönderilmez. Telefonunun bildirim ayarlarından istediğin zaman kapatabilirsin.",
     "privacy.ads.title": "Reklamlar ve reklam testi",
     "privacy.ads.web":
       "Bu web sürümünde reklam gösterilmez. Android kapalı test paketleri Google test reklamlarını kullanır. Bu kapsamda Google Analytics veya Firebase Analytics etkinleştirilmez. Reklam SDK’sının aşağıda açıklanan kendi teknik ölçümleri bundan ayrıdır.",
@@ -68,7 +68,7 @@ export const privacyMessages = {
   },
   en: {
     "privacy.control": "You control your data and account",
-    "privacy.updated": "Last updated: 27 December 2026",
+    "privacy.updated": "Last updated: 30 December 2026",
     "privacy.language.title": "Your language preference",
     "privacy.language.body":
       "Your language preference is stored on your device. A language hint is included in Supabase Auth requests to send verification and password-reset emails in your chosen language. If notifications are available for your account and enabled on your device, the language is stored in that device's Supabase notification record to prepare notification text in your chosen language. The app does not add this preference to ad requests; data that advertising SDKs may process is described below.",
@@ -92,11 +92,11 @@ export const privacyMessages = {
       "When enabled, block relationships are stored to restrict friend requests and game invitations. A report records the reporter's and target account's IDs, reason code, optional details, a copy of the target player's display name and username, time, review status and moderator decision. Do not include passwords, verification codes or unnecessary personal information in the details. Only authorized moderators can access reports and audit records; the reporter's identity is not shown to the target player. Contact kovynelstudio@gmail.com for appeals and support. Blocking or reporting does not automatically delete an account, XP or game history.",
     "privacy.push.title": "Phone notifications",
     "privacy.push.body":
-      "Push delivery is currently available only to authorized closed-test accounts; it is not generally available. Only at your request and with phone permission are the device notification token, linked session ID, platform and account-based notification preferences stored. To send notifications, the token and a generic event message are processed through Expo Push Service and Google FCM or Apple APNs; email, passwords and quiz answers are not included in push messages. These providers' own retention periods require separate review. Turning off the master switch does not delete your individual preferences; system permission is managed separately in your phone settings.",
+      "Push delivery is currently available only to authorized closed-test accounts; it is not generally available. Only if you are signed in and your phone allows notifications are the device notification token, linked session ID, platform and account-based notification preferences stored. To send notifications, the token and a generic event message are processed through Expo Push Service and Google FCM or Apple APNs; email, passwords and quiz answers are not included in push messages. These providers' own retention periods require separate review. Turning off the master switch does not delete your individual preferences; system permission is managed separately in your phone settings.",
     "privacy.push.retention":
       "Signing out disables this device's push registration; deleting the account removes linked tokens and preferences from the server. Active sender maintenance clears device records not seen for 90 days or with an invalid session, and push processing records older than 7 days. A notification already delivered to a phone cannot be recalled remotely. A provider receipt alone does not guarantee delivery to a physical device.",
     "privacy.reminders.body":
-      "The daily reminder is separate: only if you turn it on, your phone plans it by itself from the game records on your device. No information is sent to our server or any other service for it. You can turn it off in Settings at any time.",
+      "Reminder notifications are separate: if your phone allows notifications, the phone plans them by itself from the game records on your device. No information is sent to our server or any other service for them. You can turn them off in your phone's notification settings at any time.",
     "privacy.ads.title": "Advertising and ad testing",
     "privacy.ads.web":
       "No ads are shown in this web version. Android closed-test packages use Google test ads. Google Analytics and Firebase Analytics are not enabled in this scope. The ad SDK's own technical measurements described below are separate.",
