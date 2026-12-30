@@ -3,6 +3,7 @@ import React, { useMemo, useState } from "react";
 import { View } from "react-native";
 import { Button, Txt } from "../../components/ui";
 import { JOURNEY_SIZE } from "../../domain/journey/catalog";
+import { waitingChest } from "../../domain/journey/chests";
 import { journeyProgress } from "../../domain/journey/progress";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { useGameLibrary } from "../../storage/GameProvider";
@@ -58,7 +59,9 @@ export function HomeJourney({ room }: { room: HomeSize }) {
             weight="bold"
             maxFontSizeMultiplier={1.2}
           >
-            {t("journey.of", { stage: p.unlocked, total: JOURNEY_SIZE })}
+            {waitingChest(data, p)
+              ? t("chest.waiting")
+              : t("journey.of", { stage: p.unlocked, total: JOURNEY_SIZE })}
           </Txt>
         </View>
         {/* Laid over its box, so the picture never asks for height itself. */}

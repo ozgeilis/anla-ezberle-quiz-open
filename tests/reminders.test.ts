@@ -70,6 +70,18 @@ test("Ramadan has its own question every evening of the first week", () => {
   for (const language of languages)
     assert(!/[{}]/.test(reminderText(language, { kind: "ramadan" }).body));
 });
+test("a closed chest and a chest close by are mentioned", () => {
+  const list = planReminders({
+    games: [round(at(10, 11))],
+    streak: 1,
+    chestWaiting: true,
+    now: at(10, 12),
+  });
+  assert.equal(list[0]!.kind, "chestReady");
+  assert(list.slice(1).every((r) => r.kind !== "chestReady"));
+  // Ten stages away is no news.
+  assert(list.every((r) => r.kind !== "chest"));
+});
 test("neighbouring reminders never repeat the same words", () => {
   for (const language of languages) {
     const texts = plan(at(10, 12), [at(10, 11)], 5).map((r) =>

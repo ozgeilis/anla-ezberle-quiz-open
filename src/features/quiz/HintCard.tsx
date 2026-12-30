@@ -6,7 +6,9 @@ import { useLanguage } from "../../localization/LanguageProvider";
 import { homeTile } from "../../theme/palette";
 import { useTheme } from "../../theme/tokens";
 import { useAds } from "../ads/AdProvider";
-/** Optional help for one ad. Without a ready ad there is simply no offer. */
+import { freeHints } from "../../domain/journey/chests";
+import { useGame } from "../../storage/GameProvider";
+/** Optional help: a free hint from a chest first, otherwise one for an ad. */
 export function HintCard({
   kind,
   clock,
@@ -18,15 +20,28 @@ export function HintCard({
 }) {
   const { t } = useLanguage(),
     ads = useAds(),
+    { data, spendHint } = useGame(),
     theme = useTheme();
   const [running, setRunning] = useState(false),
     [message, setMessage] = useState("");
   const prepare = useEffectEvent(() => ads.prepareReward());
+  const free = freeHints(data);
   useEffect(() => {
-    if (!ads.busy) prepare();
-  }, [ads.ready, ads.busy]);
-  if (!clock || (!ads.rewardReady && !running && !message)) return null;
+    // Nobody with free hints needs an ad to be loaded.
+    if (!ads.busy && !free) prepare();
+  }, [ads.ready, ads.busy, free]);
+  if (!clock || (!free && !ads.rewardReady && !running && !message))
+    return null;
   const tile = homeTile("gold", theme.dark);
+  const take = async () => {
+    if (running || clock.expired()) return;
+    setRunning(true);
+    try {
+      if (await spendHint()) onEarned();
+    } finally {
+      setRunning(false);
+    }
+  };
   const watch = async () => {
     if (running || clock.expired()) return;
     setRunning(true);
@@ -75,7 +90,17 @@ export function HintCard({
         >
           {t(`hint.${kind}`)}
         </Txt>
-        {(ads.rewardReady || running) && (
+        {free > 0 && (
+          <Button
+            compact
+            title={t("hint.free", { count: free })}
+            accessibilityLabel={`${t("hint.free", { count: free })}: ${t(`hint.${kind}`)}`}
+            variant="mustard"
+            disabled={running}
+            onPress={() => void take()}
+          />
+        )}
+        {!free && (ads.rewardReady || running) && (
           <Button
             compact
             title={t("rescue.watch")}

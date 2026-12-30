@@ -1,5 +1,6 @@
 import { eventIndex } from "../ramadan/event";
 import type { FreeActivity } from "../journey/activities";
+import { stagesToChest } from "../journey/chests";
 import { journeyProgress } from "../journey/progress";
 import type { GameRecord } from "../game/engine";
 import { questDay, questGame } from "../scoring/quests";
@@ -15,11 +16,16 @@ const RAMADAN_DAYS = [1, 2, 3, 4, 5, 6, 7];
 export const REMINDER_LIMIT = new Set([0, ...LATER_DAYS, ...RAMADAN_DAYS]).size;
 /** A reminder minutes after the app was closed would only annoy. */
 const QUIET_MS = 2 * 3_600_000;
+const CHEST_NEAR = 3;
 export type ReminderMessage =
   | { kind: "streak"; days: number }
   | { kind: "quests" }
   | { kind: "game"; activity: FreeActivity }
   | { kind: "stage"; stage: number }
+  /** Only when the chest is close enough for a day or two. */
+  | { kind: "chest"; left: number }
+  /** An earned chest was left closed. */
+  | { kind: "chestReady" }
   | { kind: "round" }
   | { kind: "ramadan" };
 export type Reminder = { at: Date } & ReminderMessage;
@@ -35,16 +41,20 @@ const onDay = (now: Date, days: number, hour: number) =>
 export function planReminders({
   games,
   streak,
+  chestWaiting = false,
   now,
 }: {
   games: readonly GameRecord[];
   /** Consecutive days up to today, or up to yesterday if today is unplayed. */
   streak: number;
+  /** An earned journey chest is still closed. */
+  chestWaiting?: boolean;
   now: Date;
 }): Reminder[] {
   const start = onDay(now, 0, 0).getTime();
   const playedToday = games.some((g) => g.completedAt >= start);
   const { unlocked, finished } = journeyProgress(games);
+  const left = stagesToChest({ unlocked });
   // Today's question has been offered already: the app is open right now.
   const ramadan = (day: number) =>
     day > 0 && eventIndex(onDay(now, day, RAMADAN_HOUR)) >= 0;
@@ -70,13 +80,17 @@ export function planReminders({
     if (at.getHours() === RAMADAN_HOUR) return { kind: "ramadan" };
     switch (index % 4) {
       case 0:
-        return { kind: "quests" };
+        return chestWaiting && !index
+          ? { kind: "chestReady" }
+          : { kind: "quests" };
       case 1:
         return { kind: "game", activity: questGame(questDay(at.getTime())) };
       case 2:
         return finished
           ? { kind: "round" }
-          : { kind: "stage", stage: unlocked };
+          : left <= CHEST_NEAR
+            ? { kind: "chest", left }
+            : { kind: "stage", stage: unlocked };
       default:
         return { kind: "round" };
     }

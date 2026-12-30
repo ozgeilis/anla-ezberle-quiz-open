@@ -9,6 +9,8 @@ import React, {
   useState,
 } from "react";
 import { AppState } from "react-native";
+import { waitingChest } from "../../domain/journey/chests";
+import { journeyProgress } from "../../domain/journey/progress";
 import { planReminders } from "../../domain/reminders/plan";
 import {
   mayAskPhone,
@@ -41,7 +43,12 @@ const store = (state: ReminderState) =>
 const Context = createContext<ReminderValue | null>(null);
 export function ReminderProvider({ children }: React.PropsWithChildren) {
   const { language, t } = useLanguage();
-  const { games } = useGameLibrary().data;
+  const { data } = useGameLibrary();
+  const { games } = data;
+  const chestWaiting = useMemo(
+    () => waitingChest(data, journeyProgress(data.games)) !== null,
+    [data],
+  );
   const [state, setState] = useState<ReminderState | null>(null);
   const [askedNow, setAskedNow] = useState(false);
   const [access, setAccess] = useState<ReminderAccess | null>(null);
@@ -87,6 +94,7 @@ export function ReminderProvider({ children }: React.PropsWithChildren) {
     const reminders = active
       ? planReminders({
           games,
+          chestWaiting,
           streak: profileSummary(games, now).streak,
           now,
         }).map((reminder) => ({
@@ -98,7 +106,7 @@ export function ReminderProvider({ children }: React.PropsWithChildren) {
     queue.current = queue.current
       .then(() => replaceReminders(reminders, channel))
       .catch(() => undefined);
-  }, [active, games, language, channel, openedAt]);
+  }, [active, games, chestWaiting, language, channel, openedAt]);
   const wanted =
     remindersSupported &&
     access === "undetermined" &&

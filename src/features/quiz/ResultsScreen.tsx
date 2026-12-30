@@ -17,6 +17,7 @@ import { LastChanceCard } from "../journey/LastChanceCard";
 import { LevelUpCard } from "../results/LevelUpCard";
 import { ResultExperience } from "../results/ResultExperience";
 import { formatTime, stats } from "../../domain/game/engine";
+import { getLevelProgress } from "../../domain/scoring/levels";
 import { progress } from "../../domain/scoring/progress";
 import { useGame } from "../../storage/GameProvider";
 import { useTheme } from "../../theme/tokens";
@@ -77,7 +78,12 @@ export function ResultsScreen() {
   const levelUp =
     saved && progress(data.games).level > progress(previous).level;
   const repeatedSet = awardedXp === 0 && summary.correct > 0;
-  const isRecord = saved && summary.score > progress(previous).best;
+  const best = progress(previous).best;
+  // The very first round has nothing to beat yet.
+  const isRecord = saved && best > 0 && summary.score > best;
+  const reached = getLevelProgress(
+    progress(saved ? data.games : [...data.games, result]).xp,
+  );
   const message = t("result.share.message", {
     app: t("app.title"),
     score: summary.score,
@@ -139,6 +145,15 @@ export function ResultsScreen() {
         score={summary.score}
         xp={awardedXp}
         isRecord={isRecord}
+        nextLevel={
+          reached.atMax
+            ? undefined
+            : {
+                level: reached.level + 1,
+                xp: reached.nextLevelXp,
+                percent: reached.levelPercent,
+              }
+        }
         onHome={home}
       >
         {result.journey && saved && !saving && canRescue(result) && (
@@ -200,6 +215,14 @@ export function ResultsScreen() {
           disabled={saving || !saved}
           onPress={() => exit(replay)}
         />
+        {summary.correct < total && (
+          <Button
+            title={t("result.review")}
+            icon="search"
+            variant="outline"
+            onPress={() => router.push("/results/review")}
+          />
+        )}
         <Button
           title={t("result.home")}
           icon="home"
@@ -218,11 +241,6 @@ export function ResultsScreen() {
               ? t("result.saved")
               : t("result.notSaved")}
         </Txt>
-        <TextAction
-          color={theme.muted}
-          title={t("result.review")}
-          onPress={() => router.push("/results/review")}
-        />
         <TextAction
           color={theme.muted}
           title={t("result.more")}

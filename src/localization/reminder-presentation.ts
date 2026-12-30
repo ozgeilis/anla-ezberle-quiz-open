@@ -11,6 +11,7 @@ export function reminderText(language: Language, message: ReminderMessage) {
       ? { days: message.days, next: message.days + 1 }
       : {}),
     ...(message.kind === "stage" ? { stage: message.stage } : {}),
+    ...(message.kind === "chest" ? { left: message.left } : {}),
     ...(message.kind === "game"
       ? { game: translate(language, `activity.${message.activity}`) }
       : {}),
