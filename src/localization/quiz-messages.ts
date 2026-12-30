@@ -15,7 +15,6 @@ export const quizMessages = {
     "quiz.question": "Soru {number} / 10",
     "quiz.answered": "Yanıtlanan sorular",
     "quiz.leave.label": "Yarışmadan ayrıl",
-    "quiz.leave.open": "Oyundan çıkış onayını aç",
     "quiz.empty.title": "Yeni bir tura hazır mısın?",
     "quiz.empty.demo":
       "Demo turu şu an açık değil. Maç ekranından devam edebilirsin.",
@@ -71,7 +70,6 @@ export const quizMessages = {
     "quiz.question": "Question {number} / 10",
     "quiz.answered": "Questions answered",
     "quiz.leave.label": "Leave quiz",
-    "quiz.leave.open": "Open game exit confirmation",
     "quiz.empty.title": "Ready for a new round?",
     "quiz.empty.demo":
       "The demo round is not active. You can continue from the match screen.",

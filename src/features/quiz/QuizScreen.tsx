@@ -24,6 +24,7 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
+  useWindowDimensions,
   View,
 } from "react-native";
 import { useRouter, Stack, usePreventRemove } from "expo-router";
@@ -107,6 +108,8 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
   const theme = useTheme();
   const paint = premiumPalette(theme.dark);
   const reduced = useReducedMotion();
+  // A timed question shows all of its answers at once, on short phones too.
+  const compact = useWindowDimensions().height < 760;
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const [leave, setLeave] = useState(false);
   const [hinted, setHinted] = useState<readonly string[]>([]);
@@ -316,7 +319,13 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
   return (
     <View style={{ flex: 1, backgroundColor: paint.canvas }}>
       <Stack.Screen options={{ gestureEnabled: false }} />
-      <View style={[styles.header, { backgroundColor: theme.background }]}>
+      <View
+        style={[
+          styles.header,
+          compact && styles.compactHeader,
+          { backgroundColor: theme.background },
+        ]}
+      >
         <View style={s.row}>
           <IconButton
             name="chevron-left"
@@ -343,16 +352,12 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
               }
             />
           </View>
-          <IconButton
-            name="x"
-            label={t("quiz.leave.open")}
-            onPress={() => setLeave(true)}
-          />
         </View>
       </View>
       <View
         style={[
           styles.progressDeck,
+          compact && styles.compactDeck,
           { backgroundColor: theme.background, borderColor: theme.border },
         ]}
       >
@@ -361,7 +366,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             s.row,
             {
               justifyContent: "space-between",
-              marginBottom: space.sm,
+              marginBottom: compact ? 4 : space.sm,
               flexWrap: "wrap",
             },
           ]}
@@ -376,6 +381,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
               key={`${session.id}:${session.cursor}`}
               clock={(demo ? duel.questionClock : solo.questionClock)!}
               stopped={!!chosen}
+              compact={compact}
               onExpire={
                 demo
                   ? () => {
@@ -442,6 +448,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
           key={`question:${question.id}`}
           style={[
             styles.question,
+            compact && styles.compactQuestion,
             {
               backgroundColor: theme.violetSurface,
               borderColor: "transparent",
@@ -451,11 +458,11 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
           <Txt
             accessibilityRole="header"
             accessibilityLiveRegion="polite"
-            size={21}
+            size={compact ? 19 : 21}
             weight="bold"
             face="body"
             color={theme.text}
-            style={{ lineHeight: 31, alignSelf: "stretch" }}
+            style={{ lineHeight: compact ? 27 : 31, alignSelf: "stretch" }}
           >
             {question.text}
           </Txt>
@@ -475,7 +482,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             onAnswer={answer}
           />
         ) : (
-          <View style={{ gap: space.sm }}>
+          <View style={{ gap: compact ? 6 : space.sm }}>
             {question.options.map((option, i) => {
               const correct = !demo && !!chosen && i === question.correct;
               const wrong =
@@ -523,6 +530,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                       <View
                         style={[
                           styles.answer,
+                          compact && styles.compactAnswer,
                           {
                             backgroundColor: background,
                             borderColor: border,
@@ -660,6 +668,7 @@ const styles = StyleSheet.create({
     paddingTop: space.md,
     paddingBottom: 12,
   },
+  compactHeader: { paddingTop: 6, paddingBottom: 6 },
   progressDeck: {
     paddingHorizontal: space.lg,
     paddingTop: space.md,
@@ -671,6 +680,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginBottom: 10,
   },
+  compactDeck: { paddingTop: 6, paddingBottom: 10, marginBottom: 8 },
   timer: {
     flexDirection: "row",
     alignItems: "center",
@@ -699,6 +709,13 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginBottom: space.lg,
   },
+  compactQuestion: {
+    minHeight: 100,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 20,
+    marginBottom: 8,
+  },
   category: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -716,6 +733,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 18,
   },
+  compactAnswer: { minHeight: 54, paddingVertical: 6 },
   letter: {
     width: 32,
     minHeight: 32,

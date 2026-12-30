@@ -147,7 +147,6 @@ export const arabicMessages: Partial<Record<MessageKey, string>> = {
   "quiz.question": "السؤال {number} / 10",
   "quiz.answered": "الأسئلة المُجابة",
   "quiz.leave.label": "غادر المسابقة",
-  "quiz.leave.open": "افتح نافذة تأكيد المغادرة",
   "quiz.empty.title": "مستعد لجولة جديدة؟",
   "quiz.empty.solo":
     "لا توجد مسابقة جارية. لا تُحفظ عند إعادة الفتح إلا المسابقات المكتملة.",
@@ -213,7 +212,7 @@ export const arabicMessages: Partial<Record<MessageKey, string>> = {
   "result.learning.advice": "اقرأ الشروح؛ فكل ما تتعلمه يبقى معك.",
   "result.learning.label": "كتاب ونبتة نامية",
   "result.unverified": "لم يُتحقق من النتيجة بعد.",
-  "result.close": "أغلق النتيجة وعد إلى الرئيسية",
+  "result.nextLevel": "بقي {xp} XP للمستوى {level}",
   "result.score": "نتيجتك",
   "result.record": "رقم شخصي جديد!",
   "result.correct": "صحيحة",

@@ -10,10 +10,13 @@ import { useSound } from "../audio/SoundProvider";
 export function QuestionCountdown({
   clock,
   stopped,
+  compact = false,
   onExpire,
 }: {
   clock: QuestionClock;
   stopped: boolean;
+  /** A smaller ring, where the answers need the height. */
+  compact?: boolean;
   onExpire: () => void;
 }) {
   const { t } = useLanguage();
@@ -24,7 +27,7 @@ export function QuestionCountdown({
     reduced = useReducedMotion();
   const { fontScale } = useWindowDimensions();
   // Grow the ring with its text; bound both lines to the ring's inner width.
-  const diameter = 88 * Math.min(1.4, Math.max(1, fontScale));
+  const diameter = (compact ? 64 : 88) * Math.min(1.4, Math.max(1, fontScale));
   useEffect(() => {
     if (stopped) return;
     const update = () => {
@@ -119,23 +122,23 @@ export function QuestionCountdown({
         }}
       >
         <Txt
-          size={30}
+          size={compact ? 23 : 30}
           face="display"
           weight="bold"
           color={ink}
           tabular
           numberOfLines={1}
           maxFontSizeMultiplier={1.4}
-          style={{ lineHeight: 33, includeFontPadding: false }}
+          style={{ lineHeight: compact ? 25 : 33, includeFontPadding: false }}
         >
           {seconds}
         </Txt>
         <Txt
-          size={12}
+          size={compact ? 11 : 12}
           weight="bold"
           numberOfLines={1}
           maxFontSizeMultiplier={1.4}
-          style={{ lineHeight: 14, includeFontPadding: false }}
+          style={{ lineHeight: compact ? 12 : 14, includeFontPadding: false }}
         >
           {t("quiz.timer.unit")}
         </Txt>

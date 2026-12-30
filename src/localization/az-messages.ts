@@ -318,7 +318,7 @@ export const azerbaijaniMessages: Partial<Record<MessageKey, string>> = {
   "result.learning.advice": "İzahlara bax; öyrəndiyin hər bilik səninlə qalır.",
   "result.learning.label": "Öyrənmə kitabı və inkişaf cücərtisi",
   "result.unverified": "Nəticə hələ təsdiqlənmədi.",
-  "result.close": "Nəticəni bağla və ana səhifəyə qayıt",
+  "result.nextLevel": "Səviyyə {level} üçün {xp} XP qaldı",
   "result.score": "Nəticən",
   "result.record": "Yeni şəxsi rekord!",
   "result.correct": "Doğru",
@@ -380,7 +380,6 @@ export const azerbaijaniMessages: Partial<Record<MessageKey, string>> = {
   "quiz.question": "Sual {number} / 10",
   "quiz.answered": "Cavablanan suallar",
   "quiz.leave.label": "Yarışdan çıx",
-  "quiz.leave.open": "Oyundan çıxış təsdiqini aç",
   "quiz.empty.title": "Yeni oyuna hazırsan?",
   "quiz.empty.solo":
     "Aktiv yarış yoxdur. Tətbiq yenidən açılanda yalnız tamamlanmış yarışlar qalır.",

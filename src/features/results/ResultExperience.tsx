@@ -14,7 +14,7 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
-import { Icon, IconButton, Txt, useReducedMotion } from "../../components/ui";
+import { Icon, Txt, useReducedMotion } from "../../components/ui";
 import { BackButton } from "../../components/ui/BackButton";
 import { resultArtwork } from "./artwork";
 import { homeTile } from "../../theme/palette";
@@ -29,6 +29,7 @@ export function ResultExperience({
   score,
   xp,
   isRecord,
+  nextLevel,
   onHome,
   journeyStage,
   journeyStars = 0,
@@ -42,6 +43,8 @@ export function ResultExperience({
   score: number;
   xp: number;
   isRecord: boolean;
+  /** What is still missing for the next level; none at the last one. */
+  nextLevel?: { level: number; xp: number; percent: number };
   onHome: () => void;
   journeyStage?: number;
   journeyStars?: number;
@@ -51,6 +54,7 @@ export function ResultExperience({
     theme = useTheme(),
     reduced = useReducedMotion();
   const { fontScale } = useWindowDimensions();
+  const confetti = Math.max(outcome.confetti, isRecord ? 24 : 0);
   const hasPlayed = useRef(false);
   const [entrance] = useState(() => new Animated.Value(0));
   const [fill] = useState(() => new Animated.Value(0));
@@ -106,19 +110,11 @@ export function ResultExperience({
           paddingBottom: 28,
         }}
       >
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "center",
-            minHeight: 44,
-          }}
-        >
+        <View style={{ alignItems: "flex-start", minHeight: 44 }}>
           <BackButton onPress={onHome} />
-          <IconButton name="x" label={t("result.close")} onPress={onHome} />
         </View>
         <View style={{ alignItems: "center", marginTop: 6, paddingBottom: 12 }}>
-          {!reduced && outcome.confetti > 0 && (
+          {!reduced && confetti > 0 && (
             <View
               testID="result-confetti"
               pointerEvents="none"
@@ -126,7 +122,7 @@ export function ResultExperience({
               aria-hidden
               style={[StyleSheet.absoluteFill, { overflow: "hidden" }]}
             >
-              {Array.from({ length: outcome.confetti }, (_, i) => (
+              {Array.from({ length: confetti }, (_, i) => (
                 <Animated.View
                   key={i}
                   style={{
@@ -283,22 +279,30 @@ export function ResultExperience({
               </Txt>
             </View>
             {isRecord && (
-              <Txt
-                size={13}
-                weight="bold"
-                color="#FFFFFF"
+              <View
+                testID="result-record"
                 style={{
                   marginBottom: 12,
-                  alignSelf: "flex-start",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 8,
                   paddingHorizontal: 12,
-                  paddingVertical: 4,
+                  paddingVertical: 9,
                   borderRadius: 14,
-                  backgroundColor: "#F0533F",
-                  overflow: "hidden",
+                  backgroundColor: "#D63D2A",
                 }}
               >
-                {t("result.record")}
-              </Txt>
+                <Icon name="award" size={20} color="#FFD23F" />
+                <Txt
+                  size={17}
+                  weight="bold"
+                  color="#FFFFFF"
+                  style={{ flexShrink: 1 }}
+                >
+                  {t("result.record")}
+                </Txt>
+              </View>
             )}
             <View
               style={{
@@ -377,6 +381,35 @@ export function ResultExperience({
                 </View>
               ))}
             </View>
+            {nextLevel && (
+              <View
+                testID="result-next-level"
+                accessible
+                accessibilityLabel={t("result.nextLevel", nextLevel)}
+                style={{ gap: 7, marginTop: 14 }}
+              >
+                <Txt size={14} weight="bold" color={ink} tabular>
+                  {t("result.nextLevel", nextLevel)}
+                </Txt>
+                <View
+                  style={{
+                    height: 10,
+                    borderRadius: 5,
+                    backgroundColor: theme.track,
+                    overflow: "hidden",
+                  }}
+                >
+                  <View
+                    style={{
+                      width: `${nextLevel.percent}%`,
+                      height: "100%",
+                      borderRadius: 5,
+                      backgroundColor: "#FFC533",
+                    }}
+                  />
+                </View>
+              </View>
+            )}
           </View>
           {!journeyStage && (
             <View
