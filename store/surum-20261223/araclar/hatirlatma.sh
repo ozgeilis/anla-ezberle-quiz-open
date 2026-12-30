@@ -21,41 +21,22 @@ import sys,re
 d=sys.argv[1]; s=open(d+'/result.yaml').read()
 s=s.replace('    permissions: { all: deny }\n','    permissions: { all: unset }\n')
 i=s.index('- evalScript')
-s=s[:i]+'''- scrollUntilVisible:
-    element: "Evet, Hatırlat.?"
-    direction: DOWN
-- waitForAnimationToEnd:
-    timeout: 3000
-- takeScreenshot: "x"
+s=s[:i]+'''- extendedWaitUntil:
+    visible: "Allow|İzin ver"
+    timeout: 25000
 '''
 open(d+'/h1.yaml','w').write(s)
 head='appId: com.kovynelstudio.anlaezberle\n---\n'
-open(d+'/h2.yaml','w').write(head+'''- tapOn: "Evet, Hatırlat.?"
-- extendedWaitUntil:
-    visible: "Allow|İzin ver"
-    timeout: 20000
-''')
 open(d+'/h3.yaml','w').write(head+'''- tapOn: "Allow|İzin ver"
 - waitForAnimationToEnd:
     timeout: 5000
-- assertNotVisible: "Evet, Hatırlat.?"
 ''')
-go='- openLink: "anla-ezberle-quiz://settings/notifications"\n- waitForAnimationToEnd:\n    timeout: 6000\n'
-open(d+'/h4.yaml','w').write(head+go+'- assertVisible: "Hatırlatma Saati.*"\n')
-open(d+'/h5.yaml','w').write(head+'- tapOn: "Sabah, 09:00|Sabah.*"\n- waitForAnimationToEnd:\n    timeout: 4000\n')
-open(d+'/h6.yaml','w').write(head+'- tapOn: "Akşam, 20:00|Akşam.*"\n- waitForAnimationToEnd:\n    timeout: 4000\n')
-open(d+'/h7.yaml','w').write(head+go+'- tapOn:\n    point: "87%,20%"\n- waitForAnimationToEnd:\n    timeout: 4000\n')
 P
 f=$flows/akis/tr
-flow $f/h1.yaml; shot 1-soru
+flow $f/h1.yaml; shot 1-telefonun-sorusu
 echo "IZIN ONCESI ALARMLAR:"; alarms
-flow $f/h2.yaml; shot 2-telefonun-sorusu
 flow $f/h3.yaml; sleep 4; shot 3-izinden-sonra
 echo "EMULATOR SAATI: $(a date)"; echo "AKSAM ALARMLARI:"; alarms
-flow $f/h4.yaml; shot 4-ayarlar
-flow $f/h5.yaml; sleep 3; shot 5-sabah; echo "SABAH ALARMLARI:"; alarms
-flow $f/h6.yaml; sleep 3; echo "YENIDEN AKSAM:"; alarms
-a dumpsys alarm | grep -m6 -A6 "$app" | head -40
 a input keyevent HOME; sleep 5
 a settings put global auto_time 0
 ms=$(( $(TZ=Europe/Istanbul date -d "tomorrow 20:00:05" +%s) * 1000 ))
@@ -74,9 +55,9 @@ flow $f/h8.yaml; sleep 12; shot 7-dokununca
 echo "ONDEKI: $(a dumpsys activity activities | grep -m1 topResumedActivity)"
 echo "KALAN BILDIRIM: $(a dumpsys notification | grep -c "NotificationRecord.*$app")"
 echo "ERTESI GUN YENIDEN KURULAN:"; alarms
-flow $f/h7.yaml; sleep 3; shot 8-kapali; echo "KAPATINCA ALARMLAR:"; alarms; echo "(son)"
-for l in az-AZ ar-EG en-GB; do
-  a cmd locale set-app-locales $app --locales $l; sleep 2; a am force-stop $app
-  a am start -a android.intent.action.VIEW -d "anla-ezberle-quiz://settings/notifications" $app >/dev/null; sleep 14; shot 9-$l
+a pm revoke $app android.permission.POST_NOTIFICATIONS; sleep 2; a am force-stop $app
+a monkey -p $app 1 >/dev/null; sleep 20; echo "TELEFONDAN KAPATINCA ALARMLAR:"; alarms; echo "(son)"
+for d in 1080x2220:420 720x1280:320 1080x2340:420; do
+  a wm size ${d%%:*}; a wm density ${d##*:}; sleep 2; a am force-stop $app; a monkey -p $app 1 >/dev/null; sleep 20; shot ana-${d%%:*}
 done
 exit 0
