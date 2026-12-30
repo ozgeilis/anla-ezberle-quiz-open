@@ -24,3 +24,7 @@ test("shorter phones get smaller rows", () => {
   // Heights left for Home by a 548, a 592 and an 814 point tall window.
   assert.deepEqual([483, 527, 749].map(homeSize), ["small", "medium", "large"]);
 });
+test("Home asks for no ad that nobody will see", () => {
+  assert.doesNotMatch(read("HomeScreen"), /AdBanner/);
+  assert.match(read("ExtraQuest"), /if \(!done && played\) ads\.prepareReward/);
+});
