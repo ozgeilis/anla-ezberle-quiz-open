@@ -18,6 +18,8 @@ a pm grant $app android.permission.POST_NOTIFICATIONS
 adb logcat -c
 flow $f/ilk.yaml; sleep 5; shot 1-ilk-tur
 echo "== ILK TUR"; events
+printf 'appId: com.kovynelstudio.anlaezberle\n---\n- tapOn: "Allow|İzin ver"\n- waitForAnimationToEnd:\n    timeout: 5000\n' > $f/izin.yaml
+flow $f/izin.yaml; sleep 4
 a input keyevent HOME; sleep 8
 a dumpsys alarm | grep -c "$app"
 a am kill $app; sleep 2; echo "SUREC: $(a pidof $app)"
