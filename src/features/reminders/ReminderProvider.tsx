@@ -19,10 +19,12 @@ import {
 import { useLanguage } from "../../localization/LanguageProvider";
 import { reminderText } from "../../localization/reminder-presentation";
 import { useGameLibrary } from "../../storage/GameProvider";
+import { countEvent } from "../ads/measurement";
 import { profileSummary } from "../profile/summary";
 import {
   askReminderAccess,
   clearShownReminders,
+  onReminderOpened,
   reminderAccess,
   remindersSupported,
   replaceReminders,
@@ -75,6 +77,7 @@ export function ReminderProvider({ children }: React.PropsWithChildren) {
       subscription.remove();
     };
   }, []);
+  useEffect(() => onReminderOpened(() => countEvent("reminder_opened")), []);
   const active = access === "granted";
   const channel = t("reminders.title");
   const queue = useRef(Promise.resolve());

@@ -1,0 +1,20 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.kovynelstudio.measurement'
+version = '1.0.0'
+
+android {
+  namespace "com.kovynelstudio.measurement"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+}
+
+dependencies {
+  // Same Firebase generation as the firebase-messaging of expo-notifications.
+  implementation 'com.google.firebase:firebase-analytics:23.0.0'
+}

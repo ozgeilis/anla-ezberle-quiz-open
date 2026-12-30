@@ -62,3 +62,21 @@ export async function clearShownReminders() {
     ids.map((id) => Notifications.dismissNotificationAsync(id)),
   );
 }
+/** Calls back once for every reminder whose tap brought the player here. */
+export function onReminderOpened(opened: () => void) {
+  const seen = new Set<string>();
+  const look = (response: Notifications.NotificationResponse | null) => {
+    if (!response) return;
+    const { request, date } = response.notification;
+    const tap = `${request.identifier}:${date}`;
+    if (!ids.includes(request.identifier) || seen.has(tap)) return;
+    seen.add(tap);
+    opened();
+  };
+  const listener = Notifications.addNotificationResponseReceivedListener(look);
+  // The tap that started the app may be older than this listener.
+  void Notifications.getLastNotificationResponseAsync()
+    .then(look)
+    .catch(() => undefined);
+  return () => listener.remove();
+}

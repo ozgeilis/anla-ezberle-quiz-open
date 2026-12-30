@@ -34,6 +34,7 @@ import { StorageNotice } from "../components/ui";
 import * as SplashScreen from "expo-splash-screen";
 import { StudioIntro } from "../branding/StudioIntro";
 import { AdProvider } from "../features/ads/AdProvider";
+import { RoundCounter } from "../features/ads/RoundCounter";
 
 if (Platform.OS !== "web")
   void SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -112,6 +113,7 @@ function AppShell({
           <GameAudioEvents />
           <ProgressOwner />
           <SoloSync />
+          <RoundCounter />
           <Stack
             screenOptions={{
               headerShown: false,

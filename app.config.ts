@@ -100,7 +100,7 @@ export default function ({ config }: ConfigContext): ExpoConfig {
         ...config.ios?.infoPlist,
         CFBundleDisplayName: config.name!,
         ITSAppUsesNonExemptEncryption: false,
-        // Install counting starts only from InstallMeasurement, after consent,
+        // Counting starts only from InstallMeasurement, after consent,
         // and neither watches screens nor touches links and notifications.
         FIREBASE_ANALYTICS_COLLECTION_ENABLED: false,
         FirebaseAutomaticScreenReportingEnabled: false,
