@@ -73,13 +73,16 @@ export const resultMessages = {
     "result.share": "Paylaş",
     "result.ranking": "Sıralamaya Bak",
     "result.challenge": "Arkadaşına Meydan Oku",
+    "result.card.points": "{score} puan",
+    "result.card.label": "{total} soruda {correct} doğru, {score} puan",
+    "result.card.stage": "Bölüm {stage} tamam!",
+    "result.card.title": "Skorum",
+    "result.card.dare": "Sen kaç yaparsın?",
     "result.share.title": "Skorunu paylaş",
     "result.share.detail":
       "Yalnızca bu skor, doğru sayısı ve süre paylaşılır. Profil adı ve diğer oyunların eklenmez.",
     "result.share.copy": "Skoru kopyala",
-    "result.share.open": "Paylaşımı aç",
     "result.share.copied": "Skor bilgisi panoya kopyalandı.",
-    "result.share.opened": "Paylaşım penceresi açıldı.",
     "result.share.failed":
       "Paylaşım tamamlanamadı. Aşağıdaki metni seçip kopyalayabilirsin.",
     "result.share.message":
@@ -169,13 +172,16 @@ export const resultMessages = {
     "result.share": "Share",
     "result.ranking": "View Rankings",
     "result.challenge": "Challenge a Friend",
+    "result.card.points": "{score} points",
+    "result.card.label": "{correct} of {total} correct, {score} points",
+    "result.card.stage": "Stage {stage} cleared!",
+    "result.card.title": "My score",
+    "result.card.dare": "Can you beat it?",
     "result.share.title": "Share your score",
     "result.share.detail":
       "Only this score, correct-answer count and time are shared. Your profile name and other games are not included.",
     "result.share.copy": "Copy score",
-    "result.share.open": "Open sharing",
     "result.share.copied": "Score copied to the clipboard.",
-    "result.share.opened": "The sharing window opened.",
     "result.share.failed":
       "Sharing could not be completed. You can select and copy the text below.",
     "result.share.message":

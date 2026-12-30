@@ -249,13 +249,16 @@ export const arabicMessages: Partial<Record<MessageKey, string>> = {
   "result.share": "شارك",
   "result.ranking": "اعرض الترتيب",
   "result.challenge": "تحدَّ صديقًا",
+  "result.card.points": "{score} نقطة",
+  "result.card.label": "{correct} من {total} إجابات صحيحة، {score} نقطة",
+  "result.card.stage": "اجتزتُ المرحلة {stage}!",
+  "result.card.title": "نتيجتي",
+  "result.card.dare": "كم نقطة ستجمع أنت؟",
   "result.share.title": "شارك نتيجتك",
   "result.share.detail":
     "تُشارَك هذه النتيجة وعدد الإجابات الصحيحة والوقت فقط، دون اسمك أو ألعابك الأخرى.",
   "result.share.copy": "انسخ النتيجة",
-  "result.share.open": "افتح المشاركة",
   "result.share.copied": "نُسخت النتيجة.",
-  "result.share.opened": "فُتحت نافذة المشاركة.",
   "result.share.failed": "تعذّرت المشاركة. يمكنك تحديد النص أدناه ونسخه.",
   "result.share.message":
     "حصلت على {score} نقطة في {app}! {correct}/{total} إجابات صحيحة · {time}. اختبر معرفتك وتعلّم وتقدّم!",

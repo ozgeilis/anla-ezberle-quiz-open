@@ -1,7 +1,8 @@
 {
   "ios": {
     "CFBundleDisplayName": "İslami Quiz",
-    "NSUserTrackingUsageDescription": "İzninizle cihaz tanımlayıcıları reklamların sunulması ve ölçülmesi için Google ile paylaşılır. İzin vermeden oyuna devam edebilirsiniz."
+    "NSUserTrackingUsageDescription": "İzninizle cihaz tanımlayıcıları reklamların sunulması ve ölçülmesi için Google ile paylaşılır. İzin vermeden oyuna devam edebilirsiniz.",
+    "NSPhotoLibraryAddUsageDescription": "Paylaştığınız skor resmini Fotoğraflar'a kaydetmek için kullanılır."
   },
   "android": {
     "app_name": "İslami Quiz"

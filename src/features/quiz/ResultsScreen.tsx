@@ -7,8 +7,8 @@ import {
 } from "../../localization/result-presentation";
 import { leaveResults } from "../ads/roundCompletion";
 import { useSound } from "../audio/SoundProvider";
-import React, { useEffect, useState } from "react";
-import { Platform, Share, View } from "react-native";
+import React, { useEffect, useRef, useState, type ComponentRef } from "react";
+import { Platform, Share, View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
 import { Button, Chip, Dialog, TextAction, Txt } from "../../components/ui";
 import { canRescue } from "../../domain/journey/rescue";
@@ -16,6 +16,8 @@ import { NotificationPermission } from "../reminders/NotificationPermission";
 import { LastChanceCard } from "../journey/LastChanceCard";
 import { LevelUpCard } from "../results/LevelUpCard";
 import { ResultExperience } from "../results/ResultExperience";
+import { ShareCard } from "../results/ShareCard";
+import { shareImage } from "../results/shareImage";
 import { formatTime, stats } from "../../domain/game/engine";
 import { getLevelProgress } from "../../domain/scoring/levels";
 import { progress } from "../../domain/scoring/progress";
@@ -24,7 +26,10 @@ import { useTheme } from "../../theme/tokens";
 import { useAds } from "../ads/AdProvider";
 
 export function ResultsScreen() {
-  const { language, t } = useLanguage();
+  const { language, locale, t } = useLanguage();
+  const { width } = useWindowDimensions();
+  const card = useRef<ComponentRef<typeof View>>(null);
+  const [sharing, setSharing] = useState(false);
   const router = useRouter();
   const { data, result, start, saving, saveResult } = useGame();
   const { play } = useSound();
@@ -117,18 +122,26 @@ export function ResultsScreen() {
       ads.roundEndPlacement,
     );
   const doShare = async () => {
+    if (sharing) return;
+    setSharing(true);
+    setShareMessage("");
     try {
       if (Platform.OS === "web") {
         await navigator.clipboard.writeText(message);
         setShareMessage("Skor bilgisi panoya kopyalandı.");
       } else {
-        await Share.share({ message });
-        setShareMessage("Paylaşım penceresi açıldı.");
+        const shown = await shareImage(card, t("result.share.title")).catch(
+          () => false,
+        );
+        // Without the picture the words still arrive.
+        if (!shown) await Share.share({ message });
       }
     } catch {
       setShareMessage(
         "Paylaşım tamamlanamadı. Aşağıdaki metni seçip kopyalayabilirsin.",
       );
+    } finally {
+      setSharing(false);
     }
   };
   return (
@@ -155,6 +168,7 @@ export function ResultsScreen() {
               }
         }
         onHome={home}
+        onShare={() => setShareOpen(true)}
       >
         {result.journey && saved && !saving && canRescue(result) && (
           <LastChanceCard />
@@ -282,17 +296,34 @@ export function ResultsScreen() {
         title={t("result.share.title")}
         onClose={() => setShareOpen(false)}
       >
-        <Txt selectable>{message}</Txt>
+        <View
+          style={{ alignItems: "center", borderRadius: 18, overflow: "hidden" }}
+        >
+          <ShareCard
+            ref={card}
+            width={Math.min(360, width - 72)}
+            correct={summary.correct}
+            total={total}
+            score={summary.score.toLocaleString(locale)}
+            time={formatTime(summary.seconds)}
+            stage={result.journey?.stage}
+            stars={result.journey ? journeyGameStars(result) : 0}
+            isRecord={isRecord}
+          />
+        </View>
+        {/* The picture says it all; the words are there when it cannot go. */}
+        {(Platform.OS === "web" || !!shareMessage) && (
+          <Txt selectable>{message}</Txt>
+        )}
         <Txt size={12} color={theme.muted}>
           {t("result.share.detail")}
         </Txt>
         <Button
           title={
-            Platform.OS === "web"
-              ? t("result.share.copy")
-              : t("result.share.open")
+            Platform.OS === "web" ? t("result.share.copy") : t("result.share")
           }
           icon="share-2"
+          disabled={sharing}
           onPress={() => void doShare()}
         />
         {!!shareMessage && (
