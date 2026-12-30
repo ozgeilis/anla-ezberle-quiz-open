@@ -1,0 +1,69 @@
+Running on magaza
+ > Flow paylas
+Launch app "com.kovynelstudio.anlaezberle"... COMPLETED
+Wait for animation to end within 9000 ms... COMPLETED
+Open anla-ezberle-quiz:///journey... COMPLETED
+Wait for animation to end within 6000 ms... COMPLETED
+Assert that "Başla.?" is visible... COMPLETED
+Tap on "Başla.?"... COMPLETED
+Assert that "Müslümanların kutsal kitabı hangisidir\?.?" is visible... COMPLETED
+Tap on "[A-D]\. Kur'an.?.*"... COMPLETED
+Assert that "Son peygamber kimdir\?.?" is visible... COMPLETED
+Tap on "[A-D]\. Hz\. Muhammed.?.*"... COMPLETED
+Assert that "Müslümanların günde beş vakit kıldığı ibadet hangisidir\?.?" is visible... COMPLETED
+Tap on "[A-D]\. Namaz.?.*"... COMPLETED
+Assert that "Orucu açmak için akşam yenen yemeğe ne denir\?.?" is visible... COMPLETED
+Tap on "[A-D]\. İftar.?.*"... COMPLETED
+Assert that "Kâbe'nin bulunduğu ülke hangisidir\?.?" is visible... COMPLETED
+Tap on "[A-D]\. Suudi Arabistan.?.*"... COMPLETED
+Assert that "Camide ezanın okunduğu yüksek kuleye ne denir\?.?" is visible... COMPLETED
+Tap on "[A-D]\. Minare.?.*"... COMPLETED
+Assert that "İlk insan ve ilk peygamber kimdir\?.?" is visible... COMPLETED
+Tap on "[A-D]\. Hz\. Âdem.?.*"... COMPLETED
+Assert that "Kur'an hangi dilde indirilmiştir\?.?" is visible... COMPLETED
+Tap on "[A-D]\. Arapça.?.*"... COMPLETED
+Assert that "Kerbelâ Vak‘ası hicrî takvimin hangi ayında gerçekleşmiştir\?.?" is visible... COMPLETED
+Tap on "[A-D]\. Muharrem.?.*"... COMPLETED
+Assert that "Asr sûresinin adındaki 'asr' kelimesi hangi kavramı da ifade eder\?.?" is visible... COMPLETED
+Tap on "[A-D]\. Zaman.?.*"... COMPLETED
+Assert that "10 / 10.?" is visible... COMPLETED
+Wait for animation to end within 6000 ms... COMPLETED
+Tap on (Optional) "Allow|İzin ver|İzin Ver|Şimdi değil|Don.t Allow"... COMPLETED
+Scrolling UP until "Paylaş" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Paylaş"... COMPLETED
+Wait for animation to end within 4000 ms... COMPLETED
+Take screenshot sandik-paylas-1... COMPLETED
+Tap on "Paylaş.?", Index: 0... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Take screenshot sandik-paylas-2... COMPLETED
+ON EKRAN:     topResumedActivity=ActivityRecord{959abdb u0 com.android.intentresolver/.ChooserActivityLauncher t8}
+12-30 14:43:39.463  4273  4316 I ReactNativeJS: Running "main"
+12-30 14:43:40.664  1587  1587 I NearbySharing: SharingTileService destroyed [CONTEXT service_id=194 ]
+12-30 14:43:48.554  1089  4419 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.connecteddevice.audiosharing.AudioSharingPreferenceController
+12-30 14:43:48.562  1089  3476 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.connecteddevice.audiosharing.AudioSharingPreferenceController
+12-30 14:43:48.701  1089  3398 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.connecteddevice.audiosharing.AudioSharingPreferenceController
+12-30 14:44:07.584  1587  4897 I NearbySharing: onBindSlice failed since shareTargets is empty [CONTEXT service_id=194 ]
+12-30 14:44:07.603  1587  4897 I NearbySharing: Granted slice and uri permissions to com.samsung.android.app.nearbyshare.theme [CONTEXT service_id=194 ]
+12-30 14:44:07.610  1587  4897 I NearbySharing: Granted slice and uri permissions to android [CONTEXT service_id=194 ]
+12-30 14:44:07.614  1587  4897 I NearbySharing: Granted slice and uri permissions to com.google.android.apps.nbu.files [CONTEXT service_id=194 ]
+12-30 14:44:07.618  1587  4897 I NearbySharing: Granted slice and uri permissions to com.samsung.android.app.sharelive [CONTEXT service_id=194 ]
+12-30 14:44:07.643  1587  1587 I NearbySharing: SharingTileService created. [CONTEXT service_id=194 ]
+12-30 14:44:07.673  1246  1246 I NearbySharing: ReceiveSurfaceService started [CONTEXT service_id=194 ]
+12-30 14:44:07.683  1246  1246 I NearbySharing: SendSurfaceService started [CONTEXT service_id=194 ]
+12-30 14:44:07.686  1587  4897 I NearbySharing: Runtime state initialization complete. Sharing is enabled. [CONTEXT service_id=194 ]
+12-30 14:44:07.699  1246  1919 I NearbySharing: A new client has bound to the NearbySharingService ClientBridge for calling package com.google.android.gms and PID 1587 [CONTEXT service_id=194 ]
+12-30 14:44:13.252  1587  4898 I NearbySharing: onBindSlice failed since shareTargets is empty [CONTEXT service_id=194 ]
+12-30 14:44:13.253  1587  4898 I NearbySharing: Granted slice and uri permissions to com.samsung.android.app.nearbyshare.theme [CONTEXT service_id=194 ]
+12-30 14:44:13.255  1587  4898 I NearbySharing: Granted slice and uri permissions to android [CONTEXT service_id=194 ]
+12-30 14:44:13.256  1587  4898 I NearbySharing: Granted slice and uri permissions to com.google.android.apps.nbu.files [CONTEXT service_id=194 ]
+12-30 14:44:13.256  1587  4898 I NearbySharing: Granted slice and uri permissions to com.samsung.android.app.sharelive [CONTEXT service_id=194 ]
+grep: write error: Broken pipe
+DOSYA: islami-quiz-6339865797386543477.png
+total 900
+drwxr-xr-x 3 runner runner   4096 Dec 30 14:44 .
+drwxr-xr-x 7 runner runner   4096 Dec 30 14:43 ..
+drwxr-xr-x 3 runner runner   4096 Dec 30 14:43 gunluk
+-rw-r--r-- 1 runner runner 287377 Dec 30 14:44 kart.png
+-rw-r--r-- 1 runner runner   5150 Dec 30 14:44 rapor.txt
+-rw-r--r-- 1 runner runner 359183 Dec 30 14:44 sandik-paylas-1.png
+-rw-r--r-- 1 runner runner 248094 Dec 30 14:44 sandik-paylas-2.png
