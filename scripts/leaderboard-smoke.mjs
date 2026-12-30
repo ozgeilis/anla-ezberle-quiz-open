@@ -81,10 +81,11 @@ try {
         .click();
       await p.getByText("Kişisel skor geçmişin", { exact: true }).waitFor();
       await shot(p, `${mode}-${width}-personal`);
-      // Re-enter an already mounted ranking tab from Home; route params must win.
+      // A link to the personal section opens it, whatever was shown before.
       await p.getByRole("tab", { name: "Genel", exact: true }).click();
-      await p.getByRole("tab", { name: "Ana Sayfa", exact: true }).click();
-      await button(p, /^Son skor ve kişisel geçmiş/).click();
+      await p.goto(origin + "/ranking?section=personal", {
+        waitUntil: "networkidle",
+      });
       await p.getByText("Kişisel skor geçmişin", { exact: true }).waitFor();
       assert.equal(
         await p

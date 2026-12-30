@@ -96,22 +96,14 @@ try {
           await btn(p, dailyLabel)
             .getByText(String(f.dailyScore), { exact: true })
             .waitFor();
-        const score = btn(p, /^Son skor ve kişisel geçmiş/),
-          badges = btn(p, /^Kazanılan rozetler/);
-        await score
-          .getByText(f.lastScore === null ? "—" : String(f.lastScore), {
-            exact: true,
-          })
-          .waitFor();
-        await badges
-          .getByText(`${f.earned} / ${f.totalBadges}`, { exact: true })
-          .waitFor();
-        await badges.scrollIntoViewIfNeeded();
+        // Home stays calm: scores, badges and rules have their own screens.
+        for (const gone of [/Son skor/i, /rozet/i, /Nasıl oynanır/])
+          assert.equal(await btn(p, gone).count(), 0);
         await shot(p, id + "-cards");
         assert(!/\b1[.,]?500\s*soru/.test(await p.locator("body").innerText()));
         if (!baseline) {
           const cards = p.locator('[data-testid^="home-card-"]');
-          assert.equal(await cards.count(), 5);
+          assert.equal(await cards.count(), 2);
           const boxes = await cards.evaluateAll((items) =>
             items.map((e) => {
               const r = e.getBoundingClientRect();
@@ -125,8 +117,7 @@ try {
             "Home must fit without scrolling",
           );
           assert(Math.abs(boxes[0].width - boxes[1].width) < 1);
-          // Daily is an open row; social is an illustrated band.
-          assert(Math.abs(boxes[2].height - boxes[3].height) < 1);
+          assert(Math.abs(boxes[0].height - boxes[1].height) < 1);
           assert(
             boxes.every(
               (b) =>
@@ -136,8 +127,6 @@ try {
                 b.x + b.width <= width + 1,
             ),
           );
-          // The approved design deliberately uses an open daily row and
-          // a violet social band, while the paired statistics remain equal.
           assert.equal(await p.getByTestId("home-card-daily").count(), 1);
           assert.equal(await p.getByTestId("home-card-social").count(), 1);
           const primaryAction = await btn(
@@ -175,8 +164,6 @@ try {
     for (const [name, target] of [
       ["Yolculuğa Devam Et", "/journey"],
       ["Arkadaşlarınla Oyna", "/live"],
-      [/^Son skor ve kişisel geçmiş/, "/ranking?section=personal"],
-      [/^Kazanılan rozetler/, "/achievements"],
       ["Günün Yarışması, 10 soru ile başla", "/quiz"],
     ]) {
       await p.goto(origin, { waitUntil: "networkidle" });
@@ -200,7 +187,7 @@ try {
           t.style.lineHeight = parseFloat(s.lineHeight) * scale + "px";
         }
       }, scale);
-      await btn(p, /^Kazanılan rozetler/).scrollIntoViewIfNeeded();
+      await btn(p, "Arkadaşlarınla Oyna").scrollIntoViewIfNeeded();
       await shot(p, `text-stress-${scale}`);
       const clipped = await p
         .locator('[data-testid^="home-card-"] [dir="auto"]')
