@@ -99,12 +99,13 @@ export function HomeQuests({ today, room }: { today: string; room: HomeSize }) {
         style={{
           flexDirection: "row",
           borderRadius: 18,
-          paddingVertical: tight ? 6 : 10,
+          paddingVertical: tight ? 8 : 14,
+          paddingHorizontal: tight ? 0 : 4,
           backgroundColor: theme.card,
           boxShadow: theme.dark ? "none" : "0px 4px 12px rgba(40,60,110,0.12)",
         }}
       >
-        {quests.map((quest, index) => {
+        {quests.map((quest) => {
           const look = quest.activity
             ? {
                 icon: activityLook[quest.activity].icon,
@@ -127,12 +128,8 @@ export function HomeQuests({ today, room }: { today: string; room: HomeSize }) {
               style={{
                 flex: 1,
                 minWidth: 0,
-                flexDirection: "row",
               }}
             >
-              {index > 0 && (
-                <View style={{ width: 1, backgroundColor: theme.border }} />
-              )}
               <Tap
                 fill
                 label={`${full}. ${quest.value} / ${quest.target}`}

@@ -21,9 +21,9 @@ export function HomeWays({
     { start } = useGameLibrary(),
     router = useRouter();
   const day = useRamadanDay();
-  const dot = { small: 8, medium: 10, large: 12 }[room];
+  const dot = { small: 9, medium: 11, large: 14 }[room];
   return (
-    <View style={{ flexDirection: "row", gap: 8 }}>
+    <View style={{ flexDirection: "row", gap: room === "large" ? 12 : 9 }}>
       <HomeTile
         testID="meclis-card"
         room={room}

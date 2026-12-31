@@ -37,9 +37,9 @@ export function HomeTile({
       : 10
     : width < 350
       ? 11
-      : { small: 11, medium: 12, large: 13 }[room];
+      : { small: 12, medium: 13, large: 14 }[room];
   const look = homeButton[tone],
-    size = { small: 26, medium: 32, large: 42 }[room];
+    size = { small: 28, medium: 36, large: 48 }[room];
   return (
     <View
       testID={testID}
@@ -63,9 +63,9 @@ export function HomeTile({
           colors={look.fill}
           style={{
             flex: 1,
-            minHeight: { small: 54, medium: 66, large: 88 }[room],
+            minHeight: { small: 64, medium: 82, large: 112 }[room],
             paddingVertical: { small: 3, medium: 5, large: 8 }[room],
-            paddingHorizontal: crowded ? 2 : 4,
+            paddingHorizontal: crowded ? 2 : room === "large" ? 8 : 4,
             gap: room === "large" ? 6 : 3,
             alignItems: "center",
             justifyContent: "center",

@@ -1,122 +1,85 @@
 import { useRouter } from "expo-router";
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { View } from "react-native";
-import { Button, Icon, Tap, Txt } from "../../components/ui";
+import { Button, Txt } from "../../components/ui";
 import { JOURNEY_SIZE } from "../../domain/journey/catalog";
 import { waitingChest } from "../../domain/journey/chests";
 import { journeyProgress } from "../../domain/journey/progress";
-import { chapterOf } from "../../domain/journey/trail";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { useGameLibrary } from "../../storage/GameProvider";
 import { useTheme } from "../../theme/tokens";
-import { HomeMap } from "./HomeMap";
+import { JourneyArt } from "../journey/JourneyArt";
 import type { HomeSize } from "./size";
 
-/** The heart of Home: it takes whatever height the other rows leave. */
+/**
+ * The way back into the journey. Height the other rows leave over becomes
+ * empty space around it: the picture stops growing at its largest size.
+ */
 export function HomeJourney({ room }: { room: HomeSize }) {
   const { data } = useGameLibrary(),
     { t } = useLanguage(),
     theme = useTheme(),
     router = useRouter();
-  const [box, setBox] = useState({ width: 0, height: 0 });
-  const tight = room !== "large";
   const p = useMemo(() => journeyProgress(data.games), [data.games]);
-  const chest = waitingChest(data, p) !== null;
-  const region = t(`journey.chapter.${chapterOf(p.unlocked) as 1}`);
-  const line = chest
-    ? t("chest.waiting")
-    : t("journey.of", { stage: p.unlocked, total: JOURNEY_SIZE });
-  const open = () => router.push("/journey");
   return (
-    <View testID="journey-summary" style={{ flex: 1, gap: tight ? 7 : 10 }}>
+    <View
+      testID="journey-summary"
+      style={{
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
+        gap: { small: 6, medium: 9, large: 14 }[room],
+      }}
+    >
+      {/* Laid over its box, so the picture never asks for height itself. */}
       <View
         style={{
           flex: 1,
-          minHeight: room === "small" ? 96 : 130,
-          borderRadius: 24,
-          boxShadow: theme.dark
-            ? "0px 6px 16px rgba(0,0,0,0.35)"
-            : "0px 6px 16px rgba(40,60,110,0.2)",
+          alignSelf: "stretch",
+          // The picture carries its own empty margin below.
+          marginBottom: room === "large" ? -10 : -6,
+          minHeight: room === "small" ? 60 : 90,
+          maxHeight: { small: 112, medium: 136, large: 164 }[room],
         }}
       >
-        <Tap
-          fill
-          label={`${region}, ${line}`}
-          onPress={open}
-          style={{
-            flex: 1,
-            borderRadius: 24,
-            overflow: "hidden",
-            borderWidth: 3,
-            borderColor: "#FFFFFF",
-            backgroundColor: "#7CC957",
-          }}
+        <JourneyArt
+          style={{ position: "absolute", width: "100%", height: "100%" }}
+        />
+      </View>
+      <View style={{ alignItems: "center", gap: 2 }}>
+        <Txt
+          size={{ small: 16, medium: 18, large: 20 }[room]}
+          face="display"
+          weight="bold"
+          maxFontSizeMultiplier={1.2}
+          accessibilityRole="header"
+          style={{ textAlign: "center" }}
         >
-          <View
-            onLayout={({ nativeEvent: { layout } }) =>
-              setBox({ width: layout.width, height: layout.height })
-            }
-            style={{ flex: 1 }}
-          >
-            {box.width > 0 && (
-              <HomeMap
-                width={box.width}
-                height={box.height}
-                data={data}
-                progress={p}
-              />
-            )}
-            {/* A row puts the sign on the reading side in every language. */}
-            <View style={{ flexDirection: "row", padding: 8 }}>
-              <View
-                style={{
-                  maxWidth: "80%",
-                  paddingHorizontal: 12,
-                  paddingVertical: tight ? 4 : 6,
-                  borderRadius: 16,
-                  backgroundColor: "#1B2054",
-                }}
-              >
-                <Txt
-                  size={tight ? 15 : 18}
-                  face="display"
-                  weight="bold"
-                  color="#FFFFFF"
-                  maxFontSizeMultiplier={1.2}
-                  numberOfLines={1}
-                  accessibilityRole="header"
-                >
-                  {region}
-                </Txt>
-                <View
-                  style={{ flexDirection: "row", alignItems: "center", gap: 5 }}
-                >
-                  {chest && <Icon name="gift" size={13} color="#FFD23F" />}
-                  <Txt
-                    size={tight ? 12 : 14}
-                    weight="bold"
-                    color="#FFD23F"
-                    maxFontSizeMultiplier={1.2}
-                    numberOfLines={1}
-                    style={{ flexShrink: 1 }}
-                  >
-                    {line}
-                  </Txt>
-                </View>
-              </View>
-            </View>
-          </View>
-        </Tap>
+          {t(p.completed ? "journey.hero" : "journey.begin")}
+        </Txt>
+        <Txt
+          size={room === "large" ? 15 : 13}
+          color={theme.accent}
+          weight="bold"
+          maxFontSizeMultiplier={1.2}
+          style={{ textAlign: "center" }}
+        >
+          {waitingChest(data, p)
+            ? t("chest.waiting")
+            : t("journey.of", { stage: p.unlocked, total: JOURNEY_SIZE })}
+        </Txt>
       </View>
       <Button
         title={t("journey.continue")}
         trailing="arrow-right"
         variant="coral"
+        compact={room === "small"}
         style={{
-          minHeight: { small: 48, medium: 56, large: 62 }[room],
+          minHeight: 48,
+          minWidth: 230,
           justifyContent: "center",
         }}
-        onPress={open}
+        onPress={() => router.push("/journey")}
       />
     </View>
   );

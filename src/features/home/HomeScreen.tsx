@@ -13,7 +13,7 @@ import { homeSize } from "./size";
 /** The line with the app name needs this height. */
 const NAME_FROM = 600;
 /**
- * Everything on one screen: the journey fills what the fixed rows leave over.
+ * Everything on one screen: the journey takes what the fixed rows leave over.
  * It only scrolls when the phone's own text size makes the rows outgrow it.
  */
 export function HomeScreen() {
@@ -40,10 +40,10 @@ export function HomeScreen() {
           width: "100%",
           maxWidth: 760,
           alignSelf: "center",
-          paddingHorizontal: 16,
+          paddingHorizontal: room === "large" ? 20 : 16,
           paddingTop: room === "small" ? 2 : 8,
-          paddingBottom: room === "small" ? 4 : 8,
-          gap: { small: 5, medium: 7, large: 10 }[room],
+          paddingBottom: { small: 6, medium: 12, large: 18 }[room],
+          gap: { small: 9, medium: 13, large: 20 }[room],
         }}
       >
         {height > 0 && (

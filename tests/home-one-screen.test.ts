@@ -20,10 +20,8 @@ test("every other way in is still on Home", () => {
   assert.match(read("HomeScreen"), /<HomeQuests/);
   assert.match(read("HomeQuests"), /<ExtraQuest/);
 });
-test("the window on Home shows the player's real place on the map", () => {
-  assert.match(read("HomeJourney"), /<HomeMap[\s\S]*progress=\{p\}/);
-  assert.match(read("HomeMap"), /stageStop\(p\.unlocked\)/);
-  assert.match(read("HomeMap"), /direction: "ltr"/);
+test("the journey picture stays small and leaves the rest empty", () => {
+  assert.match(read("HomeJourney"), /maxHeight: [\s\S]*<JourneyArt/);
 });
 test("game buttons are solid and readable", () => {
   const channel = (hex: string, at: number) => {
