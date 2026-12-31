@@ -65,7 +65,11 @@ export function HomeTile({
             flex: 1,
             minHeight: { small: 64, medium: 82, large: 112 }[room],
             paddingVertical: { small: 3, medium: 5, large: 8 }[room],
-            paddingHorizontal: crowded ? 2 : room === "large" ? 8 : 4,
+            paddingHorizontal: crowded
+              ? 2
+              : room === "large" && width >= 360
+                ? 8
+                : 4,
             gap: room === "large" ? 6 : 3,
             alignItems: "center",
             justifyContent: "center",

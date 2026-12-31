@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ScrollView } from "react-native";
+import { ScrollView, useWindowDimensions } from "react-native";
 import { dateKey } from "../../domain/game/engine";
 import { useGameLibrary } from "../../storage/GameProvider";
 import { premiumPalette, useTheme } from "../../theme/tokens";
@@ -25,7 +25,8 @@ export function HomeScreen() {
     const tick = setInterval(() => setToday(dateKey()), 30_000);
     return () => clearInterval(tick);
   }, []);
-  const room = homeSize(height);
+  const room = homeSize(height),
+    wide = useWindowDimensions().width >= 360;
   return (
     <>
       <ScrollView
@@ -40,7 +41,7 @@ export function HomeScreen() {
           width: "100%",
           maxWidth: 760,
           alignSelf: "center",
-          paddingHorizontal: room === "large" ? 20 : 16,
+          paddingHorizontal: room === "large" && wide ? 20 : 16,
           paddingTop: room === "small" ? 2 : 8,
           paddingBottom: { small: 6, medium: 12, large: 18 }[room],
           gap: { small: 9, medium: 13, large: 20 }[room],

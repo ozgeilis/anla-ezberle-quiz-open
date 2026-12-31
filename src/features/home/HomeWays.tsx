@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import React from "react";
-import { View } from "react-native";
+import { useWindowDimensions, View } from "react-native";
 import { stats, type GameRecord } from "../../domain/game/engine";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { useGameLibrary } from "../../storage/GameProvider";
@@ -20,10 +20,13 @@ export function HomeWays({
   const { t } = useLanguage(),
     { start } = useGameLibrary(),
     router = useRouter();
-  const day = useRamadanDay();
+  const day = useRamadanDay(),
+    wide = useWindowDimensions().width >= 360;
   const dot = { small: 9, medium: 11, large: 14 }[room];
   return (
-    <View style={{ flexDirection: "row", gap: room === "large" ? 12 : 9 }}>
+    <View
+      style={{ flexDirection: "row", gap: room === "large" && wide ? 12 : 8 }}
+    >
       <HomeTile
         testID="meclis-card"
         room={room}
