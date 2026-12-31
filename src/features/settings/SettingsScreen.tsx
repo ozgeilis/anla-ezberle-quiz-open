@@ -249,8 +249,7 @@ function SettingsContent({
               color="pink"
               title={sectionTitle("sound")}
               value={translate(
-                sound.preferences.effectsEnabled ||
-                  sound.preferences.musicEnabled
+                sound.preferences.effectsEnabled
                   ? "settings.value.on"
                   : "settings.value.off",
               )}

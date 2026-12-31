@@ -185,23 +185,6 @@ export function SoundSettings() {
   };
   return (
     <>
-      <SettingsGroup title={tr("sound.music")}>
-        <SwitchRow
-          icon="music"
-          color="violet"
-          title={tr("sound.music")}
-          value={p.musicEnabled}
-          disabled={disabled}
-          onChange={(musicEnabled) => change({ musicEnabled })}
-        />
-        <VolumeRow
-          title={tr("sound.music.volume")}
-          color="violet"
-          value={p.musicVolume}
-          disabled={disabled}
-          onChange={(musicVolume) => change({ musicVolume })}
-        />
-      </SettingsGroup>
       <SettingsGroup
         title={tr("sound.effects")}
         footer={tr(Platform.OS === "web" ? "sound.web" : "sound.silent")}

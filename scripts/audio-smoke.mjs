@@ -99,10 +99,11 @@ try {
         fixture,
         theme,
         preferences: {
+          // Written by the version that still had music.
           version: 3,
           effectsEnabled: true,
           effectsVolume: 0.5,
-          musicEnabled: false,
+          musicEnabled: true,
           musicVolume: 0.4,
         },
       });
@@ -125,11 +126,7 @@ try {
       );
       assert.equal(
         await p.getByRole("switch", { name: "Müzik", exact: true }).count(),
-        1,
-      );
-      assert.equal(
-        await p.getByRole("switch", { name: "Müzik", exact: true }).isChecked(),
-        false,
+        0,
       );
       await shot(p, `${theme}-${width}-settings`);
       await btn(p, "Efekti dene").click();
@@ -263,7 +260,7 @@ try {
         const beforeGame = await state(p);
         assert(
           beforeGame.starts.filter((x) => x.loop).length === 1,
-          "Only the question clock, with music disabled",
+          "Only the question clock, no music",
         );
         const marker = beforeGame.starts.length;
         for (let i = 0; i < 10; i++) {

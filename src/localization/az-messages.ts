@@ -603,9 +603,6 @@ export const azerbaijaniMessages: Partial<Record<MessageKey, string>> = {
   "common.cancel": "Ləğv Et",
   "common.close": "Pəncərəni bağla",
   "common.back": "Geri qayıt",
-  "sound.music": "Musiqi",
-  "sound.music.hint": "Oyun boyu arxada asta ney melodiyası səslənir.",
-  "sound.music.volume": "Musiqi Səviyyəsi",
   "sound.effects": "Səs Effektləri",
   "sound.hint":
     "Kiçik səslər, xoş kəşflər. Seçimlərin yalnız bu cihazda saxlanır.",
@@ -614,7 +611,7 @@ export const azerbaijaniMessages: Partial<Record<MessageKey, string>> = {
   "sound.saving": "Səs seçimin yadda saxlanır…",
   "sound.retry": "Səs ayarlarını yenidən oxu",
   "sound.background":
-    "Tətbiq arxa planda olanda musiqi, effektlər və vaxt səsi dayanır.",
+    "Tətbiq arxa planda olanda effektlər və vaxt səsi dayanır.",
   "sound.web":
     "Vebdə səs brauzerin icazə verdiyi toxunuşdan sonra başlayır; səssiz rejimdə davranış brauzerdən asılıdır.",
   "sound.silent": "Telefonun səssiz rejiminə əməl olunur.",
@@ -695,7 +692,7 @@ export const azerbaijaniMessages: Partial<Record<MessageKey, string>> = {
   "settings.profile.title": "Profil",
   "settings.profile.subtitle": "Profilini və avatarını dəyiş",
   "settings.sound.title": "Səs",
-  "settings.sound.subtitle": "Musiqini və səsləri tənzimlə",
+  "settings.sound.subtitle": "Səsləri tənzimlə",
   "settings.theme.title": "Mövzu",
   "settings.theme.subtitle": "Açıq, tünd və ya sistem mövzusunu seç",
   "settings.account.title": "Hesab",

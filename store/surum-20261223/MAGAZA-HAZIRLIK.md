@@ -78,7 +78,7 @@ Bu klasördeki hiçbir şey mağazaya gönderilmedi. Gönderim, imzalı derleme 
 
 - Son hak: düğme "Reklam İzle"; bir dokunuşla iki reklam art arda. Telefonda denenmedi.
 - Bulmacada boş kalan I/ı kutusu, hata haklarını gösteren daireler, Eşleştir ve Sırala düzeltmeleri.
-- Ney müziği ve Ayarlar'da ayrı anahtarı; süre sesi tek düzenli kayıt. Tarayıcıda denendi, telefonda denenmedi.
+- Arka plan müziği yok (ney 31 Aralık 2026'da kaldırıldı); süre sesi tek düzenli kayıt. Tarayıcıda denendi, telefonda denenmedi.
 - Azerice: arayüz, 100 bölüm, bulmacalar, kategori soruları. 3.000 çevrimiçi sorunun tamamı ve cihazdaki bankanın 2 soru dışında tümü Azerice. Çeviriyi ana dili Azerice olan biri okumadı.
 - Bildirimler Azerice: `20261226172321_push_azerbaijani_language.sql` ve `push-dispatch` 26 Aralık 2026 onayıyla canlıya kuruldu.
 - Arapça: arayüz, 100 bölüm, bulmacalar ve oyunda çıkan bütün sorular hazır; 27 Aralık 2026’da uygulamada açıldı (Ayarlar > Dil ve Arapça telefonlar). Mağaza sürümünde henüz yok. Kaldırılmış 205 eski soru yeni oyunlarda çıkmadığı için çevrilmedi. Ana dili Arapça olan biri okumadı.

@@ -112,7 +112,6 @@ function harness(web = false) {
 test("audio preferences preserve explicit mute, validate values and do not share the game store", () => {
   assert.deepEqual(parseSoundPreferences(null), defaults);
   assert.equal(defaults.effectsEnabled, true);
-  assert.equal(defaults.musicEnabled, true);
   assert.equal(defaults.effectsVolume, 0.5);
   assert.deepEqual(
     parseSoundPreferences(
@@ -124,14 +123,20 @@ test("audio preferences preserve explicit mute, validate values and do not share
         musicVolume: 0.7,
       }),
     ),
-    // A player who had silenced the game is not surprised by music.
-    {
-      version: 3,
-      effectsEnabled: false,
-      effectsVolume: 0.3,
-      musicEnabled: false,
-      musicVolume: 0.4,
-    },
+    { version: 2, effectsEnabled: false, effectsVolume: 0.3 },
+  );
+  // Phones updated from the version with music keep their effect choices.
+  assert.deepEqual(
+    parseSoundPreferences(
+      JSON.stringify({
+        version: 3,
+        effectsEnabled: true,
+        effectsVolume: 0.7,
+        musicEnabled: true,
+        musicVolume: 0.4,
+      }),
+    ),
+    { version: 2, effectsEnabled: true, effectsVolume: 0.7 },
   );
   assert.deepEqual(
     parseSoundPreferences(
@@ -146,8 +151,6 @@ test("audio preferences preserve explicit mute, validate values and do not share
     JSON.stringify({ ...defaults, effectsVolume: 2 }),
     JSON.stringify({ ...defaults, effectsEnabled: "true" }),
     JSON.stringify({ ...defaults, version: 4 }),
-    JSON.stringify({ ...defaults, musicVolume: 3 }),
-    JSON.stringify({ ...defaults, musicEnabled: undefined }),
   ])
     assert.throws(() => parseSoundPreferences(raw));
 });
@@ -434,7 +437,7 @@ test("ad interruption silences active and queued effects without resuming old au
 test("the clock runs as one steady track, whatever else plays", async () => {
   const h = harness();
   await h.engine.prepare();
-  h.engine.configure({ ...defaults, musicEnabled: false });
+  h.engine.configure(defaults);
   h.engine.setRoute("/quiz");
   for (let second = 0; second < 20; second++) {
     h.engine.setTicking(true);
@@ -452,31 +455,26 @@ test("the clock runs as one steady track, whatever else plays", async () => {
   assert.equal(h.players.get("ticking")!.playing, false, "effects are off");
   h.engine.dispose();
 });
-test("music has a switch of its own, steps back in rounds and stops for ads", async () => {
+test("the game has no background music; the clock stops for ads and in the background", async () => {
   const h = harness();
   await h.engine.prepare();
-  assert.equal(h.loops.length, 0, "nothing plays before preferences are read");
   h.engine.configure(defaults);
-  h.engine.setRoute("/");
-  const ney = h.players.get("ney")!;
-  assert.equal(ney.playing, true);
-  const menu = ney.volume;
-  h.engine.setRoute("/quiz");
-  assert(ney.volume < menu / 2 && ney.playing);
+  for (const route of ["/", "/journey", "/quiz", "/results"])
+    h.engine.setRoute(route);
+  assert.deepEqual(h.loops, [], "nothing plays by itself");
+  h.engine.setTicking(true);
+  const clock = h.players.get("ticking")!;
+  assert.equal(clock.playing, true);
   h.engine.setInterrupted(true);
-  assert.equal(ney.playing, false);
+  assert.equal(clock.playing, false);
   h.engine.setInterrupted(false);
-  assert.equal(ney.playing, true);
+  assert.equal(clock.playing, true);
   h.engine.setActive(false);
-  assert.equal(ney.playing, false);
+  assert.equal(clock.playing, false);
   h.engine.setActive(true);
-  h.engine.configure({ ...defaults, musicEnabled: false });
-  assert.equal(ney.playing, false);
-  assert(h.engine.play("correct", "still-heard"), "effects stay on");
-  h.engine.configure({ ...defaults, effectsEnabled: false });
-  assert.equal(ney.playing, true, "music without effects");
+  assert.equal(clock.playing, true);
   h.engine.dispose();
-  assert.equal(ney.playing, false);
+  assert.equal(clock.playing, false);
 });
 test("the long tracks match the manifest and stay small", () => {
   const { tracks } = JSON.parse(
@@ -485,6 +483,7 @@ test("the long tracks match the manifest and stay small", () => {
       "utf8",
     ),
   );
+  assert.deepEqual(Object.keys(tracks), ["ticking"]);
   for (const [name, item] of Object.entries(tracks) as [
     string,
     { sha256: string; bytes: number; duration: number },
