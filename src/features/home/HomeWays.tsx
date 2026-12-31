@@ -21,7 +21,7 @@ export function HomeWays({
     { start } = useGameLibrary(),
     router = useRouter();
   const day = useRamadanDay(),
-    wide = useWindowDimensions().width >= 360;
+    wide = useWindowDimensions().width >= 410;
   const dot = { small: 9, medium: 11, large: 14 }[room];
   return (
     <View

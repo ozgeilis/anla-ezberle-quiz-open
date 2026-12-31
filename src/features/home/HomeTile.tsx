@@ -37,7 +37,7 @@ export function HomeTile({
       : 10
     : width < 350
       ? 11
-      : { small: 12, medium: 13, large: 14 }[room];
+      : { small: 12, medium: 13, large: width < 410 ? 13 : 14 }[room];
   const look = homeButton[tone],
     size = { small: 28, medium: 36, large: 48 }[room];
   return (
@@ -67,7 +67,7 @@ export function HomeTile({
             paddingVertical: { small: 3, medium: 5, large: 8 }[room],
             paddingHorizontal: crowded
               ? 2
-              : room === "large" && width >= 360
+              : room === "large" && width >= 410
                 ? 8
                 : 4,
             gap: room === "large" ? 6 : 3,

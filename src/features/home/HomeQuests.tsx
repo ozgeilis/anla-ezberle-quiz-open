@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import React, { useMemo } from "react";
-import { View } from "react-native";
+import { useWindowDimensions, View } from "react-native";
 import { Icon, Tap, Txt, type IconName } from "../../components/ui";
 import {
   dailyQuests,
@@ -30,6 +30,7 @@ export function HomeQuests({ today, room }: { today: string; room: HomeSize }) {
     theme = useTheme();
   // Noon keeps the calendar day whatever the phone's own time zone is.
   const tight = room !== "large";
+  const narrow = useWindowDimensions().width < 410 || tight;
   const day = questDay(Date.parse(`${today}T09:00:00Z`));
   const quests = useMemo(() => dailyQuests(data.games, day), [data.games, day]);
   const complete = questsDone(quests);
@@ -100,7 +101,7 @@ export function HomeQuests({ today, room }: { today: string; room: HomeSize }) {
           flexDirection: "row",
           borderRadius: 18,
           paddingVertical: tight ? 8 : 14,
-          paddingHorizontal: tight ? 0 : 4,
+          paddingHorizontal: narrow ? 0 : 4,
           backgroundColor: theme.card,
           boxShadow: theme.dark ? "none" : "0px 4px 12px rgba(40,60,110,0.12)",
         }}
@@ -137,7 +138,7 @@ export function HomeQuests({ today, room }: { today: string; room: HomeSize }) {
                 style={{
                   flex: 1,
                   gap: tight ? 4 : 6,
-                  paddingHorizontal: tight ? 6 : 11,
+                  paddingHorizontal: narrow ? 6 : 11,
                 }}
               >
                 <View

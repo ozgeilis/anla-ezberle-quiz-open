@@ -26,7 +26,7 @@ export function HomeScreen() {
     return () => clearInterval(tick);
   }, []);
   const room = homeSize(height),
-    wide = useWindowDimensions().width >= 360;
+    wide = useWindowDimensions().width >= 410;
   return (
     <>
       <ScrollView
