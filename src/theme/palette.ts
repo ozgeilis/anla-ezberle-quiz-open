@@ -109,6 +109,34 @@ export const actionGradients = {
   violet: ["#7D5CFF", "#5231D6"],
   leaf: ["#18AE60", "#08873F"],
 } as const;
+/** Solid buttons on Home, the same in both themes; ink is AA on both stops. */
+export const homeButton = {
+  blue: {
+    fill: ["#256BE3", "#1657CC"],
+    edge: "#0D3F9C",
+    ink: "#FFFFFF",
+    symbol: "#1657CC",
+  },
+  gold: {
+    fill: ["#FFD95A", "#FFB91F"],
+    edge: "#D08A00",
+    ink: "#3B2100",
+    symbol: "#A85F00",
+  },
+  teal: {
+    fill: ["#07807B", "#006A66"],
+    edge: "#004C4A",
+    ink: "#FFFFFF",
+    symbol: "#00736F",
+  },
+  night: {
+    fill: ["#1C5C61", "#103E42"],
+    edge: "#08272A",
+    ink: "#FFE6A3",
+    symbol: "#103E42",
+  },
+} as const;
+export type HomeButtonTone = keyof typeof homeButton;
 /** Saturated tiles for the home actions; ink stays AA on its own fill. */
 export function homeTile(
   tone: "teal" | "coral" | "blue" | "violet" | "gold",

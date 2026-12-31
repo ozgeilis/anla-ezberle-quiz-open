@@ -40,9 +40,8 @@ export function RamadanCard({ room, day }: { room: HomeSize; day: number }) {
         testID="home-card-ramadan"
         room={room}
         crowded
-        tone="teal"
+        tone="night"
         icon="moon"
-        color="#103E42"
         title={label}
         label={`${label}: ${day + 1} / 30`}
         onPress={() => show(true)}

@@ -11,23 +11,18 @@ import {
 } from "../../domain/scoring/quests";
 import { useLanguage } from "../../localization/LanguageProvider";
 import { useGameLibrary } from "../../storage/GameProvider";
-import { homeTile } from "../../theme/palette";
 import { useTheme } from "../../theme/tokens";
 import type { HomeSize } from "./size";
 import { ExtraQuest } from "./ExtraQuest";
 import { activityLook } from "../journey/ActivityAnswer";
 
 const looks = {
-  stage: { icon: "flag", color: "#00827D", tone: "teal" },
-  correct: { icon: "zap", color: "#C77700", tone: "gold" },
+  stage: { icon: "flag", color: "#00827D" },
+  correct: { icon: "zap", color: "#C77700" },
 } as const;
-/** No two rows share a colour: puzzles borrow violet beside the teal stage row. */
-const gameLooks = {
-  word: { tone: "violet" },
-  blank: { tone: "coral" },
-  truefalse: { tone: "blue" },
-  puzzle: { tone: "violet", color: activityLook.word.color },
-} as const;
+/** Puzzles share the look of the letter stage. */
+const gameColor = (activity: NonNullable<Quest["activity"]>) =>
+  activityLook[activity === "puzzle" ? "word" : activity].color;
 export function HomeQuests({ today, room }: { today: string; room: HomeSize }) {
   const { t } = useLanguage(),
     { data, start } = useGameLibrary(),
@@ -99,12 +94,23 @@ export function HomeQuests({ today, room }: { today: string; room: HomeSize }) {
           </Txt>
         </View>
       </View>
-      <View style={{ flexDirection: "row", gap: 6 }}>
-        {quests.map((quest) => {
+      {/* One quiet card: goals to follow, not three more buttons. */}
+      <View
+        style={{
+          flexDirection: "row",
+          borderRadius: 18,
+          paddingVertical: tight ? 6 : 10,
+          backgroundColor: theme.card,
+          boxShadow: theme.dark ? "none" : "0px 4px 12px rgba(40,60,110,0.12)",
+        }}
+      >
+        {quests.map((quest, index) => {
           const look = quest.activity
-            ? { ...activityLook[quest.activity], ...gameLooks[quest.activity] }
+            ? {
+                icon: activityLook[quest.activity].icon,
+                color: gameColor(quest.activity),
+              }
             : looks[quest.id as "stage" | "correct"];
-          const tile = homeTile(look.tone, theme.dark);
           const done = quest.value >= quest.target;
           const color = done ? "#0A8F5B" : look.color;
           const full = quest.activity
@@ -116,7 +122,17 @@ export function HomeQuests({ today, room }: { today: string; room: HomeSize }) {
                 count: quest.target,
               });
           return (
-            <View key={quest.id} style={{ flex: 1, minWidth: 0 }}>
+            <View
+              key={quest.id}
+              style={{
+                flex: 1,
+                minWidth: 0,
+                flexDirection: "row",
+              }}
+            >
+              {index > 0 && (
+                <View style={{ width: 1, backgroundColor: theme.border }} />
+              )}
               <Tap
                 fill
                 label={`${full}. ${quest.value} / ${quest.target}`}
@@ -124,11 +140,7 @@ export function HomeQuests({ today, room }: { today: string; room: HomeSize }) {
                 style={{
                   flex: 1,
                   gap: tight ? 4 : 6,
-                  padding: tight ? 6 : 8,
-                  borderRadius: 16,
-                  borderWidth: 1.5,
-                  borderColor: tile.edge,
-                  backgroundColor: tile.fill,
+                  paddingHorizontal: tight ? 6 : 11,
                 }}
               >
                 <View
@@ -157,7 +169,7 @@ export function HomeQuests({ today, room }: { today: string; room: HomeSize }) {
                   <Txt
                     size={13}
                     weight="heavy"
-                    color={tile.ink}
+                    color={theme.text}
                     maxFontSizeMultiplier={1.15}
                     tabular
                   >
@@ -168,7 +180,7 @@ export function HomeQuests({ today, room }: { today: string; room: HomeSize }) {
                 <Txt
                   size={11}
                   weight="bold"
-                  color={tile.ink}
+                  color={theme.text}
                   maxFontSizeMultiplier={1.15}
                   numberOfLines={2}
                   style={{ flex: 1, lineHeight: 13, minHeight: 26 }}
@@ -180,9 +192,7 @@ export function HomeQuests({ today, room }: { today: string; room: HomeSize }) {
                     height: 5,
                     borderRadius: 5,
                     overflow: "hidden",
-                    backgroundColor: theme.dark
-                      ? "rgba(255,255,255,0.18)"
-                      : "rgba(255,255,255,0.9)",
+                    backgroundColor: theme.track,
                   }}
                 >
                   <View

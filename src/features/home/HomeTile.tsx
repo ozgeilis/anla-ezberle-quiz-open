@@ -1,18 +1,17 @@
+import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import { useWindowDimensions, View } from "react-native";
 import { Icon, Tap, Txt, type IconName } from "../../components/ui";
-import { homeTile } from "../../theme/palette";
-import { useTheme } from "../../theme/tokens";
+import { homeButton, type HomeButtonTone } from "../../theme/palette";
 import type { HomeSize } from "./size";
 
-/** One small coloured way in; a row of these shares the width equally. */
+/** A solid game button with a thick lower edge; a row shares the width equally. */
 export function HomeTile({
   title,
   label,
   note,
   icon,
   art,
-  color,
   tone,
   room,
   crowded,
@@ -24,8 +23,7 @@ export function HomeTile({
   note?: string;
   icon?: IconName;
   art?: React.ReactNode;
-  color?: string;
-  tone: Parameters<typeof homeTile>[0];
+  tone: HomeButtonTone;
   room: HomeSize;
   /** Four in the row instead of three: the words need smaller letters. */
   crowded?: boolean;
@@ -33,67 +31,87 @@ export function HomeTile({
   onPress: () => void;
 }) {
   const { width } = useWindowDimensions();
-  const letters = !crowded ? 11 : width < 350 ? 9 : 10;
-  const tight = room !== "large";
-  const theme = useTheme(),
-    tile = homeTile(tone, theme.dark),
-    size = { small: 24, medium: 28, large: 34 }[room];
+  const letters = crowded
+    ? width < 350
+      ? 9
+      : 10
+    : width < 350
+      ? 11
+      : { small: 11, medium: 12, large: 13 }[room];
+  const look = homeButton[tone],
+    size = { small: 26, medium: 32, large: 42 }[room];
   return (
-    <View testID={testID} style={{ flex: 1, minWidth: 0 }}>
+    <View
+      testID={testID}
+      style={{
+        flex: 1,
+        minWidth: 0,
+        // The darker layer below shows as the button's edge.
+        paddingBottom: 4,
+        borderRadius: 18,
+        backgroundColor: look.edge,
+        boxShadow: "0px 4px 10px rgba(16,24,66,0.22)",
+      }}
+    >
       <Tap
         fill
         label={label}
         onPress={onPress}
-        style={{
-          flex: 1,
-          minHeight: { small: 52, medium: 60, large: 74 }[room],
-          paddingVertical: { small: 2, medium: 5, large: 8 }[room],
-          paddingHorizontal: crowded ? 1 : 3,
-          gap: tight ? 2 : 5,
-          alignItems: "center",
-          justifyContent: "center",
-          borderRadius: 16,
-          borderWidth: 1.5,
-          borderColor: tile.edge,
-          backgroundColor: tile.fill,
-        }}
+        style={{ flex: 1, borderRadius: 18, overflow: "hidden" }}
       >
-        {art ?? (
+        <LinearGradient
+          colors={look.fill}
+          style={{
+            flex: 1,
+            minHeight: { small: 54, medium: 66, large: 88 }[room],
+            paddingVertical: { small: 3, medium: 5, large: 8 }[room],
+            paddingHorizontal: crowded ? 2 : 4,
+            gap: room === "large" ? 6 : 3,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
           <View
             style={{
               width: size,
               height: size,
-              borderRadius: 11,
+              borderRadius: size * 0.32,
               alignItems: "center",
               justifyContent: "center",
-              backgroundColor: color,
+              backgroundColor: "#FFFFFF",
             }}
           >
-            {icon && <Icon name={icon} size={size * 0.54} color="#FFFFFF" />}
+            {art ?? (
+              <Icon
+                name={icon ?? "star"}
+                size={size * 0.58}
+                color={look.symbol}
+              />
+            )}
           </View>
-        )}
-        <Txt
-          size={letters}
-          weight="bold"
-          maxFontSizeMultiplier={1.15}
-          numberOfLines={note ? 1 : 2}
-          color={tile.ink}
-          style={{ textAlign: "center", lineHeight: 13 }}
-        >
-          {title}
-        </Txt>
-        {!!note && (
           <Txt
-            size={10}
-            weight="semibold"
+            size={letters}
+            weight="heavy"
             maxFontSizeMultiplier={1.15}
-            numberOfLines={1}
-            color={tile.ink}
-            style={{ textAlign: "center", lineHeight: 12 }}
+            numberOfLines={note ? 1 : 2}
+            color={look.ink}
+            style={{ textAlign: "center", lineHeight: letters + 3 }}
           >
-            {note}
+            {title}
           </Txt>
-        )}
+          {!!note && (
+            <Txt
+              size={letters - 1}
+              weight="bold"
+              maxFontSizeMultiplier={1.15}
+              numberOfLines={1}
+              color={look.ink}
+              style={{ textAlign: "center", lineHeight: letters + 1 }}
+            >
+              {note}
+            </Txt>
+          )}
+        </LinearGradient>
       </Tap>
     </View>
   );

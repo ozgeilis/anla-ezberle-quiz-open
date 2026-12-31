@@ -21,25 +21,24 @@ export function HomeWays({
     { start } = useGameLibrary(),
     router = useRouter();
   const day = useRamadanDay();
-  const tight = room !== "large";
-  const dot = tight ? 12 : 15;
+  const dot = { small: 8, medium: 10, large: 12 }[room];
   return (
-    <View style={{ flexDirection: "row", gap: 6 }}>
+    <View style={{ flexDirection: "row", gap: 8 }}>
       <HomeTile
         testID="meclis-card"
         room={room}
         crowded={day >= 0}
-        tone="coral"
+        tone="blue"
         title={t("meclis.title")}
         label={`${t("meclis.title")}. ${t("meclis.tagline")}`}
         art={
           <View
             aria-hidden
             style={{
-              width: dot * 2 + 4,
+              width: dot * 2 + 3,
               flexDirection: "row",
               flexWrap: "wrap",
-              gap: 4,
+              gap: 3,
             }}
           >
             {meclisAnswers.map((look) => (
@@ -48,7 +47,7 @@ export function HomeWays({
                 style={{
                   width: dot,
                   height: dot,
-                  borderRadius: 5,
+                  borderRadius: 3.5,
                   backgroundColor: look.fill,
                 }}
               />
@@ -63,7 +62,6 @@ export function HomeWays({
         crowded={day >= 0}
         tone="gold"
         icon={daily ? "check" : "calendar"}
-        color={daily ? "#0A8F5B" : "#C77700"}
         title={t("home.daily")}
         note={daily && String(stats(daily).score)}
         label={daily ? t("home.daily.review") : t("home.daily.label")}
@@ -80,9 +78,8 @@ export function HomeWays({
         testID="home-card-social"
         room={room}
         crowded={day >= 0}
-        tone="violet"
+        tone="teal"
         icon="users"
-        color="#6A45E8"
         title={t("home.social")}
         label={t("home.social")}
         onPress={() => router.push("/live")}

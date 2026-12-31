@@ -76,15 +76,15 @@ export function HomeTopBar({ tight }: { tight: boolean }) {
                 flexDirection: "row",
                 alignItems: "center",
                 gap: 4,
-                paddingHorizontal: 8,
+                paddingHorizontal: tight ? 6 : 8,
                 paddingVertical: 1,
                 borderRadius: 999,
                 backgroundColor: "#FFD23F",
               }}
             >
-              <Icon name="star" size={11} color="#4A2C00" />
+              {!tight && <Icon name="star" size={11} color="#4A2C00" />}
               <Txt
-                size={12}
+                size={tight ? 11 : 12}
                 weight="heavy"
                 color="#4A2C00"
                 maxFontSizeMultiplier={1.2}
