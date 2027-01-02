@@ -19,6 +19,11 @@ export const meclisAnswers = [
   { shape: "arch", fill: "#FFB81A", edge: "#C47F00", ink: "#3A2300" },
   { shape: "lantern", fill: "#07874E", edge: "#045631", ink: "#FFFFFF" },
 ] as const;
+/** What an answer becomes once the right one is known. */
+export const answerVerdicts = {
+  right: { fill: "#07874E", edge: "#045631", ink: "#FFFFFF" },
+  wrong: { fill: "#C4213F", edge: "#8E1530", ink: "#FFFFFF" },
+} as const;
 export type MeclisShape = (typeof meclisAnswers)[number]["shape"];
 export const meclisTeams = [
   { fill: "#E0187A", edge: "#9C0C52", ink: "#FFFFFF" },

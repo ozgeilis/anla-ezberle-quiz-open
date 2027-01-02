@@ -9,6 +9,7 @@ import { useAudioObservation } from "../audio/useAudioObservation";
 import { quizAudioCues } from "../audio/events";
 import { useFeedbackAdvance } from "./useFeedbackAdvance";
 import { Arrive } from "../../components/game/Arrive";
+import { AnswerFace } from "../../components/game/AnswerFace";
 import { AnswerMotion, AnswerSplash, type AnswerTone } from "./AnswerSplash";
 import { QuestionCountdown } from "./QuestionCountdown";
 import React, {
@@ -32,7 +33,6 @@ import {
   Button,
   Chip,
   Dialog,
-  Icon,
   IconButton,
   s,
   Tap,
@@ -454,7 +454,7 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
             compact && styles.compactQuestion,
             {
               backgroundColor: theme.violetSurface,
-              borderColor: "transparent",
+              borderColor: theme.border,
             },
           ]}
         >
@@ -491,20 +491,6 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
               const wrong =
                 !demo && !!chosen && chosen.option === i && !correct;
               const demoSelected = demo && chosen?.option === i;
-              const background = correct
-                ? theme.successSurface
-                : wrong
-                  ? theme.dangerSurface
-                  : paint.paper;
-              const border = correct
-                ? theme.success
-                : wrong
-                  ? theme.danger
-                  : demoSelected
-                    ? theme.accent
-                    : paint.edge;
-              const textColor = correct ? theme.success : theme.text;
-              const markInk = theme.dark ? c.navy : c.white;
               return (
                 <Arrive key={`${question.id}-${i}`} order={i}>
                   <AnswerMotion
@@ -527,58 +513,23 @@ export function QuizScreen({ demo = false }: { demo?: boolean } = {}) {
                           : !demo && chosen && !correct && !wrong
                             ? 0.5
                             : 1,
-                        borderRadius: 18,
+                        borderRadius: 20,
                       }}
                     >
-                      <View
-                        style={[
-                          styles.answer,
-                          compact && styles.compactAnswer,
-                          {
-                            backgroundColor: background,
-                            borderColor: border,
-                            borderWidth: correct || wrong ? 2 : 1,
-                          },
-                        ]}
-                      >
-                        <View
-                          style={[
-                            styles.letter,
-                            {
-                              backgroundColor: correct
-                                ? theme.success
-                                : wrong
-                                  ? theme.danger
-                                  : theme.panel,
-                              borderColor:
-                                correct || wrong ? border : theme.panel,
-                            },
-                          ]}
-                        >
-                          <Txt
-                            size={14}
-                            weight="semibold"
-                            color={correct || wrong ? markInk : theme.muted}
-                          >
-                            {"ABCD"[i]}
-                          </Txt>
-                        </View>
-                        <Txt
-                          size={16}
-                          weight="medium"
-                          color={textColor}
-                          style={{ flex: 1, minWidth: 0 }}
-                        >
-                          {option}
-                        </Txt>
-                        {(correct || wrong) && (
-                          <Icon
-                            name={correct ? "check-circle" : "x-circle"}
-                            color={correct ? textColor : theme.danger}
-                            size={22}
-                          />
-                        )}
-                      </View>
+                      <AnswerFace
+                        index={i}
+                        text={option}
+                        small={compact}
+                        state={
+                          correct
+                            ? "right"
+                            : wrong
+                              ? "wrong"
+                              : demoSelected
+                                ? "picked"
+                                : null
+                        }
+                      />
                     </Tap>
                   </AnswerMotion>
                 </Arrive>
@@ -705,7 +656,7 @@ const styles = StyleSheet.create({
   question: {
     minHeight: 160,
     borderRadius: 24,
-    borderWidth: 0,
+    borderWidth: 1.5,
     paddingHorizontal: 20,
     paddingVertical: 22,
     boxShadow: "none",
@@ -726,25 +677,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: space.md,
     gap: space.sm,
-  },
-  answer: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: space.md,
-    minHeight: 60,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    borderRadius: 18,
-  },
-  compactAnswer: { minHeight: 54, paddingVertical: 6 },
-  letter: {
-    width: 32,
-    minHeight: 32,
-    borderRadius: 16,
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 1.5,
-    flexShrink: 0,
   },
   explanation: {
     marginTop: space.xl,

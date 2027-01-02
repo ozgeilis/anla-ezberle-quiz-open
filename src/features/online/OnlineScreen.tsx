@@ -1,3 +1,4 @@
+import { AnswerFace } from "../../components/game/AnswerFace";
 import { displayExplanation } from "../../localization/questions/explanation";
 import { GameIllustration } from "../../components/game/GameIllustration";
 import { useRoundLanguage } from "../../localization/useRoundLanguage";
@@ -971,33 +972,19 @@ function OnlineAccountScreen() {
                                   }),
                                 )
                               }
-                              style={{
-                                minHeight: 48,
-                                borderWidth: 1,
-                                borderRadius: radius.md,
-                                borderColor:
-                                  pending?.optionId === option.id
-                                    ? c.blue
-                                    : theme.border,
-                                backgroundColor: theme.card,
-                                padding: 10,
-                              }}
+                              style={{ borderRadius: 20 }}
                             >
-                              <View style={s.row}>
-                                <Txt
-                                  weight="heavy"
-                                  color={theme.dark ? c.tealLight : c.teal}
-                                >
-                                  {String.fromCharCode(65 + i)}
-                                </Txt>
-                                <Txt
-                                  size={15}
-                                  weight="bold"
-                                  style={{ flex: 1, minWidth: 0 }}
-                                >
-                                  {option.text}
-                                </Txt>
-                              </View>
+                              <AnswerFace
+                                small
+                                waiting
+                                index={i}
+                                text={option.text}
+                                state={
+                                  pending?.optionId === option.id
+                                    ? "picked"
+                                    : null
+                                }
+                              />
                             </Tap>
                           ))}
                         </>
