@@ -26,5 +26,10 @@ public class InstallMeasurementModule: Module {
       Analytics.setAnalyticsCollectionEnabled(allowed)
       return allowed
     }.runOnQueue(.main)
+
+    AsyncFunction("count") { (event: String) in
+      guard FirebaseApp.app() != nil else { return }
+      Analytics.logEvent(event, parameters: nil)
+    }.runOnQueue(.main)
   }
 }

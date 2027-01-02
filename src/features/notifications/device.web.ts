@@ -24,3 +24,7 @@ export async function startPushListeners(
 ) {
   return () => {};
 }
+export async function startedAutomatically(_actor: string) {
+  return true;
+}
+export async function rememberAutomaticStart(_actor: string) {}

@@ -30,7 +30,8 @@ export const ChapterGate = React.memo(function ChapterGate({
       pointerEvents="none"
       style={{
         position: "absolute",
-        top: top - HEIGHT / 2,
+        // A little above the border: the last chapter's chest stands below it.
+        top: top - HEIGHT * (width < 360 ? 1.45 : 0.85),
         [gateSide(chapter)]: 10,
         maxWidth: width * 0.56,
         minHeight: HEIGHT,

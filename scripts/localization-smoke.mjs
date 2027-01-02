@@ -81,9 +81,7 @@ try {
     await page
       .getByRole("button", {
         name:
-          language === "tr"
-            ? "Hemen Oyna, kategorilerden karışık 10 soru"
-            : "Quick Play, 10 mixed questions from the categories",
+          language === "tr" ? "Yolculuğa Devam Et" : "Continue Your Journey",
         exact: true,
       })
       .waitFor();
@@ -164,7 +162,7 @@ try {
       .waitFor();
     await page.getByText("Your language preference", { exact: true }).waitFor();
     await page
-      .getByText("Last updated: 27 December 2026", { exact: true })
+      .getByText("Last updated: 30 December 2026", { exact: true })
       .waitFor();
     await page
       .getByText("Data processed for online services", { exact: true })
@@ -387,8 +385,7 @@ try {
       await page.goto(origin);
       await page
         .getByRole("button", {
-          name: "Quick Play, 10 mixed questions from the categories",
-          exact: true,
+          name: /^Give \d+ correct answers/,
         })
         .click();
       for (let index = 1; index <= 10; index++) {
@@ -448,6 +445,7 @@ try {
       await page
         .getByRole("button", { name: "Return Home", exact: true })
         .click();
+      await page.getByTestId("compact-home").waitFor();
     }
     const progress = await page.evaluate(() =>
       JSON.parse(

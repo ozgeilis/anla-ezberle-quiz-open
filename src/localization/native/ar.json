@@ -1,7 +1,8 @@
 {
   "ios": {
     "CFBundleDisplayName": "المسابقة الإسلامية",
-    "NSUserTrackingUsageDescription": "بعد إذنك، تُشارَك معرّفات الجهاز مع Google لعرض الإعلانات وقياسها. يمكنك متابعة اللعب دون منح الإذن."
+    "NSUserTrackingUsageDescription": "بعد إذنك، تُشارَك معرّفات الجهاز مع Google لعرض الإعلانات وقياسها. يمكنك متابعة اللعب دون منح الإذن.",
+    "NSPhotoLibraryAddUsageDescription": "يُستخدم لحفظ صورة النتيجة التي تشاركها في الصور."
   },
   "android": {
     "app_name": "المسابقة الإسلامية"

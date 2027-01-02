@@ -83,12 +83,7 @@ try {
         const errors = [];
         p.on("pageerror", (e) => errors.push(e.message));
         await p.goto(origin, { waitUntil: "networkidle" });
-        await btn(
-          p,
-          baseline
-            ? "Oyuna Başla"
-            : "Hemen Oyna, kategorilerden karışık 10 soru",
-        ).waitFor();
+        await btn(p, baseline ? "Oyuna Başla" : "Yolculuğa Devam Et").waitFor();
         await ready(p);
         const id = `${baseline ? "before" : "after"}-${width}-${theme}-${state}`;
         await shot(p, id + "-top");
@@ -99,51 +94,44 @@ try {
         await btn(p, dailyLabel).scrollIntoViewIfNeeded();
         if (f.dailyScore !== null)
           await btn(p, dailyLabel)
-            .getByText(`${f.dailyScore} puan · Tamamlandı`, { exact: true })
+            .getByText(String(f.dailyScore), { exact: true })
             .waitFor();
-        const score = btn(p, "Son skor ve kişisel geçmiş"),
-          badges = btn(p, "Kazanılan rozetler");
-        await score
-          .getByText(f.lastScore === null ? "—" : String(f.lastScore), {
-            exact: true,
-          })
-          .waitFor();
-        await badges
-          .getByText(`${f.earned} / ${f.totalBadges}`, { exact: true })
-          .waitFor();
-        await badges.scrollIntoViewIfNeeded();
+        // Home stays calm: scores, badges and rules have their own screens.
+        for (const gone of [/Son skor/i, /rozet/i, /Nasıl oynanır/])
+          assert.equal(await btn(p, gone).count(), 0);
         await shot(p, id + "-cards");
         assert(!/\b1[.,]?500\s*soru/.test(await p.locator("body").innerText()));
         if (!baseline) {
           const cards = p.locator('[data-testid^="home-card-"]');
-          assert.equal(await cards.count(), 4);
+          assert.equal(await cards.count(), 2);
           const boxes = await cards.evaluateAll((items) =>
             items.map((e) => {
               const r = e.getBoundingClientRect();
               return { x: r.x, y: r.y, width: r.width, height: r.height };
             }),
           );
+          assert(
+            await p
+              .getByTestId("compact-home")
+              .evaluate((e) => e.scrollHeight <= e.clientHeight + 1),
+            "Home must fit without scrolling",
+          );
           assert(Math.abs(boxes[0].width - boxes[1].width) < 1);
-          // Daily is an open row; social is an illustrated band.
-          assert(Math.abs(boxes[2].height - boxes[3].height) < 1);
+          assert(Math.abs(boxes[0].height - boxes[1].height) < 1);
           assert(
             boxes.every(
               (b) =>
-                b.width > 120 &&
-                b.height >= 48 &&
+                b.width > 90 &&
+                b.height >= 36 &&
                 b.x >= 0 &&
                 b.x + b.width <= width + 1,
             ),
           );
-          // The approved design deliberately uses an open daily row and
-          // a violet social band, while the paired statistics remain equal.
           assert.equal(await p.getByTestId("home-card-daily").count(), 1);
           assert.equal(await p.getByTestId("home-card-social").count(), 1);
           const primaryAction = await btn(
             p,
-            baseline
-              ? "Oyuna Başla"
-              : "Hemen Oyna, kategorilerden karışık 10 soru",
+            baseline ? "Oyuna Başla" : "Yolculuğa Devam Et",
           ).boundingBox();
           assert(
             primaryAction.height >= 44 &&
@@ -174,10 +162,8 @@ try {
     p.setDefaultTimeout(30_000);
     current = p;
     for (const [name, target] of [
-      ["Hemen Oyna, kategorilerden karışık 10 soru", "/quiz"],
+      ["Yolculuğa Devam Et", "/journey"],
       ["Arkadaşlarınla Oyna", "/live"],
-      ["Son skor ve kişisel geçmiş", "/ranking?section=personal"],
-      ["Kazanılan rozetler", "/achievements"],
       ["Günün Yarışması, 10 soru ile başla", "/quiz"],
     ]) {
       await p.goto(origin, { waitUntil: "networkidle" });
@@ -186,7 +172,8 @@ try {
       await p.waitForURL((u) => u.pathname + u.search === target);
       checks.push(`Existing navigation ${name} → ${target}`);
     }
-    for (const scale of [1.5, 2]) {
+    // The rows cap the phone's own text scale here; see HomeTile.
+    for (const scale of [1.15]) {
       await p.goto(origin, { waitUntil: "networkidle" });
       await ready(p);
       await p.getByTestId("home-card-social").evaluate((e, scale) => {
@@ -200,7 +187,7 @@ try {
           t.style.lineHeight = parseFloat(s.lineHeight) * scale + "px";
         }
       }, scale);
-      await btn(p, "Kazanılan rozetler").scrollIntoViewIfNeeded();
+      await btn(p, "Arkadaşlarınla Oyna").scrollIntoViewIfNeeded();
       await shot(p, `text-stress-${scale}`);
       const clipped = await p
         .locator('[data-testid^="home-card-"] [dir="auto"]')

@@ -100,7 +100,10 @@ export default function ({ config }: ConfigContext): ExpoConfig {
         ...config.ios?.infoPlist,
         CFBundleDisplayName: config.name!,
         ITSAppUsesNonExemptEncryption: false,
-        // Install counting starts only from InstallMeasurement, after consent,
+        // "Save Image" in the share sheet of the score card; nothing is read.
+        NSPhotoLibraryAddUsageDescription:
+          "Used to save the score picture you share to your Photos.",
+        // Counting starts only from InstallMeasurement, after consent,
         // and neither watches screens nor touches links and notifications.
         FIREBASE_ANALYTICS_COLLECTION_ENABLED: false,
         FirebaseAutomaticScreenReportingEnabled: false,

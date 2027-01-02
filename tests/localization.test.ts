@@ -549,8 +549,8 @@ test("privacy retains original paragraphs and retention limits with dated langua
     const k = key as keyof typeof privacyMessages.tr;
     // Keep the original snapshot intact; only the addendum's date changes.
     if (k === "privacy.updated") {
-      assert.equal(privacyMessages.tr[k], "Son güncelleme: 27 Aralık 2026");
-      assert.equal(privacyMessages.en[k], "Last updated: 27 December 2026");
+      assert.equal(privacyMessages.tr[k], "Son güncelleme: 30 Aralık 2026");
+      assert.equal(privacyMessages.en[k], "Last updated: 30 December 2026");
       continue;
     }
     assert.equal(
@@ -566,10 +566,20 @@ test("privacy retains original paragraphs and retention limits with dated langua
               "Yarışma ve soru sayacı sırasında kendiliğinden reklam açılmaz; yalnız ipucu almak için ödüllü reklamı sen seçersen reklam açılır ve süre durur.",
               "Yarışma ve soru sayacı sırasında reklam gösterilmez.",
             )
+            // Account notifications follow the phone's permission by default.
+            .replace(
+              "Yalnız hesabına bağlıysan ve telefonunun bildirim izni açıksa cihaz",
+              "Yalnız isteğin ve telefon izninle cihaz",
+            )
             // iPhone installs are now counted, only after the consent answer.
             .replace(
               /0\.2\.2 sürümünden itibaren, Google izin tercihlerin elverdiğinde,.*izni geri aldığında durur\./,
               "Google Analytics ve Firebase Analytics etkinleştirilmez.",
+            )
+            // Android counts installs and rounds as well, after the same answer.
+            .replace(
+              /0\.2\.3 sürümünden itibaren, Google izin tercihlerin elverdiğinde,.*izni geri aldığında durur\./,
+              "Google Analytics veya Firebase Analytics açılmaz.",
             ),
         )
         .digest("hex"),
@@ -606,6 +616,10 @@ test("privacy retains original paragraphs and retention limits with dated langua
   assert.match(
     privacyMessages.en["privacy.ads.iosSdk"],
     /Google Analytics for Firebase is used to count which ad an install came from.*Without permission the measurement never starts/,
+  );
+  assert.match(
+    privacyMessages.en["privacy.ads.androidSdk"],
+    /how much the game is played.*quiz answers and score are not sent.*Without permission the measurement does not start/,
   );
   assert.match(
     privacyMessages.en["privacy.deletion.apple"],

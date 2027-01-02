@@ -44,6 +44,7 @@ export default function PrivacyScreen() {
         <Txt weight="heavy">{t("privacy.push.title")}</Txt>
         <Txt>{t("privacy.push.body")}</Txt>
         <Txt>{t("privacy.push.retention")}</Txt>
+        <Txt>{t("privacy.reminders.body")}</Txt>
         <Txt weight="heavy">{t("privacy.ads.title")}</Txt>
         <Txt>{t("privacy.ads.web")}</Txt>
         <Txt>{t("privacy.ads.iosSdk")}</Txt>

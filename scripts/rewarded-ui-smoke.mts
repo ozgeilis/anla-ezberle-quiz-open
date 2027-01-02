@@ -14,6 +14,7 @@ import {
   matchPairs,
   orderItems,
 } from "../src/domain/journey/activities";
+import { progressTo } from "./fixtures/journey-progress";
 import { setup } from "./fixtures/leaderboard-http.mjs";
 import {
   installRewardedFixture,
@@ -35,7 +36,7 @@ await mkdir(root, { recursive: true });
 
 const checks: string[] = [];
 let page: Awaited<ReturnType<typeof browser.newPage>>;
-async function fresh(ready = true, dark = false) {
+async function fresh(ready = true, dark = false, saved?: string) {
   const context = await browser.newContext({
     locale: "tr-TR",
     viewport: { width: 390, height: 844 },
@@ -45,23 +46,24 @@ async function fresh(ready = true, dark = false) {
   context.setDefaultTimeout(20_000);
   await setup().install(context);
   await context.addInitScript(
-    ({ key, dark }) => {
+    ({ key, dark, saved }) => {
       if (!localStorage.getItem(key))
         localStorage.setItem(
           key,
-          JSON.stringify({
-            version: 1,
-            profile: {
-              name: "Oyuncu",
-              avatar: 0,
-              theme: dark ? "dark" : "light",
-              reduceMotion: true,
-            },
-            games: [],
-          }),
+          saved ??
+            JSON.stringify({
+              version: 1,
+              profile: {
+                name: "Oyuncu",
+                avatar: 0,
+                theme: dark ? "dark" : "light",
+                reduceMotion: true,
+              },
+              games: [],
+            }),
         );
     },
-    { key: STORAGE_KEY, dark },
+    { key: STORAGE_KEY, dark, saved },
   );
   await installRewardedFixture(context, ready);
   page = await context.newPage();
@@ -69,8 +71,7 @@ async function fresh(ready = true, dark = false) {
   await page.getByTestId("studio-intro").waitFor({ state: "hidden" });
   await page
     .getByRole("button", {
-      name: "Hemen Oyna, kategorilerden karışık 10 soru",
-      exact: true,
+      name: /^Toplam \d+ doğru cevap ver/,
     })
     .waitFor();
   return context;
@@ -161,8 +162,7 @@ try {
     await shot(dark ? "extra-quest-dark" : "extra-quest-light");
     await page
       .getByRole("button", {
-        name: "Hemen Oyna, kategorilerden karışık 10 soru",
-        exact: true,
+        name: /^Toplam \d+ doğru cevap ver/,
       })
       .click();
     await page.getByTestId("hint-card").waitFor();
@@ -205,10 +205,10 @@ try {
     await context.close();
   }
   {
-    const context = await fresh();
-    await page
-      .getByRole("button", { name: "Harf Bulmacası", exact: true })
-      .click();
+    // The letters wait at stage 7 of the journey.
+    const context = await fresh(true, false, progressTo(7));
+    await page.goto(origin + "/journey", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Başla", exact: true }).click();
     await page.getByTestId("hint-card").waitFor();
     const before = await page.getByTestId("activity-word").innerText();
     await page
@@ -244,8 +244,7 @@ try {
     assert.equal(await page.getByTestId("extra-quest").count(), 0);
     await page
       .getByRole("button", {
-        name: "Hemen Oyna, kategorilerden karışık 10 soru",
-        exact: true,
+        name: /^Toplam \d+ doğru cevap ver/,
       })
       .click();
     await page.getByText("Soru 1 / 10", { exact: true }).waitFor();

@@ -3,6 +3,7 @@ import {
   LanguageProvider,
   useLanguage,
 } from "../localization/LanguageProvider";
+import { ReminderProvider } from "../features/reminders/ReminderProvider";
 import { PushProvider } from "../features/notifications/PushProvider";
 import { SoundProvider } from "../features/audio/SoundProvider";
 import { ProgressOwner } from "../features/online/ProgressOwner";
@@ -33,6 +34,7 @@ import { StorageNotice } from "../components/ui";
 import * as SplashScreen from "expo-splash-screen";
 import { StudioIntro } from "../branding/StudioIntro";
 import { AdProvider } from "../features/ads/AdProvider";
+import { RoundCounter } from "../features/ads/RoundCounter";
 
 if (Platform.OS !== "web")
   void SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -111,6 +113,7 @@ function AppShell({
           <GameAudioEvents />
           <ProgressOwner />
           <SoloSync />
+          <RoundCounter />
           <Stack
             screenOptions={{
               headerShown: false,
@@ -131,7 +134,9 @@ function AdultProviders({ children }: React.PropsWithChildren) {
         <InboxProvider>
           <SocialIdentityProvider>
             <AchievementProvider>
-              <DuelProvider>{children}</DuelProvider>
+              <ReminderProvider>
+                <DuelProvider>{children}</DuelProvider>
+              </ReminderProvider>
             </AchievementProvider>
           </SocialIdentityProvider>
         </InboxProvider>

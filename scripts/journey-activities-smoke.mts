@@ -195,33 +195,17 @@ for (const [stage, misses] of [
   console.log(`stage ${stage} ${stageActivity(stage)}: ok`);
   await context.close();
 }
-// Every home game opens a round of its own with no subject to choose.
-const context = await browser.newContext({
-  locale: "tr-TR",
-  viewport: { width: 390, height: 844 },
-});
-await setup().install(context);
-const page = await context.newPage();
-for (const name of [
-  "Harf Bulmacası",
-  "Boşluk Doldurma",
-  "Doğru / Yanlış",
-  "Eşleştir ve Sırala",
-]) {
-  await page.goto(origin, { waitUntil: "networkidle" });
-  await page.getByRole("button", { name, exact: true }).click();
-  await page.getByText(name, { exact: true }).last().waitFor();
-  await page.getByText("Soru 1 / 10", { exact: true }).waitFor();
-}
-assert.equal(await page.getByText("Kategoriler", { exact: true }).count(), 0);
-console.log("home games: ok");
-await context.close();
 {
   const context = await browser.newContext({ locale: "tr-TR" });
   await setup().install(context);
   const page = await context.newPage();
   await page.goto(origin, { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: /rozet/i }).first().click();
+  // Badges are reached from the profile.
+  await page.getByRole("tab", { name: "Profil", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Tümünü Gör", exact: true })
+    .first()
+    .click();
   await page.waitForURL(origin + "/achievements");
   console.log("badge card: ok");
   await context.close();

@@ -1,3 +1,4 @@
+import { AnswerFace } from "../../components/game/AnswerFace";
 import { Arrive } from "../../components/game/Arrive";
 import { Redirect, useRouter } from "expo-router";
 import React, { useMemo, useState } from "react";
@@ -155,28 +156,21 @@ function LastQuestion({ game }: { game: GameRecord }) {
                     disabled={chosen !== undefined}
                     sound={false}
                     onPress={() => answer(i)}
-                    style={{
-                      opacity: 1,
-                      minHeight: 58,
-                      padding: 16,
-                      borderRadius: 18,
-                      borderWidth: 2,
-                      justifyContent: "center",
-                      borderColor: right
-                        ? theme.success
-                        : wrong
-                          ? theme.danger
-                          : theme.border,
-                      backgroundColor: right
-                        ? theme.successSurface
-                        : wrong
-                          ? theme.dangerSurface
-                          : theme.card,
-                    }}
+                    style={{ opacity: 1, borderRadius: 20 }}
                   >
-                    <Txt size={17} weight="medium">
-                      {option}
-                    </Txt>
+                    <AnswerFace
+                      index={i}
+                      text={option}
+                      state={
+                        right
+                          ? "right"
+                          : wrong
+                            ? "wrong"
+                            : chosen !== undefined
+                              ? "dim"
+                              : null
+                      }
+                    />
                   </Tap>
                 </AnswerMotion>
               </Arrive>

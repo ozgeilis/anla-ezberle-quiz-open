@@ -13,7 +13,7 @@ export const effectDuration = {
 } as const;
 export type SoundEffect = keyof typeof effectDuration;
 /** Long tracks with a voice of their own, beside the one effect voice. */
-export const soundLoops = ["ticking", "ney"] as const;
+export const soundLoops = ["ticking"] as const;
 export type SoundLoop = (typeof soundLoops)[number];
 export type SoundName = SoundEffect | SoundLoop;
 export const isLoop = (name: SoundName): name is SoundLoop =>

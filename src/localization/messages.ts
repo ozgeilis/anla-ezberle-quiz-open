@@ -15,6 +15,7 @@ import { onlineViewMessages } from "./online-view-messages";
 import { socialMessages } from "./social-messages";
 import { onlineErrorMessages } from "./online-error-messages";
 import { notificationMessages } from "./notification-messages";
+import { reminderMessages } from "./reminder-messages";
 import { privacyMessages } from "./privacy-messages";
 import { profileMessages } from "./profile-messages";
 import { adPrivacyMessages } from "./ad-privacy-messages";
@@ -41,6 +42,7 @@ export const messages = {
     ...quizMessages.tr,
     ...onlineErrorMessages.tr,
     ...notificationMessages.tr,
+    ...reminderMessages.tr,
     ...privacyMessages.tr,
     ...profileMessages.tr,
     ...adPrivacyMessages.tr,
@@ -49,7 +51,7 @@ export const messages = {
     "settings.profile.title": "Profil",
     "settings.profile.subtitle": "Profilini ve avatarını düzenle",
     "settings.sound.title": "Ses",
-    "settings.sound.subtitle": "Müziği ve sesleri ayarla",
+    "settings.sound.subtitle": "Oyun seslerini ayarla",
     "settings.theme.title": "Tema",
     "settings.theme.subtitle": "Açık, koyu veya sistem temasını seç",
     "settings.account.title": "Hesap",
@@ -118,11 +120,7 @@ export const messages = {
     "home.social": "Arkadaşlarınla Oyna",
     "home.social.detail": "Oda kur veya katıl",
     "home.progress": "İlerleme Özeti",
-    "home.score": "Son Skor",
-    "home.score.label": "Son skor ve kişisel geçmiş",
-    "home.badges.label": "Kazanılan rozetler",
     "home.help": "Nasıl oynanır?",
-    "home.help.title": "Bilgiyle ilerle!",
     "home.help.rules":
       "Her turda 10 soru var. Her soru için 20 saniye; doğru yanıt 100, yanlış veya cevapsız yanıt 0 puan. Açıklama sırasında sayaç durur.",
     "home.help.xp":
@@ -164,6 +162,7 @@ export const messages = {
     ...quizMessages.en,
     ...onlineErrorMessages.en,
     ...notificationMessages.en,
+    ...reminderMessages.en,
     ...privacyMessages.en,
     ...profileMessages.en,
     ...adPrivacyMessages.en,
@@ -172,7 +171,7 @@ export const messages = {
     "settings.profile.title": "Profile",
     "settings.profile.subtitle": "Edit your profile and avatar",
     "settings.sound.title": "Sound",
-    "settings.sound.subtitle": "Adjust music and sounds",
+    "settings.sound.subtitle": "Adjust the game sounds",
     "settings.theme.title": "Theme",
     "settings.theme.subtitle": "Choose light, dark or system theme",
     "settings.account.title": "Account",
@@ -241,11 +240,7 @@ export const messages = {
     "home.social": "Play with Friends",
     "home.social.detail": "Create or join a room",
     "home.progress": "Your Progress",
-    "home.score": "Latest Score",
-    "home.score.label": "Latest score and personal history",
-    "home.badges.label": "Earned badges",
     "home.help": "How to play",
-    "home.help.title": "Grow your knowledge!",
     "home.help.rules":
       "Each round has 10 questions and each question has 20 seconds. A correct answer earns 100 points; a wrong or unanswered question earns 0. The timer pauses during the explanation.",
     "home.help.xp":

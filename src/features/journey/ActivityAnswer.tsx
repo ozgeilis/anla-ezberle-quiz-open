@@ -1,3 +1,5 @@
+import { meclisAnswers } from "../../theme/meclis";
+import { AnswerFace } from "../../components/game/AnswerFace";
 import React, { useEffect, useMemo, useState } from "react";
 import { Animated, View } from "react-native";
 import { Icon, Tap, Txt, useReducedMotion } from "../../components/ui";
@@ -287,7 +289,6 @@ function FillBlank({ question, chosen, disabled, hinted, onAnswer }: Props) {
         {question.options.map((option, i) => {
           const right = done && i === question.correct,
             wrong = done && chosen === i && !right;
-          const tile = homeTile("coral", theme.dark);
           return (
             <Arrive key={i} order={i}>
               <AnswerMotion tone={right ? "right" : wrong ? "wrong" : null}>
@@ -302,31 +303,15 @@ function FillBlank({ question, chosen, disabled, hinted, onAnswer }: Props) {
                       : done && !right && !wrong
                         ? 0.45
                         : 1,
-                    minHeight: 52,
-                    paddingHorizontal: 18,
-                    paddingVertical: 12,
-                    borderRadius: 18,
-                    borderWidth: 2,
-                    justifyContent: "center",
-                    borderColor: right
-                      ? theme.success
-                      : wrong
-                        ? theme.danger
-                        : tile.edge,
-                    backgroundColor: right
-                      ? theme.successSurface
-                      : wrong
-                        ? theme.dangerSurface
-                        : tile.fill,
+                    borderRadius: 20,
                   }}
                 >
-                  <Txt
-                    size={17}
-                    weight="bold"
-                    color={right || wrong ? theme.text : tile.ink}
-                  >
-                    {option}
-                  </Txt>
+                  <AnswerFace
+                    hug
+                    index={i}
+                    text={option}
+                    state={right ? "right" : wrong ? "wrong" : null}
+                  />
                 </Tap>
               </AnswerMotion>
             </Arrive>
@@ -648,7 +633,6 @@ function OrderItems({ question, chosen, disabled, onAnswer }: Props) {
     </View>
   );
 }
-const pairTones = ["teal", "violet", "gold", "blue"] as const;
 /** Pick one side, then the other; a found pair takes a colour of its own. */
 function MatchPairs({ question, chosen, disabled, onAnswer }: Props) {
   const theme = useTheme(),
@@ -699,7 +683,7 @@ function MatchPairs({ question, chosen, disabled, onAnswer }: Props) {
               const matched = done || found.includes(pair),
                 active = picked?.side === side && picked.pair === pair,
                 wrong = slip === pair * 2 + side;
-              const tone = homeTile(pairTones[pair % 4]!, theme.dark);
+              const tone = meclisAnswers[pair % 4]!;
               const text = pairs[pair]![side];
               return (
                 <Arrive
@@ -721,7 +705,8 @@ function MatchPairs({ question, chosen, disabled, onAnswer }: Props) {
                       paddingHorizontal: 9,
                       paddingVertical: 6,
                       borderRadius: 18,
-                      borderWidth: active ? 3 : 2,
+                      borderWidth: matched ? 0 : active ? 3 : 2,
+                      borderBottomWidth: active ? 3 : 5,
                       alignItems: "center",
                       justifyContent: "center",
                       borderColor: matched

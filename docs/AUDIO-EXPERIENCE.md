@@ -1,5 +1,7 @@
 # Oyun içi ses
 
+> 31 Aralık 2026: Arka plan müziği sahibinin isteğiyle tamamen kaldırıldı. Aşağıda müzikten söz eden bölümler eski sürümleri anlatır.
+
 ## Kapsam ve varlıklar
 
 Ses, oyun durumunun gözlemcisidir; yanıt kabulü, puanlama, XP, rozet değerlendirme, süre ve sunucu kuralları değiştirilmez. Yeni sunucu, migration, Supabase tablosu, telemetri veya lig sistemi yoktur.

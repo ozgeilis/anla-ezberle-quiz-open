@@ -1,3 +1,5 @@
+import { AnswerFace } from "../../components/game/AnswerFace";
+import { displayExplanation } from "../../localization/questions/explanation";
 import { Arrive } from "../../components/game/Arrive";
 import { MeclisCard } from "../meclis/MeclisCard";
 import { useRoundLanguage } from "../../localization/useRoundLanguage";
@@ -48,7 +50,7 @@ import { Avatar, Cup, Medal } from "../../components/game/Artwork";
 import { AnswerSplash } from "../quiz/AnswerSplash";
 import { RoundResultBadge } from "../results/RoundResultBadge";
 import { Celebration } from "../../components/game/Celebration";
-import { colors as c, shadows, useTheme } from "../../theme/tokens";
+import { colors as c, useTheme } from "../../theme/tokens";
 import { learningTopicsV1 } from "../../content/questions/learning-topics-v1";
 import { liveClock, liveLevels, liveCounts } from "../../domain/live/rules";
 import { useOnlineAuth } from "../online/OnlineProvider";
@@ -83,7 +85,7 @@ function Review({ review }: { review: LiveReview }) {
         {tr("live.learn")}
       </Txt>
       <Txt color={c.ink} size={16}>
-        {review.explanation}
+        {displayExplanation(review.explanation)}
       </Txt>
       {review.sources.map((source, i) => (
         <Tap
@@ -1009,94 +1011,24 @@ function LiveController({
                             }
                             selected={chosen}
                             onPress={() => void live.send(option.id)}
-                            style={{
-                              borderRadius: 20,
-                              overflow: "hidden",
-                              borderWidth: chosen || correct ? 2 : 1,
-                              borderColor: correct
-                                ? theme.success
-                                : wrong
-                                  ? theme.danger
-                                  : chosen
-                                    ? theme.accent
-                                    : theme.border,
-                              opacity: 1,
-                              boxShadow: shadows.card,
-                            }}
+                            style={{ borderRadius: 20, opacity: 1 }}
                           >
-                            <View
-                              style={{
-                                padding: 14,
-                                backgroundColor: correct
-                                  ? theme.success
+                            <AnswerFace
+                              waiting
+                              index={i}
+                              text={option.text}
+                              state={
+                                correct
+                                  ? "right"
                                   : wrong
-                                    ? theme.dangerSurface
-                                    : theme.card,
-                                minHeight: 64,
-                                flexDirection: "row",
-                                alignItems: "center",
-                                gap: 13,
-                              }}
-                            >
-                              <View
-                                style={{
-                                  width: 34,
-                                  height: 34,
-                                  borderRadius: 17,
-                                  alignItems: "center",
-                                  justifyContent: "center",
-                                  backgroundColor: correct
-                                    ? theme.success
-                                    : theme.panel,
-                                }}
-                              >
-                                <Txt
-                                  color={
-                                    correct
-                                      ? theme.dark
-                                        ? c.navy
-                                        : c.white
-                                      : theme.text
-                                  }
-                                  size={14}
-                                  weight="heavy"
-                                >
-                                  {String.fromCharCode(65 + i)}
-                                </Txt>
-                              </View>
-                              <Txt
-                                color={
-                                  correct
-                                    ? theme.dark
-                                      ? c.navy
-                                      : c.white
-                                    : theme.text
-                                }
-                                weight="bold"
-                                size={15}
-                                style={{ flex: 1 }}
-                              >
-                                {option.text}
-                              </Txt>
-                              {(correct || chosen) && (
-                                <Icon
-                                  name={
-                                    correct
-                                      ? "check-circle"
-                                      : wrong
-                                        ? "x-circle"
-                                        : "lock"
-                                  }
-                                  color={
-                                    correct
-                                      ? theme.dark
-                                        ? c.navy
-                                        : c.white
-                                      : theme.text
-                                  }
-                                />
-                              )}
-                            </View>
+                                    ? "wrong"
+                                    : chosen
+                                      ? "picked"
+                                      : room.review || room.answer
+                                        ? "dim"
+                                        : null
+                              }
+                            />
                           </Tap>
                         </Arrive>
                       );

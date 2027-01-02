@@ -249,8 +249,7 @@ function SettingsContent({
               color="pink"
               title={sectionTitle("sound")}
               value={translate(
-                sound.preferences.effectsEnabled ||
-                  sound.preferences.musicEnabled
+                sound.preferences.effectsEnabled
                   ? "settings.value.on"
                   : "settings.value.off",
               )}
@@ -311,6 +310,13 @@ function SettingsContent({
       )}
       {section === "help" && (
         <>
+          <SettingsGroup title={translate("home.help")} testID="how-to-play">
+            <View style={{ padding: 16, gap: 10 }}>
+              <Txt>{translate("home.help.rules")}</Txt>
+              <Txt>{translate("home.help.xp")}</Txt>
+              <Txt>{translate("home.help.review")}</Txt>
+            </View>
+          </SettingsGroup>
           <View style={{ alignItems: "center", gap: 10, paddingVertical: 12 }}>
             <Image
               source={require("../../../assets/images/brand-mark.png")}

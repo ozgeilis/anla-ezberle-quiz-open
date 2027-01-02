@@ -18,9 +18,7 @@
         "foregroundImage": "./assets/images/adaptive-foreground.png",
         "backgroundColor": "#11A6AE"
       },
-      "permissions": [
-        "android.permission.MODIFY_AUDIO_SETTINGS"
-      ],
+      "permissions": ["android.permission.MODIFY_AUDIO_SETTINGS"],
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
@@ -63,6 +61,7 @@
         "expo-notifications",
         {
           "defaultChannel": "game-updates",
+          "icon": "./assets/images/notification-icon.png",
           "color": "#005F65",
           "enableBackgroundRemoteNotifications": false
         }
